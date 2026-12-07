@@ -155,7 +155,13 @@ enum CanvasTemplates {
         next.content = tr
         var out = s
         out.text = next
-        if spec.box?.balloon != nil || s.points.count != 4 { return out }
+        if s.points.count != 4 { return out }
+        // Balon: çeviri daha uzun ya da kısa olabilir; kutu aynı köşe ve yönde yeni yazıya göre yeniden ölçülür
+        // (kuyruklar kutuya göreli olduğundan balonla birlikte kayar)
+        if spec.box?.balloon != nil {
+            out.points = TextRenderer.refit(s, next, s.sizePx).map { StrokePoint(ContentCodec.quantize($0.x), ContentCodec.quantize($0.y)) }
+            return out
+        }
         let xs = s.points.map(\.x), ys = s.points.map(\.y)
         let left = xs.min()!, top = ys.min()!, right = xs.max()!, bottom = ys.max()!
         let axisAligned = s.points.allSatisfy { ($0.x == left || $0.x == right) && ($0.y == top || $0.y == bottom) }

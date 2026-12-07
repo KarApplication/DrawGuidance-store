@@ -145,9 +145,18 @@ struct Sketch3DView: View {
         .task {
             let a = ProcessInfo.processInfo.arguments
             guard a.contains("-dgSketch3D") else { return }
-            for _ in 0..<40 where vm.currentView() == nil { try? await Task.sleep(nanoseconds: 250_000_000) }
-            try? await Task.sleep(nanoseconds: 800_000_000)
-            if a.contains("-dgSketchPaint") { StoreShots3D.paint(vm) } else { StoreShots3D.example(vm) }
+            for _ in 0..<60 where vm.currentView() == nil { try? await Task.sleep(nanoseconds: 250_000_000) }
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            if a.contains("-dgSketchPaint") {
+                // Vazo eklenemezse (model geç yüklenirse) birkaç kez denenir; sonuç günlüğe yazılır
+                for attempt in 1...4 {
+                    StoreShots3D.paint(vm)
+                    let n = vm.model?.parts.count ?? -1
+                    NSLog("DGSHOT paint attempt=\(attempt) parts=\(n) layers=\(vm.model?.layers.count ?? -1) catalog=\(Catalog3D.byId("draw.vase") != nil)")
+                    if n > 0 { break }
+                    try? await Task.sleep(nanoseconds: 1_000_000_000)
+                }
+            } else { StoreShots3D.example(vm) }
         }
         #endif
         .onAppear {
