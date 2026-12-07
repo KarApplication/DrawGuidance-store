@@ -1,0 +1,899 @@
+{
+ "version": 1,
+ "presets": [
+  {
+   "id": "pencil_2b",
+   "cat": "PENCILS",
+   "base": "PENCIL",
+   "size": 6,
+   "opacity": 0.95,
+   "flow": 1,
+   "strength": 0.85,
+   "params": {
+    "tiltWidth": 1.2
+   }
+  },
+  {
+   "id": "pencil_hb",
+   "cat": "PENCILS",
+   "base": "PENCIL",
+   "size": 4,
+   "opacity": 0.75,
+   "flow": 1,
+   "strength": 0.55
+  },
+  {
+   "id": "pencil_6b",
+   "cat": "PENCILS",
+   "base": "PENCIL",
+   "size": 10,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tiltWidth": 1.6,
+    "tiltLight": 0.6
+   }
+  },
+  {
+   "id": "pencil_proko",
+   "cat": "PENCILS",
+   "base": "PENCIL",
+   "size": 7,
+   "opacity": 0.85,
+   "flow": 0.9,
+   "strength": 0.7,
+   "params": {
+    "tiltWidth": 2.0,
+    "tiltLight": 0.8,
+    "pen": {
+     "pressure": 0.7,
+     "pressureOpacity": 0.6
+    }
+   }
+  },
+  {
+   "id": "pencil_technical",
+   "cat": "PENCILS",
+   "base": "FINELINER",
+   "size": 2.5,
+   "opacity": 0.9,
+   "flow": 1,
+   "strength": 0.8,
+   "params": {
+    "pen": {
+     "pressure": 0.15
+    }
+   }
+  },
+  {
+   "id": "pencil_coarse",
+   "cat": "PENCILS",
+   "base": "CHARCOAL",
+   "size": 9,
+   "opacity": 0.9,
+   "flow": 1,
+   "strength": 0.9,
+   "params": {
+    "grain": {
+     "textureId": "builtin:charcoal",
+     "scale": 1.4,
+     "strength": 0.9
+    }
+   }
+  },
+  {
+   "id": "pencil_concept",
+   "cat": "PENCILS",
+   "base": "PENCIL",
+   "size": 14,
+   "opacity": 0.6,
+   "flow": 0.8,
+   "strength": 0.7,
+   "params": {
+    "tiltWidth": 2.0,
+    "tiltLight": 1.0,
+    "grain": {
+     "textureId": "builtin:paper",
+     "scale": 1.0,
+     "strength": 0.6
+    }
+   }
+  },
+  {
+   "id": "pencil_waxy",
+   "cat": "PENCILS",
+   "base": "PASTEL",
+   "size": 9,
+   "opacity": 0.9,
+   "flow": 1,
+   "strength": 0.85,
+   "params": {
+    "grain": {
+     "textureId": "builtin:noise",
+     "scale": 0.8,
+     "strength": 0.5
+    }
+   }
+  },
+  {
+   "id": "pencil_old",
+   "cat": "PENCILS",
+   "base": "PENCIL",
+   "size": 6,
+   "opacity": 0.7,
+   "flow": 0.9,
+   "strength": 0.7,
+   "params": {
+    "grain": {
+     "textureId": "builtin:paper",
+     "scale": 1.6,
+     "strength": 0.8
+    }
+   }
+  },
+  {
+   "id": "pencil_cloth",
+   "cat": "PENCILS",
+   "base": "PASTEL",
+   "size": 12,
+   "opacity": 0.8,
+   "flow": 0.9,
+   "strength": 0.8,
+   "params": {
+    "grain": {
+     "textureId": "builtin:canvas",
+     "scale": 1.2,
+     "strength": 0.9
+    }
+   }
+  },
+  {
+   "id": "pencil_fiber",
+   "cat": "PENCILS",
+   "base": "CHARCOAL",
+   "size": 8,
+   "opacity": 0.85,
+   "flow": 1,
+   "strength": 0.8,
+   "params": {
+    "grain": {
+     "textureId": "builtin:hatch",
+     "scale": 0.7,
+     "strength": 0.7
+    }
+   }
+  },
+  {
+   "id": "pencil_scratch",
+   "cat": "PENCILS",
+   "base": "HARD_ROUND",
+   "size": 3,
+   "opacity": 0.9,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "spacing": 0.35,
+    "grain": {
+     "textureId": "builtin:hatch",
+     "scale": 1.6,
+     "strength": 1.0
+    },
+    "pen": {
+     "velocity": -0.4
+    }
+   }
+  },
+  {
+   "id": "ink_solid",
+   "cat": "INKING",
+   "base": "INK_PEN",
+   "size": 6,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "pen": {
+     "pressure": 0.0
+    }
+   }
+  },
+  {
+   "id": "ink_soft",
+   "cat": "INKING",
+   "base": "SOFT_ROUND",
+   "size": 7,
+   "opacity": 0.95,
+   "flow": 0.9,
+   "strength": 0.9,
+   "params": {
+    "pen": {
+     "pressure": 0.5
+    }
+   }
+  },
+  {
+   "id": "ink_fine_tip",
+   "cat": "INKING",
+   "base": "FINELINER",
+   "size": 1.8,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1
+  },
+  {
+   "id": "ink_manga",
+   "cat": "INKING",
+   "base": "INK_PEN",
+   "size": 5,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "minSize": 0.08,
+     "maxSize": 1.0
+    },
+    "pen": {
+     "pressure": 1.0
+    }
+   }
+  },
+  {
+   "id": "ink_tapered",
+   "cat": "INKING",
+   "base": "INK_PEN",
+   "size": 8,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "minSize": 0.05,
+     "maxSize": 1.0
+    },
+    "pen": {
+     "pressure": 0.9,
+     "distance": 0.4
+    }
+   }
+  },
+  {
+   "id": "ink_old",
+   "cat": "INKING",
+   "base": "INK_PEN",
+   "size": 6,
+   "opacity": 0.9,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "grain": {
+     "textureId": "builtin:paper",
+     "scale": 1.4,
+     "strength": 0.8
+    }
+   }
+  },
+  {
+   "id": "ink_coarse",
+   "cat": "INKING",
+   "base": "INK_PEN",
+   "size": 7,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "grain": {
+     "textureId": "builtin:charcoal",
+     "scale": 1.0,
+     "strength": 0.9
+    }
+   }
+  },
+  {
+   "id": "ink_dry",
+   "cat": "INKING",
+   "base": "INK_PEN",
+   "size": 7,
+   "opacity": 0.95,
+   "flow": 0.55,
+   "strength": 0.9,
+   "params": {
+    "grain": {
+     "textureId": "builtin:noise",
+     "scale": 1.2,
+     "strength": 0.8
+    }
+   }
+  },
+  {
+   "id": "ink_leaky",
+   "cat": "INKING",
+   "base": "INK_TRAIL",
+   "size": 6,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1
+  },
+  {
+   "id": "ink_pilot",
+   "cat": "INKING",
+   "base": "NOTE_BALLPOINT",
+   "size": 3,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1
+  },
+  {
+   "id": "ink_gel",
+   "cat": "INKING",
+   "base": "NOTE_GEL",
+   "size": 4,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1
+  },
+  {
+   "id": "ink_velocity",
+   "cat": "INKING",
+   "base": "INK_PEN",
+   "size": 7,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "pen": {
+     "velocity": -0.8,
+     "pressure": 0.4
+    }
+   }
+  },
+  {
+   "id": "ink_fineliner",
+   "cat": "INKING",
+   "base": "FINELINER",
+   "size": 2.5,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "pen": {
+     "pressure": 0.0
+    }
+   }
+  },
+  {
+   "id": "ink_torn",
+   "cat": "INKING",
+   "base": "INK_PEN",
+   "size": 8,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "grain": {
+     "textureId": "builtin:dots",
+     "scale": 0.6,
+     "strength": 1.0
+    }
+   }
+  },
+  {
+   "id": "ink_pixel",
+   "cat": "INKING",
+   "base": "HARD_ROUND",
+   "size": 4,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "spacing": 0.05,
+    "tip": {
+     "shape": "SQUARE",
+     "minSize": 1.0,
+     "maxSize": 1.0
+    },
+    "pen": {
+     "pressure": 0.0
+    }
+   }
+  },
+  {
+   "id": "cal_monoline",
+   "cat": "CALLIGRAPHY",
+   "base": "INK_PEN",
+   "size": 6,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "pen": {
+     "pressure": 0.0
+    }
+   }
+  },
+  {
+   "id": "cal_oval",
+   "cat": "CALLIGRAPHY",
+   "base": "CALLIGRAPHY",
+   "size": 10,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "aspect": 0.6,
+     "roundness": 0.7
+    },
+    "nibFollow": true
+   }
+  },
+  {
+   "id": "cal_shadow",
+   "cat": "CALLIGRAPHY",
+   "base": "CALLIGRAPHY",
+   "size": 10,
+   "opacity": 0.85,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "grain": {
+     "textureId": "builtin:hatch",
+     "scale": 0.6,
+     "strength": 0.4
+    }
+   }
+  },
+  {
+   "id": "cal_soft_taper",
+   "cat": "CALLIGRAPHY",
+   "base": "CALLIGRAPHY",
+   "size": 12,
+   "opacity": 0.95,
+   "flow": 0.9,
+   "strength": 0.9,
+   "params": {
+    "tip": {
+     "minSize": 0.1,
+     "maxSize": 1.0
+    },
+    "pen": {
+     "pressure": 0.9
+    }
+   }
+  },
+  {
+   "id": "cal_chalk",
+   "cat": "CALLIGRAPHY",
+   "base": "PASTEL",
+   "size": 12,
+   "opacity": 0.95,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "grain": {
+     "textureId": "builtin:charcoal",
+     "scale": 1.2,
+     "strength": 1.0
+    }
+   }
+  },
+  {
+   "id": "cal_raised",
+   "cat": "CALLIGRAPHY",
+   "base": "BRUSH_3D",
+   "size": 10,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tube": {
+     "relief": 0.4,
+     "gloss": 0.3,
+     "shadow": 0.15
+    }
+   }
+  },
+  {
+   "id": "cal_right_slant",
+   "cat": "CALLIGRAPHY",
+   "base": "CALLIGRAPHY",
+   "size": 10,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "angle": 45.0
+    }
+   }
+  },
+  {
+   "id": "mk_dry_ink",
+   "cat": "MARKERS",
+   "base": "MARKER",
+   "size": 14,
+   "opacity": 0.9,
+   "flow": 0.55,
+   "strength": 0.9,
+   "params": {
+    "grain": {
+     "textureId": "builtin:noise",
+     "scale": 1.0,
+     "strength": 0.7
+    }
+   }
+  },
+  {
+   "id": "mk_broad",
+   "cat": "MARKERS",
+   "base": "FLAT_BRUSH",
+   "size": 26,
+   "opacity": 0.85,
+   "flow": 1,
+   "strength": 1
+  },
+  {
+   "id": "mk_blazed",
+   "cat": "MARKERS",
+   "base": "MARKER",
+   "size": 16,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1
+  },
+  {
+   "id": "mk_glazed",
+   "cat": "MARKERS",
+   "base": "MARKER",
+   "size": 16,
+   "opacity": 0.45,
+   "flow": 0.8,
+   "strength": 0.8
+  },
+  {
+   "id": "mk_wet",
+   "cat": "MARKERS",
+   "base": "MARKER",
+   "size": 18,
+   "opacity": 0.7,
+   "flow": 0.7,
+   "strength": 0.8,
+   "params": {
+    "pen": {
+     "pressureOpacity": 0.6
+    }
+   }
+  },
+  {
+   "id": "mk_sketch",
+   "cat": "MARKERS",
+   "base": "MARKER",
+   "size": 10,
+   "opacity": 0.65,
+   "flow": 0.9,
+   "strength": 0.8
+  },
+  {
+   "id": "mk_round",
+   "cat": "MARKERS",
+   "base": "MARKER",
+   "size": 14,
+   "opacity": 0.9,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "pen": {
+     "pressure": 0.0
+    }
+   }
+  },
+  {
+   "id": "mk_brush",
+   "cat": "MARKERS",
+   "base": "INK_PEN",
+   "size": 14,
+   "opacity": 0.95,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "minSize": 0.15,
+     "maxSize": 1.0
+    },
+    "pen": {
+     "pressure": 1.0
+    }
+   }
+  },
+  {
+   "id": "mk_highlighter",
+   "cat": "MARKERS",
+   "base": "HIGHLIGHTER",
+   "size": 22,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1
+  },
+  {
+   "id": "pt_paint_stroke",
+   "cat": "PAINTING",
+   "base": "ACRYLIC",
+   "size": 26,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1
+  },
+  {
+   "id": "pt_thick_angular",
+   "cat": "PAINTING",
+   "base": "OIL_PAINT",
+   "size": 28,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "shape": "CHISEL",
+     "angle": 30.0,
+     "thickness": 1.0,
+     "paintAmount": 1.0
+    }
+   }
+  },
+  {
+   "id": "pt_clay_roller",
+   "cat": "PAINTING",
+   "base": "ACRYLIC",
+   "size": 30,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "shape": "SQUARE",
+     "thickness": 0.8
+    }
+   }
+  },
+  {
+   "id": "pt_dry_brush",
+   "cat": "PAINTING",
+   "base": "OIL_PAINT",
+   "size": 26,
+   "opacity": 0.9,
+   "flow": 0.8,
+   "strength": 0.9,
+   "params": {
+    "tip": {
+     "shape": "BRISTLE",
+     "paintAmount": 0.3
+    }
+   }
+  },
+  {
+   "id": "pt_dry_ink",
+   "cat": "PAINTING",
+   "base": "INK_PEN",
+   "size": 10,
+   "opacity": 0.95,
+   "flow": 0.5,
+   "strength": 0.9,
+   "params": {
+    "grain": {
+     "textureId": "builtin:noise",
+     "scale": 1.4,
+     "strength": 0.9
+    }
+   }
+  },
+  {
+   "id": "pt_filbert",
+   "cat": "PAINTING",
+   "base": "OIL_PAINT",
+   "size": 24,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "shape": "ROUND",
+     "aspect": 0.7
+    }
+   }
+  },
+  {
+   "id": "pt_flat_oil",
+   "cat": "PAINTING",
+   "base": "OIL_PAINT",
+   "size": 26,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "shape": "FLAT"
+    }
+   }
+  },
+  {
+   "id": "pt_fine_blender",
+   "cat": "PAINTING",
+   "base": "OIL_PAINT",
+   "size": 20,
+   "opacity": 0.6,
+   "flow": 0.8,
+   "strength": 0.6,
+   "params": {
+    "tip": {
+     "colorAmount": 0.1,
+     "blend": 0.9,
+     "wetness": 0.8
+    }
+   }
+  },
+  {
+   "id": "pt_indian_ink",
+   "cat": "PAINTING",
+   "base": "CALLIGRAPHY",
+   "size": 12,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "minSize": 0.2,
+     "maxSize": 1.0
+    },
+    "pen": {
+     "pressure": 0.8
+    }
+   }
+  },
+  {
+   "id": "pt_old_oil",
+   "cat": "PAINTING",
+   "base": "OIL_PAINT",
+   "size": 24,
+   "opacity": 0.95,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "grain": {
+     "textureId": "builtin:canvas",
+     "scale": 1.2,
+     "strength": 0.8
+    }
+   }
+  },
+  {
+   "id": "pt_old_varnish",
+   "cat": "PAINTING",
+   "base": "OIL_PAINT",
+   "size": 28,
+   "opacity": 0.5,
+   "flow": 0.8,
+   "strength": 0.8,
+   "params": {
+    "tip": {
+     "wetness": 0.8,
+     "blend": 0.5
+    }
+   }
+  },
+  {
+   "id": "pt_glazed_acrylic",
+   "cat": "PAINTING",
+   "base": "ACRYLIC",
+   "size": 26,
+   "opacity": 0.45,
+   "flow": 0.9,
+   "strength": 0.8
+  },
+  {
+   "id": "pt_loaded_knife",
+   "cat": "PAINTING",
+   "base": "OIL_PAINT",
+   "size": 30,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "shape": "SQUARE",
+     "paintAmount": 1.0,
+     "thickness": 1.0
+    }
+   }
+  },
+  {
+   "id": "pt_paint_roller",
+   "cat": "PAINTING",
+   "base": "ACRYLIC",
+   "size": 42,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "shape": "SQUARE"
+    }
+   }
+  },
+  {
+   "id": "pt_palette_knife",
+   "cat": "PAINTING",
+   "base": "OIL_PAINT",
+   "size": 30,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "shape": "CHISEL",
+     "angle": 0.0,
+     "thickness": 0.9
+    }
+   }
+  },
+  {
+   "id": "pt_thick_oil",
+   "cat": "PAINTING",
+   "base": "OIL_PAINT",
+   "size": 28,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "thickness": 1.0,
+     "paintAmount": 1.0
+    }
+   }
+  },
+  {
+   "id": "pt_thick_rake",
+   "cat": "PAINTING",
+   "base": "OIL_PAINT",
+   "size": 28,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "tip": {
+     "shape": "BRISTLE",
+     "density": 0.5
+    }
+   }
+  },
+  {
+   "id": "pt_thin_hairs",
+   "cat": "PAINTING",
+   "base": "OIL_PAINT",
+   "size": 12,
+   "opacity": 0.9,
+   "flow": 1,
+   "strength": 0.9,
+   "params": {
+    "tip": {
+     "shape": "BRISTLE",
+     "density": 0.3
+    }
+   }
+  },
+  {
+   "id": "pt_velocity_splatter",
+   "cat": "PAINTING",
+   "base": "TEXTURE_SPLATTER",
+   "size": 24,
+   "opacity": 1,
+   "flow": 1,
+   "strength": 1,
+   "params": {
+    "pen": {
+     "velocity": 0.8
+    }
+   }
+  }
+ ]
+}

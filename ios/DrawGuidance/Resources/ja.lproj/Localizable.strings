@@ -1,0 +1,17 @@
+/* v58 iOS'a özgü metinler (abonelik, giriş, ayarlar). Android'den gelen metinler Android.strings'te. */
+"ios.sub.manage" = "App Storeでサブスクリプションを管理";
+"ios.sub.restore" = "購入を復元";
+"ios.sub.store_unavailable" = "App Storeに接続できませんでした。";
+"ios.signin.not_configured" = "このビルドではサインインが設定されていません（GoogleService-Info.plistがありません）。";
+"ios.privacy.options" = "プライバシーオプション";
+"ios.version" = "バージョン";
+"ios.sub.manage_play" = "Google Playでサブスクリプションを管理";
+"ios.sub.from_play" = "このサブスクリプションはAndroidのGoogle Playで購入されました。解約や支払い方法の変更はGoogle Playで行ってください。";
+"ios.sub.linked" = "Premiumがアカウントにリンクされ、Androidでも使えます。";
+"ios.sub.other_account" = "このApp Storeサブスクリプションは別のアカウントにリンクされています。そのアカウントでサインインしてください。";
+"ios.sub.cross_platform" = "サインインすると、同じアカウントでAndroidでもPremiumを使えます。Androidで購入したPremiumもここで使えます。";
+"ios.sub.legal" = "Premiumは自動更新される月額サブスクリプションです。お支払いはApple Accountに請求され、期間終了の24時間前までに解約しない限り自動的に更新されます。管理や解約はApp Storeのアカウント設定から行えます。";
+"ios.sub.terms" = "利用規約（EULA）";
+"ios.sub.privacy" = "プライバシーポリシー";
+"ios.inbox.update_text" = "App Storeでアップデートして新機能をご覧ください。";
+"ios.inbox.update_required_text" = "このバージョンはサポートされなくなりました。続けるには App Store でアップデートしてください。";

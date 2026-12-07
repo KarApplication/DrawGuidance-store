@@ -1,0 +1,156 @@
+name: DrawGuidance
+options:
+  bundleIdPrefix: com.karapp
+  deploymentTarget:
+    # v55 geniş cihaz desteği: iOS 16 (iPhone 8 / X, iPad 5. nesil). iOS 15 planı: claude/v55-plan-cihaz-destegi.md C2
+    iOS: "16.0"
+  developmentLanguage: tr
+packages:
+  TalsecRuntime:
+    url: https://github.com/talsec/Free-RASP-iOS
+    exactVersion: 8.1.0
+  # v59 C12 GoogleMobileAds 13 (mediation adaptörleri 13.3+ ister; Xcode 16+). UMP 2.7 (GMA 13 1.1–4 aralığını kabul eder)
+  GoogleMobileAds:
+    url: https://github.com/googleads/swift-package-manager-google-mobile-ads
+    exactVersion: 13.13.0
+  GoogleUMP:
+    url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform
+    exactVersion: 2.7.0
+  # v59 C12 AdMob mediation adaptörleri (Families sertifikalı ağlar: Unity Ads, Liftoff Monetize, ironSource). Google'ın
+  # adaptör depolarındaki etiketler anlamsal sürüm değil (4.22.000): sürüm commit kimliğiyle sabitlenir.
+  # Unity 4.22.0.0, Liftoff 7.8.0.0, ironSource 9.8.0.0
+  MediationUnity:
+    url: https://github.com/googleads/googleads-mobile-ios-mediation-unity
+    revision: 870b76df71e0571c325cb1145bf0456798fd506a
+  MediationLiftoff:
+    url: https://github.com/googleads/googleads-mobile-ios-mediation-liftoffmonetize
+    revision: 1419a7037b2d18b0b49901edf19b08bdc9297bbf
+  MediationIronSource:
+    url: https://github.com/googleads/googleads-mobile-ios-mediation-ironsource
+    revision: 8d31028288d3d8d05cc861a42e7fc104620d943b
+  # v59 Meta Audience Network 6.22.1.0 (Ahmet'in isteği; Families sertifikalı değil, karışık kitle ayarıyla)
+  MediationMeta:
+    url: https://github.com/googleads/googleads-mobile-ios-mediation-meta
+    revision: 1b27e078d5bbce9ee28ab102af6a113b2e95942d
+  # Google ve Apple ile giriş (Firebase Authentication; Android ile aynı Firebase projesi)
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    exactVersion: 11.15.0
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    exactVersion: 8.0.0
+settings:
+  base:
+    MARKETING_VERSION: "1.16.3"
+    CURRENT_PROJECT_VERSION: "62"
+    SWIFT_VERSION: "5.0"
+    # Apple Developer takım kimliği (gizli değil; imzalama ve freeRASP imza denetimi için)
+    DEVELOPMENT_TEAM: "G3LKL7QH6D"
+    # Google girişinin geri dönüş adresi: GoogleService-Info.plist'teki REVERSED_CLIENT_ID
+    # (com.googleusercontent.apps.…). CI bunu plist'ten okuyup verir; boşsa Google düğmesi kapalı kalır.
+    DG_GOOGLE_URL_SCHEME: ""
+    # AdMob: hata ayıklamada Google'ın deneme kimlikleri; gerçek kimlikler yalnız Release'te (aşağıda)
+    DG_ADMOB_APP_ID: "ca-app-pub-3940256099942544~1458002511"
+    DG_ADMOB_INTERSTITIAL: "ca-app-pub-3940256099942544/4411468910"
+    DG_ADMOB_REWARDED: "ca-app-pub-3940256099942544/1712485313"
+targets:
+  DrawGuidance:
+    type: application
+    platform: iOS
+    sources:
+      - path: DrawGuidance
+      # Çizgi roman hazır resimleri (Android ile ortak; klasör yapısı korunur: comic/chars/...)
+      - path: ../android/app/src/main/assets/comic
+        type: folder
+        buildPhase: resources
+      # v46 hazır tuval şablonları (Android ile ortak: templates/catalog.json, templates/<id>/...)
+      - path: ../android/app/src/main/assets/templates
+        type: folder
+        buildPhase: resources
+      # Kullanım şartları ve KVKK metni (hesap açılırken onaylanır; Android ile ortak)
+      - path: ../android/app/src/main/assets/legal
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: TalsecRuntime
+      - package: GoogleMobileAds
+      - package: GoogleUMP
+        product: GoogleUserMessagingPlatform
+      - package: MediationUnity
+        product: UnityAdapterTarget
+      - package: MediationLiftoff
+        product: LiftoffMonetizeAdapterTarget
+      - package: MediationIronSource
+        product: IronSourceAdapterTarget
+      - package: MediationMeta
+        product: MetaAdapterTarget
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseCore
+      - package: GoogleSignIn
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.karapp.drawguidance
+        PRODUCT_NAME: DrawGuidance
+        INFOPLIST_FILE: DrawGuidance/Resources/Info.plist
+        # Apple ile giriş yetkisi (App ID'de "Sign in with Apple" açık olmalı)
+        CODE_SIGN_ENTITLEMENTS: DrawGuidance/Resources/DrawGuidance.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_TESTABILITY: YES
+        # freeRASP: kapatma politikası yalnız App Store imzalı derlemede açılır (bkz. RaspGuard)
+        DG_RASP_ENFORCE: "NO"
+      configs:
+        Release:
+          # v51 gerçek AdMob kimlikleri (iOS uygulaması, geçiş ve ödüllü reklam birimleri)
+          DG_ADMOB_APP_ID: "ca-app-pub-4962587185426397~5716509800"
+          DG_ADMOB_INTERSTITIAL: "ca-app-pub-4962587185426397/8360799106"
+          DG_ADMOB_REWARDED: "ca-app-pub-4962587185426397/2072778264"
+          # iOS'ta R8 karşılığı: sembolleri sil, ölü kodu at, dSYM ayrı dursun
+          STRIP_INSTALLED_PRODUCT: YES
+          DEPLOYMENT_POSTPROCESSING: YES
+          STRIP_STYLE: all
+          STRIP_SWIFT_SYMBOLS: YES
+          DEAD_CODE_STRIPPING: YES
+          COPY_PHASE_STRIP: YES
+          DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+          SWIFT_OPTIMIZATION_LEVEL: -O
+          ENABLE_TESTABILITY: NO
+  DrawGuidanceTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: DrawGuidanceTests
+        excludes: ["Fixtures", "Fixtures/**"]
+      - path: DrawGuidanceTests/Fixtures
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: DrawGuidance
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  DrawGuidanceUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [DrawGuidanceUITests]
+    dependencies:
+      - target: DrawGuidance
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: DrawGuidance
+schemes:
+  DrawGuidance:
+    build:
+      targets:
+        DrawGuidance: all
+        DrawGuidanceTests: [test]
+        DrawGuidanceUITests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: DrawGuidance/Resources/DrawGuidance.storekit
+    test:
+      config: Debug
+      targets: [DrawGuidanceTests, DrawGuidanceUITests]

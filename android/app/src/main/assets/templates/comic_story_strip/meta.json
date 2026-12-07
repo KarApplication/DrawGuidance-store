@@ -1,0 +1,60 @@
+{
+    "width": 1200,
+    "height": 1800,
+    "assets": [
+        {
+            "id": "4b3a3a15-a940-4b56-814c-e4a74fd4401a",
+            "file": "img_1.webp",
+            "w": 518,
+            "h": 810
+        },
+        {
+            "id": "464677a8-31bd-4eaf-a27d-34dba07b1185",
+            "file": "img_2.webp",
+            "w": 518,
+            "h": 810
+        },
+        {
+            "id": "96807a8c-ac77-4a79-93d6-ac41522fabb7",
+            "file": "img_3.webp",
+            "w": 518,
+            "h": 810
+        },
+        {
+            "id": "8e41381d-2ca6-4f36-bee6-9ffabeb48402",
+            "file": "img_4.webp",
+            "w": 141,
+            "h": 448
+        },
+        {
+            "id": "6cfc4b5e-c4b7-4db0-aacd-603a73fdc5e1",
+            "file": "img_5.webp",
+            "w": 169,
+            "h": 448
+        },
+        {
+            "id": "94584814-be9e-42ac-a7c9-e17b45847ec0",
+            "file": "img_6.webp",
+            "w": 159,
+            "h": 168
+        },
+        {
+            "id": "1b940b6d-8531-4cdc-adf8-41aa6827d62c",
+            "file": "img_7.webp",
+            "w": 173,
+            "h": 170
+        },
+        {
+            "id": "634102b3-6895-414c-a1f0-189f23a2c8a7",
+            "file": "img_8.webp",
+            "w": 178,
+            "h": 168
+        },
+        {
+            "id": "dd273868-f5a4-4128-bd44-c5730ef9e7d9",
+            "file": "img_9.webp",
+            "w": 157,
+            "h": 176
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+/* v58 iOS'a özgü metinler (abonelik, giriş, ayarlar). Android'den gelen metinler Android.strings'te. */
+"ios.sub.manage" = "在 App Store 中管理订阅";
+"ios.sub.restore" = "恢复购买";
+"ios.sub.store_unavailable" = "无法连接 App Store。";
+"ios.signin.not_configured" = "此版本未配置登录（缺少 GoogleService-Info.plist）。";
+"ios.privacy.options" = "隐私选项";
+"ios.version" = "版本";
+"ios.sub.manage_play" = "在 Google Play 中管理订阅";
+"ios.sub.from_play" = "此订阅是在 Android 上通过 Google Play 购买的；请在那里取消或更改付款方式。";
+"ios.sub.linked" = "Premium 已关联到你的账户，在 Android 上也可使用。";
+"ios.sub.other_account" = "此 App Store 订阅已关联到另一个账户。请使用该账户登录。";
+"ios.sub.cross_platform" = "登录后可用同一账户在 Android 上使用 Premium；在 Android 上购买的 Premium 在这里也可使用。";
+"ios.sub.legal" = "Premium 是按月自动续订的订阅。费用将从你的 Apple 账户扣除；除非在当前周期结束前至少 24 小时取消，否则订阅会自动续订。你可以在 App Store 账户设置中管理或取消订阅。";
+"ios.sub.terms" = "使用条款（EULA）";
+"ios.sub.privacy" = "隐私政策";
+"ios.inbox.update_text" = "请在 App Store 中更新以查看新功能。";
+"ios.inbox.update_required_text" = "此版本已不再受支持。请在 App Store 中更新后继续使用。";

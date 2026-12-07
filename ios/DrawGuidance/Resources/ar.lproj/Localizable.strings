@@ -1,0 +1,17 @@
+/* v58 iOS'a özgü metinler (abonelik, giriş, ayarlar). Android'den gelen metinler Android.strings'te. */
+"ios.sub.manage" = "إدارة الاشتراك في App Store";
+"ios.sub.restore" = "استعادة المشتريات";
+"ios.sub.store_unavailable" = "تعذّر الوصول إلى App Store.";
+"ios.signin.not_configured" = "تسجيل الدخول غير مُعدّ في هذا الإصدار (ملف GoogleService-Info.plist مفقود).";
+"ios.privacy.options" = "خيارات الخصوصية";
+"ios.version" = "الإصدار";
+"ios.sub.manage_play" = "إدارة الاشتراك في Google Play";
+"ios.sub.from_play" = "تم شراء هذا الاشتراك على Android عبر Google Play؛ ألغِه أو غيّر طريقة الدفع هناك.";
+"ios.sub.linked" = "تم ربط Premium بحسابك ويعمل أيضًا على Android.";
+"ios.sub.other_account" = "اشتراك App Store هذا مرتبط بحساب آخر. سجّل الدخول بذلك الحساب.";
+"ios.sub.cross_platform" = "سجّل الدخول لاستخدام Premium على Android بالحساب نفسه؛ كما يعمل هنا Premium الذي اشتريته على Android.";
+"ios.sub.legal" = "Premium اشتراك شهري يتجدد تلقائيًا. يُخصم المبلغ من حساب Apple الخاص بك، ويتجدد الاشتراك تلقائيًا ما لم يُلغَ قبل 24 ساعة على الأقل من نهاية الفترة. يمكنك إدارته أو إلغاؤه من إعدادات حسابك في App Store.";
+"ios.sub.terms" = "شروط الاستخدام (EULA)";
+"ios.sub.privacy" = "سياسة الخصوصية";
+"ios.inbox.update_text" = "حدّث التطبيق من App Store لرؤية الجديد.";
+"ios.inbox.update_required_text" = "هذا الإصدار لم يعد مدعومًا. حدّث التطبيق من App Store للمتابعة.";

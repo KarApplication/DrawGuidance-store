@@ -1,0 +1,17 @@
+/* v58 iOS'a özgü metinler (abonelik, giriş, ayarlar). Android'den gelen metinler Android.strings'te. */
+"ios.sub.manage" = "Управлять подпиской в App Store";
+"ios.sub.restore" = "Восстановить покупки";
+"ios.sub.store_unavailable" = "Не удалось подключиться к App Store.";
+"ios.signin.not_configured" = "Вход не настроен в этой сборке (нет файла GoogleService-Info.plist).";
+"ios.privacy.options" = "Настройки конфиденциальности";
+"ios.version" = "Версия";
+"ios.sub.manage_play" = "Управлять подпиской в Google Play";
+"ios.sub.from_play" = "Эта подписка куплена на Android через Google Play; отменить её или изменить способ оплаты можно там.";
+"ios.sub.linked" = "Premium привязан к вашему аккаунту и работает также на Android.";
+"ios.sub.other_account" = "Эта подписка App Store привязана к другому аккаунту. Войдите в этот аккаунт.";
+"ios.sub.cross_platform" = "Войдите, чтобы пользоваться Premium на Android с тем же аккаунтом; Premium, купленный на Android, тоже работает здесь.";
+"ios.sub.legal" = "Premium — ежемесячная автоматически продлеваемая подписка. Оплата списывается с вашего аккаунта Apple; подписка продлевается автоматически, если её не отменить как минимум за 24 часа до конца периода. Управлять подпиской и отменить её можно в настройках аккаунта App Store.";
+"ios.sub.terms" = "Условия использования (EULA)";
+"ios.sub.privacy" = "Политика конфиденциальности";
+"ios.inbox.update_text" = "Обновите приложение в App Store, чтобы увидеть новое.";
+"ios.inbox.update_required_text" = "Эта версия больше не поддерживается. Чтобы продолжить, обновите приложение в App Store.";

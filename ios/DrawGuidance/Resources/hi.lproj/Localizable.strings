@@ -1,0 +1,17 @@
+/* v58 iOS'a özgü metinler (abonelik, giriş, ayarlar). Android'den gelen metinler Android.strings'te. */
+"ios.sub.manage" = "App Store में सदस्यता प्रबंधित करें";
+"ios.sub.restore" = "खरीदारी पुनर्स्थापित करें";
+"ios.sub.store_unavailable" = "App Store से कनेक्ट नहीं हो सका।";
+"ios.signin.not_configured" = "इस बिल्ड में साइन-इन कॉन्फ़िगर नहीं है (GoogleService-Info.plist मौजूद नहीं है)।";
+"ios.privacy.options" = "गोपनीयता विकल्प";
+"ios.version" = "संस्करण";
+"ios.sub.manage_play" = "Google Play में सदस्यता प्रबंधित करें";
+"ios.sub.from_play" = "यह सदस्यता Android पर Google Play से खरीदी गई थी; इसे रद्द करने या भुगतान का तरीका बदलने के लिए वहीं जाएँ।";
+"ios.sub.linked" = "Premium आपके खाते से जुड़ गया है और Android पर भी काम करता है।";
+"ios.sub.other_account" = "यह App Store सदस्यता किसी दूसरे खाते से जुड़ी है। उस खाते से साइन इन करें।";
+"ios.sub.cross_platform" = "उसी खाते से Android पर Premium इस्तेमाल करने के लिए साइन इन करें; Android पर खरीदा गया Premium यहाँ भी काम करता है।";
+"ios.sub.legal" = "Premium हर महीने अपने-आप नवीनीकृत होने वाली सदस्यता है। भुगतान आपके Apple खाते से लिया जाता है, और अवधि समाप्त होने से कम से कम 24 घंटे पहले रद्द न करने पर सदस्यता अपने-आप नवीनीकृत हो जाती है। आप इसे App Store खाता सेटिंग में प्रबंधित या रद्द कर सकते हैं।";
+"ios.sub.terms" = "उपयोग की शर्तें (EULA)";
+"ios.sub.privacy" = "गोपनीयता नीति";
+"ios.inbox.update_text" = "नया क्या है देखने के लिए App Store से अपडेट करें।";
+"ios.inbox.update_required_text" = "यह संस्करण अब समर्थित नहीं है। जारी रखने के लिए App Store से अपडेट करें।";

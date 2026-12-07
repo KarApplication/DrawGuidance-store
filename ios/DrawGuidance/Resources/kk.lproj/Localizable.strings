@@ -1,0 +1,17 @@
+/* v58 iOS'a özgü metinler (abonelik, giriş, ayarlar). Android'den gelen metinler Android.strings'te. */
+"ios.sub.manage" = "Жазылымды App Store-да басқару";
+"ios.sub.restore" = "Сатып алуларды қалпына келтіру";
+"ios.sub.store_unavailable" = "App Store-ға қосылу мүмкін болмады.";
+"ios.signin.not_configured" = "Бұл нұсқада кіру бапталмаған (GoogleService-Info.plist жоқ).";
+"ios.privacy.options" = "Құпиялық параметрлері";
+"ios.version" = "Нұсқа";
+"ios.sub.manage_play" = "Жазылымды Google Play-де басқару";
+"ios.sub.from_play" = "Бұл жазылым Android-те Google Play арқылы сатып алынған; оны тоқтату немесе төлем тәсілін өзгерту үшін сонда өтіңіз.";
+"ios.sub.linked" = "Premium аккаунтыңызға байланыстырылды және Android-те де жұмыс істейді.";
+"ios.sub.other_account" = "Бұл App Store жазылымы басқа аккаунтқа байланыстырылған. Сол аккаунтпен кіріңіз.";
+"ios.sub.cross_platform" = "Premium-ды Android-те сол аккаунтпен пайдалану үшін кіріңіз; Android-те сатып алынған Premium мұнда да жұмыс істейді.";
+"ios.sub.legal" = "Premium — ай сайын автоматты түрде жаңартылатын жазылым. Төлем Apple аккаунтыңыздан алынады; кезең аяқталғанға дейін кемінде 24 сағат бұрын тоқтатылмаса, жазылым автоматты түрде жаңартылады. Оны App Store аккаунт параметрлерінде басқаруға немесе тоқтатуға болады.";
+"ios.sub.terms" = "Пайдалану шарттары (EULA)";
+"ios.sub.privacy" = "Құпиялық саясаты";
+"ios.inbox.update_text" = "Жаңалықтарды көру үшін App Store арқылы жаңартыңыз.";
+"ios.inbox.update_required_text" = "Бұл нұсқа енді қолдау көрсетілмейді. Жалғастыру үшін App Store арқылы жаңартыңыз.";
