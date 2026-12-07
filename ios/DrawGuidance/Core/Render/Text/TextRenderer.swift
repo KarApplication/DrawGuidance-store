@@ -248,7 +248,10 @@ enum TextRenderer {
         CTFrameGetLineOrigins(l.frame, CFRange(location: 0, length: 0), &origins)
         let frameBox = CTFrameGetPath(l.frame).boundingBox
         for (i, line) in lines.enumerated() {
-            c.textPosition = CGPoint(x: frameBox.minX + origins[i].x, y: frameBox.minY + origins[i].y)
+            // Satır başlangıcı konumlara eklenir; metin konumu (metin matrisinin ötelemesi) sıfır kalmalı,
+            // yoksa satır kayması iki kez uygulanır (çok satırlı yazı yukarı/sağa kayar, satır arası iki katına çıkar).
+            let lineOrigin = CGPoint(x: frameBox.minX + origins[i].x, y: frameBox.minY + origins[i].y)
+            c.textPosition = .zero
             for run in CTLineGetGlyphRuns(line) as! [CTRun] {
                 let n = CTRunGetGlyphCount(run)
                 if n == 0 { continue }
@@ -258,7 +261,7 @@ enum TextRenderer {
                 var pos = [CGPoint](repeating: .zero, count: n)
                 CTRunGetGlyphs(run, CFRange(location: 0, length: 0), &glyphs)
                 CTRunGetPositions(run, CFRange(location: 0, length: 0), &pos)
-                let base = c.textPosition
+                let base = lineOrigin
                 let shifted = pos.map { CGPoint(x: $0.x + base.x, y: $0.y + base.y) }
                 CTFontDrawGlyphs(font, glyphs, shifted, n, c)
                 if attrs[NSAttributedString.Key.underlineStyle.rawValue] != nil, mode != .stroke {

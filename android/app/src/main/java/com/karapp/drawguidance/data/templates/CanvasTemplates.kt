@@ -167,15 +167,21 @@ object CanvasTemplates {
 
     /**
      * v50 yazı elemanının içeriği etkin dile çevrilir; çeviri farklıysa yazının kutusu aynı sol üst köşede yeniden
-     * ölçülür (döndürülmüş yazılar ve balonlar yalnız içerikle güncellenir).
+     * ölçülür (balonlar aynı köşe ve yönde yeniden ölçülür; döndürülmüş düz yazılar yalnız içerikle güncellenir).
      */
     private fun translate(s: Stroke): Stroke {
         val spec = s.text ?: return s
         val tr = com.karapp.drawguidance.i18n.I18n.tr(spec.content)
         if (tr == spec.content) return s
         val next = spec.copy(content = tr)
-        if (spec.box?.balloon != null || s.points.size != 4) return s.copy(text = next)
+        if (s.points.size != 4) return s.copy(text = next)
         val q = ContentCodec::quantize
+        // Balon: çeviri daha uzun ya da kısa olabilir; kutu aynı köşe ve yönde yeni yazıya göre yeniden ölçülür
+        if (spec.box?.balloon != null) {
+            val fitted = runCatching { com.karapp.drawguidance.ui.drawing.TextRenderer.refit(s, next, s.sizePx) }.getOrNull()
+                ?: return s.copy(text = next)
+            return s.copy(text = next, points = fitted.map { com.karapp.drawguidance.data.model.StrokePoint(q(it.x), q(it.y)) })
+        }
         val left = s.points.minOf { it.x }
         val top = s.points.minOf { it.y }
         val axisAligned = s.points.all { p -> p.x == left || p.x == s.points.maxOf { it.x } } && s.points.all { p -> p.y == top || p.y == s.points.maxOf { it.y } }
