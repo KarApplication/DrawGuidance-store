@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v59 (1.16.0) son teslim: 3B Çizim fırça kategorileri -->
+<resources>
+    <string name="v59b_sk_cat_pencil">연필</string>
+    <string name="v59b_sk_cat_ink">잉크</string>
+    <string name="v59b_sk_cat_paint">물감</string>
+    <string name="v59b_sk_cat_dry">건식 재료</string>
+    <string name="v59b_sk_cat_effect">효과</string>
+    <string name="v59b_sk_cat_personal">개인</string>
+    <string name="v59b_sk_video_saving">저장 중… %1$d%%</string>
+    <string name="v59b_sk_video_stop">중지</string>
+    <string name="v59b_sk_video_saved_at">저장됨: %1$s (저장됨 탭에도)</string>
+    <string name="v59b_brush_new">새 브러시</string>
+    <string name="v59b_brush_save_as">새 브러시로 저장</string>
+    <string name="v59b_brush_pick_image">이미지 선택</string>
+    <string name="v59b_brush_saved">브러시 라이브러리에 추가됨</string>
+    <string name="v59b_verify_prompt_title">이메일을 인증하세요</string>
+    <string name="v59b_verify_prompt_text">%1$s 주소가 아직 인증되지 않았습니다. 계정 설정에서 인증 메일을 보내고 링크를 누르세요. 구독과 계정 복구에 필요합니다.</string>
+    <string name="v59b_verify_prompt_open">계정 설정으로 이동</string>
+    <string name="v59b_verify_prompt_later">나중에</string>
+    <string name="v59b_sk_video_photos">사진에도 추가</string>
+</resources>

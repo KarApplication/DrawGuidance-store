@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v54: tools/i18n-v53/strings_v54.py ile üretildi; elle değiştirmeyin -->
+<resources>
+    <string name="v53_sg_airplane">हवाई जहाज़</string>
+    <string name="v53_sg_backpack">बस्ता</string>
+    <string name="v53_sg_bicycle">साइकिल</string>
+    <string name="v53_sg_bird_fly">पक्षी (उड़ता)</string>
+    <string name="v53_sg_box_1p">डिब्बा (एक-बिंदु)</string>
+    <string name="v53_sg_butterfly">तितली</string>
+    <string name="v53_sg_camera">कैमरा</string>
+    <string name="v53_sg_cat_walk">बिल्ली (चलती)</string>
+    <string name="v53_sg_clock">घड़ी</string>
+    <string name="v53_sg_cow">गाय</string>
+    <string name="v53_sg_cylinder_lying">लेटा बेलन</string>
+    <string name="v53_sg_dog_sit">कुत्ता (बैठा)</string>
+    <string name="v53_sg_dragon">ड्रैगन</string>
+    <string name="v53_sg_elephant">हाथी</string>
+    <string name="v53_sg_face_3q">चेहरा (तीन-चौथाई)</string>
+    <string name="v53_sg_guitar">गिटार</string>
+    <string name="v53_sg_hand_open">खुला हाथ</string>
+    <string name="v53_sg_headphones">हेडफ़ोन</string>
+    <string name="v53_sg_house_2p">घर (दो-बिंदु)</string>
+    <string name="v53_sg_human_3q">मनुष्य (तीन-चौथाई)</string>
+    <string name="v53_sg_human_run">मनुष्य (दौड़ता)</string>
+    <string name="v53_sg_human_sit">मनुष्य (बैठा)</string>
+    <string name="v53_sg_laptop">लैपटॉप</string>
+    <string name="v53_sg_rabbit">खरगोश</string>
+    <string name="v53_sg_rose">गुलाब</string>
+    <string name="v53_sg_ship">जहाज़</string>
+    <string name="v53_sg_sofa">सोफ़ा</string>
+    <string name="v53_sg_street_1p">सड़क (एक-बिंदु)</string>
+    <string name="v53_sg_teapot">केतली</string>
+    <string name="v53_sg_tower">मीनार</string>
+    <string name="v53_sg_umbrella">छाता</string>
+    <string name="v53_sg_wine_glass">डंडी वाला गिलास</string>
+    <string name="v54_image_err_dimensions" formatted="true">रिज़ॉल्यूशन बहुत अधिक है (%1$d×%2$d)। हर भुजा अधिकतम 8192 px हो सकती है, कुल अधिकतम 64 MP।</string>
+    <string name="v54_image_err_suspicious">यह फ़ाइल सुरक्षित चित्र नहीं है: इसमें कोड या कोई दूसरी फ़ाइल है। इसे नहीं जोड़ा गया।</string>
+    <string name="v54_image_err_too_large" formatted="true">फ़ाइल बहुत बड़ी है: %1$s। अधिकतम 10 MB है।</string>
+    <string name="v54_image_warn_near_limit" formatted="true">फ़ाइल 10 MB सीमा के करीब है (%1$s)।</string>
+    <string name="v54_share_pair_connect">कनेक्ट करें</string>
+    <string name="v54_share_pair_enter" formatted="true">%1$s पर दिखाया गया 6 अंकों का पेयरिंग कोड दर्ज करें।</string>
+    <string name="v54_share_pair_old">दूसरे डिवाइस का ऐप पुराना है; एन्क्रिप्टेड साझा के लिए उसे अपडेट करें।</string>
+    <string name="v54_share_pair_renew">पेयरिंग नवीनीकृत करनी होगी; फिर से कनेक्ट करें और कोड दर्ज करें।</string>
+    <string name="v54_share_pair_show" formatted="true">%1$s कनेक्ट करना चाहता है। उस डिवाइस पर यह कोड दर्ज करें:</string>
+    <string name="v54_share_pair_show_note">कोड केवल इस कनेक्शन के लिए है; स्थानांतरण एन्क्रिप्टेड है।</string>
+    <string name="v54_share_pair_title">पेयरिंग कोड</string>
+    <string name="v54_share_pair_wrong">गलत पेयरिंग कोड; फिर प्रयास करें।</string>
+    <string name="v54_template_choose_canvas">कैनवस पर चुनें</string>
+    <string name="v54_template_choose_message">टेम्पलेट के लिए कुछ भी चुना नहीं गया। ड्रॉइंग सहायकों या आकृतियों में से एक चुनें, या कैनवस पर किसी आकृति पर टैप करें।</string>
+    <string name="v54_template_choose_shapes">आकृतियाँ</string>
+    <string name="v54_template_helper_hint">आपके चुने सहायक की रेखाएँ आकृति टेम्पलेट बन जाती हैं; ऊपर से बनाने के लिए उनके पास बनाएँ।</string>
+</resources>

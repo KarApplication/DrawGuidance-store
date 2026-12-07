@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v51 işlev eğitim grupları, yeni alıştırma türleri, puan parçaları ve ödüllü reklam -->
+<resources>
+    <string name="tut51_draw">ड्रॉइंग टूल और सहेजना</string>
+    <string name="tut51_draw_text">ब्रश, भराव, रबर, पेन, पूर्ववत, परतें, पृष्ठभूमि और सहेजना।</string>
+    <string name="tut51_edit">जोड़ना, चुनना और संपादन</string>
+    <string name="tut51_edit_text">आकृतियाँ और टेक्स्ट जोड़ें; चुनें, खिसकाएँ, आकार बदलें, कॉपी और संपादित करें; मोड मेनू।</string>
+    <string name="tut51_guides">रूलर और आकृति स्टेंसिल</string>
+    <string name="tut51_guides_text">रूलर घुमाएँ और आकार बदलें, प्रकार, इकाई और पैमाना चुनें, उसके किनारे पर और स्टेंसिल से बनाएँ।</string>
+    <string name="tut51_notes_write">टेक्स्ट, पेन और पृष्ठ</string>
+    <string name="tut51_notes_write_text">शीर्षक, नोट पेन, हाइलाइटर, पृष्ठ स्क्रबर, पृष्ठ सेटिंग्स और PDF।</string>
+    <string name="tut51_notes_add">सूत्र, आरेख और आकृतियाँ</string>
+    <string name="tut51_notes_add_text">जोड़ें मेनू, सूत्र, आरेख, तीर और आकृतियाँ, पैनल, सूत्र-आधारित और तत्व आकृतियाँ।</string>
+    <string name="tut51_select_guides">चुनना, खिसकाना और रूलर</string>
+    <string name="tut51_select_guides_text">मोड मेनू, गुण, खिसकाएँ और फैलाएँ, खिसकाने के लिए दबाए रखें और रूलर से बनाना।</string>
+    <string name="tut51_comic_pages">पैनल, टेम्पलेट और पृष्ठ</string>
+    <string name="tut51_comic_pages_text">पैनल टेम्पलेट, इंक पेन, गति रेखाएँ, कवर, पृष्ठ संख्याएँ, PDF और CBZ।</string>
+    <string name="tut51_comic_cast">पात्र, स्थान, गुब्बारे और प्रभाव</string>
+    <string name="tut51_comic_cast_text">तैयार पात्र, स्थान पृष्ठभूमि, संवाद गुब्बारे, कैप्शन बॉक्स और ध्वनि प्रभाव।</string>
+    <string name="tut51_simple_draw">ड्रॉइंग और रंगना</string>
+    <string name="tut51_simple_draw_text">ब्रश, आकृतियाँ, रंग और गुण; ऊपरी मेनू के दो भाग।</string>
+    <string name="tut51_simple_edit">चुनना, टेक्स्ट और पृष्ठभूमि</string>
+    <string name="tut51_simple_edit_text">तीन मेनू, चुनें और खिसकाएँ, आयत चयन, टेक्स्ट बॉक्स, आईड्रॉपर, पृष्ठभूमि और सहेजना।</string>
+    <string name="tut51_simple_guides">रूलर, स्टेंसिल और चित्र से ड्रॉइंग</string>
+    <string name="tut51_simple_guides_text">रूलर और आकृति स्टेंसिल; चित्र को वेक्टर बनाएँ, उसे स्टेंसिल में बदलें और उससे बनाएँ।</string>
+    <string name="tut51_kids_more">रूलर, स्टेंसिल और मिशन</string>
+    <string name="tut51_kids_more_text">पेंटी रूलर, चित्र खिसकाना, ड्रॉइंग मिशन और स्टेंसिल से बनाना दिखाता है।</string>
+    <string name="v51_practice_kind_copy">देखकर बनाएँ</string>
+    <string name="v51_practice_intro_copy">कोने में दिया उदाहरण देखें और डैश वाले फ़्रेम में आकृति बनाएँ। स्थिति और आकार स्वतंत्र हैं; अनुपात मायने रखते हैं।</string>
+    <string name="v51_practice_kind_timed">समयबद्ध ड्रॉइंग</string>
+    <string name="v51_practice_intro_timed">समय खत्म होने से पहले गाइड पर बनाएँ। टाइमर आपकी पहली रेखा से शुरू होता है; जल्दी पूरा करने पर गति अंक मिलते हैं।</string>
+    <string name="v51_practice_group_observe">अवलोकन ड्रॉइंग</string>
+    <string name="v51_practice_group_figures">आकृतियाँ और चित्र</string>
+    <string name="v51_practice_time_up">समय समाप्त</string>
+    <string name="v51_practice_points">अंक</string>
+    <string name="v51_practice_record">नया रिकॉर्ड!</string>
+    <string name="v51_practice_accuracy">सटीकता</string>
+    <string name="v51_practice_coverage">कवरेज</string>
+    <string name="v51_practice_smoothness">सहजता</string>
+    <string name="v51_practice_speed">गति</string>
+    <string name="v51_practice_reward_title">विज्ञापन से अनलॉक करें</string>
+    <string name="v51_practice_reward_body">इस अभ्यास को हमेशा के लिए अनलॉक करने के लिए एक छोटा पुरस्कृत विज्ञापन देखें। प्रीमियम सदस्यों के लिए सभी अभ्यास खुले हैं।</string>
+    <string name="v51_practice_reward_failed">अभी विज्ञापन लोड नहीं हो सका। अपना कनेक्शन जाँचें और थोड़ी देर में फिर प्रयास करें।</string>
+    <string name="v51_practice_reward_watch">विज्ञापन देखें</string>
+    <string name="v51_practice_reward_later">बाद में</string>
+    <string name="v51_practice_reward_badge">विज्ञापन से अनलॉक होता है</string>
+</resources>

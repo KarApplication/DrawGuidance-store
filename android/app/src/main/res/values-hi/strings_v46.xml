@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v46 yeni tuval formunda hazır şablonlar -->
+    <string name="v46_template_section">टेम्पलेट</string>
+    <string name="v46_template_blank">खाली</string>
+    <string name="v46_template_blank_hint">खाली कैनवस: नीचे आकार, कागज़ और पृष्ठ संख्या चुनें।</string>
+    <string name="v46_template_selected_hint">%1$s टेम्पलेट का आकार, कागज़ और पृष्ठ उपयोग होते हैं; कुछ भी बदलें और आगे बढ़ें।</string>
+</resources>

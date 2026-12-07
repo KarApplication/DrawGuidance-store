@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v40 çizgi roman hazır karakterleri ve arka planları -->
+<resources>
+    <string name="v40_comic_chars_hint">शैली और थीम चुनें, किसी पात्र पर टैप करें, फिर पृष्ठ में जोड़ने के लिए किसी रूप पर टैप करें।</string>
+    <string name="v40_comic_style">शैली</string>
+    <string name="v40_comic_theme">थीम</string>
+    <string name="v40_comic_style_manga">मांगा</string>
+    <string name="v40_comic_style_comic">कॉमिक</string>
+    <string name="v40_comic_group_expressions">भाव</string>
+    <string name="v40_comic_group_poses">मुद्राएँ</string>
+    <string name="v40_comic_group_action">एक्शन</string>
+    <string name="v40_comic_group_daily">रोज़मर्रा</string>
+    <string name="v40_comic_bg_title">तैयार पृष्ठभूमियाँ</string>
+</resources>

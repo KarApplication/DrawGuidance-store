@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v45_kids_undo">Болдырмау</string>
+    <string name="v45_kids_redo">Қайталау</string>
+    <string name="v45_kids_pen">Қарындаш</string>
+    <string name="v45_kids_eraser">Өшіргіш</string>
+    <string name="v45_kids_paint_brush">Бояу</string>
+    <string name="v45_kids_bucket">Шелек</string>
+    <string name="v45_kids_parts">Бөліктер</string>
+    <string name="v45_kids_colors">Түстер</string>
+    <string name="v45_kids_shapes">Пішіндер</string>
+    <string name="v45_kids_challenge">Тапсырма</string>
+    <string name="v45_kids_background">Қағаз</string>
+    <string name="v45_kids_image">Сурет</string>
+    <string name="v45_kids_text">Сөздер</string>
+    <string name="v45_kids_model3d">3D</string>
+    <string name="v45_kids_select">Таңдау</string>
+    <string name="v45_kids_eyedropper">Түсті көшіру</string>
+    <string name="v45_kids_ruler">Сызғыш</string>
+    <string name="v45_kids_template">Трафарет</string>
+    <string name="v45_kids_expand">Үлкенірек</string>
+    <string name="v45_kids_brush_size">Қылқалам өлшемі</string>
+    <string name="v45_kids_size_thin">Жіңішке</string>
+    <string name="v45_kids_size_medium">Орташа</string>
+    <string name="v45_kids_size_thick">Қалың</string>
+    <string name="v45_help_kids_pen">Қарындашпен қағазға қалағаныңды сал. Оның түсі мен қалыңдығын Түстерден таңда.</string>
+    <string name="v45_help_kids_paint_brush">Бояу қылқаламы: пішіннің ішін саусағыңмен боя. Бояу сызықтардың ішінде қалады; бос қағазда барған жеріңді бояйды.</string>
+    <string name="v45_help_kids_bucket">Бояу шелегі: пішіннің ішін түрт, сол жер түсіңмен толады. Бүкіл пішінді бояу үшін 2 секунд басып тұр.</string>
+    <string name="v45_help_kids_parts">Суретіңнің бөліктерін (сызықтар, пішіндер, сөздер) көр; оларды жасыруға не жоюға болады.</string>
+    <string name="v45_help_kids_colors">Қарындаштың түсін, қалыңдығын және түрін таңда.</string>
+    <string name="v45_help_kids_shapes">Дайын суреттер мен пішіндер: біреуін таңдап, қою үшін қағазды түрт.</string>
+    <string name="v45_help_kids_background">Қағаздың түсін өзгертеді.</string>
+    <string name="v45_help_kids_brush_size">Бояу қылқаламының қалыңдығы: жіңішке, орташа не қалың.</string>
+    <string name="v45_challenge_tip_pen">Жоғарыдан Қарындашты таңда да, үзік сызықты саусағыңмен ақырын жүргіз.</string>
+    <string name="v45_challenge_tip_paint_brush">Бояу қылқаламын да қолдана аласың: Бояуды таңда, түсті таңда да, аймақтың ішін саусағыңмен боя. Бояу сызықтардың ішінде қалады!</string>
+    <string name="v45_tut_kids_pen">Қарындаш</string>
+    <string name="v45_tut_kids_pen_text">Қарындашпен қалағаныңды саласың. Қара, мен аспанға жарқын күн салып жатырмын!</string>
+</resources>

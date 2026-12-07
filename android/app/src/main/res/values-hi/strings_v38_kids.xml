@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kids_challenge">ड्रॉइंग मिशन</string>
+    <string name="help_kids_challenge">स्तर-दर-स्तर ड्रॉइंग मिशन। शुरू करें पर टैप करो; कागज़ पर डैश वाली रेखाओं के ऊपर बनाओ या उदाहरण के रंगों में चित्र रंगो, फिर हो गया पर टैप करो। अंक काफ़ी हों तो अगला स्तर खुलता है। प्रगति सभी स्तर दिखाती है।</string>
+    <string name="challenge_menu_idle">स्तर-दर-स्तर ड्रॉइंग मिशन! लक्ष्य चित्र बनाओ, अंक जमा करो और तारे जीतो।</string>
+    <string name="challenge_menu_running">तुम स्तर %1$d पर हो: %2$s।</string>
+    <string name="challenge_start">शुरू करें</string>
+    <string name="challenge_stop">बंद करें</string>
+    <string name="challenge_progress">प्रगति</string>
+    <string name="challenge_level_of">स्तर %1$d / %2$d</string>
+    <string name="challenge_finish">हो गया</string>
+
+    <string name="challenge_kind_trace">बनाओ</string>
+    <string name="challenge_kind_paint">रंगो</string>
+    <string name="challenge_kind_build">रखो और रंगो</string>
+    <string name="challenge_intro_trace">स्तर %1$d: %2$s! ब्रश से डैश वाली रेखाओं के ऊपर बनाओ। पूरा होने पर ऊपर हो गया पर टैप करो।</string>
+    <string name="challenge_intro_paint">स्तर %1$d: %2$s! पेंट बाल्टी से चित्र को बिंदुओं के रंगों में रंगो। पूरा होने पर हो गया पर टैप करो।</string>
+    <string name="challenge_intro_build">स्तर %1$d: %2$s! आकृति जोड़ें में चित्र ढूँढो, उसे डैश वाली रेखा पर रखो और बिंदुओं के रंगों में रंगो।</string>
+
+    <string name="challenge_tip_brush">ऊपर से ब्रश चुनो और उँगली से धीरे-धीरे डैश वाली रेखा पर चलो।</string>
+    <string name="challenge_tip_eraser">रेखा से बाहर चले गए? रबर चुनो और ज़्यादा हिस्सा मिटा दो।</string>
+    <string name="challenge_tip_undo">ओह? ऊपर वाला पीछे का तीर तुम्हारा पिछला कदम पूर्ववत करता है।</string>
+    <string name="challenge_tip_paint">पेंट बाल्टी चुनो, बिंदु का रंग चुनो और उस जगह पर टैप करो।</string>
+    <string name="challenge_tip_hold">बाल्टी को किसी आकृति पर 2 सेकंड रखो और पूरी आकृति एक साथ रंग जाएगी।</string>
+    <string name="challenge_tip_shape">आकृति जोड़ें पर टैप करो, %1$s चित्र चुनो और रखने के लिए कागज़ पर टैप करो।</string>
+    <string name="challenge_tip_move">चित्र को उँगली से डैश वाली रेखा पर खींचो।</string>
+    <string name="challenge_tip_finish">तैयार हो जाओ तो ऊपर हरे हो गया बटन पर टैप करो और मैं तुम्हें तुम्हारा स्कोर बताऊँगा!</string>
+    <string name="challenge_live_close">बढ़िया, तुम बहुत करीब हो! तैयार हो तो हो गया पर टैप करो।</string>
+    <string name="challenge_tip_next">टिप</string>
+    <string name="challenge_mascot_cd">पेंटी, टिप के लिए टैप करो</string>
+
+    <string name="challenge_passed_title">स्तर पार!</string>
+    <string name="challenge_failed_title">बस थोड़ा और!</string>
+    <string name="challenge_passed_say">बहुत बढ़िया! अगला स्तर तुम्हारा इंतज़ार कर रहा है।</string>
+    <string name="challenge_passed_say_3">कमाल! तुम्हें तीनों तारे मिले!</string>
+    <string name="challenge_failed_say">इस स्तर को पार करने के लिए %1$d अंक चाहिए। फिर कोशिश करो, इस बार और अच्छा होगा!</string>
+    <string name="challenge_all_done">तुमने आखिरी स्तर भी पार कर लिया! तुम सच्चे कलाकार हो!</string>
+    <string name="challenge_score">स्कोर</string>
+    <string name="challenge_best">सर्वश्रेष्ठ: %1$d</string>
+    <string name="challenge_stars_cd">%1$d तारे</string>
+    <string name="challenge_next">अगला स्तर</string>
+    <string name="challenge_retry">फिर कोशिश करो</string>
+    <string name="challenge_exit">मोड से बाहर जाएँ</string>
+
+    <string name="challenge_progress_summary">%1$d / %2$d स्तर पार · %3$d तारे</string>
+    <string name="challenge_state_passed">पार</string>
+    <string name="challenge_state_open">खुला</string>
+    <string name="challenge_state_locked">बंद</string>
+    <string name="challenge_play">खेलें</string>
+    <string name="challenge_locked_say">यह स्तर बंद है। पहले स्तर %1$d पार करो!</string>
+</resources>

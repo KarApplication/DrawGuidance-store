@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v59 (1.16.0) son teslim: 3B Çizim fırça kategorileri -->
+<resources>
+    <string name="v59b_sk_cat_pencil">铅笔</string>
+    <string name="v59b_sk_cat_ink">墨水</string>
+    <string name="v59b_sk_cat_paint">颜料</string>
+    <string name="v59b_sk_cat_dry">干性画材</string>
+    <string name="v59b_sk_cat_effect">效果</string>
+    <string name="v59b_sk_cat_personal">个人</string>
+    <string name="v59b_sk_video_saving">正在保存… %1$d%%</string>
+    <string name="v59b_sk_video_stop">停止</string>
+    <string name="v59b_sk_video_saved_at">已保存：%1$s（也在“已保存”中）</string>
+    <string name="v59b_brush_new">新建画笔</string>
+    <string name="v59b_brush_save_as">另存为新画笔</string>
+    <string name="v59b_brush_pick_image">选择图片</string>
+    <string name="v59b_brush_saved">已添加到你的画笔库</string>
+    <string name="v59b_verify_prompt_title">验证你的电子邮件</string>
+    <string name="v59b_verify_prompt_text">%1$s 尚未验证。你可以在账户设置中发送验证邮件并点击其中的链接完成验证。订阅和找回账户需要验证。</string>
+    <string name="v59b_verify_prompt_open">前往账户设置</string>
+    <string name="v59b_verify_prompt_later">稍后</string>
+    <string name="v59b_sk_video_photos">同时添加到照片</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v59 (1.16.0) son teslim: 3B Çizim fırça kategorileri -->
+<resources>
+    <string name="v59b_sk_cat_pencil">Карандаши</string>
+    <string name="v59b_sk_cat_ink">Чернила</string>
+    <string name="v59b_sk_cat_paint">Краски</string>
+    <string name="v59b_sk_cat_dry">Сухие материалы</string>
+    <string name="v59b_sk_cat_effect">Эффекты</string>
+    <string name="v59b_sk_cat_personal">Личные</string>
+    <string name="v59b_sk_video_saving">Сохранение… %1$d%%</string>
+    <string name="v59b_sk_video_stop">Остановить</string>
+    <string name="v59b_sk_video_saved_at">Сохранено: %1$s (также в «Сохранённых»)</string>
+    <string name="v59b_brush_new">Новая кисть</string>
+    <string name="v59b_brush_save_as">Сохранить как новую кисть</string>
+    <string name="v59b_brush_pick_image">Выбрать изображение</string>
+    <string name="v59b_brush_saved">Добавлено в вашу библиотеку кистей</string>
+    <string name="v59b_verify_prompt_title">Подтвердите адрес почты</string>
+    <string name="v59b_verify_prompt_text">Адрес %1$s ещё не подтверждён. В настройках аккаунта отправьте письмо и нажмите ссылку в нём. Это нужно для подписки и восстановления аккаунта.</string>
+    <string name="v59b_verify_prompt_open">Открыть настройки аккаунта</string>
+    <string name="v59b_verify_prompt_later">Позже</string>
+    <string name="v59b_sk_video_photos">Также добавить в Фото</string>
+</resources>

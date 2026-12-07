@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v40_theme_mode_title">Тақырып</string>
+    <string name="v40_theme_mode_light">Ашық</string>
+    <string name="v40_theme_mode_dark">Қараңғы</string>
+    <string name="v40_theme_mode_system">Жүйе</string>
+    <string name="v40_theme_high_contrast">Жоғары контраст</string>
+    <string name="v40_theme_high_contrast_hint">Күштірек мәтін мен жиектер, қалың таңдау жақтауы</string>
+    <string name="v40_home_kind_art">Еркін салыңыз және бояңыз</string>
+    <string name="v40_home_kind_notes">Сабақтар мен идеялар үшін</string>
+    <string name="v40_home_kind_comic">Өз әңгімеңізді айтыңыз</string>
+    <string name="v40_home_kind_simple_art">Сурет салуды оңай бастаңыз</string>
+    <string name="v40_home_kind_simple_notes">Жылдам, қарапайым жазбалар</string>
+    <string name="v40_home_kind_kids">Балаларға арналған көңілді бояу</string>
+    <string name="v40_home_kind_3d">3D пішіндерді жобалаңыз</string>
+    <string name="v40_home_group_simple">Қарапайым әрі оңай</string>
+    <string name="v40_home_group_advanced">Әр құрал қол астында</string>
+    <string name="v40_home_most_time_title">Ең көп уақыт өткізген жеріңіз</string>
+    <string name="v40_home_most_time_cd">%1$s, %2$s өткізілді</string>
+    <string name="v40_time_lt_minute">1 минуттан аз</string>
+    <string name="v40_time_minutes">%1$d мин</string>
+    <string name="v40_time_hours_minutes">%1$d сағ %2$d мин</string>
+    <string name="v40_time_hours">%1$d сағ</string>
+    <string name="v40_stats_title">Қорытынды</string>
+    <string name="v40_stats_total">Барлығы</string>
+    <string name="v40_stats_week">Осы апта</string>
+    <string name="v40_stats_time">Сурет салу уақыты</string>
+    <string name="v40_stats_cd">%1$s: %2$s</string>
+    <string name="v40_size_square">Шаршы</string>
+    <string name="v40_size_portrait">Тік</string>
+    <string name="v40_size_landscape">Көлденең</string>
+    <string name="v40_size_wallpaper">Телефон тұсқағазы</string>
+    <string name="v40_size_a4_300">A4 (300 dpi)</string>
+    <string name="v40_size_a4">A4</string>
+    <string name="v40_size_a5">A5</string>
+    <string name="v40_size_letter">Letter</string>
+    <string name="v40_size_a4_landscape">A4 көлденең</string>
+    <string name="v40_size_comic_page">Комикс беті</string>
+    <string name="v40_size_us_comic">АҚШ комиксі</string>
+    <string name="v40_size_manga_b5">Манга (B5)</string>
+    <string name="v40_size_webtoon">Вебтун</string>
+    <string name="v40_size_custom">Өз өлшемі</string>
+    <string name="v40_size_width">Ені (%1$s)</string>
+    <string name="v40_size_height">Биіктігі (%1$s)</string>
+    <string name="v40_size_dpi">DPI</string>
+    <string name="v40_size_result">%1$d × %2$d px</string>
+    <string name="v40_size_error_min">Жақтары кемінде %1$d px болуы керек</string>
+    <string name="v40_size_error_max">Жақтары ең көбі %1$d px болуы мүмкін</string>
+    <string name="v40_size_error_memory">Бұл өлшем құрылғы жады үшін тым үлкен</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v51 tek not alma modu (gelişmiş ve basit not alma birleşti) ve geçici tuvalde resim düzenleme -->
+<resources>
+    <string name="v51_notes_remove_old_guides">पुरानी गाइड रेखाएँ हटाएँ</string>
+    <string name="v51_temp_image_name">चित्र संपादन (अस्थायी)</string>
+    <string name="v51_temp_image_hint">आप अस्थायी कैनवस पर संपादन कर रहे हैं। चित्र को अपने नोट में वापस रखने और यह कैनवस हटाने के लिए सहेजें पर टैप करें; बिना सहेजे जाने पर बदलाव छोड़ दिए जाते हैं।</string>
+    <string name="v51_temp_image_saved">चित्र आपके नोट में वापस जोड़ा गया</string>
+    <string name="v51_temp_image_failed">चित्र संपादन के लिए नहीं खुल सका</string>
+    <string name="v51_temp_image_save">नोट में सहेजें</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v55 resim ekleme: sabit boyut/detay sınırı yok; yalnız bellek koruması -->
+<resources>
+    <string name="v55_image_err_memory" formatted="true">यह चित्र इस डिवाइस की मेमोरी के लिए बहुत बड़ा है (%1$s)। ऐप क्रैश न हो इसलिए इसे नहीं जोड़ा गया; छोटी प्रति आज़माएँ।</string>
+    <string name="v55_image_err_pixels" formatted="true">रिज़ॉल्यूशन प्रोसेस करने के लिए बहुत अधिक है (%1$d×%2$d, 1 गीगापिक्सेल से अधिक)। छोटी प्रति आज़माएँ।</string>
+</resources>

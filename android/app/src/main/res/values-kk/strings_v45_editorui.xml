@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v45_window_drag">Терезені сүйреу</string>
+    <string name="v45_window_reset">Орнын қалпына келтіру</string>
+    <string name="v45_selection_menu">Таңдау мәзірі</string>
+    <string name="v45_selection_edit_menu">Өңдеу параметрлері</string>
+    <string name="v45_add_menu">Қосу мәзірі</string>
+</resources>

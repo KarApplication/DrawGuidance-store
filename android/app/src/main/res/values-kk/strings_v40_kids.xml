@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v40_challenge_state_premium">Premium</string>
+    <string name="v40_challenge_premium_note">%1$d–%2$d деңгейлер Premium-мен ашылады</string>
+    <string name="v40_challenge_suggest_new">Сәлем! Менімен сурет тапсырмасын ойнағың келе ме? Деңгей-деңгеймен салып, жұлдыз жинаймыз!</string>
+    <string name="v40_challenge_suggest_resume">Қайта келгеніңе қуаныштымын! Сурет тапсырмасын %1$d-деңгейден жалғастырайық па?</string>
+    <string name="v40_challenge_suggest_premium">Барлық тегін деңгейлерден өттің! Келесі деңгейлер Premium-мен ашылады.</string>
+    <string name="v40_challenge_suggest_start">Бастау</string>
+    <string name="v40_challenge_suggest_cancel">Болдырмау</string>
+    <string name="v40_challenge_suggest_cd">Бояушық сурет тапсырмасын ұсынады</string>
+    <string name="v40_challenge_body_resume">Жақсы шығып жатыр! %1$d / %2$d деңгейден өттің.</string>
+    <string name="v40_challenge_body_premium">Тамаша! Барлық %1$d тегін деңгейден өттің. Қалған %2$d деңгей Premium-мен ашылады.</string>
+    <string name="v40_challenge_body_all_done">Керемет! Барлық %1$d деңгейден өттің. Көбірек жұлдыз жинау үшін деңгейді қайта ойна.</string>
+    <string name="v40_challenge_go_premium">Premium-ды көру</string>
+    <string name="v40_challenge_replay">Қайта ойнау (%1$d)</string>
+</resources>

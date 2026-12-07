@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v50 düzenleyici, çeviri ve çizgi roman iyileştirmeleri -->
+<resources>
+    <string name="lines_krackle">ऊर्जा क्रैकल</string>
+    <string name="lines_impact">प्रभाव तारा</string>
+    <string name="lines_surprise">आश्चर्य चिह्न</string>
+    <string name="lines_electric">बिजली</string>
+    <string name="lines_benday">बेन-डे बिंदु</string>
+    <string name="lines_gloom">उदासी रेखाएँ (tate-sen)</string>
+    <string name="lines_sparkle">चमक (kira-kira)</string>
+    <string name="lines_crosshatch">क्रॉसहैच (kake-ami)</string>
+    <string name="lines_speed_dense">घनी गति (ryūsen)</string>
+    <string name="v50_lines_style_comic">कॉमिक</string>
+    <string name="v50_lines_style_manga">मंगा</string>
+    <string name="v50_lines_add">जोड़ें: %1$s</string>
+    <string name="v50_lines_reset">रीसेट</string>
+</resources>

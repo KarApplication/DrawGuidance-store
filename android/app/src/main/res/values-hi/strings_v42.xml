@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v42 metinleri -->
+<resources>
+    <string name="v42_stats_drawings">ड्रॉइंग</string>
+    <string name="v42_stats_notes">नोट्स</string>
+    <string name="v42_stats_comics">कॉमिक</string>
+    <string name="v42_save_title">सहेजें</string>
+    <string name="v42_save_hint">फ़ॉर्मेट चुनें; सेटिंग्स आपके चुने फ़ॉर्मेट के साथ बदलती हैं।</string>
+    <string name="v42_save_tab_image">चित्र फ़ाइल</string>
+    <string name="v42_save_tab_pdf">PDF</string>
+    <string name="v42_save_tab_cbz">CBZ</string>
+    <string name="v42_err_copy">कॉपी करें</string>
+    <string name="v42_err_share">साझा करें / ईमेल</string>
+    <string name="v42_err_copied">रिपोर्ट कॉपी हो गई। आप इसे हमें ईमेल या संदेश से भेज सकते हैं।</string>
+    <string name="v42_err_share_hint">अगर साइन इन नहीं हो सकता या सर्वर तक नहीं पहुँचा जा सकता, तो रिपोर्ट कॉपी या साझा करके हमें भेजें।</string>
+    <string name="v42_server_title">सर्वर (अस्थायी)</string>
+    <string name="v42_server_hint">ऐप किस सर्वर से जुड़ता है: दूरस्थ सर्वर या आपके स्थानीय नेटवर्क के कंप्यूटर पर चलने वाला।</string>
+    <string name="v42_server_remote">दूरस्थ सर्वर</string>
+    <string name="v42_server_local">स्थानीय नेटवर्क</string>
+    <string name="v42_server_current">अभी: %1$s</string>
+    <string name="v42_server_local_hint">आपका फ़ोन और कंप्यूटर एक ही Wi-Fi पर होने चाहिए। कंप्यूटर पर Yerel-Sunucuyu-Baslat.bat चलाएँ, फिर उसका दिखाया पता दर्ज करें या नेटवर्क खोजें पर टैप करें। कनेक्शन अनएन्क्रिप्टेड है; इसे केवल अपने नेटवर्क पर उपयोग करें।</string>
+    <string name="v42_server_local_invalid">केवल स्थानीय नेटवर्क पता मान्य है (जैसे 192.168.1.20:4747)।</string>
+    <string name="v42_server_use">यह सर्वर उपयोग करें</string>
+    <string name="v42_add_objects">वस्तुएँ</string>
+    <string name="v42_obj_title">वस्तु जोड़ें</string>
+    <string name="v42_obj_hint">थीम पैक और श्रेणी के अनुसार तैयार वस्तुएँ। पृष्ठ में जोड़ने के लिए टैप करें; आप उसे खिसका, घुमा और आकार बदल सकते हैं।</string>
+    <string name="v42_fx_images_hint">थीम पैक और श्रेणी के अनुसार हाथ से बने विस्फोट, ऊर्जा, धुआँ और चमक।</string>
+    <string name="v42_text_on_path">पथ पर टेक्स्ट</string>
+    <string name="v42_text_on_path_need">पथ पर टेक्स्ट (पहले पेन टूल से पथ बनाएँ)</string>
+    <string name="v42_text_path_pick">उस पथ पर टैप करें जिसका टेक्स्ट को पालन करना है</string>
+    <string name="v42_text_path_missed">वहाँ कोई पथ नहीं: उभारे गए पथों में से किसी पर टैप करें</string>
+    <string name="v42_text_path_below">टेक्स्ट पथ के नीचे रखें</string>
+    <string name="v42_text_path_above">टेक्स्ट पथ के ऊपर रखें</string>
+    <string name="v42_text_path_reverse">टेक्स्ट की दिशा उलटें</string>
+    <string name="v42_text_path_detach">टेक्स्ट को पथ से अलग करें</string>
+    <string name="v42_saved_tab_default">डिफ़ॉल्ट फ़ोल्डर</string>
+    <string name="v42_saved_tab_other">अन्य स्थान</string>
+    <string name="v42_saved_empty_other">\"स्थान चुनें\" या \"इस रूप में सहेजें\" से किसी दूसरे फ़ोल्डर में सहेजी फ़ाइलें यहाँ दिखती हैं।</string>
+    <string name="v42_saved_open">खोलें</string>
+    <string name="v42_saved_no_viewer">कोई ऐप यह फ़ाइल नहीं खोल सकता। आप इसे साझा करें से किसी दूसरे ऐप को भेज सकते हैं।</string>
+    <string name="v42_saved_document">%1$s दस्तावेज़ · %2$s</string>
+    <string name="v42_help_add_objects">तैयार वस्तुएँ: हथियार, लालटेन, दस्तावेज़, खज़ाना, भोजन... थीम पैक और श्रेणी से चुनें; पृष्ठ में चित्र के रूप में जुड़ती हैं।</string>
+</resources>

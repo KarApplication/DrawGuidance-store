@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v59 (1.16.0) son teslim: 3B Çizim fırça kategorileri -->
+<resources>
+    <string name="v59b_sk_cat_pencil">أقلام</string>
+    <string name="v59b_sk_cat_ink">حبر</string>
+    <string name="v59b_sk_cat_paint">طلاء</string>
+    <string name="v59b_sk_cat_dry">ألوان جافة</string>
+    <string name="v59b_sk_cat_effect">تأثيرات</string>
+    <string name="v59b_sk_cat_personal">شخصية</string>
+    <string name="v59b_sk_video_saving">جارٍ الحفظ… %1$d%%</string>
+    <string name="v59b_sk_video_stop">إيقاف</string>
+    <string name="v59b_sk_video_saved_at">تم الحفظ: %1$s (وفي المحفوظات أيضًا)</string>
+    <string name="v59b_brush_new">فرشاة جديدة</string>
+    <string name="v59b_brush_save_as">حفظ كفرشاة جديدة</string>
+    <string name="v59b_brush_pick_image">اختر صورة</string>
+    <string name="v59b_brush_saved">أُضيفت إلى مكتبة فرشاتك</string>
+    <string name="v59b_verify_prompt_title">أكّد بريدك الإلكتروني</string>
+    <string name="v59b_verify_prompt_text">لم يتم تأكيد %1$s بعد. من إعدادات الحساب يمكنك إرسال رسالة تأكيد والنقر على الرابط. هذا مطلوب للاشتراك واستعادة الحساب.</string>
+    <string name="v59b_verify_prompt_open">انتقل إلى إعدادات الحساب</string>
+    <string name="v59b_verify_prompt_later">لاحقًا</string>
+    <string name="v59b_sk_video_photos">أضف إلى الصور أيضًا</string>
+</resources>

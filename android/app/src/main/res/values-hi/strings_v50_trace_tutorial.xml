@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v50 "Resimden çizim" eğitimi: resmi vektörleştirme ve şekil kalıbıyla çizme -->
+<resources>
+    <string name="v50_tut_title">चित्रों से ड्रॉइंग</string>
+    <string name="v50_tut_summary">चित्र को वेक्टर बनाएँ, स्टेंसिल में बदलें और उस पर बनाएँ।</string>
+    <string name="v50_tut_image_t">चित्र जोड़ें</string>
+    <string name="v50_tut_image_b">एक चित्र जोड़ें: फ़ोटो, स्केच या तैयार ड्रॉइंग। यहाँ हम एक केतली उपयोग करते हैं।</string>
+    <string name="v50_tut_vec_t">चित्र को वेक्टर बनाएँ</string>
+    <string name="v50_tut_vec_b">चित्र चुनें और संपादित करें में \"स्वतः वेक्टर बनाएँ\" पर टैप करें। इसके किनारे संपादन योग्य बिंदुओं वाली वेक्टर रेखाएँ बन जाते हैं।</string>
+    <string name="v50_tut_types_t">तीन प्रकार, बारीक समायोजन</string>
+    <string name="v50_tut_types_b">\"किनारे वेक्टर करें\" रूपरेखा रखता है, \"रेखाएँ वेक्टर करें\" स्केच की मध्य रेखाओं का पालन करता है। विवरण और चिकनाई नीचे की शीट में हैं। चित्र हटाएँ और केवल रेखाएँ रह जाती हैं।</string>
+    <string name="v50_tut_pick_t">इसे स्टेंसिल बनाएँ</string>
+    <string name="v50_tut_pick_b">आकृति टेम्पलेट खोलें और रेखाओं पर टैप करें: ड्रॉइंग पारदर्शी स्टेंसिल बन जाती है। हैंडल से उसे खिसकाएँ और आकार बदलें।</string>
+    <string name="v50_tut_trace_t">स्टेंसिल से बनाएँ</string>
+    <string name="v50_tut_trace_b">स्टेंसिल के किनारे के पास बनाएँ: आपका पेन उसका पालन करता है और रेखा स्थिर रहती है। लॉक पर टैप करें ताकि स्टेंसिल अपनी जगह रहे।</string>
+    <string name="v50_tut_lib_t">लाइब्रेरी से स्टेंसिल</string>
+    <string name="v50_tut_lib_b">\"लाइब्रेरी से\" पर टैप करें और एक आकृति चुनें: बिल्ली, तारा, दिल और भी। सामान्य ड्रॉइंग पर लौटने के लिए समाप्त पर टैप करें।</string>
+    <string name="v50_tut_kids_title">स्टेंसिल से बनाओ</string>
+    <string name="v50_tut_kids_summary">एक आकृति चुनो और उसके किनारे पर बनाओ।</string>
+    <string name="v50_tut_kids_t">स्टेंसिल चुनो</string>
+    <string name="v50_tut_kids_b">स्टेंसिल पर टैप करो और एक आकृति चुनो। वह कैनवस पर हल्की दिखती है।</string>
+    <string name="v50_tut_kids2_t">किनारे पर बनाओ</string>
+    <string name="v50_tut_kids2_b">आकृति के किनारे के पास बनाओ: तुम्हारा पेन अपने आप रेखा पर चलता है!</string>
+</resources>

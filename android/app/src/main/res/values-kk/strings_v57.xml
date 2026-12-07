@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 metinleri: e-posta ve şifreyle giriş, Huawei AppGallery -->
+<resources>
+    <string name="v57_sub_store_huawei">Premium жазылымын AppGallery нұсқасында әзірге сатып алу мүмкін емес.</string>
+    <string name="v57_email_sign_in">E-mail арқылы кіру</string>
+    <string name="v57_email_title">E-mail арқылы кіру</string>
+    <string name="v57_email_tab_sign_in">Кіру</string>
+    <string name="v57_email_tab_create">Тіркелгі жасау</string>
+    <string name="v57_email_label">E-mail</string>
+    <string name="v57_password_label">Құпиясөз</string>
+    <string name="v57_password_confirm">Құпиясөз (қайта)</string>
+    <string name="v57_password_show">Құпиясөзді көрсету</string>
+    <string name="v57_password_hide">Құпиясөзді жасыру</string>
+    <string name="v57_password_rule">Кемінде 8 таңба</string>
+    <string name="v57_password_mismatch">Құпиясөздер сәйкес емес</string>
+    <string name="v57_email_invalid">Жарамды e-mail мекенжайын жазыңыз</string>
+    <string name="v57_forgot_password">Құпиясөзді ұмыттым</string>
+    <string name="v57_reset_sent">Құпиясөзді қалпына келтіру сілтемесі %1$s мекенжайына жіберілді. Кіріс жәшігін (және спам қалтасын) тексеріңіз.</string>
+    <string name="v57_email_submit_sign_in">Кіру</string>
+    <string name="v57_email_submit_create">Тіркелгіні жасау</string>
+    <string name="v57_create_hint">Тіркелгі ашылғанда e-mail-ге растау сілтемесі жіберіледі. Құпиясөзіңіз тек Google Firebase-те сақталады, біздің серверге келмейді.</string>
+    <string name="v57_verify_sent">Растау хаты жіберілді; кіріс жәшігін тексеріңіз.</string>
+    <string name="v57_verify_title">E-mail-ді растаңыз</string>
+    <string name="v57_verify_text">Жазылым сатып алу үшін e-mail мекенжайыңыз расталуы керек. Хаттағы сілтемені түртіп, содан кейін \"Растадым\" батырмасын басыңыз.</string>
+    <string name="v57_verify_resend">Қайта жіберу</string>
+    <string name="v57_verify_done">Растадым</string>
+    <string name="v57_verify_ok">E-mail мекенжайыңыз расталды.</string>
+    <string name="v57_verify_still">E-mail әлі расталмаған. Сілтемені түрткен соң қайталап көріңіз.</string>
+    <string name="v57_verify_required">Алдымен e-mail мекенжайыңызды растаңыз (Баптаулар › Тіркелгі баптаулары).</string>
+    <string name="v57_err_wrong_password">E-mail не құпиясөз қате.</string>
+    <string name="v57_err_email_in_use">Бұл e-mail-мен тіркелгі бұрыннан бар. \"Кіру\" қойындысын қолданыңыз немесе Google не Apple арқылы кіріңіз.</string>
+    <string name="v57_err_too_many">Тым көп әрекет жасалды; сәл кейін қайталаңыз.</string>
+    <string name="v57_err_email_disabled">E-mail арқылы кіру әлі қосылмаған.</string>
+    <string name="v57_delete_password">Тіркелгіні жою үшін құпиясөзді қайта жазыңыз</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v41 arka plan penceresinde Uygula; arka planı eleman gibi seçme -->
+<resources>
+    <string name="v41_bg_apply">लागू करें</string>
+    <string name="v41_bg_hint">चुनें, फिर लागू करें पर टैप करें: पुरानी पृष्ठभूमि हट जाती है</string>
+    <string name="v41_bg_pending">बदलाव अभी लागू नहीं हुए</string>
+    <string name="v41_bg_selected">पृष्ठभूमि चुनी गई</string>
+    <string name="v41_bg_selected_hint">पृष्ठभूमि बदलें, उसकी अपारदर्शिता समायोजित करें या उसे हटाएँ</string>
+    <string name="v41_bg_opacity">अपारदर्शिता</string>
+    <string name="v41_bg_change">बदलें</string>
+    <string name="v41_bg_remove">हटाएँ</string>
+    <string name="v41_bg_element">पृष्ठभूमि</string>
+    <string name="v41_bg_element_none">कोई पृष्ठभूमि नहीं</string>
+</resources>

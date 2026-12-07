@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="kids_mascot_name">Бояушық</string>
+    <string name="kids_mascot_open">Бояушықты шақыру</string>
+    <string name="kids_mascot_cd">Бояушық, сурет салудағы досың</string>
+    <string name="kids_mascot_next">Жарайды</string>
+    <string name="kids_mascot_end">Аяқтау</string>
+    <string name="kids_mascot_close">Жабу</string>
+    <string name="kids_mascot_apply">Қолдану</string>
+    <string name="kids_mascot_hello">Сәлем, мен Бояушықпын! Сурет салғанда әрдайым қасыңдамын. Мені түртсең, кеңес беремін.</string>
+    <string name="kids_tip_1">Бояу шелегін ал, түс таңда да пішінді түрт: түрткен жерің боялады!</string>
+    <string name="kids_tip_2">Саусағыңды пішінге 2 секунд басып тұрсаң, бүкіл пішін бірден боялады.</string>
+    <string name="kids_tip_3">Қап? Жоғарыдағы артқа бағыттауыш соңғы қадамыңды болдырмайды.</string>
+    <string name="kids_tip_4">Дайын суреттерден үй не шарлар қосып, оларды қалағаныңша боя.</string>
+    <string name="kids_tip_5">Қағаздың түсін өзгертіп көрдің бе? Ол аспандай көк бола алады!</string>
+    <string name="kids_praise_1">Керемет көрінеді! Сен өте жақсы саласың.</string>
+    <string name="kids_praise_2">Тамаша! Жалғастыр, жақсы шығып жатыр!</string>
+    <string name="kids_praise_3">Маған ұнады! Келесі не?</string>
+    <string name="kids_say_shape_1">Бұл %1$s ғой! Оны әдемі әрі ұқыпты етейін бе?</string>
+    <string name="kids_say_shape_2">Ой, сен %1$s салдың! Сызықтарын түзетейін бе?</string>
+    <string name="kids_say_shape_3">Қандай әдемі %1$s! Жиектерін ұқыпты етейік пе?</string>
+    <string name="kids_say_template_1">Бұл %1$s сияқты! Оны дайын суретпен ауыстырайын ба?</string>
+    <string name="kids_say_template_2">Ой, бұл %1$s сияқты! Оны бояуға оңай суретке айналдыра аламын!</string>
+    <string name="kids_say_template_3">Хм… Сен %1$s салғың келген сияқты. Осында дайынын қояйын ба?</string>
+    <string name="kids_say_all_1">Сен %1$d пішін салдың! Бәрін бірден түзетейін бе?</string>
+    <string name="kids_say_all_2">%1$d пішіннің сызықтарын бір-ақ рет ұқыптай аламын. Ұқыптайық па?</string>
+    <string name="kids_say_text_1">Сен “%1$s” деп жазған сияқтысың! Оны әдемі мәтінге айналдырайын ба?</string>
+    <string name="kids_say_text_2">“%1$s” деп оқи алдым! Оны ұқыпты әріптермен жазайын ба?</string>
+    <string name="kids_say_part_1">Бұл %1$s суретін %2$d бөлік қосып аяқтай аламын. Қосайын ба?</string>
+    <string name="kids_say_part_2">Суретіңді %1$s сияқты аяқтағың келе ме? %2$d бөлік қосамын!</string>
+    <string name="tut_kids">Бояушықпен бірге салайық</string>
+    <string name="tut_kids_text">Бояушық саған құралдарды көрсетіп, сенімен бірге қадам-қадаммен сурет салады.</string>
+    <string name="tut_kids_1">Сәлем!</string>
+    <string name="tut_kids_1_text">Мен Бояушықпын! Саған сурет құралдарын көрсетемін, бірге үлкен сурет саламыз. Дайынсың ба?</string>
+    <string name="tut_kids_2">Қылқалам</string>
+    <string name="tut_kids_2_text">Қылқаламмен қалағаныңды саласың. Қара, мен аспанға жарқын күн салып жатырмын!</string>
+    <string name="tut_kids_3">Дайын суреттер</string>
+    <string name="tut_kids_3_text">Пішін түймесі дайын суреттер қосады. Мен үй мен түрлі түсті шарлар қойып жатырмын.</string>
+    <string name="tut_kids_4">Бояу шелегі</string>
+    <string name="tut_kids_4_text">Шелекті ал, түс таңда да пішіннің ішін түрт: түрткен жерің боялады. Қызыл шатыр мен сары қабырға!</string>
+    <string name="tut_kids_5">Бәрін бояу</string>
+    <string name="tut_kids_5_text">Саусағыңды пішінге 2 секунд басып тұр: сақина толғанда бүкіл пішін боялады. Барлық шарлар қызғылт!</string>
+    <string name="tut_kids_6">Өшіргіш</string>
+    <string name="tut_kids_6_text">Өшіргіш қажет емес сызықтарды өшіреді. Мен мына шимайды өшіріп жатырмын.</string>
+    <string name="tut_kids_7">Болдырмау</string>
+    <string name="tut_kids_7_text">Бірдеңе дұрыс болмады ма? Артқа бағыттауыш соңғы қадамыңды болдырмайды, алға бағыттауыш оны қайта жасайды.</string>
+    <string name="tut_kids_8">Қағаз түсі</string>
+    <string name="tut_kids_8_text">Қағаздың түсін де өзгертуге болады. Мен оны аспан көк түске бояп жатырмын!</string>
+    <string name="tut_kids_9">Бәрі дайын!</string>
+    <string name="tut_kids_9_text">Соңында жасыл шөп! Суретіміз дайын. Енді сенің кезегің, ең әдемі суретті сал!</string>
+    <string name="kids_home_say">Қаласаң, ең қызықты суреттерді сала баста</string>
+    <string name="kids_home_title">Балалар режимі</string>
+    <string name="kids_home_start">Бастайық</string>
+    <string name="kids_home_dismiss">Қазір емес</string>
+    <string name="kids_canvas_name">Менің суретім</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 metinleri: e-posta ve şifreyle giriş, Huawei AppGallery -->
+<resources>
+    <string name="v57_sub_store_huawei">AppGallery संस्करण में अभी प्रीमियम सदस्यता नहीं खरीदी जा सकती।</string>
+    <string name="v57_email_sign_in">ईमेल से साइन इन करें</string>
+    <string name="v57_email_title">ईमेल से साइन इन</string>
+    <string name="v57_email_tab_sign_in">साइन इन</string>
+    <string name="v57_email_tab_create">खाता बनाएँ</string>
+    <string name="v57_email_label">ईमेल</string>
+    <string name="v57_password_label">पासवर्ड</string>
+    <string name="v57_password_confirm">पासवर्ड (दोबारा)</string>
+    <string name="v57_password_show">पासवर्ड दिखाएँ</string>
+    <string name="v57_password_hide">पासवर्ड छिपाएँ</string>
+    <string name="v57_password_rule">कम से कम 8 अक्षर</string>
+    <string name="v57_password_mismatch">पासवर्ड मेल नहीं खाते</string>
+    <string name="v57_email_invalid">मान्य ईमेल पता लिखें</string>
+    <string name="v57_forgot_password">पासवर्ड भूल गए</string>
+    <string name="v57_reset_sent">पासवर्ड रीसेट लिंक %1$s पर भेजा गया। अपना इनबॉक्स (और स्पैम फ़ोल्डर) देखें।</string>
+    <string name="v57_email_submit_sign_in">साइन इन करें</string>
+    <string name="v57_email_submit_create">खाता बनाएँ</string>
+    <string name="v57_create_hint">खाता बनने पर आपके ईमेल पर एक सत्यापन लिंक भेजा जाता है। आपका पासवर्ड केवल Google Firebase में रहता है, हमारे सर्वर पर नहीं आता।</string>
+    <string name="v57_verify_sent">सत्यापन ईमेल भेजा गया; अपना इनबॉक्स देखें।</string>
+    <string name="v57_verify_title">अपना ईमेल सत्यापित करें</string>
+    <string name="v57_verify_text">सदस्यता खरीदने के लिए आपका ईमेल पता सत्यापित होना चाहिए। ईमेल के लिंक पर टैप करें, फिर \"मैंने सत्यापित कर लिया\" दबाएँ।</string>
+    <string name="v57_verify_resend">फिर से भेजें</string>
+    <string name="v57_verify_done">मैंने सत्यापित कर लिया</string>
+    <string name="v57_verify_ok">आपका ईमेल पता सत्यापित हो गया।</string>
+    <string name="v57_verify_still">ईमेल अभी सत्यापित नहीं हुआ। लिंक पर टैप करके फिर कोशिश करें।</string>
+    <string name="v57_verify_required">पहले अपना ईमेल पता सत्यापित करें (सेटिंग्स › खाता सेटिंग्स)।</string>
+    <string name="v57_err_wrong_password">ईमेल या पासवर्ड गलत है।</string>
+    <string name="v57_err_email_in_use">इस ईमेल से पहले से खाता है। \"साइन इन\" टैब का उपयोग करें या Google या Apple से साइन इन करें।</string>
+    <string name="v57_err_too_many">बहुत अधिक प्रयास; थोड़ी देर बाद फिर कोशिश करें।</string>
+    <string name="v57_err_email_disabled">ईमेल से साइन इन अभी चालू नहीं है।</string>
+    <string name="v57_delete_password">खाता हटाने के लिए अपना पासवर्ड फिर से लिखें</string>
+</resources>

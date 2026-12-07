@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v50_practice">Жаттығу</string>
+    <string name="v50_practice_title">Сурет салу жаттығуы</string>
+    <string name="v50_practice_subtitle">Жаттығуды таңдаңыз. Қағаздағы суретіңіз қалады; тек жаттығу кезінде салғаныңыз бағаланады.</string>
+    <string name="v50_practice_kind_trace">Үстінен салу</string>
+    <string name="v50_practice_kind_fade">Жоғалатын көмекші</string>
+    <string name="v50_practice_kind_mirror">Симметрияны толықтыру</string>
+    <string name="v50_practice_intro_trace">Үзік сызықтардың үстінен тегіс, үзіліссіз сызықтармен жүргізіңіз.</string>
+    <string name="v50_practice_intro_fade">Көмекші бірнеше секунд көрінеді. Пішінді есте сақтап, көмекшісіз салыңыз.</string>
+    <string name="v50_practice_intro_mirror">Сол жартысы мен симметрия осі берілген. Бүкіл пішінді салыңыз.</string>
+    <string name="v50_practice_group_basics">Негізгі жаттығулар</string>
+    <string name="v50_practice_group_patterns">Өрнектер</string>
+    <string name="v50_practice_group_volume">Көлем және перспектива</string>
+    <string name="v50_practice_group_motifs">Геометрия және мотивтер</string>
+    <string name="v50_practice_group_subjects">Тақырыптар</string>
+    <string name="v50_practice_stop">Жаттығуды аяқтау</string>
+    <string name="v50_practice_done">Дайын</string>
+    <string name="v50_practice_hint">Кеңес</string>
+    <string name="v50_practice_list">Тізім</string>
+    <string name="v50_practice_close">Жабу</string>
+    <string name="v50_practice_score">%1$d / 100</string>
+    <string name="v50_practice_best">Ең жақсы: %1$d</string>
+    <string name="v50_practice_hints_used">%1$d кеңес қолданылды (−%2$d ұпай)</string>
+    <string name="v50_practice_passed">Тамаша!</string>
+    <string name="v50_practice_failed">Сәл көбірек тырысыңыз</string>
+    <string name="v50_practice_next">Келесі</string>
+    <string name="v50_practice_retry">Қайталау</string>
+    <string name="v50_practice_level">%1$d / %2$d</string>
+    <string name="v50_practice_progress">%1$d / %2$d жаттығудан өтілді</string>
+    <string name="v50_help_practice">Сызық, эллипс, өрнек және перспектива жаттығулары: үстінен салыңыз, жоғалатын көмекшімен салыңыз немесе симметрияны толықтырыңыз; суретіңіз бағаланады.</string>
+</resources>

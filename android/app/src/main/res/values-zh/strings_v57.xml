@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 metinleri: e-posta ve şifreyle giriş, Huawei AppGallery -->
+<resources>
+    <string name="v57_sub_store_huawei">AppGallery 版本暂时无法购买高级订阅。</string>
+    <string name="v57_email_sign_in">使用电子邮件登录</string>
+    <string name="v57_email_title">电子邮件登录</string>
+    <string name="v57_email_tab_sign_in">登录</string>
+    <string name="v57_email_tab_create">创建账户</string>
+    <string name="v57_email_label">电子邮件</string>
+    <string name="v57_password_label">密码</string>
+    <string name="v57_password_confirm">确认密码</string>
+    <string name="v57_password_show">显示密码</string>
+    <string name="v57_password_hide">隐藏密码</string>
+    <string name="v57_password_rule">至少 8 个字符</string>
+    <string name="v57_password_mismatch">两次输入的密码不一致</string>
+    <string name="v57_email_invalid">请输入有效的电子邮件地址</string>
+    <string name="v57_forgot_password">忘记密码</string>
+    <string name="v57_reset_sent">密码重置链接已发送至 %1$s。请检查收件箱（及垃圾邮件文件夹）。</string>
+    <string name="v57_email_submit_sign_in">登录</string>
+    <string name="v57_email_submit_create">创建账户</string>
+    <string name="v57_create_hint">账户创建后，我们会向你的邮箱发送验证链接。你的密码仅保存在 Google Firebase 中，不会发送到我们的服务器。</string>
+    <string name="v57_verify_sent">验证邮件已发送，请查看收件箱。</string>
+    <string name="v57_verify_title">验证你的电子邮件</string>
+    <string name="v57_verify_text">购买订阅前需要验证你的电子邮件地址。点击邮件中的链接，然后点按“我已验证”。</string>
+    <string name="v57_verify_resend">重新发送</string>
+    <string name="v57_verify_done">我已验证</string>
+    <string name="v57_verify_ok">你的电子邮件地址已验证。</string>
+    <string name="v57_verify_still">电子邮件尚未验证。点击链接后请重试。</string>
+    <string name="v57_verify_required">请先验证你的电子邮件地址（设置 › 账户设置）。</string>
+    <string name="v57_err_wrong_password">电子邮件或密码错误。</string>
+    <string name="v57_err_email_in_use">该电子邮件已有账户。请使用“登录”标签，或通过 Google 或 Apple 登录。</string>
+    <string name="v57_err_too_many">尝试次数过多，请稍后再试。</string>
+    <string name="v57_err_email_disabled">电子邮件登录尚未开启。</string>
+    <string name="v57_delete_password">请重新输入密码以删除账户</string>
+</resources>

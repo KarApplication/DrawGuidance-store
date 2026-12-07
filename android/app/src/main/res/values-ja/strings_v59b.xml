@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v59 (1.16.0) son teslim: 3B Çizim fırça kategorileri -->
+<resources>
+    <string name="v59b_sk_cat_pencil">鉛筆</string>
+    <string name="v59b_sk_cat_ink">インク</string>
+    <string name="v59b_sk_cat_paint">絵の具</string>
+    <string name="v59b_sk_cat_dry">乾式画材</string>
+    <string name="v59b_sk_cat_effect">エフェクト</string>
+    <string name="v59b_sk_cat_personal">マイブラシ</string>
+    <string name="v59b_sk_video_saving">保存中… %1$d%%</string>
+    <string name="v59b_sk_video_stop">中止</string>
+    <string name="v59b_sk_video_saved_at">保存しました: %1$s（保存済みにも表示）</string>
+    <string name="v59b_brush_new">新しいブラシ</string>
+    <string name="v59b_brush_save_as">新しいブラシとして保存</string>
+    <string name="v59b_brush_pick_image">画像を選択</string>
+    <string name="v59b_brush_saved">ブラシライブラリに追加しました</string>
+    <string name="v59b_verify_prompt_title">メールアドレスを確認してください</string>
+    <string name="v59b_verify_prompt_text">%1$s はまだ確認されていません。アカウント設定で確認メールを送信し、リンクをタップして確認できます。サブスクリプションとアカウント復旧に必要です。</string>
+    <string name="v59b_verify_prompt_open">アカウント設定へ</string>
+    <string name="v59b_verify_prompt_later">後で</string>
+    <string name="v59b_sk_video_photos">写真にも追加</string>
+</resources>

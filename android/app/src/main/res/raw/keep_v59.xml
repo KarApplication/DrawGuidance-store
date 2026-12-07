@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v59 K24 fırça ön ayarlarının adları koddan adla (getIdentifier) okunur: kaynak küçültmede silinmesin -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@string/v59_bp_*,@string/v59_bpc_*" />

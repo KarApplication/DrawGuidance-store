@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="tut51_draw">Сурет құралдары және сақтау</string>
+    <string name="tut51_draw_text">Қылқалам, толтыру, өшіргіш, қалам, болдырмау, қабаттар, фон және сақтау.</string>
+    <string name="tut51_edit">Қосу, таңдау және өңдеу</string>
+    <string name="tut51_edit_text">Пішіндер мен мәтін қосу; таңдау, жылжыту, масштабтау, көшіру және өңдеу; режим мәзірі.</string>
+    <string name="tut51_guides">Сызғыш және пішін трафареті</string>
+    <string name="tut51_guides_text">Сызғышты бұру және өлшемін өзгерту, түрін, бірлігін және масштабын таңдау, жиегімен және трафаретпен салу.</string>
+    <string name="tut51_notes_write">Мәтін, қаламдар және беттер</string>
+    <string name="tut51_notes_write_text">Тақырыптар, жазба қаламдары, бөлектегіш, бет жүгірткісі, бет баптаулары және PDF.</string>
+    <string name="tut51_notes_add">Формулалар, диаграммалар және пішіндер</string>
+    <string name="tut51_notes_add_text">Қосу мәзірі, формулалар, диаграммалар, бағыттауыштар мен пішіндер, бөлімдер, формуламен басқарылатын және элемент пішіндері.</string>
+    <string name="tut51_select_guides">Таңдау, жылжыту және сызғыш</string>
+    <string name="tut51_select_guides_text">Режим мәзірі, Қасиеттер, Жылжыту мен Кеңейту, басып тұрып жылжыту және сызғышпен салу.</string>
+    <string name="tut51_comic_pages">Жақтаулар, үлгілер және беттер</string>
+    <string name="tut51_comic_pages_text">Жақтау үлгілері, сия қаламы, жылдамдық сызықтары, мұқаба, бет нөмірлері, PDF және CBZ.</string>
+    <string name="tut51_comic_cast">Кейіпкерлер, орындар, шарлар және эффектілер</string>
+    <string name="tut51_comic_cast_text">Дайын кейіпкерлер, орын фондары, сөз шарлары, түсініктеме жақтаулары және дыбыс эффектілері.</string>
+    <string name="tut51_simple_draw">Сурет салу және бояу</string>
+    <string name="tut51_simple_draw_text">Қылқалам, пішіндер, бояу және Қасиеттер; жоғарғы мәзірдің екі бөлігі.</string>
+    <string name="tut51_simple_edit">Таңдау, мәтін және фон</string>
+    <string name="tut51_simple_edit_text">Үш мәзір, таңдау мен жылжыту, тіктөртбұрышпен таңдау, мәтін жақтауы, тамызғыш, фон және сақтау.</string>
+    <string name="tut51_simple_guides">Сызғыш, трафарет және суреттен салу</string>
+    <string name="tut51_simple_guides_text">Сызғыш және пішін трафареті; суретті векторлау, оны трафаретке айналдырып, онымен салу.</string>
+    <string name="tut51_kids_more">Сызғыш, трафареттер және тапсырмалар</string>
+    <string name="tut51_kids_more_text">Маскот сызғышты, суретті жылжытуды, сурет тапсырмаларын және трафаретпен салуды көрсетеді.</string>
+    <string name="v51_practice_kind_copy">Қарап салу</string>
+    <string name="v51_practice_intro_copy">Бұрыштағы үлгіге қарап, пішінді үзік жақтаудың ішіне салыңыз. Орны мен өлшемі еркін; пропорциялар маңызды.</string>
+    <string name="v51_practice_kind_timed">Уақытпен салу</string>
+    <string name="v51_practice_intro_timed">Уақыт бітпей тұрып көмекшінің үстінен салыңыз. Таймер бірінші сызығыңызбен басталады; ерте аяқтау жылдамдық ұпайын береді.</string>
+    <string name="v51_practice_group_observe">Бақылап салу</string>
+    <string name="v51_practice_group_figures">Фигуралар мен портреттер</string>
+    <string name="v51_practice_time_up">Уақыт бітті</string>
+    <string name="v51_practice_points">ұпай</string>
+    <string name="v51_practice_record">Жаңа рекорд!</string>
+    <string name="v51_practice_accuracy">Дәлдік</string>
+    <string name="v51_practice_coverage">Қамту</string>
+    <string name="v51_practice_smoothness">Тегістік</string>
+    <string name="v51_practice_speed">Жылдамдық</string>
+    <string name="v51_practice_reward_title">Жарнамамен ашу</string>
+    <string name="v51_practice_reward_body">Бұл жаттығуды біржола ашу үшін қысқа сыйақылы жарнаманы көріңіз. Premium мүшелеріне барлық жаттығулар ашық.</string>
+    <string name="v51_practice_reward_failed">Жарнаманы қазір жүктеу мүмкін болмады. Байланысты тексеріп, сәлден кейін қайталап көріңіз.</string>
+    <string name="v51_practice_reward_watch">Жарнаманы көру</string>
+    <string name="v51_practice_reward_later">Кейінірек</string>
+    <string name="v51_practice_reward_badge">Жарнамамен ашылады</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v55_image_err_memory" formatted="true">Бұл сурет құрылғы жады үшін тым үлкен (%1$s). Қолданба құламауы үшін ол қосылмады; кішірек көшірмесін көріңіз.</string>
+    <string name="v55_image_err_pixels" formatted="true">Ажыратымдылық өңдеуге тым жоғары (%1$d×%2$d, 1 гигапиксельден асады). Кішірек көшірмесін көріңіз.</string>
+</resources>

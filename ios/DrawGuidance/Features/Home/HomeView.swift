@@ -194,12 +194,6 @@ private struct HomeTab: View {
             } else { onOpen(c) }
         }
         .fullScreenCover(isPresented: $debugLive) { LiveCanvasView() }
-        // Mağaza görüntüsü (Aralık 2026): `-dgSketch3D` açılışta yeni 3B çizimi açar
-        .task {
-            guard ProcessInfo.processInfo.arguments.contains("-dgSketch3D") else { return }
-            try? await Task.sleep(nanoseconds: 1_000_000_000)
-            new3d = true
-        }
         #endif
     }
 

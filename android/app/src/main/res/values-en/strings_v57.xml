@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 metinleri: e-posta ve şifreyle giriş, Huawei AppGallery -->
+<resources>
+    <string name="v57_sub_store_huawei">The Premium subscription can\'t be purchased in the AppGallery version yet.</string>
+    <string name="v57_email_sign_in">Sign in with email</string>
+    <string name="v57_email_title">Sign in with email</string>
+    <string name="v57_email_tab_sign_in">Sign in</string>
+    <string name="v57_email_tab_create">Create account</string>
+    <string name="v57_email_label">Email</string>
+    <string name="v57_password_label">Password</string>
+    <string name="v57_password_confirm">Password (again)</string>
+    <string name="v57_password_show">Show password</string>
+    <string name="v57_password_hide">Hide password</string>
+    <string name="v57_password_rule">At least 8 characters</string>
+    <string name="v57_password_mismatch">Passwords don\'t match</string>
+    <string name="v57_email_invalid">Enter a valid email address</string>
+    <string name="v57_forgot_password">Forgot password</string>
+    <string name="v57_reset_sent">A password reset link was sent to %1$s. Check your inbox (and spam folder).</string>
+    <string name="v57_email_submit_sign_in">Sign in</string>
+    <string name="v57_email_submit_create">Create account</string>
+    <string name="v57_create_hint">When your account is created, a verification link is sent to your email. Your password is stored only in Google Firebase and never reaches our server.</string>
+    <string name="v57_verify_sent">Verification email sent; check your inbox.</string>
+    <string name="v57_verify_title">Verify your email</string>
+    <string name="v57_verify_text">To buy a subscription, your email address must be verified. Tap the link in the email, then tap \"I\'ve verified\".</string>
+    <string name="v57_verify_resend">Resend</string>
+    <string name="v57_verify_done">I\'ve verified</string>
+    <string name="v57_verify_ok">Your email address is verified.</string>
+    <string name="v57_verify_still">Your email isn\'t verified yet. Tap the link and try again.</string>
+    <string name="v57_verify_required">Verify your email address first (Settings › Account settings).</string>
+    <string name="v57_err_wrong_password">Wrong email or password.</string>
+    <string name="v57_err_email_in_use">An account with this email already exists. Use the \"Sign in\" tab, or sign in with Google or Apple.</string>
+    <string name="v57_err_too_many">Too many attempts; try again in a little while.</string>
+    <string name="v57_err_email_disabled">Email sign-in isn\'t enabled yet.</string>
+    <string name="v57_delete_password">Enter your password again to delete your account</string>
+</resources>

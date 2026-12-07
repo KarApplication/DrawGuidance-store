@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v40 tasarım: tema, Ana sayfa, Tuvallerim özeti, çizim süresi ve tuval boyutları -->
+<resources>
+    <string name="v40_theme_mode_title">थीम</string>
+    <string name="v40_theme_mode_light">हल्की</string>
+    <string name="v40_theme_mode_dark">गहरी</string>
+    <string name="v40_theme_mode_system">सिस्टम</string>
+    <string name="v40_theme_high_contrast">उच्च कंट्रास्ट</string>
+    <string name="v40_theme_high_contrast_hint">अधिक गहरा टेक्स्ट और किनारे, मोटा चयन फ़्रेम</string>
+    <string name="v40_home_kind_art">खुलकर ड्रॉ करें और रंगें</string>
+    <string name="v40_home_kind_notes">कक्षाओं और विचारों के लिए</string>
+    <string name="v40_home_kind_comic">अपनी कहानी सुनाएँ</string>
+    <string name="v40_home_kind_simple_art">आसानी से ड्रॉ करना शुरू करें</string>
+    <string name="v40_home_kind_simple_notes">तेज़, सरल नोट्स</string>
+    <string name="v40_home_kind_kids">बच्चों के लिए मज़ेदार रंगाई</string>
+    <string name="v40_home_kind_3d">3D आकृतियाँ डिज़ाइन करें</string>
+    <string name="v40_home_group_simple">सरल और आसान</string>
+    <string name="v40_home_group_advanced">हर उपकरण हाथ में</string>
+    <string name="v40_home_most_time_title">जहाँ आपने सबसे अधिक समय बिताया</string>
+    <string name="v40_home_most_time_cd">%1$s, %2$s बिताए</string>
+    <string name="v40_time_lt_minute">1 मिनट से कम</string>
+    <string name="v40_time_minutes">%1$d मिनट</string>
+    <string name="v40_time_hours_minutes">%1$d घंटे %2$d मिनट</string>
+    <string name="v40_time_hours">%1$d घंटे</string>
+    <string name="v40_stats_title">सारांश</string>
+    <string name="v40_stats_total">कुल</string>
+    <string name="v40_stats_week">इस सप्ताह</string>
+    <string name="v40_stats_time">ड्रॉइंग समय</string>
+    <string name="v40_stats_cd">%1$s: %2$s</string>
+    <string name="v40_size_square">वर्गाकार</string>
+    <string name="v40_size_portrait">पोर्ट्रेट</string>
+    <string name="v40_size_landscape">लैंडस्केप</string>
+    <string name="v40_size_wallpaper">फ़ोन वॉलपेपर</string>
+    <string name="v40_size_a4_300">A4 (300 dpi)</string>
+    <string name="v40_size_a4">A4</string>
+    <string name="v40_size_a5">A5</string>
+    <string name="v40_size_letter">Letter</string>
+    <string name="v40_size_a4_landscape">A4 लैंडस्केप</string>
+    <string name="v40_size_comic_page">कॉमिक पृष्ठ</string>
+    <string name="v40_size_us_comic">US कॉमिक</string>
+    <string name="v40_size_manga_b5">मांगा (B5)</string>
+    <string name="v40_size_webtoon">वेबटून</string>
+    <string name="v40_size_custom">कस्टम</string>
+    <string name="v40_size_width">चौड़ाई (%1$s)</string>
+    <string name="v40_size_height">ऊँचाई (%1$s)</string>
+    <string name="v40_size_dpi">DPI</string>
+    <string name="v40_size_result">%1$d × %2$d px</string>
+    <string name="v40_size_error_min">भुजाएँ कम से कम %1$d px होनी चाहिए</string>
+    <string name="v40_size_error_max">भुजाएँ अधिकतम %1$d px हो सकती हैं</string>
+    <string name="v40_size_error_memory">यह आकार डिवाइस की मेमोरी के लिए बहुत बड़ा है</string>
+</resources>

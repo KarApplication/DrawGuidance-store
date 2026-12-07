@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v45 çocuk menüsü: kısa adlar, boya fırçası, fırça boyu, açıklamalar ve ipuçları -->
+    <string name="v45_kids_undo">पूर्ववत</string>
+    <string name="v45_kids_redo">फिर से</string>
+    <string name="v45_kids_pen">पेंसिल</string>
+    <string name="v45_kids_eraser">रबर</string>
+    <string name="v45_kids_paint_brush">रंगो</string>
+    <string name="v45_kids_bucket">बाल्टी</string>
+    <string name="v45_kids_parts">टुकड़े</string>
+    <string name="v45_kids_colors">रंग</string>
+    <string name="v45_kids_shapes">आकृतियाँ</string>
+    <string name="v45_kids_challenge">मिशन</string>
+    <string name="v45_kids_background">कागज़</string>
+    <string name="v45_kids_image">चित्र</string>
+    <string name="v45_kids_text">शब्द</string>
+    <string name="v45_kids_model3d">3D</string>
+    <string name="v45_kids_select">चुनो</string>
+    <string name="v45_kids_eyedropper">रंग कॉपी करो</string>
+    <string name="v45_kids_ruler">रूलर</string>
+    <string name="v45_kids_template">स्टेंसिल</string>
+    <string name="v45_kids_expand">बड़ा</string>
+    <string name="v45_kids_brush_size">ब्रश का आकार</string>
+    <string name="v45_kids_size_thin">पतला</string>
+    <string name="v45_kids_size_medium">मध्यम</string>
+    <string name="v45_kids_size_thick">मोटा</string>
+    <string name="v45_help_kids_pen">पेंसिल से कागज़ पर जो चाहो बनाओ। रंग में इसका रंग और मोटाई चुनो।</string>
+    <string name="v45_help_kids_paint_brush">पेंट ब्रश: उँगली से आकृति के अंदर रंगो। रंग रेखाओं के अंदर रहता है; खाली कागज़ पर जहाँ जाओ वहाँ रंगता है।</string>
+    <string name="v45_help_kids_bucket">पेंट बाल्टी: आकृति के अंदर टैप करो और वह जगह तुम्हारे रंग से भर जाती है। पूरी आकृति रंगने के लिए 2 सेकंड दबाए रखो।</string>
+    <string name="v45_help_kids_parts">अपने चित्र के टुकड़े (रेखाएँ, आकृतियाँ, शब्द) देखो; तुम उन्हें छिपा या हटा सकते हो।</string>
+    <string name="v45_help_kids_colors">पेंसिल का रंग, मोटाई और प्रकार चुनो।</string>
+    <string name="v45_help_kids_shapes">तैयार चित्र और आकृतियाँ: एक चुनो और रखने के लिए कागज़ पर टैप करो।</string>
+    <string name="v45_help_kids_background">कागज़ का रंग बदलता है।</string>
+    <string name="v45_help_kids_brush_size">पेंट ब्रश कितना मोटा है: पतला, मध्यम या मोटा।</string>
+    <string name="v45_challenge_tip_pen">ऊपर से पेंसिल चुनो और उँगली से धीरे-धीरे डैश वाली रेखा पर चलो।</string>
+    <string name="v45_challenge_tip_paint_brush">तुम पेंट ब्रश भी उपयोग कर सकते हो: रंगो चुनो, रंग चुनो और उँगली से क्षेत्र के अंदर रंगो। रंग रेखाओं के अंदर रहता है!</string>
+    <string name="v45_tut_kids_pen">पेंसिल</string>
+    <string name="v45_tut_kids_pen_text">पेंसिल से तुम जो चाहो बना सकते हो। देखो, मैं आसमान में चमकता सूरज बना रहा हूँ!</string>
+</resources>

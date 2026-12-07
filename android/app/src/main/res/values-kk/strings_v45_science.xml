@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v45_tool_params">Мәндер</string>
+    <string name="v45_mode_hint_params">Мәндерді не формуланы өзгертіңіз; пішіндегі тұтқаларды сүйреңіз</string>
+    <string name="v45_vector_edit">Векторды өңдеу</string>
+    <string name="v45_param_formula">Формула</string>
+    <string name="v45_param_formula_hint">Тағайындау (v = 20; θ = 45°), туынды мән (R = 50) немесе қисық (y = 2x² − 3); молекулалар үшін формула (CH3COOH, C6H12O6)</string>
+    <string name="v45_param_less">%1$s азайту</string>
+    <string name="v45_param_more">%1$s арттыру</string>
+    <string name="v45_param_out_of_range">%1$s мәні рұқсат етілген ауқымнан тыс</string>
+    <string name="v45_param_no_match">Формула бұл пішінге сай емес</string>
+    <string name="v45_math_empty">Формула бос</string>
+    <string name="v45_math_unexpected">Күтпеген “%1$s” (%2$d-таңба)</string>
+    <string name="v45_math_parenthesis">Жұпсыз жақша (%1$d-таңба)</string>
+    <string name="v45_math_missing">Операнд жоқ (%1$d-таңба)</string>
+    <string name="v45_math_unknown">Белгісіз атау: %1$s</string>
+    <string name="v45_math_arguments">%1$s үшін аргументтер саны қате</string>
+    <string name="v45_math_div_zero">Нөлге бөлу: нәтиже анықталмаған</string>
+    <string name="v45_math_domain">%1$s бұл мән үшін анықталмаған</string>
+    <string name="v45_math_relation">Мұнда қатынасты қолдануға болмайды</string>
+    <string name="v45_math_overflow">Нәтиже тым үлкен</string>
+    <string name="v45_chem_empty">Формула бос</string>
+    <string name="v45_chem_unknown_element">Белгісіз элемент: %1$s</string>
+    <string name="v45_chem_valence">%1$s атомы валенттілік ережелерін бұзады</string>
+    <string name="v45_chem_hydrogen">Сутек саны бұл құрылымға сай емес</string>
+    <string name="v45_chem_too_large">Молекула салуға тым үлкен (ең көбі %1$s ауыр атом)</string>
+    <string name="v45_chem_ionic">Бұл иондық қосылыс танылмады (%1$s)</string>
+    <string name="v45_chem_parenthesis">Жұпсыз жақшалар</string>
+    <string name="v45_chem_ring">Сақина нөмірі жабылмаған (%1$s)</string>
+    <string name="v45_chem_syntax">Формуланы оқу мүмкін болмады</string>
+    <string name="v45_mol_structural">Құрылымдық</string>
+    <string name="v45_mol_condensed">Қысқартылған</string>
+    <string name="v45_mol_skeletal">Қаңқалық</string>
+    <string name="v45_mol_3d">3D модель</string>
+    <string name="v45_graph_formula">Формула</string>
+    <string name="v45_graph_degrees">Градус</string>
+    <string name="v45_graph_hint_curve">y = f(x); бірнеше қисықты ; арқылы бөліңіз (y = x²; y = 2x + 1)</string>
+    <string name="v45_graph_hint_surface">Бет z = f(x, y) (мыс. x² − y²)</string>
+    <string name="v45_graph_hint_set">Нүкте не шешімдер жиыны (x = 3, x &gt; 2, −1 ≤ x &lt; 3)</string>
+    <string name="v45_graph_hint_sampled">Мәндер f(1), f(2), … ретінде есептеледі (мыс. 2x + 1)</string>
+    <string name="v45_formula_not_computed">Есептеу мүмкін болмады: %1$s</string>
+</resources>

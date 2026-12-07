@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v48_tut_title">नए मेनू</string>
+    <string name="v48_tut_summary">नवीनतम संस्करण में बदले मेनू से मिलिए।</string>
+    <string name="v48_tut_modes_t">चार मोड</string>
+    <string name="v48_tut_modes_b">मोड मेनू अब चुनें, ड्रॉ, जोड़ें, संपादित करें है। घुमाएँ, आकार बदलें और काटें संपादित करें के अंदर हैं।</string>
+    <string name="v48_tut_props_t">गुण</string>
+    <string name="v48_tut_props_b">पुराना \"ब्रश सेटिंग्स\" अब \"गुण\" है: यह चुने गए टूल की सेटिंग्स दिखाता है। यह ब्रश, रबर, पेन या टेक्स्ट टूल के लिए भरता है।</string>
+    <string name="v48_tut_move_t">खिसकाएँ और फैलाएँ</string>
+    <string name="v48_tut_move_b">खिसकाएँ और फैलाएँ संपादित करें के अंदर दो अलग बटन हैं। खिसकाएँ तत्व चुने होने पर, फैलाएँ कैनवस चुने होने पर काम करता है।</string>
+    <string name="v48_tut_three_t">तीन मेनू</string>
+    <string name="v48_tut_three_b">पोर्ट्रेट स्क्रीन पर सरल मोड में तीन मेनू हैं: जोड़ें, ड्रॉ, चुनें और संपादित करें। हर मेनू एक पंक्ति है; न समाए तो बगल में स्क्रॉल होता है।</string>
+    <string name="v48_tut_kids_t">नया क्रम</string>
+    <string name="v48_tut_kids_b">टूल फिर से क्रमबद्ध किए गए: पेन, रबर, रंगो, आकृतियाँ, मिशन, स्टेंसिल और शब्द पहले आते हैं।</string>
+    <string name="v48_tut_kids2_t">मिशन</string>
+    <string name="v48_tut_kids2_b">ड्रॉइंग मिशन पहले टूल में हैं। बच्चों के मोड से 3D आकृतियाँ जोड़ना हटा दिया गया।</string>
+</resources>

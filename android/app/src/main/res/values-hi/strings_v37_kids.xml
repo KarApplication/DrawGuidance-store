@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kids_mascot_name">पेंटी</string>
+    <string name="kids_mascot_open">पेंटी को बुलाओ</string>
+    <string name="kids_mascot_cd">पेंटी, तुम्हारा ड्रॉइंग दोस्त</string>
+    <string name="kids_mascot_next">ठीक है</string>
+    <string name="kids_mascot_end">खत्म</string>
+    <string name="kids_mascot_close">बंद करो</string>
+    <string name="kids_mascot_apply">लागू करो</string>
+    <string name="kids_mascot_hello">नमस्ते, मैं पेंटी हूँ! जब तुम ड्रॉ करते हो, मैं हमेशा यहीं रहता हूँ। मुझे टैप करो और मैं तुम्हें एक टिप दूँगा।</string>
+
+    <string name="kids_tip_1">पेंट बाल्टी चुनो, रंग चुनो और किसी आकृति पर टैप करो: जहाँ टैप करोगे वह रंग जाएगा!</string>
+    <string name="kids_tip_2">किसी आकृति पर 2 सेकंड उँगली रखो और पूरी आकृति एक साथ रंग जाएगी।</string>
+    <string name="kids_tip_3">ओह? ऊपर वाला पीछे का तीर तुम्हारा पिछला कदम पूर्ववत करता है।</string>
+    <string name="kids_tip_4">तैयार चित्रों से घर या गुब्बारे जोड़ो और जैसे चाहो वैसे रंगो।</string>
+    <string name="kids_tip_5">क्या तुमने कागज़ का रंग बदलकर देखा है? यह आसमान की तरह नीला हो सकता है!</string>
+
+    <string name="kids_praise_1">बहुत सुंदर लग रहा है! तुम बहुत अच्छा ड्रॉ करते हो।</string>
+    <string name="kids_praise_2">शानदार! ऐसे ही चलते रहो, बहुत बढ़िया!</string>
+    <string name="kids_praise_3">मुझे बहुत पसंद आया! अब आगे क्या?</string>
+
+    <string name="kids_say_shape_1">यह तो %1$s है! क्या मैं इसे साफ़-सुथरा बना दूँ?</string>
+    <string name="kids_say_shape_2">वाह, तुमने %1$s बनाया! क्या मैं इसकी रेखाएँ सीधी कर दूँ?</string>
+    <string name="kids_say_shape_3">कितना प्यारा %1$s! क्या इसके किनारे साफ़ कर दें?</string>
+    <string name="kids_say_template_1">यह %1$s जैसा लगता है! क्या मैं इसे तैयार चित्र से बदल दूँ?</string>
+    <string name="kids_say_template_2">ओह, यह %1$s जैसा है! मैं इसे रंगने में आसान चित्र बना सकता हूँ!</string>
+    <string name="kids_say_template_3">हम्म… मुझे लगता है तुम %1$s बनाना चाहते थे। क्या मैं यहाँ एक तैयार रख दूँ?</string>
+    <string name="kids_say_all_1">तुमने %1$d आकृतियाँ बनाईं! क्या मैं सबको एक साथ ठीक कर दूँ?</string>
+    <string name="kids_say_all_2">मैं एक बार में %1$d आकृतियों की रेखाएँ साफ़ कर सकता हूँ। करें?</string>
+    <string name="kids_say_text_1">मुझे लगता है तुमने “%1$s” लिखा! क्या मैं इसे सुंदर टेक्स्ट बना दूँ?</string>
+    <string name="kids_say_text_2">मैं “%1$s” पढ़ पाया! क्या मैं इसे साफ़ अक्षरों में लिख दूँ?</string>
+    <string name="kids_say_part_1">मैं %2$d भाग जोड़कर यह %1$s ड्रॉइंग पूरी कर सकता हूँ। जोड़ दूँ?</string>
+    <string name="kids_say_part_2">अपनी ड्रॉइंग को %1$s की तरह पूरा करना चाहोगे? मैं %2$d भाग जोड़ दूँगा!</string>
+
+    <string name="tut_kids">चलो पेंटी के साथ ड्रॉ करें</string>
+    <string name="tut_kids_text">पेंटी तुम्हें उपकरण दिखाता है और कदम-दर-कदम तुम्हारे साथ एक चित्र बनाता है।</string>
+    <string name="tut_kids_1">नमस्ते!</string>
+    <string name="tut_kids_1_text">मैं पेंटी हूँ! मैं तुम्हें ड्रॉइंग के उपकरण दिखाऊँगा और हम मिलकर एक बड़ा चित्र बनाएँगे। तैयार हो?</string>
+    <string name="tut_kids_2">ब्रश</string>
+    <string name="tut_kids_2_text">ब्रश से तुम जो चाहो बना सकते हो। देखो, मैं आसमान में चमकता सूरज बना रहा हूँ!</string>
+    <string name="tut_kids_3">तैयार चित्र</string>
+    <string name="tut_kids_3_text">आकृति बटन तैयार चित्र जोड़ता है। मैं एक घर और रंग-बिरंगे गुब्बारे रख रहा हूँ।</string>
+    <string name="tut_kids_4">पेंट बाल्टी</string>
+    <string name="tut_kids_4_text">बाल्टी चुनो, रंग चुनो और आकृति के अंदर टैप करो: जहाँ टैप करोगे वह रंग जाएगा। लाल छत और पीली दीवार!</string>
+    <string name="tut_kids_5">सब रंग दो</string>
+    <string name="tut_kids_5_text">किसी आकृति पर 2 सेकंड उँगली रखो: घेरा भरते ही पूरी आकृति रंग जाती है। सारे गुब्बारे गुलाबी!</string>
+    <string name="tut_kids_6">रबर</string>
+    <string name="tut_kids_6_text">रबर उन रेखाओं को मिटाता है जो तुम्हें नहीं चाहिए। मैं यह घसीट मिटा रहा हूँ।</string>
+    <string name="tut_kids_7">पूर्ववत</string>
+    <string name="tut_kids_7_text">कुछ गलत हो गया? पीछे का तीर पिछला कदम पूर्ववत करता है, आगे का तीर उसे फिर करता है।</string>
+    <string name="tut_kids_8">कागज़ का रंग</string>
+    <string name="tut_kids_8_text">तुम कागज़ का रंग भी बदल सकते हो। मैं इसे आसमानी नीला बना रहा हूँ!</string>
+    <string name="tut_kids_9">हो गया!</string>
+    <string name="tut_kids_9_text">आखिर में थोड़ी हरी घास! हमारा चित्र तैयार है। अब तुम्हारी बारी, सबसे सुंदर चित्र बनाओ!</string>
+
+    <string name="kids_home_say">चाहो तो सबसे मज़ेदार ड्रॉइंग बनाना शुरू करो</string>
+    <string name="kids_home_title">बच्चों का मोड</string>
+    <string name="kids_home_start">चलो शुरू करें</string>
+    <string name="kids_home_dismiss">अभी नहीं</string>
+    <string name="kids_canvas_name">मेरा चित्र</string>
+</resources>

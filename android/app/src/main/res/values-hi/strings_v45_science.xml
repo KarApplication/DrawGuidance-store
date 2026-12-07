@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v45 bilim: formüllü fen şekilleri, grafik formülü, molekül görünümleri -->
+<resources>
+    <string name="v45_tool_params">मान</string>
+    <string name="v45_mode_hint_params">मान या सूत्र बदलें; आकृति पर हैंडल खींचें</string>
+    <string name="v45_vector_edit">वेक्टर संपादित करें</string>
+    <string name="v45_param_formula">सूत्र</string>
+    <string name="v45_param_formula_hint">निर्धारण (v = 20; θ = 45°), व्युत्पन्न मान (R = 50) या वक्र (y = 2x² − 3); अणुओं के लिए सूत्र (CH3COOH, C6H12O6)</string>
+    <string name="v45_param_less">%1$s घटाएँ</string>
+    <string name="v45_param_more">%1$s बढ़ाएँ</string>
+    <string name="v45_param_out_of_range">%1$s का मान अनुमत सीमा से बाहर है</string>
+    <string name="v45_param_no_match">सूत्र इस आकृति में फ़िट नहीं होता</string>
+    <string name="v45_math_empty">सूत्र खाली है</string>
+    <string name="v45_math_unexpected">अनपेक्षित “%1$s” (अक्षर %2$d)</string>
+    <string name="v45_math_parenthesis">बेमेल कोष्ठक (अक्षर %1$d)</string>
+    <string name="v45_math_missing">संकार्य गायब (अक्षर %1$d)</string>
+    <string name="v45_math_unknown">अज्ञात नाम: %1$s</string>
+    <string name="v45_math_arguments">%1$s के लिए तर्कों की संख्या गलत है</string>
+    <string name="v45_math_div_zero">शून्य से भाग: परिणाम अपरिभाषित है</string>
+    <string name="v45_math_domain">इस मान के लिए %1$s अपरिभाषित है</string>
+    <string name="v45_math_relation">यहाँ संबंध का उपयोग नहीं किया जा सकता</string>
+    <string name="v45_math_overflow">परिणाम बहुत बड़ा है</string>
+    <string name="v45_chem_empty">सूत्र खाली है</string>
+    <string name="v45_chem_unknown_element">अज्ञात तत्व: %1$s</string>
+    <string name="v45_chem_valence">%1$s परमाणु संयोजकता नियम तोड़ता है</string>
+    <string name="v45_chem_hydrogen">हाइड्रोजन की संख्या इस संरचना में फ़िट नहीं होती</string>
+    <string name="v45_chem_too_large">अणु बनाने के लिए बहुत बड़ा है (अधिकतम %1$s भारी परमाणु)</string>
+    <string name="v45_chem_ionic">यह आयनिक यौगिक पहचाना नहीं गया (%1$s)</string>
+    <string name="v45_chem_parenthesis">बेमेल कोष्ठक</string>
+    <string name="v45_chem_ring">वलय संख्या बंद नहीं हुई (%1$s)</string>
+    <string name="v45_chem_syntax">सूत्र पढ़ा नहीं जा सका</string>
+    <string name="v45_mol_structural">संरचनात्मक</string>
+    <string name="v45_mol_condensed">संघनित</string>
+    <string name="v45_mol_skeletal">कंकाल</string>
+    <string name="v45_mol_3d">3D मॉडल</string>
+    <string name="v45_graph_formula">सूत्र</string>
+    <string name="v45_graph_degrees">डिग्री</string>
+    <string name="v45_graph_hint_curve">y = f(x); कई वक्रों को ; से अलग करें (y = x²; y = 2x + 1)</string>
+    <string name="v45_graph_hint_surface">सतह z = f(x, y) (जैसे x² − y²)</string>
+    <string name="v45_graph_hint_set">एक बिंदु या हल समुच्चय (x = 3, x &gt; 2, −1 ≤ x &lt; 3)</string>
+    <string name="v45_graph_hint_sampled">मान f(1), f(2), … के रूप में गणना किए जाते हैं (जैसे 2x + 1)</string>
+    <string name="v45_formula_not_computed">गणना नहीं हो सकी: %1$s</string>
+</resources>

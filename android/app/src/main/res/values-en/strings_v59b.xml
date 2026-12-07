@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v59 (1.16.0) son teslim: 3B Çizim fırça kategorileri -->
+<resources>
+    <string name="v59b_sk_cat_pencil">Pencils</string>
+    <string name="v59b_sk_cat_ink">Ink</string>
+    <string name="v59b_sk_cat_paint">Paint</string>
+    <string name="v59b_sk_cat_dry">Dry media</string>
+    <string name="v59b_sk_cat_effect">Effects</string>
+    <string name="v59b_sk_cat_personal">Personal</string>
+    <string name="v59b_sk_video_saving">Saving… %1$d%%</string>
+    <string name="v59b_sk_video_stop">Stop</string>
+    <string name="v59b_sk_video_saved_at">Saved: %1$s (also in Saved)</string>
+    <string name="v59b_brush_new">New brush</string>
+    <string name="v59b_brush_save_as">Save as new brush</string>
+    <string name="v59b_brush_pick_image">Choose image</string>
+    <string name="v59b_brush_saved">Added to your brush library</string>
+    <string name="v59b_verify_prompt_title">Verify your email</string>
+    <string name="v59b_verify_prompt_text">%1$s is not verified yet. In account settings you can send a verification email and tap its link. It is needed for subscriptions and account recovery.</string>
+    <string name="v59b_verify_prompt_open">Go to account settings</string>
+    <string name="v59b_verify_prompt_later">Later</string>
+    <string name="v59b_sk_video_photos">Also add to Photos</string>
+</resources>

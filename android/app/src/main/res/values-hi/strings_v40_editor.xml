@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v40 çizim ekranı: arka planı taşıma/boyutlandırma -->
+<resources>
+    <string name="bg_transform">खिसकाएँ / आकार बदलें</string>
+    <string name="bg_transform_hint">पृष्ठभूमि खींचें; दो उँगलियों या कोनों से आकार बदलें</string>
+    <string name="bg_transform_reset">रीसेट करें</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v59 (1.16.0) son teslim: 3B Çizim fırça kategorileri -->
+<resources>
+    <string name="v59b_sk_cat_pencil">Қарындаштар</string>
+    <string name="v59b_sk_cat_ink">Сия</string>
+    <string name="v59b_sk_cat_paint">Бояу</string>
+    <string name="v59b_sk_cat_dry">Құрғақ бояу</string>
+    <string name="v59b_sk_cat_effect">Эффектілер</string>
+    <string name="v59b_sk_cat_personal">Жеке</string>
+    <string name="v59b_sk_video_saving">Сақталуда… %1$d%%</string>
+    <string name="v59b_sk_video_stop">Тоқтату</string>
+    <string name="v59b_sk_video_saved_at">Сақталды: %1$s (Сақталғандарда да)</string>
+    <string name="v59b_brush_new">Жаңа қылқалам</string>
+    <string name="v59b_brush_save_as">Жаңа қылқалам ретінде сақтау</string>
+    <string name="v59b_brush_pick_image">Сурет таңдау</string>
+    <string name="v59b_brush_saved">Қылқалам кітапханаңызға қосылды</string>
+    <string name="v59b_verify_prompt_title">Электрондық поштаңызды растаңыз</string>
+    <string name="v59b_verify_prompt_text">%1$s әлі расталмаған. Тіркелгі баптауларында растау хатын жіберіп, сілтемесін басыңыз. Бұл жазылым мен тіркелгіні қалпына келтіру үшін қажет.</string>
+    <string name="v59b_verify_prompt_open">Тіркелгі баптауларына өту</string>
+    <string name="v59b_verify_prompt_later">Кейінірек</string>
+    <string name="v59b_sk_video_photos">Фотосуреттерге де қосу</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v41_bg_apply">Қолдану</string>
+    <string name="v41_bg_hint">Таңдап, Қолдану түймесін түртіңіз: ескі фон алынады</string>
+    <string name="v41_bg_pending">Өзгерістер әлі қолданылмаған</string>
+    <string name="v41_bg_selected">Фон таңдалды</string>
+    <string name="v41_bg_selected_hint">Фонды ауыстырыңыз, мөлдірлігін реттеңіз не жойыңыз</string>
+    <string name="v41_bg_opacity">Мөлдірлік</string>
+    <string name="v41_bg_change">Ауыстыру</string>
+    <string name="v41_bg_remove">Жою</string>
+    <string name="v41_bg_element">Фон</string>
+    <string name="v41_bg_element_none">Фонсыз</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v40 çocuk modu: 50 seviyelik çizim görevi, Premium seviyeler ve maskotun görev önerisi -->
+<resources>
+    <string name="v40_challenge_state_premium">Premium</string>
+    <string name="v40_challenge_premium_note">स्तर %1$d–%2$d Premium से खुलते हैं</string>
+    <string name="v40_challenge_suggest_new">नमस्ते! मेरे साथ ड्रॉइंग मिशन खेलना चाहोगे? हम स्तर-दर-स्तर ड्रॉ करेंगे और तारे जमा करेंगे!</string>
+    <string name="v40_challenge_suggest_resume">फिर से स्वागत है! क्या स्तर %1$d से ड्रॉइंग मिशन जारी रखें?</string>
+    <string name="v40_challenge_suggest_premium">तुमने सभी मुफ़्त स्तर पार कर लिए! अगले स्तर Premium से खुलते हैं।</string>
+    <string name="v40_challenge_suggest_start">शुरू करें</string>
+    <string name="v40_challenge_suggest_cancel">रद्द करें</string>
+    <string name="v40_challenge_suggest_cd">पेंटी ड्रॉइंग मिशन सुझाता है</string>
+    <string name="v40_challenge_body_resume">तुम बहुत अच्छा कर रहे हो! %1$d / %2$d स्तर पार।</string>
+    <string name="v40_challenge_body_premium">बढ़िया! तुमने सभी %1$d मुफ़्त स्तर पार किए। बाकी %2$d स्तर Premium से खुलते हैं।</string>
+    <string name="v40_challenge_body_all_done">शानदार! तुमने सभी %1$d स्तर पार किए। और तारे जमा करने के लिए कोई स्तर फिर से खेलो।</string>
+    <string name="v40_challenge_go_premium">Premium देखें</string>
+    <string name="v40_challenge_replay">फिर से खेलें (%1$d)</string>
+</resources>

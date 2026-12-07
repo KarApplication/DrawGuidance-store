@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v53_sg_airplane">Ұшақ</string>
+    <string name="v53_sg_backpack">Арқа сөмке</string>
+    <string name="v53_sg_bicycle">Велосипед</string>
+    <string name="v53_sg_bird_fly">Құс (ұшып бара жатқан)</string>
+    <string name="v53_sg_box_1p">Қорап (бір нүктелі)</string>
+    <string name="v53_sg_butterfly">Көбелек</string>
+    <string name="v53_sg_camera">Камера</string>
+    <string name="v53_sg_cat_walk">Мысық (жүріп бара жатқан)</string>
+    <string name="v53_sg_clock">Сағат</string>
+    <string name="v53_sg_cow">Сиыр</string>
+    <string name="v53_sg_cylinder_lying">Жатқан цилиндр</string>
+    <string name="v53_sg_dog_sit">Ит (отырған)</string>
+    <string name="v53_sg_dragon">Айдаһар</string>
+    <string name="v53_sg_elephant">Піл</string>
+    <string name="v53_sg_face_3q">Бет (үштен төрт)</string>
+    <string name="v53_sg_guitar">Гитара</string>
+    <string name="v53_sg_hand_open">Ашық алақан</string>
+    <string name="v53_sg_headphones">Құлаққап</string>
+    <string name="v53_sg_house_2p">Үй (екі нүктелі)</string>
+    <string name="v53_sg_human_3q">Адам (үштен төрт)</string>
+    <string name="v53_sg_human_run">Адам (жүгіріп бара жатқан)</string>
+    <string name="v53_sg_human_sit">Адам (отырған)</string>
+    <string name="v53_sg_laptop">Ноутбук</string>
+    <string name="v53_sg_rabbit">Қоян</string>
+    <string name="v53_sg_rose">Раушан</string>
+    <string name="v53_sg_ship">Кеме</string>
+    <string name="v53_sg_sofa">Диван</string>
+    <string name="v53_sg_street_1p">Көше (бір нүктелі)</string>
+    <string name="v53_sg_teapot">Шәйнек</string>
+    <string name="v53_sg_tower">Мұнара</string>
+    <string name="v53_sg_umbrella">Қолшатыр</string>
+    <string name="v53_sg_wine_glass">Аяқты бокал</string>
+    <string name="v54_image_err_dimensions" formatted="true">Ажыратымдылық тым жоғары (%1$d×%2$d). Әр жағы ең көбі 8192 px, барлығы ең көбі 64 MP болуы мүмкін.</string>
+    <string name="v54_image_err_suspicious">Бұл файл қауіпсіз сурет емес: онда код не басқа файл бар. Ол қосылмады.</string>
+    <string name="v54_image_err_too_large" formatted="true">Файл тым үлкен: %1$s. Ең көбі 10 МБ.</string>
+    <string name="v54_image_warn_near_limit" formatted="true">Файл 10 МБ шегіне жақын (%1$s).</string>
+    <string name="v54_share_pair_connect">Қосылу</string>
+    <string name="v54_share_pair_enter" formatted="true">%1$s көрсеткен 6 таңбалы жұптау кодын енгізіңіз.</string>
+    <string name="v54_share_pair_old">Басқа құрылғыдағы қолданба ескірген; шифрланған бөлісу үшін оны жаңартыңыз.</string>
+    <string name="v54_share_pair_renew">Жұптауды жаңарту керек; қайта қосылып, кодты енгізіңіз.</string>
+    <string name="v54_share_pair_show" formatted="true">%1$s қосылғысы келеді. Сол құрылғыға мына кодты енгізіңіз:</string>
+    <string name="v54_share_pair_show_note">Код тек осы байланысқа арналған; тасымалдау шифрланған.</string>
+    <string name="v54_share_pair_title">Жұптау коды</string>
+    <string name="v54_share_pair_wrong">Жұптау коды қате; қайталап көріңіз.</string>
+    <string name="v54_template_choose_canvas">Кенептен таңдау</string>
+    <string name="v54_template_choose_message">Үлгі үшін ештеңе таңдалмаған. Сурет көмекшілерінің не пішіндердің бірін таңдаңыз немесе кенептегі пішінді түртіңіз.</string>
+    <string name="v54_template_choose_shapes">Пішіндер</string>
+    <string name="v54_template_helper_hint">Таңдаған көмекшінің сызықтары пішін үлгісіне айналады; бойымен салу үшін оларға жақын салыңыз.</string>
+</resources>

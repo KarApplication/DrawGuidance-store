@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v59 (1.16.0) son teslim: 3B Çizim fırça kategorileri -->
+<resources>
+    <string name="v59b_sk_cat_pencil">पेंसिलें</string>
+    <string name="v59b_sk_cat_ink">स्याही</string>
+    <string name="v59b_sk_cat_paint">पेंट</string>
+    <string name="v59b_sk_cat_dry">सूखे रंग</string>
+    <string name="v59b_sk_cat_effect">इफ़ेक्ट</string>
+    <string name="v59b_sk_cat_personal">निजी</string>
+    <string name="v59b_sk_video_saving">सहेजा जा रहा है… %1$d%%</string>
+    <string name="v59b_sk_video_stop">रोकें</string>
+    <string name="v59b_sk_video_saved_at">सहेजा गया: %1$s (सहेजे गए में भी)</string>
+    <string name="v59b_brush_new">नया ब्रश</string>
+    <string name="v59b_brush_save_as">नए ब्रश के रूप में सहेजें</string>
+    <string name="v59b_brush_pick_image">छवि चुनें</string>
+    <string name="v59b_brush_saved">आपकी ब्रश लाइब्रेरी में जोड़ा गया</string>
+    <string name="v59b_verify_prompt_title">अपना ईमेल सत्यापित करें</string>
+    <string name="v59b_verify_prompt_text">%1$s अभी सत्यापित नहीं है। खाता सेटिंग में सत्यापन ईमेल भेजें और उसके लिंक पर टैप करें। यह सदस्यता और खाता पुनर्प्राप्ति के लिए ज़रूरी है।</string>
+    <string name="v59b_verify_prompt_open">खाता सेटिंग पर जाएँ</string>
+    <string name="v59b_verify_prompt_later">बाद में</string>
+    <string name="v59b_sk_video_photos">फ़ोटो में भी जोड़ें</string>
+</resources>

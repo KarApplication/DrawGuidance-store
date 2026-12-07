@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 metinleri: e-posta ve şifreyle giriş, Huawei AppGallery -->
+<resources>
+    <string name="v57_sub_store_huawei">لا يمكن شراء اشتراك Premium في إصدار AppGallery بعد.</string>
+    <string name="v57_email_sign_in">تسجيل الدخول بالبريد الإلكتروني</string>
+    <string name="v57_email_title">تسجيل الدخول بالبريد الإلكتروني</string>
+    <string name="v57_email_tab_sign_in">تسجيل الدخول</string>
+    <string name="v57_email_tab_create">إنشاء حساب</string>
+    <string name="v57_email_label">البريد الإلكتروني</string>
+    <string name="v57_password_label">كلمة المرور</string>
+    <string name="v57_password_confirm">كلمة المرور (مرة أخرى)</string>
+    <string name="v57_password_show">إظهار كلمة المرور</string>
+    <string name="v57_password_hide">إخفاء كلمة المرور</string>
+    <string name="v57_password_rule">8 أحرف على الأقل</string>
+    <string name="v57_password_mismatch">كلمتا المرور غير متطابقتين</string>
+    <string name="v57_email_invalid">أدخل عنوان بريد إلكتروني صالحًا</string>
+    <string name="v57_forgot_password">نسيت كلمة المرور</string>
+    <string name="v57_reset_sent">تم إرسال رابط إعادة تعيين كلمة المرور إلى %1$s. تحقّق من صندوق الوارد (ومجلد الرسائل غير المرغوب فيها).</string>
+    <string name="v57_email_submit_sign_in">تسجيل الدخول</string>
+    <string name="v57_email_submit_create">إنشاء الحساب</string>
+    <string name="v57_create_hint">عند إنشاء الحساب يُرسل رابط تحقق إلى بريدك. تُحفظ كلمة المرور في Google Firebase فقط ولا تصل إلى خادمنا.</string>
+    <string name="v57_verify_sent">تم إرسال رسالة التحقق؛ تحقّق من صندوق الوارد.</string>
+    <string name="v57_verify_title">تحقّق من بريدك الإلكتروني</string>
+    <string name="v57_verify_text">لشراء اشتراك يجب التحقق من عنوان بريدك الإلكتروني. اضغط الرابط في الرسالة ثم اضغط \"تم التحقق\".</string>
+    <string name="v57_verify_resend">إعادة الإرسال</string>
+    <string name="v57_verify_done">تم التحقق</string>
+    <string name="v57_verify_ok">تم التحقق من عنوان بريدك الإلكتروني.</string>
+    <string name="v57_verify_still">لم يتم التحقق من البريد بعد. اضغط الرابط ثم حاول مجددًا.</string>
+    <string name="v57_verify_required">تحقّق من عنوان بريدك الإلكتروني أولًا (الإعدادات › إعدادات الحساب).</string>
+    <string name="v57_err_wrong_password">البريد الإلكتروني أو كلمة المرور غير صحيحة.</string>
+    <string name="v57_err_email_in_use">يوجد حساب بهذا البريد بالفعل. استخدم تبويب \"تسجيل الدخول\" أو سجّل الدخول عبر Google أو Apple.</string>
+    <string name="v57_err_too_many">محاولات كثيرة جدًا؛ حاول بعد قليل.</string>
+    <string name="v57_err_email_disabled">تسجيل الدخول بالبريد الإلكتروني غير مفعّل بعد.</string>
+    <string name="v57_delete_password">أدخل كلمة المرور مرة أخرى لحذف حسابك</string>
+</resources>

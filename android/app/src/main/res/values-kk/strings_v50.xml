@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="lines_krackle">Энергия сықыры</string>
+    <string name="lines_impact">Соққы жұлдызы</string>
+    <string name="lines_surprise">Таңданыс белгілері</string>
+    <string name="lines_electric">Электр</string>
+    <string name="lines_benday">Бен-Дей нүктелері</string>
+    <string name="lines_gloom">Мұң сызықтары (тате-сен)</string>
+    <string name="lines_sparkle">Жарқылдар (кира-кира)</string>
+    <string name="lines_crosshatch">Айқас штрих (каке-ами)</string>
+    <string name="lines_speed_dense">Тығыз жылдамдық (рюсен)</string>
+    <string name="v50_lines_style_comic">Комикс</string>
+    <string name="v50_lines_style_manga">Манга</string>
+    <string name="v50_lines_add">Қосу: %1$s</string>
+    <string name="v50_lines_reset">Қалпына келтіру</string>
+</resources>

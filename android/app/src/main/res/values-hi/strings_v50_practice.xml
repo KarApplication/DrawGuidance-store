@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v50 yetişkin çizim alıştırmaları -->
+<resources>
+    <string name="v50_practice">अभ्यास</string>
+    <string name="v50_practice_title">ड्रॉइंग अभ्यास</string>
+    <string name="v50_practice_subtitle">एक अभ्यास चुनें। कागज़ पर आपकी ड्रॉइंग बनी रहती है; केवल अभ्यास के दौरान बनाई गई चीज़ों को अंक मिलते हैं।</string>
+    <string name="v50_practice_kind_trace">ऊपर से बनाएँ</string>
+    <string name="v50_practice_kind_fade">मिटती गाइड</string>
+    <string name="v50_practice_kind_mirror">समरूपता पूरी करें</string>
+    <string name="v50_practice_intro_trace">डैश वाली रेखाओं पर सहज, बिना टूटे स्ट्रोक से चलें।</string>
+    <string name="v50_practice_intro_fade">गाइड कुछ सेकंड दिखती है। आकृति याद करें, फिर गाइड के बिना बनाएँ।</string>
+    <string name="v50_practice_intro_mirror">बायाँ आधा और समरूपता अक्ष दिए गए हैं। पूरी आकृति बनाएँ।</string>
+    <string name="v50_practice_group_basics">मूल अभ्यास</string>
+    <string name="v50_practice_group_patterns">पैटर्न</string>
+    <string name="v50_practice_group_volume">आयतन और परिप्रेक्ष्य</string>
+    <string name="v50_practice_group_motifs">ज्यामिति और मोटिफ़</string>
+    <string name="v50_practice_group_subjects">विषय</string>
+    <string name="v50_practice_stop">अभ्यास समाप्त करें</string>
+    <string name="v50_practice_done">हो गया</string>
+    <string name="v50_practice_hint">संकेत</string>
+    <string name="v50_practice_list">सूची</string>
+    <string name="v50_practice_close">बंद करें</string>
+    <string name="v50_practice_score">%1$d / 100</string>
+    <string name="v50_practice_best">सर्वश्रेष्ठ: %1$d</string>
+    <string name="v50_practice_hints_used">%1$d संकेत उपयोग किए (−%2$d अंक)</string>
+    <string name="v50_practice_passed">शानदार!</string>
+    <string name="v50_practice_failed">थोड़ा और प्रयास करें</string>
+    <string name="v50_practice_next">अगला</string>
+    <string name="v50_practice_retry">फिर से प्रयास करें</string>
+    <string name="v50_practice_level">%1$d / %2$d</string>
+    <string name="v50_practice_progress">%1$d / %2$d अभ्यास पास</string>
+    <string name="v50_help_practice">रेखा, दीर्घवृत्त, पैटर्न और परिप्रेक्ष्य अभ्यास: ऊपर से बनाएँ, मिटती गाइड से बनाएँ या समरूपता पूरी करें; आपकी ड्रॉइंग को अंक मिलते हैं।</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 metinleri: e-posta ve şifreyle giriş, Huawei AppGallery -->
+<resources>
+    <string name="v57_sub_store_huawei">AppGallery 버전에서는 아직 프리미엄 구독을 구매할 수 없습니다.</string>
+    <string name="v57_email_sign_in">이메일로 로그인</string>
+    <string name="v57_email_title">이메일 로그인</string>
+    <string name="v57_email_tab_sign_in">로그인</string>
+    <string name="v57_email_tab_create">계정 만들기</string>
+    <string name="v57_email_label">이메일</string>
+    <string name="v57_password_label">비밀번호</string>
+    <string name="v57_password_confirm">비밀번호 확인</string>
+    <string name="v57_password_show">비밀번호 표시</string>
+    <string name="v57_password_hide">비밀번호 숨기기</string>
+    <string name="v57_password_rule">8자 이상</string>
+    <string name="v57_password_mismatch">비밀번호가 일치하지 않습니다</string>
+    <string name="v57_email_invalid">올바른 이메일 주소를 입력하세요</string>
+    <string name="v57_forgot_password">비밀번호를 잊으셨나요?</string>
+    <string name="v57_reset_sent">비밀번호 재설정 링크를 %1$s(으)로 보냈습니다. 받은편지함(및 스팸함)을 확인하세요.</string>
+    <string name="v57_email_submit_sign_in">로그인</string>
+    <string name="v57_email_submit_create">계정 만들기</string>
+    <string name="v57_create_hint">계정이 만들어지면 이메일로 인증 링크가 전송됩니다. 비밀번호는 Google Firebase에만 저장되며 저희 서버로 전송되지 않습니다.</string>
+    <string name="v57_verify_sent">인증 이메일을 보냈습니다. 받은편지함을 확인하세요.</string>
+    <string name="v57_verify_title">이메일 인증</string>
+    <string name="v57_verify_text">구독을 구매하려면 이메일 주소를 인증해야 합니다. 이메일의 링크를 누른 다음 \"인증했어요\"를 누르세요.</string>
+    <string name="v57_verify_resend">다시 보내기</string>
+    <string name="v57_verify_done">인증했어요</string>
+    <string name="v57_verify_ok">이메일 주소가 인증되었습니다.</string>
+    <string name="v57_verify_still">아직 이메일이 인증되지 않았습니다. 링크를 누른 후 다시 시도하세요.</string>
+    <string name="v57_verify_required">먼저 이메일 주소를 인증하세요(설정 › 계정 설정).</string>
+    <string name="v57_err_wrong_password">이메일 또는 비밀번호가 올바르지 않습니다.</string>
+    <string name="v57_err_email_in_use">이 이메일로 된 계정이 이미 있습니다. \"로그인\" 탭을 사용하거나 Google 또는 Apple로 로그인하세요.</string>
+    <string name="v57_err_too_many">시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.</string>
+    <string name="v57_err_email_disabled">이메일 로그인이 아직 활성화되지 않았습니다.</string>
+    <string name="v57_delete_password">계정을 삭제하려면 비밀번호를 다시 입력하세요</string>
+</resources>

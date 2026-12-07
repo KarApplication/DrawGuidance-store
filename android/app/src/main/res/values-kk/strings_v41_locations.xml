@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v41_add_location">Орын фоны</string>
+    <string name="v41_loc_title">Орын фонын қосу</string>
+    <string name="v41_loc_hint">Стиль мен санатты таңдап, фонды түртіңіз, сосын оны жақтауға тастаңыз немесе бүкіл бетке қолданыңыз.</string>
+    <string name="v41_loc_place_hint">Түртіңіз не жақтауға сүйреңіз: фон сол жақтауға сыяды. Бүкіл бетті жабу үшін жақтаулардан тыс тастаңыз.</string>
+    <string name="v41_loc_whole_page">Бүкіл бет</string>
+    <string name="v41_help_add_location">Дайын орын фонын қосады: Манга не Комикс көрінісін таңдап, жақтауға тастаңыз (жақтауға сыяды) немесе бүкіл бетке қолданыңыз.</string>
+</resources>

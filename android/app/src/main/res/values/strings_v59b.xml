@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v59 (1.16.0) son teslim: 3B Çizim fırça kategorileri -->
+<resources>
+    <string name="v59b_sk_cat_pencil">Kalemler</string>
+    <string name="v59b_sk_cat_ink">Mürekkep</string>
+    <string name="v59b_sk_cat_paint">Boya</string>
+    <string name="v59b_sk_cat_dry">Kuru boya</string>
+    <string name="v59b_sk_cat_effect">Efekt</string>
+    <string name="v59b_sk_cat_personal">Kişisel</string>
+    <string name="v59b_sk_video_saving">Kaydediliyor… %%%1$d</string>
+    <string name="v59b_sk_video_stop">Durdur</string>
+    <string name="v59b_sk_video_saved_at">Kaydedildi: %1$s (Kaydedilenler\'de de)</string>
+    <string name="v59b_brush_new">Yeni fırça</string>
+    <string name="v59b_brush_save_as">Farklı fırça olarak kaydet</string>
+    <string name="v59b_brush_pick_image">Resim seç</string>
+    <string name="v59b_brush_saved">Fırça kütüphanene eklendi</string>
+    <string name="v59b_verify_prompt_title">E-postanı doğrula</string>
+    <string name="v59b_verify_prompt_text">%1$s adresi henüz doğrulanmadı. Hesap ayarlarından doğrulama e-postası gönderip bağlantıya dokunarak doğrulayabilirsin; abonelik ve hesap kurtarma için gerekir.</string>
+    <string name="v59b_verify_prompt_open">Hesap ayarlarına git</string>
+    <string name="v59b_verify_prompt_later">Daha sonra</string>
+    <string name="v59b_sk_video_photos">Galeriye (Fotoğraflar) de ekle</string>
+</resources>

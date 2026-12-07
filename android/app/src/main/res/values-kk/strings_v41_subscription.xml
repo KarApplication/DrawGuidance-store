@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v41_sub_hero">Өзіңізге сай жоспарды таңдаңыз</string>
+    <string name="v41_sub_hero_text">Тегін жоспармен әр режимді пайдаланыңыз; Premium-мен кеңейтілген құралдарды ашып, жарнаманы алып тастаңыз. Google Play-де кез келген уақытта болдырмаңыз.</string>
+    <string name="v41_sub_recommended">Ұсынылады</string>
+    <string name="v41_sub_downgrade">Тегінге ауысу (Google Play)</string>
+    <string name="v41_sub_section_yours">Жазылымыңыз</string>
+    <string name="v41_sub_section_billing">Төлем</string>
+    <string name="v41_sub_billing_text">Төлемдерді Google Play өңдейді. Телефонды ауыстырсаңыз не қолданбаны қайта орнатсаңыз, сатып алуларды қалпына келтіріңіз.</string>
+    <string name="v41_sub_section_faq">Жиі қойылатын сұрақтар</string>
+    <string name="v41_sub_faq_cancel_q">Қалай болдырмаймын?</string>
+    <string name="v41_sub_faq_cancel_a">Google Play → Төлемдер және жазылымдар → Жазылымдар. Болдырмасаңыз, Premium кезең соңына дейін жалғасады.</string>
+    <string name="v41_sub_faq_devices_q">Басқа құрылғыларымда жұмыс істей ме?</string>
+    <string name="v41_sub_faq_devices_a">Иә. Premium сол Google аккаунтымен кірген әр құрылғыда белсенді.</string>
+    <string name="v41_sub_faq_free_q">Тегінге қайтсам, суреттеріме не болады?</string>
+    <string name="v41_sub_faq_free_a">Ештеңе жойылмайды. Тек Premium құралдары мен элементтері қайта құлыпталады; қосқандарыңыз суреттеріңізде қалады.</string>
+    <string name="v41_sub_manage_title">Басқару</string>
+    <string name="v41_sub_f_modes">Әр режим: сурет, жазбалар, комикс, 3D және балалар</string>
+    <string name="v41_sub_f_shapes">Барлық пішіндер мен диаграммалар</string>
+    <string name="v41_sub_f_basic_comic">Негізгі эффектілер, үлгілер, кейіпкерлер және фондар</string>
+    <string name="v41_sub_f_sync">Google арқылы кіргенде бұлттық синхрондау</string>
+    <string name="v41_sub_f_ads">Жарнамамен</string>
+    <string name="v41_sub_f_everything_free">Тегіндегі бәрі</string>
+    <string name="v41_sub_f_bg_removal">Сурет фонын алу және кеңейтілген эффектілер</string>
+    <string name="v41_sub_f_ai">3D сызуда ЖИ ұсынысы</string>
+    <string name="v41_sub_f_comic">Барлық комикс кейіпкерлері, фондары мен үлгілері</string>
+    <string name="v41_sub_f_kids">Балалар сурет тапсырмасының 36–50 деңгейлері</string>
+    <string name="v41_sub_f_no_ads">Жарнамасыз</string>
+</resources>

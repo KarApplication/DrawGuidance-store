@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 metinleri: e-posta ve şifreyle giriş, Huawei AppGallery -->
+<resources>
+    <string name="v57_sub_store_huawei">AppGallery 版ではまだプレミアムサブスクリプションを購入できません。</string>
+    <string name="v57_email_sign_in">メールでログイン</string>
+    <string name="v57_email_title">メールでログイン</string>
+    <string name="v57_email_tab_sign_in">ログイン</string>
+    <string name="v57_email_tab_create">アカウント作成</string>
+    <string name="v57_email_label">メールアドレス</string>
+    <string name="v57_password_label">パスワード</string>
+    <string name="v57_password_confirm">パスワード（確認）</string>
+    <string name="v57_password_show">パスワードを表示</string>
+    <string name="v57_password_hide">パスワードを隠す</string>
+    <string name="v57_password_rule">8 文字以上</string>
+    <string name="v57_password_mismatch">パスワードが一致しません</string>
+    <string name="v57_email_invalid">有効なメールアドレスを入力してください</string>
+    <string name="v57_forgot_password">パスワードをお忘れですか</string>
+    <string name="v57_reset_sent">パスワード再設定リンクを %1$s に送信しました。受信トレイ（と迷惑メールフォルダ）を確認してください。</string>
+    <string name="v57_email_submit_sign_in">ログイン</string>
+    <string name="v57_email_submit_create">アカウントを作成</string>
+    <string name="v57_create_hint">アカウントを作成すると、確認リンクがメールで送られます。パスワードは Google Firebase にのみ保存され、当社のサーバーには送られません。</string>
+    <string name="v57_verify_sent">確認メールを送信しました。受信トレイを確認してください。</string>
+    <string name="v57_verify_title">メールアドレスを確認</string>
+    <string name="v57_verify_text">サブスクリプションを購入するには、メールアドレスの確認が必要です。メール内のリンクをタップしてから「確認しました」をタップしてください。</string>
+    <string name="v57_verify_resend">再送信</string>
+    <string name="v57_verify_done">確認しました</string>
+    <string name="v57_verify_ok">メールアドレスが確認されました。</string>
+    <string name="v57_verify_still">メールアドレスはまだ確認されていません。リンクをタップしてからもう一度お試しください。</string>
+    <string name="v57_verify_required">先にメールアドレスを確認してください（設定 › アカウント設定）。</string>
+    <string name="v57_err_wrong_password">メールアドレスまたはパスワードが正しくありません。</string>
+    <string name="v57_err_email_in_use">このメールアドレスのアカウントはすでにあります。「ログイン」タブを使うか、Google または Apple でログインしてください。</string>
+    <string name="v57_err_too_many">試行回数が多すぎます。しばらくしてからもう一度お試しください。</string>
+    <string name="v57_err_email_disabled">メールでのログインはまだ有効になっていません。</string>
+    <string name="v57_delete_password">アカウントを削除するにはパスワードを再入力してください</string>
+</resources>

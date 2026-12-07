@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v46 eğitimlerin yenilikler grupları -->
+    <string name="v46_tut_art">नया क्या है (v46)</string>
+    <string name="v46_tut_art_text">दो भागों वाला ऊपरी मेनू, खाली जगह पर जोड़ें मेनू और चुनी गई वस्तु के कोने पर चयन मेनू।</string>
+    <string name="v46_tut_split">दो भागों वाला ऊपरी मेनू</string>
+    <string name="v46_tut_split_text">टूल दो भागों में हैं: पोर्ट्रेट में ऊपर-नीचे, लैंडस्केप में अगल-बगल। मोड बदलने पर (ड्रॉ, जोड़ें, चुनें…) दोनों भाग उस मोड के टूल दिखाते हैं।</string>
+    <string name="v46_tut_addmenu">जोड़ने के लिए खाली जगह पर टैप करें</string>
+    <string name="v46_tut_addmenu_text">जोड़ें मोड में खाली जगह पर टैप करने से वहीं एक लंबवत जोड़ें मेनू खुलता है: आकृति, टेक्स्ट, सूत्र, आरेख… वस्तु वहीं जुड़ती है जहाँ आपने टैप किया।</string>
+    <string name="v46_tut_selmenu">चयन मेनू</string>
+    <string name="v46_tut_selmenu_text">वस्तु चुनने पर उसके कोने पर एक पारदर्शी मेनू दिखता है: खिसकाएँ, आकार बदलें, कॉपी, हटाएँ और संपादित करें।</string>
+    <string name="v46_tut_scale">आकार बदलें और कॉपी</string>
+    <string name="v46_tut_scale_text">आकार बदलें चयन को बड़ा या छोटा करता है; कॉपी उसके पास एक प्रति रखता है। यहाँ सूरज छोटा होता है और पक्षी बढ़ते हैं।</string>
+    <string name="v46_tut_edit">संपादित करें</string>
+    <string name="v46_tut_edit_text">संपादित करें वस्तु के प्रकार के अनुसार क्रियाएँ खोलता है: आकृति संपादन, रंग और भराव, आगे लाएँ या पीछे भेजें, छिपाएँ। विज्ञान आकृतियाँ यहाँ अपने मान दिखाती हैं।</string>
+    <string name="v46_tut_notes">नया क्या है (v46)</string>
+    <string name="v46_tut_notes_text">पैनल जोड़ें से कॉर्नेल पृष्ठ, और मान टाइप करने पर फिर से बनने वाली भौतिकी और तत्व आकृतियाँ।</string>
+    <string name="v46_tut_panels">पैनल जोड़ें</string>
+    <string name="v46_tut_panels_text">पृष्ठ को फ़्रेम वाले क्षेत्रों में बाँटें: स्तंभ, ग्रिड, वर्ग क्षेत्र या कॉर्नेल लेआउट (मुख्य प्रश्न, नोट्स, सारांश)। हर क्षेत्र अपनी अलग वस्तु है।</string>
+    <string name="v46_tut_titles">शीर्षक और प्रश्न</string>
+    <string name="v46_tut_titles_text">नोट्स क्षेत्र में शीर्षक और बाएँ स्तंभ में खुद से पूछे जाने वाले प्रश्न लिखें। दोहराते समय नोट्स ढकें और केवल प्रश्न देखें।</string>
+    <string name="v46_tut_param">सूत्र से बनी आकृति</string>
+    <string name="v46_tut_param_text">मुक्त-पिंड आरेख, घिरनी, उत्तोलक और तत्व आकृतियाँ अपने सूत्रों के साथ आती हैं: बल, तीर की लंबाई और परिणाम मानों से गणना होते हैं।</string>
+    <string name="v46_tut_values">मान लिखें, आकृति बदलती है</string>
+    <string name="v46_tut_values_text">आकृति के सूत्र क्षेत्र में नया मान लिखें (जैसे F = 40, α = 30°) और आकृति फिर से बनती है; कोने का सूत्र और परिणाम भी अपडेट होते हैं।</string>
+    <string name="v46_tut_element">तत्व आकृतियाँ</string>
+    <string name="v46_tut_element_text">आवर्त सारणी का खाना और बोर परमाणु मॉडल आपके लिखे तत्व के लिए बनते हैं: प्रतीक (Na), नाम (सोडियम) या परमाणु क्रमांक (11)। यहाँ सोडियम क्लोरीन में बदलता है।</string>
+    <string name="v46_tut_formula">सूत्र और सारांश</string>
+    <string name="v46_tut_formula_text">आरेख के नीचे तैयार सूत्र जोड़ें और नीचे की पट्टी में विषय का सारांश लिखें। पृष्ठ दोहराने के लिए तैयार है।</string>
+    <string name="v46_tut_comic">नया क्या है (v46)</string>
+    <string name="v46_tut_comic_text">असली पैनल लेआउट, तैयार स्थान और पात्र, गुब्बारे, प्रभाव; कवर और तैयार टेम्पलेट।</string>
+    <string name="v46_tut_tpl">पैनल लेआउट</string>
+    <string name="v46_tut_tpl_text">टेम्पलेट से एक लेआउट चुनें: पैनल साथ-साथ आकार बदलते हैं, बीच की दूरी समायोज्य है और अंदर की ड्रॉइंग अपने पैनल के साथ चलती है।</string>
+    <string name="v46_tut_places">स्थान पृष्ठभूमि</string>
+    <string name="v46_tut_places_text">पैनल में एक तैयार स्थान डालें: चित्र पैनल के आकार में कटता है और पैनल की सीमा के पीछे रहता है।</string>
+    <string name="v46_tut_chars">पात्र</string>
+    <string name="v46_tut_chars_text">पात्र से एक भाव, मुद्रा या क्रिया चुनें, फिर उसे पैनल में आकार दें और रखें। प्रीमियम पात्रों पर ताला दिखता है।</string>
+    <string name="v46_tut_balloons">गुब्बारे</string>
+    <string name="v46_tut_balloons_text">कैप्शन दृश्य बताता है; बोलने, चिल्लाने, सोचने और फुसफुसाने के गुब्बारे पात्रों को आवाज़ देते हैं। पूँछ को बोलने वाले की ओर करें।</string>
+    <string name="v46_tut_fx">गति रेखाएँ और ध्वनि</string>
+    <string name="v46_tut_fx_text">गति रेखाएँ गति दिखाती हैं और ध्वनि प्रभाव आवाज़। रेखाओं को पात्र के पीछे रखने से दृश्य पढ़ना आसान होता है।</string>
+    <string name="v46_tut_cover">कवर और तैयार टेम्पलेट</string>
+    <string name="v46_tut_cover_text">नया कॉमिक कवर पृष्ठ से शुरू होता है। कैनवस बनाते समय टेम्पलेट में से एक तैयार नमूना चुनें (एक्शन, मंगा, वेबटून, चार-पैनल, संवाद) और वहाँ से आगे बढ़ें।</string>
+    <string name="v46_tut_simple">नया क्या है (v46)</string>
+    <string name="v46_tut_simple_art_text">ऊपरी मेनू में दो भागों वाला मेनू, आयत चयन और आईड्रॉपर।</string>
+    <string name="v46_tut_simple_notes_text">पैनल जोड़ें, और मान लिखने पर फिर से बनने वाली विज्ञान आकृतियाँ।</string>
+    <string name="v46_tut_s_shape">आकृतियाँ</string>
+    <string name="v46_tut_s_shape_text">एक आकृति चुनें और खींचें: घर, सूरज, तारा… भरी हुई आकृतियाँ जल्दी से चित्र का आधार बनाती हैं।</string>
+    <string name="v46_tut_s_select">आयत चयन</string>
+    <string name="v46_tut_s_select_text">ऊपरी मेनू में आयत चयन से एक क्षेत्र बनाएँ; अंदर का सब चुना जाता है, फिर उसे खिसकाएँ या आकार बदलें।</string>
+    <string name="v46_tut_s_eyedrop">आईड्रॉपर</string>
+    <string name="v46_tut_s_eyedrop_text">आईड्रॉपर से चित्र में किसी रंग पर टैप करें; ब्रश वह रंग ले लेता है।</string>
+    <string name="v46_tut_kids_brush">पेंट ब्रश</string>
+    <string name="v46_tut_kids_brush_text">रंगो से अपनी उँगली चलाओ! अगर आकृति के अंदर से शुरू करो, तो रंग अंदर ही रहता है।</string>
+</resources>

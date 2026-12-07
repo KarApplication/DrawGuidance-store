@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v40 cetvel ve şekil kalıbı -->
+<resources>
+    <string name="v40_ruler">रूलर</string>
+    <string name="v40_template">आकृति टेम्पलेट</string>
+    <string name="v40_ruler_finish">पूरा करें</string>
+    <string name="v40_ruler_straight">सीधा रूलर</string>
+    <string name="v40_ruler_protractor">चाँदा</string>
+    <string name="v40_ruler_set45">सेट स्क्वेयर 45°</string>
+    <string name="v40_ruler_set30">सेट स्क्वेयर 30°/60°</string>
+    <string name="v40_ruler_compass">परकार</string>
+    <string name="v40_ruler_ellipse">दीर्घवृत्त टेम्पलेट</string>
+    <string name="v40_ruler_french">फ़्रेंच कर्व</string>
+    <string name="v40_ruler_unit">इकाई</string>
+    <string name="v40_ruler_scale">पैमाना</string>
+    <string name="v40_ruler_type">रूलर का प्रकार</string>
+    <string name="v40_ruler_hint">किनारे के पास ड्रॉ करें और रेखा उसका पालन करती है। खिसकाने के लिए उसका भाग खींचें, दो उँगलियों से घुमाएँ।</string>
+    <string name="v40_compass_hint">जहाँ भी ड्रॉ करें, रेखा वृत्त का पालन करती है। खिसकाने के लिए पिन खींचें, त्रिज्या बदलने के लिए हैंडल उपयोग करें।</string>
+    <string name="v40_template_pick_hint">कैनवस पर किसी आकृति पर टैप करें या लाइब्रेरी से चुनें</string>
+    <string name="v40_template_library">लाइब्रेरी से</string>
+    <string name="v40_template_lock">लॉक करें</string>
+    <string name="v40_template_unlock">अनलॉक करें</string>
+    <string name="v40_template_hint">टेम्पलेट के किनारों के पास ड्रॉ करें; हैंडलों से उसे खिसकाएँ और आकार बदलें।</string>
+    <string name="v40_template_none">यहाँ कोई आकृति नहीं</string>
+    <string name="v40_help_ruler">रूलर खोलता है: उसके किनारे के पास बनी रेखाएँ किनारे का पालन करती हैं। रूलर के पास के बटनों से प्रकार, इकाई और पैमाना बदलें।</string>
+    <string name="v40_help_template">आकृति टेम्पलेट खोलता है: किसी आकृति पर टैप करें या लाइब्रेरी से चुनें; उसके किनारों के पास बनी रेखाएँ उनका पालन करती हैं।</string>
+</resources>

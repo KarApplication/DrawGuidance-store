@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="kids_challenge">Сурет тапсырмасы</string>
+    <string name="help_kids_challenge">Деңгей-деңгеймен сурет тапсырмалары. Бастау түймесін басыңыз; қағаздағы үзік сызықтардың үстінен салыңыз немесе суретті үлгідегі түстермен бояңыз, сосын Дайын түймесін басыңыз. Ұпайыңыз жеткілікті болса, келесі деңгей ашылады. Жетістік барлық деңгейлерді көрсетеді.</string>
+    <string name="challenge_menu_idle">Деңгей-деңгеймен сурет тапсырмалары! Мақсатты суретті салып, ұпай жинап, жұлдыздар ұтып ал.</string>
+    <string name="challenge_menu_running">Сен %1$d-деңгейдесің: %2$s.</string>
+    <string name="challenge_start">Бастау</string>
+    <string name="challenge_stop">Өшіру</string>
+    <string name="challenge_progress">Жетістік</string>
+    <string name="challenge_level_of">Деңгей %1$d / %2$d</string>
+    <string name="challenge_finish">Дайын</string>
+    <string name="challenge_kind_trace">Салу</string>
+    <string name="challenge_kind_paint">Бояу</string>
+    <string name="challenge_kind_build">Орналастыру және бояу</string>
+    <string name="challenge_intro_trace">%1$d-деңгей: %2$s! Үзік сызықтардың үстінен қылқаламмен сал. Аяқтаған соң жоғарыдағы Дайын түймесін бас.</string>
+    <string name="challenge_intro_paint">%1$d-деңгей: %2$s! Суретті нүктелердің түсімен бояу үшін бояу шелегін қолдан. Аяқтаған соң Дайын түймесін бас.</string>
+    <string name="challenge_intro_build">%1$d-деңгей: %2$s! Суретті Пішін қосу бөлімінен тап, үзік сызыққа қой да, нүктелердің түсімен боя.</string>
+    <string name="challenge_tip_brush">Жоғарыдан қылқаламды таңда да, үзік сызықты саусағыңмен ақырын жүргіз.</string>
+    <string name="challenge_tip_eraser">Сызықтан шығып кеттің бе? Өшіргішті таңда да, артығын өшір.</string>
+    <string name="challenge_tip_undo">Қап? Жоғарыдағы артқа бағыттауыш соңғы қадамыңды болдырмайды.</string>
+    <string name="challenge_tip_paint">Бояу шелегін ал, нүктенің түсін таңда да, сол жерді түрт.</string>
+    <string name="challenge_tip_hold">Шелекті пішінге 2 секунд басып тұрсаң, бүкіл пішін бірден боялады.</string>
+    <string name="challenge_tip_shape">Пішін қосу түймесін бас, %1$s суретін таңда да, қою үшін қағазды түрт.</string>
+    <string name="challenge_tip_move">Суретті саусағыңмен үзік сызыққа сүйре.</string>
+    <string name="challenge_tip_finish">Дайын болғанда жоғарыдағы жасыл Дайын түймесін бас, мен ұпайыңды айтамын!</string>
+    <string name="challenge_live_close">Тамаша, өте жақынсың! Дайын болғанда Дайын түймесін бас.</string>
+    <string name="challenge_tip_next">Кеңес</string>
+    <string name="challenge_mascot_cd">Бояушық, кеңес үшін түрт</string>
+    <string name="challenge_passed_title">Деңгейден өттің!</string>
+    <string name="challenge_failed_title">Сәл қалды!</string>
+    <string name="challenge_passed_say">Жарайсың! Келесі деңгей сені күтіп тұр.</string>
+    <string name="challenge_passed_say_3">Керемет! Үш жұлдыздың бәрін алдың!</string>
+    <string name="challenge_failed_say">Бұл деңгейден өту үшін %1$d ұпай керек. Қайталап көр, бұл жолы одан да жақсы болады!</string>
+    <string name="challenge_all_done">Соңғы деңгейден де өттің! Сен нағыз суретшісің!</string>
+    <string name="challenge_score">Ұпай</string>
+    <string name="challenge_best">Ең жақсы: %1$d</string>
+    <string name="challenge_stars_cd">%1$d жұлдыз</string>
+    <string name="challenge_next">Келесі деңгей</string>
+    <string name="challenge_retry">Қайталау</string>
+    <string name="challenge_exit">Режимнен шығу</string>
+    <string name="challenge_progress_summary">%1$d / %2$d деңгейден өтілді · %3$d жұлдыз</string>
+    <string name="challenge_state_passed">Өтілді</string>
+    <string name="challenge_state_open">Ашық</string>
+    <string name="challenge_state_locked">Құлыпталған</string>
+    <string name="challenge_play">Ойнау</string>
+    <string name="challenge_locked_say">Бұл деңгей құлыпталған. Алдымен %1$d-деңгейден өт!</string>
+</resources>

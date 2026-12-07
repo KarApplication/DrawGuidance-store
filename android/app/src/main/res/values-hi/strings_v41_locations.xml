@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v41 çizgi roman: mekân arka planı ekle (panele sığar ya da bütün sayfa) -->
+<resources>
+    <string name="v41_add_location">स्थान पृष्ठभूमि</string>
+    <string name="v41_loc_title">स्थान पृष्ठभूमि जोड़ें</string>
+    <string name="v41_loc_hint">शैली और श्रेणी चुनें, किसी पृष्ठभूमि पर टैप करें, फिर उसे किसी पैनल पर छोड़ें या पूरे पृष्ठ के लिए उपयोग करें।</string>
+    <string name="v41_loc_place_hint">किसी पैनल पर टैप करें या खींचें: पृष्ठभूमि उस पैनल में फ़िट हो जाती है। पूरा पृष्ठ ढकने के लिए उसे पैनलों के बाहर छोड़ें।</string>
+    <string name="v41_loc_whole_page">पूरा पृष्ठ</string>
+    <string name="v41_help_add_location">तैयार स्थान पृष्ठभूमि जोड़ता है: मांगा या कॉमिक दृश्य चुनें, किसी पैनल पर छोड़ें (वह पैनल में फ़िट होती है) या पूरे पृष्ठ के लिए उपयोग करें।</string>
+</resources>

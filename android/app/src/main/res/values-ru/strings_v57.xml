@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 metinleri: e-posta ve şifreyle giriş, Huawei AppGallery -->
+<resources>
+    <string name="v57_sub_store_huawei">Подписку Premium пока нельзя купить в версии для AppGallery.</string>
+    <string name="v57_email_sign_in">Войти по эл. почте</string>
+    <string name="v57_email_title">Вход по электронной почте</string>
+    <string name="v57_email_tab_sign_in">Вход</string>
+    <string name="v57_email_tab_create">Создать аккаунт</string>
+    <string name="v57_email_label">Эл. почта</string>
+    <string name="v57_password_label">Пароль</string>
+    <string name="v57_password_confirm">Пароль (ещё раз)</string>
+    <string name="v57_password_show">Показать пароль</string>
+    <string name="v57_password_hide">Скрыть пароль</string>
+    <string name="v57_password_rule">Не менее 8 символов</string>
+    <string name="v57_password_mismatch">Пароли не совпадают</string>
+    <string name="v57_email_invalid">Введите корректный адрес эл. почты</string>
+    <string name="v57_forgot_password">Забыли пароль?</string>
+    <string name="v57_reset_sent">Ссылка для сброса пароля отправлена на %1$s. Проверьте входящие (и папку «Спам»).</string>
+    <string name="v57_email_submit_sign_in">Войти</string>
+    <string name="v57_email_submit_create">Создать аккаунт</string>
+    <string name="v57_create_hint">После создания аккаунта на вашу почту придёт ссылка для подтверждения. Пароль хранится только в Google Firebase и не попадает на наш сервер.</string>
+    <string name="v57_verify_sent">Письмо для подтверждения отправлено; проверьте входящие.</string>
+    <string name="v57_verify_title">Подтвердите эл. почту</string>
+    <string name="v57_verify_text">Чтобы купить подписку, нужно подтвердить адрес эл. почты. Нажмите ссылку в письме, затем нажмите «Я подтвердил».</string>
+    <string name="v57_verify_resend">Отправить снова</string>
+    <string name="v57_verify_done">Я подтвердил</string>
+    <string name="v57_verify_ok">Адрес эл. почты подтверждён.</string>
+    <string name="v57_verify_still">Почта ещё не подтверждена. Нажмите ссылку и попробуйте снова.</string>
+    <string name="v57_verify_required">Сначала подтвердите адрес эл. почты (Настройки › Настройки аккаунта).</string>
+    <string name="v57_err_wrong_password">Неверная эл. почта или пароль.</string>
+    <string name="v57_err_email_in_use">Аккаунт с этой почтой уже существует. Откройте вкладку «Вход» или войдите через Google или Apple.</string>
+    <string name="v57_err_too_many">Слишком много попыток; повторите чуть позже.</string>
+    <string name="v57_err_email_disabled">Вход по эл. почте пока не включён.</string>
+    <string name="v57_delete_password">Чтобы удалить аккаунт, введите пароль ещё раз</string>
+</resources>

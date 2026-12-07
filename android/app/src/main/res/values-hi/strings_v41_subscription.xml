@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v41 abonelik sayfası (SaaS düzeni): plan kartları, bölüm başlıkları, sık sorulanlar -->
+<resources>
+    <string name="v41_sub_hero">अपने लिए सही प्लान चुनें</string>
+    <string name="v41_sub_hero_text">मुफ़्त में हर मोड उपयोग करें; Premium से उन्नत उपकरण खोलें और विज्ञापन हटाएँ। Google Play में कभी भी रद्द करें।</string>
+    <string name="v41_sub_recommended">अनुशंसित</string>
+    <string name="v41_sub_downgrade">मुफ़्त पर जाएँ (Google Play)</string>
+    <string name="v41_sub_section_yours">आपकी सदस्यता</string>
+    <string name="v41_sub_section_billing">बिलिंग</string>
+    <string name="v41_sub_billing_text">भुगतान Google Play संभालता है। फ़ोन बदला हो या ऐप फिर से इंस्टॉल किया हो तो अपनी खरीदारी पुनर्स्थापित करें।</string>
+    <string name="v41_sub_section_faq">अक्सर पूछे जाने वाले प्रश्न</string>
+    <string name="v41_sub_faq_cancel_q">मैं कैसे रद्द करूँ?</string>
+    <string name="v41_sub_faq_cancel_a">Google Play → भुगतान और सदस्यताएँ → सदस्यताएँ। रद्द करने पर Premium अवधि के अंत तक रहता है।</string>
+    <string name="v41_sub_faq_devices_q">क्या यह मेरे अन्य डिवाइस पर काम करता है?</string>
+    <string name="v41_sub_faq_devices_a">हाँ। जिस भी डिवाइस पर आप उसी Google खाते से साइन इन करते हैं, वहाँ Premium सक्रिय रहता है।</string>
+    <string name="v41_sub_faq_free_q">मुफ़्त पर लौटने पर मेरी ड्रॉइंग का क्या होगा?</string>
+    <string name="v41_sub_faq_free_a">कुछ नहीं हटता। केवल Premium उपकरण और आइटम फिर लॉक होते हैं; जो आप पहले जोड़ चुके हैं वह आपकी ड्रॉइंग में रहता है।</string>
+    <string name="v41_sub_manage_title">प्रबंधित करें</string>
+    <string name="v41_sub_f_modes">हर मोड: ड्रॉइंग, नोट्स, कॉमिक, 3D और बच्चे</string>
+    <string name="v41_sub_f_shapes">सभी आकृतियाँ और आरेख</string>
+    <string name="v41_sub_f_basic_comic">मूल प्रभाव, टेम्पलेट, पात्र और पृष्ठभूमियाँ</string>
+    <string name="v41_sub_f_sync">Google से साइन इन होने पर क्लाउड सिंक</string>
+    <string name="v41_sub_f_ads">विज्ञापनों के साथ</string>
+    <string name="v41_sub_f_everything_free">मुफ़्त में सब कुछ</string>
+    <string name="v41_sub_f_bg_removal">चित्र पृष्ठभूमि हटाना और उन्नत प्रभाव</string>
+    <string name="v41_sub_f_ai">3D ड्रॉइंग में AI सुझाव</string>
+    <string name="v41_sub_f_comic">सभी कॉमिक पात्र, पृष्ठभूमियाँ और टेम्पलेट</string>
+    <string name="v41_sub_f_kids">बच्चों की ड्रॉइंग चुनौती के स्तर 36–50</string>
+    <string name="v41_sub_f_no_ads">कोई विज्ञापन नहीं</string>
+</resources>

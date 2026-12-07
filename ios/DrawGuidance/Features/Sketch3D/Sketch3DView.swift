@@ -140,16 +140,6 @@ struct Sketch3DView: View {
             IntroSheet3 { introOpen = false }
         }
         .onChangeCompat(of: scenePhase) { _, p in if p == .background { vm.autosave() } }
-        #if DEBUG
-        // Mağaza görüntüsü (Aralık 2026): `-dgSketch3D` örnek eskizi açar; `-dgSketchPaint` ile örnek vazo eklenip boyanır
-        .task {
-            let a = ProcessInfo.processInfo.arguments
-            guard a.contains("-dgSketch3D") else { return }
-            for _ in 0..<40 where vm.currentView() == nil { try? await Task.sleep(nanoseconds: 250_000_000) }
-            try? await Task.sleep(nanoseconds: 800_000_000)
-            if a.contains("-dgSketchPaint") { StoreShots3D.paint(vm) } else { StoreShots3D.example(vm) }
-        }
-        #endif
         .onAppear {
             if showIntro && !ProcessInfo.processInfo.arguments.contains("-uiTesting") && !UserDefaults.standard.bool(forKey: Self.INTRO_KEY) { introOpen = true }
         }
@@ -1550,54 +1540,3 @@ struct SampleModelsSheet3: View {
         .accessibilityIdentifier("sketch3d_samples_sheet")
     }
 }
-
-#if DEBUG
-/// Mağaza görüntüleri için 3B çizim sahneleri (Android `V62Store3DShotsTest` ile aynı).
-@MainActor
-enum StoreShots3D {
-    static func example(_ vm: Sketch3DModel) {
-        vm.openExample()
-        vm.fitView()
-        vm.orbit(18, 4)
-        vm.setTool(.PEN)
-    }
-
-    static func paint(_ vm: Sketch3DModel) {
-        vm.importCatalogModel("draw.vase")
-        vm.clearSelection()
-        vm.fitView()
-        vm.orbit(-12, 10)
-        vm.setTool(.PAINT)
-        guard let view = vm.currentView(), let m = vm.model, !m.parts.isEmpty else { return }
-        var out = [Float](repeating: 0, count: 4)
-        var cx: Float = 0
-        for p in m.parts { view.project(p.position.x, p.position.y, p.position.z, &out); cx += out[0] }
-        cx /= Float(m.parts.count)
-        let boxes = m.parts.map { ModelEdit.worldBounds($0) }
-        view.project(0, boxes.map { $0.max.y }.max() ?? 1, 0, &out); let top = out[1]
-        view.project(0, boxes.map { $0.min.y }.min() ?? 0, 0, &out); let bottom = out[1]
-        let minY = min(top, bottom), h = abs(bottom - top), halfW = h * 0.22
-        let bands: [UInt32] = [0xFF1E88E5, 0xFFFFB300, 0xFFE53935, 0xFF43A047]
-        vm.setSize((h * 0.035).coerceIn(6, 60))
-        for (i, col) in bands.enumerated() {
-            vm.setColor(Int32(bitPattern: col))
-            let y0 = minY + h * (0.28 + 0.14 * Float(i))
-            var pts: [Float] = []
-            for j in 0..<40 {
-                let t = Float(j) / 39
-                pts.append(cx - halfW + 2 * halfW * t)
-                pts.append(y0 + sin(t * 6.28 * 2) * h * 0.025)
-            }
-            _ = vm.paintStroke(pts)
-        }
-        vm.setColor(Int32(bitPattern: 0xFFFFFFFF))
-        vm.setSize((h * 0.02).coerceIn(4, 40))
-        for j in 0..<7 {
-            let a = Float(j) * 0.9
-            let x = cx + cos(a) * halfW * 0.6, y = minY + h * 0.2 + sin(a) * h * 0.03
-            _ = vm.paintStroke([x, y, x + 1, y + 1])
-        }
-        vm.setColor(Int32(bitPattern: 0xFF7E57C2))
-    }
-}
-#endif

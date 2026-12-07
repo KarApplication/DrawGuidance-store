@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v51_notes_remove_old_guides">Ескі көмекші сызықтарды алып тастау</string>
+    <string name="v51_temp_image_name">Суретті өңдеу (уақытша)</string>
+    <string name="v51_temp_image_hint">Сіз уақытша кенепте өңдеп жатырсыз. Суретті жазбаңызға қайтару және осы кенепті жою үшін Сақтау түймесін түртіңіз; сақтамай шықсаңыз, өзгерістер жойылады.</string>
+    <string name="v51_temp_image_saved">Сурет жазбаңызға қайтарылды</string>
+    <string name="v51_temp_image_failed">Суретті өңдеуге ашу мүмкін болмады</string>
+    <string name="v51_temp_image_save">Жазбаға сақтау</string>
+</resources>

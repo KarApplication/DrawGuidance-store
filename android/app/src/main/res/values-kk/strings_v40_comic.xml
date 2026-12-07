@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v40_comic_chars_hint">Стиль мен тақырыпты таңдап, кейіпкерді түртіңіз, сосын бетке қосу үшін нұсқасын түртіңіз.</string>
+    <string name="v40_comic_style">Стиль</string>
+    <string name="v40_comic_theme">Тақырып</string>
+    <string name="v40_comic_style_manga">Манга</string>
+    <string name="v40_comic_style_comic">Комикс</string>
+    <string name="v40_comic_group_expressions">Әлпеттер</string>
+    <string name="v40_comic_group_poses">Қалыптар</string>
+    <string name="v40_comic_group_action">Экшн</string>
+    <string name="v40_comic_group_daily">Күнделікті</string>
+    <string name="v40_comic_bg_title">Дайын фондар</string>
+</resources>

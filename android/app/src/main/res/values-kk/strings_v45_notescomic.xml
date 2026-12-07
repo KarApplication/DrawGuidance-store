@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="v45_cover">Мұқаба</string>
+    <string name="v45_cover_add">Мұқаба қосу</string>
+    <string name="v45_help_cover">Комикстің мұқаба беті: оған бет нөмірі, жоғарғы не төменгі колонтитул берілмейді; нөмірлеу келесі беттен 1-ден басталады.</string>
+    <string name="v45_help_cover_add">Комикстің басына атауы, авторы және сурет аймақтары бар мұқаба бетін қосады. Бар бет нөмірлері өзгермейді.</string>
+    <string name="v45_panels_add">Бөлімдер қосу</string>
+    <string name="v45_help_panels_add">Сурет аймағын жақтаулы бөлімдерге бөледі: бағандар, жолдар, торлар, Корнелл және ұқсас орналасулар. Әр бөлімді жеке таңдауға, жылжытуға және жоюға болады.</string>
+    <string name="v45_panels_title">Бөлім орналасуын таңдау</string>
+    <string name="v45_panels_hint">Таңдалған орналасу бетке жіңішке жақтаулы аймақтар ретінде қосылады; аймақтар жазуыңыз бен суреттеріңіздің астында қалады.</string>
+    <string name="v45_panel_two_cols">Екі баған</string>
+    <string name="v45_panel_three_cols">Үш баған</string>
+    <string name="v45_panel_two_rows">Екі жол</string>
+    <string name="v45_panel_three_rows">Үш жол</string>
+    <string name="v45_panel_grid_2x2">2 × 2 тор</string>
+    <string name="v45_panel_grid_2x3">2 × 3 тор</string>
+    <string name="v45_panel_main_side">Бүйір бағаны бар үлкен аймақ</string>
+    <string name="v45_panel_side_main">Үлкен аймағы бар бүйір баған</string>
+    <string name="v45_panel_cornell">Корнелл жазбалары</string>
+    <string name="v45_panel_header_two_cols">Екі бағанды тақырып</string>
+    <string name="v45_panel_square_2x2">2 × 2 шаршы</string>
+    <string name="v45_panel_square_3x3">3 × 3 шаршы</string>
+    <string name="v45_panel_square_notes">Шаршы және жазба аймағы</string>
+    <string name="v45_panel_count">%1$d аймақ</string>
+</resources>

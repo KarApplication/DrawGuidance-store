@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 Kazakh (kk) -->
+<resources>
+    <string name="bg_transform">Жылжыту / өлшемін өзгерту</string>
+    <string name="bg_transform_hint">Фонды сүйреңіз; екі саусақпен не бұрыштармен өлшемін өзгертіңіз</string>
+    <string name="bg_transform_reset">Қалпына келтіру</string>
+</resources>
