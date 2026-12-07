@@ -135,7 +135,7 @@ jobs:
             shot 09-vektorlestir 26 -dgOpenNew ART -dgName "$(name teapot $L)" -dgTutorial v50_trace_art -dgSteps 1
             shot 09-vektorlestir@b 34 -dgOpenNew ART -dgName "$(name teapot $L)" -dgTutorial v50_trace_art -dgSteps 2
             shot 10-3b-cizim 18 -dgSketch3D
-            shot 11-3b-model 20 -dgSketch3D -dgSketchPaint
+            shot 11-3b-model 40 -dgSketch3D -dgSketchPaint
             xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'eventMessage CONTAINS "DGSHOT"' 2>/dev/null | tail -5 || true
           done
           xcrun simctl terminate "$UDID" $BID || true
