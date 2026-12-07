@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v63: katman kaynaştırma/düzleştirme, katman opaklığı, Renk düğmesi -->
+<resources>
+    <string name="v63_layer_pick_all">Tümünü seç</string>
+    <string name="v63_layer_pick_none">Seçimi kaldır</string>
+    <string name="v63_layer_flatten">Görüntüyü düzleştir</string>
+    <string name="v63_layer_fuse">Kaynaştır (%1$d)</string>
+    <string name="v63_layer_fuse_hint">Birleştir: katmanlar tek katmanda toplanır. Kaynaştır: karışım modları ve opaklıklar uygulanıp tek resim katmanı olur.</string>
+    <string name="v63_layer_fuse_title">Katmanları kaynaştır</string>
+    <string name="v63_layer_fuse_text">Seçili katmanlar karışım modları ve opaklıklarıyla tek bir resim katmanına dönüşür. Vektör düzenleme kalkar; geri alabilirsin.</string>
+    <string name="v63_layer_opacity_short">Opaklık %1$d%%</string>
+    <string name="v63_color">Renk</string>
+    <string name="v63_color_title">Renk seç</string>
+    <string name="v63_color_draw">Çizim rengi</string>
+    <string name="v63_color_bg">Arka plan rengi</string>
+    <string name="v63_color_draw_hint">Fırça ve yeni şekiller bu rengi kullanır.</string>
+    <string name="v63_color_bg_hint">Kâğıdın (arka planın) rengi değişir.</string>
+</resources>

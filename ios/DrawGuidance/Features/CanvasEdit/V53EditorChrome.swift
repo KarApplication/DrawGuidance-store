@@ -317,12 +317,9 @@ struct AdvancedMenus: View {
             if !drawing { vm.chooseMode(.DRAW) }
             brush.toggleEraser()
         }
-        ColorPicker(L("brush_color_label"), selection: Binding(
-            get: { Color(hex: brush.settings.colorHex) ?? .black },
-            set: { vm.updateBrushColor($0.hexRGB) }), supportsOpacity: false)
-            .labelsHidden()
-            .frame(width: 40, height: 38)
-            .accessibilityIdentifier("color_button")
+        // v63 Renk: çizim rengi (fırça ve şekil) ve arka plan rengi penceresi
+        ChromeButton(icon: "paintpalette.fill", label: L("v63_color"), selected: sheet == .color,
+                     tint: Color(hex: brush.settings.colorHex), id: "color_button") { sheet = .color }
         ChromeButton(icon: "drop.fill", label: L("fill_color"), selected: vm.mode == .PAINT, id: "paint_button", anchor: TutorialAnchor.FILL) {
             vm.chooseMode(vm.mode == .PAINT ? .DRAW : .PAINT)
         }

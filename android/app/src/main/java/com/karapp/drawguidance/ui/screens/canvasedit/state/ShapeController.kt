@@ -482,8 +482,23 @@ class ShapeController(
             if (fillRegion(stroke, point, select = true, reportOpen = false)) return true
         }
         if (ink != null && paintInk(ink)) return true
+        // v63 birden çok çizginin (fırça izleri ve şekil kenarları) çevirdiği kapalı alan
+        if (paintInkRegion(point, locked)) return true
         store.select(emptySet())
         return false
+    }
+
+    /** v63 çizgilerin birlikte çevirdiği kapalı alanı boyar ([com.karapp.drawguidance.ui.screens.canvasedit.editor.InkRegionFill]). */
+    private fun paintInkRegion(point: Offset, locked: Set<String>): Boolean {
+        val current = store.canvas.value ?: return false
+        val color = _regionColor.value ?: brush().inkColor()
+        val next = com.karapp.drawguidance.ui.screens.canvasedit.editor.InkRegionFill.apply(
+            current.strokes, store.visibleStrokes(), locked, point, color,
+        ) ?: return false
+        if (next == current.strokes) return false
+        store.select(emptySet())
+        store.commit(next)
+        return true
     }
 
     /** v44 Kapalı fırça izinin içini seçili renkle boyar (boş renk: dolgu kalkar). */
@@ -512,7 +527,8 @@ class ShapeController(
         val current = store.canvas.value ?: return emptyList()
         return current.strokes.withIndex()
             // v45 kalem şeklindeki fırça boyası ayrı bir şekil değil, boyadır: boyanacak şekil sayılmaz
-            .filter { (_, s) -> s.shape != null && !s.hidden && s.id !in locked && !s.id.startsWith(com.karapp.drawguidance.ui.screens.canvasedit.editor.KidsBrush.PREFIX) }
+            .filter { (_, s) -> s.shape != null && !s.hidden && s.id !in locked && !s.id.startsWith(com.karapp.drawguidance.ui.screens.canvasedit.editor.KidsBrush.PREFIX) &&
+                !com.karapp.drawguidance.ui.screens.canvasedit.editor.InkRegionFill.isFill(s) }
             .sortedWith(compareByDescending<IndexedValue<Stroke>> { it.value.order }.thenByDescending { it.index })
             .map { it.value }
             .filter { stroke ->

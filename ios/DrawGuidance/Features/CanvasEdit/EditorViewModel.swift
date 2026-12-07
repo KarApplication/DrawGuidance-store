@@ -1018,10 +1018,10 @@ final class EditorViewModel: ObservableObject, EditorHost {
     func layersNeedRaster(_ ids: Set<String>) -> Bool { LayerOps.needsRaster(store.canvas?.layers ?? [Layer.Default], ids, store.canvas?.pages ?? []) }
 
     /// Hepsi Normal ve opaklık 1 ise vektör olarak; değilse her sayfada seçili katmanlar tek resme çevrilerek birleştirilir.
-    func mergeLayers(_ ids: Set<String>) {
+    func mergeLayers(_ ids: Set<String>, forceRaster: Bool = false) {
         let current = store.canvas?.layers ?? [Layer.Default]
         guard current.filter({ ids.contains($0.id) }).count >= 2, !merging, let canvas = store.canvas else { return }
-        if !layersNeedRaster(ids) { layers.mergeVector(ids); return }
+        if !forceRaster && !layersNeedRaster(ids) { layers.mergeVector(ids); return }
         guard let target = current.last(where: { ids.contains($0.id) }) else { return }
         merging = true
         Task {
@@ -1034,6 +1034,12 @@ final class EditorViewModel: ObservableObject, EditorHost {
             layers.mergeRaster(ids, imgs)
         }
     }
+
+    /// v63 katman kaynaştırma (layer fusion): seçili katmanlar karışım modları ve opaklıklarıyla tek resim katmanı olur.
+    func fuseLayers(_ ids: Set<String>) { mergeLayers(ids, forceRaster: true) }
+
+    /// v63 görüntüyü düzleştir: görünür katmanların hepsi (gizliler olduğu gibi kalır).
+    func flattenLayerIds() -> Set<String> { Set((store.canvas?.layers ?? []).filter { $0.visible }.map { $0.id }) }
 
     func mergeLayerDown(_ id: String) {
         guard let below = LayerOps.below(store.canvas?.layers ?? [], id) else { return }
@@ -1766,8 +1772,18 @@ final class EditorViewModel: ObservableObject, EditorHost {
     // MARK: Boyama (v33 kova, v45 boya fırçası)
 
     func paintAt(_ point: P) {
-        if !shapes.paintAt(point, locked: store.lockedIds()) { emit(.paintMiss) }
+        if !shapes.paintAt(point, locked: store.lockedIds()) && !paintBackgroundAt(point) { emit(.paintMiss) }
         kidsPaint.refresh()
+    }
+
+    /// v63 kovayla dokunulan yerde boyanacak şekil ya da kapalı çizim yoksa kâğıdın (arka planın) rengi değişir.
+    private func paintBackgroundAt(_ point: P) -> Bool {
+        guard let c = store.canvas else { return false }
+        if point.x < 0 || point.y < 0 || point.x > Float(c.width) || point.y > Float(c.height) { return false }
+        let color = paintColor()
+        if color.isEmpty { return false }
+        setBackgroundColor(color)
+        return true
     }
 
     @discardableResult

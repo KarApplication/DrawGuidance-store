@@ -60,6 +60,8 @@ struct SimpleToolbar: View {
             Tool(id: "eraser", icon: "eraser", label: L("brush_eraser"), selected: drawing && erasing) {
                 vm.chooseMode(.DRAW); if !erasing { brush.toggleEraser() }
             },
+            // v63 Renk: çizim rengi (fırça ve şekil) ve arka plan rengi; orta (Çiz) menüde silginin ardında
+            Tool(id: "color", icon: "paintpalette.fill", label: L("v63_color"), selected: sheet == .color) { sheet = .color },
             Tool(id: "paint", icon: "drop.fill", label: L("mode_paint"), selected: vm.mode == .PAINT) { vm.chooseMode(.PAINT) },
         ]
         if !notes {

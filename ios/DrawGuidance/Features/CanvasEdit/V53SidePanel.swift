@@ -182,6 +182,8 @@ struct LayersList: View {
     @State private var picking = false
     @State private var picked: Set<String> = []
     @State private var confirmRaster = false
+    // v63 onaydan sonra kaynaştır (karışım moduyla resim) mı
+    @State private var fusing = false
 
     var body: some View {
         ScrollView {
@@ -194,14 +196,28 @@ struct LayersList: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("layer_add")
                 if vm.v56(.LAYER_DUPLICATE_MERGE) && (store.canvas?.layers.count ?? 1) > 1 {
+                    let all = Set((store.canvas?.layers ?? []).map(\.id))
+                    // v63 katman seçimi (çoklu), tümünü seç, birleştir, kaynaştır ve görüntüyü düzleştir
                     HStack(spacing: 8) {
                         Toggle(L("v56_layer_pick"), isOn: Binding(get: { picking }, set: { picking = $0; picked = [] }))
                             .toggleStyle(.button).font(.caption).accessibilityIdentifier("v56_layer_pick")
                         if picking {
+                            Button(L(picked == all ? "v63_layer_pick_none" : "v63_layer_pick_all")) { picked = picked == all ? [] : all }
+                                .buttonStyle(.bordered).font(.caption).accessibilityIdentifier("v63_layer_pick_all")
+                        }
+                        Button(L("v63_layer_flatten")) { merge(vm.flattenLayerIds()) }
+                            .buttonStyle(.bordered).font(.caption).accessibilityIdentifier("v63_layer_flatten")
+                    }
+                    if picking {
+                        HStack(spacing: 8) {
                             Button(L("v56_layer_merge", picked.count)) { merge(picked) }
                                 .buttonStyle(.borderedProminent).font(.caption).disabled(picked.count < 2)
                                 .accessibilityIdentifier("v56_layer_merge")
+                            Button(L("v63_layer_fuse", picked.count)) { merge(picked, fuse: true) }
+                                .buttonStyle(.bordered).font(.caption).disabled(picked.count < 2)
+                                .accessibilityIdentifier("v63_layer_fuse")
                         }
+                        Text(L("v63_layer_fuse_hint")).font(.caption2).foregroundStyle(.secondary)
                     }
                 }
                 ForEach((store.canvas?.layers ?? [Layer.Default]).reversed()) { layer in row(layer) }
@@ -224,15 +240,20 @@ struct LayersList: View {
             Button(L("apply_button")) { if let r = renaming { vm.layers.rename(r.id, newName) }; renaming = nil }
             Button(L("v53_cancel"), role: .cancel) { renaming = nil }
         }
-        .alert(L("v56_layer_merge_raster_title"), isPresented: $confirmRaster) {
-            Button(L("v56_layer_merge_confirm")) { vm.mergeLayers(picked); picking = false; picked = [] }
+        .alert(L(fusing ? "v63_layer_fuse_title" : "v56_layer_merge_raster_title"), isPresented: $confirmRaster) {
+            Button(L("v56_layer_merge_confirm")) {
+                if fusing { vm.fuseLayers(picked) } else { vm.mergeLayers(picked) }
+                picking = false; picked = []
+            }
             Button(L("v53_cancel"), role: .cancel) {}
-        } message: { Text(L("v56_layer_merge_raster_text")) }
+        } message: { Text(L(fusing ? "v63_layer_fuse_text" : "v56_layer_merge_raster_text")) }
     }
 
-    private func merge(_ ids: Set<String>) {
+    private func merge(_ ids: Set<String>, fuse: Bool = false) {
+        guard ids.count >= 2 else { return }
         picked = ids
-        if vm.layersNeedRaster(ids) { confirmRaster = true } else { vm.mergeLayers(ids); picking = false; picked = [] }
+        fusing = fuse
+        if fuse || vm.layersNeedRaster(ids) { confirmRaster = true } else { vm.mergeLayers(ids); picking = false; picked = [] }
     }
 
     private func row(_ layer: Layer) -> some View {
@@ -242,6 +263,8 @@ struct LayersList: View {
         return VStack(alignment: .leading, spacing: 8) {
             rowHeader(layer, active)
             if active { LayerLookRow(vm: vm, layer: layer, index: index, kind: kind) }
+            // v63 her katmanın opaklığı (etkin olmasa da) satırında ayarlanır
+            else if V56Flags.enabled(.LAYER_BLEND, kind) { LayerOpacityRow(vm: vm, layer: layer) }
         }
         .buttonStyle(.borderless)
         .padding(10)
@@ -346,6 +369,23 @@ struct LayerLookRow: View {
         }
         .onChangeCompat(of: layer.opacity, initial: true) { _, new in opacity = new }
         .accessibilityIdentifier("layer_look")
+    }
+}
+
+/// v63 etkin olmayan katmanın satırında yalnız opaklık kaydırıcısı (Android `LayerOpacityRow`).
+struct LayerOpacityRow: View {
+    @ObservedObject var vm: EditorViewModel
+    let layer: Layer
+    @State private var opacity: Float = 1
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(L("v63_layer_opacity_short", Int((opacity * 100).rounded()))).font(.caption).foregroundStyle(.secondary)
+                .frame(width: 96, alignment: .leading).lineLimit(1)
+            Slider(value: Binding(get: { Double(opacity) }, set: { opacity = Float($0); vm.layers.setOpacity(layer.id, Float($0)) }), in: 0...1)
+                .accessibilityIdentifier("layer_opacity_\(layer.id)")
+        }
+        .onChangeCompat(of: layer.opacity, initial: true) { _, new in opacity = new }
     }
 }
 

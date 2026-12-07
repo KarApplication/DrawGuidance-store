@@ -578,6 +578,7 @@ fun VectorizeSheet(
  * Katmanlar paneli: en üstteki katman listede en üstte. Katmana dokunmak onu etkin yapar (yeni elemanlar oraya
  * eklenir); göz gizler/gösterir, kilit kilitler; ⋮ menüsünde yeniden adlandır, yukarı/aşağı, seçimi buraya taşı, sil.
  */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun LayersPanelContent(
     layers: List<Layer>,
@@ -607,6 +608,13 @@ fun LayersPanelContent(
     var picking by remember { mutableStateOf(false) }
     var picked by remember { mutableStateOf(emptySet<String>()) }
     var confirmRaster by remember { mutableStateOf(false) }
+    // v63 onaydan sonra yapılacak: false birleştir, true kaynaştır (karışım moduyla resim)
+    var fusing by remember { mutableStateOf(false) }
+    fun runMerge(ids: Set<String>, fuse: Boolean) {
+        val m = merge ?: return
+        if (fuse || m.needsRaster(ids)) { picked = ids; fusing = fuse; confirmRaster = true }
+        else { m.onMerge(ids); picking = false; picked = emptySet() }
+    }
     Column(
         Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(4.dp).testTag("layers_panel"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -625,16 +633,37 @@ fun LayersPanelContent(
             }
         }
         NeuButton(stringResource(R.string.layer_add), onAdd, Modifier.fillMaxWidth(), icon = Icons.Filled.Add)
-        if (merge != null && layers.size > 1) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            com.karapp.drawguidance.ui.components.NeuChip(
-                stringResource(R.string.v56_layer_pick), picking, { picking = !picking; picked = emptySet() }, Modifier.testTag("v56_layer_pick"),
-            )
-            if (picking) NeuButton(
-                stringResource(R.string.v56_layer_merge, picked.size), {
-                    if (merge.needsRaster(picked)) confirmRaster = true else { merge.onMerge(picked); picking = false; picked = emptySet() }
-                },
-                Modifier.weight(1f).testTag("v56_layer_merge"), primary = true, enabled = picked.size >= 2,
-            )
+        if (merge != null && layers.size > 1) {
+            // v63 katman seçimi (çoklu), birleştir, kaynaştır (karışım moduyla) ve görüntüyü düzleştir
+            androidx.compose.foundation.layout.FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                com.karapp.drawguidance.ui.components.NeuChip(
+                    stringResource(R.string.v56_layer_pick), picking, { picking = !picking; picked = emptySet() }, Modifier.testTag("v56_layer_pick"),
+                )
+                if (picking) com.karapp.drawguidance.ui.components.NeuChip(
+                    stringResource(if (picked.size == layers.size) R.string.v63_layer_pick_none else R.string.v63_layer_pick_all),
+                    picked.size == layers.size,
+                    { picked = if (picked.size == layers.size) emptySet() else layers.map { it.id }.toSet() },
+                    Modifier.testTag("v63_layer_pick_all"),
+                )
+                com.karapp.drawguidance.ui.components.NeuChip(
+                    stringResource(R.string.v63_layer_flatten), false,
+                    { runMerge(merge.flattenIds(), false) },
+                    Modifier.testTag("v63_layer_flatten"),
+                )
+            }
+            if (picking) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                NeuButton(
+                    stringResource(R.string.v56_layer_merge, picked.size), { runMerge(picked, false) },
+                    Modifier.weight(1f).testTag("v56_layer_merge"), primary = true, enabled = picked.size >= 2,
+                )
+                NeuButton(
+                    stringResource(R.string.v63_layer_fuse, picked.size), { runMerge(picked, true) },
+                    Modifier.weight(1f).testTag("v63_layer_fuse"), enabled = picked.size >= 2,
+                )
+            }
+            if (picking) Text(stringResource(R.string.v63_layer_fuse_hint), style = MaterialTheme.typography.bodySmall, color = colors.contentMuted)
         }
         layers.asReversed().forEachIndexed { reversedIndex, layer ->
             val index = layers.size - 1 - reversedIndex
@@ -720,7 +749,7 @@ fun LayersPanelContent(
                                     onClick = {
                                         menu = false
                                         val pair = setOf(layer.id, layers[index - 1].id)
-                                        if (merge.needsRaster(pair)) { picked = pair; confirmRaster = true } else merge.onMerge(pair)
+                                        runMerge(pair, false)
                                     },
                                 )
                             }
@@ -738,6 +767,8 @@ fun LayersPanelContent(
                     }
                 }
                 if (isActive && look != null) LayerLookRow(layer, index, look)
+                // v63 her katmanın opaklığı (etkin olmasa da) satırında ayarlanır
+                else if (look?.blend == true) LayerOpacityRow(layer, look)
                 }
             }
         }
@@ -746,10 +777,13 @@ fun LayersPanelContent(
         AlertDialog(
             onDismissRequest = { confirmRaster = false },
             containerColor = colors.background,
-            title = { Text(stringResource(R.string.v56_layer_merge_raster_title)) },
-            text = { Text(stringResource(R.string.v56_layer_merge_raster_text)) },
+            title = { Text(stringResource(if (fusing) R.string.v63_layer_fuse_title else R.string.v56_layer_merge_raster_title)) },
+            text = { Text(stringResource(if (fusing) R.string.v63_layer_fuse_text else R.string.v56_layer_merge_raster_text)) },
             confirmButton = {
-                TextButton(onClick = { merge.onMerge(picked); confirmRaster = false; picking = false; picked = emptySet() }, modifier = Modifier.testTag("v56_layer_merge_confirm")) {
+                TextButton(onClick = {
+                    if (fusing) merge.onFuse(picked) else merge.onMerge(picked)
+                    confirmRaster = false; picking = false; picked = emptySet()
+                }, modifier = Modifier.testTag("v56_layer_merge_confirm")) {
                     Text(stringResource(R.string.v56_layer_merge_confirm))
                 }
             },
@@ -783,6 +817,10 @@ class LayerMergeActions(
     val onDuplicate: (String) -> Unit,
     val onMerge: (Set<String>) -> Unit,
     val needsRaster: (Set<String>) -> Boolean,
+    /** v63 kaynaştır: karışım modları ve opaklıklarla birlikte tek resim katmanı. */
+    val onFuse: (Set<String>) -> Unit = onMerge,
+    /** v63 görüntüyü düzleştir: birleştirilecek (görünür) katmanlar. */
+    val flattenIds: () -> Set<String> = { emptySet() },
 )
 
 /** v23 öneri balonundaki seçenek. */
@@ -1270,6 +1308,27 @@ private fun LayerLookRow(layer: Layer, index: Int, look: LayerLookActions) {
             }
         }
         look.mask?.let { m -> LayerMaskRow(layer, m) }
+    }
+}
+
+/** v63 etkin olmayan katmanın satırında yalnız opaklık kaydırıcısı (yüzdesiyle). */
+@Composable
+private fun LayerOpacityRow(layer: Layer, look: LayerLookActions) {
+    val colors = NeuTheme.colors
+    var opacity by remember(layer.id, layer.opacity) { mutableStateOf(layer.opacity) }
+    Row(
+        Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, bottom = 6.dp).testTag("layer_opacity_row"),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            stringResource(R.string.v63_layer_opacity_short, (opacity * 100).roundToInt()),
+            style = MaterialTheme.typography.bodySmall, color = colors.contentMuted, maxLines = 1,
+            modifier = Modifier.width(86.dp),
+        )
+        NeuSlider(
+            value = opacity, onValueChange = { opacity = it; look.onOpacity(layer.id, it) }, valueRange = 0f..1f,
+            modifier = Modifier.weight(1f).testTag("layer_opacity_${layer.id}"),
+        )
     }
 }
 

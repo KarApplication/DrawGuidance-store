@@ -347,8 +347,21 @@ final class ShapeController: ObservableObject {
         if let ink, rank(ink, strokes) > rank(candidates.first, strokes), paintInk(ink) { return true }
         for stroke in candidates where fillRegion(stroke, point, select: true, reportOpen: false) { return true }
         if let ink, paintInk(ink) { return true }
+        // v63 birden çok çizginin (fırça izleri ve şekil kenarları) çevirdiği kapalı alan
+        if paintInkRegion(point, locked) { return true }
         store.select([])
         return false
+    }
+
+    /// v63 çizgilerin birlikte çevirdiği kapalı alanı boyar (`InkRegionFill`).
+    private func paintInkRegion(_ point: P, _ locked: Set<String>) -> Bool {
+        guard let current = store.canvas else { return false }
+        let color = regionColor ?? brush().inkColor()
+        guard let next = InkRegionFill.apply(current.strokes, visible: store.visibleStrokes(), locked: locked, point, color),
+              next != current.strokes else { return false }
+        store.select([])
+        store.commit(next)
+        return true
     }
 
     private func paintInk(_ ink: Stroke) -> Bool {
@@ -369,7 +382,7 @@ final class ShapeController: ObservableObject {
     private func paintCandidates(_ point: P, _ locked: Set<String>) -> [Stroke] {
         guard let current = store.canvas else { return [] }
         return current.strokes.enumerated()
-            .filter { _, s in s.shape != nil && !s.hidden && !locked.contains(s.id) && !s.id.hasPrefix(KidsBrush.PREFIX) }
+            .filter { _, s in s.shape != nil && !s.hidden && !locked.contains(s.id) && !s.id.hasPrefix(KidsBrush.PREFIX) && !InkRegionFill.isFill(s) }
             .sorted { a, b in a.element.order != b.element.order ? a.element.order > b.element.order : a.offset > b.offset }
             .map(\.element)
             .filter { stroke in

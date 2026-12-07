@@ -34,7 +34,8 @@ object SimpleMenus {
 
     // v54 not almada yazı kutusu Ekle menüsünün başında
     private val ADD_IDS = setOf("textbox", "shape", "text", "formula", "graph", "table", "diagram", "packs", "panels", "background", "image", "model3d")
-    private val DRAW_IDS = setOf("brush", "eraser", "paint", "paint_brush", "eyedropper", "ruler", "template")
+    // v63 Renk (çizim ve arka plan rengi) Çiz menüsünde, silginin ardında
+    private val DRAW_IDS = setOf("brush", "eraser", "color", "paint", "paint_brush", "eyedropper", "ruler", "template")
 
     /** Aracın menüsü (bilinmeyen araçlar düzen menüsüne). */
     fun menuOf(id: String): Menu = when (id) {

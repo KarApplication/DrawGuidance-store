@@ -345,6 +345,8 @@ fun CanvasEditScreen(
     var regionColorOpen by remember { mutableStateOf(false) }
     // v56 (2D-5) hızlı fırçanın renk düğmesinden açılan renk penceresi; penceredeki damlalıktan sonra yeniden açılır
     var quickColorOpen by remember { mutableStateOf(false) }
+    // v63 Renk düğmesinin penceresi (çizim rengi / arka plan rengi)
+    var colorToolOpen by remember { mutableStateOf(false) }
     // v17: çizim alanında açılan menü (iki parmak uzun basma → bağlam menüsü, Ekle modunda dokunma → buraya ekle)
     // v47 Ekle modunda tuvale dokunulan yer: son seçilen eklenecek oraya konur (eski "buraya ekle" menüsü kaldırıldı)
     var addTap by remember { mutableStateOf<Offset?>(null) }
@@ -1079,6 +1081,8 @@ fun CanvasEditScreen(
             onStructure = if (kind == com.karapp.drawguidance.data.model.CanvasKind.ART || kind == com.karapp.drawguidance.data.model.CanvasKind.COMIC) ({ structureGuide.sheet = true }) else null,
             structureActive = structureGuide.active || structureGuide.sheet,
             drawExtras = com.karapp.drawguidance.ui.screens.canvasedit.components.v56DrawExtraItems(viewModel) { textureToolOpen = true },
+            onColor = { colorToolOpen = true },
+            colorActive = colorToolOpen,
         )
         }
     }
@@ -1122,6 +1126,8 @@ fun CanvasEditScreen(
             if (!drawing) viewModel.chooseMode(EditMode.DRAW)
             if (!eraserOn) viewModel.toggleEraser()
         }))
+        // v63 Renk: çizim rengi (fırça ve şekil) ve arka plan rengi; çocuk modunda kendi paleti var
+        if (!kids) add(com.karapp.drawguidance.ui.screens.canvasedit.components.SimpleTool("color", Icons.Filled.Palette, stringResource(R.string.v63_color), colorToolOpen, { colorToolOpen = true }))
         add(com.karapp.drawguidance.ui.screens.canvasedit.components.SimpleTool("shape", Icons.Filled.Category, simpleTexts.shape, mode == EditMode.SHAPE, viewModel::openShapePicker))
         if (kids) add(challengeUi.tool())
         if (kind == com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_ART) add(practiceUi.tool(practiceRun != null))
@@ -2470,7 +2476,10 @@ fun CanvasEditScreen(
                                 },
                                 onTextureFill = if (viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.GRAIN)) ({ id -> textureFillTarget = "layer:$id" }) else null,
                                 merge = if (viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.LAYER_DUPLICATE_MERGE)) com.karapp.drawguidance.ui.screens.canvasedit.components.LayerMergeActions(
-                                    { viewModel.duplicateLayer(it) }, viewModel::mergeLayers, viewModel::layersNeedRaster,
+                                    { viewModel.duplicateLayer(it) }, { ids -> viewModel.mergeLayers(ids) }, viewModel::layersNeedRaster,
+                                    // v63 kaynaştır (karışım moduyla resim olarak) ve görüntüyü düzleştir
+                                    onFuse = viewModel::fuseLayers,
+                                    flattenIds = { viewModel.flattenLayerIds() },
                                 ) else null,
                             )
                         }
@@ -2959,6 +2968,20 @@ fun CanvasEditScreen(
                 viewModel.colorSheetReopened()
                 quickColorOpen = true
             }
+        }
+        if (colorToolOpen) {
+            com.karapp.drawguidance.ui.screens.canvasedit.components.V63ColorSheet(
+                drawHex = brush.colorHex,
+                backgroundHex = canvas?.pagePaperHex ?: "#FFFFFF",
+                onDrawColor = { hex ->
+                    // Silgi seçiliyken renk seçilirse fırçaya dönülür (renk fırça ve şekil içindir)
+                    if (brush.brushType == BrushType.ERASER) viewModel.toggleEraser()
+                    viewModel.updateBrushColor(hex)
+                },
+                onBackgroundColor = { hex -> viewModel.setBackgroundColor(hex, coalesce = "v63_bg_color") },
+                onDismiss = { colorToolOpen = false; viewModel.endCoalesce() },
+                onEyedropper = if (kind.isNotes) null else ({ colorToolOpen = false; viewModel.eyedropFromColorSheet() }),
+            )
         }
         if (quickColorOpen) {
             com.karapp.drawguidance.ui.screens.canvasedit.components.ColorPickSheet(

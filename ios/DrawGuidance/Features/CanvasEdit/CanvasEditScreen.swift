@@ -208,6 +208,7 @@ struct CanvasEditScreen: View {
             case .save: SaveSheet(vm: vm, images: vm.images, v40: vm.v40)
             case .guide: GuideSheet(vm: vm, store: vm.store)
             case .background: BackgroundSheet(vm: vm, store: vm.store)
+            case .color: V63ColorSheet(vm: vm, store: vm.store, brush: vm.brush)
             // v52 paylaşım ve yayın çizim sayfasının Diğer menüsünden
             case .share: NavigationStack { ShareView(mode: .send).toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("close")) { sheet = nil } } } }
             case .live: NavigationStack { ShareView(mode: .live).toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("close")) { sheet = nil } } } }
@@ -380,6 +381,8 @@ private struct TutorialOfferHost: View {
 
 enum EditorSheet: String, Identifiable {
     case save, guide, background, share, live, helpers, sketch3d
+    /// v63 Renk: çizim rengi (fırça ve şekil) / arka plan rengi
+    case color
     var id: String { rawValue }
 }
 

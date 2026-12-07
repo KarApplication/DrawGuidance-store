@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v63: katman kaynaştırma/düzleştirme, katman opaklığı, Renk düğmesi -->
+<resources>
+    <string name="v63_layer_pick_all">Выбрать все</string>
+    <string name="v63_layer_pick_none">Снять выбор</string>
+    <string name="v63_layer_flatten">Свести изображение</string>
+    <string name="v63_layer_fuse">Слить с наложением (%1$d)</string>
+    <string name="v63_layer_fuse_hint">Объединить: слои собираются в один слой. Слить с наложением: применяются режимы наложения и непрозрачность, получается один растровый слой.</string>
+    <string name="v63_layer_fuse_title">Слить слои с наложением</string>
+    <string name="v63_layer_fuse_text">Выбранные слои станут одним растровым слоем с применёнными режимами наложения и непрозрачностью. Векторное редактирование будет потеряно; можно отменить.</string>
+    <string name="v63_layer_opacity_short">Непрозрачность %1$d%%</string>
+    <string name="v63_color">Цвет</string>
+    <string name="v63_color_title">Выберите цвет</string>
+    <string name="v63_color_draw">Цвет рисования</string>
+    <string name="v63_color_bg">Цвет фона</string>
+    <string name="v63_color_draw_hint">Кисть и новые фигуры используют этот цвет.</string>
+    <string name="v63_color_bg_hint">Меняется цвет бумаги (фона).</string>
+</resources>

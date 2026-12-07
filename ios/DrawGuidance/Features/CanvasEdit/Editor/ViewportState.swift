@@ -5,7 +5,8 @@ import Foundation
 @MainActor
 final class ViewportState: ObservableObject {
     static let MIN_ZOOM: Float = 0.25
-    static let MAX_ZOOM: Float = 12
+    /// v63 en çok %2500 (önbellek görünüm boyunda üretilir; bellek yakınlaştırmayla büyümez).
+    static let MAX_ZOOM: Float = 25
 
     // Yalnız değer değişince yayınlanır: düzen sırasında (updateUIView) aynı değer yeniden yazılınca görünüm yeniden
     // çizilip yine düzen çağrılıyordu (sonsuz güncelleme döngüsü, ana iş parçacığı sürekli meşgul).

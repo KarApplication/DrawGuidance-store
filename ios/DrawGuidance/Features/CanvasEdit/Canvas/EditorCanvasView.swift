@@ -783,7 +783,7 @@ final class EditorCanvasView: UIView {
 
         drawSelectionOverlays(g, vm, c, selected, ap, paper, paperCanvas)
         if mode == .SHAPE_EDIT && vm.shapes.tool == .PARAMS { drawParamHandles(g, vm.shapes.paramShapes.handles(ap?.editedStroke), viewport, accent) }
-        if let f = finger, mode == .DRAW || mode == .PAINT { drawFingerBubble(g, f, vm.brush.settings) }
+        if let f = finger, mode == .DRAW || mode == .PAINT { drawFingerBubble(g, f, vm.brush.settings, scale: CGFloat(scale)) }
     }
 
     private func drawPreviewShapes(_ g: CGContext, _ ap: CanvasPreview?, _ scale: Float, _ accent: UIColor) {
@@ -1178,16 +1178,40 @@ final class EditorCanvasView: UIView {
         }
     }
 
-    private func drawFingerBubble(_ g: CGContext, _ f: P, _ b: BrushSettings) {
-        let size: CGFloat = 34
+    private func drawFingerBubble(_ g: CGContext, _ f: P, _ b: BrushSettings, scale: CGFloat) {
+        let eraser = b.brushType == .ERASER
+        let red = UIColor(red: 0.9, green: 0.22, blue: 0.21, alpha: 1)
+        if eraser {
+            // v63 silerken silginin kapladığı alan parmağın altında belirgin çift halkayla görünür
+            let r = max(6, CGFloat(b.brushType.inkWidth(b.sizePx, strength: b.strength)) * scale / 2)
+            let ring = CGRect(x: CGFloat(f.x) - r, y: CGFloat(f.y) - r, width: r * 2, height: r * 2)
+            g.saveGState()
+            g.setFillColor(red.withAlphaComponent(0.12).cgColor); g.fillEllipse(in: ring)
+            g.setStrokeColor(UIColor.white.withAlphaComponent(0.95).cgColor); g.setLineWidth(4); g.strokeEllipse(in: ring.insetBy(dx: -1.5, dy: -1.5))
+            g.setStrokeColor(red.cgColor); g.setLineWidth(2.5); g.strokeEllipse(in: ring)
+            g.restoreGState()
+        }
+        let size: CGFloat = eraser ? 46 : 34
         let c = CGPoint(x: CGFloat(f.x) + size * 0.45 + size / 2, y: CGFloat(f.y) - size * 1.5 + size / 2)
         let r = CGRect(x: c.x - size / 2, y: c.y - size / 2, width: size, height: size)
         g.saveGState()
         g.setShadow(offset: CGSize(width: 1, height: 2), blur: 4, color: UIColor.black.withAlphaComponent(0.25).cgColor)
         g.setFillColor(CanvasColors.background.cgColor); g.fillEllipse(in: r)
         g.restoreGState()
+        if eraser {
+            // v63 silgi balonu büyük, kırmızı çerçeveli ve içinde silgi simgesi
+            g.setStrokeColor(red.cgColor); g.setLineWidth(2.5); g.strokeEllipse(in: r.insetBy(dx: 1.25, dy: 1.25))
+            let config = UIImage.SymbolConfiguration(pointSize: 22, weight: .bold)
+            if let img = UIImage(systemName: "eraser.fill", withConfiguration: config)?.withTintColor(red, renderingMode: .alwaysOriginal) {
+                UIGraphicsPushContext(g)
+                let sz = img.size
+                img.draw(in: CGRect(x: c.x - sz.width / 2, y: c.y - sz.height / 2, width: sz.width, height: sz.height))
+                UIGraphicsPopContext()
+            }
+            return
+        }
         let inner = r.insetBy(dx: 9, dy: 9)
-        g.setFillColor(b.brushType == .ERASER ? CanvasColors.content.cgColor : ArgbColor.cgColor(ArgbColor.hex(b.colorHex)))
+        g.setFillColor(ArgbColor.cgColor(ArgbColor.hex(b.colorHex)))
         g.fillEllipse(in: inner)
     }
 }

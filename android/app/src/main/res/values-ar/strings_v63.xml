@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v63: katman kaynaştırma/düzleştirme, katman opaklığı, Renk düğmesi -->
+<resources>
+    <string name="v63_layer_pick_all">تحديد الكل</string>
+    <string name="v63_layer_pick_none">إلغاء التحديد</string>
+    <string name="v63_layer_flatten">تسطيح الصورة</string>
+    <string name="v63_layer_fuse">دمج بالمزج (%1$d)</string>
+    <string name="v63_layer_fuse_hint">الدمج: تُجمع الطبقات في طبقة واحدة. الدمج بالمزج: تُطبَّق أوضاع المزج والشفافية وتصبح النتيجة طبقة صورة واحدة.</string>
+    <string name="v63_layer_fuse_title">دمج الطبقات بالمزج</string>
+    <string name="v63_layer_fuse_text">تتحول الطبقات المحددة إلى طبقة صورة واحدة مع تطبيق أوضاع المزج والشفافية. يُفقد التحرير المتجه؛ يمكنك التراجع.</string>
+    <string name="v63_layer_opacity_short">العتامة %1$d%%</string>
+    <string name="v63_color">اللون</string>
+    <string name="v63_color_title">اختر لونًا</string>
+    <string name="v63_color_draw">لون الرسم</string>
+    <string name="v63_color_bg">لون الخلفية</string>
+    <string name="v63_color_draw_hint">تستخدم الفرشاة والأشكال الجديدة هذا اللون.</string>
+    <string name="v63_color_bg_hint">يتغير لون الورقة (الخلفية).</string>
+</resources>

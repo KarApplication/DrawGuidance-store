@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v63: katman kaynaştırma/düzleştirme, katman opaklığı, Renk düğmesi -->
+<resources>
+    <string name="v63_layer_pick_all">すべて選択</string>
+    <string name="v63_layer_pick_none">選択を解除</string>
+    <string name="v63_layer_flatten">画像を統合</string>
+    <string name="v63_layer_fuse">合成 (%1$d)</string>
+    <string name="v63_layer_fuse_hint">結合: レイヤーを1つのレイヤーにまとめます。合成: 描画モードと不透明度を適用して1枚の画像レイヤーにします。</string>
+    <string name="v63_layer_fuse_title">レイヤーを合成</string>
+    <string name="v63_layer_fuse_text">選択したレイヤーは描画モードと不透明度を適用した1枚の画像レイヤーになります。ベクター編集はできなくなります（元に戻せます）。</string>
+    <string name="v63_layer_opacity_short">不透明度 %1$d%%</string>
+    <string name="v63_color">色</string>
+    <string name="v63_color_title">色を選択</string>
+    <string name="v63_color_draw">描画色</string>
+    <string name="v63_color_bg">背景色</string>
+    <string name="v63_color_draw_hint">ブラシと新しい図形はこの色を使います。</string>
+    <string name="v63_color_bg_hint">用紙（背景）の色が変わります。</string>
+</resources>

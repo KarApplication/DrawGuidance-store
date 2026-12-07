@@ -1993,8 +1993,21 @@ class CanvasEditViewModel(
      * seçilir (kutusuyla görünür), sonra boyanır; boyama tek geri alma adımıdır.
      */
     fun paintAt(point: Offset) {
-        if (!shapes.paintAt(point, store.lockedIds())) emit(EditEvent.PaintMiss)
+        if (!shapes.paintAt(point, store.lockedIds()) && !paintBackgroundAt(point)) emit(EditEvent.PaintMiss)
         kidsPaint.refresh()
+    }
+
+    /**
+     * v63 kovayla dokunulan yerde boyanacak şekil ya da kapalı çizim yoksa kâğıdın (arka planın) rengi değişir. Kâğıdın
+     * dışına dokunulduysa ya da renk "temizle" ise false.
+     */
+    private fun paintBackgroundAt(point: Offset): Boolean {
+        val c = store.canvas.value ?: return false
+        if (point.x < 0f || point.y < 0f || point.x > c.width || point.y > c.height) return false
+        val color = paintColor()
+        if (color.isEmpty()) return false
+        setBackgroundColor(color)
+        return true
     }
     /** v37 çocuk modunda kova imleci: parmağın yeri, altındaki şekil ve boyanmaya hazır alan. */
     private val kidsPaint = com.karapp.drawguidance.ui.screens.canvasedit.state.KidsPaintController(viewModelScope) { p -> shapes.paintTarget(p, store.lockedIds()) }
@@ -3017,10 +3030,10 @@ class CanvasEditViewModel(
      * Seçili katmanları birleştirir: hepsi Normal ve opaklık 1 ise vektör olarak; değilse görünüm korunsun diye her
      * sayfada seçili katmanlar tek resme çevrilir. Tek geri alma adımı.
      */
-    fun mergeLayers(ids: Set<String>) {
+    fun mergeLayers(ids: Set<String>, forceRaster: Boolean = false) {
         val current = layers.value
         if (current.count { it.id in ids } < 2 || _merging.value) return
-        if (!layersNeedRaster(ids)) { layerOps.mergeVector(ids); return }
+        if (!forceRaster && !layersNeedRaster(ids)) { layerOps.mergeVector(ids); return }
         val canvas = store.canvas.value ?: return
         _merging.value = true
         viewModelScope.launch {
@@ -3033,6 +3046,20 @@ class CanvasEditViewModel(
                 layerOps.mergeRaster(ids, imgs)
             } finally { _merging.value = false }
         }
+    }
+
+    /**
+     * v63 katman kaynaştırma (layer fusion): seçili katmanlar karışım modları ve opaklıklarıyla birlikte tek resim
+     * katmanında birleşir (vektör olsalar da görünüm resme işlenir). Tek geri alma adımı.
+     */
+    fun fuseLayers(ids: Set<String>) = mergeLayers(ids, forceRaster = true)
+
+    /** v63 görüntüyü düzleştir: görünür katmanların hepsi tek katmanda (gizli katmanlar olduğu gibi kalır). */
+    fun flattenLayerIds(): Set<String> = layers.value.filter { it.visible }.map { it.id }.toSet()
+
+    fun flattenImage() {
+        val ids = flattenLayerIds()
+        if (ids.size >= 2) mergeLayers(ids)
     }
 
     /** Aşağıyla birleştir (en alttaki katmanda etkisiz). */

@@ -214,6 +214,9 @@ fun EditorToolRow(
     structureActive: Boolean = false,
     /** v56 K9 Çiz satırına taşınan araçlar (parıltı fırçası, gölge/ışık katmanı, doku). */
     drawExtras: List<ToolItem> = emptyList(),
+    /** v63 Renk: çizim rengi (fırça ve şekil) ve arka plan rengi penceresi; null: yok. */
+    onColor: (() -> Unit)? = null,
+    colorActive: Boolean = false,
 ) {
     // Tam genişlikte (telefon) düğmeler biraz küçülür: 9 araç 360 dp'ye sığar; v27 Çiz satırında Kalem de varken
     // (10 düğme) bir kademe daha küçülür ki Katmanlar ekrana sığsın
@@ -282,6 +285,13 @@ fun EditorToolRow(
             NeuIconButton(
                 BrushIcons.Eraser, eraserText, onToggleEraser, size = button, enabled = drawToolsEnabled, selected = eraserOn,
                 modifier = Modifier.tutorialAnchor(TutorialAnchor.ERASER),
+            )
+        })
+        // v63 Renk: silginin hemen ardında, simgesi seçili çizim renginde
+        if (onColor != null) add(ToolSlot("color", selected = colorActive) {
+            NeuIconButton(
+                Icons.Filled.Palette, stringResource(R.string.v63_color), onColor, size = button, selected = colorActive,
+                tint = hexToColor(brushColorHex), modifier = Modifier.testTag("tool_color"),
             )
         })
         // v43 damlalık: tuvalde dokunulan yerin rengi fırça rengi olur

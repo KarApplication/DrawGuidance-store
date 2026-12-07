@@ -3,6 +3,7 @@ package com.karapp.drawguidance.ui.screens.canvasedit.components
 import android.graphics.Paint
 import android.os.Build
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateCentroid
@@ -1092,31 +1093,52 @@ fun DrawingCanvas(
         }
 
         // Çizim sırasında parmağın yanında seçili fırçanın ikonu (yalnızca bu küçük parça yeniden oluşturulur)
-        FingerBubble(finger, brushSettings.brushType, brushSettings.colorHex, colors)
+        // v63 silerken silginin kapladığı alan parmağın altında belirgin bir halkayla görünür
+        val eraserRadius = if (brushSettings.brushType == BrushType.ERASER)
+            brushSettings.brushType.inkWidth(brushSettings.sizePx, brushSettings.strength) * viewport.scale / 2f else 0f
+        FingerBubble(finger, brushSettings.brushType, brushSettings.colorHex, colors, eraserRadius)
         HoldMoveRing(holdMove)
     }
 }
 
 @Composable
-private fun FingerBubble(finger: androidx.compose.runtime.State<Offset?>, brushType: BrushType, colorHex: String, colors: NeuColors) {
+private fun FingerBubble(
+    finger: androidx.compose.runtime.State<Offset?>, brushType: BrushType, colorHex: String, colors: NeuColors,
+    /** v63 silginin ekrandaki yarıçapı (px; 0: silgi değil). */
+    eraserRadius: Float = 0f,
+) {
     if (finger.value == null) return
     val density = LocalDensity.current
-    val bubble = with(density) { 34.dp.toPx() }
+    val eraser = brushType == BrushType.ERASER
+    // v63 silgide balon ve simge daha büyük, kırmızı çerçeveli; parmağın altında silgi boyunda çift halka
+    val bubbleDp = if (eraser) 46.dp else 34.dp
+    val bubble = with(density) { bubbleDp.toPx() }
+    if (eraser) {
+        val minR = with(density) { 6.dp.toPx() }
+        androidx.compose.foundation.Canvas(Modifier.fillMaxSize().testTag("eraser_ring")) {
+            val at = finger.value ?: return@Canvas
+            val r = max(minR, eraserRadius)
+            drawCircle(Color.White.copy(alpha = 0.95f), r + 1.5f, at, style = DrawStroke(width = 4f))
+            drawCircle(Color(0xFFE53935), r, at, style = DrawStroke(width = 2.5f))
+            drawCircle(Color(0xFFE53935).copy(alpha = 0.12f), r, at)
+        }
+    }
     Box(
         modifier = Modifier
             .offset {
                 val position = finger.value ?: Offset.Zero
                 IntOffset((position.x + bubble * 0.45f).roundToInt(), (position.y - bubble * 1.5f).roundToInt())
             }
-            .size(34.dp)
-            .neumorphic(colors, CircleShape, elevation = 4.dp),
+            .size(bubbleDp)
+            .neumorphic(colors, CircleShape, elevation = 4.dp)
+            .then(if (eraser) Modifier.border(2.5.dp, Color(0xFFE53935), CircleShape) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             imageVector = BrushIcons.of(brushType),
             contentDescription = null,
-            tint = if (brushType == BrushType.ERASER) colors.content else hexToColor(colorHex),
-            modifier = Modifier.size(20.dp),
+            tint = if (eraser) Color(0xFFD32F2F) else hexToColor(colorHex),
+            modifier = Modifier.size(if (eraser) 30.dp else 20.dp),
         )
     }
 }

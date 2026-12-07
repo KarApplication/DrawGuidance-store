@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v63: katman kaynaştırma/düzleştirme, katman opaklığı, Renk düğmesi -->
+<resources>
+    <string name="v63_layer_pick_all">Барлығын таңдау</string>
+    <string name="v63_layer_pick_none">Таңдауды алу</string>
+    <string name="v63_layer_flatten">Суретті тегістеу</string>
+    <string name="v63_layer_fuse">Араластырып біріктіру (%1$d)</string>
+    <string name="v63_layer_fuse_hint">Біріктіру: қабаттар бір қабатқа жиналады. Араластырып біріктіру: араластыру режимдері мен мөлдірсіздік қолданылып, бір сурет қабаты шығады.</string>
+    <string name="v63_layer_fuse_title">Қабаттарды араластырып біріктіру</string>
+    <string name="v63_layer_fuse_text">Таңдалған қабаттар араластыру режимдері мен мөлдірсіздігімен бір сурет қабатына айналады. Векторлық өңдеу жойылады; болдырмауға болады.</string>
+    <string name="v63_layer_opacity_short">Мөлдірсіздік %1$d%%</string>
+    <string name="v63_color">Түс</string>
+    <string name="v63_color_title">Түс таңдау</string>
+    <string name="v63_color_draw">Сызу түсі</string>
+    <string name="v63_color_bg">Фон түсі</string>
+    <string name="v63_color_draw_hint">Қылқалам мен жаңа пішіндер осы түсті қолданады.</string>
+    <string name="v63_color_bg_hint">Қағаздың (фонның) түсі өзгереді.</string>
+</resources>

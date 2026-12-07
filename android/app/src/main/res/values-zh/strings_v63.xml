@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v63: katman kaynaştırma/düzleştirme, katman opaklığı, Renk düğmesi -->
+<resources>
+    <string name="v63_layer_pick_all">全选</string>
+    <string name="v63_layer_pick_none">取消选择</string>
+    <string name="v63_layer_flatten">拼合图像</string>
+    <string name="v63_layer_fuse">混合合并 (%1$d)</string>
+    <string name="v63_layer_fuse_hint">合并：将图层合为一个图层。混合合并：应用混合模式和不透明度，生成一个图像图层。</string>
+    <string name="v63_layer_fuse_title">混合合并图层</string>
+    <string name="v63_layer_fuse_text">所选图层将应用其混合模式和不透明度，变为一个图像图层。将无法再进行矢量编辑；可以撤销。</string>
+    <string name="v63_layer_opacity_short">不透明度 %1$d%%</string>
+    <string name="v63_color">颜色</string>
+    <string name="v63_color_title">选择颜色</string>
+    <string name="v63_color_draw">绘图颜色</string>
+    <string name="v63_color_bg">背景颜色</string>
+    <string name="v63_color_draw_hint">画笔和新形状使用此颜色。</string>
+    <string name="v63_color_bg_hint">更改纸张（背景）的颜色。</string>
+</resources>

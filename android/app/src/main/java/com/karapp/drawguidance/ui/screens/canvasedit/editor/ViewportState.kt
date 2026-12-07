@@ -133,7 +133,8 @@ class ViewportState {
 
     companion object {
         const val MIN_ZOOM = 0.25f
-        const val MAX_ZOOM = 12f
+        /** v63 en çok %2500 (önbellek görünüm boyunda üretildiği için bellek yakınlaştırmayla büyümez). */
+        const val MAX_ZOOM = 25f
     }
 }
 

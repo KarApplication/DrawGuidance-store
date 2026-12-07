@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v63: katman kaynaştırma/düzleştirme, katman opaklığı, Renk düğmesi -->
+<resources>
+    <string name="v63_layer_pick_all">모두 선택</string>
+    <string name="v63_layer_pick_none">선택 해제</string>
+    <string name="v63_layer_flatten">이미지 병합</string>
+    <string name="v63_layer_fuse">혼합 병합 (%1$d)</string>
+    <string name="v63_layer_fuse_hint">병합: 레이어를 하나의 레이어로 합칩니다. 혼합 병합: 혼합 모드와 불투명도를 적용해 하나의 이미지 레이어로 만듭니다.</string>
+    <string name="v63_layer_fuse_title">레이어 혼합 병합</string>
+    <string name="v63_layer_fuse_text">선택한 레이어가 혼합 모드와 불투명도가 적용된 하나의 이미지 레이어가 됩니다. 벡터 편집은 사라지며 실행 취소할 수 있습니다.</string>
+    <string name="v63_layer_opacity_short">불투명도 %1$d%%</string>
+    <string name="v63_color">색상</string>
+    <string name="v63_color_title">색상 선택</string>
+    <string name="v63_color_draw">그리기 색상</string>
+    <string name="v63_color_bg">배경 색상</string>
+    <string name="v63_color_draw_hint">브러시와 새 도형이 이 색상을 사용합니다.</string>
+    <string name="v63_color_bg_hint">종이(배경) 색상이 바뀝니다.</string>
+</resources>

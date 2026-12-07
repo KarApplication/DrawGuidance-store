@@ -26,8 +26,8 @@ final class V55Tests: XCTestCase {
 
     func testVersion() {
         let info = Bundle.main.infoDictionary ?? [:]
-        XCTAssertEqual(info["CFBundleShortVersionString"] as? String, "1.16.3")
-        XCTAssertEqual(info["CFBundleVersion"] as? String, "62")
+        XCTAssertEqual(info["CFBundleShortVersionString"] as? String, "1.16.4")
+        XCTAssertEqual(info["CFBundleVersion"] as? String, "63")
     }
 
     // MARK: Sayfalar
