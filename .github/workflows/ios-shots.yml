@@ -64,7 +64,13 @@ jobs:
           GSI_B64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 }}
         run: |
           if [ -n "$GSI_B64" ]; then
-            echo "$GSI_B64" | base64 --decode > DrawGuidance/Resources/GoogleService-Info.plist
+            # v63 yapıştırılan değer: base64 (boşluk/satır sonu temizlenir) ya da plist'in kendisi
+            if printf '%s' "$GSI_B64" | grep -q '<plist'; then
+              printf '%s\n' "$GSI_B64" > DrawGuidance/Resources/GoogleService-Info.plist
+            else
+              printf '%s' "$GSI_B64" | tr -d ' \r\n\t' | base64 --decode > DrawGuidance/Resources/GoogleService-Info.plist
+            fi
+            plutil -lint DrawGuidance/Resources/GoogleService-Info.plist
             SCHEME=$(/usr/libexec/PlistBuddy -c "Print :REVERSED_CLIENT_ID" DrawGuidance/Resources/GoogleService-Info.plist)
             echo "DG_GOOGLE_URL_SCHEME=$SCHEME" >> "$GITHUB_ENV"
             echo "Firebase yapılandırması eklendi"
@@ -275,7 +281,13 @@ jobs:
           GSI_B64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 }}
         run: |
           if [ -n "$GSI_B64" ]; then
-            echo "$GSI_B64" | base64 --decode > DrawGuidance/Resources/GoogleService-Info.plist
+            # v63 yapıştırılan değer: base64 (boşluk/satır sonu temizlenir) ya da plist'in kendisi
+            if printf '%s' "$GSI_B64" | grep -q '<plist'; then
+              printf '%s\n' "$GSI_B64" > DrawGuidance/Resources/GoogleService-Info.plist
+            else
+              printf '%s' "$GSI_B64" | tr -d ' \r\n\t' | base64 --decode > DrawGuidance/Resources/GoogleService-Info.plist
+            fi
+            plutil -lint DrawGuidance/Resources/GoogleService-Info.plist
             SCHEME=$(/usr/libexec/PlistBuddy -c "Print :REVERSED_CLIENT_ID" DrawGuidance/Resources/GoogleService-Info.plist)
             echo "DG_GOOGLE_URL_SCHEME=$SCHEME" >> "$GITHUB_ENV"
           else
