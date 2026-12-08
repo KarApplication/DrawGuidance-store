@@ -1,4 +1,4 @@
-name: iOS magaza goruntuleri
+name: iOS reklam goruntuleri
 
 # Aralık 2026: App Store tanıtım görselleri için iPhone ve iPad simülatöründen ham ekran görüntüleri (9 dil).
 # Uygulama Debug derlenir; sahneler DEBUG açılış argümanlarıyla kurulur (HomeView, CanvasEditScreen, Sketch3DView).
@@ -59,7 +59,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dev: ${{ fromJSON(inputs.devices || '["iphone","ipad"]') }}
+        dev: ${{ fromJSON(inputs.devices || '["ipad"]') }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -91,7 +91,7 @@ jobs:
           xcrun simctl install "$UDID" DrawGuidance.app
       - name: Ekran görüntüleri
         env:
-          LANGS: ${{ inputs.langs || 'tr en ar hi ja kk ko ru zh' }}
+          LANGS: ${{ inputs.langs || 'tr en hi' }}
           ONLY: ${{ inputs.scenes || '' }}
           DEV: ${{ matrix.dev }}
           UDID: ${{ steps.sim.outputs.udid }}
@@ -124,18 +124,16 @@ jobs:
             # ilk açılış (karşılama/izin ekranları otursun)
             xcrun simctl launch "$UDID" $BID -AppleLanguages "($AL)" -AppleLocale "$AL" -uiTesting >/dev/null; sleep 12
             PEER=$([ "$DEV" = iphone ] && echo "iPad" || echo "iPhone")
+            # Meta reklam videosu (Aralık 2026): bitmiş iPad görüntüleri
+            shot ad-art 24 -dgTemplate ad_art
+            shot ad-vector 24 -dgTemplate ad_vector
             shot 01-cizgi-roman 22 -dgTemplate comic_story_chase
-            shot 02-manga 22 -dgTemplate comic_story_manga
-            shot 03-alistirma 20 -dgOpenNew ART -dgName "$(name practice $L)" -dgPractice 3
             shot 04-formul-bilim 20 -dgTemplate notes_physics
             shot 05-kimya 20 -dgTemplate notes_chemistry
-            shot 06-gelismis-cizim 30 -dgOpenNew ART -dgName "$(name sketch $L)" -dgTutorial art_guides -dgSteps 2
-            shot 07-cocuk-gorev 20 -dgOpenNew KIDS -dgName "$(name sun $L)" -dgChallenge
+            shot ad-3d-sunset 26 -dgSketch3D -dgLight sunset
+            shot ad-3d-neon 26 -dgSketch3D -dgLight neon
+            shot ad-3d-golden 26 -dgSketch3D -dgLight golden
             shot 08-canli-yayin-izleyen 22 -dgTemplate comic_story_chase -dgLive -dgPeer "$PEER"
-            shot 09-vektorlestir 26 -dgOpenNew ART -dgName "$(name teapot $L)" -dgTutorial v50_trace_art -dgSteps 1
-            shot 09-vektorlestir@b 34 -dgOpenNew ART -dgName "$(name teapot $L)" -dgTutorial v50_trace_art -dgSteps 2
-            shot 10-3b-cizim 18 -dgSketch3D
-            shot 11-3b-model 40 -dgSketch3D -dgSketchPaint
             xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'eventMessage CONTAINS "DGSHOT"' 2>/dev/null | tail -5 || true
           done
           xcrun simctl terminate "$UDID" $BID || true

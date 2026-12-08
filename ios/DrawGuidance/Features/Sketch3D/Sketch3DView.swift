@@ -157,6 +157,12 @@ struct Sketch3DView: View {
                     try? await Task.sleep(nanoseconds: 1_000_000_000)
                 }
             } else { StoreShots3D.example(vm) }
+            // Reklam videosu (Aralık 2026): `-dgLight ID` örnek eskize hazır ışık ortamı uygular
+            if let i = a.firstIndex(of: "-dgLight"), i + 1 < a.count {
+                try? await Task.sleep(nanoseconds: 800_000_000)
+                vm.applyLightPreset(a[i + 1])
+                NSLog("DGSHOT light=\(a[i + 1])")
+            }
         }
         #endif
         .onAppear {
