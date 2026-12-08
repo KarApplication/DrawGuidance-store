@@ -154,7 +154,7 @@ final class Sketch3DModel: ObservableObject {
             guard let self else { return }
             var loaded: Model3D? = nil
             if let id = modelId, let repo = repository { loaded = await repo.load(id) }
-            let base = loaded ?? Model3D(modelId ?? UUID().uuidString.lowercased(), initialName ?? Self.DEFAULT_NAME, [],
+            let base = loaded ?? Model3D(modelId ?? UUID().uuidString.lowercased(), initialName ?? I18n.tr(Self.DEFAULT_NAME), [],
                                          camera: Camera3(yaw: 20, pitch: 16, persp: 0.35, zoom: 1, target: V3(0, 0.5, 0)))
             self.install(loaded == nil ? self.applySetup(base, Sketch3Setup.take()) : base, isNew: loaded == nil)
         }
