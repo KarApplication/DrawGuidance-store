@@ -1,6 +1,6 @@
 # Masaüstü (Windows) — devir notu
 
-Son güncelleme: 14 Aralık 2026 · dal: `claude/masaustu-prototip` · repo: `KarApplication/DrawGuidance-store`
+Son güncelleme: 14 Aralık 2026 (gece) · dal: `claude/masaustu-prototip` · repo: `KarApplication/DrawGuidance-store`
 
 ## Durum
 
@@ -9,6 +9,7 @@ Son güncelleme: 14 Aralık 2026 · dal: `claude/masaustu-prototip` · repo: `Ka
 | Plan ve kütüphane araştırması (C17 çekirdek, C++20 arayüz, Qt 6.12 LTS Widgets) | Tamam (Claude Doc + `claude/masaustu-windows-plan.md`) |
 | Kararlar: yalnız yerel ağ eşitleme/yayın, ayrı masaüstü Premium, reklamsız, Windows 10 desteği, NSIS kurulum, abonelik altyapısı yazılır ama kapalı (iyzico/Stripe), Premium özellikler "Yakında" | Tamam |
 | Arayüz prototipi (`desktop/prototip`): bütün ana ekranlar, 5 tuval türü, paneller, 3B ekranı | Tamam, gerçek Windows'ta (GitHub Actions windows-latest) açılıp ekran görüntüsü alındı |
+| Prototip 2. tur (Ahmet'in 13 maddesi): temalı pencere, üst menü, genişleyen kareler, sekmeli Ayarlar penceresi, araç çubuğu menüleri, taşınabilir paneller, yer tutucu pencere/alt paneller, 3B ortak düzen, Premium hepsi açık, giriş seçenekleri kaldırıldı | Tamam |
 | Mobil başvuru görüntüleri: Robolectric (`DesktopRefShotsTest`) + emülatör iş akışı (`android-yatay-goruntu.yml`) | Tamam (Robolectric tablet yatay, 44 görüntü) |
 
 ## Sıradaki

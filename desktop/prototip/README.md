@@ -12,23 +12,17 @@ Tuvale fareyle (ya da kalemle) çizilebilir; çizgiler yalnız bellekte durur.
 - Fare tekerleği: yakınlaştır · Shift + sürükle ya da orta tuş: kaydır
 - `DrawGuidance.exe --shots <klasör>`: bütün ekranların görüntüsünü PNG olarak kaydedip kapanır
 
-## Ekranlar
+## Ekranlar ve düzen
 
-| Ekran | Mobildeki karşılığı |
-|---|---|
-| Sol menü (Ana sayfa, Tuvallerim, Kaydedilenler, 3B Çizim, Ayarlar) | MainNavRail (geniş ekran) |
-| Ana sayfa: selamlama, kaldığın yerden devam, Yeni oluştur (Basit / Gelişmiş ve alt türler), Bırakıp kapattıkların, En çok vakit geçirdiklerin, Premium (Yakında) | HomeScreen |
-| Tuvallerim: arama, sayılar, Bugün / Bu hafta / Daha eski | CanvasListScreen |
-| Kaydedilenler: Varsayılan klasör / Diğer konumlar | ImagesScreen |
-| 3B Çizimlerim | Model3DListScreen |
-| Ayarlar: hesap, Genel / Çizim / Kaydetme / Bağlantı / Gelişmiş | SettingsScreen |
-| Tuval düzenleyici: Vektörel Çizim, Çizgi roman (Seç / Çiz / Ekle / Düzenle), Çizim, Çalışma / Not, Çocuk | CanvasEditScreen (yatay) |
-| Paneller: Elemanlar, Katmanlar, Özellikler | panel_rail |
-| 3B çizim ekranı | Sketch3DScreen |
-
-Premium özellikler (çizgi roman şablonları, karakterler, mekân arka planları, efektler, gelişmiş efektler,
-arka plan silme) "Pro" rozetiyle görünür ve tıklanınca "masaüstü aboneliği yakında" uyarısı çıkar.
-Masaüstünde reklam yoktur; alıştırmalar ve çizim görevi seviyelerinin hepsi açıktır.
+- **Pencere iskeleti:** Windows çerçevesi yok; temaya uygun başlık çubuğu (sürükle, çift tıkla: ekranı kapla, kenarlardan boyutlandır, simge durumuna küçült / ekranı kapla / kapat).
+- **Üst menü (altı yazılı simgeler):** Ana sayfa, Tuvallerim, Kaydedilenler, 3B Çizim | Yeni ▾, Ayarlar ▾ | Mobil cihazlar ▾ (yerel ağ eşitleme ve yayın), Hesap ▾ (yerel profil, Premium, gizlilik; giriş seçenekleri yok).
+- **Ana sayfa:** kaldığın yerden devam; Basit / Gelişmiş çizim kareleri tıklanınca genişler, seçenekler kendi karelerinde tek cümlelik açıklamalarıyla görünür.
+- **Ayarlar:** ayrı sayfa değil, sekmeli pencere (Genel, Çizim, Kalem ve fare, Kaydetme, Bağlantı, Hesap, Gelişmiş); Ayarlar ▾ menüsünden doğrudan ilgili sekme açılır.
+- **Yeni tuval penceresi:** mobildeki seçenekler (tür, ad, şablon, boyut, arka plan rengi, kâğıt, sayfa sayısı, yapay zekâ). **Tuval aç** penceresi ve Son açılanlar.
+- **Tuval ekranı (bütün türler ve 3B):** başlık çubuğu araç çubuğuna dönüşür — Yeni, Kaydet, Düzen, Tuval/Sahne, Sayfa, Görünüm, Yapay zekâ, Yayınla, (3B: Video al), Ayarlar, Mobil, Hesap. Mobildeki "Diğer" seçenekleri bu menülere dağıtıldı.
+- **Çalışma alanı:** üstte seçili modun araçları; solda Elemanlar / Katmanlar / Özellikler (3B: Nesneler) rayı ve paneli; sağda mod seçici (Seç, Çiz, Ekle, Düzenle; 3B: Çiz, Düzlem, Seç, Ekle, Görünüm); altta sayfa şeridi. **Bütün paneller tutamağından (⋮⋮) sürüklenerek taşınır**; çift tıklayınca yerine döner, Görünüm ▾ › Panelleri yerine koy hepsini sıfırlar.
+- **Araçlar:** pencere açanlar (↗ işareti) yer tutucu pencere, seçim paneli açanlar (˄ işareti) altta yer tutucu panel gösterir.
+- **Premium:** bütün özellikler kullanılabilir. Reklam yok.
 
 ## Derleme
 
@@ -53,8 +47,10 @@ bırakır: `DrawGuidance-Prototip-Windows` (çalıştırılabilir klasör) ve `w
 - `src/Theme.*`: v40 sade nöromorfik renkler ve şekiller (mobil NeuTheme)
 - `src/NeuWidgets.*`, `src/Widgets2.*`: NeuSurface, NeuButton, NeuIconButton, RailItem, kartlar, ızgara
 - `src/HomePage.cpp`, `src/ListPages.cpp`: bölüm sayfaları
-- `src/EditorPage.cpp`: tuval düzenleyici ve paneller
-- `src/Sketch3DPage.cpp`: 3B çizim ekranı
+- `src/Chrome.*`: pencere iskeleti, üst menü düğmeleri, temalı menü ve pencereler, taşınabilir panel
+- `src/Dialogs.*`: Ayarlar, Yeni tuval, Tuval aç, yer tutucu pencere
+- `src/EditorPage.cpp`: tuval ekranı (2B ve 3B), araç çubuğu, paneller
+- `src/View3D.cpp`: 3B görünüm
 - `src/DemoArt.*`: örnek tuval çizimleri (QPainter)
 - `resources/icons`: Material Symbols Rounded (Apache 2.0)
 
