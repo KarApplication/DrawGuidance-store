@@ -1,13 +1,15 @@
-// Ana sayfa: mobil HomeScreen'in yatay düzeni (tek sütun, en çok 920 dp; masaüstünde 1000 px).
+// Ana sayfa: selamlama, kaldığın yerden devam, Yeni oluştur (tıklanınca genişleyen Basit / Gelişmiş kareleri),
+// Bırakıp kapattıkların, En çok vakit geçirdiklerin.
 #include <QDateTime>
+#include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLinearGradient>
 #include <QPainter>
 #include <QPainterPath>
-#include <QScrollArea>
-#include <QScrollBar>
+#include <QVariantAnimation>
 #include <QVBoxLayout>
 
+#include "Dialogs.h"
 #include "Icons.h"
 #include "MainWindow.h"
 #include "NeuWidgets.h"
@@ -17,46 +19,39 @@
 
 namespace {
 
-/** Gradyanlı büyük kart (HeroShape 28): kaldığın yerden devam / çizmeye başla. */
+/** Gradyanlı büyük kart: kaldığın yerden devam. */
 class HeroCard : public QWidget {
 public:
-    HeroCard(MainWindow *w, const SampleCanvas *resume, QWidget *parent = nullptr) : QWidget(parent), m_resume(resume) {
+    HeroCard(MainWindow *w, const SampleCanvas *resume) : m_resume(resume) {
         setCursor(Qt::PointingHandCursor);
         auto *row = new QHBoxLayout(this);
-        row->setContentsMargins(24, 22, 22, 22);
+        row->setContentsMargins(26, 22, 22, 22);
         row->setSpacing(18);
         auto *col = new QVBoxLayout;
         col->setSpacing(6);
         const QColor white70 = Theme::withAlpha(Qt::white, 0.8);
-        if (resume) {
-            col->addWidget(label("Kaldığın yerden devam et", 13, QFont::DemiBold, white70));
-            col->addWidget(label(resume->name, 22, QFont::Bold, Qt::white));
-            col->addWidget(label(kindInfo(resume->kind).name + " · " + resume->leftAgo + " bıraktın", 12, QFont::Normal, white70));
-        } else {
-            col->addWidget(label("Çizmeye başla", 22, QFont::Bold, Qt::white));
-            auto *t = label("Kılavuzlarla çiz; şekil ve yazı önerileri, 3B şekiller ve efektler bir dokunuş uzağında.", 14, QFont::Normal,
-                            Theme::withAlpha(Qt::white, 0.85));
-            t->setWordWrap(true);
-            col->addWidget(t);
-        }
+        col->addWidget(label("Kaldığın yerden devam et", 13, QFont::DemiBold, white70));
+        col->addWidget(label(resume->name, 24, QFont::Bold, Qt::white));
+        col->addWidget(label(kindInfo(resume->kind).name + " · " + resume->leftAgo + " bıraktın · " + resume->timeSpent, 12, QFont::Normal, white70));
         col->addSpacing(6);
-        auto *btn = new WhitePill(resume ? "Devam et" : "Çizmeye başla", resume ? "play_arrow" : QString());
-        col->addWidget(btn, 0, Qt::AlignLeft);
+        auto *btns = new QHBoxLayout;
+        btns->setSpacing(10);
+        auto *btn = new WhitePill("Devam et", "play_arrow");
+        btns->addWidget(btn);
+        auto *open = new WhitePill("Başka tuval aç", "folder_open");
+        btns->addWidget(open);
+        btns->addStretch();
+        col->addLayout(btns);
         col->addStretch();
         row->addLayout(col, 1);
-        auto *preview = new QWidget;
-        preview->setFixedSize(resume ? 150 : 110, resume ? 150 : 110);
-        row->addWidget(preview);
-        m_preview = preview;
-        auto open = [w, resume] {
-            if (resume) w->openEditor(resume->kind, resume->name, resume->art, resume->size);
-            else w->newCanvas(CanvasKind::Art);
-        };
-        connect(btn, &QAbstractButton::clicked, this, open);
-        m_open = open;
-        setMinimumHeight(resume ? 196 : 176);
+        m_preview = new QWidget;
+        m_preview->setFixedSize(150, 150);
+        row->addWidget(m_preview);
+        m_open = [w, resume] { w->openEditor(resume->kind, resume->name, resume->art, resume->size); };
+        connect(btn, &QAbstractButton::clicked, this, m_open);
+        connect(open, &QAbstractButton::clicked, w, [w] { w->openCanvas(); });
+        setMinimumHeight(196);
     }
-
 protected:
     void paintEvent(QPaintEvent *) override {
         QPainter p(this);
@@ -64,36 +59,24 @@ protected:
         QPainterPath path;
         path.addRoundedRect(QRectF(rect()), 28, 28);
         QLinearGradient g(rect().topLeft(), rect().bottomRight());
-        if (m_resume) {
-            g.setColorAt(0, Theme::gradientStart);
-            g.setColorAt(1, Theme::gradientEnd);
-        } else {
-            g.setColorAt(0, Theme::gradientDeep);
-            g.setColorAt(0.5, Theme::gradientStart);
-            g.setColorAt(1, Theme::gradientEnd);
-        }
+        g.setColorAt(0, Theme::gradientStart);
+        g.setColorAt(1, Theme::gradientEnd);
         p.fillPath(path, g);
-        if (m_hover) p.fillPath(path, Theme::withAlpha(Qt::white, 0.06));
+        if (m_hover) p.fillPath(path, Theme::withAlpha(Qt::white, 0.05));
         const QRectF pr = m_preview->geometry();
-        if (m_resume) {
-            QPainterPath outer;
-            outer.addRoundedRect(pr, 20, 20);
-            p.fillPath(outer, Theme::withAlpha(Qt::white, 0.18));
-            const QRectF inner = pr.adjusted(9, 9, -9, -9);
-            QPainterPath in;
-            in.addRoundedRect(inner, 14, 14);
-            p.fillPath(in, Qt::white);
-            p.setClipPath(in);
-            p.drawPixmap(inner.toRect(), DemoArt::thumbnail(m_resume->art, inner.size().toSize()));
-        } else {
-            QPixmap logo(":/logo.png");
-            p.drawPixmap(pr.toRect(), logo);
-        }
+        QPainterPath outer;
+        outer.addRoundedRect(pr, 20, 20);
+        p.fillPath(outer, Theme::withAlpha(Qt::white, 0.18));
+        const QRectF inner = pr.adjusted(9, 9, -9, -9);
+        QPainterPath in;
+        in.addRoundedRect(inner, 14, 14);
+        p.fillPath(in, Qt::white);
+        p.setClipPath(in);
+        p.drawPixmap(inner.toRect(), DemoArt::thumbnail(m_resume->art, inner.size().toSize()));
     }
     void enterEvent(QEnterEvent *) override { m_hover = true; update(); }
     void leaveEvent(QEvent *) override { m_hover = false; update(); }
     void mouseReleaseEvent(QMouseEvent *) override { m_open(); }
-
 private:
     const SampleCanvas *m_resume;
     QWidget *m_preview = nullptr;
@@ -101,43 +84,225 @@ private:
     bool m_hover = false;
 };
 
-/** Oluşturma grubu kutusu (basit / gelişmiş). */
-NeuSurface *groupTile(const QString &title, const QString &hint, const QString &icon, const QColor &tint, QLabel **chevron) {
-    auto *s = new NeuSurface(nullptr, Theme::cardRadius);
-    s->setClickable(true);
-    auto *v = new QVBoxLayout(s);
-    v->setContentsMargins(16, 16, 16, 16);
-    v->setSpacing(2);
-    auto *top = new QHBoxLayout;
-    top->addWidget(tintedCircle(icon, tint, 44, 24));
-    top->addStretch();
-    *chevron = iconLabel("expand_more", Theme::contentMuted, 22);
-    top->addWidget(*chevron);
-    v->addLayout(top);
-    v->addSpacing(10);
-    v->addWidget(label(title, 15, QFont::DemiBold, Theme::content));
-    v->addWidget(label(hint, 12, QFont::Normal, Theme::contentMuted));
-    return s;
-}
+struct Option { QString icon, title, sentence; QColor tint; std::function<void()> run; };
 
-/** Tür satırı (KindRow): renkli daire, ad, açıklama, sağda ok. */
-NeuSurface *kindRow(const QString &title, const QString &hint, const QString &icon, const QColor &tint, std::function<void()> onClick) {
-    auto *s = new NeuSurface(nullptr, Theme::cardRadius);
-    s->setClickable(true);
-    s->setFill(Theme::background);
-    auto *h = new QHBoxLayout(s);
-    h->setContentsMargins(14, 14, 16, 14);
-    h->setSpacing(14);
-    h->addWidget(tintedCircle(icon, tint, 44, 24));
-    auto *col = new QVBoxLayout;
-    col->setSpacing(1);
-    col->addWidget(label(title, 15, QFont::DemiBold, Theme::content));
-    col->addWidget(label(hint, 12, QFont::Normal, Theme::contentMuted));
-    h->addLayout(col, 1);
-    h->addWidget(iconLabel("arrow_forward", Theme::contentMuted, 18));
-    QObject::connect(s, &NeuSurface::clicked, s, onClick);
-    return s;
-}
+/** Seçenek karesi: simge, ad, tek cümlelik açıklama. */
+class OptionSquare : public QAbstractButton {
+public:
+    explicit OptionSquare(const Option &o) : m_o(o) {
+        setCursor(Qt::PointingHandCursor);
+        setAttribute(Qt::WA_Hover);
+        setToolTip(o.title);
+        setFixedSize(196, 196);
+        connect(this, &QAbstractButton::clicked, this, [this] { if (m_o.run) m_o.run(); });
+    }
+protected:
+    void paintEvent(QPaintEvent *) override {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const QRectF r = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5);
+        Neu::Style s;
+        s.selected = underMouse();
+        Neu::paintSurface(p, r, 22, s);
+        p.setPen(Qt::NoPen);
+        p.setBrush(Theme::withAlpha(m_o.tint, 0.16));
+        p.drawEllipse(QRectF(18, 18, 52, 52));
+        p.drawPixmap(31, 31, Icons::pixmap(m_o.icon, m_o.tint, 26));
+        p.drawPixmap(int(r.right()) - 34, 22, Icons::pixmap("arrow_outward", underMouse() ? Theme::accent : Theme::contentMuted, 18));
+        p.setPen(Theme::content);
+        p.setFont(Theme::font(16, QFont::DemiBold));
+        p.drawText(QRectF(18, 84, r.width() - 34, 24), Qt::AlignLeft | Qt::AlignVCenter, m_o.title);
+        p.setPen(Theme::contentMuted);
+        p.setFont(Theme::font(12));
+        p.drawText(QRectF(18, 112, r.width() - 34, 70), Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap, m_o.sentence);
+    }
+    void enterEvent(QEnterEvent *) override { update(); }
+    void leaveEvent(QEvent *) override { update(); }
+private:
+    Option m_o;
+};
+
+/** Grup karesi başlığı (tıklanınca genişler / daralır). */
+class GroupHeader : public QAbstractButton {
+public:
+    GroupHeader(const QString &icon, const QString &title, const QString &hint, const QColor &tint, const QStringList &previewIcons)
+        : m_icon(icon), m_title(title), m_hint(hint), m_tint(tint), m_preview(previewIcons) {
+        setCursor(Qt::PointingHandCursor);
+        setAttribute(Qt::WA_Hover);
+    }
+    double progress = 0;  // 0: kare, 1: genişlemiş
+protected:
+    void paintEvent(QPaintEvent *) override {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const double t = progress;
+        const int circle = int(72 - 24 * t);
+        const QPointF c0(24, 24);
+        p.setPen(Qt::NoPen);
+        p.setBrush(Theme::withAlpha(m_tint, 0.16));
+        p.drawEllipse(QRectF(c0, QSizeF(circle, circle)));
+        const int is = int(36 - 12 * t);
+        p.drawPixmap(QPointF(c0.x() + (circle - is) / 2.0, c0.y() + (circle - is) / 2.0), Icons::pixmap(m_icon, m_tint, is));
+        // başlık: karede simgenin altında, genişlemişte simgenin yanında
+        const QPointF tp = QPointF(24 + (circle + 16) * t, 24 + (circle + 14) * (1 - t));
+        p.setPen(Theme::content);
+        p.setFont(Theme::font(int(22 - 4 * t), QFont::DemiBold));
+        p.drawText(QRectF(tp, QSizeF(width() - tp.x() - 70, 30)), Qt::AlignLeft | Qt::AlignVCenter, m_title);
+        p.setPen(Theme::contentMuted);
+        p.setFont(Theme::font(13));
+        p.drawText(QRectF(tp + QPointF(0, 30), QSizeF(width() - tp.x() - 70, 20)), Qt::AlignLeft | Qt::AlignVCenter, m_hint);
+        if (t < 0.5) {  // kare: seçeneklerin küçük simgeleri
+            p.setOpacity(1 - t * 2);
+            qreal x = 24;
+            for (const QString &ic : m_preview) {
+                p.setPen(QPen(Theme::outline(), 1));
+                p.setBrush(Qt::NoBrush);
+                p.drawEllipse(QRectF(x, height() - 58, 34, 34));
+                p.drawPixmap(QPointF(x + 8, height() - 50), Icons::pixmap(ic, Theme::contentMuted, 18));
+                x += 42;
+            }
+            p.setOpacity(1);
+        }
+        const QString chev = t > 0.5 ? "close_fullscreen" : "open_in_full";
+        const QRectF cb(width() - 58, 22, 38, 38);
+        p.setPen(QPen(underMouse() ? Theme::accent : Theme::outline(), 1));
+        p.setBrush(Qt::NoBrush);
+        p.drawEllipse(cb);
+        p.drawPixmap(QPointF(cb.center().x() - 9, cb.center().y() - 9), Icons::pixmap(chev, underMouse() ? Theme::accent : Theme::content, 18));
+    }
+    void enterEvent(QEnterEvent *) override { update(); }
+    void leaveEvent(QEvent *) override { update(); }
+private:
+    QString m_icon, m_title, m_hint;
+    QColor m_tint;
+    QStringList m_preview;
+};
+
+/** Bir grup karesi: başlık + (genişleyince) seçenek kareleri. */
+class GroupTile : public QWidget {
+public:
+    GroupTile(const QString &obj, const QString &icon, const QString &title, const QString &hint, const QColor &tint, const QList<Option> &opts) {
+        QStringList prev;
+        for (const Option &o : opts) prev << o.icon;
+        header = new GroupHeader(icon, title, hint, tint, prev);
+        header->setObjectName(obj);
+        header->setParent(this);
+        options = new QWidget(this);
+        auto *row = new QHBoxLayout(options);
+        row->setContentsMargins(0, 0, 0, 0);
+        row->setSpacing(16);
+        for (const Option &o : opts) row->addWidget(new OptionSquare(o));
+        row->addStretch();
+        options->hide();
+    }
+    void setProgress(double t, bool selected) {
+        m_t = t;
+        m_sel = selected;
+        header->progress = selected ? t : 0;
+        options->setVisible(selected && t > 0.55);
+        layoutChildren();
+        header->update();
+        update();
+    }
+    int expandedHeight() const { return 96 + 196 + 26; }
+    GroupHeader *header;
+    QWidget *options;
+protected:
+    void resizeEvent(QResizeEvent *) override { layoutChildren(); }
+    void paintEvent(QPaintEvent *) override {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        Neu::Style s;
+        s.selected = m_sel && m_t > 0.01;
+        Neu::paintSurface(p, QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), 28, s);
+    }
+private:
+    void layoutChildren() {
+        const double t = m_sel ? m_t : 0;
+        const int hh = int(height() * (1 - t) + 96 * t);
+        header->setGeometry(0, 0, width(), qMax(96, hh));
+        options->setGeometry(24, 96, width() - 48, 196);
+        if (options->isVisible()) options->raise();
+    }
+    double m_t = 0;
+    bool m_sel = false;
+};
+
+/** İki grup karesini yerleştirir ve genişleme canlandırmasını yürütür. */
+class GroupArea : public QWidget {
+public:
+    GroupArea(GroupTile *a, GroupTile *b) : m_a(a), m_b(b) {
+        a->setParent(this);
+        b->setParent(this);
+        m_anim = new QVariantAnimation(this);
+        m_anim->setDuration(320);
+        m_anim->setEasingCurve(QEasingCurve::OutCubic);
+        connect(m_anim, &QVariantAnimation::valueChanged, this, [this](const QVariant &v) { m_t = v.toDouble(); relayout(); });
+        connect(m_anim, &QVariantAnimation::finished, this, [this] {
+            if (m_target == 0) {
+                m_open = -1;
+                relayout();
+                if (m_next != -1) { const int n = m_next; m_next = -1; toggle(n); }
+            }
+        });
+        connect(a->header, &QAbstractButton::clicked, this, [this] { toggle(0); });
+        connect(b->header, &QAbstractButton::clicked, this, [this] { toggle(1); });
+        setFixedHeight(300);
+    }
+    void toggle(int which) {
+        if (m_open == which) { animateTo(0); return; }
+        if (m_open != -1) { m_next = which; animateTo(0); return; }
+        m_open = which;
+        animateTo(1);
+    }
+protected:
+    void resizeEvent(QResizeEvent *) override { relayout(); }
+private:
+    void animateTo(double target) {
+        m_anim->stop();
+        m_target = target;
+        m_anim->setStartValue(m_t);
+        m_anim->setEndValue(target);
+        m_anim->start();
+    }
+    void relayout() {
+        const int W = width(), gap = 16;
+        const int sq = qMin((W - gap) / 2, 300);  // kare kenarı
+        const int hExp = m_a->expandedHeight();
+        const double t = m_open == -1 ? 0 : m_t;
+        const int H = int(sq + (hExp - sq) * t);
+        if (height() != H) setFixedHeight(H);
+        if (m_open == -1) {
+            m_a->setGeometry(0, 0, sq, sq);
+            m_b->setGeometry(sq + gap, 0, sq, sq);
+            m_a->setProgress(0, false);
+            m_b->setProgress(0, false);
+            m_a->show();
+            m_b->show();
+            return;
+        }
+        GroupTile *sel = m_open == 1 ? m_b : m_a;
+        GroupTile *oth = m_open == 1 ? m_a : m_b;
+        // seçilen kare genişler, öteki daralıp kaybolur
+        const int selW = int(sq + (W - sq) * t);
+        const int othW = int(sq * (1 - t));
+        if (m_open == 0) {
+            sel->setGeometry(0, 0, selW, H);
+            oth->setGeometry(selW + gap, 0, othW, sq);
+        } else {
+            const int x = int((sq + gap) * (1 - t));
+            oth->setGeometry(0, 0, othW, sq);
+            sel->setGeometry(x, 0, selW, H);
+        }
+        oth->setVisible(othW > 20);
+        sel->setProgress(t, true);
+        oth->setProgress(0, false);
+    }
+    GroupTile *m_a, *m_b;
+    QVariantAnimation *m_anim;
+    double m_t = 0, m_target = 0;
+    int m_open = -1, m_next = -1;
+};
 
 }  // namespace
 
@@ -145,102 +310,60 @@ QWidget *createHomePage(MainWindow *w) {
     static const QList<SampleCanvas> canvases = sampleCanvases();
     auto *content = new QWidget;
     auto *v = new QVBoxLayout(content);
-    v->setContentsMargins(28, 24, 28, 32);
+    v->setContentsMargins(28, 20, 28, 32);
     v->setSpacing(22);
 
-    // Üst: logo, selamlama
     {
-        auto *row = new QHBoxLayout;
-        row->setSpacing(14);
-        auto *logo = new QLabel;
-        logo->setPixmap(QPixmap(":/logo.png").scaled(52 * 2, 52 * 2, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-        logo->setFixedSize(52, 52);
-        logo->setScaledContents(true);
-        row->addWidget(logo);
         auto *col = new QVBoxLayout;
         col->setSpacing(2);
         const int hour = QTime::currentTime().hour();
-        const QString greeting = hour >= 5 && hour <= 10 ? "Günaydın" : hour <= 16 && hour > 10 ? "İyi günler" : hour <= 21 && hour > 16 ? "İyi akşamlar" : "İyi geceler";
-        col->addWidget(label(greeting, 24, QFont::Bold, Theme::content));
+        const QString greeting = hour >= 5 && hour <= 10 ? "Günaydın" : hour > 10 && hour <= 16 ? "İyi günler" : hour > 16 && hour <= 21 ? "İyi akşamlar" : "İyi geceler";
+        col->addWidget(label(greeting, 26, QFont::Bold, Theme::content));
         col->addWidget(label("Tekrar hoş geldin. Çizimlerin seni bekliyor.", 14, QFont::Normal, Theme::contentMuted));
-        row->addLayout(col, 1);
-        auto *sync = new NeuButton("Mobil cihazlar", "devices", NeuButton::Chip);
-        sync->setToolTip("Aynı yerel ağdaki telefon ve tabletlerle eşitleme ve yayın");
-        row->addWidget(sync);
-        auto *account = new NeuIconButton("account_circle", "Hesap");
-        row->addWidget(account);
-        QObject::connect(account, &QAbstractButton::clicked, w, [w] { w->showTab(MainTab::Settings); });
-        QObject::connect(sync, &QAbstractButton::clicked, w, [w] { w->toast("Yerel ağ eşitlemesi prototipte çalışmaz"); });
-        v->addLayout(row);
+        v->addLayout(col);
     }
-
     v->addWidget(new HeroCard(w, &canvases[0]));
 
-    // Yeni oluştur
+    // Yeni oluştur: genişleyen kareler
     {
-        auto *box = new QVBoxLayout;
-        box->setSpacing(12);
-        box->addWidget(label("Yeni oluştur", 17, QFont::DemiBold, Theme::content));
-        auto *row = new QHBoxLayout;
-        row->setSpacing(12);
-        QLabel *chevS = nullptr, *chevA = nullptr;
-        auto *simple = groupTile("Basit çizim", "Sade ve kolay", "gesture", QColor(0x8B, 0x5C, 0xF6), &chevS);
-        auto *advanced = groupTile("Gelişmiş çizim", "Bütün araçlar elinde", "brush", QColor(0x63, 0x66, 0xF1), &chevA);
-        row->addWidget(simple, 1);
-        row->addWidget(advanced, 1);
-        box->addLayout(row);
-
-        auto makeList = [w](bool isSimple) {
-            auto *list = new NeuSurface(nullptr, Theme::cardRadius);
-            list->setInset(true);
-            auto *lv = new QVBoxLayout(list);
-            lv->setContentsMargins(12, 12, 12, 12);
-            lv->setSpacing(10);
-            auto *hint = label(isSimple ? "Üstte tek menü, az ve anlaşılır seçenekler." : "Bütün araçlar, modlar ve yapay zekâ özellikleri.", 12,
-                               QFont::Normal, Theme::contentMuted);
-            hint->setContentsMargins(6, 2, 6, 2);
-            lv->addWidget(hint);
-            // Masaüstünde satırlar iki sütunlu ızgarada
-            auto *grid = new QGridLayout;
-            grid->setSpacing(10);
-            int i = 0;
-            auto add = [&](NeuSurface *s) { grid->addWidget(s, i / 2, i % 2); ++i; };
-            for (CanvasKind k : isSimple ? simpleKinds() : advancedKinds()) {
-                const KindInfo info = kindInfo(k);
-                add(kindRow(info.name, info.hint, info.icon, info.tint, [w, k] { w->newCanvas(k); }));
-            }
-            add(kindRow("Alıştırmalar", isSimple ? "Basit çizimle adım adım çizim alıştırmaları" : "Gelişmiş çizimde tüm alıştırmalar", "fitness_center",
-                        QColor(0x10, 0xB9, 0x81), [w] { w->toast("Alıştırmalar: masaüstünde reklamsız, hepsi açık"); }));
-            if (!isSimple)
-                add(kindRow("3B çizim oluştur", "Düzlemlere çiz, boya, döndür ve video al", "view_in_ar", QColor(0x10, 0xB9, 0x81), [w] { w->new3D(); }));
-            lv->addLayout(grid);
-            list->hide();
-            return list;
+        v->addWidget(label("Yeni oluştur", 18, QFont::DemiBold, Theme::content));
+        auto practice = [w](bool simple) {
+            return [w, simple] {
+                showPlaceholder(w, "fitness_center", simple ? "Basit alıştırmalar" : "Alıştırmalar", "Masaüstünde bütün seviyeler açık; reklam yok.",
+                                simple ? QStringList{"Düz çizgiler", "Daireler", "Basit şekiller", "Harfler", "Hayvanlar", "Meyveler"}
+                                       : QStringList{"Çizgi kontrolü", "Perspektif", "Gölgelendirme", "Portre oranları", "Anatomi", "Doku"});
+            };
         };
-        auto *simpleList = makeList(true);
-        auto *advList = makeList(false);
-        box->addWidget(simpleList);
-        box->addWidget(advList);
-        auto toggle = [=](bool isSimple) {
-            const bool openS = isSimple ? !simpleList->isVisible() : false;
-            const bool openA = isSimple ? false : !advList->isVisible();
-            simpleList->setVisible(openS);
-            advList->setVisible(openA);
-            simple->setSelected(openS);
-            advanced->setSelected(openA);
-            chevS->setPixmap(Icons::pixmap(openS ? "expand_less" : "expand_more", openS ? QColor(0x8B, 0x5C, 0xF6) : Theme::contentMuted, 22));
-            chevA->setPixmap(Icons::pixmap(openA ? "expand_less" : "expand_more", openA ? QColor(0x63, 0x66, 0xF1) : Theme::contentMuted, 22));
-        };
-        QObject::connect(simple, &NeuSurface::clicked, simple, [=] { toggle(true); });
-        QObject::connect(advanced, &NeuSurface::clicked, advanced, [=] { toggle(false); });
-        simple->setObjectName("home_new_simple");
-        advanced->setObjectName("home_new_advanced");
-        v->addLayout(box);
+        QList<Option> simpleOpts, advOpts;
+        for (CanvasKind k : simpleKinds()) {
+            const KindInfo i = kindInfo(k);
+            const QString s = k == CanvasKind::SimpleArt ? "Az ve anlaşılır araçlarla hemen çizmeye başla."
+                            : k == CanvasKind::Notes     ? "Ders notu, formül, diyagram ve tablo için sayfalı defter."
+                                                         : "Büyük renkli araçlar ve boyama şekilleriyle eğlenceli çizim.";
+            simpleOpts << Option{i.icon, i.name, s, i.tint, [w, k] { w->newCanvas(k); }};
+        }
+        simpleOpts << Option{"fitness_center", "Alıştırmalar", "Basit çizimle adım adım çizgi ve şekil alıştırmaları.", QColor(0x10, 0xB9, 0x81), practice(true)};
+        for (CanvasKind k : advancedKinds()) {
+            const KindInfo i = kindInfo(k);
+            const QString s = k == CanvasKind::Art ? "Bütün fırçalar, katmanlar ve yapay zekâ önerileriyle serbestçe çiz ve boya."
+                                                   : "Paneller, konuşma balonları ve efektlerle hikâyeni sayfa sayfa anlat.";
+            advOpts << Option{i.icon, i.name, s, i.tint, [w, k] { w->newCanvas(k); }};
+        }
+        advOpts << Option{"view_in_ar", "3B çizim", "Düzlemlere çiz, boya, döndür ve döndürme videosu al.", QColor(0x10, 0xB9, 0x81), [w] { w->new3D(); }};
+        advOpts << Option{"fitness_center", "Alıştırmalar", "Gelişmiş araçlarla adım adım alıştırmalar; hepsi açık.", QColor(0xF5, 0x9E, 0x0B), practice(false)};
+        auto *a = new GroupTile("home_group_simple", "gesture", "Basit çizim", "Sade ve kolay", QColor(0x8B, 0x5C, 0xF6), simpleOpts);
+        auto *b = new GroupTile("home_group_advanced", "brush", "Gelişmiş çizim", "Bütün araçlar elinde", QColor(0x63, 0x66, 0xF1), advOpts);
+        v->addWidget(new GroupArea(a, b));
     }
 
     // Bırakıp kapattıkların
     {
-        v->addWidget(label("Bırakıp kapattıkların", 17, QFont::DemiBold, Theme::content));
+        auto *head = new QHBoxLayout;
+        head->addWidget(label("Bırakıp kapattıkların", 18, QFont::DemiBold, Theme::content), 1);
+        auto *all = new NeuButton("Tuval aç", "folder_open", NeuButton::Chip);
+        QObject::connect(all, &QAbstractButton::clicked, w, [w] { w->openCanvas(); });
+        head->addWidget(all);
+        v->addLayout(head);
         auto *row = new QHBoxLayout;
         row->setSpacing(16);
         for (int i = 0; i < 6 && i < canvases.size(); ++i) {
@@ -249,7 +372,7 @@ QWidget *createHomePage(MainWindow *w) {
             QObject::connect(card, &MiniCanvasCard::clicked, w, [w, &c] { w->openEditor(c.kind, c.name, c.art, c.size); });
             row->addWidget(card);
         }
-        auto *card3d = new MiniCanvasCard("Uçan araba", "3B Çizim · 4 gün önce bıraktın", DemoArt::Kind::Sketch3D);
+        auto *card3d = new MiniCanvasCard("Uçan araba", "3B Çizim · 4 gün önce", DemoArt::Kind::Sketch3D);
         QObject::connect(card3d, &MiniCanvasCard::clicked, w, [w] { w->openSketch3D("Uçan araba"); });
         row->addWidget(card3d);
         row->addStretch();
@@ -259,7 +382,7 @@ QWidget *createHomePage(MainWindow *w) {
     // En çok vakit geçirdiklerin
     {
         auto *head = new QHBoxLayout;
-        head->addWidget(label("En çok vakit geçirdiklerin", 17, QFont::DemiBold, Theme::content), 1);
+        head->addWidget(label("En çok vakit geçirdiklerin", 18, QFont::DemiBold, Theme::content), 1);
         auto *all = new NeuButton("Tümü", "chevron_right", NeuButton::Chip);
         QObject::connect(all, &QAbstractButton::clicked, w, [w] { w->showTab(MainTab::Canvases); });
         head->addWidget(all);
@@ -273,33 +396,6 @@ QWidget *createHomePage(MainWindow *w) {
         }
         row->addStretch();
         v->addWidget(hScroll(row));
-    }
-
-    // Premium (masaüstünde yakında)
-    {
-        auto *card = new NeuSurface(nullptr, Theme::cardRadius);
-        auto *h = new QHBoxLayout(card);
-        h->setContentsMargins(18, 16, 18, 16);
-        h->setSpacing(14);
-        h->addWidget(tintedCircle("workspace_premium", QColor(0xF5, 0x9E, 0x0B), 48, 26));
-        auto *col = new QVBoxLayout;
-        col->setSpacing(2);
-        auto *t = new QHBoxLayout;
-        t->setSpacing(8);
-        t->addWidget(label("DrawGuidance Premium", 15, QFont::DemiBold, Theme::content));
-        t->addWidget(soonBadge());
-        t->addStretch();
-        col->addLayout(t);
-        auto *d = label("Gelişmiş efektler, arka plan silme, çizgi roman karakterleri ve gelişmiş öneriler. Masaüstü aboneliği yakında açılacak; "
-                        "o zamana kadar bu özellikler kilitli görünür.",
-                        12, QFont::Normal, Theme::contentMuted);
-        d->setWordWrap(true);
-        col->addWidget(d);
-        h->addLayout(col, 1);
-        auto *b = new NeuButton("İncele", "arrow_forward", NeuButton::Button);
-        QObject::connect(b, &QAbstractButton::clicked, w, [w] { w->showTab(MainTab::Settings); });
-        h->addWidget(b);
-        v->addWidget(card);
     }
     v->addStretch();
     return scrollPage(content, 1400);
