@@ -1,0 +1,73 @@
+name: Masaüstü prototipi (Windows)
+
+# Qt 6.12 Widgets arayüz prototipi: Linux'ta mingw-w64 ile çapraz derlenir, gerçek Windows'ta açılıp
+# bütün ekranların görüntüsü alınır. Çıktılar: çalıştırılabilir klasör (zip) ve ekran görüntüleri.
+on:
+  push:
+    branches: [claude/masaustu-prototip]
+    paths:
+      - desktop/prototip/**
+      - .github/workflows/masaustu-prototip.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  derle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Araçlar
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq g++-mingw-w64-x86-64-posix ninja-build p7zip-full libgl-dev libegl-dev >/dev/null
+          pipx install aqtinstall >/dev/null
+      - name: Qt önbelleği
+        uses: actions/cache@v4
+        with:
+          path: ~/qt
+          key: qt-6.12.1-mingw-host-v1
+      - name: Qt 6.12.1 indir
+        run: |
+          [ -d ~/qt/winqt/bin ] || desktop/prototip/tools/qt-indir.sh ~/qt
+      - name: Windows için derle
+        working-directory: desktop/prototip
+        run: |
+          cmake -S . -B bwin -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-w64.cmake \
+            -DCMAKE_PREFIX_PATH=$HOME/qt/winqt -DQT_HOST_PATH=$HOME/qt/host/6.12.1/gcc_64
+          cmake --build bwin
+          tools/paketle.sh bwin/DrawGuidance.exe $HOME/qt/winqt $GITHUB_WORKSPACE/DrawGuidance-Prototip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DrawGuidance-Prototip-Windows
+          path: DrawGuidance-Prototip
+          retention-days: 14
+
+  windows-dene:
+    needs: derle
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: DrawGuidance-Prototip-Windows
+          path: app
+      - name: Aç ve ekran görüntülerini al
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force shots | Out-Null
+          $p = Start-Process -FilePath app\DrawGuidance.exe -ArgumentList '--shots', "$PWD\shots" -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'Prototip 120 sn içinde kapanmadı' }
+          "Çıkış kodu: $($p.ExitCode)"
+          $n = (Get-ChildItem shots -Filter *.png).Count
+          "Ekran görüntüsü: $n"
+          if ($p.ExitCode -ne 0 -or $n -lt 15) { throw 'Prototip Windows üzerinde düzgün çalışmadı' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-ekran-goruntuleri
+          path: shots
+          retention-days: 14
