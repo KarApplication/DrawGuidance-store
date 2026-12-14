@@ -32,6 +32,7 @@
 <file alias="icons/change_history.svg">resources/icons/change_history.svg</file>
 <file alias="icons/chat_bubble.svg">resources/icons/chat_bubble.svg</file>
 <file alias="icons/check.svg">resources/icons/check.svg</file>
+<file alias="icons/check_box.svg">resources/icons/check_box.svg</file>
 <file alias="icons/check_box_outline_blank.svg">resources/icons/check_box_outline_blank.svg</file>
 <file alias="icons/chevron_left.svg">resources/icons/chevron_left.svg</file>
 <file alias="icons/chevron_right.svg">resources/icons/chevron_right.svg</file>
@@ -53,6 +54,7 @@
 <file alias="icons/credit_card.svg">resources/icons/credit_card.svg</file>
 <file alias="icons/crop.svg">resources/icons/crop.svg</file>
 <file alias="icons/crop_free.svg">resources/icons/crop_free.svg</file>
+<file alias="icons/crop_landscape.svg">resources/icons/crop_landscape.svg</file>
 <file alias="icons/crop_portrait.svg">resources/icons/crop_portrait.svg</file>
 <file alias="icons/crop_rotate.svg">resources/icons/crop_rotate.svg</file>
 <file alias="icons/crop_square.svg">resources/icons/crop_square.svg</file>
@@ -68,6 +70,8 @@
 <file alias="icons/download.svg">resources/icons/download.svg</file>
 <file alias="icons/drag_indicator.svg">resources/icons/drag_indicator.svg</file>
 <file alias="icons/draw.svg">resources/icons/draw.svg</file>
+<file alias="icons/drive_file_move.svg">resources/icons/drive_file_move.svg</file>
+<file alias="icons/drive_folder_upload.svg">resources/icons/drive_folder_upload.svg</file>
 <file alias="icons/edit.svg">resources/icons/edit.svg</file>
 <file alias="icons/edit_note.svg">resources/icons/edit_note.svg</file>
 <file alias="icons/emoji_events.svg">resources/icons/emoji_events.svg</file>
@@ -150,6 +154,7 @@
 <file alias="icons/restart_alt.svg">resources/icons/restart_alt.svg</file>
 <file alias="icons/rocket_launch.svg">resources/icons/rocket_launch.svg</file>
 <file alias="icons/rotate_90_degrees_ccw.svg">resources/icons/rotate_90_degrees_ccw.svg</file>
+<file alias="icons/rotate_left.svg">resources/icons/rotate_left.svg</file>
 <file alias="icons/rotate_right.svg">resources/icons/rotate_right.svg</file>
 <file alias="icons/rounded_corner.svg">resources/icons/rounded_corner.svg</file>
 <file alias="icons/save.svg">resources/icons/save.svg</file>
@@ -177,6 +182,7 @@
 <file alias="icons/swap_horiz.svg">resources/icons/swap_horiz.svg</file>
 <file alias="icons/sync.svg">resources/icons/sync.svg</file>
 <file alias="icons/table.svg">resources/icons/table.svg</file>
+<file alias="icons/table_rows.svg">resources/icons/table_rows.svg</file>
 <file alias="icons/text_fields.svg">resources/icons/text_fields.svg</file>
 <file alias="icons/texture.svg">resources/icons/texture.svg</file>
 <file alias="icons/timeline.svg">resources/icons/timeline.svg</file>
@@ -201,5 +207,13 @@
 <file alias="icons/workspace_premium.svg">resources/icons/workspace_premium.svg</file>
 <file alias="icons/zoom_in.svg">resources/icons/zoom_in.svg</file>
 <file alias="icons/zoom_out.svg">resources/icons/zoom_out.svg</file>
+<file alias="i18n/ar.json">resources/i18n/ar.json</file>
+<file alias="i18n/en.json">resources/i18n/en.json</file>
+<file alias="i18n/hi.json">resources/i18n/hi.json</file>
+<file alias="i18n/ja.json">resources/i18n/ja.json</file>
+<file alias="i18n/kk.json">resources/i18n/kk.json</file>
+<file alias="i18n/ko.json">resources/i18n/ko.json</file>
+<file alias="i18n/ru.json">resources/i18n/ru.json</file>
+<file alias="i18n/zh.json">resources/i18n/zh.json</file>
 <file alias="logo.png">resources/logo.png</file>
 </qresource></RCC>

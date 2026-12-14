@@ -1,0 +1,75 @@
+{
+ "ru": {
+  "Simge durumuna küçült": "Свернуть",
+  "Ekranı kapla": "Развернуть",
+  "Önceki boyut": "Восстановить",
+  "BUM!": "BOOM!",
+  "POW!": "POW!",
+  "Tükenmez": "Шариковая ручка",
+  "Yeni": "Создать",
+  "Animasyon olarak kaydet (GIF, MP%1)…": "Сохранить как анимацию (GIF, MP%1)…",
+  "Animasyon olarak kaydet": "Сохранить как анимацию",
+  "Zaman atlamalı video…": "Таймлапс-видео…",
+  "Zaman atlamalı video": "Таймлапс-видео",
+  "Yazdır…": "Печать…",
+  "Yazdır": "Печать"
+ },
+ "kk": {
+  "Simge durumuna küçült": "Жию",
+  "Ekranı kapla": "Үлкейту",
+  "Önceki boyut": "Қалпына келтіру",
+  "BUM!": "BOOM!",
+  "POW!": "POW!",
+  "Tükenmez": "Шарикті қалам",
+  "Yeni": "Жаңа"
+ },
+ "ar": {
+  "Simge durumuna küçült": "تصغير",
+  "Ekranı kapla": "تكبير",
+  "Önceki boyut": "استعادة",
+  "BUM!": "BOOM!",
+  "POW!": "POW!",
+  "Tükenmez": "قلم حبر جاف",
+  " · %1 sayfa": " · %1 صفحات",
+  "Yeni": "جديد"
+ },
+ "hi": {
+  "Simge durumuna küçült": "छोटा करें",
+  "Ekranı kapla": "बड़ा करें",
+  "Önceki boyut": "पुनर्स्थापित करें",
+  "BUM!": "BOOM!",
+  "POW!": "POW!",
+  "Tükenmez": "बॉलपॉइंट पेन",
+  "Yeni": "नया"
+ },
+ "ja": {
+  "Simge durumuna küçült": "最小化",
+  "Ekranı kapla": "最大化",
+  "Önceki boyut": "元のサイズに戻す",
+  "BUM!": "BOOM!",
+  "POW!": "POW!",
+  "Tükenmez": "ボールペン",
+  "Yeni": "新規"
+ },
+ "ko": {
+  "Simge durumuna küçült": "최소화",
+  "Ekranı kapla": "최대화",
+  "Önceki boyut": "이전 크기로",
+  "BUM!": "BOOM!",
+  "POW!": "POW!",
+  "Tükenmez": "볼펜",
+  "Yeni": "새로 만들기"
+ },
+ "zh": {
+  "Simge durumuna küçült": "最小化",
+  "Ekranı kapla": "最大化",
+  "Önceki boyut": "还原",
+  "BUM!": "BOOM!",
+  "POW!": "POW!",
+  "Tükenmez": "圆珠笔",
+  "Yeni": "新建"
+ },
+ "en": {
+  "Yeni": "New"
+ }
+}

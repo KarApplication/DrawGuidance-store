@@ -12,9 +12,11 @@
 #include <QSlider>
 #include <QSpinBox>
 #include <QStackedWidget>
+#include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include "I18n.h"
 #include "Icons.h"
 #include "NeuWidgets.h"
 #include "Theme.h"
@@ -141,6 +143,21 @@ static NeuButton *openButton(QWidget *parent, const QString &text, const QString
 
 // ------------------------------------------------------------------ Ayarlar
 
+/** Dil seçimi: mobil uygulamanın dokuz dili; seçilince pencere kapanır ve arayüz yeni dille kurulur. */
+static QComboBox *languageCombo(QDialog *d) {
+    auto *c = new QComboBox;
+    c->setProperty("dg_combo", true);  // dil adları çevrilmez
+    c->addItems(I18n::nativeNames());
+    c->setCurrentIndex(I18n::codes().indexOf(I18n::lang()));
+    c->setMinimumWidth(180);
+    QObject::connect(c, &QComboBox::currentIndexChanged, d, [d](int i) {
+        I18n::setLang(I18n::codes().value(i));
+        d->done(0);
+        QTimer::singleShot(0, [] { if (I18n::restartUi) I18n::restartUi(); });
+    });
+    return c;
+}
+
 QStringList settingsTabNames() { return {"Genel", "Çizim", "Kalem ve fare", "Kaydetme", "Bağlantı", "Hesap", "Gelişmiş"}; }
 QStringList settingsTabIcons() { return {"tune", "brush", "stylus_note", "download", "devices", "account_circle", "code"}; }
 
@@ -206,7 +223,7 @@ void showSettings(QWidget *parent, SettingsTab tab) {
         stack->addWidget(page({
             settingsCard("dark_mode", "Tema", {}, nullptr, {chipRow({"Açık", "Koyu", "Sistem"}, 2, {"light_mode", "dark_mode", "contrast"})}),
             settingsCard("palette", "Renk teması", "Uygulamanın ana renkleri. Yazılar her temada okunaklı kalır.", nullptr, {themeCards}),
-            settingsCard("language", "Dil", "İlk açılışta Windows'un diline göre seçildi.", combo({"Türkçe", "English", "Deutsch", "Español", "Français", "العربية", "Русский", "日本語"})),
+            settingsCard("language", "Dil", "İlk açılışta Windows'un diline göre seçildi.", languageCombo(&d)),
             settingsCard("text_fields", "Yazı boyutu", "Arayüz yazılarının büyüklüğü", nullptr, {chipRow({"Küçük", "Normal", "Büyük", "Çok büyük"}, 1)}),
             settingsCard("child_care", "Çocuk kilidi",
                          "Açıkken yalnız çocuk çizim modu görünür; öteki tuvallere erişilemez. Kapatmak için ebeveyn şifresi gerekir.", new NeuSwitch(false),
@@ -313,168 +330,262 @@ void showSettings(QWidget *parent, SettingsTab tab) {
 
 // ------------------------------------------------------------------ Yeni tuval
 
-NewCanvasResult askNewCanvas(QWidget *parent, CanvasKind kind, bool is3d) {
-    ThemedDialog d(parent, is3d ? "view_in_ar" : "add_circle", is3d ? "Yeni 3B çizim" : "Yeni Tuval Oluştur",
-                   is3d ? "3B düzenleyicide açılır, 3B Çizimlerim'e kaydedilir." : "Tuvalin türünü, boyutunu ve kâğıdını seç.");
-    d.resize(is3d ? 640 : 900, is3d ? 560 : 760);
-    auto *content = new QWidget;
-    auto *v = new QVBoxLayout(content);
-    v->setContentsMargins(0, 0, 10, 0);
-    v->setSpacing(12);
-    NewCanvasResult res;
-    res.kind = kind;
-    res.is3d = is3d;
-    auto *nameField = new QLineEdit;
+namespace {
 
-    auto field = [&](QLineEdit *e, const QString &ph) {
-        auto *s = new NeuSurface(nullptr, Theme::fieldRadius);
-        s->setInset(true);
-        s->setFixedHeight(48);
-        auto *fl = new QHBoxLayout(s);
-        fl->setContentsMargins(14, 0, 14, 0);
-        e->setFrame(false);
-        e->setPlaceholderText(ph);
-        e->setFont(Theme::font(14));
-        e->setStyleSheet("background:transparent;");
-        fl->addWidget(e);
+QLineEdit *g_name = nullptr;
+
+QWidget *nameField(const QString &ph) {
+    auto *s = new NeuSurface(nullptr, Theme::fieldRadius);
+    s->setInset(true);
+    s->setFixedHeight(48);
+    auto *fl = new QHBoxLayout(s);
+    fl->setContentsMargins(14, 0, 14, 0);
+    auto *e = new QLineEdit;
+    e->setFrame(false);
+    e->setPlaceholderText(ph);
+    e->setFont(Theme::font(14));
+    e->setStyleSheet("background:transparent;");
+    fl->addWidget(e);
+    g_name = e;
+    return s;
+}
+
+/** Küçük resimli seçim kutucukları (şablon, desen). */
+QWidget *thumbPicker(const QList<std::pair<QString, DemoArt::Kind>> &items, int w = 112, int h = 112, bool blankFirst = true) {
+    auto *box = new QWidget;
+    auto *grid = new QGridLayout(box);
+    grid->setContentsMargins(0, 0, 0, 0);
+    grid->setSpacing(10);
+    auto *g = new QButtonGroup(box);
+    const int perRow = 6;
+    for (int i = 0; i < items.size(); ++i) {
+        auto *b = new QToolButton;
+        b->setCheckable(true);
+        b->setChecked(i == 0);
+        b->setFixedSize(w, h);
+        b->setCursor(Qt::PointingHandCursor);
+        b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
+        QPixmap pm(w - 20, h - 46);
+        if (i == 0 && blankFirst) pm.fill(Qt::white);
+        else pm = DemoArt::thumbnail(items[i].second, pm.size());
+        b->setIcon(QIcon(pm));
+        b->setIconSize(pm.size());
+        b->setText(items[i].first);
+        b->setFont(Theme::font(11));
+        b->setStyleSheet("QToolButton{background:transparent;border:1px solid rgba(44,53,71,0.18);border-radius:14px;padding-top:6px;}"
+                         "QToolButton:checked{border:2px solid #5A5BD8;background:rgba(90,91,216,0.08);color:#5A5BD8;}");
+        g->addButton(b);
+        grid->addWidget(b, i / perRow, i % perRow);
+    }
+    return box;
+}
+
+/** Çok sayıda seçenek: kaydırılan çok satırlı hap ızgarası. */
+QWidget *chipGrid(const QStringList &items, int perRow, int sel = 0) {
+    auto *box = new QWidget;
+    auto *grid = new QGridLayout(box);
+    grid->setContentsMargins(0, 0, 0, 0);
+    grid->setSpacing(8);
+    auto *g = new QButtonGroup(box);
+    for (int i = 0; i < items.size(); ++i) {
+        auto *c = new NeuButton(items[i], {}, NeuButton::Chip);
+        c->setCheckable(true);
+        c->setChecked(i == sel);
+        g->addButton(c);
+        grid->addWidget(c, i / perRow, i % perRow);
+    }
+    return box;
+}
+
+QWidget *sizeBlock(QWidget *dlg, const QStringList &presets, QSize def) {
+    auto *w = new QWidget;
+    auto *v = new QVBoxLayout(w);
+    v->setContentsMargins(0, 0, 0, 0);
+    v->setSpacing(10);
+    v->addWidget(chipRow(presets, 0));
+    auto *custom = new QHBoxLayout;
+    custom->setSpacing(10);
+    auto spin = [](int val) {
+        auto *s = new QSpinBox;
+        s->setRange(64, 16384);
+        s->setValue(val);
+        s->setSuffix(" px");
+        s->setMinimumWidth(120);
         return s;
     };
+    custom->addWidget(label("Genişlik", 13, QFont::Normal, Theme::contentMuted));
+    custom->addWidget(spin(def.width()));
+    custom->addWidget(label("Yükseklik", 13, QFont::Normal, Theme::contentMuted));
+    custom->addWidget(spin(def.height()));
+    custom->addWidget(new NeuIconButton("swap_horiz", "Yönü değiştir", nullptr, 38));
+    custom->addStretch();
+    v->addLayout(custom);
+    Q_UNUSED(dlg);
+    return w;
+}
 
-    if (!is3d) {
-        v->addWidget(sectionTitle("Tuval türü"));
-        auto *grid = new QGridLayout;
-        grid->setSpacing(10);
-        auto *g = new QButtonGroup(&d);
-        int i = 0;
-        for (CanvasKind k : advancedKinds() + simpleKinds()) {
-            const KindInfo info = kindInfo(k);
-            auto *card = new NeuSurface(nullptr, 20);
-            card->setClickable(true);
-            card->setSelected(k == kind);
-            card->setFixedHeight(70);
-            auto *h = new QHBoxLayout(card);
-            h->setContentsMargins(12, 8, 12, 8);
-            h->setSpacing(10);
-            h->addWidget(tintedCircle(info.icon, info.tint, 40, 22));
-            auto *c = new QVBoxLayout;
-            c->setSpacing(0);
-            c->addWidget(label(info.name, 14, QFont::Medium, Theme::content));
-            auto *hl = label((info.simple ? "Basit · " : "Gelişmiş · ") + info.hint, 11, QFont::Normal, Theme::contentMuted);
-            c->addWidget(hl);
-            h->addLayout(c, 1);
-            grid->addWidget(card, i / 3, i % 3);
-            QObject::connect(card, &NeuSurface::clicked, &d, [&, card, k, content] {
-                for (auto *s : content->findChildren<NeuSurface *>("kindCard")) s->setSelected(false);
-                card->setSelected(true);
-                res.kind = k;
-            });
-            card->setObjectName("kindCard");
-            ++i;
-        }
-        Q_UNUSED(g);
-        v->addLayout(grid);
+QWidget *colorBlock(QWidget *dlg, bool kids) {
+    auto *w = new QWidget;
+    auto *colors = new QHBoxLayout(w);
+    colors->setContentsMargins(0, 0, 0, 0);
+    colors->setSpacing(12);
+    auto *cg = new QButtonGroup(w);
+    const QStringList list = kids ? QStringList{"#FFFFFF", "#FFF7E6", "#FEF3C7", "#DCFCE7", "#E0F2FE", "#FCE7F3"}
+                                  : QStringList{"#FFFFFF", "#FFF8E7", "#F3F4F6", "#E0F2FE", "#FCE7F3", "#1F2937"};
+    for (const QString &hex : list) {
+        auto *b = new QPushButton;
+        b->setCheckable(true);
+        b->setChecked(hex == "#FFFFFF");
+        b->setFixedSize(40, 40);
+        b->setCursor(Qt::PointingHandCursor);
+        b->setToolTip(hex);
+        b->setStyleSheet(QString("QPushButton{background:%1;border:1px solid rgba(44,53,71,0.24);border-radius:20px;}"
+                                 "QPushButton:checked{border:3px solid #5A5BD8;}").arg(hex));
+        cg->addButton(b);
+        colors->addWidget(b);
     }
-    v->addWidget(sectionTitle("Tuval adı"));
-    v->addWidget(field(nameField, is3d ? "Örn. Uçan araba" : "Örn. Manzara eskizi"));
+    auto *more = new NeuIconButton("colorize", "Başka renk", nullptr, 40);
+    QObject::connect(more, &QAbstractButton::clicked, w, [dlg] { showPlaceholder(dlg, "palette", "Renk seçici"); });
+    colors->addWidget(more);
+    colors->addStretch();
+    return w;
+}
 
-    if (is3d) {
-        v->addWidget(sectionTitle("Başlangıç düzlemi"));
-        v->addWidget(chipRow({"Ön", "Yan", "Üst"}, 0, {"crop_free", "crop_free", "crop_free"}));
-        v->addWidget(sectionTitle("Görünüm"));
-        v->addWidget(chipRow({"Yumuşak", "Çizgi film", "Çizgiler"}, 0));
-        v->addWidget(sectionTitle("Başlangıç modeli"));
-        v->addWidget(chipRow({"Boş", "Küp", "Küre", "Örnek: Fincan"}, 0));
-    } else {
-        v->addWidget(sectionTitle("Şablon"));
-        auto *tpl = new QHBoxLayout;
-        tpl->setSpacing(10);
-        const QList<std::pair<QString, DemoArt::Kind>> tpls = {{"Boş", DemoArt::Kind::Kids}, {"Manzara", DemoArt::Kind::Landscape},
-                                                               {"Portre", DemoArt::Kind::Portrait}, {"Defter", DemoArt::Kind::Note},
-                                                               {"Manga sayfası", DemoArt::Kind::Comic}, {"Diyagram", DemoArt::Kind::Diagram}};
-        auto *tg = new QButtonGroup(&d);
-        for (int i = 0; i < tpls.size(); ++i) {
-            auto *b = new QToolButton;
-            b->setCheckable(true);
-            b->setChecked(i == 0);
-            b->setFixedSize(112, 118);
-            b->setCursor(Qt::PointingHandCursor);
-            b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
-            QPixmap pm(92, 72);
-            if (i == 0) pm.fill(Qt::white);
-            else pm = DemoArt::thumbnail(tpls[i].second, {92, 72});
-            b->setIcon(QIcon(pm));
-            b->setIconSize({92, 72});
-            b->setText(tpls[i].first);
-            b->setFont(Theme::font(12));
-            b->setStyleSheet("QToolButton{background:transparent;border:1px solid rgba(44,53,71,0.18);border-radius:14px;padding-top:6px;}"
-                             "QToolButton:checked{border:2px solid #5A5BD8;background:rgba(90,91,216,0.08);color:#5A5BD8;}");
-            tg->addButton(b);
-            tpl->addWidget(b);
-        }
-        tpl->addStretch();
-        v->addLayout(tpl);
+QWidget *pagesBlock(bool comic) {
+    auto *w = new QWidget;
+    auto *h = new QHBoxLayout(w);
+    h->setContentsMargins(0, 0, 0, 0);
+    h->setSpacing(14);
+    h->addWidget(chipRow({"1", "2", "4", "8", "16"}, comic ? 2 : 0));
+    if (comic) h->addWidget(settingRow("Kapak sayfası", "Tuvalin adı kapak başlığı olur", new NeuSwitch(true)));
+    h->addStretch();
+    return w;
+}
 
-        v->addWidget(sectionTitle("Boyut"));
-        v->addWidget(chipRow({"A4 dikey", "A4 yatay", "Kare", "16:9", "Instagram 4:5", "Ekran", "Özel"}, 0));
-        auto *custom = new QHBoxLayout;
-        custom->setSpacing(10);
-        auto spin = [](int val) {
-            auto *s = new QSpinBox;
-            s->setRange(64, 8192);
-            s->setValue(val);
-            s->setSuffix(" px");
-            s->setMinimumWidth(120);
-            return s;
-        };
-        custom->addWidget(label("Genişlik", 13, QFont::Normal, Theme::contentMuted));
-        custom->addWidget(spin(1000));
-        custom->addWidget(label("Yükseklik", 13, QFont::Normal, Theme::contentMuted));
-        custom->addWidget(spin(1414));
-        auto *swap = new NeuIconButton("swap_horiz", "Yönü değiştir", nullptr, 38);
-        custom->addWidget(swap);
-        custom->addWidget(label("Çözünürlük", 13, QFont::Normal, Theme::contentMuted));
-        custom->addWidget(combo({"150 dpi", "300 dpi", "600 dpi"}, 1));
-        custom->addStretch();
-        v->addLayout(custom);
+const QStringList &artPatterns() {
+    static const QStringList p = {"Düz", "Puantiye", "Küçük puantiye", "Çapraz şerit", "Yatay şerit", "Pötikare", "Ekose", "Zikzak", "Dalga",
+                                  "Balık pulu", "Bal peteği", "Baklava", "Yıldızlar", "Kalpler", "Çiçekler", "Yapraklar", "Tuğla örgü", "Balıksırtı",
+                                  "Hasır örgü", "Dama", "Konfeti", "Japon dalgası", "Üçgen mozaik", "Dörtyaprak", "Halka zinciri", "Yağmur damlaları",
+                                  "Bulutlar", "Kar taneleri", "Ay ve yıldızlar", "Art deco yelpaze", "Mozaik taş"};
+    return p;
+}
+const QStringList &notePapers() {
+    static const QStringList p = {"Düz", "Geniş çizgili", "Dar çizgili", "Kenarsız çizgili", "Kareli (5 mm)", "Kareli (1 cm)", "Milimetrik", "Noktalı",
+                                  "Sık noktalı", "İzometrik noktalı", "Üçgen ızgara", "Altıgen ızgara", "Cornell not düzeni", "Müzik portesi",
+                                  "Güzel yazı (dört çizgi)", "Eğik yazı kılavuzu", "Yapılacaklar listesi", "Haftalık plan", "Günlük plan (saatli)",
+                                  "Hikaye tahtası", "Resimli hikaye kağıdı", "Matematik defteri", "Mühendislik kağıdı", "Kutupsal ızgara",
+                                  "Yarı logaritmik", "Artı noktalı", "Kesik çizgili", "İki sütunlu", "Sarı hukuk defteri", "Hat ızgarası (田)",
+                                  "Kareli yazı (genkō)"};
+    return p;
+}
 
-        v->addWidget(sectionTitle("Arka plan rengi"));
-        auto *colors = new QHBoxLayout;
-        colors->setSpacing(12);
-        auto *cg = new QButtonGroup(&d);
-        for (QString hex : {"#FFFFFF", "#FFF8E7", "#F3F4F6", "#E0F2FE", "#FCE7F3", "#1F2937"}) {
-            auto *b = new QPushButton;
-            b->setCheckable(true);
-            b->setChecked(hex == "#FFFFFF");
-            b->setFixedSize(40, 40);
-            b->setCursor(Qt::PointingHandCursor);
-            b->setToolTip(hex);
-            b->setStyleSheet(QString("QPushButton{background:%1;border:1px solid rgba(44,53,71,0.24);border-radius:20px;}"
-                                     "QPushButton:checked{border:3px solid #5A5BD8;}").arg(hex));
-            cg->addButton(b);
-            colors->addWidget(b);
-        }
-        auto *more = new NeuIconButton("colorize", "Başka renk", nullptr, 40);
-        QObject::connect(more, &QAbstractButton::clicked, &d, [&d] { showPlaceholder(&d, "palette", "Renk seçici"); });
-        colors->addWidget(more);
-        colors->addStretch();
-        v->addLayout(colors);
+QWidget *section(QVBoxLayout *v, const QString &title, QWidget *content) {
+    v->addWidget(sectionTitle(title));
+    v->addWidget(content);
+    return content;
+}
 
-        v->addWidget(sectionTitle("Kâğıt"));
-        auto *paper = chipRow({"Düz", "Çizgili", "Kareli", "Noktalı", "İzometrik", "Nota", "Kaligrafi", "Resim…"}, 0,
-                              {"crop_portrait", "format_align_justify", "grid_on", "more_horiz", "change_history", "music_note", "edit", "image"});
-        v->addWidget(paper);
-
-        auto *pagesRow = new QHBoxLayout;
-        pagesRow->addWidget(sectionTitle("Sayfa sayısı"));
-        pagesRow->addSpacing(12);
-        pagesRow->addWidget(chipRow({"1", "2", "4", "8", "16"}, 0));
-        pagesRow->addWidget(label("Not ve çizgi romanda", 11, QFont::Normal, Theme::contentMuted));
-        pagesRow->addStretch();
-        v->addLayout(pagesRow);
+/** Bir sekmenin içeriği. */
+QWidget *kindPage(QWidget *dlg, int tab) {
+    auto *content = new QWidget;
+    auto *v = new QVBoxLayout(content);
+    v->setContentsMargins(2, 4, 12, 8);
+    v->setSpacing(10);
+    auto bgImage = [dlg] {
+        auto *b = new NeuButton("Resimden arka plan…", "image", NeuButton::Chip);
+        QObject::connect(b, &QAbstractButton::clicked, b, [dlg] { showPlaceholder(dlg, "image", "Arka plan resmi", "Bilgisayardan bir resim seç."); });
+        return b;
+    };
+    switch (tab) {
+    case 0:  // Vektörel Çizim
+        section(v, "Boyut", sizeBlock(dlg, {"A4 dikey", "A4 yatay", "A3", "Kare", "16:9", "4:3", "Instagram 4:5", "Ekran", "Özel"}, {1000, 1414}));
+        section(v, "Arka plan rengi", colorBlock(dlg, false));
+        section(v, "Desen", chipGrid(artPatterns(), 6));
+        v->addWidget(bgImage(), 0, Qt::AlignLeft);
+        break;
+    case 1:  // Çizgi roman
+        section(v, "Şablon", thumbPicker({{"Boş", DemoArt::Kind::Kids}, {"Boş sayfalar", DemoArt::Kind::Comic}, {"Manga sayfası", DemoArt::Kind::Comic},
+                                          {"Webtoon", DemoArt::Kind::Comic}, {"Şerit", DemoArt::Kind::Comic}, {"Aksiyon", DemoArt::Kind::Comic},
+                                          {"Manga hikâyesi", DemoArt::Kind::Comic}, {"Kovalamaca", DemoArt::Kind::Comic}, {"Şerit hikâye", DemoArt::Kind::Comic}}));
+        section(v, "Sayfa boyutu", sizeBlock(dlg, {"A4 sayfa", "B5 manga", "Webtoon", "Yatay şerit", "Kare", "Özel"}, {1240, 1754}));
+        section(v, "Sayfa sayısı", pagesBlock(true));
+        section(v, "Arka plan rengi", colorBlock(dlg, false));
+        section(v, "Desen", chipGrid(artPatterns().mid(0, 12), 6));
+        break;
+    case 2:  // Çizim (basit)
+        section(v, "Boyut", sizeBlock(dlg, {"A4 dikey", "A4 yatay", "Kare", "16:9", "Ekran"}, {1000, 1414}));
+        section(v, "Arka plan rengi", colorBlock(dlg, false));
+        section(v, "Desen", chipGrid(artPatterns(), 6));
+        v->addWidget(bgImage(), 0, Qt::AlignLeft);
+        break;
+    case 3:  // Çalışma / Not
+        section(v, "Şablon", thumbPicker({{"Boş", DemoArt::Kind::Kids}, {"Cornell", DemoArt::Kind::Note}, {"Matematik", DemoArt::Kind::Note},
+                                          {"Laboratuvar", DemoArt::Kind::Note}, {"Toplantı", DemoArt::Kind::Note}, {"Zihin haritası", DemoArt::Kind::Diagram},
+                                          {"Kimya", DemoArt::Kind::Note}, {"Fizik", DemoArt::Kind::Note}, {"Kelime listesi", DemoArt::Kind::Note},
+                                          {"Zaman çizelgesi", DemoArt::Kind::Diagram}, {"Ders planı", DemoArt::Kind::Note}, {"Yapılacaklar", DemoArt::Kind::Note},
+                                          {"Haftalık", DemoArt::Kind::Note}, {"Okuma notu", DemoArt::Kind::Note}, {"Alışveriş", DemoArt::Kind::Note},
+                                          {"Sınav", DemoArt::Kind::Note}}));
+        section(v, "Kâğıt", chipGrid(notePapers(), 5, 1));
+        section(v, "Sayfa boyutu", sizeBlock(dlg, {"A4", "A5", "Letter", "Defter", "Özel"}, {1240, 1754}));
+        section(v, "Sayfa sayısı", pagesBlock(false));
+        section(v, "Kâğıt rengi", colorBlock(dlg, false));
+        break;
+    case 4:  // Çocuk
+        section(v, "Boyut", chipRow({"Yatay", "Dikey", "Kare"}, 0, {"crop_landscape", "crop_portrait", "crop_square"}));
+        section(v, "Arka plan rengi", colorBlock(dlg, true));
+        section(v, "Boyama sayfası", thumbPicker({{"Boş", DemoArt::Kind::Kids}, {"Dinozor", DemoArt::Kind::Kids}, {"Güneş", DemoArt::Kind::Kids},
+                                                   {"Ev", DemoArt::Kind::Kids}, {"Balık", DemoArt::Kind::Kids}, {"Çiçek", DemoArt::Kind::Kids}}));
+        break;
+    default:  // 3B
+        section(v, "Başlangıç düzlemi", chipRow({"Ön", "Yan", "Üst"}, 0, {"crop_free", "crop_free", "crop_free"}));
+        section(v, "Görünüm", chipRow({"Yumuşak", "Çizgi film", "Çizgiler"}, 0));
+        section(v, "Başlangıç modeli", chipRow({"Boş", "Küp", "Küre", "Silindir", "Örnek: Fincan"}, 0));
+        section(v, "Arka plan", colorBlock(dlg, false));
     }
-    v->addWidget(settingRow("Yapay zekâ kullanılsın", "Çizim, yazı ve şekil önerileri; seçime ve 3B şekillere öneri", new NeuSwitch(true)));
+    if (tab != 4) v->addWidget(settingRow("Yapay zekâ kullanılsın", tab == 5 ? "3B şekil önerileri" : "Çizim, yazı ve şekil önerileri; seçime ve 3B şekillere öneri",
+                                          new NeuSwitch(true)));
     v->addStretch();
-    d.body()->addWidget(scrolled(content), 1);
+    return scrolled(content);
+}
+
+}  // namespace
+
+NewCanvasResult askNewCanvas(QWidget *parent, CanvasKind kind, bool is3d) {
+    ThemedDialog d(parent, "add_circle", "Yeni Tuval Oluştur", "Türü seç; her türün kendi seçenekleri vardır.");
+    d.resize(960, 780);
+    NewCanvasResult res;
+    const QList<CanvasKind> kinds = {CanvasKind::Art, CanvasKind::Comic, CanvasKind::SimpleArt, CanvasKind::Notes, CanvasKind::Kids};
+    int start = is3d ? 5 : kinds.indexOf(kind);
+    if (start < 0) start = 0;
+    // sekmeler
+    auto *tabs = new QHBoxLayout;
+    tabs->setSpacing(8);
+    auto *g = new QButtonGroup(&d);
+    for (int i = 0; i < 6; ++i) {
+        const QString name = i < 5 ? kindInfo(kinds[i]).name : QString("3B çizim");
+        const QString icon = i < 5 ? kindInfo(kinds[i]).icon : QString("view_in_ar");
+        auto *b = new NeuButton(name, icon, NeuButton::Chip);
+        b->setCheckable(true);
+        b->setChecked(i == start);
+        b->setHeightHint(42);
+        g->addButton(b, i);
+        tabs->addWidget(b);
+    }
+    tabs->addStretch();
+    d.body()->addLayout(tabs);
+    auto *hint = label(start < 5 ? kindInfo(kinds[start]).hint : "Düzlemlere çiz, boya, döndür ve video al", 12, QFont::Normal, Theme::contentMuted);
+    d.body()->addWidget(hint);
+    d.body()->addWidget(sectionTitle("Tuval adı"));
+    d.body()->addWidget(nameField("Örn. Manzara eskizi"));
+    QLineEdit *nameEdit = g_name;
+    auto *stack = new QStackedWidget;
+    for (int i = 0; i < 6; ++i) stack->addWidget(kindPage(&d, i));
+    stack->setCurrentIndex(start);
+    QObject::connect(g, &QButtonGroup::idClicked, &d, [stack, hint, kinds](int i) {
+        stack->setCurrentIndex(i);
+        hint->setText(i < 5 ? kindInfo(kinds[i]).hint : "Düzlemlere çiz, boya, döndür ve video al");
+    });
+    d.body()->addWidget(stack, 1);
     auto *cancel = pillButton("İptal", false);
     auto *ok = pillButton("Oluştur", true);
     QObject::connect(cancel, &QPushButton::clicked, &d, &QDialog::reject);
@@ -482,8 +593,11 @@ NewCanvasResult askNewCanvas(QWidget *parent, CanvasKind kind, bool is3d) {
     d.footer()->addWidget(cancel);
     d.footer()->addWidget(ok);
     if (d.exec() != QDialog::Accepted) return res;
+    const int t = stack->currentIndex();
     res.ok = true;
-    res.name = nameField->text().isEmpty() ? (is3d ? "Yeni 3B çizim" : "Adsız tuval") : nameField->text();
+    res.is3d = t == 5;
+    res.kind = t < 5 ? kinds[t] : CanvasKind::Art;
+    res.name = nameEdit->text().isEmpty() ? (res.is3d ? "Yeni 3B çizim" : "Adsız tuval") : nameEdit->text();
     res.size = kindInfo(res.kind).size;
     return res;
 }

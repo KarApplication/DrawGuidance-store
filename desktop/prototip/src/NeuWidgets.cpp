@@ -216,6 +216,8 @@ void RailItem::paintEvent(QPaintEvent *) {
 // ---------- yardımcılar
 QLabel *sectionTitle(const QString &text, QWidget *parent) {
     auto *l = new QLabel(QLocale(QLocale::Turkish).toUpper(text), parent);
+    l->setProperty("dg_src", text);
+    l->setProperty("dg_upper", true);
     l->setFont(Theme::font(12, QFont::DemiBold));
     QPalette pal = l->palette();
     pal.setColor(QPalette::WindowText, Theme::contentMuted);

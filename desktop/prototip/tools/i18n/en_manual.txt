@@ -1,0 +1,462 @@
+0| left
+1| left · 
+2| px
+3| · %1 pages
+4| · opens a window
+5| · no element selected in the prototype
+6| · opens a selection panel
+7|%1 planes
+8|%1 px
+9|%1 KB
+10|%1 minutes ago
+11|%1 week ago
+12|%1 folders
+13|%1 px
+14|%1 hour ago
+15|3D drawings
+16|Search 3D drawings
+17|Your 3D drawings are here. Right-click to delete.
+18|3D shape suggestions
+19|3D shape suggestion
+20|Rotate %1° right
+21|Rotate %1° left
+22|A%1 portrait
+23|A%1 page
+24|Name, kind, background color, paper and AI
+25|Untitled canvas
+26|Wood
+27|Flowchart
+28|Hexagon grid
+29|Start practice…
+30|Shopping
+31|Anatomy
+32|Save as animation
+33|Save as animation (GIF, MP%1)…
+34|Size of interface text
+35|Show tool names
+36|Background image
+37|Background removal
+38|Background and paper
+39|Background and paper…
+40|Art deco fan
+41|Plus dots
+42|Moon and stars
+43|Adjust
+44|Mirror
+45|Phones and tablets on the same Wi-Fi network can find this computer.
+46|Start drawing right away with a few simple tools.
+47|Open source licenses
+48|Mirror the open canvas to a phone or tablet on the local network.
+49|When on, only the kids drawing mode is visible; other canvases cannot be opened. A parent password is needed to turn it off.
+50|On startup
+51|B%1 manga
+52|BOOM!
+53|Argyle
+54|Honeycomb
+55|Fish scale
+56|Herringbone
+57|Simple exercises
+58|Step-by-step line and shape exercises with simple drawing.
+59|Simple shapes
+60|The line gets thicker and darker as you press harder
+61|Pressure-sensitive pen
+62|Pressure curve
+63|Connection settings…
+64|Open another canvas
+65|Starting plane
+66|Starting model
+67|Save as document
+68|Save as document (DOCX, DXF)…
+69|Documents
+70|Set
+71|My drawings
+72|Choose an image from your computer.
+73|Format, resolution and folder.
+74|Coloring page
+75|Blank pages
+76|Local profile on this computer
+77|This window is a placeholder in the prototype; real content will be connected later.
+78|Nothing in this tab yet.
+79|Today %1:%2
+80|Clouds
+81|All Premium features are on.
+82|All Premium features are available.
+83|All settings…
+84|Draw and paint freely with every brush, layer and AI suggestion.
+85|All app settings. Changes apply immediately (not saved in the prototype).
+86|Large tiles
+87|Fun drawing with big colorful tools and coloring shapes.
+88|Rulers
+89|Pair device
+90|Pair device…
+91|Circles
+92|College ruled
+93|Notebook
+94|Teapot
+95|Check
+96|Sea
+97|Paged notebook for lesson notes, formulas, diagrams and tables.
+98|Lesson plan
+99|Modified
+100|Dinosaur
+101|Direct%1D %2 (recommended)
+102|Other locations (%1)
+103|File Explorer does not open in the prototype
+104|Import from file
+105|Import from file…
+106|Search files
+107|DrawGuidance Desktop %1.%2.%3 (prototype)
+108|DrawGuidance file
+109|Smoke
+110|Turntable video
+111|Turntable video…
+112|Turntable
+113|Turntable video: length, resolution and background.
+114|Quatrefoil
+115|Straight lines
+116|Edit
+117|Click the element you want to edit
+118|Plane settings
+119|Plane settings…
+120|Hide plane
+121|Delete plane
+122|Move plane
+123|Draw on planes, paint, rotate and record a turntable video.
+124|Low latency
+125|Parent password
+126|Click where you want to add
+127|Fit to screen
+128|Maximize
+129|Axes
+130|Click an element to select
+131|Most time spent
+132|Indoors
+133|Tilted plane
+134|Slanted writing guide
+135|Sync does not work in the prototype
+136|Sync works only on the local network; no data is sent to the cloud.
+137|What to sync
+138|No paired devices
+139|Paired devices
+140|Paired devices…
+141|Mouse
+142|Favorites
+143|Science notes
+144|Idea
+145|Physics
+146|Highlighter
+147|Import brush
+148|Brush library
+149|Bigger brush
+150|Click to change the brush
+151|Smaller brush
+152|Save as GLB
+153|Save as GLB…
+154|GLB, OBJ or STL
+155|Step-by-step exercises with advanced tools; all unlocked.
+156|Advanced effects
+157|Advanced suggestions
+158|Wide ruled
+159|Back (Esc)
+160|Undo steps
+161|Actual size (%1)
+162|Time spent
+163|History
+164|History…
+165|Privacy
+166|Group
+167|Shading
+168|Display name
+169|The viewer is a placeholder in the prototype.
+170|Drag to rotate the view
+171|Send your feedback and suggestions
+172|Body
+173|Daily planner (hourly)
+174|Handwriting (four lines)
+175|Weekly
+176|Weekly planner
+177|Weekly local backup
+178|About
+179|Chain links
+180|Letters
+181|Basket weave
+182|Character grid (田)
+183|Airbrush
+184|Animals
+185|No paired devices yet.
+186|Storyboard
+187|Storyboard
+188|Hierarchy
+189|Speed lines
+190|Instagram %1:%2
+191|JPEG quality
+192|Japanese wave
+193|Hero
+194|Castle
+195|Ignore non-pen touches
+196|Pen driver
+197|Pen and mouse
+198|Reset camera
+199|Cover page
+200|When off, changes are saved with Save.
+201|Snow
+202|Snowflakes
+203|Grid (%1 cm)
+204|Grid (%1 mm)
+205|Grid writing (genkō)
+206|Blend: Normal
+207|Saved (prototype)
+208|Open saved files folder
+209|Saved
+210|Defaults of the save window
+211|Images, documents and videos you saved
+212|Scroll
+213|Cat
+214|Vocabulary list
+215|Ruled, no margin
+216|Dashed lines
+217|Chemistry
+218|Folder
+219|Show in folder
+220|Show folders
+221|Manage folders…
+222|Open folder
+223|Keyboard shortcuts
+224|Keyboard shortcuts…
+225|Confetti
+226|Add location
+227|Add location…
+228|Chase
+229|Space used
+230|Usage data
+231|Fabric
+232|Polar grid
+233|Paper
+234|Paper color
+235|Dog
+236|Villain
+237|Diagonal
+238|Small tiles
+239|Small polka dots
+240|Guide plane
+241|Guides and grid
+242|Guide lines removed (prototype)
+243|Shortcuts
+244|Edit shortcuts
+245|Lab
+246|Licenses
+247|Layout
+248|MP%1 video
+249|Manga story
+250|Manga page
+251|Landscapes
+252|Desktop subscription
+253|All levels are unlocked on desktop.
+254|All levels are unlocked on desktop; no ads.
+255|Math
+256|Math notebook
+257|Scene backgrounds
+258|Hi! Let's draw together.
+259|Fruits
+260|Graph paper
+261|Send to mobile device
+262|Send to mobile device…
+263|Get from mobile device
+264|Get from mobile device…
+265|Mobile devices
+266|Sync with mobile devices
+267|Watch mobile screen
+268|Watch mobile screen…
+269|Import model
+270|Import model…
+271|Mosaic stone
+272|Engineering paper
+273|Music staff
+274|Snap to grid
+275|Click an object to select
+276|Music
+277|School
+278|Reading notes
+279|Date created
+280|Middle button
+281|Check automatically
+282|Sync automatically
+283|PDF document
+284|PNG image
+285|Choose a PNG, JPEG, PSD, SVG, PDF or DrawGuidance (.dgc) file.
+286|POW!
+287|Remember panel positions
+288|Drag to move the panel
+289|Tell your story page by page with panels, speech balloons and effects.
+290|Reset panel positions
+291|Copied to clipboard (prototype)
+292|Finger paint
+293|Perspective (%1 point)
+294|Portrait proportions
+295|Portrait study
+296|Premium subscription is coming soon to desktop
+297|Premium on
+298|Premium feature
+299|Premium features
+300|Premium features…
+301|Profile
+302|Profile picture
+303|Profile…
+304|Project flow
+305|Gingham
+306|Qt %1.%2 LTS (LGPLv%3)
+307|Color picker
+308|Color picker…
+309|Import image
+310|Import image…
+311|Background from image…
+312|Images
+313|Picture story paper
+314|Copy image to clipboard
+315|Robot
+316|SVG image
+317|Stabilizer (smooths shaky lines)
+318|Scene
+319|Scene settings
+320|Scene settings…
+321|Objects in the scene. Click to select.
+322|Yellow legal pad
+323|Page size
+324|Page layout
+325|Page order
+326|Page order…
+327|Option %1
+328|Move selected to folder…
+329|Suggest a 3D shape from the selected drawing
+330|Selection
+331|Grow / shrink selection
+332|Move selection to new layer
+333|Symmetry axis
+334|Minimize
+335|Glitter pen
+336|Last %1 steps
+337|Recent
+338|Last canvas
+339|Watercolor
+340|Dense dots
+341|Exam
+342|Full screen
+343|Group by date
+344|Draft
+345|Moved panels stay in place the next time you open the app.
+346|Wheel
+347|Wheel %1
+348|Wheels
+349|On your phone open DrawGuidance › Settings › Connect to desktop and enter this code: %1 %2
+350|Watch the drawing on your phone live on this computer.
+351|Walkie-talkie
+352|Smooths shaky lines
+353|Meeting
+354|Open canvas
+355|Open canvas…
+356|Canvas size
+357|Canvas size…
+358|Canvas folder
+359|Elements on the canvas. Click to select; drag to reorder.
+360|Rotate canvas
+361|Flip canvas horizontally
+362|Mirror the canvas to a phone or tablet on the local network.
+363|The canvas name becomes the cover title
+364|Canvases
+365|Canvases are stored on this computer.
+366|Choose one of your canvases or 3D drawings. You can also import a file from your computer.
+367|Brick
+368|Ballpoint
+369|By kind
+370|New by kind
+371|Choose a kind; each kind has its own options.
+372|Space
+373|Flying car
+374|Flying car.mp4
+375|Default folder (%1)
+376|Change default folder…
+377|Export data
+378|Export my data
+379|Export my data…
+380|Record video
+381|Video quality
+382|Video and animation
+383|Videos
+384|Windows Ink and Wintab pens
+385|Start with Windows
+386|Coming soon
+387|Zoom: mouse wheel
+388|Side button
+389|Use AI
+390|To-do
+391|Help and tutorials
+392|Help and tutorials…
+393|Semi-log
+394|Horizontal stripes
+395|Broadcast
+396|Broadcast quality
+397|Broadcast
+398|Print
+399|Print…
+400|Text (%1)
+401|Software
+402|Rain
+403|Raindrops
+404|Elderly
+405|Backup
+406|New 3D
+407|New plane
+408|New versions and announcements (Windows notification center)
+409|New versions come with a signed installer.
+410|Default for new canvases; can be changed for each canvas.
+411|Placeholder
+412|Be visible on the local network
+413|Lists the canvases on a phone or tablet on the local network.
+414|Local profile
+415|Delete local data
+416|Swap orientation
+417|Time-lapse recording
+418|Time-lapse video
+419|Time-lapse video…
+420|background processing is not connected yet
+421|drag empty space to scroll
+422|pan: Shift + drag or middle button
+423|· placeholder selection panel
+424|Diagonal stripes
+425|Collect frames while drawing
+426|Line (%1)
+427|Cartoon
+428|Line control
+429|Comic characters
+430|Lines (%1)
+431|Delete lines
+432|Choose or rotate the drawing plane
+433|Drawing settings
+434|Extra large
+435|Multi-select on: click canvases to select
+436|Multi-select off
+437|Send crash reports anonymously
+438|Desert
+439|Restore
+440|No suggestions (prototype)
+441|Sample 3D drawing
+442|Sample setting
+443|Sample: Cup
+444|Samples
+445|Teacher
+446|Shows names under the icons in the top tool row.
+447|Triangle mosaic
+448|Triangle grid
+449|Rule of thirds
+450|double-click: reset position
+451|Two columns
+452|Reset progress
+453|Chosen from the Windows language at first launch.
+454|Viewers can draw
+455|Isometric dots
+456|Create from template
+457|Create from template…
+458|City
+459|Shape: Sun
+460|Strip story
+461|Check now

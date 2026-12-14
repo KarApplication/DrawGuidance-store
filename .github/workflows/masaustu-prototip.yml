@@ -55,16 +55,18 @@ jobs:
         with:
           name: DrawGuidance-Prototip-Windows
           path: app
-      - name: Aç ve ekran görüntülerini al
+      - name: Aç ve ekran görüntülerini al (tr, en, ar, ja)
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force shots | Out-Null
-          $p = Start-Process -FilePath app\DrawGuidance.exe -ArgumentList '--shots', "$PWD\shots" -PassThru
-          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'Prototip 120 sn içinde kapanmadı' }
-          "Çıkış kodu: $($p.ExitCode)"
-          $n = (Get-ChildItem shots -Filter *.png).Count
-          "Ekran görüntüsü: $n"
-          if ($p.ExitCode -ne 0 -or $n -lt 15) { throw 'Prototip Windows üzerinde düzgün çalışmadı' }
+          foreach ($lang in @('tr', 'en', 'ar', 'ja')) {
+            $dir = "$PWD\shots\$lang"
+            New-Item -ItemType Directory -Force $dir | Out-Null
+            $p = Start-Process -FilePath app\DrawGuidance.exe -ArgumentList '--lang', $lang, '--shots', $dir -PassThru
+            if (-not $p.WaitForExit(180000)) { $p.Kill(); throw "Prototip ($lang) 180 sn içinde kapanmadı" }
+            $n = (Get-ChildItem $dir -Filter *.png).Count
+            "$lang : çıkış kodu $($p.ExitCode), ekran görüntüsü $n"
+            if ($p.ExitCode -ne 0 -or $n -lt 25) { throw "Prototip ($lang) Windows üzerinde düzgün çalışmadı" }
+          }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

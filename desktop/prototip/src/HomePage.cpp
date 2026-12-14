@@ -10,6 +10,7 @@
 #include <QVBoxLayout>
 
 #include "Dialogs.h"
+#include "I18n.h"
 #include "Icons.h"
 #include "MainWindow.h"
 #include "NeuWidgets.h"
@@ -32,7 +33,7 @@ public:
         const QColor white70 = Theme::withAlpha(Qt::white, 0.8);
         col->addWidget(label("Kaldığın yerden devam et", 13, QFont::DemiBold, white70));
         col->addWidget(label(resume->name, 24, QFont::Bold, Qt::white));
-        col->addWidget(label(kindInfo(resume->kind).name + " · " + resume->leftAgo + " bıraktın · " + resume->timeSpent, 12, QFont::Normal, white70));
+        col->addWidget(label(I18n::tr(kindInfo(resume->kind).name) + " · " + I18n::tr("%1 bıraktın").arg(I18n::tr(resume->leftAgo)) + " · " + I18n::tr(resume->timeSpent), 12, QFont::Normal, white70));
         col->addSpacing(6);
         auto *btns = new QHBoxLayout;
         btns->setSpacing(10);
@@ -90,6 +91,8 @@ struct Option { QString icon, title, sentence; QColor tint; std::function<void()
 class OptionSquare : public QAbstractButton {
 public:
     explicit OptionSquare(const Option &o) : m_o(o) {
+        m_o.title = I18n::tr(m_o.title);
+        m_o.sentence = I18n::tr(m_o.sentence);
         setCursor(Qt::PointingHandCursor);
         setAttribute(Qt::WA_Hover);
         setToolTip(o.title);
@@ -126,7 +129,7 @@ private:
 class GroupHeader : public QAbstractButton {
 public:
     GroupHeader(const QString &icon, const QString &title, const QString &hint, const QColor &tint, const QStringList &previewIcons)
-        : m_icon(icon), m_title(title), m_hint(hint), m_tint(tint), m_preview(previewIcons) {
+        : m_icon(icon), m_title(I18n::tr(title)), m_hint(I18n::tr(hint)), m_tint(tint), m_preview(previewIcons) {
         setCursor(Qt::PointingHandCursor);
         setAttribute(Qt::WA_Hover);
     }
@@ -368,7 +371,7 @@ QWidget *createHomePage(MainWindow *w) {
         row->setSpacing(16);
         for (int i = 0; i < 6 && i < canvases.size(); ++i) {
             const SampleCanvas &c = canvases[i];
-            auto *card = new MiniCanvasCard(c.name, c.leftAgo + " bıraktın", c.art);
+            auto *card = new MiniCanvasCard(c.name, I18n::tr("%1 bıraktın").arg(I18n::tr(c.leftAgo)), c.art);
             QObject::connect(card, &MiniCanvasCard::clicked, w, [w, &c] { w->openEditor(c.kind, c.name, c.art, c.size); });
             row->addWidget(card);
         }

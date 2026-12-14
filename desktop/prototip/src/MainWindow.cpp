@@ -1,5 +1,6 @@
 #include "MainWindow.h"
 
+#include <QActionGroup>
 #include <QApplication>
 #include <QDir>
 #include <QEventLoop>
@@ -14,6 +15,7 @@
 
 #include "Chrome.h"
 #include "Dialogs.h"
+#include "I18n.h"
 #include "Icons.h"
 #include "NeuWidgets.h"
 #include "Pages.h"
@@ -62,24 +64,31 @@ MainWindow::MainWindow() {
     m_title = new TitleBar(this);
     cv->addWidget(m_title);
 
-    // --- ana sayfaların üst menüsü
+    // --- ana sayfaların üst menüsü: logo ve ad | sayfa sekmeleri | o sayfaya ait seçenekler
     m_navBar = new QWidget;
     auto *nh = new QHBoxLayout(m_navBar);
-    nh->setContentsMargins(0, 0, 0, 0);
+    nh->setContentsMargins(4, 0, 0, 0);
     nh->setSpacing(4);
     auto *logo = new QLabel;
-    logo->setPixmap(QPixmap(":/logo.png").scaled(80, 80, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    logo->setFixedSize(40, 40);
+    logo->setPixmap(QPixmap(":/logo.png").scaled(84, 84, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    logo->setFixedSize(42, 42);
     logo->setScaledContents(true);
     logo->setAttribute(Qt::WA_TransparentForMouseEvents);
-    nh->addWidget(logo);
-    auto *appName = new QVBoxLayout;
-    appName->setSpacing(0);
+    nh->addWidget(logo, 0, Qt::AlignVCenter);
+    nh->addSpacing(12);
+    auto *nameBox = new QWidget;
+    nameBox->setAttribute(Qt::WA_TransparentForMouseEvents);
+    auto *appName = new QVBoxLayout(nameBox);
+    appName->setContentsMargins(0, 0, 0, 0);
+    appName->setSpacing(1);
+    appName->addStretch();
     appName->addWidget(label("DrawGuidance", 15, QFont::DemiBold, Theme::content));
     appName->addWidget(label("Çizim Rehberi", 11, QFont::Normal, Theme::contentMuted));
-    nh->addLayout(appName);
-    nh->addSpacing(14);
+    appName->addStretch();
+    nh->addWidget(nameBox);
+    nh->addSpacing(28);
     nh->addWidget(vsep());
+    nh->addSpacing(10);
     m_navGroup = new QButtonGroup(this);
     const QList<QPair<QString, QString>> items = {{"home", "Ana sayfa"}, {"palette", "Tuvallerim"}, {"bookmark", "Kaydedilenler"}, {"view_in_ar", "3B Çizim"}};
     for (int i = 0; i < items.size(); ++i) {
@@ -90,22 +99,89 @@ MainWindow::MainWindow() {
         nh->addWidget(b);
     }
     connect(m_navGroup, &QButtonGroup::idClicked, this, [this](int id) { showTab(MainTab(id)); });
+    nh->addSpacing(10);
     nh->addWidget(vsep());
-    auto *nw = new TopTile("add_circle", "Yeni");
-    nw->setMenu(newMenu(nw));
-    nh->addWidget(nw);
-    auto *st = new TopTile("settings", "Ayarlar");
-    st->setMenu(settingsMenu(st));
-    nh->addWidget(st);
-    nh->addStretch();
-    auto *dev = new TopTile("devices", "Mobil cihazlar");
-    dev->setMenu(devicesMenu(dev));
-    dev->setDot(QColor(0x10, 0xB9, 0x81));
-    nh->addWidget(dev);
-    auto *acc = new TopTile("account_circle", "Hesap");
-    acc->setMenu(accountMenu(acc));
-    nh->addWidget(acc);
-    nh->addWidget(vsep());
+    nh->addSpacing(10);
+    m_pageBars = new QStackedWidget;
+    nh->addWidget(m_pageBars, 1);
+    auto pageBar = [this]() {
+        auto *w = new QWidget;
+        auto *l = new QHBoxLayout(w);
+        l->setContentsMargins(0, 0, 0, 0);
+        l->setSpacing(4);
+        m_pageBars->addWidget(w);
+        return l;
+    };
+    auto tileIn = [](QHBoxLayout *l, const QString &icon, const QString &text, QMenu *menu) {
+        auto *t = new TopTile(icon, text);
+        if (menu) t->setMenu(menu);
+        l->addWidget(t);
+        return t;
+    };
+    auto rightGlobal = [&](QHBoxLayout *l, bool account) {
+        l->addStretch();
+        auto *dev = tileIn(l, "devices", "Mobil cihazlar", devicesMenu(l->parentWidget()));
+        dev->setDot(QColor(0x10, 0xB9, 0x81));
+        if (account) tileIn(l, "account_circle", "Hesap", accountMenu(l->parentWidget()));
+        l->addSpacing(6);
+        l->addWidget(vsep());
+    };
+    // Ana sayfa
+    {
+        QHBoxLayout *l = pageBar();
+        tileIn(l, "add_circle", "Yeni", newMenu(l->parentWidget()));
+        tileIn(l, "settings", "Ayarlar", settingsMenu(l->parentWidget()));
+        rightGlobal(l, true);
+    }
+    // Tuvallerim
+    {
+        QHBoxLayout *l = pageBar();
+        tileIn(l, "add_circle", "Yeni", newMenu(l->parentWidget()));
+        tileIn(l, "grid_view", "Görünüm", viewMenu(l->parentWidget(), 1));
+        tileIn(l, "sort", "Sırala", sortMenu(l->parentWidget(), 1));
+        QMenu *fm = themedMenu(l->parentWidget());
+        connect(menuItem(fm, "create_new_folder", "Yeni klasör…"), &QAction::triggered, this, [this] { showPlaceholder(this, "create_new_folder", "Yeni klasör"); });
+        connect(menuItem(fm, "drive_file_move", "Seçilenleri klasöre taşı…"), &QAction::triggered, this, [this] { showPlaceholder(this, "drive_file_move", "Klasöre taşı"); });
+        connect(menuItem(fm, "folder", "Klasörleri yönet…"), &QAction::triggered, this, [this] { showPlaceholder(this, "folder", "Klasörler", {}, {"Manzaralar", "Okul"}); });
+        tileIn(l, "folder", "Klasör", fm);
+        auto *sel = tileIn(l, "check_box", "Seç", nullptr);
+        sel->setCheckable(true);
+        connect(sel, &QAbstractButton::toggled, this, [this](bool on) { toast(on ? "Çoklu seçim açık: tuvallere tıklayarak seç" : "Çoklu seçim kapalı"); });
+        QMenu *im = themedMenu(l->parentWidget());
+        connect(menuItem(im, "upload_file", "Dosyadan içe aktar…"), &QAction::triggered, this, [this] { showPlaceholder(this, "upload_file", "Dosyadan içe aktar"); });
+        connect(menuItem(im, "devices", "Mobil cihazdan al…"), &QAction::triggered, this, [this] { showPlaceholder(this, "devices", "Mobil cihazdan al"); });
+        tileIn(l, "download", "İçe aktar", im);
+        rightGlobal(l, false);
+    }
+    // Kaydedilenler
+    {
+        QHBoxLayout *l = pageBar();
+        tileIn(l, "grid_view", "Görünüm", viewMenu(l->parentWidget(), 2));
+        tileIn(l, "sort", "Sırala", sortMenu(l->parentWidget(), 2));
+        QMenu *fm = themedMenu(l->parentWidget());
+        connect(menuItem(fm, "folder_open", "Klasörde göster"), &QAction::triggered, this, [this] { toast("Dosya Gezgini prototipte açılmaz"); });
+        connect(menuItem(fm, "drive_folder_upload", "Varsayılan klasörü değiştir…"), &QAction::triggered, this, [this] { showSettings(this, SettingsTab::Saving); });
+        connect(menuItem(fm, "create_new_folder", "Konum ekle…"), &QAction::triggered, this, [this] { showPlaceholder(this, "create_new_folder", "Konum ekle"); });
+        tileIn(l, "folder", "Klasör", fm);
+        QMenu *sm = themedMenu(l->parentWidget());
+        connect(menuItem(sm, "share", "Paylaş…"), &QAction::triggered, this, [this] { showPlaceholder(this, "share", "Paylaş"); });
+        connect(menuItem(sm, "devices", "Mobil cihaza gönder…"), &QAction::triggered, this, [this] { showPlaceholder(this, "devices", "Mobil cihaza gönder"); });
+        tileIn(l, "share", "Paylaş", sm);
+        l->addStretch();
+        l->addWidget(vsep());
+    }
+    // 3B Çizim
+    {
+        QHBoxLayout *l = pageBar();
+        auto *n3 = tileIn(l, "add_box", "Yeni 3B", nullptr);
+        connect(n3, &QAbstractButton::clicked, this, [this] { new3D(); });
+        tileIn(l, "grid_view", "Görünüm", viewMenu(l->parentWidget(), 3));
+        tileIn(l, "sort", "Sırala", sortMenu(l->parentWidget(), 3));
+        auto *imp = tileIn(l, "upload_file", "Model içe aktar", nullptr);
+        connect(imp, &QAbstractButton::clicked, this, [this] { showPlaceholder(this, "upload_file", "Model içe aktar", "GLB, OBJ ya da STL"); });
+        l->addStretch();
+        l->addWidget(vsep());
+    }
     m_title->setContent(m_navBar);
 
     m_root = new QStackedWidget;
@@ -141,6 +217,7 @@ void MainWindow::showTab(MainTab tab) {
     m_root->setCurrentIndex(0);
     m_sections->setCurrentIndex(int(tab));
     if (auto *b = m_navGroup->button(int(tab))) b->setChecked(true);
+    m_pageBars->setCurrentIndex(int(tab));
     m_title->setContent(m_navBar);
 }
 
@@ -161,6 +238,7 @@ void MainWindow::openSketch3D(const QString &name, bool sample) {
 void MainWindow::newCanvas(CanvasKind kind) {
     const NewCanvasResult r = askNewCanvas(this, kind, false);
     if (!r.ok) return;
+    if (r.is3d) { openSketch3D(r.name, false); return; }
     const DemoArt::Kind art = r.kind == CanvasKind::Comic ? DemoArt::Kind::Comic
                             : r.kind == CanvasKind::Notes ? DemoArt::Kind::Note
                             : r.kind == CanvasKind::Kids  ? DemoArt::Kind::Kids
@@ -222,18 +300,45 @@ QMenu *MainWindow::newMenu(QWidget *parent) {
     return m;
 }
 
-QMenu *MainWindow::settingsMenu(QWidget *parent) {
+QMenu *MainWindow::settingsMenu(QWidget *parent, bool editor) {
     QMenu *m = themedMenu(parent);
     const QStringList names = settingsTabNames(), icons = settingsTabIcons();
-    menuSection(m, "Ayarlar");
+    menuSection(m, editor ? "Çizimle ilgili ayarlar" : "Ayarlar");
     for (int i = 0; i < names.size(); ++i)
+        if (!editor || i == int(SettingsTab::Drawing) || i == int(SettingsTab::Pen) || i == int(SettingsTab::Saving))
         connect(menuItem(m, icons[i], names[i] + "…", i == 0 ? "Ctrl+," : QString()), &QAction::triggered, this,
                 [this, i] { showSettings(this, SettingsTab(i)); });
     m->addSeparator();
     menuSection(m, "Hızlı");
     menuToggle(m, "save", "Otomatik kaydet", true);
-    menuToggle(m, "auto_awesome", "Yapay zekâ önerileri", true);
     menuToggle(m, "stylus_note", "Basınca duyarlı kalem", true);
+    menuToggle(m, "gesture", "Hareket tahmini", true);
+    if (editor) {
+        m->addSeparator();
+        connect(menuItem(m, "keyboard", "Klavye kısayolları…"), &QAction::triggered, this, [this] { showPlaceholder(this, "keyboard", "Klavye kısayolları"); });
+        connect(menuItem(m, "settings", "Bütün ayarlar…"), &QAction::triggered, this, [this] { showSettings(this, SettingsTab::General); });
+        return m;
+    }
+    menuToggle(m, "auto_awesome", "Yapay zekâ önerileri", true);
+    QMenu *langs = themedMenu(m);
+    langs->setTitle("Dil");
+    langs->setIcon(Icons::icon("language", Theme::content, 18));
+    langs->setProperty("dg_done_title", "x");
+    auto *lg = new QActionGroup(langs);
+    for (int i = 0; i < I18n::codes().size(); ++i) {
+        QAction *a = langs->addAction(I18n::nativeNames()[i]);
+        a->setCheckable(true);
+        a->setChecked(I18n::codes()[i] == I18n::lang());
+        a->setProperty("dg_done_text", a->text());  // dil adları çevrilmez
+        lg->addAction(a);
+        const QString code = I18n::codes()[i];
+        connect(a, &QAction::triggered, this, [code] {
+            if (code == I18n::lang()) return;
+            I18n::setLang(code);
+            QTimer::singleShot(0, [] { if (I18n::restartUi) I18n::restartUi(); });
+        });
+    }
+    m->addMenu(langs);
     QMenu *theme = themedMenu(m);
     theme->setTitle("Tema");
     theme->setIcon(Icons::icon("dark_mode", Theme::content, 18));
@@ -244,6 +349,53 @@ QMenu *MainWindow::settingsMenu(QWidget *parent) {
     connect(menuItem(m, "help", "Yardım ve eğitimler…", "F1"), &QAction::triggered, this, [this] { showPlaceholder(this, "help", "Yardım ve eğitimler"); });
     connect(menuItem(m, "info", "Hakkında"), &QAction::triggered, this, [this] { showSettings(this, SettingsTab::Advanced); });
     return m;
+}
+
+QMenu *MainWindow::viewMenu(QWidget *parent, int page) {
+    QMenu *m = themedMenu(parent);
+    menuSection(m, "Listeleme");
+    auto *g = new QActionGroup(m);
+    const QStringList names = {"Büyük kareler", "Küçük kareler", "Liste", "Ayrıntılar"};
+    for (int i = 0; i < names.size(); ++i) {
+        QAction *a = m->addAction(names[i]);
+        a->setCheckable(true);
+        a->setChecked(i == 0);
+        g->addAction(a);
+        m_viewActions[page] << a;
+        connect(a, &QAction::triggered, this, [this, page, i] { setListView(page, i); });
+    }
+    if (page == 1) {
+        m->addSeparator();
+        menuToggle(m, {}, "Tarihe göre grupla", true);
+        menuToggle(m, {}, "Klasörleri göster", true);
+    }
+    return m;
+}
+
+QMenu *MainWindow::sortMenu(QWidget *parent, int page) {
+    QMenu *m = themedMenu(parent);
+    menuSection(m, "Sırala");
+    auto *g = new QActionGroup(m);
+    const QStringList names = page == 2 ? QStringList{"Yeniden eskiye", "Eskiden yeniye", "Ada göre", "Boyuta göre", "Türe göre"}
+                                        : QStringList{"Son düzenlenen", "En çok vakit geçirilen", "Ada göre", "Türe göre", "Oluşturma tarihi"};
+    for (int i = 0; i < names.size(); ++i) {
+        QAction *a = m->addAction(names[i]);
+        a->setCheckable(true);
+        a->setChecked(i == 0);
+        g->addAction(a);
+        connect(a, &QAction::triggered, this, [this, page, i] { setListSort(page, i); });
+    }
+    return m;
+}
+
+void MainWindow::setListView(int page, int mode) {
+    for (auto &f : m_viewSetters.value(page)) f(mode);
+    const QList<QAction *> acts = m_viewActions.value(page);
+    if (mode >= 0 && mode < acts.size()) acts[mode]->setChecked(true);
+}
+
+void MainWindow::setListSort(int page, int key) {
+    for (auto &f : m_sortSetters.value(page)) f(key);
 }
 
 QMenu *MainWindow::devicesMenu(QWidget *parent) {
@@ -312,7 +464,7 @@ void MainWindow::saveScreenshots(const QString &dir) {
     };
     auto popupShot = [this, dir](const QString &tileText, const QString &name) {
         for (TopTile *t : findChildren<TopTile *>())
-            if (t->isVisible() && t->text() == tileText && t->menu()) {
+            if (t->isVisible() && (t->text() == tileText || t->text() == I18n::tr(tileText)) && t->menu()) {
                 QMenu *m = t->menu();
                 m->popup(t->mapToGlobal(QPoint(0, t->height() + 4)));
                 wait(120);
@@ -347,6 +499,14 @@ void MainWindow::saveScreenshots(const QString &dir) {
 
     const QStringList tabs = {"01-ana-sayfa", "02-tuvallerim", "03-kaydedilenler", "04-3b-cizimlerim"};
     for (int i = 0; i < tabs.size(); ++i) { showTab(MainTab(i)); shot(tabs[i]); }
+    showTab(MainTab::Canvases);
+    setListView(1, 1); shot("02b-tuvallerim-kucuk");
+    setListView(1, 2); shot("02c-tuvallerim-liste");
+    setListView(1, 3); shot("02d-tuvallerim-ayrintilar");
+    setListView(1, 0);
+    showTab(MainTab::Saved);
+    setListView(2, 3); shot("03b-kaydedilenler-ayrintilar");
+    setListView(2, 0);
     showTab(MainTab::Home);
     for (QString n : {"home_group_simple", "home_group_advanced"})
         if (auto *b = findChild<QAbstractButton *>(n)) {

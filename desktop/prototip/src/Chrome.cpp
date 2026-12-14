@@ -353,6 +353,19 @@ bool FloatPanel::eventFilter(QObject *, QEvent *e) {
             np.setX(qBound(0, np.x(), qMax(0, p->width() - width())));
             np.setY(qBound(0, np.y(), qMax(0, p->height() - height())));
         }
+        // başka bir panelin üstüne binmesin: çakışırsa yalnız eksenlerden biri boyunca kaydırmayı dene
+        auto clash = [this](const QPoint &at) {
+            const QRect r(at, size());
+            for (QObject *o : parentWidget() ? parentWidget()->children() : QObjectList{})
+                if (auto *s = qobject_cast<FloatPanel *>(o); s && s != this && s->isVisible() && s->geometry().adjusted(-4, -4, 4, 4).intersects(r))
+                    return true;
+            return false;
+        };
+        if (clash(np) && !clash(pos())) {
+            if (!clash(QPoint(np.x(), pos().y()))) np.setY(pos().y());
+            else if (!clash(QPoint(pos().x(), np.y()))) np.setX(pos().x());
+            else return true;
+        }
         move(np);
         m_moved = true;
         emit dragged();

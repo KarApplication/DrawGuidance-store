@@ -22,6 +22,7 @@
 
 #include "Chrome.h"
 #include "Dialogs.h"
+#include "I18n.h"
 #include "Icons.h"
 #include "MainWindow.h"
 #include "NeuWidgets.h"
@@ -255,9 +256,9 @@ public:
         setCursor(Qt::PointingHandCursor);
         setAttribute(Qt::WA_Hover);
         setToolTip(type == ToolType::Window ? text + " · pencere açar" : type == ToolType::Sheet ? text + " · seçim paneli açar" : text);
-        const int tw = QFontMetrics(Theme::font(11)).horizontalAdvance(text);
-        setFixedSize(qMax(46, tw + 10), 58);
+        setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     }
+    QSize sizeHint() const override { return {qMax(46, QFontMetrics(Theme::font(11)).horizontalAdvance(text()) + 10), 58}; }
 protected:
     void paintEvent(QPaintEvent *) override {
         QPainter p(this);
@@ -341,7 +342,7 @@ protected:
         p.drawPixmap(QPointF(width() / 2.0 - 10, 7), Icons::pixmap(m_icon, fg, 20));
         p.setPen(fg);
         p.setFont(Theme::font(11, isChecked() ? QFont::DemiBold : QFont::Normal));
-        p.drawText(QRect(0, 30, width(), 16), Qt::AlignCenter, text());
+        p.drawText(QRect(0, 30, width(), 16), Qt::AlignCenter, QFontMetrics(p.font()).elidedText(text(), Qt::ElideRight, width() - 4));
     }
     void enterEvent(QEnterEvent *) override { update(); }
     void leaveEvent(QEvent *) override { update(); }
@@ -353,8 +354,8 @@ private:
 class InfoPill : public QWidget {
 public:
     InfoPill(const QString &icon, const QString &text, int px = 13, const QColor &dot = QColor(), const QString &tail = {})
-        : m_icon(icon), m_text(text), m_px(px), m_dot(dot), m_tail(tail) { fit(); setFixedHeight(34); }
-    void setText(const QString &t) { m_text = t; fit(); update(); }
+        : m_icon(icon), m_text(I18n::tr(text)), m_px(px), m_dot(dot), m_tail(tail) { fit(); setFixedHeight(34); }
+    void setText(const QString &t) { m_text = I18n::tr(t); fit(); update(); }
 protected:
     void fit() {
         int w = 14 + (m_icon.isEmpty() ? 0 : 24) + QFontMetrics(Theme::font(m_px, QFont::Medium)).horizontalAdvance(m_text) + 16;
@@ -607,32 +608,52 @@ public:
     FloatPanel *tools = nullptr, *rail = nullptr, *panel = nullptr, *modes = nullptr, *pages = nullptr, *sheet = nullptr;
     QWidget *zoom = nullptr, *brush = nullptr, *hint = nullptr, *mascot = nullptr;
     std::function<void()> onLayout;
+    CanvasView *canvas = nullptr;
     void place() {
         const int W = width(), H = height();
+        const int gap = 10;
         const int toolsH = tools ? tools->sizeHint().height() : 0;
-        const int top = toolsH + 18;
-        const int bottom = pages ? 62 : 8;
+        const int top = 8 + toolsH + gap;                 // araç satırının altı
+        const int bottom = pages ? 8 + 48 + gap : 8;      // sayfa şeridinin üstü (alttan)
         if (view) view->setGeometry(0, 0, W, H);
         if (tools) tools->placeDefault(QRect(12, 8, W - 24, toolsH));
-        if (rail) {
-            const int rh = rail->sizeHint().height();
-            rail->placeDefault(QRect(12, top + qMax(0, (H - top - bottom - rh) / 2), 86, rh));
-        }
-        const int panelX = rail ? 12 + 86 + 10 : 12;
-        if (panel) panel->placeDefault(QRect(panelX, top, 340, H - top - bottom - 8));
+        // sol sütun: mod seçici
+        const int leftW = modes ? 66 : 0;
+        const int leftEdge = 12 + (modes ? leftW + gap : 0);
         if (modes) {
-            const int mh = modes->sizeHint().height();
-            modes->placeDefault(QRect(W - 12 - 66, top + qMax(0, (H - top - bottom - mh) / 2), 66, mh));
+            const int mh = qMin(modes->sizeHint().height(), H - top - bottom);
+            modes->placeDefault(QRect(12, top + qMax(0, (H - top - bottom - mh) / 2), leftW, mh));
         }
-        if (pages) pages->placeDefault(QRect(panelX, H - 56, W - panelX - 96, 48));
+        // sağ sütun: ray ve solunda panel
+        const int railW = 86;
+        const int railX = W - 12 - railW;
+        if (rail) {
+            const int rh = qMin(rail->sizeHint().height(), H - top - bottom);
+            rail->placeDefault(QRect(railX, top + qMax(0, (H - top - bottom - rh) / 2), railW, rh));
+        }
+        const int panelW = 340;
+        const int panelX = railX - gap - panelW;
+        if (panel) panel->placeDefault(QRect(panelX, top, panelW, H - top - bottom));
+        const int rightEdge = (panel ? panelX : railX) - gap;   // ortadaki serbest alanın sağı
+        // alt: sayfa şeridi (sol sütundan sağ sütuna kadar)
+        if (pages) pages->placeDefault(QRect(leftEdge, H - 8 - 48, (rail ? railX - gap : W - 12) - leftEdge, 48));
+        // yakınlaştırma: serbest alanın sağ altı
+        int freeBottom = H - bottom;
+        if (zoom) {
+            zoom->move(rightEdge - zoom->width(), freeBottom - zoom->height());
+            freeBottom -= zoom->height() + gap;
+        }
+        // seçim paneli: serbest alanın altında, yakınlaştırmanın üstünde
         if (sheet) {
-            const int sw = qMin(980, W - 2 * (panelX + 90));
-            sheet->placeDefault(QRect((W - sw) / 2, H - bottom - 232, sw, 220));
+            const int sw = qMin(980, rightEdge - leftEdge);
+            sheet->placeDefault(QRect(leftEdge + (rightEdge - leftEdge - sw) / 2, freeBottom - 216, sw, 216));
+            freeBottom -= 216 + gap;
         }
-        if (zoom) zoom->move(W - zoom->width() - 92, H - bottom - zoom->height() - 12);
-        if (brush) brush->move(panel ? panelX + 350 : panelX, top);
-        if (hint) hint->move((W - hint->width()) / 2, H - bottom - hint->height() - (sheet ? 246 : 12));
-        if (mascot) mascot->move(W - mascot->width() - 12, H - mascot->height() - 12);
+        if (hint) hint->move(leftEdge + (rightEdge - leftEdge - hint->width()) / 2, freeBottom - hint->height());
+        if (brush) brush->move(leftEdge, top);
+        if (mascot) mascot->move(rightEdge - mascot->width(), freeBottom - mascot->height() - (zoom ? 0 : 0));
+        if (canvas) canvas->reserve = QMargins(leftEdge + 8, top + (brush ? 44 : 8), W - rightEdge + 8, H - freeBottom + 8);
+        if (canvas) canvas->update();
         for (QWidget *w : QList<QWidget *>{zoom, brush, hint, pages, rail, panel, modes, sheet, tools, mascot})
             if (w) w->raise();
     }
@@ -688,7 +709,13 @@ void EditorPage::open3D(const QString &name, bool sample) {
 }
 
 void EditorPage::showPanel(int tab) { m_panel = tab; rebuild(); }
-void EditorPage::setMode(int mode) { m_mode = mode; m_sheetTitle.clear(); rebuild(); }
+void EditorPage::setMode(int mode) {
+    m_mode = mode;
+    m_sheetTitle.clear();
+    buildToolbar();
+    m_win->setTitleContent(m_toolbar);
+    rebuild();
+}
 void EditorPage::openSheet(const QString &icon, const QString &title) { m_sheetIcon = icon; m_sheetTitle = title; rebuild(); }
 void EditorPage::closeSheet() { m_sheetTitle.clear(); rebuild(); }
 
@@ -732,19 +759,26 @@ void EditorPage::buildToolbar() {
 
     auto *back = new NeuIconButton("arrow_back", "Geri (Esc)");
     connect(back, &QAbstractButton::clicked, win, [win] { win->backToMain(); });
-    h->addWidget(back);
-    h->addSpacing(6);
+    h->addWidget(back, 0, Qt::AlignVCenter);
+    h->addSpacing(14);
     const KindInfo info = kindInfo(m_kind);
-    h->addWidget(tintedCircle(m_3d ? "view_in_ar" : info.icon, m_3d ? QColor(0x10, 0xB9, 0x81) : info.tint, 36, 20));
-    auto *tc = new QVBoxLayout;
-    tc->setSpacing(0);
-    auto *nameL = label(m_name, 16, QFont::DemiBold, Theme::content);
-    nameL->setMaximumWidth(220);
+    h->addWidget(tintedCircle(m_3d ? "view_in_ar" : info.icon, m_3d ? QColor(0x10, 0xB9, 0x81) : info.tint, 40, 22), 0, Qt::AlignVCenter);
+    h->addSpacing(12);
+    auto *nameBox = new QWidget;
+    nameBox->setAttribute(Qt::WA_TransparentForMouseEvents);
+    auto *tc = new QVBoxLayout(nameBox);
+    tc->setContentsMargins(0, 0, 0, 0);
+    tc->setSpacing(2);
+    tc->addStretch();
+    auto *nameL = label(m_name, 15, QFont::DemiBold, Theme::content);
+    nameL->setMaximumWidth(200);
     tc->addWidget(nameL);
-    tc->addWidget(label(m_3d ? "3B Çizim  ●  Ön düzlem" : m_size + "  ●  " + info.name, 11, QFont::Normal, Theme::contentMuted));
-    h->addLayout(tc);
-    h->addSpacing(8);
+    tc->addWidget(label(m_3d ? "3B Çizim · Ön düzlem" : info.name + " · " + m_size, 11, QFont::Normal, Theme::contentMuted));
+    tc->addStretch();
+    h->addWidget(nameBox);
+    h->addSpacing(28);
     h->addWidget(vsep());
+    h->addSpacing(10);
 
     auto tile = [&](const QString &icon, const QString &text, QMenu *menu) {
         auto *t = new TopTile(icon, text);
@@ -797,6 +831,119 @@ void EditorPage::buildToolbar() {
         connect(menuItem(m, "history", "Geçmiş…"), &QAction::triggered, win, ph("history", "Geçmiş", "Son 100 adım"));
         tile("edit_note", "Düzen", m);
     }
+    // Seçili moda ait menü
+    {
+        QMenu *m = themedMenu(m_toolbar);
+        auto sheetItem = [&](const QString &icon, const QString &text) {
+            connect(menuItem(m, icon, text + "…"), &QAction::triggered, this, [this, icon, text] { openSheet(icon, text); });
+        };
+        auto winItem = [&](const QString &icon, const QString &text) {
+            connect(menuItem(m, icon, text + "…"), &QAction::triggered, win, ph(icon, text));
+        };
+        QString icon = "brush", title = "Fırça";
+        const bool simple = !m_3d && (m_kind == CanvasKind::SimpleArt || m_kind == CanvasKind::Notes || kids);
+        const int mode = m_3d ? m_mode : simple ? 1 : m_mode;
+        if (m_3d && mode == 1) {
+            icon = "grid_on"; title = "Düzlem";
+            for (QString n : {"Ön düzlem", "Yan düzlem", "Üst düzlem"}) menuItem(m, "crop_free", n);
+            m->addSeparator();
+            menuItem(m, "add_box", "Yeni düzlem");
+            menuItem(m, "rotate_90_degrees_ccw", "Düzlemi döndür");
+            menuItem(m, "open_with", "Düzlemi taşı");
+            winItem("tune", "Düzlem ayarları");
+        } else if (m_3d && mode == 4) {
+            icon = "light_mode"; title = "Işık";
+            for (QString n : {"Yumuşak", "Çizgi film", "Çizgiler"}) menuToggle(m, {}, n, n == "Yumuşak");
+            m->addSeparator();
+            sheetItem("light_mode", "Işık");
+            winItem("format_color_fill", "Arka plan rengi");
+            menuItem(m, "center_focus_strong", "Kamera sıfırla");
+            menuToggle(m, {}, "Döner tabla", false);
+        } else if ((m_3d && mode == 2) || (!m_3d && mode == 0)) {
+            icon = "select"; title = "Seçim";
+            menuItem(m, "select", "Dikdörtgen seçim");
+            if (!m_3d) { menuItem(m, "gesture", "Serbest seçim"); sheetItem("auto_fix_high", "Sihirli değnek"); }
+            m->addSeparator();
+            menuItem(m, "select_all", "Tümünü seç", "Ctrl+A");
+            menuItem(m, "flip", "Seçimi ters çevir", "Ctrl+I");
+            menuItem(m, "deselect", "Seçimi kaldır", "Ctrl+Shift+A");
+            if (!m_3d) { menuItem(m, "open_in_full", "Seçimi genişlet / daralt"); menuItem(m, "layers", "Seçimi yeni katmana taşı"); }
+            else menuItem(m, "category", "Grupla", "Ctrl+G");
+            m->addSeparator();
+            if (!m_3d) menuToggle(m, {}, "Seçimde otomatik öneri", false);
+        } else if ((m_3d && mode == 3) || (!m_3d && mode == 2) || m_kind == CanvasKind::Notes) {
+            icon = "add_circle"; title = "Ekle";
+            if (m_3d) {
+                for (auto [i, n] : QList<QPair<QString, QString>>{{"check_box_outline_blank", "Küp"}, {"circle", "Küre"}, {"database", "Silindir"},
+                                                                    {"change_history", "Koni"}, {"donut_large", "Torus"}, {"filter_hdr", "Piramit"}})
+                    menuItem(m, i, n);
+                m->addSeparator();
+                winItem("image", "Resim");
+                winItem("upload_file", "Model içe aktar");
+            } else {
+                if (m_kind == CanvasKind::Notes) {
+                    menuItem(m, "short_text", "Yazı kutusu");
+                    winItem("functions", "Formül ekle");
+                    sheetItem("schema", "Diyagram ekle");
+                    winItem("table", "Tablo ekle");
+                    m->addSeparator();
+                }
+                sheetItem("shapes", "Şekil ekle");
+                menuItem(m, "text_fields", "Yazı ekle", "T");
+                winItem("add_photo_alternate", "Resim ekle");
+                if (m_kind == CanvasKind::Comic) {
+                    m->addSeparator();
+                    sheetItem("chat_bubble", "Konuşma balonu");
+                    sheetItem("accessibility_new", "Karakterler");
+                    sheetItem("landscape", "Mekân arka planı");
+                    sheetItem("bolt", "Efektler");
+                    sheetItem("filter_center_focus", "Odak çizgileri");
+                    sheetItem("blur_on", "Ekran tonları");
+                    menuItem(m, "crop_free", "Panel ekle");
+                }
+                if (m_kind != CanvasKind::Notes) {
+                    m->addSeparator();
+                    sheetItem("grid_view", "Kılavuz çizgileri");
+                    sheetItem("view_in_ar", "3B şekil ekle");
+                    sheetItem("architecture", "Perspektif çizgileri");
+                    winItem("dashboard", "Şablonlar");
+                }
+            }
+        } else if (!m_3d && mode == 3) {
+            icon = "transform"; title = "Dönüştür";
+            menuItem(m, "rotate_right", "90° sağa döndür");
+            menuItem(m, "rotate_left", "90° sola döndür");
+            menuItem(m, "flip", "Yatay çevir");
+            menuItem(m, "flip", "Dikey çevir");
+            menuItem(m, "open_in_full", "Ölçekle");
+            menuItem(m, "crop", "Kırp");
+            menuItem(m, "filter_center_focus", "Perspektif");
+            sheetItem("waves", "Sıvılaştır");
+            m->addSeparator();
+            winItem("tune", "Renk ayarları");
+            winItem("blur_on", "Gelişmiş efektler");
+            winItem("auto_fix_high", "Arka plan silme");
+        } else {
+            // Çiz (2B ve 3B), basit türler
+            sheetItem(kids ? "brush" : "edit", kids ? "Boya" : "Fırça Seç");
+            winItem("palette", "Renk");
+            menuItem(m, "add", "Fırçayı büyüt", "]");
+            menuItem(m, "remove", "Fırçayı küçült", "[");
+            m->addSeparator();
+            if (!kids) {
+                menuToggle(m, {}, "Simetri", false);
+                menuToggle(m, {}, "Sabitleme (titreme düzeltme)", true);
+                menuToggle(m, {}, "Basınca duyarlı", true);
+                m->addSeparator();
+                connect(menuItem(m, "tune", "Fırça ayarları"), &QAction::triggered, this, [this] { showPanel(2); });
+                if (!m_3d) winItem("upload_file", "Fırça içe aktar");
+            } else {
+                sheetItem("shapes", "Şekiller");
+                winItem("emoji_events", "Görev");
+            }
+        }
+        tile(icon, title, m);
+    }
     // Tuval / Sahne
     {
         QMenu *m = themedMenu(m_toolbar);
@@ -816,7 +963,7 @@ void EditorPage::buildToolbar() {
             menuItem(m, "flip", "Tuvali yatay çevir");
             m->addSeparator();
             if (m_kind == CanvasKind::Notes) connect(menuItem(m, "layers_clear", "Eski kılavuz çizgilerini kaldır"), &QAction::triggered, win, toast("Kılavuz çizgileri kaldırıldı (prototip)"));
-            connect(menuItem(m, "swap_horiz", "Not / çizgi romana aktar…"), &QAction::triggered, win, ph("swap_horiz", "Not / çizgi romana aktar"));
+            if (!kids) connect(menuItem(m, "swap_horiz", "Not / çizgi romana aktar…"), &QAction::triggered, win, ph("swap_horiz", "Not / çizgi romana aktar"));
             connect(menuItem(m, "photo_library", "Resim içe aktar…"), &QAction::triggered, win, ph("photo_library", "Resim içe aktar"));
         }
         tile(m_3d ? "view_in_ar" : "crop_portrait", m_3d ? "Sahne" : "Tuval", m);
@@ -842,7 +989,7 @@ void EditorPage::buildToolbar() {
         m->addSeparator();
         menuToggle(m, "grid_on", "Izgara", false);
         menuToggle(m, "straighten", "Cetveller", false);
-        if (!m_3d) connect(menuItem(m, "grid_view", "Kompozisyon ve bakış…"), &QAction::triggered, win, ph("grid_view", "Kompozisyon ve bakış"));
+        if (!m_3d && !kids && m_kind != CanvasKind::Notes) connect(menuItem(m, "grid_view", "Kompozisyon ve bakış…"), &QAction::triggered, win, ph("grid_view", "Kompozisyon ve bakış"));
         menuToggle(m, "school", "Eğitim modu", false);
         m->addSeparator();
         connect(menuItem(m, "restart_alt", "Panelleri yerine koy"), &QAction::triggered, this, [this] { g_panelPos.clear(); rebuild(); });
@@ -880,11 +1027,8 @@ void EditorPage::buildToolbar() {
         auto *vid = tile("videocam", "Video al", nullptr);
         connect(vid, &QAbstractButton::clicked, win, ph("videocam", "Video al", "Döner tabla videosu: süre, çözünürlük ve arka plan.", {"5 sn", "10 sn", "20 sn", "720p", "1080p", "4K"}));
     }
-    tile("settings", "Ayarlar", win->settingsMenu(m_toolbar));
+    tile("settings", "Ayarlar", win->settingsMenu(m_toolbar, true));
     h->addStretch();
-    auto *dev = tile("devices", "Mobil", win->devicesMenu(m_toolbar));
-    dev->setDot(QColor(0x10, 0xB9, 0x81));
-    tile("account_circle", "Hesap", win->accountMenu(m_toolbar));
     h->addWidget(vsep());
 }
 
@@ -908,8 +1052,8 @@ void EditorPage::rebuild() {
     } else {
         view = new CanvasView(m_art, parseSize(m_size));
         view->setParent(ws);
-        view->reserve = QMargins(110, 110, 90, multiPage ? 76 : 30);
         ws->view = view;
+        ws->canvas = view;
     }
 
     // --- üst araç satırı (modun alt menüsü), taşınabilir

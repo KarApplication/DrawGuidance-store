@@ -15,14 +15,22 @@ Tuvale fareyle (ya da kalemle) çizilebilir; çizgiler yalnız bellekte durur.
 ## Ekranlar ve düzen
 
 - **Pencere iskeleti:** Windows çerçevesi yok; temaya uygun başlık çubuğu (sürükle, çift tıkla: ekranı kapla, kenarlardan boyutlandır, simge durumuna küçült / ekranı kapla / kapat).
-- **Üst menü (altı yazılı simgeler):** Ana sayfa, Tuvallerim, Kaydedilenler, 3B Çizim | Yeni ▾, Ayarlar ▾ | Mobil cihazlar ▾ (yerel ağ eşitleme ve yayın), Hesap ▾ (yerel profil, Premium, gizlilik; giriş seçenekleri yok).
-- **Ana sayfa:** kaldığın yerden devam; Basit / Gelişmiş çizim kareleri tıklanınca genişler, seçenekler kendi karelerinde tek cümlelik açıklamalarıyla görünür.
-- **Ayarlar:** ayrı sayfa değil, sekmeli pencere (Genel, Çizim, Kalem ve fare, Kaydetme, Bağlantı, Hesap, Gelişmiş); Ayarlar ▾ menüsünden doğrudan ilgili sekme açılır.
-- **Yeni tuval penceresi:** mobildeki seçenekler (tür, ad, şablon, boyut, arka plan rengi, kâğıt, sayfa sayısı, yapay zekâ). **Tuval aç** penceresi ve Son açılanlar.
-- **Tuval ekranı (bütün türler ve 3B):** başlık çubuğu araç çubuğuna dönüşür — Yeni, Kaydet, Düzen, Tuval/Sahne, Sayfa, Görünüm, Yapay zekâ, Yayınla, (3B: Video al), Ayarlar, Mobil, Hesap. Mobildeki "Diğer" seçenekleri bu menülere dağıtıldı.
-- **Çalışma alanı:** üstte seçili modun araçları; solda Elemanlar / Katmanlar / Özellikler (3B: Nesneler) rayı ve paneli; sağda mod seçici (Seç, Çiz, Ekle, Düzenle; 3B: Çiz, Düzlem, Seç, Ekle, Görünüm); altta sayfa şeridi. **Bütün paneller tutamağından (⋮⋮) sürüklenerek taşınır**; çift tıklayınca yerine döner, Görünüm ▾ › Panelleri yerine koy hepsini sıfırlar.
-- **Araçlar:** pencere açanlar (↗ işareti) yer tutucu pencere, seçim paneli açanlar (˄ işareti) altta yer tutucu panel gösterir.
-- **Premium:** bütün özellikler kullanılabilir. Reklam yok.
+- **Üst menü:** logo ve ad | sayfa sekmeleri (Ana sayfa, Tuvallerim, Kaydedilenler, 3B Çizim) | **yalnız o sayfaya ait seçenekler**:
+  Ana sayfa: Yeni, Ayarlar, Mobil cihazlar, Hesap · Tuvallerim: Yeni, Görünüm, Sırala, Klasör, Seç, İçe aktar, Mobil cihazlar · Kaydedilenler: Görünüm, Sırala, Klasör, Paylaş · 3B Çizim: Yeni 3B, Görünüm, Sırala, Model içe aktar.
+- **Ana sayfa:** Basit / Gelişmiş çizim kareleri tıklanınca genişler; seçenekler kendi karelerinde tek cümlelik açıklamalarıyla.
+- **Tuvallerim:** türlere göre sayı veren kutucuklar sekmedir (Tümü, Vektörel Çizim, Çizgi roman, Çizim, Çalışma / Not, Çocuk). **Kaydedilenler:** Tümü, Resimler, Belgeler, Videolar. Üç sayfada da dört listeleme görünümü: büyük kareler, küçük kareler, liste, ayrıntılar (tablo); sıralama.
+- **Yeni tuval:** her tür ayrı sekme ve yalnız o türün uygulamadaki seçenekleri (çizgi roman ve not şablonları, 30 not kâğıdı, 30 desen, sayfa sayısı ve kapak, boyama sayfası, 3B düzlem / görünüm / model).
+- **Ayarlar:** sekmeli pencere (Genel, Çizim, Kalem ve fare, Kaydetme, Bağlantı, Hesap, Gelişmiş); giriş seçenekleri yok.
+- **Tuval ekranı (bütün türler ve 3B):** başlık çubuğunda yalnız o türe ve **seçili moda** ait menüler (Yeni, Kaydet, Düzen, mod menüsü: Fırça / Seçim / Ekle / Dönüştür / Düzlem / Işık, Tuval veya Sahne, Sayfa, Görünüm, Yapay zekâ, Yayınla, 3B'de Video al, çizimle ilgili Ayarlar).
+- **Çalışma alanı:** üstte modun araçları; **solda mod seçici**, **sağda Elemanlar / Katmanlar / Özellikler** rayı ve paneli; altta sayfa şeridi ve seçim paneli. Varsayılan yerleşimde paneller birbirine binmez; sürüklenirken de başka panelin üstüne bırakılamaz. Çift tıklama yerine döndürür.
+- **Araçlar:** pencere açanlar yer tutucu pencere, seçim paneli açanlar altta yer tutucu panel gösterir. Premium özelliklerin hepsi açık.
+
+## Diller
+
+Mobil uygulamanın dokuz dili: Türkçe, English, العربية, हिन्दी, 日本語, Қазақша, 한국어, Русский, 中文. İlk açılışta Windows dili
+seçilir; Ayarlar › Genel › Dil ya da Ayarlar ▾ › Dil ile değişir, arayüz yeni dille yeniden kurulur. Arapçada düzen sağdan soladır.
+Sözlükler `resources/i18n/<dil>.json`: mobilin `strings.xml` çevirileri + masaüstüne özgü metinler (İngilizce elle;
+öteki diller İngilizceden NLLB-200 ile makine çevirisi, gözden geçirilmeli). `DrawGuidance.exe --lang en` ile dil zorlanır.
 
 ## Derleme
 
@@ -51,6 +59,7 @@ bırakır: `DrawGuidance-Prototip-Windows` (çalıştırılabilir klasör) ve `w
 - `src/Dialogs.*`: Ayarlar, Yeni tuval, Tuval aç, yer tutucu pencere
 - `src/EditorPage.cpp`: tuval ekranı (2B ve 3B), araç çubuğu, paneller
 - `src/View3D.cpp`: 3B görünüm
+- `src/I18n.*`: dil seçimi ve çeviri (uygulama geneli olay süzgeci)
 - `src/DemoArt.*`: örnek tuval çizimleri (QPainter)
 - `resources/icons`: Material Symbols Rounded (Apache 2.0)
 

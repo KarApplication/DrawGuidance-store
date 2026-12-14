@@ -4,6 +4,9 @@
 #include <QStyleFactory>
 #include <QTimer>
 
+#include <QPointer>
+
+#include "I18n.h"
 #include "MainWindow.h"
 #include "Theme.h"
 
@@ -13,6 +16,9 @@ int main(int argc, char *argv[]) {
     QApplication::setApplicationName("DrawGuidance");
     QApplication::setOrganizationName("KarApplication");
     QApplication::setStyle(QStyleFactory::create("Fusion"));
+    const QStringList args = app.arguments();
+    const int langArg = args.indexOf("--lang");
+    I18n::install(app, langArg > 0 && langArg + 1 < args.size() ? args[langArg + 1] : QString());
     QApplication::setFont(Theme::font(14));
 
     QPalette pal;
@@ -47,15 +53,25 @@ int main(int argc, char *argv[]) {
         .arg(Theme::hex(Theme::content), Theme::hex(Theme::background), Theme::outlineStrong().name(QColor::HexArgb),
              Theme::hex(Theme::accent), "white"));
 
-    MainWindow w;
-    const QStringList args = app.arguments();
+    QPointer<MainWindow> win = new MainWindow;
+    // dil değişince arayüz yeni dille baştan kurulur (aynı yer ve boyutta)
+    I18n::restartUi = [&win] {
+        QApplication::setFont(Theme::font(14));
+        const QRect geo = win ? win->geometry() : QRect();
+        const bool max = win && win->isMaximized();
+        MainWindow *old = win;
+        win = new MainWindow;
+        if (geo.isValid()) win->setGeometry(geo);
+        max ? win->showMaximized() : win->show();
+        if (old) { old->hide(); old->deleteLater(); }
+    };
     const int shots = args.indexOf("--shots");
     if (shots > 0 && shots + 1 < args.size()) {
-        w.resize(1440, 900);
-        w.show();
-        QTimer::singleShot(300, &w, [&] { w.saveScreenshots(args[shots + 1]); app.quit(); });
+        win->resize(1440, 900);
+        win->show();
+        QTimer::singleShot(300, win, [&] { win->saveScreenshots(args[shots + 1]); app.quit(); });
         return app.exec();
     }
-    w.show();
+    win->show();
     return app.exec();
 }

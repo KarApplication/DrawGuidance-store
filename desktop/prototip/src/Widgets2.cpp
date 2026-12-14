@@ -7,6 +7,7 @@
 #include <QScrollBar>
 #include <QWheelEvent>
 
+#include "I18n.h"
 #include "Icons.h"
 #include "NeuWidgets.h"
 #include "Theme.h"
@@ -27,18 +28,20 @@ void WhitePill::paintEvent(QPaintEvent *) {
     QPainterPath path;
     path.addRoundedRect(QRectF(rect()), height() / 2.0, height() / 2.0);
     p.fillPath(path, underMouse() ? QColor(0xF3, 0xF1, 0xFF) : QColor(Qt::white));
+    const bool rtl = isRightToLeft();
     int x = 16;
     if (!m_icon.isEmpty()) {
-        p.drawPixmap(x, (height() - 18) / 2, Icons::pixmap(m_icon, Theme::gradientStart, 18));
+        p.drawPixmap(rtl ? width() - 16 - 18 : x, (height() - 18) / 2, Icons::pixmap(m_icon, Theme::gradientStart, 18));
         x += 24;
     }
     p.setFont(Theme::font(14, QFont::DemiBold));
     p.setPen(Theme::gradientStart);
-    p.drawText(QRect(x, 0, width() - x, height()), Qt::AlignVCenter | Qt::AlignLeft, text());
+    const QRect tr = rtl ? QRect(16, 0, width() - x - 16, height()) : QRect(x, 0, width() - x, height());
+    p.drawText(tr, Qt::AlignVCenter | Qt::AlignAbsolute | (rtl ? Qt::AlignRight : Qt::AlignLeft), text());
 }
 
 MiniCanvasCard::MiniCanvasCard(const QString &name, const QString &subtitle, DemoArt::Kind art, int width, QWidget *parent)
-    : QWidget(parent), m_name(name), m_sub(subtitle), m_art(art), m_w(width) {
+    : QWidget(parent), m_name(I18n::tr(name)), m_sub(I18n::tr(subtitle)), m_art(art), m_w(width) {
     setFixedSize(width, width + 48);
     setCursor(Qt::PointingHandCursor);
     setToolTip(name);
@@ -117,7 +120,7 @@ void CanvasGridCard::paintEvent(QPaintEvent *) {
 }
 
 CanvasTile::CanvasTile(const QString &name, const QString &meta, DemoArt::Kind art, QWidget *parent)
-    : QWidget(parent), m_name(name), m_meta(meta), m_art(art) {
+    : QWidget(parent), m_name(I18n::tr(name)), m_meta(I18n::tr(meta)), m_art(art) {
     setCursor(Qt::PointingHandCursor);
     setToolTip(name);
 }
