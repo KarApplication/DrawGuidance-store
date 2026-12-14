@@ -138,6 +138,8 @@ android {
                 if (project.hasProperty("dgLogs")) it.systemProperty("robolectric.logging", "stdout")
                 // v43 -PbasePackOut=<klasör>: taban paketlerin dışa aktarımı (V43BasePackExport)
                 project.findProperty("basePackOut")?.let { p -> it.systemProperty("basePackOut", p.toString()) }
+                // -ProboRepo=<url>: Robolectric android-all indirmesi için Maven Central aynası (429 sınırı)
+                project.findProperty("roboRepo")?.let { p -> it.systemProperty("robolectric.dependency.repo.url", p.toString()) }
                 // v46 -PtemplateOut=<klasör>: hazır tuval şablonlarının üretimi (V46TemplateExport)
                 project.findProperty("templateOut")?.let { p -> it.systemProperty("templateOut", p.toString()) }
                 project.findProperty("tableOut")?.let { p -> it.systemProperty("tableOut", p.toString()) }

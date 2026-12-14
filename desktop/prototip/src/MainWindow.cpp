@@ -127,34 +127,30 @@ MainWindow::MainWindow() {
     auto *h = new QHBoxLayout(main);
     h->setContentsMargins(0, 0, 0, 0);
     h->setSpacing(0);
-    auto *rail = new QWidget;
-    rail->setFixedWidth(96);
+    // Sol menü (MainNavRail): kenarlıklı dikey kart, öğeler dikeyde ortalı
+    auto *railHolder = new QWidget;
+    railHolder->setFixedWidth(106);
+    auto *rhl = new QVBoxLayout(railHolder);
+    rhl->setContentsMargins(14, 14, 0, 14);
+    auto *rail = new NeuSurface(nullptr, 26);
     rail->setObjectName("main_nav_rail");
+    rhl->addWidget(rail);
     auto *rv = new QVBoxLayout(rail);
-    rv->setContentsMargins(8, 16, 8, 16);
-    rv->setSpacing(6);
-    auto *logo = new QLabel;
-    logo->setPixmap(QPixmap(":/logo.png").scaled(88, 88, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    logo->setFixedSize(44, 44);
-    logo->setScaledContents(true);
-    rv->addWidget(logo, 0, Qt::AlignHCenter);
-    rv->addSpacing(14);
+    rv->setContentsMargins(7, 12, 7, 12);
+    rv->setSpacing(10);
+    rv->addStretch();
     m_railGroup = new QButtonGroup(this);
     const QList<QPair<QString, QString>> items = {
-        {"home", "Ana sayfa"}, {"folder", "Tuvallerim"}, {"bookmark", "Kaydedilenler"}, {"view_in_ar", "3B Çizim"}, {"settings", "Ayarlar"}};
+        {"home", "Ana sayfa"}, {"palette", "Tuvallerim"}, {"bookmark", "Kaydedilenler"}, {"view_in_ar", "3B Çizim"}, {"settings", "Ayarlar"}};
     for (int i = 0; i < items.size(); ++i) {
         auto *b = new RailItem(items[i].first, items[i].second);
         b->setChecked(i == 0);
         m_railGroup->addButton(b, i);
         rv->addWidget(b);
-        if (i == 3) rv->addStretch();
     }
+    rv->addStretch();
     connect(m_railGroup, &QButtonGroup::idClicked, this, [this](int id) { showTab(MainTab(id)); });
-    h->addWidget(rail);
-    auto *sep = new QFrame;
-    sep->setFixedWidth(1);
-    sep->setStyleSheet(QString("background:%1;").arg(Theme::outline().name(QColor::HexArgb)));
-    h->addWidget(sep);
+    h->addWidget(railHolder);
 
     m_sections = new QStackedWidget;
     m_sections->addWidget(createHomePage(this));
@@ -239,8 +235,9 @@ void MainWindow::saveScreenshots(const QString &dir) {
         openEditor(k, c ? c->name : "Tuval", c ? c->art : DemoArt::Kind::Kids, c ? c->size : kindInfo(k).size);
         grab(base);
         if (!kindInfo(k).simple) {
-            m_editor->showPanel(2); grab(base + "-katmanlar");
-            m_editor->showPanel(0); grab(base + "-ozellikler");
+            m_editor->showPanel(1); grab(base + "-katmanlar");
+            m_editor->showPanel(2); grab(base + "-ozellikler");
+            m_editor->showPanel(0); grab(base + "-elemanlar");
             m_editor->showPanel(-1);
             m_editor->setMode(2); grab(base + "-ekle");
             m_editor->setMode(3); grab(base + "-duzenle");

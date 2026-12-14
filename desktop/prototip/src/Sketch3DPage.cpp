@@ -32,20 +32,30 @@ protected:
     void paintEvent(QPaintEvent *) override {
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing);
-        QLinearGradient g(0, 0, 0, height());
-        g.setColorAt(0, QColor(0xF5, 0xF7, 0xFB));
-        g.setColorAt(1, QColor(0xDD, 0xE3, 0xEE));
-        p.fillRect(rect(), g);
+        p.fillRect(rect(), QColor(0xF6, 0xF5, 0xF2));
         // zemin ızgarası
-        p.setPen(QPen(Theme::withAlpha(Theme::content, 0.12), 1));
-        for (int i = -5; i <= 5; ++i) {
-            p.drawLine(proj(i * 0.2, 0.6, -1), proj(i * 0.2, 0.6, 1));
-            p.drawLine(proj(-1, 0.6, i * 0.2), proj(1, 0.6, i * 0.2));
+        p.setPen(QPen(QColor(0x30, 0x30, 0x30, 70), 1.4));
+        for (int i = -12; i <= 12; ++i) {
+            p.drawLine(proj(i * 0.25, 0.6, -3), proj(i * 0.25, 0.6, 3));
+            p.drawLine(proj(-3, 0.6, i * 0.25), proj(3, 0.6, i * 0.25));
         }
-        // ön düzlem (çizim düzlemi)
-        QPolygonF plane{proj(-0.8, -0.6, 0), proj(0.8, -0.6, 0), proj(0.8, 0.6, 0), proj(-0.8, 0.6, 0)};
-        p.setPen(QPen(Theme::withAlpha(Theme::accent, 0.6), 1.5, Qt::DashLine));
-        p.setBrush(Theme::withAlpha(Theme::accent, 0.06));
+        p.setPen(QPen(QColor(0xEF, 0x6B, 0x5B), 2));
+        p.drawLine(proj(-3, 0.6, 0), proj(3, 0.6, 0));
+        p.setPen(QPen(QColor(0x60, 0xA5, 0xFA), 2));
+        p.drawLine(proj(0, 0.6, -3), proj(0, 0.6, 3));
+        // ön çizim düzlemi (ızgaralı)
+        QPolygonF plane{proj(-0.8, -0.9, 0), proj(0.8, -0.9, 0), proj(0.8, 0.6, 0), proj(-0.8, 0.6, 0)};
+        p.setPen(Qt::NoPen);
+        p.setBrush(QColor(0x5A, 0x5B, 0xD8, 22));
+        p.drawPolygon(plane);
+        p.setPen(QPen(QColor(0x5A, 0x5B, 0xD8, 55), 1));
+        for (int i = 1; i < 10; ++i) {
+            const double x = -0.8 + i * 0.16, y = -0.9 + i * 0.15;
+            p.drawLine(proj(x, -0.9, 0), proj(x, 0.6, 0));
+            p.drawLine(proj(-0.8, y, 0), proj(0.8, y, 0));
+        }
+        p.setPen(QPen(QColor(0x5A, 0x5B, 0xD8), 1.6));
+        p.setBrush(Qt::NoBrush);
         p.drawPolygon(plane);
         // örnek 3B çizgiler: araba gövdesi
         auto loop = [&](const QList<QVector3D> &pts, const QColor &c, double w) {
@@ -121,114 +131,127 @@ private:
 
 }  // namespace
 
+namespace {
+/** 3B ekranının yüzen parçalarını yerleştiren kap. */
+class Stage3D : public QWidget {
+public:
+    QWidget *view = nullptr, *header = nullptr, *tools = nullptr, *tabs = nullptr;
+protected:
+    void resizeEvent(QResizeEvent *) override {
+        const int W = width(), H = height();
+        if (view) view->setGeometry(0, 0, W, H);
+        if (header) header->setGeometry(8, 6, W - 16, 66);
+        if (tabs) tabs->setGeometry(8, H - 58, W - 16, 52);
+        if (tools) tools->setGeometry(8, H - 58 - 8 - 104, W - 16, 104);
+        for (QWidget *w : {header, tools, tabs}) if (w) w->raise();
+    }
+};
+
+/** Alt araç kutucuğu: küçük kart içinde simge ve ad. */
+QAbstractButton *tile3d(const QString &icon, const QString &text, bool sel = false, const QColor &tint = QColor()) {
+    auto *b = new NeuButton(text, icon, NeuButton::Chip);
+    b->setCheckable(true);
+    b->setChecked(sel);
+    if (tint.isValid()) b->setStyleSheet(QString("color:%1;").arg(tint.name()));
+    return b;
+}
+}  // namespace
+
 Sketch3DPage::Sketch3DPage(MainWindow *w) : m_win(w) {
     auto *root = new QVBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
-    root->setSpacing(0);
-    auto *header = new QWidget;
-    header->setFixedHeight(64);
+    auto *stage = new Stage3D;
+    root->addWidget(stage);
+    stage->view = new View3D;
+    stage->view->setParent(stage);
+
+    // üst kart
+    auto *header = new NeuSurface(nullptr, 20);
+    header->setParent(stage);
     auto *hh = new QHBoxLayout(header);
-    hh->setContentsMargins(14, 8, 14, 4);
+    hh->setContentsMargins(14, 0, 14, 0);
     hh->setSpacing(10);
-    auto *back = new NeuIconButton("arrow_back", "Geri");
+    auto *back = new NeuIconButton("arrow_back", "Geri (Esc)");
     connect(back, &QAbstractButton::clicked, w, [w] { w->backToMain(); });
     hh->addWidget(back);
-    hh->addWidget(tintedCircle("view_in_ar", QColor(0x10, 0xB9, 0x81), 34, 18));
     auto *col = new QVBoxLayout;
     col->setSpacing(0);
-    m_title = label("3B çizim", 16, QFont::DemiBold, Theme::content);
+    m_title = label("3B çizim", 20, QFont::Medium, Theme::content);
     col->addWidget(m_title);
-    col->addWidget(label("3B Çizim  ●  Ön düzlem  ●  Yumuşak", 11, QFont::Normal, Theme::contentMuted));
-    hh->addLayout(col);
-    hh->addStretch();
-    hh->addWidget(new NeuIconButton("undo", "Geri al"));
-    hh->addWidget(new NeuIconButton("redo", "Yinele"));
+    col->addWidget(label("3B Çizim", 12, QFont::Normal, Theme::contentMuted));
+    hh->addLayout(col, 1);
     auto *video = new NeuButton("Video al", "video_camera_back", NeuButton::Chip);
     connect(video, &QAbstractButton::clicked, w, [w] { w->toast("Döndürme videosu prototipte kaydedilmez"); });
     hh->addWidget(video);
-    hh->addWidget(new NeuIconButton("more_vert", "Diğer"));
-    auto *save = new NeuButton("Kaydet", "download", NeuButton::Primary);
-    connect(save, &QAbstractButton::clicked, w, [w] { w->toast("3B Çizimlerim'e kaydedildi (prototip)"); });
+    hh->addWidget(new NeuIconButton("layers", "Katmanlar", nullptr, 38));
+    hh->addWidget(new NeuIconButton("tune", "Ayarlar", nullptr, 38));
+    auto *save = new NeuIconButton("save", "Kaydet", nullptr, 38);
+    save->setCheckable(true);
+    save->setChecked(true);
+    connect(save, &QAbstractButton::clicked, w, [w, save] { save->setChecked(true); w->toast("3B Çizimlerim'e kaydedildi (prototip)"); });
     hh->addWidget(save);
-    root->addWidget(header);
+    hh->addWidget(new NeuIconButton("more_vert", "Diğer", nullptr, 38));
+    stage->header = header;
 
-    // araçlar
+    // alt araç kartı
+    auto *tools = new NeuSurface(nullptr, 20);
+    tools->setParent(stage);
+    auto *th = new QHBoxLayout(tools);
+    th->setContentsMargins(10, 8, 10, 8);
+    th->setSpacing(8);
+    auto *ur = new QVBoxLayout;
+    ur->setSpacing(6);
+    ur->addWidget(new NeuIconButton("undo", "Geri al", nullptr, 34));
+    ur->addWidget(new NeuIconButton("redo", "Yinele", nullptr, 34));
+    th->addLayout(ur);
     auto *row = new QHBoxLayout;
     row->setSpacing(8);
-    auto *tg = new QButtonGroup(this);
-    const QList<QPair<QString, QString>> tools = {{"ink_pen", "Kalem"}, {"ink_eraser", "Silgi"}, {"format_color_fill", "Dolgu"}, {"brush", "Boya"},
-                                                  {"water_drop", "Dağıt"}, {"palette", "Renk"}, {"straighten", "Kalınlık"}, {"swap_horiz", "Ayna"}};
-    for (int i = 0; i < tools.size(); ++i) {
-        auto *b = new NeuButton(tools[i].second, tools[i].first, NeuButton::Chip);
-        b->setCheckable(true);
-        b->setChecked(i == 0);
+    auto *cats = new QGridLayout;
+    cats->setSpacing(6);
+    auto *cg = new QButtonGroup(tools);
+    const QStringList catNames = {"Kalemler", "Mürekkep", "Boya", "Kuru boya", "Efekt"};
+    for (int i = 0; i < catNames.size(); ++i) {
+        auto *c = new NeuButton(catNames[i], {}, NeuButton::Chip);
+        c->setCheckable(true);
+        c->setChecked(i == 0);
+        cg->addButton(c);
+        cats->addWidget(c, i / 3, i % 3);
+    }
+    row->addLayout(cats);
+    auto *tg = new QButtonGroup(tools);
+    const QList<QPair<QString, QString>> brushes = {{"edit", "Kalem"}, {"draw", "Kara kalem"}, {"ink_pen", "Tükenmez"}};
+    for (int i = 0; i < brushes.size(); ++i) { auto *b = tile3d(brushes[i].first, brushes[i].second, i == 0); tg->addButton(b); row->addWidget(b); }
+    for (auto [ic, tx] : QList<QPair<QString, QString>>{{"tune", "Fırça ayarları"}, {"grid_view", "Kılavuzlar"}, {"format_color_fill", "Doldur"},
+                                                         {"ink_eraser", "Silgi"}, {"gesture", "Leke"}, {"format_paint", "Modele boya"},
+                                                         {"tune", "Boya ayarları"}}) {
+        auto *b = tile3d(ic, tx);
         tg->addButton(b);
         row->addWidget(b);
     }
+    auto *del = new NeuButton("Çizgileri sil", "delete", NeuButton::Chip);
+    connect(del, &QAbstractButton::clicked, w, [w] { w->toast("Prototipte silinecek çizgi yok"); });
+    row->addWidget(del);
     row->addStretch();
-    auto *wrap = new QWidget;
-    auto *wl = new QHBoxLayout(wrap);
-    wl->setContentsMargins(14, 2, 14, 2);
-    wl->addWidget(hScroll(row));
-    root->addWidget(wrap);
+    th->addWidget(hScroll(row), 1);
+    stage->tools = tools;
 
-    auto *mid = new QHBoxLayout;
-    mid->setContentsMargins(12, 4, 12, 12);
-    mid->setSpacing(10);
-    auto *modes = new NeuSurface(nullptr, 26);
-    modes->setFixedWidth(80);
-    auto *mv = new QVBoxLayout(modes);
-    mv->setContentsMargins(0, 8, 0, 8);
-    mv->setSpacing(4);
-    auto *mg = new QButtonGroup(modes);
-    const QList<QPair<QString, QString>> ms = {{"draw", "Çiz"}, {"crop_rotate", "Düzlem"}, {"arrow_selector_tool", "Seç"}, {"add_circle", "Ekle"},
-                                               {"visibility", "Görünüm"}};
+    // alt mod sekmeleri
+    auto *tabs = new NeuSurface(nullptr, 22);
+    tabs->setParent(stage);
+    auto *tl = new QHBoxLayout(tabs);
+    tl->setContentsMargins(6, 4, 6, 4);
+    tl->setSpacing(4);
+    auto *mg = new QButtonGroup(tabs);
+    const QList<QPair<QString, QString>> ms = {{"edit", "Çiz"}, {"grid_on", "Düzlem"}, {"open_with", "Seç"}, {"add_box", "Ekle"}, {"light_mode", "Görünüm"}};
     for (int i = 0; i < ms.size(); ++i) {
-        auto *b = new RailBtn(ms[i].first, ms[i].second);
+        auto *b = new NeuButton(ms[i].second, ms[i].first, NeuButton::Chip);
+        b->setCheckable(true);
         b->setChecked(i == 0);
+        b->setHeightHint(42);
         mg->addButton(b);
-        mv->addWidget(b, 0, Qt::AlignHCenter);
+        tl->addWidget(b, 1);
     }
-    mv->addStretch();
-    auto *mcol = new QVBoxLayout;
-    mcol->addWidget(modes);
-    mcol->addStretch();
-    mid->addLayout(mcol);
-    auto *frame = new NeuSurface(nullptr, 22);
-    auto *fl = new QVBoxLayout(frame);
-    fl->setContentsMargins(1, 1, 1, 1);
-    fl->addWidget(new View3D);
-    mid->addWidget(frame, 1);
-    // sağ: düzlem ön ayarları
-    auto *side = new NeuSurface(nullptr, 22);
-    side->setFixedWidth(250);
-    auto *sv = new QVBoxLayout(side);
-    sv->setContentsMargins(16, 14, 16, 14);
-    sv->setSpacing(10);
-    sv->addWidget(sectionTitle("Çizim düzlemi"));
-    auto *pg = new QButtonGroup(side);
-    for (QString n : {"Ön", "Yan", "Üst"}) {
-        auto *b = new NeuButton(n + " düzlem", "crop_free", NeuButton::Chip);
-        b->setCheckable(true);
-        b->setChecked(n == "Ön");
-        pg->addButton(b);
-        sv->addWidget(b);
-    }
-    sv->addWidget(sectionTitle("Görünüm"));
-    auto *sg = new QButtonGroup(side);
-    for (QString n : {"Yumuşak", "Çizgi film", "Çizgiler"}) {
-        auto *b = new NeuButton(n, {}, NeuButton::Chip);
-        b->setCheckable(true);
-        b->setChecked(n == "Yumuşak");
-        sg->addButton(b);
-        sv->addWidget(b);
-    }
-    sv->addWidget(sectionTitle("Dışa aktar"));
-    sv->addWidget(new NeuButton("GLB olarak kaydet", "download", NeuButton::Button));
-    sv->addWidget(new NeuButton("Resim olarak kaydet", "image", NeuButton::Button));
-    sv->addStretch();
-    mid->addWidget(side);
-    root->addLayout(mid, 1);
+    stage->tabs = tabs;
 }
 
 void Sketch3DPage::open(const QString &name) { m_title->setText(name); }

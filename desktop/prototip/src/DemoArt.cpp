@@ -54,6 +54,7 @@ void note(QPainter &p, const QRectF &r) {
     f.setFamilies({"Segoe UI", "Noto Sans"});
     f.setPixelSize(qMax(6, int(r.height() * 0.05)));
     f.setBold(true);
+    { QFontMetricsF fm(f); const qreal tw = fm.horizontalAdvance("Newton'un Hareket Yasaları"); if (tw > r.width() * 0.84) f.setPixelSize(qMax(6, int(f.pixelSize() * r.width() * 0.84 / tw))); }
     p.setFont(f);
     p.setPen(QColor(0x2C, 0x35, 0x47));
     p.drawText(QRectF(at(r, 0.08, 0.04), QSizeF(r.width() * 0.84, r.height() * 0.08)), Qt::AlignLeft | Qt::AlignVCenter,

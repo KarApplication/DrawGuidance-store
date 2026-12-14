@@ -34,6 +34,7 @@ int main(int argc, char *argv[]) {
         "QComboBox{background:%2;border:1px solid %3;border-radius:14px;padding:7px 14px;min-height:22px;}"
         "QComboBox::drop-down{border:none;width:26px;}"
         "QComboBox QAbstractItemView{background:white;border:1px solid %3;selection-background-color:%4;selection-color:%5;outline:0;}"
+        "QSlider{min-height:28px;}"
         "QSlider::groove:horizontal{height:6px;border-radius:3px;background:rgba(44,53,71,0.12);}"
         "QSlider::sub-page:horizontal{height:6px;border-radius:3px;background:%4;}"
         "QSlider::handle:horizontal{width:20px;height:20px;margin:-7px 0;border-radius:10px;background:white;border:2px solid %4;}"

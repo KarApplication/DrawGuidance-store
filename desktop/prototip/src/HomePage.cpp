@@ -302,5 +302,5 @@ QWidget *createHomePage(MainWindow *w) {
         v->addWidget(card);
     }
     v->addStretch();
-    return scrollPage(content, 1000);
+    return scrollPage(content, 1400);
 }

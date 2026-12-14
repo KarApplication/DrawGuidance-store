@@ -58,6 +58,27 @@ private:
     bool m_hover = false;
 };
 
+/** Tuval kartı (mobil Tuvallerim ızgarası): beyaz önizleme, altında ad ve bilgi satırı. */
+class CanvasTile : public QWidget {
+    Q_OBJECT
+public:
+    CanvasTile(const QString &name, const QString &meta, DemoArt::Kind art, QWidget *parent = nullptr);
+    bool hasHeightForWidth() const override { return true; }
+    int heightForWidth(int w) const override { return int(w * 1.42) + 44; }
+    QSize sizeHint() const override { return {176, heightForWidth(176)}; }
+signals:
+    void clicked();
+protected:
+    void paintEvent(QPaintEvent *) override;
+    void enterEvent(QEnterEvent *) override { m_hover = true; update(); }
+    void leaveEvent(QEvent *) override { m_hover = false; update(); }
+    void mouseReleaseEvent(QMouseEvent *) override { emit clicked(); }
+private:
+    QString m_name, m_meta;
+    DemoArt::Kind m_art;
+    bool m_hover = false;
+};
+
 /** Yatay kaydırılan satır (LazyRow karşılığı); fare tekerleği yatay kaydırır. */
 QWidget *hScroll(QHBoxLayout *row);
 

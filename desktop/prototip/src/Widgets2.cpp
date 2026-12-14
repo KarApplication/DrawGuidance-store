@@ -116,6 +116,37 @@ void CanvasGridCard::paintEvent(QPaintEvent *) {
     p.drawText(QRect(int(r.left()) + 14, ty + 42, int(r.width()) - 28, 18), Qt::AlignLeft | Qt::AlignVCenter, m_l2);
 }
 
+CanvasTile::CanvasTile(const QString &name, const QString &meta, DemoArt::Kind art, QWidget *parent)
+    : QWidget(parent), m_name(name), m_meta(meta), m_art(art) {
+    setCursor(Qt::PointingHandCursor);
+    setToolTip(name);
+}
+
+void CanvasTile::paintEvent(QPaintEvent *) {
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing);
+    const QRectF thumb(0.5, 0.5, width() - 1, height() - 44);
+    QPainterPath path;
+    path.addRoundedRect(thumb, 14, 14);
+    p.fillPath(path, Qt::white);
+    p.save();
+    p.setClipPath(path);
+    const QPixmap pm = DemoArt::thumbnail(m_art, thumb.size().toSize());
+    p.drawPixmap(thumb.toRect(), pm);
+    p.restore();
+    p.setPen(QPen(m_hover ? Theme::accent : Theme::outline(), m_hover ? 2 : 1));
+    p.setBrush(Qt::NoBrush);
+    p.drawPath(path);
+    p.setPen(Theme::content);
+    p.setFont(Theme::font(14, QFont::Medium));
+    QFontMetrics fm(p.font());
+    p.drawText(QRect(4, height() - 40, width() - 8, 20), Qt::AlignLeft | Qt::AlignVCenter, fm.elidedText(m_name, Qt::ElideRight, width() - 8));
+    p.setPen(Theme::contentMuted);
+    p.setFont(Theme::font(11));
+    QFontMetrics fm2(p.font());
+    p.drawText(QRect(4, height() - 20, width() - 8, 16), Qt::AlignLeft | Qt::AlignVCenter, fm2.elidedText(m_meta, Qt::ElideRight, width() - 8));
+}
+
 namespace {
 class HScrollArea : public QScrollArea {
 public:
@@ -171,7 +202,7 @@ void FlowGrid::resizeEvent(QResizeEvent *) {
 int FlowGrid::layoutCells(int width, bool apply) const {
     if (m_cells.isEmpty()) return 0;
     const int cols = qMax(1, (width + m_spacing) / (m_cellW + m_spacing));
-    const int cw = (width - (cols - 1) * m_spacing) / cols;
+    const int cw = qMin((width - (cols - 1) * m_spacing) / cols, m_cellW + m_cellW / 6);
     int y = 0, rowH = 0;
     for (int i = 0; i < m_cells.size(); ++i) {
         const int c = i % cols;
