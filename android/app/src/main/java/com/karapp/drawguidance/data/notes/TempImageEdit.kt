@@ -273,7 +273,7 @@ class TempImageEditor(
         TempCanvases.init(appContext)
     }
 
-    /** [image] resmi için geçici basit resim tuvali oluşturur; kimliğini döner (olmazsa null). */
+    /** [image] resmi için geçici sanatsal çizim tuvali (v64 K1: piksel araçları sanatsal çizimde) oluşturur; kimliğini döner. */
     suspend fun start(sourceId: String, image: Stroke): String? = withContext(Dispatchers.Default) {
         val assetId = image.assetId ?: return@withContext null
         val bytes = runCatching { assetStore.bytes(assetId) }.getOrNull() ?: return@withContext null
@@ -287,7 +287,7 @@ class TempImageEditor(
         try {
             repository.createCanvas(
                 name = appContext.getString(R.string.v51_temp_image_name), width = w, height = h,
-                backgroundColorHex = "#FFFFFF", aiEnabled = false, kind = CanvasKind.ART, localId = tempId,
+                backgroundColorHex = "#FFFFFF", aiEnabled = false, kind = CanvasKind.SIMPLE_ART, localId = tempId,
             )
             val copied = assetStore.copyTo(assetId, tempId) ?: error("resim kopyalanamadı")
             val stroke = Stroke(

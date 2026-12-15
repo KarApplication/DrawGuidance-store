@@ -217,7 +217,8 @@ struct SimpleVectorRow: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
                 if vm.mode == .IMAGE_EDIT {
-                    ToolButton(icon: "camera.filters", label: L("v52_photo_open"), id: "simple_image_photo_edit") { vm.openPhotoEditor() }
+            // v64 K1 foto düzenleme kalktı: resim araçları ya da (vektörel çizimde) sanatsal çizimde düzenle
+                    ToolButton(icon: vm.v56(.RASTER_TOOLS) ? "camera.filters" : "paintbrush", label: L(vm.v56(.RASTER_TOOLS) ? "image_effects" : "v64_image_edit_artistic"), id: vm.v56(.RASTER_TOOLS) ? "simple_image_tools" : "simple_image_edit_artistic") { vm.openImageTools() }
                     ToolButton(icon: "crop", label: L("image_crop"), id: "simple_image_crop") { vm.startAction(.CROP, target: store.selection) }
                     ToolButton(icon: "scribble.variable", label: L("vectorize_direct_auto"), selected: vm.imageEdit.tracing, id: "simple_vectorize_auto") {
                         vm.imageEdit.vectorize(EdgeOptions(mode: .AUTO), lineWidth: 2.5, keepImage: true)

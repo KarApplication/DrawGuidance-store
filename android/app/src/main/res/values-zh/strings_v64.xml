@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v64_panel_move">移动</string>
+    <string name="v64_image_edit_artistic">在艺术绘图中编辑</string>
+    <string name="v64_image_edit_artistic_hint">图像将在艺术绘图中打开，可使用画笔、效果和修饰工具；保存后返回此处。</string>
+    <string name="v64_size_social_square">社交方形帖子</string>
+    <string name="v64_size_social_portrait">社交竖版帖子</string>
+    <string name="v64_size_story">快拍 / 短视频</string>
+    <string name="v64_size_letter">Letter (300 dpi)</string>
+    <string name="v64_size_a3">A3 (300 dpi)</string>
+    <string name="v64_size_a5">A5 (300 dpi)</string>
+    <string name="v64_size_legal">Legal (300 dpi)</string>
+    <string name="v64_size_tabloid">小报 (300 dpi)</string>
+    <string name="v64_size_web">网页 (1920 × 1080)</string>
+    <string name="v64_size_web_small">网页小 (1366 × 768)</string>
+    <string name="v64_size_phone">手机</string>
+    <string name="v64_size_tablet">平板</string>
+    <string name="v64_size_postcard">明信片</string>
+    <string name="v64_size_business_card">名片</string>
+    <string name="v64_size_poster">海报 (18 × 24 in)</string>
+    <string name="v64_size_youtube_thumbnail">YouTube 缩略图</string>
+    <string name="v64_size_youtube_banner">YouTube 横幅</string>
+    <string name="v64_size_facebook_cover">Facebook 封面</string>
+    <string name="v64_size_x_header">X (Twitter) 页眉</string>
+    <string name="v64_size_linkedin_banner">LinkedIn 横幅</string>
+    <string name="v64_size_app_icon">应用图标</string>
+    <string name="v64_size_portrait_orientation">纵向</string>
+    <string name="v64_size_landscape_orientation">横向</string>
+</resources>

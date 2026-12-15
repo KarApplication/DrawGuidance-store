@@ -189,7 +189,7 @@ enum TempImageEditor {
                             colorHex: "#000000", brushType: .IMAGE, sizePx: 1, opacity: 1, order: 0, assetId: copied)
         let now = CanvasStore.nowMs()
         let c = CanvasUi(localId: tempId, name: L("v51_temp_image_name"), width: w, height: h, backgroundColorHex: "#FFFFFF",
-                         aiEnabled: false, pages: [[stroke]], createdAt: now, updatedAt: now, kind: .ART)
+                         aiEnabled: false, pages: [[stroke]], createdAt: now, updatedAt: now, kind: .SIMPLE_ART) // v64 K1 sanatsal çizimde
         deps.canvases.save(c)
         return tempId
     }

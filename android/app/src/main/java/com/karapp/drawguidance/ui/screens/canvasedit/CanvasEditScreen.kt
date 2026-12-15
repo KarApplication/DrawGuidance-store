@@ -647,8 +647,6 @@ fun CanvasEditScreen(
                 EditEvent.PaintMiss -> context.getString(R.string.paint_miss)
                 EditEvent.TempImageApplied -> context.getString(R.string.v51_temp_image_saved)
                 EditEvent.TempShapeApplied -> context.getString(R.string.v52_temp_shape_saved)
-                EditEvent.PhotoSaved -> context.getString(R.string.v52_photo_saved)
-                EditEvent.PhotoFailed -> context.getString(R.string.v52_photo_failed)
             }
             // Yeni bildirim eskisini beklemeden onun yerine geçer
             snackbar.currentSnackbarData?.dismiss()
@@ -996,7 +994,8 @@ fun CanvasEditScreen(
                 rotateTool, scaleTool, viewModel::cropSelectedImage,
                 vectorizeMode.takeIf { vectorizeOpen }, { m -> vectorizeMode = m; vectorizeOpen = true },
                 filterOpen, { filterOpen = true }, bgRemoveOpen, { bgRemoveOpen = true }, effectsOpen, { effectsOpen = true },
-                viewModel::openPhotoEditor,
+                // v64 K1 vektörel çizimde piksel düzenleme yok: resim sanatsal çizimde düzenlenir
+                onArtistic = if (viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.RASTER_TOOLS)) null else viewModel::editSelectedImageInArtistic,
             ) + sceneTools
             EditMode.DIAGRAM_EDIT -> listOf(
                 ToolItem(Icons.Filled.Palette, themeText, { diagramThemeOpen = true }),
@@ -1322,7 +1321,6 @@ fun CanvasEditScreen(
         // v17: resim düzenleme araçları (Kırp, Vektörleştir, Kalem) üst menüde. v52 basit menüde Düzenle satırı yok:
         // Vektörleştir, Kırp ve Döndür mod çubuğunda
         EditMode.IMAGE_EDIT -> if (!simple || kind.isNotes) listOf(done) else listOf(
-            com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(stringResource(R.string.v52_photo_open), Icons.Filled.PhotoFilter, viewModel::openPhotoEditor),
             com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(vectorizeText, Icons.Filled.Polyline, { vectorizeMode = null; vectorizeOpen = true }),
             com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(cropText, Icons.Filled.Crop, viewModel::cropSelectedImage),
             com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(rotateText, Icons.AutoMirrored.Filled.RotateRight, { viewModel.chooseMode(EditMode.ROTATE) }),
@@ -1593,7 +1591,7 @@ fun CanvasEditScreen(
                 activeLayerId = activeLayer,
                 area = v56Area,
             )
-            if (animOn) com.karapp.drawguidance.ui.screens.canvasedit.components.AnimationBar(
+            if (animOn && viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.ANIMATION)) com.karapp.drawguidance.ui.screens.canvasedit.components.AnimationBar(
                 controller = viewModel.animation,
                 layers = layers,
                 activeLayer = activeLayer,
@@ -2480,6 +2478,7 @@ fun CanvasEditScreen(
                                     // v63 kaynaştır (karışım moduyla resim olarak) ve görüntüyü düzleştir
                                     onFuse = viewModel::fuseLayers,
                                     flattenIds = { viewModel.flattenLayerIds() },
+                                    canFuse = viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.RASTER_TOOLS),
                                 ) else null,
                             )
                         }
@@ -2941,7 +2940,6 @@ fun CanvasEditScreen(
                 onDismiss = viewModel::dismissImageEditChoice,
             )
         }
-        com.karapp.drawguidance.ui.screens.canvasedit.components.PhotoEditorHost(viewModel.photo)
 
         if (isFormulaPickerOpen) {
             com.karapp.drawguidance.ui.screens.canvasedit.components.FormulaPickerModal(
@@ -3366,18 +3364,20 @@ private fun imageEditTools(
     rotateTool: ToolItem, scaleTool: ToolItem, onCrop: () -> Unit,
     vectorizing: com.karapp.drawguidance.content.trace.EdgeMode?, onVectorize: (com.karapp.drawguidance.content.trace.EdgeMode) -> Unit,
     filterOpen: Boolean, onFilter: () -> Unit, bgRemoveOpen: Boolean, onBgRemove: () -> Unit, effectsOpen: Boolean, onEffects: () -> Unit,
-    onPhotoEdit: () -> Unit,
+    onArtistic: (() -> Unit)? = null,
 ): List<ToolItem> {
     val modes = listOf(
         Triple(com.karapp.drawguidance.content.trace.EdgeMode.AUTO, Icons.Filled.Polyline, R.string.vectorize_direct_auto),
         Triple(com.karapp.drawguidance.content.trace.EdgeMode.EDGES, Icons.Filled.CropFree, R.string.vectorize_direct_edges),
         Triple(com.karapp.drawguidance.content.trace.EdgeMode.CENTERLINE, Icons.Filled.Timeline, R.string.vectorize_direct_lines),
     )
-    // v52 Foto düzenle: bütün raster düzenlemeleri menülere ayrılmış tam ekran düzenleyicide
-    return listOf(ToolItem(Icons.Filled.PhotoFilter, stringResource(R.string.v52_photo_open), onPhotoEdit, tag = "image_photo_edit"), rotateTool, scaleTool, ToolItem(Icons.Filled.Crop, stringResource(R.string.image_crop), onCrop)) +
+    // v64 K1 foto düzenleme kalktı; vektörel çizimde piksel araçları yerine "Sanatsal çizimde düzenle"
+    val geometry = listOf(rotateTool, scaleTool, ToolItem(Icons.Filled.Crop, stringResource(R.string.image_crop), onCrop)) +
         modes.map { (m, icon, label) ->
             ToolItem(icon, stringResource(label), { onVectorize(m) }, selected = vectorizing == m, tag = "vectorize_${m.name.lowercase()}")
-        } + listOf(
+        }
+    if (onArtistic != null) return listOf(ToolItem(Icons.Filled.Brush, stringResource(R.string.v64_image_edit_artistic), onArtistic, tag = "image_edit_artistic")) + geometry
+    return geometry + listOf(
             // v27 Kalem aracı yalnız Çiz menüsünde; çizgi roman filtreleri
             ToolItem(Icons.Filled.FilterVintage, stringResource(R.string.image_filter), onFilter, selected = filterOpen),
             // v30 tüm tuval türlerinde: arka plan kaldırma ve genel efektler

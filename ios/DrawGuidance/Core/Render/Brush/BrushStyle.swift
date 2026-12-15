@@ -250,7 +250,9 @@ enum BrushCategory: String, CaseIterable {
 
     static func forKind(_ kind: CanvasKind) -> [BrushCategory] {
         switch kind {
-        case .SIMPLE_ART: return [.FINE_ART, .BROAD, .SOFT]
+        // v64 K1 sanatsal çizim ve çizgi roman bütün fırçalarla; gelişmiş çizim yalnız vektörel (raster fırça yok)
+        case .SIMPLE_ART, .COMIC: return allCases.filter { $0.kind == .ART }
+        case .ART: return allCases.filter { $0.kind == .ART && $0 != .PAINT && $0 != .HELPER }
         case .KIDS: return [.FINE_ART, .BROAD, .SHAPE]
         case .SIMPLE_NOTES: return [.NOTE_WRITING, .NOTE_MARKING, .NOTE_EFFECTS]
         default: return allCases.filter { $0.kind == kind.base }
@@ -270,7 +272,7 @@ enum BrushCategory: String, CaseIterable {
 
 /// Tuval türünün fırça seçicisindeki fırçalar.
 func pickerBrushTypes(_ kind: CanvasKind) -> [BrushType] {
-    if kind.simple { return BrushCategory.forKind(kind).flatMap(\.brushes) }
+    if kind.simple || kind == .COMIC { return BrushCategory.forKind(kind).flatMap(\.brushes) }
     return BrushCategory.forKind(kind.isNotes ? .NOTES : .ART).flatMap(\.brushes)
 }
 

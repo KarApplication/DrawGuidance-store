@@ -11,8 +11,10 @@ enum V56Flags {
              EXPORT_SVG_PSD_DXF, LAYER_HSL_BALANCE, LAYER_DUPLICATE_MERGE, QUICK_BRUSH_COLOR, EYEDROPPER_LOUPE,
              // 2E gelişmiş çizim araçları (yalnız Resim modu)
              ADV_SELECTION, ADV_TRANSFORM, ADV_ALIGN, ADV_PATHFINDER, ADV_APPEARANCE, ADV_NODES, ADV_REPEAT, ADV_EFFECTS,
-             // v59 K14d animasyon yardımcısı (vektörel ve sanatsal çizim)
-             ANIMATION
+             // v59 K14d animasyon yardımcısı (v64: yalnız sanatsal çizim)
+             ANIMATION,
+             // v64 K1 piksel (raster) araçları: raster fırçalar, sıvılaştır, kaynaştırma, resmi yerinde düzenleme
+             RASTER_TOOLS
     }
 
     private static let advanced: Set<Feature> = [
@@ -31,10 +33,11 @@ enum V56Flags {
     static func features(_ kind: CanvasKind) -> Set<Feature> {
         let base: Set<Feature>
         switch kind {
-        case .ART: base = drawing.union(advanced).union([.QUICK_BRUSH, .QUICK_BRUSH_COLOR, .ANIMATION])
+        // v64 K1 gelişmiş çizim yalnız vektörel: animasyon ve piksel araçları yok
+        case .ART: base = drawing.union(advanced).union([.QUICK_BRUSH, .QUICK_BRUSH_COLOR])
         // v59 K24 sanatsal çizimde de döndürme/bozma/çarpıtma ayarları, tekrar (desen), görünüm (gradyan) ve efektler
-        case .SIMPLE_ART: base = drawing.union([.QUICK_BRUSH, .QUICK_BRUSH_COLOR, .ADV_TRANSFORM, .ADV_REPEAT, .ADV_APPEARANCE, .ADV_EFFECTS, .ANIMATION])
-        case .COMIC: base = drawing
+        case .SIMPLE_ART: base = drawing.union([.QUICK_BRUSH, .QUICK_BRUSH_COLOR, .ADV_TRANSFORM, .ADV_REPEAT, .ADV_APPEARANCE, .ADV_EFFECTS, .ANIMATION, .RASTER_TOOLS])
+        case .COMIC: base = drawing.union([.RASTER_TOOLS])
         case .NOTES, .SIMPLE_NOTES: base = [.LIVE_FIX, .LIVE_APPROVAL, .CROSS_PAGE_PASTE, .EXPORT_SVG_PSD_DXF, .EYEDROPPER_LOUPE]
         case .KIDS: base = [.SYMMETRY, .EYEDROPPER_LOUPE] // 2D-5: çocukta da canlı renk dairesi
         }

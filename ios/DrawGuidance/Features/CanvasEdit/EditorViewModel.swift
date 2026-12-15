@@ -113,7 +113,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
     /// v52 not almada tablo ekleme ve düzenleme.
     private(set) var tables: TableController!
     /// v52 foto düzenleme modu.
-    private(set) var photo: PhotoEditController!
+    /// v64 K1 sanatsal çizimde resim araçları penceresi (filtre, efekt, arka plan kaldırma).
+    @Published var imageToolsOpen = false
     /// v52 not almada ve çizgi romanda resim düzenlemenin nerede yapılacağı sorulur (resim elemanının kimliği).
     @Published var imageEditChoice: String?
     private(set) var pen: PenController!
@@ -225,13 +226,6 @@ final class EditorViewModel: ObservableObject, EditorHost {
         v45 = V45NotesComicController(store, self, pages)
         formulas = FormulaController(store, self) { [unowned self] in brush }
         tables = TableController(store, self)
-        photo = PhotoEditController(store, self, assets: deps.assets)
-        // v52 foto düzenleme açıkken yayına ara verilir, kapanınca sürer
-        photo.$openId.map { $0 != nil }.removeDuplicates().dropFirst().sink { [weak self] open in
-            guard let self else { return }
-            if open { ShareManager.shared.pauseLive(canvasLocalId, owner: liveOwner + ":photo") }
-            else { ShareManager.shared.resumeLive(canvasLocalId, owner: liveOwner + ":photo"); if let c = store.canvas { ShareManager.shared.publishLive(c) } }
-        }.store(in: &bag)
         pen = PenController(store, self) { [unowned self] in shapes.newShapeStyle() }
         scene = ObjectSceneController(store)
         layers = LayerController(store)
@@ -318,7 +312,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
         store.indexNow()
         loaded = true
         // v51 notta: geçici tuvalde düzenlenen resimler nota aktarılır, açık kalmamış geçici tuvaller silinir
-        if (c.kind.isNotes || c.kind == .COMIC) && tempSession == nil {
+        // v64 K1 vektörel çizimde de (resimler sanatsal çizimde düzenlenir)
+        if (c.kind.isNotes || c.kind == .COMIC || c.kind == .ART) && tempSession == nil {
             TempCanvases.results.sink { [weak self] r in
                 guard let self, r.sourceId == canvasLocalId else { return }
                 applyTempResult(r)
@@ -342,14 +337,21 @@ final class EditorViewModel: ObservableObject, EditorHost {
         imageEditChoice = nil
         guard let image = store.canvas?.strokes.first(where: { $0.id == id && $0.brushType == .IMAGE }) else { return }
         switch choice {
-        case .ADVANCED: startTempImage(image)
-        case .PHOTO: photo.open(image.id)
+        case .ARTISTIC: startTempImage(image)
         case .HERE: store.select([image.id]); startAction(.IMAGE_EDIT, target: [image.id])
         }
     }
 
-    /// v52 gelişmiş/basit çizimde Resmi düzenle satırındaki Foto düzenle.
-    func openPhotoEditor() { photo.open() }
+    /// v64 K1 vektörel çizimde resim piksel olarak düzenlenmez: seçili resim geçici sanatsal çizim tuvalinde açılır.
+    func editSelectedImageInArtistic() {
+        guard let image = store.canvas?.strokes.first(where: { store.selection.contains($0.id) && $0.brushType == .IMAGE }) else { return }
+        startTempImage(image)
+    }
+
+    /// v64 K1 resim araçları (sanatsal çizimde ve çizgi romanda) ya da vektörel çizimde sanatsal çizime geçiş.
+    func openImageTools() {
+        if v56(.RASTER_TOOLS) { imageToolsOpen = true } else { editSelectedImageInArtistic() }
+    }
 
     private func startTempImage(_ image: Stroke) {
         guard tempSession == nil else { return }
@@ -799,7 +801,7 @@ final class EditorViewModel: ObservableObject, EditorHost {
 
     /// v56 Sıvılaştır: seçili resim (yoksa seçim ya da etkin katman resme çevrilerek) ağla deforme edilir.
     func startLiquify() {
-        guard v56(.REFLECTION_LIQUIFY), !liquify.isOpen, let c = store.canvas else { return }
+        guard v56(.REFLECTION_LIQUIFY), v56(.RASTER_TOOLS), !liquify.isOpen, let c = store.canvas else { return }
         transform.cancel()
         let active = store.activeLayer
         var ids = store.selection

@@ -66,7 +66,7 @@ struct CanvasEditScreen: View {
                     // v56 aşama 8 simetri çubuğu (Çiz modlarında)
                     V56SymmetryOverlay(vm: vm, store: vm.store)
                     // v59 K14d animasyon çubuğu (tuvalin üstünde)
-                    if vm.animation.enabled {
+                    if vm.animation.enabled && vm.v56(.ANIMATION) {
                         V59AnimationBar(vm: vm, anim: vm.animation, store: vm.store)
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                             .padding(.top, 8)
@@ -196,7 +196,7 @@ struct CanvasEditScreen: View {
         .modifier(TempImageEditCloser(vm: vm))
         .modifier(V56K9Sheets(vm: vm))
         .modifier(TableSheetsHost(ctl: vm.tables, store: vm.store, viewport: vm.viewport))
-        .modifier(PhotoEditorHost(vm: vm, photo: vm.photo))
+        .modifier(ImageEditHost(vm: vm, images: vm.images))
         .sheet(isPresented: $brushPickerOpen) { brushPicker }
         .modifier(AddWindowsHost(vm: vm, addUi: addUi))
         .modifier(RulerSheetsHost(vm: vm, ruler: vm.ruler))
@@ -413,18 +413,16 @@ struct CanvasEditHost: View {
     }
 }
 
-/// v52 resim düzenlemenin yeri (not alma, çizgi roman) ve tam ekran foto düzenleme.
-struct PhotoEditorHost: ViewModifier {
+/// v52 resim düzenlemenin yeri (not alma, çizgi roman); v64 K1 foto düzenleme yerine resim araçları penceresi.
+struct ImageEditHost: ViewModifier {
     @ObservedObject var vm: EditorViewModel
-    @ObservedObject var photo: PhotoEditController
+    @ObservedObject var images: ImageController
 
     func body(content: Content) -> some View {
         content
             .sheet(isPresented: Binding(get: { vm.imageEditChoice != nil }, set: { if !$0 { vm.imageEditChoice = nil } })) {
                 ImageEditChoiceView(comic: vm.store.canvas?.kind == .COMIC) { vm.chooseImageEdit($0) }
             }
-            .fullScreenCover(isPresented: Binding(get: { photo.openId != nil }, set: { if !$0 { photo.close() } })) {
-                PhotoEditorView(photo: photo, kind: vm.store.canvas?.kind)
-            }
+            .sheet(isPresented: $vm.imageToolsOpen) { V64ImageToolsSheet(vm: vm, images: images) }
     }
 }

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v64_panel_move">Жылжыту</string>
+    <string name="v64_image_edit_artistic">Көркем сурет салуда өңдеу</string>
+    <string name="v64_image_edit_artistic_hint">Сурет қылқаламдар, эффектілер және ретушь құралдарымен көркем сурет салуда ашылады; сақтағанда осында оралады.</string>
+    <string name="v64_size_social_square">Әлеуметтік желі шаршы</string>
+    <string name="v64_size_social_portrait">Әлеуметтік желі тік</string>
+    <string name="v64_size_story">Сторис / Reels</string>
+    <string name="v64_size_letter">Letter (300 dpi)</string>
+    <string name="v64_size_a3">A3 (300 dpi)</string>
+    <string name="v64_size_a5">A5 (300 dpi)</string>
+    <string name="v64_size_legal">Legal (300 dpi)</string>
+    <string name="v64_size_tabloid">Tabloid (300 dpi)</string>
+    <string name="v64_size_web">Веб (1920 × 1080)</string>
+    <string name="v64_size_web_small">Веб кіші (1366 × 768)</string>
+    <string name="v64_size_phone">Телефон</string>
+    <string name="v64_size_tablet">Планшет</string>
+    <string name="v64_size_postcard">Ашықхат</string>
+    <string name="v64_size_business_card">Визит карточкасы</string>
+    <string name="v64_size_poster">Плакат (18 × 24 in)</string>
+    <string name="v64_size_youtube_thumbnail">YouTube нобайы</string>
+    <string name="v64_size_youtube_banner">YouTube баннері</string>
+    <string name="v64_size_facebook_cover">Facebook мұқабасы</string>
+    <string name="v64_size_x_header">X (Twitter) тақырыбы</string>
+    <string name="v64_size_linkedin_banner">LinkedIn баннері</string>
+    <string name="v64_size_app_icon">Қолданба белгішесі</string>
+    <string name="v64_size_portrait_orientation">Тік</string>
+    <string name="v64_size_landscape_orientation">Көлденең</string>
+</resources>

@@ -12,6 +12,9 @@ struct V59AnimationBar: View {
     @State private var gif = true
     @State private var side = 1080
     @State private var name = ""
+    // v64 K1 çubuk tutamaktan sürüklenerek taşınır
+    @State private var offset: CGSize = .zero
+    @GestureState private var dragging: CGSize = .zero
 
     var body: some View {
         let layers = store.canvas?.layers ?? [Layer.Default]
@@ -20,6 +23,11 @@ struct V59AnimationBar: View {
         let current = anim.playFrame ?? AnimationAssist.frameOf(layers, store.activeLayer, s)
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
+                Image(systemName: "line.3.horizontal")
+                    .foregroundStyle(.secondary).frame(width: 24, height: 28).contentShape(Rectangle())
+                    .gesture(DragGesture().updating($dragging) { v, s, _ in s = v.translation }
+                        .onEnded { v in offset.width += v.translation.width; offset.height += v.translation.height })
+                    .accessibilityLabel(L("v64_panel_move")).accessibilityIdentifier("v59_anim_move")
                 Button { anim.togglePlay() } label: { Image(systemName: anim.playFrame != nil ? "pause.fill" : "play.fill") }
                     .disabled(frames.count < 2)
                     .accessibilityLabel(L(anim.playFrame != nil ? "v59_anim_pause" : "v59_anim_play"))
@@ -63,6 +71,7 @@ struct V59AnimationBar: View {
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
         .shadow(radius: 4)
         .padding(.horizontal, 8)
+        .offset(x: offset.width + dragging.width, y: offset.height + dragging.height)
         .accessibilityIdentifier("v59_anim_bar")
         .onAppear { if name.isEmpty { name = ImageExporter.defaultFileName(store.canvas?.name ?? "") } }
     }

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v64_panel_move">移動</string>
+    <string name="v64_image_edit_artistic">アート描画で編集</string>
+    <string name="v64_image_edit_artistic_hint">画像はブラシ、エフェクト、レタッチツールのあるアート描画で開き、保存するとここに戻ります。</string>
+    <string name="v64_size_social_square">SNS 正方形投稿</string>
+    <string name="v64_size_social_portrait">SNS 縦長投稿</string>
+    <string name="v64_size_story">ストーリーズ / リール</string>
+    <string name="v64_size_letter">レター (300 dpi)</string>
+    <string name="v64_size_a3">A3 (300 dpi)</string>
+    <string name="v64_size_a5">A5 (300 dpi)</string>
+    <string name="v64_size_legal">リーガル (300 dpi)</string>
+    <string name="v64_size_tabloid">タブロイド (300 dpi)</string>
+    <string name="v64_size_web">Web (1920 × 1080)</string>
+    <string name="v64_size_web_small">Web 小 (1366 × 768)</string>
+    <string name="v64_size_phone">スマートフォン</string>
+    <string name="v64_size_tablet">タブレット</string>
+    <string name="v64_size_postcard">ポストカード</string>
+    <string name="v64_size_business_card">名刺</string>
+    <string name="v64_size_poster">ポスター (18 × 24 in)</string>
+    <string name="v64_size_youtube_thumbnail">YouTube サムネイル</string>
+    <string name="v64_size_youtube_banner">YouTube バナー</string>
+    <string name="v64_size_facebook_cover">Facebook カバー</string>
+    <string name="v64_size_x_header">X (Twitter) ヘッダー</string>
+    <string name="v64_size_linkedin_banner">LinkedIn バナー</string>
+    <string name="v64_size_app_icon">アプリアイコン</string>
+    <string name="v64_size_portrait_orientation">縦</string>
+    <string name="v64_size_landscape_orientation">横</string>
+</resources>

@@ -6,7 +6,7 @@ import com.karapp.drawguidance.data.model.CanvasKind
 import kotlin.math.roundToInt
 
 /** v40 özel boyut birimi: piksel, inç ya da santimetre (inç ve santimetre DPI ile piksele çevrilir). */
-enum class SizeUnit(val symbol: String) { PX("px"), IN("in"), CM("cm") }
+enum class SizeUnit(val symbol: String) { PX("px"), IN("in"), CM("cm"), MM("mm") }
 
 /** v40 tuval türüne uygun hazır boyut ([width] × [height] piksel). */
 data class SizePreset(val key: String, @StringRes val label: Int, val width: Int, val height: Int)
@@ -44,9 +44,35 @@ object CanvasSizing {
     private val mangaB5 = SizePreset("manga_b5", R.string.v40_size_manga_b5, 2150, 3035)
     private val webtoon = SizePreset("webtoon", R.string.v40_size_webtoon, 800, 1280)
 
+    // v64 K1 vektörel çizimin hazır boyutları (baskı boyutları 300 dpi; hepsi dikey yönüyle, Yatay seçilince döner)
+    private val socialSquare = SizePreset("square", R.string.v64_size_social_square, 1080, 1080)
+    private val socialPortrait = SizePreset("social_portrait", R.string.v64_size_social_portrait, 1080, 1350)
+    private val story = SizePreset("story", R.string.v64_size_story, 1080, 1920)
+    private val letter300 = SizePreset("letter_300", R.string.v64_size_letter, 2550, 3300)
+    private val a3 = SizePreset("a3_300", R.string.v64_size_a3, 3508, 4961)
+    private val a5Print = SizePreset("a5_300", R.string.v64_size_a5, 1748, 2480)
+    private val legal = SizePreset("legal_300", R.string.v64_size_legal, 2550, 4200)
+    private val tabloid = SizePreset("tabloid_300", R.string.v64_size_tabloid, 3300, 5100)
+    private val web = SizePreset("web", R.string.v64_size_web, 1920, 1080)
+    private val webSmall = SizePreset("web_small", R.string.v64_size_web_small, 1366, 768)
+    private val phone = SizePreset("phone", R.string.v64_size_phone, 1170, 2532)
+    private val tablet = SizePreset("tablet", R.string.v64_size_tablet, 1668, 2388)
+    private val postcard = SizePreset("postcard", R.string.v64_size_postcard, 1200, 1800)
+    private val businessCard = SizePreset("business_card", R.string.v64_size_business_card, 1050, 600)
+    private val poster = SizePreset("poster_300", R.string.v64_size_poster, 5400, 7200)
+    private val ytThumb = SizePreset("youtube_thumbnail", R.string.v64_size_youtube_thumbnail, 1280, 720)
+    private val ytBanner = SizePreset("youtube_banner", R.string.v64_size_youtube_banner, 2560, 1440)
+    private val fbCover = SizePreset("facebook_cover", R.string.v64_size_facebook_cover, 1640, 624)
+    private val xHeader = SizePreset("x_header", R.string.v64_size_x_header, 1500, 500)
+    private val linkedinBanner = SizePreset("linkedin_banner", R.string.v64_size_linkedin_banner, 1584, 396)
+    private val appIcon = SizePreset("app_icon", R.string.v64_size_app_icon, 1024, 1024)
+
     /** Türün hazır boyutları; ilki türün öntanımlı boyutudur ([CanvasKind.defaultSize] ile aynı). */
     fun presets(kind: CanvasKind): List<SizePreset> = when (kind) {
-        CanvasKind.ART -> listOf(square, portrait, landscape, wallpaper, a4Print)
+        CanvasKind.ART -> listOf(
+            socialSquare, socialPortrait, story, a4Print, letter300, a3, a5Print, legal, tabloid, web, webSmall, phone, wallpaper,
+            tablet, postcard, businessCard, poster, ytThumb, ytBanner, fbCover, xHeader, linkedinBanner, appIcon,
+        )
         CanvasKind.NOTES -> listOf(a4, a5, letter, a4Landscape)
         CanvasKind.COMIC -> listOf(comicPage, usComic, mangaB5, webtoon)
         CanvasKind.SIMPLE_ART -> listOf(square, portrait, landscape)
@@ -56,13 +82,24 @@ object CanvasSizing {
 
     /** [width] × [height] türün hazır boyutlarından biriyse onun anahtarı, değilse [CUSTOM]. */
     fun match(kind: CanvasKind, width: Int, height: Int): String =
-        presets(kind).firstOrNull { it.width == width && it.height == height }?.key ?: CUSTOM
+        presets(kind).firstOrNull { it.width == width && it.height == height }?.key
+            // v64 K1 vektörel çizimde döndürülmüş (yatay) hazır boyut da tanınır
+            ?: presets(kind).firstOrNull { kind == CanvasKind.ART && it.width == height && it.height == width }?.key ?: CUSTOM
+
+    /** v64 K1 türün özel boyut birimleri (vektörel çizimde px, mm, inç; ötekilerde px, inç, cm). */
+    fun units(kind: CanvasKind): List<SizeUnit> =
+        if (kind == CanvasKind.ART) listOf(SizeUnit.PX, SizeUnit.MM, SizeUnit.IN) else listOf(SizeUnit.PX, SizeUnit.IN, SizeUnit.CM)
+
+    /** v64 K1 yön: [landscape] ise uzun kenar yatayda (kare değişmez). */
+    fun oriented(width: Int, height: Int, landscape: Boolean): Pair<Int, Int> =
+        if (landscape == (width >= height)) width to height else height to width
 
     /** Birimdeki değeri piksele çevirir (inç: × dpi, cm: ÷ 2,54 × dpi). */
     fun toPx(value: Double, unit: SizeUnit, dpi: Int): Int = when (unit) {
         SizeUnit.PX -> value.roundToInt()
         SizeUnit.IN -> (value * dpi).roundToInt()
         SizeUnit.CM -> (value / 2.54 * dpi).roundToInt()
+        SizeUnit.MM -> (value / 25.4 * dpi).roundToInt()
     }
 
     /** Pikseli birime çevirir. */
@@ -70,6 +107,7 @@ object CanvasSizing {
         SizeUnit.PX -> px.toDouble()
         SizeUnit.IN -> px.toDouble() / dpi
         SizeUnit.CM -> px.toDouble() / dpi * 2.54
+        SizeUnit.MM -> px.toDouble() / dpi * 25.4
     }
 
     /** Alanda gösterilecek değer: px tam sayı, in/cm en çok iki ondalık (sondaki sıfırlar atılır). */

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v64_panel_move">تحريك</string>
+    <string name="v64_image_edit_artistic">تحرير في الرسم الفني</string>
+    <string name="v64_image_edit_artistic_hint">تُفتح الصورة في الرسم الفني مع الفرش والتأثيرات وأدوات التنقيح، وعند الحفظ تعود إلى هنا.</string>
+    <string name="v64_size_social_square">منشور مربع</string>
+    <string name="v64_size_social_portrait">منشور عمودي</string>
+    <string name="v64_size_story">قصة / ريلز</string>
+    <string name="v64_size_letter">Letter (300 dpi)</string>
+    <string name="v64_size_a3">A3 (300 dpi)</string>
+    <string name="v64_size_a5">A5 (300 dpi)</string>
+    <string name="v64_size_legal">Legal (300 dpi)</string>
+    <string name="v64_size_tabloid">Tabloid (300 dpi)</string>
+    <string name="v64_size_web">ويب (1920 × 1080)</string>
+    <string name="v64_size_web_small">ويب صغير (1366 × 768)</string>
+    <string name="v64_size_phone">هاتف</string>
+    <string name="v64_size_tablet">جهاز لوحي</string>
+    <string name="v64_size_postcard">بطاقة بريدية</string>
+    <string name="v64_size_business_card">بطاقة عمل</string>
+    <string name="v64_size_poster">ملصق (18 × 24 in)</string>
+    <string name="v64_size_youtube_thumbnail">صورة مصغرة لـ YouTube</string>
+    <string name="v64_size_youtube_banner">لافتة YouTube</string>
+    <string name="v64_size_facebook_cover">غلاف Facebook</string>
+    <string name="v64_size_x_header">رأس X (تويتر)</string>
+    <string name="v64_size_linkedin_banner">لافتة LinkedIn</string>
+    <string name="v64_size_app_icon">أيقونة تطبيق</string>
+    <string name="v64_size_portrait_orientation">عمودي</string>
+    <string name="v64_size_landscape_orientation">أفقي</string>
+</resources>

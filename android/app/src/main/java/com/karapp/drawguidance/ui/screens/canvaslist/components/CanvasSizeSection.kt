@@ -57,8 +57,14 @@ fun CanvasSizeSection(
     }
     val dpi = dpiText.toIntOrNull()?.coerceIn(CanvasSizing.MIN_DPI, CanvasSizing.MAX_DPI) ?: CanvasSizing.DEFAULT_DPI
     val preset = presets.firstOrNull { it.key == key }
-    val width = preset?.width ?: CanvasSizing.parse(wText)?.let { CanvasSizing.toPx(it, unit, dpi) } ?: 0
-    val height = preset?.height ?: CanvasSizing.parse(hText)?.let { CanvasSizing.toPx(it, unit, dpi) } ?: 0
+    // v64 K1 vektörel çizimde yön seçimi (dikey / yatay): hazır boyut döner, özel boyutta kenarlar yer değiştirir
+    val orientable = kind == CanvasKind.ART
+    var landscape by rememberSaveable { mutableStateOf(orientable && initialWidth > initialHeight) }
+    val rawW = preset?.width ?: CanvasSizing.parse(wText)?.let { CanvasSizing.toPx(it, unit, dpi) } ?: 0
+    val rawH = preset?.height ?: CanvasSizing.parse(hText)?.let { CanvasSizing.toPx(it, unit, dpi) } ?: 0
+    val (width, height) = if (orientable && preset != null) CanvasSizing.oriented(rawW, rawH, landscape) else rawW to rawH
+    val units = CanvasSizing.units(kind)
+    if (unit !in units) unit = SizeUnit.PX
     val maxPixels = remember { CanvasSizing.maxPixels() }
     val issue = CanvasSizing.validate(width, height, maxPixels)
     LaunchedEffect(width, height, issue) { onSize(width, height, issue) }
@@ -88,15 +94,33 @@ fun CanvasSizeSection(
                 modifier = Modifier.testTag("size_preset_custom"),
             )
         }
+        if (orientable) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("size_orientation")) {
+            NeuChip(
+                text = stringResource(R.string.v64_size_portrait_orientation), selected = !landscape,
+                onClick = {
+                    if (landscape && preset == null) { val t = wText; wText = hText; hText = t }
+                    landscape = false
+                },
+                modifier = Modifier.testTag("size_orientation_portrait"),
+            )
+            NeuChip(
+                text = stringResource(R.string.v64_size_landscape_orientation), selected = landscape,
+                onClick = {
+                    if (!landscape && preset == null) { val t = wText; wText = hText; hText = t }
+                    landscape = true
+                },
+                modifier = Modifier.testTag("size_orientation_landscape"),
+            )
+        }
         if (preset != null) {
             Text(
-                stringResource(R.string.v40_size_result, preset.width, preset.height),
+                stringResource(R.string.v40_size_result, width, height),
                 style = MaterialTheme.typography.labelMedium, color = colors.contentMuted, modifier = Modifier.testTag("size_result"),
             )
         } else {
             // Birim: değiştirilince yazılı değerler yeni birime çevrilir
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("size_units")) {
-                SizeUnit.entries.forEach { u ->
+                units.forEach { u ->
                     NeuChip(
                         text = u.symbol, selected = unit == u,
                         onClick = {

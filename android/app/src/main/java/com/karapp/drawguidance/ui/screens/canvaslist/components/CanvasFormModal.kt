@@ -200,7 +200,9 @@ fun CanvasFormModal(
                 onSize = { w, h, issue -> width = w; height = h; sizeIssue = issue },
             )
 
-            if (!fromTemplate) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // v64 K1 yeni vektörel çizim tuvalinde yalnız ad, hazır boyut, özel boyut, yön ve birim
+            val vectorNew = kind == CanvasKind.ART && !isEditMode
+            if (!fromTemplate && !vectorNew) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 NeuSectionTitle(stringResource(R.string.canvas_background_color_label))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     CanvasBackgroundSwatches.forEach { hex ->
@@ -221,7 +223,7 @@ fun CanvasFormModal(
             }
 
             // v23 arka plan deseni ve resmi (renk üstünde); v33 çocuk tuvalinde sade form (yalnız renk)
-            if (kind != CanvasKind.KIDS && !fromTemplate) com.karapp.drawguidance.ui.components.BackgroundPicker(
+            if (kind != CanvasKind.KIDS && !fromTemplate && !vectorNew) com.karapp.drawguidance.ui.components.BackgroundPicker(
                 usage = if (kind.isNotes) com.karapp.drawguidance.content.paper.PaperUsage.NOTE else com.karapp.drawguidance.content.paper.PaperUsage.ART,
                 paperHex = backgroundColorHex,
                 spec = background,
@@ -266,7 +268,7 @@ fun CanvasFormModal(
                 }
             }
 
-            SwitchRow(
+            if (!vectorNew) SwitchRow(
                 label = stringResource(R.string.ai_switch_label),
                 supportingText = stringResource(R.string.ai_switch_hint),
                 checked = aiEnabled,

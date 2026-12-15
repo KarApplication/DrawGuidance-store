@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v64_panel_move">Переместить</string>
+    <string name="v64_image_edit_artistic">Изменить в художественном рисовании</string>
+    <string name="v64_image_edit_artistic_hint">Изображение откроется в художественном рисовании с кистями, эффектами и ретушью; после сохранения вернётся сюда.</string>
+    <string name="v64_size_social_square">Квадратный пост</string>
+    <string name="v64_size_social_portrait">Вертикальный пост</string>
+    <string name="v64_size_story">Сторис / Reels</string>
+    <string name="v64_size_letter">Letter (300 dpi)</string>
+    <string name="v64_size_a3">A3 (300 dpi)</string>
+    <string name="v64_size_a5">A5 (300 dpi)</string>
+    <string name="v64_size_legal">Legal (300 dpi)</string>
+    <string name="v64_size_tabloid">Tabloid (300 dpi)</string>
+    <string name="v64_size_web">Веб (1920 × 1080)</string>
+    <string name="v64_size_web_small">Веб малый (1366 × 768)</string>
+    <string name="v64_size_phone">Телефон</string>
+    <string name="v64_size_tablet">Планшет</string>
+    <string name="v64_size_postcard">Открытка</string>
+    <string name="v64_size_business_card">Визитка</string>
+    <string name="v64_size_poster">Постер (18 × 24 in)</string>
+    <string name="v64_size_youtube_thumbnail">Обложка YouTube</string>
+    <string name="v64_size_youtube_banner">Баннер YouTube</string>
+    <string name="v64_size_facebook_cover">Обложка Facebook</string>
+    <string name="v64_size_x_header">Шапка X (Twitter)</string>
+    <string name="v64_size_linkedin_banner">Баннер LinkedIn</string>
+    <string name="v64_size_app_icon">Значок приложения</string>
+    <string name="v64_size_portrait_orientation">Книжная</string>
+    <string name="v64_size_landscape_orientation">Альбомная</string>
+</resources>

@@ -64,7 +64,7 @@ final class V59K14dTests: XCTestCase {
         n = n.normalized()
         XCTAssertEqual(n.fps, 30); XCTAssertEqual(n.onionFrames, 5); XCTAssertEqual(n.onionOpacity, 0.05, accuracy: 1e-6)
         XCTAssertTrue(V56Flags.enabled(.ANIMATION, .SIMPLE_ART))
-        XCTAssertTrue(V56Flags.enabled(.ANIMATION, .ART))
+        XCTAssertFalse(V56Flags.enabled(.ANIMATION, .ART)) // v64 K1 yalnız sanatsal çizimde
         XCTAssertFalse(V56Flags.enabled(.ANIMATION, .KIDS))
     }
 }

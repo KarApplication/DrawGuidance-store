@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v64_panel_move">Move</string>
+    <string name="v64_image_edit_artistic">Edit in artistic drawing</string>
+    <string name="v64_image_edit_artistic_hint">The image opens in artistic drawing with brushes, effects and retouch tools; saving brings it back here.</string>
+    <string name="v64_size_social_square">Social square post</string>
+    <string name="v64_size_social_portrait">Social portrait post</string>
+    <string name="v64_size_story">Story / Reels</string>
+    <string name="v64_size_letter">Letter (300 dpi)</string>
+    <string name="v64_size_a3">A3 (300 dpi)</string>
+    <string name="v64_size_a5">A5 (300 dpi)</string>
+    <string name="v64_size_legal">Legal (300 dpi)</string>
+    <string name="v64_size_tabloid">Tabloid (300 dpi)</string>
+    <string name="v64_size_web">Web (1920 × 1080)</string>
+    <string name="v64_size_web_small">Web small (1366 × 768)</string>
+    <string name="v64_size_phone">Phone</string>
+    <string name="v64_size_tablet">Tablet</string>
+    <string name="v64_size_postcard">Postcard</string>
+    <string name="v64_size_business_card">Business card</string>
+    <string name="v64_size_poster">Poster (18 × 24 in)</string>
+    <string name="v64_size_youtube_thumbnail">YouTube thumbnail</string>
+    <string name="v64_size_youtube_banner">YouTube banner</string>
+    <string name="v64_size_facebook_cover">Facebook cover</string>
+    <string name="v64_size_x_header">X (Twitter) header</string>
+    <string name="v64_size_linkedin_banner">LinkedIn banner</string>
+    <string name="v64_size_app_icon">App icon</string>
+    <string name="v64_size_portrait_orientation">Portrait</string>
+    <string name="v64_size_landscape_orientation">Landscape</string>
+</resources>

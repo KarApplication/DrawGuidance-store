@@ -160,12 +160,6 @@ private fun androidx.compose.foundation.layout.BoxScope.LiveBroadcastBridge(canv
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    // v52 foto düzenleme açıkken (tam ekran ayrı düzenleyici) yayına ara verilir, kapanınca sürer
-    val photoOpen by vm.photo.open.collectAsState()
-    androidx.compose.runtime.LaunchedEffect(photoOpen != null) {
-        if (photoOpen != null) share.pauseLive(canvasLocalId, "$owner:photo")
-        else { share.resumeLive(canvasLocalId, "$owner:photo"); vm.canvas.value?.let(share::publishLive) }
-    }
     // v59 K23 ortak yayın: izleyenin değişiklikleri açık belgeye birleştirilir (geri al yalnız kendi değişikliğini geri alır)
     androidx.compose.runtime.LaunchedEffect(canvasLocalId, live.peerKey) {
         share.collabEdits.collect { e ->

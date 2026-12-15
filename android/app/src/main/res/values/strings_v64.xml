@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v64_panel_move">Taşı</string>
+    <string name="v64_image_edit_artistic">Sanatsal çizimde düzenle</string>
+    <string name="v64_image_edit_artistic_hint">Resim, fırçalar, efektler ve rötuş araçlarıyla sanatsal çizimde açılır; kaydedince buraya döner.</string>
+    <string name="v64_size_social_square">Sosyal medya kare</string>
+    <string name="v64_size_social_portrait">Sosyal medya dikey</string>
+    <string name="v64_size_story">Hikâye / Reels</string>
+    <string name="v64_size_letter">Letter (300 dpi)</string>
+    <string name="v64_size_a3">A3 (300 dpi)</string>
+    <string name="v64_size_a5">A5 (300 dpi)</string>
+    <string name="v64_size_legal">Legal (300 dpi)</string>
+    <string name="v64_size_tabloid">Tabloid (300 dpi)</string>
+    <string name="v64_size_web">Web (1920 × 1080)</string>
+    <string name="v64_size_web_small">Web küçük (1366 × 768)</string>
+    <string name="v64_size_phone">Telefon</string>
+    <string name="v64_size_tablet">Tablet</string>
+    <string name="v64_size_postcard">Kartpostal</string>
+    <string name="v64_size_business_card">Kartvizit</string>
+    <string name="v64_size_poster">Afiş (18 × 24 in)</string>
+    <string name="v64_size_youtube_thumbnail">YouTube küçük resmi</string>
+    <string name="v64_size_youtube_banner">YouTube kanal başlığı</string>
+    <string name="v64_size_facebook_cover">Facebook kapak</string>
+    <string name="v64_size_x_header">X (Twitter) başlığı</string>
+    <string name="v64_size_linkedin_banner">LinkedIn başlığı</string>
+    <string name="v64_size_app_icon">Uygulama simgesi</string>
+    <string name="v64_size_portrait_orientation">Dikey</string>
+    <string name="v64_size_landscape_orientation">Yatay</string>
+</resources>

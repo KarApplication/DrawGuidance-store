@@ -18,7 +18,10 @@ struct V56SelectionEditItems: View {
         }
         if vm.v56(.REFLECTION_LIQUIFY) {
             ChromeButton(icon: "arrow.up.and.down.righttriangle.up.righttriangle.down", label: L("v56_reflection"), enabled: hasSelection, id: "v56_reflection") { vm.reflectSelection() }
-            ChromeButton(icon: "water.waves", label: L("v56_liquify"), id: "v56_liquify") { vm.startLiquify() }
+            // v64 K1 sıvılaştır piksel aracıdır: yalnız sanatsal çizimde ve çizgi romanda
+            if vm.v56(.RASTER_TOOLS) {
+                ChromeButton(icon: "water.waves", label: L("v56_liquify"), id: "v56_liquify") { vm.startLiquify() }
+            }
         }
         if vm.v56(.COLOR_ADJUST) {
             ChromeButton(icon: "paintpalette", label: L("v56_color_adjust"), enabled: hasSelection, id: "v56_color_adjust_open") { vm.colorAdjustOpen = true }

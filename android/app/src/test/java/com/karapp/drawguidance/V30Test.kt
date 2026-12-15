@@ -299,14 +299,15 @@ class V30ImageToolsTest : V30EditorBase() {
         compose.runOnIdle { noteVm.editSelectedImage() }
         // v52 düzenleme yeri sorulur: gelişmiş çizim
         waitFor { noteVm.imageEditChoice.value != null }
-        compose.runOnIdle { noteVm.chooseImageEdit(com.karapp.drawguidance.ui.screens.canvasedit.ImageEditChoice.ADVANCED) }
+        compose.runOnIdle { noteVm.chooseImageEdit(com.karapp.drawguidance.ui.screens.canvasedit.ImageEditChoice.ARTISTIC) }
         // Geçici tuval açılır: basit resim, otomatik kayıt kapalı, tuval listesinde görünmez
         waitFor { com.karapp.drawguidance.data.notes.TempCanvases.allSessions().size == 1 }
         val temp = com.karapp.drawguidance.data.notes.TempCanvases.allSessions().single()
         assertEquals(note, temp.sourceId)
         waitFor { com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel.lastCreated?.get()?.canvas?.value?.localId == temp.tempId }
         val tempVm = com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel.lastCreated!!.get()!!
-        assertEquals(com.karapp.drawguidance.data.model.CanvasKind.ART, tempVm.canvas.value!!.kind)
+        // v64 K1 resim sanatsal çizimde düzenlenir
+        assertEquals(com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_ART, tempVm.canvas.value!!.kind)
         assertEquals(false, tempVm.autosave.value)
         assertEquals(note, canvas().localId)
         // Geçici tuvalde resmin üstüne çizilir, Kaydet'e dokunulur

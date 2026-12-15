@@ -48,7 +48,8 @@ fun v56SelectionEditItems(
     // v56 aşama 6: Dönüştür paneli, yansıma, sıvılaştır
     if (viewModel.v56(V56Flags.Feature.TRANSFORM_PANEL)) ToolItem(Icons.Filled.Transform, stringResource(R.string.v56_transform), { viewModel.openTransform() }, enabled = hasSelection, tag = "v56_open_transform") else null,
     if (viewModel.v56(V56Flags.Feature.REFLECTION_LIQUIFY)) ToolItem(Icons.Filled.Flip, stringResource(R.string.v56_reflection), { viewModel.reflectSelection() }, enabled = hasSelection, tag = "v56_reflection") else null,
-    if (viewModel.v56(V56Flags.Feature.REFLECTION_LIQUIFY)) ToolItem(Icons.Filled.Waves, stringResource(R.string.v56_liquify), { viewModel.startLiquify() }, tag = "v56_liquify") else null,
+    // v64 K1 sıvılaştır piksel aracıdır: yalnız sanatsal çizimde ve çizgi romanda
+    if (viewModel.v56(V56Flags.Feature.REFLECTION_LIQUIFY) && viewModel.v56(V56Flags.Feature.RASTER_TOOLS)) ToolItem(Icons.Filled.Waves, stringResource(R.string.v56_liquify), { viewModel.startLiquify() }, tag = "v56_liquify") else null,
     // v56 aşama 8 "Desen yap": seçim tuval boyunca döşenir
     if (viewModel.v56(V56Flags.Feature.SYMMETRY)) ToolItem(Icons.Filled.Apps, stringResource(R.string.v56_pattern), onPattern, enabled = hasSelection, tag = "v56_pattern_open") else null,
     // v56 aşama 7 seçime renk ayarları (HSL, renk dengesi, eğriler)

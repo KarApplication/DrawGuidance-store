@@ -318,7 +318,10 @@ enum class BrushCategory(val brushes: List<BrushType>, val kind: CanvasKind = Ca
         fun of(type: BrushType): BrushCategory? = entries.firstOrNull { type in it.brushes }
         /** v33 basit çizimde yalnız en önemli 3 kategori (çocuklarda kalem, keçeli ve damga). */
         fun forKind(kind: CanvasKind): List<BrushCategory> = when (kind) {
-            CanvasKind.SIMPLE_ART -> listOf(FINE_ART, BROAD, SOFT)
+            // v64 K1 sanatsal çizim ve çizgi roman bütün fırçalarla (boya ve yardımcı raster fırçalar dahil)
+            CanvasKind.SIMPLE_ART, CanvasKind.COMIC -> entries.filter { it.kind == CanvasKind.ART }
+            // v64 K1 gelişmiş çizim yalnız vektörel: piksel (raster) fırçalar sanatsal çizimde
+            CanvasKind.ART -> entries.filter { it.kind == CanvasKind.ART && it != PAINT && it != HELPER }
             CanvasKind.KIDS -> listOf(FINE_ART, BROAD, SHAPE)
             CanvasKind.SIMPLE_NOTES -> listOf(NOTE_WRITING, NOTE_MARKING, NOTE_EFFECTS)
             else -> entries.filter { it.kind == kind.base }
@@ -336,7 +339,7 @@ val NoteBrushTypes: List<BrushType> = BrushCategory.forKind(CanvasKind.NOTES).fl
 fun pickerBrushTypes(kind: CanvasKind): List<BrushType> = when {
     // v51 not alma (basit çizimde) gelişmiş not almanın bütün kalemleriyle
     kind.isNotes -> NoteBrushTypes
-    kind.simple -> BrushCategory.forKind(kind).flatMap { it.brushes }
+    kind.simple || kind == CanvasKind.COMIC -> BrushCategory.forKind(kind).flatMap { it.brushes }
     else -> PickerBrushTypes
 }
 

@@ -658,12 +658,12 @@ fun LayersPanelContent(
                     stringResource(R.string.v56_layer_merge, picked.size), { runMerge(picked, false) },
                     Modifier.weight(1f).testTag("v56_layer_merge"), primary = true, enabled = picked.size >= 2,
                 )
-                NeuButton(
+                if (merge.canFuse) NeuButton(
                     stringResource(R.string.v63_layer_fuse, picked.size), { runMerge(picked, true) },
                     Modifier.weight(1f).testTag("v63_layer_fuse"), enabled = picked.size >= 2,
                 )
             }
-            if (picking) Text(stringResource(R.string.v63_layer_fuse_hint), style = MaterialTheme.typography.bodySmall, color = colors.contentMuted)
+            if (picking && merge.canFuse) Text(stringResource(R.string.v63_layer_fuse_hint), style = MaterialTheme.typography.bodySmall, color = colors.contentMuted)
         }
         layers.asReversed().forEachIndexed { reversedIndex, layer ->
             val index = layers.size - 1 - reversedIndex
@@ -821,6 +821,8 @@ class LayerMergeActions(
     val onFuse: (Set<String>) -> Unit = onMerge,
     /** v63 görüntüyü düzleştir: birleştirilecek (görünür) katmanlar. */
     val flattenIds: () -> Set<String> = { emptySet() },
+    /** v64 K1 kaynaştır katmanları resme çevirir: yalnız piksel araçlarının olduğu modlarda (vektörel çizimde yok). */
+    val canFuse: Boolean = true,
 )
 
 /** v23 öneri balonundaki seçenek. */

@@ -213,11 +213,14 @@ struct LayersList: View {
                             Button(L("v56_layer_merge", picked.count)) { merge(picked) }
                                 .buttonStyle(.borderedProminent).font(.caption).disabled(picked.count < 2)
                                 .accessibilityIdentifier("v56_layer_merge")
-                            Button(L("v63_layer_fuse", picked.count)) { merge(picked, fuse: true) }
-                                .buttonStyle(.bordered).font(.caption).disabled(picked.count < 2)
-                                .accessibilityIdentifier("v63_layer_fuse")
+                            // v64 K1 kaynaştır katmanları resme çevirir: vektörel çizimde yok
+                            if vm.v56(.RASTER_TOOLS) {
+                                Button(L("v63_layer_fuse", picked.count)) { merge(picked, fuse: true) }
+                                    .buttonStyle(.bordered).font(.caption).disabled(picked.count < 2)
+                                    .accessibilityIdentifier("v63_layer_fuse")
+                            }
                         }
-                        Text(L("v63_layer_fuse_hint")).font(.caption2).foregroundStyle(.secondary)
+                        if vm.v56(.RASTER_TOOLS) { Text(L("v63_layer_fuse_hint")).font(.caption2).foregroundStyle(.secondary) }
                     }
                 }
                 ForEach((store.canvas?.layers ?? [Layer.Default]).reversed()) { layer in row(layer) }
@@ -603,7 +606,9 @@ struct SelectionProperties: View {
             if let t = first, t.text != nil { TextSettingsEditor(vm: vm, texts: texts, selected: t) }
         case .IMAGE:
             PropSection(title: L("v53_image_section")) {
-                Button { vm.openPhotoEditor() } label: { Label(L("v52_photo_open"), systemImage: "camera.filters") }.buttonStyle(.borderedProminent)
+                Button { vm.openImageTools() } label: {
+                    Label(L(vm.v56(.RASTER_TOOLS) ? "image_effects" : "v64_image_edit_artistic"), systemImage: vm.v56(.RASTER_TOOLS) ? "camera.filters" : "paintbrush")
+                }.buttonStyle(.borderedProminent)
                 Button { vm.startAction(.CROP, target: store.selection) } label: { Label(L("image_crop"), systemImage: "crop") }.buttonStyle(.bordered)
             }
         case .FORMULA, .MIXED, .NONE:

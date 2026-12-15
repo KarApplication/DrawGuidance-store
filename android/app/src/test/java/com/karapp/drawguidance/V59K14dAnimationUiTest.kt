@@ -36,8 +36,10 @@ class V59K14dAnimationUiTest : V33EditorBase() {
 
     @Test
     fun animationBarAddsFramesAndShowsOnionSkin() {
-        open("Animasyon", CanvasKind.ART)
+        open("Animasyon", CanvasKind.SIMPLE_ART)
         assertTrue(V56Flags.enabled(V56Flags.Feature.ANIMATION, CanvasKind.SIMPLE_ART))
+        // v64 K1 animasyon yalnız sanatsal çizimde
+        assertFalse(V56Flags.enabled(V56Flags.Feature.ANIMATION, CanvasKind.ART))
         assertFalse(V56Flags.enabled(V56Flags.Feature.ANIMATION, CanvasKind.KIDS))
         compose.runOnIdle { vm().animation.setEnabled(true) }
         waitFor { exists("v59_anim_bar") }

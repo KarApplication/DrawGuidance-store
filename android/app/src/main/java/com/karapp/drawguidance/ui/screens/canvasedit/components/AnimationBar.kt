@@ -1,5 +1,13 @@
 package com.karapp.drawguidance.ui.screens.canvasedit.components
 
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.filled.DragIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectDragGestures
+import kotlin.math.roundToInt
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -72,12 +80,19 @@ fun AnimationBar(
     val frames = AnimationAssist.frameIndices(layers.size, settings)
     val current = playing ?: AnimationAssist.frameOf(layers, activeLayer, settings)
     val framePrefix = stringResource(R.string.v59_anim_frame)
+    // v64 K1 çubuk tutamaktan sürüklenerek taşınır
+    var drag by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
     NeuSurface(
-        modifier = modifier.widthIn(max = 560.dp).padding(horizontal = 8.dp).testTag("v59_anim_bar"),
+        modifier = modifier.offset { androidx.compose.ui.unit.IntOffset(drag.x.roundToInt(), drag.y.roundToInt()) }
+            .widthIn(max = 560.dp).padding(horizontal = 8.dp).testTag("v59_anim_bar"),
         shape = RoundedCornerShape(18.dp), elevation = 4.dp,
     ) {
         Column(Modifier.padding(horizontal = 8.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Icon(
+                    Icons.Filled.DragIndicator, stringResource(R.string.v64_panel_move), tint = colors.contentMuted,
+                    modifier = Modifier.size(28.dp).pointerInput(Unit) { detectDragGestures { c, d -> c.consume(); drag += d } }.testTag("v59_anim_move"),
+                )
                 NeuIconButton(
                     if (playing != null) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                     stringResource(if (playing != null) R.string.v59_anim_pause else R.string.v59_anim_play),

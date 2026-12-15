@@ -101,7 +101,8 @@ enum class PanelTab { BRUSH, ELEMENTS, LAYERS }
  * yapılır.
  */
 /** v52 resim düzenlemenin yapılacağı yer (not alma ve çizgi roman). */
-enum class ImageEditChoice { ADVANCED, PHOTO, HERE }
+/** v64 K1 resmin nerede düzenleneceği: sanatsal çizimde (geçici tuval) ya da çizgi romanda burada. Foto düzenleme kalktı. */
+enum class ImageEditChoice { ARTISTIC, HERE }
 
 enum class EditMode { DRAW, SELECT, MOVE, ROTATE, SCALE, EXPAND, CROP, SHAPE, TEXT, DIAGRAM, SHAPE_EDIT, GUIDE, PERSPECTIVE, DIAGRAM_EDIT,
     /** v15: formül yerleştirme (dokun ya da sürükle). */
@@ -289,8 +290,6 @@ sealed interface EditEvent {
     /** v52 gelişmiş tuvalde düzenlenen şekil nota aktarıldı. */
     data object TempShapeApplied : EditEvent
     /** v52 foto düzenlemede düzenlenen resim yerine kondu / düzenlenemedi. */
-    data object PhotoSaved : EditEvent
-    data object PhotoFailed : EditEvent
     /** v17 Alan boya: dokunulan yer çizgilerle çevrili kapalı bir alan değil. */
     data object RegionOpen : EditEvent
     /** v17: seçili çizim için düzeltme bulunamadı. */
@@ -451,8 +450,6 @@ class CanvasEditViewModel(
         },
     )
     val liquify = com.karapp.drawguidance.ui.screens.canvasedit.state.LiquifyController(store)
-    /** v52 foto düzenleme modu. */
-    val photo = com.karapp.drawguidance.ui.screens.canvasedit.state.PhotoEditController(store, this, assetStore)
     /** v40 sayfa ayarları (numara, üst/alt bilgi) ve CBZ dışa aktarma. */
     val v40 = com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController(store, this, imagesRepository) { id, settings -> repository.savePageSettings(id, settings) }
     /** v45 çizgi roman kapağı (Kapak ekle) ve not alma panelleri (Panel ekle). */
@@ -638,7 +635,9 @@ class CanvasEditViewModel(
             else if (handoff != null) practice.open(handoff) else fitted?.let { tutorialOrNull?.maybeOffer(it.kind) }
             if (fitted != null) drawing.cleanOnOpen(fitted)
             // v51 notta: geçici tuvalde düzenlenen resimler nota aktarılır, açık kalmamış geçici tuvaller silinir
-            if (fitted != null && (fitted.kind.isNotes || fitted.kind == com.karapp.drawguidance.data.model.CanvasKind.COMIC) && tempSession == null && tempImages != null) {
+            // v64 K1 vektörel çizimde de (resimler sanatsal çizimde düzenlenir)
+            if (fitted != null && (fitted.kind.isNotes || fitted.kind == com.karapp.drawguidance.data.model.CanvasKind.COMIC ||
+                    fitted.kind == com.karapp.drawguidance.data.model.CanvasKind.ART) && tempSession == null && tempImages != null) {
                 viewModelScope.launch {
                     com.karapp.drawguidance.data.notes.TempCanvases.resultFlow.collect { if (it.sourceId == canvasLocalId) applyTempResult(it) }
                 }
@@ -659,14 +658,20 @@ class CanvasEditViewModel(
         _imageEditChoice.value = null
         val image = store.canvas.value?.strokes?.firstOrNull { it.id == id && it.brushType == BrushType.IMAGE } ?: return
         when (choice) {
-            ImageEditChoice.ADVANCED -> startTempImage(image)
-            ImageEditChoice.PHOTO -> photo.open(image.id)
+            ImageEditChoice.ARTISTIC -> startTempImage(image)
             ImageEditChoice.HERE -> { store.select(setOf(image.id)); startAction(EditMode.IMAGE_EDIT, setOf(image.id)) }
         }
     }
 
-    /** v52 gelişmiş/basit çizimde Resmi düzenle satırındaki Foto düzenle. */
-    fun openPhotoEditor() = photo.open()
+    /**
+     * v64 K1 vektörel çizimde resim piksel olarak düzenlenmez: seçili resim geçici sanatsal çizim tuvalinde açılır,
+     * kaydedilince bu tuvaldeki resmin yerine geçer.
+     */
+    fun editSelectedImageInArtistic() {
+        val c = store.canvas.value ?: return
+        val image = c.strokes.firstOrNull { it.id in store.selection && it.brushType == BrushType.IMAGE } ?: return
+        startTempImage(image)
+    }
 
     /** v52 geçici tuvalde düzenleme not almada ve çizgi romanda var. */
     private val tempEditKind: Boolean get() = store.canvas.value?.kind?.let { it.isNotes || it == com.karapp.drawguidance.data.model.CanvasKind.COMIC } == true
@@ -1210,7 +1215,7 @@ class CanvasEditViewModel(
      * v56 Sıvılaştır: seçili resim (yoksa seçim ya da etkin katman resme çevrilerek) ağla deforme edilir.
      */
     fun startLiquify() {
-        if (!v56(com.karapp.drawguidance.data.model.V56Flags.Feature.REFLECTION_LIQUIFY) || liquify.isOpen) return
+        if (!v56(com.karapp.drawguidance.data.model.V56Flags.Feature.REFLECTION_LIQUIFY) || !v56(com.karapp.drawguidance.data.model.V56Flags.Feature.RASTER_TOOLS) || liquify.isOpen) return
         transform.cancel()
         val c = store.canvas.value ?: return
         val active = store.activeLayer.value

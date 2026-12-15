@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v64_panel_move">खिसकाएँ</string>
+    <string name="v64_image_edit_artistic">कलात्मक ड्रॉइंग में संपादित करें</string>
+    <string name="v64_image_edit_artistic_hint">छवि ब्रश, इफ़ेक्ट और रीटच टूल के साथ कलात्मक ड्रॉइंग में खुलती है; सहेजने पर यहाँ लौट आती है।</string>
+    <string name="v64_size_social_square">सोशल स्क्वेयर पोस्ट</string>
+    <string name="v64_size_social_portrait">सोशल पोर्ट्रेट पोस्ट</string>
+    <string name="v64_size_story">स्टोरी / रील्स</string>
+    <string name="v64_size_letter">लेटर (300 dpi)</string>
+    <string name="v64_size_a3">A3 (300 dpi)</string>
+    <string name="v64_size_a5">A5 (300 dpi)</string>
+    <string name="v64_size_legal">लीगल (300 dpi)</string>
+    <string name="v64_size_tabloid">टैबलॉइड (300 dpi)</string>
+    <string name="v64_size_web">वेब (1920 × 1080)</string>
+    <string name="v64_size_web_small">वेब छोटा (1366 × 768)</string>
+    <string name="v64_size_phone">फ़ोन</string>
+    <string name="v64_size_tablet">टैबलेट</string>
+    <string name="v64_size_postcard">पोस्टकार्ड</string>
+    <string name="v64_size_business_card">बिज़नेस कार्ड</string>
+    <string name="v64_size_poster">पोस्टर (18 × 24 in)</string>
+    <string name="v64_size_youtube_thumbnail">YouTube थंबनेल</string>
+    <string name="v64_size_youtube_banner">YouTube बैनर</string>
+    <string name="v64_size_facebook_cover">Facebook कवर</string>
+    <string name="v64_size_x_header">X (Twitter) हेडर</string>
+    <string name="v64_size_linkedin_banner">LinkedIn बैनर</string>
+    <string name="v64_size_app_icon">ऐप आइकन</string>
+    <string name="v64_size_portrait_orientation">पोर्ट्रेट</string>
+    <string name="v64_size_landscape_orientation">लैंडस्केप</string>
+</resources>

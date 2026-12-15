@@ -405,7 +405,8 @@ struct AdvancedMenus: View {
     @ViewBuilder private var editRow: some View {
         switch vm.mode {
         case .IMAGE_EDIT:
-            ChromeButton(icon: "camera.filters", label: L("v52_photo_open"), id: "image_photo_edit") { vm.openPhotoEditor() }
+            // v64 K1 foto düzenleme kalktı: resim araçları ya da (vektörel çizimde) sanatsal çizimde düzenle
+            ChromeButton(icon: vm.v56(.RASTER_TOOLS) ? "camera.filters" : "paintbrush", label: L(vm.v56(.RASTER_TOOLS) ? "image_effects" : "v64_image_edit_artistic"), id: vm.v56(.RASTER_TOOLS) ? "image_tools" : "image_edit_artistic") { vm.openImageTools() }
             ChromeButton(icon: "crop", label: L("image_crop"), id: "image_crop") { vm.startAction(.CROP, target: store.selection) }
             ChromeButton(icon: "scribble.variable", label: L("vectorize_direct_auto"), selected: vm.imageEdit.tracing, id: "vectorize_auto", anchor: "vectorize_auto") {
                 vm.imageEdit.vectorize(EdgeOptions(mode: .AUTO), lineWidth: 2.5, keepImage: true)
