@@ -19,7 +19,9 @@ import com.karapp.drawguidance.data.model.BrushType
 import com.karapp.drawguidance.data.model.Layers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import androidx.compose.ui.test.onAllNodesWithText
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -209,7 +211,7 @@ class V30ImageToolsTest : V30EditorBase() {
         android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
     }
 
-    private fun addImageAndEdit(): Offset {
+    private fun addImageAndEdit(comic: Boolean = false): Offset {
         val size = canvasSize()
         val file = java.io.File(compose.activity.cacheDir, "cizim30.png").apply {
             writeBytes(ImageImportValidatorTest.png(ImageImportValidatorTest.simpleDrawing(600, 450)))
@@ -224,16 +226,48 @@ class V30ImageToolsTest : V30EditorBase() {
         shadow.receiveResult(started.intent, android.app.Activity.RESULT_OK, android.content.Intent().setData(android.net.Uri.fromFile(file)))
         waitFor { canvas().strokes.any { it.brushType == BrushType.IMAGE } }
         finish()
+        if (comic) {
+            // v64 K1 çizgi romanda resim yerinde düzenlenir (düzenleme yeri sorusunda "Burada")
+            val vmc = com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel.lastCreated!!.get()!!
+            val box = com.karapp.drawguidance.ui.screens.canvasedit.editor.ElementOps.bounds(listOf(image()))!!
+            compose.runOnIdle {
+                vmc.chooseMode(com.karapp.drawguidance.ui.screens.canvasedit.EditMode.SELECT)
+                vmc.selectOnlyAt(box.center.x, box.center.y, 8f)
+            }
+            waitFor { vmc.selectedIds.value == setOf(image().id) }
+            compose.runOnIdle { vmc.editSelectedImage() }
+            waitFor { vmc.imageEditChoice.value != null }
+            compose.runOnIdle { vmc.chooseImageEdit(com.karapp.drawguidance.ui.screens.canvasedit.ImageEditChoice.HERE) }
+            waitFor { vmc.mode.value == com.karapp.drawguidance.ui.screens.canvasedit.EditMode.IMAGE_EDIT }
+            return at
+        }
         mode("Düzenle")
         tap(at)
         modeBarTitle("Resmi düzenle")
         return at
     }
 
+    /** v64 K1 vektörel çizimde resim piksel araçları yok: resim sanatsal çizimde düzenlenir. */
+    @Test
+    fun vectorCanvasImageEditsGoToArtisticDrawing() {
+        createCanvasAndOpen("Vektör resim")
+        addImageAndEdit()
+        assertTrue(hasTopTool("Sanatsal çizimde düzenle"))
+        assertFalse(hasTopTool("Arka planı kaldır") || hasTopTool("Efektler"))
+    }
+
     @Test
     fun removeBackgroundThenEffectsOnArtCanvas() {
-        createCanvasAndOpen("Resim araçları")
-        addImageAndEdit()
+        // v64 K1 piksel araçları sanatsal çizimde ve çizgi romanda (çizgi roman gelişmiş menüyle açılır)
+        waitForText("Henüz bir tuvaliniz yok", substring = true)
+        kotlinx.coroutines.runBlocking {
+            org.koin.core.context.GlobalContext.get().get<com.karapp.drawguidance.data.repository.CanvasRepository>()
+                .createCanvas("Resim araçları", 1200, 1800, "#FFFFFF", aiEnabled = false, kind = com.karapp.drawguidance.data.model.CanvasKind.COMIC)
+        }
+        waitForText("Resim araçları")
+        compose.onAllNodesWithText("Resim araçları")[0].performClick()
+        waitFor { exists("drawing_canvas") }
+        addImageAndEdit(comic = true)
         assertTrue(hasTopTool("Arka planı kaldır") && hasTopTool("Efektler"))
         val original = image().assetId!!
         topTool("Arka planı kaldır").performClick()

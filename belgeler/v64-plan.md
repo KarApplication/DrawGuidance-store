@@ -5,9 +5,10 @@ Tarih: 15 Aralık 2026. Taban: `KarApplication/DrawGuidance-store` `ios/v63` (`d
 
 ## Kararlar (Ahmet, 15 Aralık 2026)
 
-- **Teslim:** kontrol noktalarıyla. Her kontrol noktası sonunda: imzalı test APK'sı + Device Farm IPA; o ana kadar değişen
+- **Teslim:** kontrol noktalarıyla. Her kontrol noktası sonunda o ana kadar değişen
   dosyalar bilgisayar bağlıysa proje klasöründe değiştirilir (eskiler `_eski_v64\<KN>\` altına), bağlı değilse zip verilir;
-  devir notu ve plan durumu GitHub'a gönderilir.
+  devir notu ve plan durumu GitHub'a gönderilir. İmzalı test APK'sı ve Device Farm IPA yalnız K14 sonunda verilir (Ahmet,
+  15 Aralık 2026).
 - **Gelişmiş çizim tamamen vektörel:** raster fırçalar, sıvılaştır, raster katmanlar ve resim katmanı (piksel) düzenleme
   sanatsal çizime taşınır. Eski gelişmiş tuvaller açılır; raster katmanlar resim olarak kalır, piksel düzenlemek için sanatsal
   çizime gidilir.
@@ -29,7 +30,7 @@ Tarih: 15 Aralık 2026. Taban: `KarApplication/DrawGuidance-store` `ios/v63` (`d
 
 | KN | İçerik (madde) | Durum |
 |---|---|---|
-| K1 | Mod yapısı: foto düzenleme modu kalkar, araçları sanatsal çizime (10); gelişmiş çizimden animasyon kalkar, sanatsal çizimdeki animasyon paneli taşınır/kapatılır (10.1); gelişmiş çizim yalnız vektör, raster araçlar sanatsal çizime (6); yeni tuval hazır boyutları (5); bekleyen iOS 3B varsayılan ad yaması; sürüm 1.17.0 (64) | Başladı |
+| K1 | Mod yapısı: foto düzenleme modu kalkar, araçları sanatsal çizime (10); gelişmiş çizimden animasyon kalkar, sanatsal çizimdeki animasyon paneli taşınır/kapatılır (10.1); gelişmiş çizim yalnız vektör, raster araçlar sanatsal çizime (6); yeni tuval hazır boyutları (5); bekleyen iOS 3B varsayılan ad yaması; sürüm 1.17.0 (64) | Tamam |
 | K2 | Vektör düzenleme araçları: genişlik, bük (warp), girdap (twirl), büz (pucker), şişir (bloat), tarak (scallop), kristalleştir, buruştur (2); elips, daire, eğrilik dairesi, kement, kapsayan kement, çokgen kement, sihirli değnek kontrolü ve Düzenle menüsüne toplu ekleme (3); vektör kalem (pencil), yumuşat (smooth), yol silgisi, birleştir (join) (4) | Bekliyor |
 | K3 | CorelDRAW vektör efektleri (1): karışım (blend), kontur, bozma (it-çek, fermuar, burgu), gölge, iç gölge, blok gölge, zarf, ekstrüzyon, eğim (bevel), mercek, saydamlık, perspektif, PowerClip; özelliklerde dönüştür/dolgu/kontur (5.1); katman hiyerarşisi (5.2); hizalama (5.3) | Bekliyor |
 | K4 | Şekil kütüphanelerinin moda göre yenilenmesi (6.1); sanatsal çizime çizgi, elips, dikdörtgen, çokgen, çoklu çizgi, Bezier, serbest yol, dinamik fırça araçları (7); sanatsal çizimde gelişmiş çizimdeki gibi üst menü düzeni (dikeyde üst menü, yatayda solda menüler, sağda elemanlar/özellikler/katmanlar) (8) | Bekliyor |
@@ -40,8 +41,8 @@ Tarih: 15 Aralık 2026. Taban: `KarApplication/DrawGuidance-store` `ios/v63` (`d
 | K9–K13 | Fen şekilleri planı (11, `fen-sekilleri-genisletme-plani.md`): ortak hata sistemi + parametre adları + kimya Madde 1–2; F1 canlandırma + F2; kimya 3, 5, 7; fizik F3–F5 + F7 GIF/MP4; kimya 4, 6, 8; fizik F8–F9; biyoloji B1–B8 | Bekliyor |
 | K14 | Kütüphane soyutlamaları, kod, hız ve bellek optimizasyonu; iOS menü/panel/pencere düzeninin Android ile birebir aynılığının denetimi (13) | Bekliyor |
 
-Her kontrol noktası: Android Robolectric testleri, iOS XCTest (CI'da), imzalı APK, Device Farm IPA, PC'ye ya da zip olarak
-değişen dosyalar, `belgeler/v64-devir-notu.md` ve bu tablonun güncellenmesi.
+Her kontrol noktası: Android Robolectric testleri, iOS derleme ve XCTest (CI'da), PC'ye ya da zip olarak değişen dosyalar,
+`belgeler/v64-devir-notu.md` ve bu tablonun güncellenmesi. İmzalı APK ve Device Farm IPA yalnız K14 sonunda.
 
 ## Notlar
 
@@ -49,3 +50,31 @@ değişen dosyalar, `belgeler/v64-devir-notu.md` ve bu tablonun güncellenmesi.
   taşır) ile yapılır.
 - Eski kayıtlar bozulmaz: tuval türü kimlikleri (`ART`, `SIMPLE_ART`…) değişmez; foto tuvalleri açılışta sanatsal tuval olarak
   yorumlanır.
+
+## Mevcut eşdeğerler (15 Aralık 2026 taraması)
+
+Yeni araçlar yazılmadan önce uygulamada var olanlar. "Var" olanlar yeniden yazılmaz; düzenle menüsüne taşınır ya da
+genişletilir.
+
+| İstek | Uygulamadaki karşılığı | Karar |
+|---|---|---|
+| Twirl / Pucker / Bloat | `V56Arrange.Effect` TWIRL, PUCKER, BLOAT (nesne menüsü, miktar kaydırıcısı) | Var. Düzenle menüsüne fırça gibi sürüklenen araç olarak da eklenecek |
+| Warp | `TransformKind.WARP` (dönüştür paneli, ağ) | Var (dönüştürme). Fırça biçimi Warp aracı yeni |
+| Width tool | `StrokeAlign`, sabit kalınlık; noktaya göre değişken kalınlık yok | Yeni (kontur genişlik profili) |
+| Scallop / Crystallize / Wrinkle | `EffectKind` ROUGHEN, ZIGZAG, WAVE yakın ama aynı değil | Yeni (ROUGHEN altyapısı kullanılır) |
+| Ellipse / Circle | Şekil ekle: Daire, Elips; `fix_circle`, `fix_ellipse` | Var. Düzenle menüsüne doğrudan araç olarak alınacak |
+| Curvature circle | Yok (yalnız elle yay çizimi) | Yeni (3 noktadan çember) |
+| Lasso / Polygonal / Enclosing lasso | Dikdörtgen ve serbest seçim (v43/v56), kement dolgu | Kement var; çokgen kement ve "tamamen içine alanı seç" yeni |
+| Magic wand | `v56_magic_wand` (renk, kontur, görünüm, tolerans) | Var. Düzenle menüsüne de konacak |
+| Pencil (vektör) | Kalem aracı (yol), `ink_smooth` | Var (bezier kalem). Serbest vektör kalem yeni |
+| Smooth tool | Seçili çizimi yumuşat (`ink_smooth`), düğüm yumuşat | Var (tüm çizgi). Fırçayla bölgesel yumuşatma yeni |
+| Path eraser | `PathOp.ERASER`, nesne silgisi | Kısmen. Yolu kesen vektör silgi yeni |
+| Join | Yolu kapat, iki noktayı bağla (Şekli düzenle → bağla), Birleştir (pathfinder) | Kısmen. İki açık yolun uçlarını birleştir yeni |
+| Hizalama (5.3) | `v56_align_*` hizala ve dağıt (kâğıt, seçim, ana nesne) | Var. Yazı ve çizimde de çalıştığı doğrulanacak |
+| Katman hiyerarşisi (5.2) | 2B'de yok; yalnız 3B çizimde "Gruba al"; elemanlarda grup var | Yeni (katman grubu, iç içe) |
+| Transform / Fill / Stroke (5.1) | Sayısal dönüştür paneli, kontur hizası, köşe biçimi, gradyan, serbest gradyan | Var. Özellikler panelinde tek yerde toplanacak |
+| Sanatsal: Line, Ellipse, Rectangle, Polygon | Şekil ekle ve çizim düzeltme (`fix_*`) | Var. Sanatsal menüye araç olarak alınacak |
+| Polyline / Bezier / Freehand path | Kalem aracı (bezier yol), `fix_polyline` | Kısmen. Ayrı Polyline ve Serbest yol araçları yeni |
+| Dynamic brush | Yok (basınç ve eğim var, hıza bağlı dinamik yok) | Yeni |
+| Efekt penceresi (9) | ImageLook 16, FilterKind 5, ComicFilter 4, ayarlar (parlaklık, kontrast, eğriler, renk dengesi, HSL, vinyet, gren, keskinlik, bulanıklık), sıvılaştır | Yaklaşık 35 efekt var; kalan ~200 yeni. Var olanlar yeni pencereye taşınacak |
+| Tablo (12) | `v52_table_*` satır/sütun sayısı, başlık, çizgi, görünüm | Var. 9×9 seçici ve seç panelinden satır/sütun yeni |
