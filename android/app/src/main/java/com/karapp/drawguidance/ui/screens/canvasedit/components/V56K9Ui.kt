@@ -46,9 +46,6 @@ fun v56SelectionEditItems(
     onColorAdjust: () -> Unit,
     onObject: () -> Unit,
 ): List<ToolItem> = listOfNotNull(
-    // v64 K2 vektörel çizimde Vektör araçları (şekillendirme fırçaları, kalem, eğrilik çemberi, kementler, birleştir)
-    if (viewModel.v56(V56Flags.Feature.VECTOR_TOOLS)) ToolItem(Icons.Filled.Gesture, stringResource(R.string.v64_vt_title), { viewModel.openVectorTools() },
-        selected = viewModel.vectorTools.panel.collectAsState().value, tag = "v64_vector_tools_open") else null,
     // v56 aşama 6: Dönüştür paneli, yansıma, sıvılaştır
     if (viewModel.v56(V56Flags.Feature.TRANSFORM_PANEL)) ToolItem(Icons.Filled.Transform, stringResource(R.string.v56_transform), { viewModel.openTransform() }, enabled = hasSelection, tag = "v56_open_transform") else null,
     if (viewModel.v56(V56Flags.Feature.REFLECTION_LIQUIFY)) ToolItem(Icons.Filled.Flip, stringResource(R.string.v56_reflection), { viewModel.reflectSelection() }, enabled = hasSelection, tag = "v56_reflection") else null,

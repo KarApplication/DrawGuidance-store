@@ -73,6 +73,14 @@ private fun vectorToolIcon(t: VectorTool) = when (t) {
     VectorTool.ENCLOSE_LASSO -> Icons.Filled.HighlightAlt
 }
 
+/** v64 K2 vektörel çizimde Düzenle satırının başındaki Vektör araçları düğmesi (başka modda boş). */
+@Composable
+fun v64VectorToolsItems(viewModel: CanvasEditViewModel): List<ToolItem> {
+    if (!viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.VECTOR_TOOLS)) return emptyList()
+    val open by viewModel.vectorTools.panel.collectAsState()
+    return listOf(ToolItem(Icons.Filled.Gesture, stringResource(R.string.v64_vt_title), { viewModel.openVectorTools() }, selected = open, tag = "v64_vector_tools_open"))
+}
+
 /**
  * v64 K2 Düzenle › Vektör araçları alt paneli: Şekillendir (fırçalar), Çiz (vektör kalem, elips, daire, eğrilik
  * çemberi), Seç (kementler, sihirli değnek), Yol (birleştir); fırçada boyut ve güç.

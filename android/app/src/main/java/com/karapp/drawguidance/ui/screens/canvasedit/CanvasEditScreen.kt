@@ -54,6 +54,7 @@ import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.filled.StackedLineChart
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Gesture
 import androidx.compose.material.icons.filled.AddCircleOutline
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.filled.LineWeight
@@ -91,7 +92,6 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Delete
 import com.karapp.drawguidance.ui.screens.canvasedit.components.FormulaInlineEditor
 import androidx.compose.material.icons.filled.Functions
-import androidx.compose.material.icons.filled.Gesture
 import androidx.compose.material.icons.filled.FlipToFront
 import androidx.compose.material.icons.filled.FlipToBack
 import androidx.compose.material.icons.automirrored.filled.ArrowRightAlt
@@ -909,21 +909,8 @@ fun CanvasEditScreen(
     // Taşı: seçimin konumu, ok düğmeleri (1 ya da 10 px), sayfada ortala
     val selectionOrigin = remember(canvas?.strokes, selectedIds) { viewModel.selectionOrigin() }
     val step = moveStep.toFloat()
-    val moveItems = listOf(
-        ToolItem(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.move_nudge_left), { viewModel.moveSelected(-step, 0f) }, enabled = hasSelection),
-        ToolItem(Icons.Filled.KeyboardArrowUp, stringResource(R.string.move_nudge_up), { viewModel.moveSelected(0f, -step) }, enabled = hasSelection),
-        ToolItem(Icons.Filled.KeyboardArrowDown, stringResource(R.string.move_nudge_down), { viewModel.moveSelected(0f, step) }, enabled = hasSelection),
-        ToolItem(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.move_nudge_right), { viewModel.moveSelected(step, 0f) }, enabled = hasSelection),
-        ToolItem(Icons.Filled.CenterFocusStrong, stringResource(R.string.move_center), viewModel::centerSelection, enabled = hasSelection),
-    )
-    // Genişlet: kenarlardan (%10) genişletme ve kağıdı sığdırma
-    val frameItems = listOf(
-        ToolItem(Icons.Filled.BorderLeft, stringResource(R.string.expand_left), { viewModel.expandSide(CanvasEditViewModel.Side.LEFT) }),
-        ToolItem(Icons.Filled.BorderTop, stringResource(R.string.expand_top), { viewModel.expandSide(CanvasEditViewModel.Side.TOP) }),
-        ToolItem(Icons.Filled.BorderBottom, stringResource(R.string.expand_bottom), { viewModel.expandSide(CanvasEditViewModel.Side.BOTTOM) }),
-        ToolItem(Icons.Filled.BorderRight, stringResource(R.string.expand_right), { viewModel.expandSide(CanvasEditViewModel.Side.RIGHT) }),
-        ToolItem(Icons.Filled.ZoomOutMap, fitText, viewport::fit),
-    )
+    // Taşı ve Genişlet satırları (v64: metot boyutu için ayrı dosyada)
+    val (moveItems, frameItems) = com.karapp.drawguidance.ui.screens.canvasedit.components.moveAndFrameItems(viewModel, viewport, hasSelection, step, fitText)
     // v43 gelişmiş resim ve çizgi romanda Düzenle: nesneyi arka planla uyumla, mekâna yerleştir
     val sceneTools: List<ToolItem> = if (kind != com.karapp.drawguidance.data.model.CanvasKind.ART && kind != com.karapp.drawguidance.data.model.CanvasKind.COMIC) emptyList() else listOf(
         ToolItem(
@@ -944,6 +931,9 @@ fun CanvasEditScreen(
     val editRow = editInEditRow && !kind.simple
     // v59 K24 Seç çubuğu (mod çubuğu) çocuk modu dışında her modda taşınabilir, sekmeli alt panelde
     val movableModePanel = kind != com.karapp.drawguidance.data.model.CanvasKind.KIDS
+    // v64 K2 vektörel çizimde Düzenle satırının başında Vektör araçları (şekillendirme fırçaları, kalem, eğrilik
+    // çemberi, kementler, birleştir)
+    val vectorToolsItems = com.karapp.drawguidance.ui.screens.canvasedit.components.v64VectorToolsItems(viewModel)
     val selectionEditItems = com.karapp.drawguidance.ui.screens.canvasedit.components.v56SelectionEditItems(
         viewModel, hasSelection, selectedIds.size, objectMenuOpen || objectTabs.isNotEmpty(),
         { patternOpen = true }, { colorAdjustOpen = true }, { objectMenuOpen = true },
@@ -979,7 +969,7 @@ fun CanvasEditScreen(
         ToolRowKind.EDIT -> when (mode) {
             // v57 madde 1: şekil düzenlemede Düzenle satırı değişmez; aynı satırdaki Nokta/Çizgi düzenle ve Alan boya
             // açık aracı gösterir, parametreli şekilde Değerler, grafikte Grafik bu satıra eklenir
-            EditMode.SHAPE_EDIT -> shapeToolList.map { t ->
+            EditMode.SHAPE_EDIT -> vectorToolsItems + shapeToolList.map { t ->
                 val family = t == ShapeTool.NODES && shapeTool.nodeFamily
                 val direct = shapeDirectTools.getOrNull(listOf(ShapeTool.NODES, ShapeTool.LINES, ShapeTool.FILL).indexOf(t))
                 ToolItem(
@@ -1006,7 +996,7 @@ fun CanvasEditScreen(
             // v34: Nokta düzenle, Çizgi düzenle, Alan boya doğrudan (Vektör düzenle yerine); boya kutusu ve arka plan
             // Çiz satırında. Diyagram, resim, yazı ve formül dokununca kendi düzenleyicisinde açılır
             // v56 K9: gelişmiş çizimde seçimi düzenleyen araçlar da burada (seçim Seç'ten Düzenle'ye geçerken korunur)
-            else -> shapeDirectTools + listOf(rotateTool, scaleTool, cropTool, moveTool, expandTool) + (if (editInEditRow) inkEditItems + selectionEditItems else emptyList()) + sceneTools
+            else -> vectorToolsItems + shapeDirectTools + listOf(rotateTool, scaleTool, cropTool, moveTool, expandTool) + (if (editInEditRow) inkEditItems + selectionEditItems else emptyList()) + sceneTools
         }
     }
     val positionText = selectionOrigin?.let { stringResource(R.string.move_position_chip, it.x.roundToInt(), it.y.roundToInt()) }
@@ -1638,11 +1628,7 @@ fun CanvasEditScreen(
                 }
             }
             // v64 K2 vektör aracı tuvalde çalışırken
-            if (viewModel.vectorTools.tool.collectAsState().value != null) {
-                Box(Modifier.fillMaxSize()) {
-                    com.karapp.drawguidance.ui.screens.canvasedit.components.V64VectorToolOverlay(viewModel.vectorTools, viewport)
-                }
-            }
+            com.karapp.drawguidance.ui.screens.canvasedit.components.V64VectorToolOverlay(viewModel.vectorTools, viewport)
             com.karapp.drawguidance.ui.screens.canvasedit.components.V56ShapeRedirectDialog(viewModel)
             com.karapp.drawguidance.ui.screens.canvasedit.components.V56TempBackButton(viewModel, Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(16.dp))
             if (textureToolOpen) com.karapp.drawguidance.ui.screens.canvasedit.components.InlineDock {
