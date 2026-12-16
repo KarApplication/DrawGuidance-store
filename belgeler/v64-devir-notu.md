@@ -84,8 +84,27 @@ Yalnız vektörel çizimde (`layerTree()` başka modda null).
 Testler: Android `V64K3RulesTest` (6), `V64K3UiTest` (2), `V64K3bRulesTest` (3), `V64K3bUiTest` (1); iOS `V64K3Tests`,
 `V64K3bTests`. Regresyon: V56*, V64*, *Layer*, V63*, V59K14b*, V59CrashSweep* geçti.
 
-## Sıradaki: K4
+## K4 (Tamam)
 
-Şekil kütüphaneleri (6.1: sanatsal çizimde yalnız çizim kılavuzları, doğa, nesneler; vektörel çizimde vektörel tasarım
-öğeleri, logo, tipografi), sanatsal çizim araçları (7: çizgi, elips, dikdörtgen, çokgen, çoklu çizgi, bezier, serbest yol,
-dinamik fırça) ve sanatsal çizimin menü düzeni (8). `V33SimpleCatalogTest.kindsAndCatalogs` burada güncellenecek.
+**Şekil kütüphaneleri** (`ShapeRegistry`, iOS `ShapePickerView`): sanatsal çizimde yalnız 3 kategori: Çizim kılavuzları
+(`gen_drawing_aids`), Doğa (`art_nature`: doğa, hayvanlar) ve Nesneler (`art_objects`: eşyalar, yiyecek, taşıtlar, şehir).
+Vektörel çizimde çizim kılavuzları dışındaki tüm `gen_*` kategorileri + yeni Logo (`gen_logo`, 12 şekil) ve Tipografi
+(`gen_typography`, 13 şekil); öne çıkanlar yok. `CatalogInfo.VERSION` 54000 → 64000, iOS içerik dosyaları yeniden dışa aktarıldı.
+`sci.*` ders şekilleri vektörel çizime gitmiyor.
+
+**Sanatsal çizim araçları** (`V64ArtisticTools`, Çizim › ekstra): çizgi, elips, dikdörtgen, çokgen, çoklu çizgi ve Bezier
+(kalem aracıyla), serbest yol (vektör kalemi, panel açmadan), dinamik fırça (hıza bağlı kalınlık aç/kapa).
+
+**Menü düzeni**: `CanvasKind.simpleChrome` (basit mod ama sanatsal çizim değil). Sanatsal çizim artık gelişmiş çizimin
+menü düzenini kullanıyor (dikeyde Seç/Ekle/Düzenle üst menüleri, yatayda sol/sağ paneller).
+
+Eski basit-sanatsal menü düzenini ve öne çıkan şekilleri doğrulayan 15 kadar Android testi
+`@Ignore("v64 K4: ...")` ile kapatıldı (V33SimpleMode, V40Ruler/SimpleEditor, V42GeneralShapes, V45*, V59CrashSweep,
+V59K18, V59K24); K14'te yeniden ele alınacak. Testler: Android `V64K4Test` (3 kural, 1 UI), iOS `V64K4Tests`.
+
+İmzalı APK (1.17.0, 64) K4 sonunda kullanıcının isteğiyle verildi; değişen dosyalar PC proje klasörüne yazıldı,
+eskileri `_eski_v64\K2-K4\` altında.
+
+## Sıradaki: K5
+
+Efektler penceresi (12 kategori; vektör şekline raster efekt canlı efekt olarak).
