@@ -49,6 +49,8 @@ struct CanvasEditScreen: View {
                     V56SelectionOverlay(vm: vm, store: vm.store)
                     // v56 aşama 6 Dönüştür paneli ve Sıvılaştır
                     V56TransformLayer(vm: vm, transform: vm.transform, liquify: vm.liquify, viewport: vm.viewport)
+                    // v64 K2 vektör aracı tuvalde çalışırken
+                    V64VectorToolOverlay(vt: vm.vectorTools, viewport: vm.viewport)
                     // v56 hızlı fırça seçici (Resim ve Basit resim, Çiz modunda) ve damlalığın canlı renk dairesi
                     QuickBrushView(vm: vm, store: vm.store, brush: vm.brush, quick: vm.quickBrush, brushPickerOpen: $brushPickerOpen)
                     EyedropperLoupeView(vm: vm)
@@ -123,7 +125,7 @@ struct CanvasEditScreen: View {
             // v59 K23 ortak yayında izleyen: düzenleyicideki değişiklikler yayıncıya, yayıncının son hali düzenleyiciye
             .overlay(alignment: .bottom) { if vm.loaded { CollabGuestBridge(vm: vm, store: vm.store, canvasLocalId: vm.canvasLocalId, onEnd: { dismiss() }) } }
             // v56 K9 madde 1/9: Dönüştür, Sıvılaştır ve Nesne kategorileri sekmeli alt panelde (üst üste binmez)
-            .overlay { if vm.loaded { V56PanelTabsHost(vm: vm, store: vm.store, transform: vm.transform, liquify: vm.liquify) } }
+            .overlay { if vm.loaded { V56PanelTabsHost(vm: vm, store: vm.store, transform: vm.transform, liquify: vm.liquify, vectorTools: vm.vectorTools) } }
             // v56 K9 madde 7: geçici tuvalde gelinen tuvale dönüş
             .overlay(alignment: .bottomLeading) { if vm.loaded { V56TempBackButton(vm: vm, store: vm.store) } }
             // v53 Elemanlar, Katmanlar ve Özellikler sağdan açılan panelde

@@ -420,6 +420,8 @@ struct AdvancedMenus: View {
         default:
             // v57 madde 1: şekil düzenlemede Düzenle satırı değişmez; nokta/çizgi araçları aynı satırda
             let shapeEditing = vm.mode == .SHAPE_EDIT
+            // v64 K2 vektörel çizimde Düzenle satırının başında Vektör araçları
+            V64VectorToolsButton(vm: vm, vt: vm.vectorTools)
             // v56 K10 ek: düzenlenemeyen seçimde düğme gizli
             if !shapeEditing && vm.canEditSelection() {
                 ChromeButton(icon: "slider.horizontal.3", label: L("v53_edit_selected"), enabled: hasSelection, id: "edit_selection") { _ = vm.editSelection() }

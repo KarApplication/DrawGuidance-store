@@ -62,6 +62,22 @@ final class SelectionController {
         return n
     }
 
+    /// v64 K2 içine alan kement: kutusu bütünüyle kementin içinde kalan elemanlar seçilir.
+    @discardableResult
+    func selectEnclosed(add: Bool, _ encloses: (FRect) -> Bool) -> Int {
+        let index = store.currentIndex()
+        let locked = store.lockedIds()
+        var found = Set<String>()
+        var n = 0
+        for e in index.elements {
+            if e.hidden || e.strokeIds.contains(where: locked.contains) { continue }
+            guard let b = ElementOps.selectionBounds(index.strokes, Set(e.strokeIds)) else { continue }
+            if encloses(b) { found.formUnion(e.allIds); n += 1 }
+        }
+        store.select(index.expand(add ? store.selection.union(found) : found))
+        return n
+    }
+
     @discardableResult
     func selectAt(_ x: Float, _ y: Float, tolerance: Float) -> Bool {
         let index = store.currentIndex()

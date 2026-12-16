@@ -105,6 +105,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
     /// v56 aşama 6 Dönüştür paneli ve Sıvılaştır.
     private(set) var transform: TransformController!
     private(set) var liquify: LiquifyController!
+    /// v64 K2 vektörel çizimde Düzenle › Vektör araçları.
+    private(set) var vectorTools: VectorToolsController!
     private(set) var v40: V40ExportController!
     /// v59 K14d animasyon yardımcısı (kareler katmanlar).
     private(set) var animation: AnimationController!
@@ -222,6 +224,15 @@ final class EditorViewModel: ObservableObject, EditorHost {
                 comicPanelRects().values.first { $0.contains(P(x, y)) }.map { [$0.left, $0.top, $0.right, $0.bottom] }
             })
         liquify = LiquifyController(store)
+        vectorTools = VectorToolsController(
+            store,
+            inkColor: { [unowned self] in brush.inkColor() },
+            brushSize: { [unowned self] in brush.settings.sizePx },
+            brushType: { [unowned self] in brush.settings.brushType },
+            shapeStyle: { [unowned self] in shapes.newShapeStyle() },
+            selectInPolygon: { [unowned self] poly in _ = selection.selectInArea(add: false) { AreaSelect.inside(poly, $0) } },
+            selectEnclosed: { [unowned self] poly in _ = selection.selectEnclosed(add: false) { b in V64VectorTools.encloses(poly, b.left, b.top, b.right, b.bottom) } }
+        )
         v40 = V40ExportController(store, images: deps.images, repository: repo)
         v45 = V45NotesComicController(store, self, pages)
         formulas = FormulaController(store, self) { [unowned self] in brush }
@@ -597,6 +608,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
         pen.onModeChange(mode)
         formulas.onModeChange(mode)
         if mode != from { handwriting.reset() }
+        // v64 K2 mod değişince tuvaldeki vektör aracı bırakılır
+        if mode != from { vectorTools?.stopTool() }
         if mode != .SELECT && mode != .SCALE && mode != .DRAW { canvasPick = .NONE }
         if mode == .DRAW && canvasPick != .EYEDROPPER { canvasPick = .NONE }
         if mode != .EDIT_PICK && mode != .SHAPE_EDIT { pendingShapeTool = nil }
@@ -781,9 +794,27 @@ final class EditorViewModel: ObservableObject, EditorHost {
     @discardableResult
     func openTransform(_ kind: TransformKind = .UNIFORM) -> Bool {
         guard v56(.TRANSFORM_PANEL) else { return false }
-        liquify.cancel()
+        liquify.cancel(); vectorTools.stopTool()
         return transform.open(kind)
     }
+
+    /// v64 K2 Vektör araçları panelini açar (yalnız vektörel çizim).
+    func openVectorTools() {
+        guard v56(.VECTOR_TOOLS) else { return }
+        liquify.cancel(); transform.cancel()
+        vectorTools.openPanel()
+    }
+
+    /// v64 K2 panelden mevcut araçlara geçiş: elips/daire şekil modu, kement ve sihirli değnek Seç'te.
+    func vectorToolShape(_ kind: ShapeKind) { vectorTools.stopTool(); selectShapeId(kind.rawValue) }
+    func vectorToolPick(_ pick: CanvasPick) {
+        vectorTools.stopTool()
+        if canvasPick != pick { toggleCanvasPick(pick) } else if mode != .SELECT { setMode(.SELECT) }
+    }
+
+    /// v64 K2 seçili açık yolları birleştirir (tek yolsa kapatır).
+    @discardableResult
+    func joinPaths() -> Bool { vectorTools.join() }
 
     /// v56 Yansıma: seçimin altına dikey çevrilmiş, dalgalı ve solan kopya (tek geri alma adımı).
     @discardableResult

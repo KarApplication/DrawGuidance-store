@@ -261,6 +261,7 @@ struct V56PanelTabsHost: View {
     @ObservedObject var store: EditorStore
     @ObservedObject var transform: TransformController
     @ObservedObject var liquify: LiquifyController
+    @ObservedObject var vectorTools: VectorToolsController
 
     var body: some View {
         V56BottomPanelHost(tabs: tabs)
@@ -291,6 +292,10 @@ struct V56PanelTabsHost: View {
         if vm.mode == .SELECT && vm.canvasPick == .MAGIC_WAND {
             t.append(BottomTab(id: "wand", icon: "wand.and.stars", title: L("v56_magic_wand"), onClose: { vm.toggleCanvasPick(.MAGIC_WAND) },
                                content: AnyView(V56WandPanel(vm: vm))))
+        }
+        if vectorTools.panel {
+            t.append(BottomTab(id: "vector_tools", icon: "scribble.variable", title: L("v64_vt_title"), onClose: { vectorTools.closePanel() },
+                               content: AnyView(V64VectorToolsPanel(vm: vm, vt: vectorTools))))
         }
         if liquify.target != nil {
             t.append(BottomTab(id: "liquify", icon: "water.waves", title: L("v56_liquify"), onClose: { liquify.cancel() },

@@ -14,7 +14,9 @@ enum V56Flags {
              // v59 K14d animasyon yardımcısı (v64: yalnız sanatsal çizim)
              ANIMATION,
              // v64 K1 piksel (raster) araçları: raster fırçalar, sıvılaştır, kaynaştırma, resmi yerinde düzenleme
-             RASTER_TOOLS
+             RASTER_TOOLS,
+             // v64 K2 Düzenle › Vektör araçları (yalnız vektörel çizim)
+             VECTOR_TOOLS
     }
 
     private static let advanced: Set<Feature> = [
@@ -34,7 +36,7 @@ enum V56Flags {
         let base: Set<Feature>
         switch kind {
         // v64 K1 gelişmiş çizim yalnız vektörel: animasyon ve piksel araçları yok
-        case .ART: base = drawing.union(advanced).union([.QUICK_BRUSH, .QUICK_BRUSH_COLOR])
+        case .ART: base = drawing.union(advanced).union([.QUICK_BRUSH, .QUICK_BRUSH_COLOR, .VECTOR_TOOLS])
         // v59 K24 sanatsal çizimde de döndürme/bozma/çarpıtma ayarları, tekrar (desen), görünüm (gradyan) ve efektler
         case .SIMPLE_ART: base = drawing.union([.QUICK_BRUSH, .QUICK_BRUSH_COLOR, .ADV_TRANSFORM, .ADV_REPEAT, .ADV_APPEARANCE, .ADV_EFFECTS, .ANIMATION, .RASTER_TOOLS])
         case .COMIC: base = drawing.union([.RASTER_TOOLS])
