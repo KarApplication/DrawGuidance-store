@@ -719,6 +719,31 @@ object V56PathOps {
                     } to closed
                 }
             }
+            // v64 K3 CorelDRAW it-çek: düğümler merkezden itilir, aradaki noktalar çekilir (amount < 0 ters)
+            EffectKind.PUSH_PULL -> {
+                val cx = (l + r) / 2; val cy = (t + b) / 2
+                val spacing = max(r - l, b - t).coerceAtLeast(1.0) / (2.0 * e.detail.coerceIn(2f, 60f))
+                val k = e.amount.toDouble().coerceIn(-1.0, 1.0) * 0.5
+                paths.map { (pts, closed) ->
+                    resample(pts, closed, spacing).mapIndexed { i, p ->
+                        val s = if (i % 2 == 0) k else -k
+                        if (!closed && (i == 0)) p else P(p.x + (p.x - cx) * s, p.y + (p.y - cy) * s)
+                    } to closed
+                }
+            }
+            // v64 K3 CorelDRAW burgu: merkeze uzaklıkla artan döndürme (amount: tam tur oranı)
+            EffectKind.TWISTER -> {
+                val cx = (l + r) / 2; val cy = (t + b) / 2
+                val maxD = all.maxOf { hypot(it.x - cx, it.y - cy) }.coerceAtLeast(1e-6)
+                val turn = e.amount.toDouble().coerceIn(-1.0, 1.0) * 2 * PI
+                paths.map { (pts, closed) ->
+                    resample(pts, closed, max(r - l, b - t).coerceAtLeast(1.0) / 120.0).map { p ->
+                        val a = turn * hypot(p.x - cx, p.y - cy) / maxD
+                        val ox = p.x - cx; val oy = p.y - cy
+                        P(cx + ox * cos(a) - oy * sin(a), cy + ox * sin(a) + oy * cos(a))
+                    } to closed
+                }
+            }
         }
     }
 

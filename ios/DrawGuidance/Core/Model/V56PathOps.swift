@@ -677,6 +677,30 @@ enum V56PathOps {
                 }
                 return (moved, closed)
             }
+        // v64 K3 CorelDRAW it-çek: düğümler merkezden itilir, aradaki noktalar çekilir (amount < 0 ters)
+        case .PUSH_PULL:
+            let cx = (l + r) / 2, cy = (t + b) / 2
+            let spacing = max(max(r - l, b - t), 1) / (2 * Double(min(max(e.detail, 2), 60)))
+            let k = min(max(Double(e.amount), -1), 1) * 0.5
+            return paths.map { (pts, closed) in
+                (resample(pts, closed, spacing).enumerated().map { (i, p) -> P in
+                    let s = i % 2 == 0 ? k : -k
+                    if !closed && i == 0 { return p }
+                    return P(p.x + (p.x - cx) * s, p.y + (p.y - cy) * s)
+                }, closed)
+            }
+        // v64 K3 CorelDRAW burgu: merkeze uzaklıkla artan döndürme
+        case .TWISTER:
+            let cx = (l + r) / 2, cy = (t + b) / 2
+            let maxD = max(all.map { hypot($0.x - cx, $0.y - cy) }.max() ?? 0, 1e-6)
+            let turn = min(max(Double(e.amount), -1), 1) * 2 * Double.pi
+            return paths.map { (pts, closed) in
+                (resample(pts, closed, max(max(r - l, b - t), 1) / 120).map { p -> P in
+                    let a = turn * hypot(p.x - cx, p.y - cy) / maxD
+                    let ox = p.x - cx, oy = p.y - cy
+                    return P(cx + ox * cos(a) - oy * sin(a), cy + ox * sin(a) + oy * cos(a))
+                }, closed)
+            }
         }
     }
 

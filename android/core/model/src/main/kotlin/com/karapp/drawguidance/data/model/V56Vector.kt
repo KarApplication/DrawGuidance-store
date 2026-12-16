@@ -66,7 +66,7 @@ data class VectorStyle(
 }
 
 /** v56 aşama 9C efekt türleri. */
-@Serializable enum class EffectKind { OFFSET, BEND, ROUGHEN, ZIGZAG, WAVE }
+@Serializable enum class EffectKind { OFFSET, BEND, ROUGHEN, ZIGZAG, WAVE, /** v64 K3 */ PUSH_PULL, TWISTER }
 
 /**
  * Bir efekt: [amount] OFFSET'te mesafe (px), BEND'de -1..1 kıvırma; [size] pürüz/zikzak genliği (px); [detail] 100 px'te

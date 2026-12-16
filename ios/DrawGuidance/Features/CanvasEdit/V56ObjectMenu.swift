@@ -3,6 +3,8 @@ import SwiftUI
 /// v56 K9 madde 9: Nesne menüsünün her kategorisi ayrı düğmeyle kendi alt panel sekmesinde açılır (Android `V56ObjectCategory`).
 enum V56ObjectCategory: String, CaseIterable {
     case align, effects, pathfinder, path_edit, `repeat`
+    /// v64 K3 CorelDRAW vektör efektleri (yalnız vektörel çizim)
+    case vector_fx
 
     var icon: String {
         switch self {
@@ -11,6 +13,7 @@ enum V56ObjectCategory: String, CaseIterable {
         case .pathfinder: return "square.on.square.intersection.dashed"
         case .path_edit: return "point.topleft.down.to.point.bottomright.curvepath"
         case .repeat: return "repeat"
+        case .vector_fx: return "wand.and.rays"
         }
     }
 
@@ -21,6 +24,7 @@ enum V56ObjectCategory: String, CaseIterable {
         case .pathfinder: return "v56_pathfinder"
         case .path_edit: return "v56_path_edit"
         case .repeat: return "v56_repeat_title"
+        case .vector_fx: return "v64_fx_title"
         }
     }
 
@@ -33,6 +37,7 @@ enum V56ObjectCategory: String, CaseIterable {
             case .pathfinder: return vm.v56(.ADV_PATHFINDER)
             case .path_edit: return vm.v56(.ADV_NODES)
             case .repeat: return vm.v56(.ADV_TRANSFORM) || vm.v56(.ADV_REPEAT)
+            case .vector_fx: return vm.v56(.VECTOR_TOOLS)
             }
         }
     }
@@ -84,6 +89,7 @@ struct V56ObjectCategoryPanel: View {
                     ])])
                 }
                 if vm.v56(.ADV_REPEAT) { V56RepeatSection(vm: vm) }
+            case .vector_fx: V64CorelFxPanel(vm: vm)
             }
         }
         .accessibilityElement(children: .contain)

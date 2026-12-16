@@ -949,6 +949,50 @@ final class EditorViewModel: ObservableObject, EditorHost {
 
     func cancelEffectsPreview() { store.endPreview() }
 
+    // MARK: v64 K3 CorelDRAW vektör efektleri
+
+    func canCorelFx(_ kind: V64CorelFx.Kind) -> Bool {
+        guard let c = store.canvas else { return false }
+        if kind == .POWERCLIP { return selection.canClipMask() || selection.hasClipMask() }
+        let locked = store.lockedIds()
+        return V64CorelFx.canApply(kind, c.strokes.filter { store.selection.contains($0.id) && !$0.hidden && !locked.contains($0.id) })
+    }
+
+    private func corelResult(_ kind: V64CorelFx.Kind, _ p: V64CorelFx.Params) -> [Stroke]? {
+        guard let c = store.canvas else { return nil }
+        return V64CorelFx.apply(c.strokes, store.selection.subtracting(store.lockedIds()), kind, p) { UUID().uuidString.lowercased() }
+    }
+
+    /// Efekt önizlemesi (geçmişe girmez); uygulanamazsa önizleme kalkar.
+    @discardableResult
+    func previewCorelFx(_ kind: V64CorelFx.Kind, _ p: V64CorelFx.Params) -> Bool {
+        guard let r = corelResult(kind, p) else { store.endPreview(); return false }
+        store.previewStrokes(r)
+        return true
+    }
+
+    func cancelCorelFx() { store.endPreview() }
+
+    /// Efekti uygular (tek geri alma adımı); zarf, perspektif ve PowerClip mevcut araçlardır.
+    @discardableResult
+    func applyCorelFx(_ kind: V64CorelFx.Kind, _ p: V64CorelFx.Params) -> Bool {
+        store.endPreview()
+        switch kind {
+        case .ENVELOPE: return envelopeDistort()
+        case .PERSPECTIVE: return openTransform(.DISTORT)
+        case .POWERCLIP:
+            if selection.hasClipMask() { selection.releaseClipMask(); return true }
+            if selection.canClipMask() { selection.clipMask(); return true }
+            return false
+        default:
+            guard let before = store.canvas.map({ Set($0.strokes.map(\.id)) }), let r = corelResult(kind, p) else { return false }
+            store.commit(r, useArea: false)
+            let added = r.map(\.id).filter { !before.contains($0) }
+            if !added.isEmpty { store.select(store.selection.union(added)) }
+            return true
+        }
+    }
+
     /// Efektleri uygular (tek geri alma adımı; liste boşsa efektler kaldırılır).
     func applyEffects(_ effects: [VectorEffect]) {
         store.endPreview()

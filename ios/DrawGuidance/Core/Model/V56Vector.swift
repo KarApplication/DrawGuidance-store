@@ -80,7 +80,7 @@ struct VectorStyle: Codable, Equatable {
 }
 
 /// v56 aşama 9C efekt türleri ve efekt (Android `VectorEffect`).
-enum EffectKind: String, KotlinEnum { case OFFSET, BEND, ROUGHEN, ZIGZAG, WAVE; static var fallback: EffectKind { .OFFSET } }
+enum EffectKind: String, KotlinEnum { case OFFSET, BEND, ROUGHEN, ZIGZAG, WAVE, /* v64 K3 */ PUSH_PULL, TWISTER; static var fallback: EffectKind { .OFFSET } }
 
 struct VectorEffect: Codable, Equatable {
     var kind: EffectKind

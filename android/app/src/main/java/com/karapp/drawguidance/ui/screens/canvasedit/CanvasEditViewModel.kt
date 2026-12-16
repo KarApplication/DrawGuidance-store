@@ -1902,6 +1902,51 @@ class CanvasEditViewModel(
     fun reverseSelectedPaths(): Boolean = store.canvas.value?.let { pathCommit(com.karapp.drawguidance.data.model.V56PathOps.reversePaths(it.strokes, store.selection), false) } == true
     fun envelopeDistort(): Boolean = store.canvas.value?.let { pathCommit(com.karapp.drawguidance.data.model.V56PathOps.envelope(it.strokes, store.selection), false) } == true
 
+    // ---------------------------------------------------------------- v64 K3 CorelDRAW vektör efektleri
+
+    /** Seçimde bu vektör efekti uygulanabilir mi. */
+    fun canCorelFx(kind: com.karapp.drawguidance.data.model.V64CorelFx.Kind): Boolean {
+        val c = store.canvas.value ?: return false
+        if (kind == com.karapp.drawguidance.data.model.V64CorelFx.Kind.POWERCLIP) return canClipMask() || hasClipMask()
+        return com.karapp.drawguidance.data.model.V64CorelFx.canApply(kind, c.strokes.filter { it.id in store.selection && !it.hidden && it.id !in store.lockedIds() })
+    }
+
+    private fun corelResult(kind: com.karapp.drawguidance.data.model.V64CorelFx.Kind, p: com.karapp.drawguidance.data.model.V64CorelFx.Params): List<Stroke>? {
+        val c = store.canvas.value ?: return null
+        return com.karapp.drawguidance.data.model.V64CorelFx.apply(c.strokes, store.selection - store.lockedIds(), kind, p) { java.util.UUID.randomUUID().toString() }
+    }
+
+    /** Efekt önizlemesi (geçmişe girmez). Uygulanamazsa önizleme kalkar, false döner. */
+    fun previewCorelFx(kind: com.karapp.drawguidance.data.model.V64CorelFx.Kind, p: com.karapp.drawguidance.data.model.V64CorelFx.Params): Boolean {
+        val r = corelResult(kind, p)
+        if (r == null) { store.endPreview(); return false }
+        store.previewStrokes(r)
+        return true
+    }
+
+    fun cancelCorelFx() { store.endPreview() }
+
+    /**
+     * Efekti uygular (tek geri alma adımı). Zarf, perspektif ve PowerClip uygulamadaki zarf bozma, Dönüştür › Bozma ve
+     * kırpma maskesidir.
+     */
+    fun applyCorelFx(kind: com.karapp.drawguidance.data.model.V64CorelFx.Kind, p: com.karapp.drawguidance.data.model.V64CorelFx.Params): Boolean {
+        store.endPreview()
+        return when (kind) {
+            com.karapp.drawguidance.data.model.V64CorelFx.Kind.ENVELOPE -> envelopeDistort()
+            com.karapp.drawguidance.data.model.V64CorelFx.Kind.PERSPECTIVE -> openTransform(com.karapp.drawguidance.data.model.TransformKind.DISTORT)
+            com.karapp.drawguidance.data.model.V64CorelFx.Kind.POWERCLIP -> if (hasClipMask()) { releaseClipMask(); true } else if (canClipMask()) { clipMask(); true } else false
+            else -> {
+                val before = store.canvas.value?.strokes?.map { it.id }?.toSet() ?: return false
+                val r = corelResult(kind, p) ?: return false
+                store.commit(r, useArea = false)
+                val added = r.map { it.id }.filter { it !in before }
+                if (added.isNotEmpty()) store.select(store.selection + added)
+                true
+            }
+        }
+    }
+
     /** Seçimin efektleri (ilk efekt uygulanabilir elemanın). */
     fun selectedEffects(): List<com.karapp.drawguidance.data.model.VectorEffect> =
         store.canvas.value?.strokes?.firstOrNull { it.id in store.selection && com.karapp.drawguidance.data.model.V56PathOps.effectable(it) }?.style2?.effects.orEmpty()

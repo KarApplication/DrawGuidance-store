@@ -85,6 +85,8 @@ func effectLabelKey(_ kind: EffectKind) -> String {
     case .ROUGHEN: return "v56_fx_roughen"
     case .ZIGZAG: return "v56_fx_zigzag"
     case .WAVE: return "v56_fx_wave"
+    case .PUSH_PULL: return "v64_fx_push_pull"
+    case .TWISTER: return "v64_fx_twister"
     }
 }
 
@@ -116,6 +118,7 @@ struct V56EffectsSheet: View {
                                 switch k {
                                 case .OFFSET: list.append(VectorEffect(k, amount: 8))
                                 case .BEND: list.append(VectorEffect(k, amount: 0.3))
+                                case .PUSH_PULL, .TWISTER: list.append(VectorEffect(k, amount: 0.4, detail: 8))
                                 default: list.append(VectorEffect(k, size: 6, detail: 6, seed: list.count + 1))
                                 }
                                 vm.previewEffects(list)
@@ -135,7 +138,7 @@ struct V56EffectsSheet: View {
                         case .OFFSET:
                             Text(L("v56_fx_distance", Int(e.amount.rounded()))).font(.caption).foregroundStyle(.secondary)
                             slider(e.amount, -60...60, round: true) { v in update(i) { $0.amount = v } }
-                        case .BEND:
+                        case .BEND, .PUSH_PULL, .TWISTER:
                             Text(L("v56_fx_amount") + " · \(Int((e.amount * 100).rounded()))%").font(.caption).foregroundStyle(.secondary)
                             slider(e.amount, -1...1, round: false) { v in update(i) { $0.amount = v } }
                         default:

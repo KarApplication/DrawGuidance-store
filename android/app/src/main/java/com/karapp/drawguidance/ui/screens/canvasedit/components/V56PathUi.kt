@@ -101,6 +101,8 @@ fun effectLabel(kind: EffectKind): Int = when (kind) {
     EffectKind.ROUGHEN -> R.string.v56_fx_roughen
     EffectKind.ZIGZAG -> R.string.v56_fx_zigzag
     EffectKind.WAVE -> R.string.v56_fx_wave
+    EffectKind.PUSH_PULL -> R.string.v64_fx_push_pull
+    EffectKind.TWISTER -> R.string.v64_fx_twister
 }
 
 /** Efekt listesi: ekle, ayarla, kaldır; önizlemeli, Uygula tek geri alma adımı. */
@@ -121,6 +123,7 @@ fun V56EffectsDialog(viewModel: CanvasEditViewModel, onClose: () -> Unit) {
                             list = list + when (k) {
                                 EffectKind.OFFSET -> VectorEffect(k, amount = 8f)
                                 EffectKind.BEND -> VectorEffect(k, amount = 0.3f)
+                                EffectKind.PUSH_PULL, EffectKind.TWISTER -> VectorEffect(k, amount = 0.4f, detail = 8f)
                                 else -> VectorEffect(k, size = 6f, detail = 6f, seed = list.size + 1)
                             }
                         }, Modifier.testTag("v56_fx_add_${k.name.lowercase()}"))
@@ -138,7 +141,7 @@ fun V56EffectsDialog(viewModel: CanvasEditViewModel, onClose: () -> Unit) {
                             Text(stringResource(R.string.v56_fx_distance, e.amount.roundToInt()), style = MaterialTheme.typography.labelSmall, color = muted)
                             NeuSlider(e.amount, { set(e.copy(amount = it.roundToInt().toFloat())) }, -60f..60f, Modifier.widthIn(min = 220.dp))
                         }
-                        EffectKind.BEND -> {
+                        EffectKind.BEND, EffectKind.PUSH_PULL, EffectKind.TWISTER -> {
                             Text(stringResource(R.string.v56_fx_amount) + " · ${(e.amount * 100).roundToInt()}%", style = MaterialTheme.typography.labelSmall, color = muted)
                             NeuSlider(e.amount, { set(e.copy(amount = it)) }, -1f..1f, Modifier.widthIn(min = 220.dp))
                         }

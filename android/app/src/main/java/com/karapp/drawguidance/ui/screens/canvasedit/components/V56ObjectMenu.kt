@@ -40,6 +40,8 @@ enum class V56ObjectCategory(val id: String, val icon: ImageVector, val title: I
     PATHFINDER("pathfinder", Icons.Filled.JoinInner, R.string.v56_pathfinder),
     PATH_EDIT("path_edit", Icons.Filled.Timeline, R.string.v56_path_edit),
     REPEAT("repeat", Icons.Filled.Repeat, R.string.v56_repeat_title),
+    /** v64 K3 CorelDRAW vektör efektleri (yalnız vektörel çizim). */
+    VECTOR_FX("vector_fx", Icons.Filled.AutoFixHigh, R.string.v64_fx_title),
 }
 
 /** Bu çizimde açık olan Nesne kategorileri. */
@@ -50,6 +52,7 @@ fun v56ObjectCategories(viewModel: CanvasEditViewModel): List<V56ObjectCategory>
         V56ObjectCategory.PATHFINDER -> viewModel.v56(V56Flags.Feature.ADV_PATHFINDER)
         V56ObjectCategory.PATH_EDIT -> viewModel.v56(V56Flags.Feature.ADV_NODES)
         V56ObjectCategory.REPEAT -> viewModel.v56(V56Flags.Feature.ADV_TRANSFORM) || viewModel.v56(V56Flags.Feature.ADV_REPEAT)
+        V56ObjectCategory.VECTOR_FX -> viewModel.v56(V56Flags.Feature.VECTOR_TOOLS)
     }
 }
 
@@ -91,6 +94,7 @@ fun V56ObjectCategoryPanel(viewModel: CanvasEditViewModel, category: V56ObjectCa
                 // v56 aşama 8A canlı tekrar: doğrusal, ızgara, dairesel, aynalı, adımla çoğalt
                 V56RepeatSection(viewModel)
             }
+            V56ObjectCategory.VECTOR_FX -> V64CorelFxPanel(viewModel)
         }
     }
     effect?.let { e -> V56EffectDialog(viewModel, e) { effect = null } }
