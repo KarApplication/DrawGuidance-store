@@ -108,3 +108,5 @@ eskileri `_eski_v64\K2-K4\` altında.
 ## Sıradaki: K5
 
 Efektler penceresi (12 kategori; vektör şekline raster efekt canlı efekt olarak).
+
+17 Aralık 2026: Ahmet'in efekt listesi plana eklendi (`v64-plan.md` › "Efekt penceresi: efekt listesi"). 12 kategoride 195 efekt: 35'i uygulamada var (yeni pencereye taşınacak), 40'ı kısmen var (altyapısı kullanılacak), 120'si yeni. K5: kategori 1–4, K6: 5–8, K7: 9–12.

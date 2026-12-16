@@ -37,9 +37,9 @@ Tarih: 15 Aralık 2026. Taban: `KarApplication/DrawGuidance-store` `ios/v63` (`d
 | K4b | Vektörel çizimde Düzenle › Vektör araçları tek düğmesinin dağıtılması (ek istek, 2026-12-16): **Şekillendir** Düzenle alt menüsünde ayrı düğme (genişlik, bük, girdap, büz, şişir, tarak, kristalleştir, buruştur, yumuşat, yol silgisi; boyut ve güç ayarı); **Çiz** grubu Çiz alt menüsüne (vektör kalem, elips, daire, eğrilik çemberi); **Seç** grubu Seç alt menüsüne (kement, çokgen kement, kapsayan kement, sihirli değnek); **Yol** Düzenle alt menüsünde ayrı düğme (birleştir). Her düğmenin seçenekleri yine alt panelde açılır; eski tek "Vektör araçları" düğmesi kalkar. Yalnız vektörel çizim; Android ve iOS birlikte | Bekliyor |
 | K4c | Sanatsal çizim Krita gibi (ek istek, 2026-12-16): sanatsal çizim için gerekli hem raster hem vektör araçlar, Krita'daki gibi çalışır. Önce Krita araç kutusuyla eşdeğer tablosu (Krita kılavuzu docs.krita.org ve yazılı eğitimler; video izlenemiyor, yerine kılavuz ve eğitim metinleri). Katman modeli: raster (boya) katmanı + vektör katmanı. Çizim araçları (çizgi, dikdörtgen, elips, çokgen, çoklu çizgi, Bezier, serbest yol, dinamik fırça, çoklu fırça, kaligrafi) raster katmanda seçili fırçayla piksel olarak işlenir, vektör katmanda düzenlenebilir vektör şekil olur. Şekil seç/şekil düzenle yalnız vektör katmanda. Eksikse eklenecekler: kırp, taşı, dönüştür, doldur, kapatıp doldur, gradyan, renk alma, renklendirme maskesi, akıllı yama, çizim yardımcıları, referans görseller, ölçü; seçimler: dikdörtgen, elips, serbest, çokgen, bitişik (sihirli değnek), yol, benzer renk, manyetik. Her araç Krita'daki işlevle denetlenir. K4'teki çoklu çizgi, Bezier, serbest yol ve dinamik fırça bu modele uyarlanır | Bekliyor |
 | K4d | Özellikler penceresi (ek istek, 2026-12-16): çizim (fırça) ve şekil özellik penceresindeki tüm seçenekler dikey ve yatay telefon ekranında görünür ve ayırt edilebilir olur (kesilen, üst üste binen, çok küçük ya da birbirine benzeyen öğe kalmaz; bölüm başlıkları, yeterli dokunma alanı, kaydırma); en küçük telefon boyutlarında iki yönde ekran testleri. Konum ve boyut (X, Y, genişlik, yükseklik) giriş kutularının yanına kaydırma tutamacı: sağa kaydırınca artırır, sola kaydırınca azaltır, adım kaydırma hızına göre büyür (yavaşta ince, hızlıda kaba ayar); tek geri alma adımı, oranı koru ile uyumlu. Android ve iOS birlikte | Bekliyor |
-| K5 | Efekt seçme penceresi, 12 kategori (9): 1 renk ve ton, 2 bulanıklaştırma, 3 keskinleştirme, 4 gürültü ve doku | Bekliyor |
-| K6 | Efekt penceresi devamı (9): 5 sanatsal, 6 kenar ve kontur, 7 deformasyon, 8 ışık ve gölge | Bekliyor |
-| K7 | Efekt penceresi sonu (9): 9 kabartma ve yüzey, 10 piksel ve palet, 11 morfolojik, 12 özel görüntü işleme | Bekliyor |
+| K5 | Efekt seçme penceresi, 12 kategori (9): 1 renk ve ton, 2 bulanıklaştırma, 3 keskinleştirme, 4 gürültü ve doku. Efektler: aşağıdaki "Efekt listesi" (Ahmet, 17 Aralık) | Bekliyor |
+| K6 | Efekt penceresi devamı (9): 5 sanatsal, 6 kenar ve kontur, 7 deformasyon, 8 ışık ve gölge (efekt listesi) | Bekliyor |
+| K7 | Efekt penceresi sonu (9): 9 kabartma ve yüzey, 10 piksel ve palet, 11 morfolojik, 12 özel görüntü işleme (efekt listesi) | Bekliyor |
 | K8 | Not alma tablosu: 9×9 pasif ızgaradan seçilerek satır/sütun belirleme; eklendikten sonra alttaki Seç panelinden satır/sütun ve diğer ayarlar (12) | Bekliyor |
 | K9–K13 | Fen şekilleri planı (11, `fen-sekilleri-genisletme-plani.md`): ortak hata sistemi + parametre adları + kimya Madde 1–2; F1 canlandırma + F2; kimya 3, 5, 7; fizik F3–F5 + F7 GIF/MP4; kimya 4, 6, 8; fizik F8–F9; biyoloji B1–B8 | Bekliyor |
 | K14 | Kütüphane soyutlamaları, kod, hız ve bellek optimizasyonu; iOS menü/panel/pencere düzeninin Android ile birebir aynılığının denetimi (13) | Bekliyor |
@@ -79,5 +79,276 @@ genişletilir.
 | Sanatsal: Line, Ellipse, Rectangle, Polygon | Şekil ekle ve çizim düzeltme (`fix_*`) | Var. Sanatsal menüye araç olarak alınacak |
 | Polyline / Bezier / Freehand path | Kalem aracı (bezier yol), `fix_polyline` | Kısmen. Ayrı Polyline ve Serbest yol araçları yeni |
 | Dynamic brush | Yok (basınç ve eğim var, hıza bağlı dinamik yok) | Yeni |
-| Efekt penceresi (9) | ImageLook 16, FilterKind 5, ComicFilter 4, ayarlar (parlaklık, kontrast, eğriler, renk dengesi, HSL, vinyet, gren, keskinlik, bulanıklık), sıvılaştır | Yaklaşık 35 efekt var; kalan ~200 yeni. Var olanlar yeni pencereye taşınacak |
+| Efekt penceresi (9) | ImageLook 16, FilterKind 5, ComicFilter 4, ayarlar (parlaklık, kontrast, eğriler, renk dengesi, HSL, vinyet, gren, keskinlik, bulanıklık), sıvılaştır | Ayrıntı: "Efekt listesi" bölümü (195 efekt: 35 var, 40 kısmen, 120 yeni). Var olanlar yeni pencereye taşınacak |
 | Tablo (12) | `v52_table_*` satır/sütun sayısı, başlık, çizgi, görünüm | Var. 9×9 seçici ve seç panelinden satır/sütun yeni |
+
+## Efekt penceresi: efekt listesi (Ahmet, 17 Aralık 2026)
+
+Ahmet'in 17 Aralık 2026 listesi. K5–K7 bu listeyle yapılır. "Uygulamada" sütunu 17 Aralık taraması: **Var** olan yeni pencereye taşınır (gerekiyorsa ayarı genişler), **Kısmen** olanın altyapısı kullanılır, **Yeni** olan yazılır. Görünen adlar 9 dile çevrilir; listedeki İngilizce adlar karşılık olarak tutulur.
+
+Toplam 195 efekt (Emboss iki kategoride sayıldı): 35 var, 40 kısmen, 120 yeni.
+
+Ortak kurallar:
+
+- Her efektin ayarları (miktar, yarıçap, açı, eşik…) ve canlı önizlemesi olur; Uygula, İptal ve Sıfırla.
+- Sanatsal çizimde seçili raster katmana ya da seçime uygulanır. Vektör şekilde canlı efekt olur (şekil vektör kalır, efekt sonradan değiştirilir ya da kaldırılır; Kararlar).
+- İki kategoride geçen efekt (Emboss: 6 ve 9) tek uygulamadır, iki kategoride de görünür. Benzer efektler (Pointillism/Pointillize, Contour Detection/Contour Extraction, Twirl/Swirl, Pixelize/Pixel Art) ortak altyapıyla, ayrı ayarlarla yapılır.
+- Android ve iOS aynı algoritmayı kullanır; her efekt için aynı girdiye aynı (ya da tanımlı tolerans içinde) çıktı veren birim testi.
+- Büyük resimlerde işlem arka planda ve iptal edilebilir; ilerleme gösterilir, arayüz donmaz. Önizleme küçültülmüş resimde hesaplanır.
+- Var olan efektlerin (ImageLook, FilterKind, ComicFilter, ayarlar) eski kayıtları aynı görünür.
+
+### 1. Renk ve ton (K5; 25 efekt: 14 var, 3 kısmen, 8 yeni)
+
+| Efekt | Türkçe ad | Uygulamada | Not |
+|---|---|---|---|
+| Brightness | Parlaklık | Var | `ImageAdjust.brightness` |
+| Contrast | Kontrast | Var | `ImageAdjust.contrast` |
+| Auto Contrast | Otomatik kontrast | Yeni |  |
+| Exposure | Pozlama | Var | `PhotoLight.exposure` |
+| Gamma Correction | Gama düzeltme | Yeni |  |
+| Levels | Düzeyler | Yeni | giriş/çıkış siyah-beyaz-gama, kanal başına |
+| Curves | Eğriler | Var | renk ayarları › Eğriler |
+| Color Balance | Renk dengesi | Var | `PhotoBalance` (gölge/orta/vurgu) |
+| Hue | Ton | Var | HSL (8 renk aralığı) |
+| Saturation | Doygunluk | Var | `ImageAdjust.saturation` |
+| Vibrance | Canlılık | Var | `PhotoLight.vibrance` |
+| Temperature | Sıcaklık | Var | `ImageAdjust.warmth` |
+| Tint | Renk tonu | Var | `ImageAdjust.tint` |
+| Invert Colors | Renkleri ters çevir | Var | `ImageLook.INVERT` |
+| Grayscale | Gri tonlama | Var | `ImageLook.GRAYSCALE` |
+| Desaturate | Rengi sök | Kısmen | doygunluk −1; parlaklık yöntemi seçimi yeni |
+| Threshold | Eşik | Yeni |  |
+| Posterize | Posterleştir | Var | `ImageLook.POSTERIZE`; düzey sayısı ayarı yeni |
+| Colorize | Renklendir | Kısmen | `ImageLook.DUOTONE` yakın; tek renk tonu + doygunluk yeni |
+| Gradient Map | Gradyan haritası | Var | v59 K14a |
+| Color Lookup (LUT) | Renk arama tablosu (LUT) | Yeni | .cube dosyası içe aktarma + hazır LUT'lar |
+| Selective Color | Seçici renk | Kısmen | HSL aralıkları var; CMYK tarzı seçici renk yeni |
+| Channel Mixer | Kanal karıştırıcı | Yeni |  |
+| Color Transfer | Renk aktarımı | Yeni | başka bir resmin renk dağılımını uygular |
+| Color to Alpha | Rengi saydamlığa çevir | Yeni |  |
+
+### 2. Bulanıklaştırma (K5; 15 efekt: 2 var, 2 kısmen, 11 yeni)
+
+| Efekt | Türkçe ad | Uygulamada | Not |
+|---|---|---|---|
+| Box Blur | Kutu bulanıklığı | Yeni |  |
+| Gaussian Blur | Gauss bulanıklığı | Var | `ImageAdjust.blur`; yarıçap ayarı genişler |
+| Motion Blur | Hareket bulanıklığı | Var | `FilterKind.MOTION_BLUR` |
+| Radial Blur | Dairesel bulanıklık | Yeni |  |
+| Zoom Blur | Yakınlaştırma bulanıklığı | Yeni |  |
+| Lens Blur | Mercek bulanıklığı | Yeni |  |
+| Bokeh Blur | Bokeh bulanıklığı | Yeni | diyafram şekli seçimi |
+| Surface Blur | Yüzey bulanıklığı | Yeni | kenarı koruyan |
+| Bilateral Blur | İki taraflı bulanıklık | Yeni |  |
+| Median Blur | Medyan bulanıklığı | Yeni |  |
+| Directional Blur | Yönlü bulanıklık | Kısmen | hareket bulanıklığının tek yönlü hali |
+| Angular Blur | Açısal (dönme) bulanıklık | Yeni |  |
+| Tilt-Shift Blur | Tilt-shift bulanıklığı | Kısmen | `FilterKind.PERSPECTIVE_BLUR` ortayı keskin tutar; bant konumu/açısı yeni |
+| Depth of Field Blur | Alan derinliği bulanıklığı | Yeni | derinlik maskesi: gradyan ya da arka plan kaldırıcının maskesi |
+| Smart Blur | Akıllı bulanıklık | Yeni | eşikli, kenar korumalı |
+
+### 3. Keskinleştirme ve detay (K5; 10 efekt: 2 var, 2 kısmen, 6 yeni)
+
+| Efekt | Türkçe ad | Uygulamada | Not |
+|---|---|---|---|
+| Sharpen | Keskinleştir | Var | `ImageAdjust.sharpen` |
+| Unsharp Mask | Keskinlik maskesi | Kısmen | miktar/yarıçap/eşik ayarları yeni |
+| High Pass | Yüksek geçiren | Yeni |  |
+| Clarity | Netlik | Var | `PhotoLight.clarity` |
+| Texture Enhancement | Doku güçlendirme | Yeni |  |
+| Detail Enhancement | Detay güçlendirme | Yeni |  |
+| Edge Enhancement | Kenar güçlendirme | Yeni |  |
+| Local Contrast | Yerel kontrast | Kısmen | netlikle aynı altyapı; ayrı yarıçap ayarı |
+| High Frequency Enhancement | Yüksek frekans güçlendirme | Yeni |  |
+| Mean Removal | Ortalama çıkarma | Yeni | 3×3 keskinleştirme çekirdeği |
+
+### 4. Gürültü ve doku (K5; 13 efekt: 1 var, 4 kısmen, 8 yeni)
+
+| Efekt | Türkçe ad | Uygulamada | Not |
+|---|---|---|---|
+| Add Noise | Gürültü ekle | Kısmen | `ImageAdjust.grain`; renkli/tek renk seçimi yeni |
+| Gaussian Noise | Gauss gürültüsü | Yeni |  |
+| Uniform Noise | Düzgün gürültü | Yeni |  |
+| Salt and Pepper Noise | Tuz-biber gürültüsü | Yeni |  |
+| Film Grain | Film greni | Var | `ImageAdjust.grain`; tane boyutu ayarı yeni |
+| Paper Texture | Kâğıt dokusu | Kısmen | fırça gren dokuları (v56) var; resme bindirme yeni |
+| Canvas Texture | Tuval dokusu | Kısmen | aynı |
+| Watercolor Paper Texture | Suluboya kâğıdı dokusu | Kısmen | aynı |
+| Noise Reduction | Gürültü azaltma | Yeni |  |
+| Gaussian Noise Reduction | Gauss gürültü azaltma | Yeni |  |
+| Median Denoise | Medyan gürültü giderme | Yeni |  |
+| Wavelet Denoise | Dalgacık gürültü giderme | Yeni |  |
+| Dust and Scratches | Toz ve çizikler | Yeni |  |
+
+### 5. Sanatsal efektler (K6; 27 efekt: 6 var, 2 kısmen, 19 yeni)
+
+| Efekt | Türkçe ad | Uygulamada | Not |
+|---|---|---|---|
+| Oil Painting | Yağlı boya | Var | `ImageLook.OIL`; fırça boyu/detay ayarı yeni |
+| Watercolor | Suluboya | Yeni |  |
+| Gouache | Guaj | Yeni |  |
+| Acrylic Painting | Akrilik boya | Yeni |  |
+| Pastel | Pastel | Yeni |  |
+| Colored Pencil | Kuru boya | Yeni |  |
+| Pencil Sketch | Karakalem eskiz | Var | `ImageLook.SKETCH` |
+| Charcoal | Kömür kalem | Yeni |  |
+| Ink Drawing | Mürekkep çizim | Yeni |  |
+| Pen and Ink | Kalem ve mürekkep | Yeni |  |
+| Comic Book | Çizgi roman | Var | `ComicFilter.COMIC` |
+| Manga | Manga | Var | `ComicFilter.MANGA` |
+| Halftone | Yarım ton (raster nokta) | Var | `ComicFilter.HALFTONE` |
+| Crosshatching | Çapraz tarama | Yeni |  |
+| Stippling | Noktalama | Yeni |  |
+| Pointillism | Noktacılık | Yeni |  |
+| Line Art | Çizgi sanatı | Yeni |  |
+| Cartoon | Karikatür | Yeni |  |
+| Cel Shading | Cel gölgelendirme | Yeni |  |
+| Pop Art | Pop art | Var | `ComicFilter.POP` |
+| Vintage Poster | Eski afiş | Kısmen | `ImageLook.VINTAGE` yakın |
+| Woodcut | Ahşap baskı | Yeni |  |
+| Linocut | Linol baskı | Yeni |  |
+| Engraving | Gravür | Yeni |  |
+| Etching | Asitle oyma (etching) | Yeni |  |
+| Lithography | Taş baskı | Yeni |  |
+| Pixel Art | Piksel sanatı | Kısmen | `ImageLook.PIXELATE` + palet (kategori 10) |
+
+### 6. Kenar ve kontur (K6; 14 efekt: 1 var, 3 kısmen, 10 yeni)
+
+| Efekt | Türkçe ad | Uygulamada | Not |
+|---|---|---|---|
+| Edge Detection | Kenar bulma | Yeni |  |
+| Sobel Edge | Sobel kenarı | Yeni |  |
+| Canny Edge | Canny kenarı | Yeni |  |
+| Laplacian Edge | Laplace kenarı | Yeni |  |
+| Prewitt Edge | Prewitt kenarı | Yeni |  |
+| Contour Detection | Kontur bulma | Kısmen | resimden çizim (vektörleştirme, v50) altyapısı |
+| Outline | Dış çizgi | Yeni |  |
+| Find Edges | Kenarları bul | Yeni |  |
+| Edge Glow | Kenar parıltısı | Yeni |  |
+| Line Extraction | Çizgi çıkarma | Kısmen | vektörleştirme altyapısı |
+| Sketch Edges | Eskiz kenarları | Yeni |  |
+| Emboss | Kabartma | Var | `ImageLook.EMBOSS` (kategori 9'da da) |
+| Relief | Rölyef | Yeni |  |
+| Bevel | Eğim | Kısmen | vektörde K3 eğim var; raster yeni |
+
+### 7. Deformasyon ve geometrik (K6; 19 efekt: 1 var, 9 kısmen, 9 yeni)
+
+| Efekt | Türkçe ad | Uygulamada | Not |
+|---|---|---|---|
+| Wave | Dalga | Kısmen | vektörde `EffectKind.WAVE`; raster yeni |
+| Ripple | Dalgacık | Yeni |  |
+| Twirl | Burgu | Kısmen | vektörde `Effect.TWIRL`, sıvılaştır; raster filtre yeni |
+| Swirl | Girdap | Kısmen | aynı |
+| Pinch | Sıkıştır | Kısmen | vektörde `PUCKER`, sıvılaştır |
+| Bulge | Şişir | Kısmen | vektörde `BLOAT`, sıvılaştır |
+| Spherize | Küreselleştir | Yeni |  |
+| Distort | Bozma | Kısmen | dönüştür › bozma (`TransformKind`) |
+| Displacement Map | Yer değiştirme haritası | Yeni |  |
+| Perspective Transform | Perspektif dönüşüm | Var | dönüştür paneli |
+| Lens Distortion | Mercek bozulması | Yeni | fıçı/yastık |
+| Fisheye | Balık gözü | Yeni |  |
+| Polar Coordinates | Kutupsal koordinatlar | Yeni |  |
+| Kaleidoscope | Kaleydoskop | Kısmen | simetri (v56) var; filtre yeni |
+| Mirror | Ayna | Kısmen | çevir ve simetri var; yarıyı yansıtma filtresi yeni |
+| Tile | Döşe | Yeni |  |
+| Seamless Tile | Dikişsiz döşeme | Yeni |  |
+| Offset | Kaydır (sarmalı) | Yeni |  |
+| Shear | Eğ | Kısmen | dönüştür paneli |
+
+### 8. Işık ve gölge (K6; 18 efekt: 4 var, 7 kısmen, 7 yeni)
+
+| Efekt | Türkçe ad | Uygulamada | Not |
+|---|---|---|---|
+| Drop Shadow | Gölge | Kısmen | vektörde K3 gölge var; raster katman/resim için yeni |
+| Inner Shadow | İç gölge | Kısmen | aynı |
+| Outer Glow | Dış parıltı | Kısmen | `ImageLook.GLOW` yakın |
+| Inner Glow | İç parıltı | Yeni |  |
+| Bloom | Işıma (bloom) | Var | `FilterKind.BLOOM` |
+| Gaussian Glow | Gauss parıltısı | Yeni |  |
+| Light Rays | Işık hüzmeleri | Yeni |  |
+| God Rays | Tanrı ışınları | Yeni |  |
+| Lens Flare | Mercek parlaması | Yeni |  |
+| Vignette | Vinyet | Var | `ImageAdjust.vignette` |
+| Ambient Light | Ortam ışığı | Yeni |  |
+| Rim Light | Kenar ışığı | Yeni |  |
+| Highlight | Vurgular | Var | `PhotoLight.highlights` |
+| Shadow Enhancement | Gölge güçlendirme | Var | `PhotoLight.shadows` |
+| Dodge | Açma (dodge) | Kısmen | fırça olarak var (v51); filtre olarak yeni |
+| Burn | Yakma (burn) | Kısmen | aynı |
+| Soft Light | Yumuşak ışık | Kısmen | karışım modu olarak var; renkle bindirme filtresi yeni |
+| Hard Light | Sert ışık | Kısmen | aynı |
+
+### 9. Kabartma ve yüzey (K7; 11 efekt: 1 var, 1 kısmen, 9 yeni)
+
+| Efekt | Türkçe ad | Uygulamada | Not |
+|---|---|---|---|
+| Emboss | Kabartma | Var | kategori 6 ile aynı efekt |
+| Bump Map | Tümsek haritası | Yeni |  |
+| Normal Map | Normal haritası | Yeni |  |
+| Height Map | Yükseklik haritası | Yeni |  |
+| Phong Bumpmap | Phong tümsek haritası | Yeni |  |
+| Metallic Effect | Metal efekti | Yeni |  |
+| Chrome Effect | Krom efekti | Yeni |  |
+| Glass Effect | Cam efekti | Yeni |  |
+| Plastic Effect | Plastik efekti | Yeni |  |
+| Bevel and Emboss | Eğim ve kabartma | Kısmen | vektörde K3 eğim |
+| Surface Relief | Yüzey rölyefi | Yeni |  |
+
+### 10. Piksel ve renk paleti (K7; 13 efekt: 1 var, 2 kısmen, 10 yeni)
+
+| Efekt | Türkçe ad | Uygulamada | Not |
+|---|---|---|---|
+| Pixelize | Pikselleştir | Var | `ImageLook.PIXELATE`; hücre boyu ayarı yeni |
+| Mosaic | Mozaik | Kısmen | piksel altyapısı; derz çizgisi yeni |
+| Crystallize | Kristalleştir | Yeni | raster (vektördeki K2 kristalleştir ayrı) |
+| Pointillize | Noktala | Yeni | kategori 5'teki noktacılıkla altyapı ortak |
+| Color Quantization | Renk nicemleme | Kısmen | posterleştir yakın |
+| Palettize | Paletle | Yeni |  |
+| Index Color | Dizinli renk | Yeni |  |
+| Dithering | Titreşim (dithering) | Yeni |  |
+| Ordered Dithering | Sıralı titreşim | Yeni |  |
+| Floyd-Steinberg Dithering | Floyd-Steinberg titreşimi | Yeni |  |
+| Bayer Dithering | Bayer titreşimi | Yeni |  |
+| Color Reduction | Renk azaltma | Yeni |  |
+| Palette Extraction | Palet çıkarma | Yeni | çıkan palet renk paletlerine kaydedilir |
+
+### 11. Morfolojik ve şekil işleme (K7; 10 efekt: 0 var, 1 kısmen, 9 yeni)
+
+| Efekt | Türkçe ad | Uygulamada | Not |
+|---|---|---|---|
+| Erosion | Aşındırma | Yeni |  |
+| Dilation | Genişletme | Yeni |  |
+| Opening | Açma | Yeni |  |
+| Closing | Kapama | Yeni |  |
+| Skeletonization | İskeletleştirme | Yeni |  |
+| Morphological Gradient | Morfolojik gradyan | Yeni |  |
+| Distance Transform | Uzaklık dönüşümü | Yeni |  |
+| Contour Extraction | Kontur çıkarma | Kısmen | vektörleştirme altyapısı |
+| Shape Smoothing | Şekil yumuşatma | Yeni |  |
+| Corner Rounding | Köşe yuvarlatma | Yeni |  |
+
+### 12. Özel görüntü işleme (K7; 20 efekt: 2 var, 4 kısmen, 14 yeni)
+
+| Efekt | Türkçe ad | Uygulamada | Not |
+|---|---|---|---|
+| Auto Color | Otomatik renk | Yeni |  |
+| Auto White Balance | Otomatik beyaz dengesi | Yeni |  |
+| Color Replacement | Renk değiştirme | Yeni |  |
+| Selective Blur | Seçici bulanıklık | Kısmen | bulanıklaştırma fırçası (foto araçları) var |
+| Background Blur | Arka plan bulanıklığı | Kısmen | arka plan kaldırıcının maskesiyle |
+| Background Removal | Arka plan kaldırma | Var | `BackgroundRemover` |
+| Foreground Extraction | Ön plan çıkarma | Kısmen | aynı altyapı |
+| Alpha Mask | Saydamlık maskesi | Kısmen | katman maskesi (v59 K14b) |
+| Transparency Adjustment | Saydamlık ayarı | Var | katman opaklığı |
+| Channel Isolation | Kanal ayırma | Yeni |  |
+| Channel Maximize | Kanal en büyük | Yeni |  |
+| Channel Minimize | Kanal en küçük | Yeni |  |
+| Normalize | Normalleştir | Yeni |  |
+| Wavelet Decompose | Dalgacık ayrıştırma | Yeni | katmanlara ayırır |
+| Frequency Separation | Frekans ayırma | Yeni | düşük/yüksek frekans katmanları |
+| Texture Synthesis | Doku sentezi | Yeni |  |
+| Pattern Generation | Desen üretme | Yeni |  |
+| Fractal Generation | Fraktal üretme | Yeni |  |
+| Raindrops | Yağmur damlaları | Yeni |  |
+| Small Tiles | Küçük karolar | Yeni |  |
+
