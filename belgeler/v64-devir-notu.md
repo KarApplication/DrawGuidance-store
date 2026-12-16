@@ -54,7 +54,38 @@ ve güç; genişlikte "İncelt", girdapta "Ters yön"), **Çiz** (vektör kalem,
 
 Testler: Android `V64K2RulesTest` (7), `V64K2UiTest` (2); iOS `V64K2Tests` (7). Regresyon: V56*, V59K24*, V48*, V64* geçti.
 
-## Sıradaki: K3
+## K3 (tamam): CorelDRAW vektör efektleri, özellikler, katman hiyerarşisi, hizalama
 
-CorelDRAW vektör efektleri (karışım, kontur, bozma: it-çek/fermuar/burgu, gölge, iç gölge, blok gölge, zarf, ekstrüzyon, eğim,
-mercek, saydamlık, perspektif, PowerClip) ve 5.1 dönüştür/dolgu/kontur, 5.2 katman hiyerarşisi, 5.3 hizalama.
+**Vektör efektleri** (Nesne › Vektör efektleri; bayrak `VECTOR_TOOLS`, yalnız ART). Hesap `V64CorelFx` (Android
+`core/model`, iOS `Core/Model`), panel `V64CorelFxUi.kt` / `V64CorelFxViews.swift`. Dört grup:
+- Şekil: karışım (iki nesne; 96 noktaya örneklenip en yakın başlangıçla eşlenir, renk/kalınlık/opaklık geçer; kalem izleri
+  arasında da), kontur (dışa en büyük en altta, içe şekil kapanınca durur, renk son renge geçer), zarf (mevcut zarf bozma),
+  perspektif (Dönüştür › Bozma açılır), PowerClip (mevcut kırpma maskesi; seçimde varsa "PowerClip'ten çıkar").
+- Bozma: it-çek, fermuar (zikzak), burgu. Canlı efekttir (`EffectKind.PUSH_PULL`, `TWISTER` eklendi); Efektler listesinden
+  değiştirilir ya da kaldırılır, kaldırınca özgün geometri döner.
+- Gölge ve derinlik: gölge (yumuşaklıkla 5 saydam katman), iç gölge (şekil eksi kaydırılmış şekil), blok gölge (arka yüz ve
+  kenar dörtgenleri tek şekil, sıfır olmayan sarım), ekstrüzyon (arka yüz ve ışığa göre 6 tonda yan yüzler), eğim (iç kenar
+  bandı ışığa göre aydınlık/gölgeli).
+- Görünüm: mercek (renklendir = çarpma, aydınlat = ekran, ters çevir = fark karışımı, saydam, büyüteç = alttaki elemanların
+  büyütülmüş kopyaları merceğe kırpılır), saydamlık (düz opaklık; doğrusal ve dairesel gradyanlı opaklık maskesi).
+- Üretilen parçalar kaynakla aynı gruba alınır; önizlemeli, Uygula tek geri alma adımı.
+
+**Özellikler › Konum, boyut ve hizalama** (`V64Props`, `V64TransformSection`): X, Y, genişlik, yükseklik (oranı koru),
+−90/−15/+15/+90° döndürme, hızlı hizalama (tek nesne kâğıda, birden çok nesne seçime göre). Dolgu ve kontur aynı panelde
+şeklin biçim bölümünde (mevcut). Nesne › Hizala ve dağıt da duruyor.
+
+**Katman hiyerarşisi** (`LayerTree`): `Layer.parentId`, `group`, `collapsed` (kodlamada varsayılan yazılmaz). Grubun alt
+katmanları listede grubun hemen altında art arda: `[alt1, alt2, …, grup]`. Grup çizim almaz (etkin yapılınca en üstteki alt
+katman etkin olur); görünürlüğü, kilidi ve opaklığı `LayerTree.effective` ile alt katmanlara geçer (`Layers.visible`,
+`editable`, `lockedIds`, `LayerCompositor`). Katman menüsü: Gruba al, Grubu çöz, Gruptan çıkar, Üstteki/Alttaki gruba ekle;
+grup satırında aç/kapat. Yukarı/aşağı taşıma bloğuyla ve yalnız aynı düzeyde. Grup silinince alt katmanları da silinir.
+Yalnız vektörel çizimde (`layerTree()` başka modda null).
+
+Testler: Android `V64K3RulesTest` (6), `V64K3UiTest` (2), `V64K3bRulesTest` (3), `V64K3bUiTest` (1); iOS `V64K3Tests`,
+`V64K3bTests`. Regresyon: V56*, V64*, *Layer*, V63*, V59K14b*, V59CrashSweep* geçti.
+
+## Sıradaki: K4
+
+Şekil kütüphaneleri (6.1: sanatsal çizimde yalnız çizim kılavuzları, doğa, nesneler; vektörel çizimde vektörel tasarım
+öğeleri, logo, tipografi), sanatsal çizim araçları (7: çizgi, elips, dikdörtgen, çokgen, çoklu çizgi, bezier, serbest yol,
+dinamik fırça) ve sanatsal çizimin menü düzeni (8). `V33SimpleCatalogTest.kindsAndCatalogs` burada güncellenecek.
