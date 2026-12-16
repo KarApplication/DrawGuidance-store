@@ -28,7 +28,7 @@ enum LayerCompositor {
         }
     }
 
-    static func needed(_ layers: [Layer]) -> Bool { layers.contains { $0.composited } }
+    static func needed(_ layers: [Layer]) -> Bool { LayerTree.effective(layers).contains { $0.composited } }
 
     /// v59 K14b: katmanlar ya da maske çizgileri birleştirme gerektiriyor mu.
     static func needed(_ layers: [Layer], _ strokes: [Stroke]) -> Bool { needed(layers) || strokes.contains(where: Layers.isMask) }
@@ -69,7 +69,9 @@ enum LayerCompositor {
     }
 
     /// Çizimleri katman katman birleştirir; `plain` bir katmanın çizimlerini (silgi ve alfa kilidiyle) çizer.
-    static func drawLayered(_ c: CGContext, _ strokes: [Stroke], _ layers: [Layer], plain: ([Stroke]) -> Void) {
+    static func drawLayered(_ c: CGContext, _ strokes: [Stroke], _ layers0: [Layer], plain: ([Stroke]) -> Void) {
+        // v64 K3 katman grubunun opaklığı alt katmanlarına geçer
+        let layers = LayerTree.effective(layers0)
         if layers.isEmpty { plain(Layers.content(strokes)); return }
         var index: [String: Int] = [:]
         for (i, l) in layers.enumerated() { index[l.id] = i }

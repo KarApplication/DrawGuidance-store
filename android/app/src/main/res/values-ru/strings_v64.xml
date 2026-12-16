@@ -109,4 +109,20 @@
     <string name="v64_fx_grp_distort">Искажение</string>
     <string name="v64_fx_grp_shadow">Тень и глубина</string>
     <string name="v64_fx_grp_look">Вид</string>
+    <string name="v64_layer_group">Сгруппировать</string>
+    <string name="v64_layer_ungroup">Разгруппировать</string>
+    <string name="v64_layer_leave">Вынести из группы</string>
+    <string name="v64_layer_enter_up">Добавить в группу выше</string>
+    <string name="v64_layer_enter_down">Добавить в группу ниже</string>
+    <string name="v64_layer_group_badge">Группа</string>
+    <string name="v64_layer_expand">Развернуть группу</string>
+    <string name="v64_layer_collapse">Свернуть группу</string>
+    <string name="v64_tf_title">Положение, размер и выравнивание</string>
+    <string name="v64_tf_x">X</string>
+    <string name="v64_tf_y">Y</string>
+    <string name="v64_tf_w">Ширина</string>
+    <string name="v64_tf_h">Высота</string>
+    <string name="v64_tf_keep_ratio">Сохранять пропорции</string>
+    <string name="v64_tf_rotate">Повернуть</string>
+    <string name="v64_tf_align_hint">Один объект выравнивается по странице, несколько — по выделению.</string>
 </resources>

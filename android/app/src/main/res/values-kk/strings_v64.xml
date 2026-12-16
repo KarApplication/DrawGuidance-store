@@ -109,4 +109,20 @@
     <string name="v64_fx_grp_distort">Бұрмалау</string>
     <string name="v64_fx_grp_shadow">Көлеңке және тереңдік</string>
     <string name="v64_fx_grp_look">Сыртқы түрі</string>
+    <string name="v64_layer_group">Топқа алу</string>
+    <string name="v64_layer_ungroup">Топты тарату</string>
+    <string name="v64_layer_leave">Топтан шығару</string>
+    <string name="v64_layer_enter_up">Жоғарыдағы топқа қосу</string>
+    <string name="v64_layer_enter_down">Төмендегі топқа қосу</string>
+    <string name="v64_layer_group_badge">Топ</string>
+    <string name="v64_layer_expand">Топты ашу</string>
+    <string name="v64_layer_collapse">Топты жабу</string>
+    <string name="v64_tf_title">Орны, өлшемі және туралау</string>
+    <string name="v64_tf_x">X</string>
+    <string name="v64_tf_y">Y</string>
+    <string name="v64_tf_w">Ені</string>
+    <string name="v64_tf_h">Биіктігі</string>
+    <string name="v64_tf_keep_ratio">Арақатынасты сақтау</string>
+    <string name="v64_tf_rotate">Бұру</string>
+    <string name="v64_tf_align_hint">Бір нысан бетке, бірнеше нысан таңдауға қарай тураланады.</string>
 </resources>

@@ -109,4 +109,20 @@
     <string name="v64_fx_grp_distort">変形</string>
     <string name="v64_fx_grp_shadow">影と奥行き</string>
     <string name="v64_fx_grp_look">外観</string>
+    <string name="v64_layer_group">グループ化</string>
+    <string name="v64_layer_ungroup">グループ解除</string>
+    <string name="v64_layer_leave">グループから出す</string>
+    <string name="v64_layer_enter_up">上のグループに追加</string>
+    <string name="v64_layer_enter_down">下のグループに追加</string>
+    <string name="v64_layer_group_badge">グループ</string>
+    <string name="v64_layer_expand">グループを開く</string>
+    <string name="v64_layer_collapse">グループを閉じる</string>
+    <string name="v64_tf_title">位置・サイズ・整列</string>
+    <string name="v64_tf_x">X</string>
+    <string name="v64_tf_y">Y</string>
+    <string name="v64_tf_w">幅</string>
+    <string name="v64_tf_h">高さ</string>
+    <string name="v64_tf_keep_ratio">縦横比を保持</string>
+    <string name="v64_tf_rotate">回転</string>
+    <string name="v64_tf_align_hint">1つのオブジェクトはページに、複数は選択範囲に整列します。</string>
 </resources>

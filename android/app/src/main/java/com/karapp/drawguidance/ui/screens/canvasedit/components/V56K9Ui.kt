@@ -304,6 +304,8 @@ fun V56SelectionProperties(
                 PanelAction("props_image_crop", Icons.Filled.Crop, stringResource(R.string.image_crop)) { viewModel.cropSelectedImage() },
             ))))
         }
+        // v64 K3 vektörel çizimde konum, boyut, döndürme ve hizalama
+        if (viewModel.v56(V56Flags.Feature.VECTOR_TOOLS)) V64TransformSection(viewModel)
         styleSection?.invoke()
         if (tools.isNotEmpty()) PanelGroups(listOf(PanelGroup(stringResource(R.string.v56_object_menu), Icons.Filled.Category, tools)))
     }

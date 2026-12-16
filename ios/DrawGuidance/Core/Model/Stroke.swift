@@ -935,15 +935,20 @@ struct Layer: Codable, Equatable, Identifiable {
     var clipToBelow = false
     /// v59 K14b katman maskesi devre dışı (maske çizgileri saklanır ama uygulanmaz).
     var maskOff = false
+    /// v64 K3 katman hiyerarşisi: üst grup katmanı (nil: en üst düzey), grup katmanı, panelde kapalı grup.
+    var parentId: String? = nil
+    var group = false
+    var collapsed = false
 
     /// Katman ayrı bir ara yüzeyde birleştirilmeli mi (V11 içerik gerektirir).
     var composited: Bool { opacity < 1 || blend != .NORMAL || alphaLock || clipToBelow }
 
     init(id: String, name: String, visible: Bool = true, locked: Bool = false, opacity: Float = 1,
-         blend: LayerBlend = .NORMAL, alphaLock: Bool = false, clipToBelow: Bool = false, maskOff: Bool = false) {
+         blend: LayerBlend = .NORMAL, alphaLock: Bool = false, clipToBelow: Bool = false, maskOff: Bool = false,
+         parentId: String? = nil, group: Bool = false, collapsed: Bool = false) {
         self.id = id; self.name = name; self.visible = visible; self.locked = locked
         self.opacity = opacity; self.blend = blend; self.alphaLock = alphaLock; self.clipToBelow = clipToBelow
-        self.maskOff = maskOff
+        self.maskOff = maskOff; self.parentId = parentId; self.group = group; self.collapsed = collapsed
     }
 
     init(from decoder: Decoder) throws {
@@ -952,6 +957,7 @@ struct Layer: Codable, Equatable, Identifiable {
         opacity = c.v("opacity", 1); blend = c.v("blend", LayerBlend.NORMAL); alphaLock = c.v("alphaLock", false)
         clipToBelow = c.v("clipToBelow", false)
         maskOff = c.v("maskOff", false)
+        parentId = c.o("parentId"); group = c.v("group", false); collapsed = c.v("collapsed", false)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -960,6 +966,8 @@ struct Layer: Codable, Equatable, Identifiable {
         try c.e(opacity, "opacity", 1); try c.e(blend, "blend", LayerBlend.NORMAL); try c.e(alphaLock, "alphaLock", false)
         try c.e(clipToBelow, "clipToBelow", false)
         try c.e(maskOff, "maskOff", false)
+        try c.o(parentId, "parentId")
+        try c.e(group, "group", false); try c.e(collapsed, "collapsed", false)
     }
 }
 
@@ -1017,22 +1025,25 @@ enum Layers {
         }
     }
 
-    static func visible(_ strokes: [Stroke], _ layers: [Layer]) -> [Stroke] {
+    static func visible(_ strokes: [Stroke], _ layers0: [Layer]) -> [Stroke] {
+        let layers = LayerTree.effective(layers0)
         let allLayers = layers.allSatisfy { $0.visible }
         if allLayers && !strokes.contains(where: { $0.hidden }) { return strokes }
         let hiddenLayers: Set<String> = allLayers ? [] : Set(layers.filter { !$0.visible }.map(\.id))
         return strokes.filter { !$0.hidden && (allLayers || !hiddenLayers.contains(of($0, layers))) }
     }
 
-    static func editable(_ stroke: Stroke, _ layers: [Layer]) -> Bool {
+    static func editable(_ stroke: Stroke, _ layers0: [Layer]) -> Bool {
         if stroke.hidden { return false }
+        let layers = LayerTree.effective(layers0)
         if layers.count <= 1 && layers.allSatisfy({ $0.visible && !$0.locked }) { return true }
         let id = of(stroke, layers)
         guard let layer = layers.first(where: { $0.id == id }) else { return true }
         return layer.visible && !layer.locked
     }
 
-    static func lockedIds(_ strokes: [Stroke], _ layers: [Layer]) -> Set<String> {
+    static func lockedIds(_ strokes: [Stroke], _ layers0: [Layer]) -> Set<String> {
+        let layers = LayerTree.effective(layers0)
         if layers.allSatisfy({ $0.visible && !$0.locked }) && !strokes.contains(where: { $0.hidden }) { return [] }
         return Set(strokes.filter { !editable($0, layers) }.map(\.id))
     }

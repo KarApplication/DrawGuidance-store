@@ -949,6 +949,32 @@ final class EditorViewModel: ObservableObject, EditorHost {
 
     func cancelEffectsPreview() { store.endPreview() }
 
+    // MARK: v64 K3 Özellikler › Dönüştür, hiyerarşi
+
+    func selectionBox() -> [Float]? { store.canvas.flatMap { V64Props.box($0.strokes, store.selection.subtracting(store.lockedIds())) } }
+
+    @discardableResult
+    func setSelectionBox(_ x: Float, _ y: Float, _ w: Float, _ h: Float) -> Bool {
+        guard let c = store.canvas, let r = V64Props.setBox(c.strokes, store.selection.subtracting(store.lockedIds()), x, y, w, h) else { return false }
+        store.commit(r, coalesce: "v64-props-box", useArea: false)
+        return true
+    }
+
+    @discardableResult
+    func rotateSelectionBy(_ deg: Float) -> Bool {
+        guard let c = store.canvas, let r = V64Props.rotate(c.strokes, store.selection.subtracting(store.lockedIds()), deg) else { return false }
+        store.commit(r, useArea: false)
+        return true
+    }
+
+    /// Hizalama: tek nesne kâğıda, birden çok nesne seçime göre.
+    @discardableResult
+    func alignQuick(_ align: V56Arrange.Align) -> Bool {
+        guard let c = store.canvas else { return false }
+        let units = V56Arrange.units(c.strokes, store.selection, boundsOf: unitBounds)
+        return alignObjects(align, units.count <= 1 ? .PAPER : .SELECTION)
+    }
+
     // MARK: v64 K3 CorelDRAW vektör efektleri
 
     func canCorelFx(_ kind: V64CorelFx.Kind) -> Bool {

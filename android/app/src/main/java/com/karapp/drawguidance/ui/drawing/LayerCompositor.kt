@@ -45,7 +45,7 @@ object LayerCompositor {
     }
 
     /** Katman listesi birleştirme gerektiriyor mu (yoksa çizim bugünkü gibi düz liste). */
-    fun needed(layers: List<Layer>): Boolean = layers.any { it.composited }
+    fun needed(layers: List<Layer>): Boolean = com.karapp.drawguidance.data.model.LayerTree.effective(layers).any { it.composited }
 
     /** v59 K14b: katmanlar ya da maske çizgileri birleştirme gerektiriyor mu. */
     fun needed(layers: List<Layer>, strokes: List<Stroke>): Boolean = needed(layers) || strokes.any { Layers.isMask(it) }
@@ -88,7 +88,9 @@ object LayerCompositor {
      * Çizimleri katman katman birleştirir. [plain] bir katmanın çizimlerini (silgi ve alfa kilidiyle) çizer.
      * Çizimler katman sırasına dizili olmasa da her çizim kendi katmanında, katman içi sırası korunarak çizilir.
      */
-    fun DrawScope.drawLayered(strokes: List<Stroke>, layers: List<Layer>, plain: DrawScope.(List<Stroke>) -> Unit) {
+    fun DrawScope.drawLayered(strokes: List<Stroke>, layers0: List<Layer>, plain: DrawScope.(List<Stroke>) -> Unit) {
+        // v64 K3 katman grubunun opaklığı alt katmanlarına geçer
+        val layers = com.karapp.drawguidance.data.model.LayerTree.effective(layers0)
         if (layers.isEmpty()) { plain(Layers.content(strokes)); return }
         val index = HashMap<String, Int>(layers.size * 2)
         layers.forEachIndexed { i, l -> index[l.id] = i }

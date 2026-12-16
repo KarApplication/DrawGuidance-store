@@ -828,6 +828,7 @@ data class TubeParams(
  * Tuvalin katmanı: katmanlar aşağıdan yukarı sıralıdır (listedeki sıra). Gizli katman çizilmez ve dışa aktarılmaz,
  * kilitli katmandaki elemanlar seçilemez, taşınamaz ve silinemez. Yeni elemanlar etkin katmana eklenir.
  */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class Layer(
     val id: String,
@@ -844,6 +845,12 @@ data class Layer(
     val clipToBelow: Boolean = false,
     /** v59 K14b katman maskesi devre dışı (maske çizgileri saklanır ama uygulanmaz). */
     val maskOff: Boolean = false,
+    /** v64 K3 katman hiyerarşisi: üst grup katmanının kimliği (null: en üst düzey). */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val parentId: String? = null,
+    /** v64 K3 grup katmanı: çizim taşımaz; görünürlük, kilit ve opaklığı alt katmanlarına geçer. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val group: Boolean = false,
+    /** v64 K3 grup katmanlar panelinde kapalı (alt katmanlar listelenmez). */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val collapsed: Boolean = false,
 ) {
     /** Ekran dışı tampon gerekir mi (opaklık, mod, alfa kilidi ya da kırpma). */
     val composited: Boolean get() = opacity < 1f || blend != LayerBlend.NORMAL || alphaLock || clipToBelow
@@ -896,7 +903,8 @@ object Layers {
     }
 
     /** Görünür katmanlardaki gizlenmemiş çizimler (hepsi görünürse aynı liste). */
-    fun visible(strokes: List<Stroke>, layers: List<Layer>): List<Stroke> {
+    fun visible(strokes: List<Stroke>, layers0: List<Layer>): List<Stroke> {
+        val layers = LayerTree.effective(layers0)
         val allLayers = layers.all { it.visible }
         if (allLayers && strokes.none { it.hidden }) return strokes
         val hiddenLayers = if (allLayers) emptySet() else layers.filterNot { it.visible }.mapTo(HashSet()) { it.id }
@@ -904,8 +912,9 @@ object Layers {
     }
 
     /** Çizim düzenlenebilir mi (gizlenmemiş; katmanı görünür ve kilitsiz)? */
-    fun editable(stroke: Stroke, layers: List<Layer>): Boolean {
+    fun editable(stroke: Stroke, layers0: List<Layer>): Boolean {
         if (stroke.hidden) return false
+        val layers = LayerTree.effective(layers0)
         if (layers.size <= 1 && layers.all { it.visible && !it.locked }) return true
         val id = of(stroke, layers)
         val layer = layers.firstOrNull { it.id == id } ?: return true
@@ -913,7 +922,8 @@ object Layers {
     }
 
     /** Düzenlenemeyen (gizlenmiş ya da gizli/kilitli katmandaki) çizimlerin kimlikleri. */
-    fun lockedIds(strokes: List<Stroke>, layers: List<Layer>): Set<String> {
+    fun lockedIds(strokes: List<Stroke>, layers0: List<Layer>): Set<String> {
+        val layers = LayerTree.effective(layers0)
         if (layers.all { it.visible && !it.locked } && strokes.none { it.hidden }) return emptySet()
         return strokes.filterNot { editable(it, layers) }.mapTo(HashSet()) { it.id }
     }

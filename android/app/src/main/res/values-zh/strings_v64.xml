@@ -109,4 +109,20 @@
     <string name="v64_fx_grp_distort">变形</string>
     <string name="v64_fx_grp_shadow">阴影和深度</string>
     <string name="v64_fx_grp_look">外观</string>
+    <string name="v64_layer_group">编组</string>
+    <string name="v64_layer_ungroup">取消编组</string>
+    <string name="v64_layer_leave">移出组</string>
+    <string name="v64_layer_enter_up">加入上方组</string>
+    <string name="v64_layer_enter_down">加入下方组</string>
+    <string name="v64_layer_group_badge">组</string>
+    <string name="v64_layer_expand">展开组</string>
+    <string name="v64_layer_collapse">折叠组</string>
+    <string name="v64_tf_title">位置、大小和对齐</string>
+    <string name="v64_tf_x">X</string>
+    <string name="v64_tf_y">Y</string>
+    <string name="v64_tf_w">宽度</string>
+    <string name="v64_tf_h">高度</string>
+    <string name="v64_tf_keep_ratio">保持比例</string>
+    <string name="v64_tf_rotate">旋转</string>
+    <string name="v64_tf_align_hint">单个对象与页面对齐,多个对象与选区对齐。</string>
 </resources>

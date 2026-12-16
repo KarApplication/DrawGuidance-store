@@ -124,7 +124,8 @@ final class LayerController {
     private func layers() -> [Layer] { store.canvas?.layers ?? [Layer.Default] }
 
     func setActive(_ id: String) {
-        guard let layer = layers().first(where: { $0.id == id }) else { return }
+        // v64 K3 grup çizim almaz: en üstteki alt katmanı etkin olur
+        guard let target = LayerTree.drawable(layers(), id), let layer = layers().first(where: { $0.id == target }) else { return }
         store.activeLayer = layer.id
         if store.maskEdit != layer.id { store.maskEdit = nil }
     }
@@ -194,11 +195,13 @@ final class LayerController {
 
     func remove(_ id: String) {
         let current = layers()
-        guard current.count > 1, let canvas = store.canvas else { return }
-        let pages = canvas.pages.map { page in page.filter { Layers.of($0, current) != id } }
-        let remaining = current.filter { $0.id != id }
+        var gone = LayerTree.subtree(current, id)
+        if gone.isEmpty { gone = [id] }
+        guard current.contains(where: { !gone.contains($0.id) && !$0.group }), let canvas = store.canvas else { return }
+        let pages = canvas.pages.map { page in page.filter { !gone.contains(Layers.of($0, current)) } }
+        let remaining = current.filter { !gone.contains($0.id) }
         store.commitLayers(remaining, pages: pages)
-        if store.activeLayer == id { store.activeLayer = remaining.last!.id }
+        if gone.contains(store.activeLayer) { store.activeLayer = remaining.last(where: { !$0.group })?.id ?? remaining.last!.id }
         store.select([])
     }
 
@@ -240,6 +243,10 @@ final class LayerController {
     }
 
     func move(_ id: String, _ direction: Int) {
+        if LayerTree.hasTree(layers()) {
+            if let next = LayerTree.move(layers(), id, direction) { commitTree(next) }
+            return
+        }
         var current = layers()
         guard let i = current.firstIndex(where: { $0.id == id }) else { return }
         let j = i + direction
@@ -255,6 +262,42 @@ final class LayerController {
             } }
             : canvas.pages
         store.commitLayers(current, pages: pages)
+    }
+
+    // MARK: v64 K3 katman hiyerarşisi
+
+    private func commitTree(_ next: [Layer]) {
+        let current = layers()
+        guard let canvas = store.canvas, let firstBefore = current.first?.id else { return }
+        let pages = next.first?.id != firstBefore
+            ? canvas.pages.map { page in page.map { s in var c = s; if s.layerId == nil || s.layerId == "" { c.layerId = firstBefore }; return c } }
+            : canvas.pages
+        store.commitLayers(next, pages: pages)
+    }
+
+    @discardableResult
+    func group(_ id: String) -> String? {
+        let current = layers()
+        let names = Set(current.map(\.name))
+        var n = current.filter(\.group).count + 1
+        while names.contains(I18n.trf("Grup {0}", n)) { n += 1 }
+        let gid = UUID().uuidString.lowercased()
+        let next = LayerTree.group(current, id, gid, I18n.trf("Grup {0}", n))
+        if next == current { return nil }
+        commitTree(next)
+        return gid
+    }
+
+    func ungroup(_ id: String) { let next = LayerTree.ungroup(layers(), id); if next != layers() { commitTree(next) } }
+    func leaveGroup(_ id: String) { let next = LayerTree.leave(layers(), id); if next != layers() { commitTree(next) } }
+    @discardableResult
+    func enterGroup(_ id: String, up: Bool) -> Bool {
+        guard let next = LayerTree.enter(layers(), id, up: up) else { return false }
+        commitTree(next)
+        return true
+    }
+    func toggleCollapsed(_ id: String) {
+        store.commitLayers(layers().map { l in var c = l; if l.id == id { c.collapsed.toggle() }; return c })
     }
 
     /// v56 aşama 7: katmanı çoğalt (hemen üstte "<ad> (kopya)"; bütün sayfalardaki elemanlar yeni kimlikle).

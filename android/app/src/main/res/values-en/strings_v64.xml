@@ -109,4 +109,20 @@
     <string name="v64_fx_grp_distort">Distort</string>
     <string name="v64_fx_grp_shadow">Shadow and depth</string>
     <string name="v64_fx_grp_look">Appearance</string>
+    <string name="v64_layer_group">Group</string>
+    <string name="v64_layer_ungroup">Ungroup</string>
+    <string name="v64_layer_leave">Move out of group</string>
+    <string name="v64_layer_enter_up">Add to group above</string>
+    <string name="v64_layer_enter_down">Add to group below</string>
+    <string name="v64_layer_group_badge">Group</string>
+    <string name="v64_layer_expand">Expand group</string>
+    <string name="v64_layer_collapse">Collapse group</string>
+    <string name="v64_tf_title">Position, size and alignment</string>
+    <string name="v64_tf_x">X</string>
+    <string name="v64_tf_y">Y</string>
+    <string name="v64_tf_w">Width</string>
+    <string name="v64_tf_h">Height</string>
+    <string name="v64_tf_keep_ratio">Keep proportions</string>
+    <string name="v64_tf_rotate">Rotate</string>
+    <string name="v64_tf_align_hint">A single object aligns to the page; several objects align to the selection.</string>
 </resources>

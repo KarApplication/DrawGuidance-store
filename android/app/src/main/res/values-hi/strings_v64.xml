@@ -109,4 +109,20 @@
     <string name="v64_fx_grp_distort">विकृति</string>
     <string name="v64_fx_grp_shadow">छाया और गहराई</string>
     <string name="v64_fx_grp_look">रूप</string>
+    <string name="v64_layer_group">समूह बनाएँ</string>
+    <string name="v64_layer_ungroup">समूह हटाएँ</string>
+    <string name="v64_layer_leave">समूह से बाहर करें</string>
+    <string name="v64_layer_enter_up">ऊपर वाले समूह में जोड़ें</string>
+    <string name="v64_layer_enter_down">नीचे वाले समूह में जोड़ें</string>
+    <string name="v64_layer_group_badge">समूह</string>
+    <string name="v64_layer_expand">समूह खोलें</string>
+    <string name="v64_layer_collapse">समूह बंद करें</string>
+    <string name="v64_tf_title">स्थिति, आकार और संरेखण</string>
+    <string name="v64_tf_x">X</string>
+    <string name="v64_tf_y">Y</string>
+    <string name="v64_tf_w">चौड़ाई</string>
+    <string name="v64_tf_h">ऊँचाई</string>
+    <string name="v64_tf_keep_ratio">अनुपात बनाए रखें</string>
+    <string name="v64_tf_rotate">घुमाएँ</string>
+    <string name="v64_tf_align_hint">एक ऑब्जेक्ट पेज के अनुसार, कई ऑब्जेक्ट चयन के अनुसार संरेखित होते हैं।</string>
 </resources>

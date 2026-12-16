@@ -109,4 +109,20 @@
     <string name="v64_fx_grp_distort">تشويه</string>
     <string name="v64_fx_grp_shadow">الظل والعمق</string>
     <string name="v64_fx_grp_look">المظهر</string>
+    <string name="v64_layer_group">تجميع</string>
+    <string name="v64_layer_ungroup">فك التجميع</string>
+    <string name="v64_layer_leave">إخراج من المجموعة</string>
+    <string name="v64_layer_enter_up">إضافة إلى المجموعة أعلاه</string>
+    <string name="v64_layer_enter_down">إضافة إلى المجموعة أدناه</string>
+    <string name="v64_layer_group_badge">مجموعة</string>
+    <string name="v64_layer_expand">توسيع المجموعة</string>
+    <string name="v64_layer_collapse">طي المجموعة</string>
+    <string name="v64_tf_title">الموضع والحجم والمحاذاة</string>
+    <string name="v64_tf_x">س</string>
+    <string name="v64_tf_y">ص</string>
+    <string name="v64_tf_w">العرض</string>
+    <string name="v64_tf_h">الارتفاع</string>
+    <string name="v64_tf_keep_ratio">الحفاظ على التناسب</string>
+    <string name="v64_tf_rotate">تدوير</string>
+    <string name="v64_tf_align_hint">يُحاذى الكائن الواحد مع الصفحة، والكائنات المتعددة مع التحديد.</string>
 </resources>

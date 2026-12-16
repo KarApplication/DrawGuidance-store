@@ -109,4 +109,20 @@
     <string name="v64_fx_grp_distort">왜곡</string>
     <string name="v64_fx_grp_shadow">그림자와 깊이</string>
     <string name="v64_fx_grp_look">모양새</string>
+    <string name="v64_layer_group">그룹으로 묶기</string>
+    <string name="v64_layer_ungroup">그룹 해제</string>
+    <string name="v64_layer_leave">그룹에서 빼기</string>
+    <string name="v64_layer_enter_up">위 그룹에 추가</string>
+    <string name="v64_layer_enter_down">아래 그룹에 추가</string>
+    <string name="v64_layer_group_badge">그룹</string>
+    <string name="v64_layer_expand">그룹 펼치기</string>
+    <string name="v64_layer_collapse">그룹 접기</string>
+    <string name="v64_tf_title">위치, 크기 및 정렬</string>
+    <string name="v64_tf_x">X</string>
+    <string name="v64_tf_y">Y</string>
+    <string name="v64_tf_w">너비</string>
+    <string name="v64_tf_h">높이</string>
+    <string name="v64_tf_keep_ratio">비율 유지</string>
+    <string name="v64_tf_rotate">회전</string>
+    <string name="v64_tf_align_hint">개체 하나는 페이지에, 여러 개는 선택 영역에 맞춰 정렬됩니다.</string>
 </resources>

@@ -16,7 +16,9 @@ class LayerController(private val store: EditorStore) {
     private fun layers(): List<Layer> = store.canvas.value?.layers ?: listOf(Layer.Default)
 
     fun setActive(id: String) {
-        val layer = layers().firstOrNull { it.id == id } ?: return
+        // v64 K3 grup çizim almaz: en üstteki alt katmanı etkin olur
+        val target = com.karapp.drawguidance.data.model.LayerTree.drawable(layers(), id) ?: return
+        val layer = layers().firstOrNull { it.id == target } ?: return
         store.activeLayer.value = layer.id
         if (store.maskEdit.value != layer.id) store.maskEdit.value = null
     }
@@ -88,16 +90,17 @@ class LayerController(private val store: EditorStore) {
         return layer.id
     }
 
-    /** Katmanı içindeki elemanlarla siler (en az bir katman kalır). */
+    /** Katmanı içindeki elemanlarla siler (en az bir katman kalır). v64 K3 grup alt katmanlarıyla silinir. */
     fun remove(id: String) {
         val current = layers()
-        if (current.size <= 1) return
+        val gone = com.karapp.drawguidance.data.model.LayerTree.subtree(current, id).ifEmpty { setOf(id) }
+        if (current.count { it.id !in gone && !it.group } < 1) return
         val canvas = store.canvas.value ?: return
-        val pages = canvas.pages.map { page -> page.filterNot { Layers.of(it, current) == id } }
-        val remaining = current.filterNot { it.id == id }
+        val pages = canvas.pages.map { page -> page.filterNot { Layers.of(it, current) in gone } }
+        val remaining = current.filterNot { it.id in gone }
         // İlk katman silinirse yeni ilk katmanın elemanları kimliksiz (ilk katman) sayılır: kimlikler korunur
         store.commitLayers(remaining, pages)
-        if (store.activeLayer.value == id) store.activeLayer.value = remaining.last().id
+        if (store.activeLayer.value in gone) store.activeLayer.value = remaining.lastOrNull { !it.group }?.id ?: remaining.last().id
         store.select(emptySet())
     }
 
@@ -139,6 +142,10 @@ class LayerController(private val store: EditorStore) {
 
     /** Katmanı bir üste (+1) ya da alta (-1) taşır; çizimler yeni sıraya göre dizilir. */
     fun move(id: String, direction: Int) {
+        if (com.karapp.drawguidance.data.model.LayerTree.hasTree(layers())) {
+            com.karapp.drawguidance.data.model.LayerTree.move(layers(), id, direction)?.let { commitTree(it) }
+            return
+        }
         val current = layers().toMutableList()
         val i = current.indexOfFirst { it.id == id }
         val j = i + direction
@@ -217,5 +224,55 @@ class LayerController(private val store: EditorStore) {
         store.activeLayer.value = target.id
         store.select(emptySet())
         return true
+    }
+
+    // --- v64 K3 katman hiyerarşisi ---
+
+    /** Yeni sıra ile kaydeder; ilk katman değişirse kimliksiz (ilk katman) elemanlar eski ilk katmanın kimliğini alır. */
+    private fun commitTree(next: List<Layer>) {
+        val current = layers()
+        val canvas = store.canvas.value ?: return
+        val firstBefore = current.first().id
+        val pages = if (next.first().id != firstBefore) {
+            canvas.pages.map { page -> page.map { s -> if (s.layerId == null || s.layerId == "") s.copy(layerId = firstBefore) else s } }
+        } else canvas.pages
+        store.commitLayers(next, pages)
+    }
+
+    /** Katmanı yeni bir gruba alır ("Grup n"). */
+    fun group(id: String): String? {
+        val current = layers()
+        val names = current.map { it.name }.toSet()
+        var n = current.count { it.group } + 1
+        while (com.karapp.drawguidance.i18n.I18n.trf("Grup {0}", n) in names) n++
+        val gid = UUID.randomUUID().toString()
+        val next = com.karapp.drawguidance.data.model.LayerTree.group(current, id, gid, com.karapp.drawguidance.i18n.I18n.trf("Grup {0}", n))
+        if (next === current) return null
+        commitTree(next)
+        return gid
+    }
+
+    /** Grubu çözer (alt katmanlar kalır). */
+    fun ungroup(id: String) {
+        val next = com.karapp.drawguidance.data.model.LayerTree.ungroup(layers(), id)
+        if (next !== layers()) commitTree(next)
+    }
+
+    /** Katmanı gruptan çıkarır. */
+    fun leaveGroup(id: String) {
+        val next = com.karapp.drawguidance.data.model.LayerTree.leave(layers(), id)
+        if (next !== layers()) commitTree(next)
+    }
+
+    /** Katmanı komşu gruba ekler ([up]: üstteki grup). */
+    fun enterGroup(id: String, up: Boolean): Boolean {
+        val next = com.karapp.drawguidance.data.model.LayerTree.enter(layers(), id, up) ?: return false
+        commitTree(next)
+        return true
+    }
+
+    /** Grubu panelde açar ya da kapatır (geri alma geçmişine girer). */
+    fun toggleCollapsed(id: String) {
+        store.commitLayers(layers().map { if (it.id == id) it.copy(collapsed = !it.collapsed) else it })
     }
 }

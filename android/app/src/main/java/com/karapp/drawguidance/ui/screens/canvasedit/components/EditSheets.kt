@@ -1,5 +1,13 @@
 package com.karapp.drawguidance.ui.screens.canvasedit.components
 
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.CreateNewFolder
+import androidx.compose.material.icons.filled.FolderOff
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.DriveFolderUpload
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -601,6 +609,8 @@ fun LayersPanelContent(
     merge: LayerMergeActions? = null,
     /** v59 K14d animasyon yardımcısı (açık mı, aç/kapat); null: yok (mod kuralı). */
     animation: Pair<Boolean, () -> Unit>? = null,
+    /** v64 K3 katman hiyerarşisi (gruplar); null: yok (yalnız vektörel çizim). */
+    tree: LayerTreeActions? = null,
 ) {
     val colors = NeuTheme.colors
     var renaming by remember { mutableStateOf<Layer?>(null) }
@@ -667,10 +677,13 @@ fun LayersPanelContent(
         }
         layers.asReversed().forEachIndexed { reversedIndex, layer ->
             val index = layers.size - 1 - reversedIndex
+            // v64 K3 kapalı grubun alt katmanları listelenmez; alt katmanlar girintili
+            if (tree != null && com.karapp.drawguidance.data.model.LayerTree.folded(layers, layer.id)) return@forEachIndexed
+            val depth = if (tree != null) com.karapp.drawguidance.data.model.LayerTree.depth(layers, layer.id) else 0
             val isActive = layer.id == active
             var menu by remember(layer.id) { mutableStateOf(false) }
             NeuSurface(
-                modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = false) { contentDescription = com.karapp.drawguidance.i18n.I18n.trf("Katman {0}", com.karapp.drawguidance.i18n.I18n.tr(layer.name)) },
+                modifier = Modifier.padding(start = (16 * depth).dp).fillMaxWidth().testTag("layer_row_${layer.id}").semantics(mergeDescendants = false) { contentDescription = com.karapp.drawguidance.i18n.I18n.trf("Katman {0}", com.karapp.drawguidance.i18n.I18n.tr(layer.name)) },
                 elevation = if (isActive) 2.dp else 5.dp,
                 inset = isActive,
                 onClick = { onSelect(layer.id) },
@@ -682,12 +695,19 @@ fun LayersPanelContent(
                         onCheckedChange = { on -> picked = if (on) picked + layer.id else picked - layer.id },
                         modifier = Modifier.testTag("v56_layer_check_$index"),
                     )
+                    if (tree != null && layer.group) NeuIconButton(
+                        if (layer.collapsed) Icons.AutoMirrored.Filled.KeyboardArrowRight else Icons.Filled.ExpandMore,
+                        stringResource(if (layer.collapsed) R.string.v64_layer_expand else R.string.v64_layer_collapse),
+                        { tree.onToggleCollapsed(layer.id) }, size = 30.dp, modifier = Modifier.testTag("v64_layer_fold_${layer.id}"),
+                    )
+                    if (tree != null && layer.group) Icon(Icons.Filled.Folder, null, tint = colors.accent, modifier = Modifier.padding(end = 6.dp))
                     Column(Modifier.weight(1f)) {
                         Text(
                             layer.name, style = MaterialTheme.typography.titleSmall, color = if (isActive) colors.accent else colors.content,
                             maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
-                        Text(
+                        if (layer.group) Text(stringResource(R.string.v64_layer_group_badge), style = MaterialTheme.typography.bodySmall, color = colors.contentMuted, maxLines = 1)
+                        else Text(
                             stringResource(R.string.layer_count, counts[layer.id] ?: 0) + (if (isActive) " · " + stringResource(R.string.layer_active) else "") +
                                 // v59 K14b maskesi olan katman
                                 (if (look?.mask?.withMask?.contains(layer.id) == true) " · " + stringResource(R.string.v59_mask_badge) else ""),
@@ -732,6 +752,28 @@ fun LayersPanelContent(
                                 text = { Text(stringResource(R.string.layer_down)) }, leadingIcon = { Icon(Icons.Filled.KeyboardArrowDown, null) },
                                 enabled = index > 0, onClick = { menu = false; onMove(layer.id, -1) },
                             )
+                            if (tree != null) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.v64_layer_group)) }, leadingIcon = { Icon(Icons.Filled.CreateNewFolder, null) },
+                                    onClick = { menu = false; tree.onGroup(layer.id) }, modifier = Modifier.testTag("v64_layer_group"),
+                                )
+                                if (layer.group) DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.v64_layer_ungroup)) }, leadingIcon = { Icon(Icons.Filled.FolderOff, null) },
+                                    onClick = { menu = false; tree.onUngroup(layer.id) }, modifier = Modifier.testTag("v64_layer_ungroup"),
+                                )
+                                if (layer.parentId != null) DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.v64_layer_leave)) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.Logout, null) },
+                                    onClick = { menu = false; tree.onLeave(layer.id) }, modifier = Modifier.testTag("v64_layer_leave"),
+                                )
+                                if (com.karapp.drawguidance.data.model.LayerTree.enter(layers, layer.id, true) != null) DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.v64_layer_enter_up)) }, leadingIcon = { Icon(Icons.Filled.DriveFolderUpload, null) },
+                                    onClick = { menu = false; tree.onEnter(layer.id, true) }, modifier = Modifier.testTag("v64_layer_enter_up"),
+                                )
+                                if (com.karapp.drawguidance.data.model.LayerTree.enter(layers, layer.id, false) != null) DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.v64_layer_enter_down)) }, leadingIcon = { Icon(Icons.Filled.FolderOpen, null) },
+                                    onClick = { menu = false; tree.onEnter(layer.id, false) }, modifier = Modifier.testTag("v64_layer_enter_down"),
+                                )
+                            }
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.layer_move_selection, selectionCount)) },
                                 leadingIcon = { Icon(Icons.AutoMirrored.Filled.DriveFileMove, null) },
@@ -811,6 +853,15 @@ fun LayersPanelContent(
 // ---------------------------------------------------------------------------------------------------------------
 // El yazısı önerisi, stil satırı, kaydetme
 // ---------------------------------------------------------------------------------------------------------------
+
+/** v64 K3 katman hiyerarşisi işlemleri. */
+class LayerTreeActions(
+    val onGroup: (String) -> Unit,
+    val onUngroup: (String) -> Unit,
+    val onLeave: (String) -> Unit,
+    val onEnter: (String, Boolean) -> Unit,
+    val onToggleCollapsed: (String) -> Unit,
+)
 
 /** v56 aşama 7 katman çoğalt ve birleştir işlemleri. */
 class LayerMergeActions(

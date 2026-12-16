@@ -463,6 +463,45 @@ class CanvasEditViewModel(
         )
     }
 
+    /** v64 K3 Özellikler › Dönüştür: seçimin kutusu (sol, üst, sağ, alt). */
+    fun selectionBox(): FloatArray? = store.canvas.value?.let { com.karapp.drawguidance.data.model.V64Props.box(it.strokes, store.selection - store.lockedIds()) }
+
+    /** Seçimi verilen kutuya yerleştirir (tek geri alma adımı; art arda değişiklikler birleşir). */
+    fun setSelectionBox(x: Float, y: Float, w: Float, h: Float): Boolean {
+        val c = store.canvas.value ?: return false
+        val r = com.karapp.drawguidance.data.model.V64Props.setBox(c.strokes, store.selection - store.lockedIds(), x, y, w, h) ?: return false
+        store.commit(r, coalesce = "v64-props-box", useArea = false)
+        return true
+    }
+
+    fun rotateSelectionBy(deg: Float): Boolean {
+        val c = store.canvas.value ?: return false
+        val r = com.karapp.drawguidance.data.model.V64Props.rotate(c.strokes, store.selection - store.lockedIds(), deg) ?: return false
+        store.commit(r, useArea = false)
+        return true
+    }
+
+    /** Hizalama: tek nesne kâğıda, birden çok nesne seçime göre. */
+    fun alignQuick(align: com.karapp.drawguidance.data.model.V56Arrange.Align): Boolean {
+        val c = store.canvas.value ?: return false
+        val units = com.karapp.drawguidance.data.model.V56Arrange.units(c.strokes, store.selection, ::unitBounds)
+        return alignObjects(align, if (units.size <= 1) com.karapp.drawguidance.data.model.V56Arrange.Ref.PAPER else com.karapp.drawguidance.data.model.V56Arrange.Ref.SELECTION)
+    }
+
+    /** v64 K3 katman hiyerarşisi (yalnız vektörel çizim). */
+    fun layerTree(): com.karapp.drawguidance.ui.screens.canvasedit.components.LayerTreeActions? =
+        if (!v56(com.karapp.drawguidance.data.model.V56Flags.Feature.VECTOR_TOOLS)) null else layerTreeActions
+
+    private val layerTreeActions by lazy {
+        com.karapp.drawguidance.ui.screens.canvasedit.components.LayerTreeActions(
+            onGroup = { id -> layerOps.group(id) },
+            onUngroup = { id -> layerOps.ungroup(id) },
+            onLeave = { id -> layerOps.leaveGroup(id) },
+            onEnter = { id, up -> layerOps.enterGroup(id, up) },
+            onToggleCollapsed = { id -> layerOps.toggleCollapsed(id) },
+        )
+    }
+
     /** v64 K2 Vektör araçları panelini açar (yalnız vektörel çizim). */
     fun openVectorTools() {
         if (!v56(com.karapp.drawguidance.data.model.V56Flags.Feature.VECTOR_TOOLS)) return

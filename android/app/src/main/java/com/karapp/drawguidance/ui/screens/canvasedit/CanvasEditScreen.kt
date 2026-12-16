@@ -2449,6 +2449,7 @@ fun CanvasEditScreen(
                                 onMove = viewModel::moveLayer,
                                 onMoveSelection = viewModel::moveSelectionToLayer,
                                 onDelete = viewModel::removeLayer,
+                                tree = viewModel.layerTree(),
                                 // v56 katman opaklığı/karışım modu ve alfa kilidi/kırpma (mod kuralı: V56Flags)
                                 look = com.karapp.drawguidance.data.model.V56Flags.let { f ->
                                     val blend = f.enabled(com.karapp.drawguidance.data.model.V56Flags.Feature.LAYER_BLEND, kind)

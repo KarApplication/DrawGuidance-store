@@ -223,7 +223,11 @@ struct LayersList: View {
                         if vm.v56(.RASTER_TOOLS) { Text(L("v63_layer_fuse_hint")).font(.caption2).foregroundStyle(.secondary) }
                     }
                 }
-                ForEach((store.canvas?.layers ?? [Layer.Default]).reversed()) { layer in row(layer) }
+                // v64 K3 kapalı grubun alt katmanları listelenmez; alt katmanlar girintili
+                let all = store.canvas?.layers ?? [Layer.Default]
+                ForEach(Array(all.reversed()).filter { !tree || !LayerTree.folded(all, $0.id) }) { layer in
+                    row(layer).padding(.leading, tree ? CGFloat(16 * LayerTree.depth(all, layer.id)) : 0)
+                }
                 Text(L("layers_hint")).font(.caption).foregroundStyle(.secondary).padding(.top, 6)
                 // v59 K14d animasyon yardımcısı
                 if vm.v56(.ANIMATION) {
@@ -251,6 +255,9 @@ struct LayersList: View {
             Button(L("v53_cancel"), role: .cancel) {}
         } message: { Text(L(fusing ? "v63_layer_fuse_text" : "v56_layer_merge_raster_text")) }
     }
+
+    /// v64 K3 katman hiyerarşisi yalnız vektörel çizimde.
+    private var tree: Bool { vm.v56(.VECTOR_TOOLS) }
 
     private func merge(_ ids: Set<String>, fuse: Bool = false) {
         guard ids.count >= 2 else { return }
@@ -283,8 +290,14 @@ struct LayersList: View {
                 }
                 .accessibilityIdentifier("v56_layer_check_\(layer.id)")
             }
-            Button { vm.layers.setActive(layer.id) } label: {
-                Image(systemName: active ? "largecircle.fill.circle" : "circle").foregroundStyle(active ? Color.accentColor : .secondary)
+            if tree && layer.group {
+                Button { vm.layers.toggleCollapsed(layer.id) } label: { Image(systemName: layer.collapsed ? "chevron.right" : "chevron.down") }
+                    .accessibilityIdentifier("v64_layer_fold_\(layer.id)")
+                Image(systemName: "folder.fill").foregroundStyle(Color.accentColor)
+            } else {
+                Button { vm.layers.setActive(layer.id) } label: {
+                    Image(systemName: active ? "largecircle.fill.circle" : "circle").foregroundStyle(active ? Color.accentColor : .secondary)
+                }
             }
             Text(layer.name).font(.subheadline.weight(active ? .semibold : .regular)).lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -302,6 +315,25 @@ struct LayersList: View {
                 Button { renaming = layer; newName = layer.name } label: { Label(L("layer_rename"), systemImage: "pencil") }
                 Button { vm.layers.move(layer.id, 1) } label: { Label(L("order_forward"), systemImage: "arrow.up") }
                 Button { vm.layers.move(layer.id, -1) } label: { Label(L("order_backward"), systemImage: "arrow.down") }
+                if tree {
+                    let all = store.canvas?.layers ?? []
+                    Button { vm.layers.group(layer.id) } label: { Label(L("v64_layer_group"), systemImage: "folder.badge.plus") }
+                        .accessibilityIdentifier("v64_layer_group")
+                    if layer.group {
+                        Button { vm.layers.ungroup(layer.id) } label: { Label(L("v64_layer_ungroup"), systemImage: "folder.badge.minus") }
+                            .accessibilityIdentifier("v64_layer_ungroup")
+                    }
+                    if layer.parentId != nil {
+                        Button { vm.layers.leaveGroup(layer.id) } label: { Label(L("v64_layer_leave"), systemImage: "rectangle.portrait.and.arrow.right") }
+                            .accessibilityIdentifier("v64_layer_leave")
+                    }
+                    if LayerTree.enter(all, layer.id, up: true) != nil {
+                        Button { vm.layers.enterGroup(layer.id, up: true) } label: { Label(L("v64_layer_enter_up"), systemImage: "arrow.up.to.line") }
+                    }
+                    if LayerTree.enter(all, layer.id, up: false) != nil {
+                        Button { vm.layers.enterGroup(layer.id, up: false) } label: { Label(L("v64_layer_enter_down"), systemImage: "arrow.down.to.line") }
+                    }
+                }
                 if !store.selectedIds.isEmpty {
                     Button { vm.layers.moveSelectionTo(layer.id) } label: { Label(L("v53_layer_move_here"), systemImage: "square.and.arrow.down.on.square") }
                 }
@@ -586,6 +618,8 @@ struct SelectionProperties: View {
                 Text(L("v53_selected_count", store.selection.count)).font(.caption).foregroundStyle(.secondary)
             }
         }
+        // v64 K3 vektörel çizimde konum, boyut, döndürme ve hizalama
+        if vm.v56(.VECTOR_TOOLS) { V64TransformSection(vm: vm, store: store) }
         switch kind {
         case .SHAPE, .DIAGRAM:
             if let style = first?.shape?.style ?? first?.diagram?.style { shapeEditor(style) }

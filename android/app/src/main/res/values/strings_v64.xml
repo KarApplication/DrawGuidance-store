@@ -109,4 +109,20 @@
     <string name="v64_fx_grp_distort">Bozma</string>
     <string name="v64_fx_grp_shadow">Gölge ve derinlik</string>
     <string name="v64_fx_grp_look">Görünüm</string>
+    <string name="v64_layer_group">Gruba al</string>
+    <string name="v64_layer_ungroup">Grubu çöz</string>
+    <string name="v64_layer_leave">Gruptan çıkar</string>
+    <string name="v64_layer_enter_up">Üstteki gruba ekle</string>
+    <string name="v64_layer_enter_down">Alttaki gruba ekle</string>
+    <string name="v64_layer_group_badge">Grup</string>
+    <string name="v64_layer_expand">Grubu aç</string>
+    <string name="v64_layer_collapse">Grubu kapat</string>
+    <string name="v64_tf_title">Konum, boyut ve hizalama</string>
+    <string name="v64_tf_x">X</string>
+    <string name="v64_tf_y">Y</string>
+    <string name="v64_tf_w">Genişlik</string>
+    <string name="v64_tf_h">Yükseklik</string>
+    <string name="v64_tf_keep_ratio">Oranı koru</string>
+    <string name="v64_tf_rotate">Döndür</string>
+    <string name="v64_tf_align_hint">Tek nesne kâğıda, birden çok nesne seçime göre hizalanır.</string>
 </resources>
