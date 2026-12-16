@@ -125,4 +125,15 @@
     <string name="v64_tf_keep_ratio">Сохранять пропорции</string>
     <string name="v64_tf_rotate">Повернуть</string>
     <string name="v64_tf_align_hint">Один объект выравнивается по странице, несколько — по выделению.</string>
+    <string name="v64_at_line">Линия</string>
+    <string name="v64_at_ellipse">Эллипс</string>
+    <string name="v64_at_rect">Прямоугольник</string>
+    <string name="v64_at_polygon">Многоугольник</string>
+    <string name="v64_at_polyline">Ломаная</string>
+    <string name="v64_at_bezier">Кривая Безье</string>
+    <string name="v64_at_freehand">Произвольный контур</string>
+    <string name="v64_at_dynamic">Динамическая кисть</string>
+    <string name="v64_at_dynamic_hint">Динамическая кисть: быстро — тоньше, медленно — толще.</string>
+    <string name="v64_help_vector_tools">Кисти деформации, векторный карандаш, окружность по 3 точкам, лассо и соединение контуров.</string>
+    <string name="v64_help_artistic">Линия, эллипс, прямоугольник, многоугольник, ломаная, кривая Безье, произвольный контур и динамическая кисть.</string>
 </resources>

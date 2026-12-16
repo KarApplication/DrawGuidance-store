@@ -949,6 +949,20 @@ final class EditorViewModel: ObservableObject, EditorHost {
 
     func cancelEffectsPreview() { store.endPreview() }
 
+    // MARK: v64 K4 sanatsal çizim araçları
+
+    func artisticShape(_ kind: ShapeKind) { vectorTools.stopTool(); selectShapeId(kind.rawValue) }
+    func artisticPen() { vectorTools.stopTool(); pen.start() }
+    func artisticFreehand() {
+        if vectorTools.tool == .PENCIL { vectorTools.stopTool(); return }
+        if mode != .DRAW { setMode(.DRAW) }
+        vectorTools.select(.PENCIL, openPanel: false)
+    }
+    /// Dinamik fırça: hızlı çizince incelir, yavaş çizince kalınlaşır.
+    func toggleDynamicBrush() {
+        brush.updateTuning { t in var o = t; o.pen.velocity = t.pen.velocity != nil ? nil : -0.8; return o }
+    }
+
     // MARK: v64 K3 Özellikler › Dönüştür, hiyerarşi
 
     func selectionBox() -> [Float]? { store.canvas.flatMap { V64Props.box($0.strokes, store.selection.subtracting(store.lockedIds())) } }

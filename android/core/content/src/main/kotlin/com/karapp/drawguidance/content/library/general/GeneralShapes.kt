@@ -36,8 +36,15 @@ object GeneralShapes {
             LibCategory("gen_symbols", "Semboller ve çerçeveler", Audience.ART, symbols(), SECTION, listed = false),
             // v59 C13 basit ve gelişmiş çizimde işe yarayan çizim yardımcıları (kompozisyon, perspektif, figür, ışık)
             LibCategory(DRAWING_AIDS, "Çizim yardımcıları", Audience.ART, drawingAids(), SECTION, listed = false),
+            // v64 K4 vektörel çizim: logo ve tipografi öğeleri
+            LibCategory(LOGO, "Logo ve amblem", Audience.ART, logos(), SECTION, listed = false),
+            LibCategory(TYPOGRAPHY, "Tipografi", Audience.ART, typography(), SECTION, listed = false),
         )
     }
+
+    /** v64 K4 logo ve tipografi kategorileri (yalnız vektörel çizim). */
+    const val LOGO = "gen_logo"
+    const val TYPOGRAPHY = "gen_typography"
 
     /** v59 C13 çizim yardımcıları kategorisi. */
     const val DRAWING_AIDS = "gen_drawing_aids"
@@ -812,6 +819,91 @@ object GeneralShapes {
             }
             // Yere düşen damlaların halkaları (kapalı parça: "İçi dolu" ile dolar)
             ellipse(0.22f, 0.93f, 0.12f, 0.05f); ellipse(0.55f, 0.95f, 0.16f, 0.045f); ellipse(0.84f, 0.92f, 0.1f, 0.04f)
+        },
+    )
+
+    // ------------------------------------------------------------------ v64 K4 logo ve amblem
+
+    private fun logos(): List<LibShape> = listOf(
+        g("logo_badge_circle", "Yuvarlak rozet", Fit.SQUARE, tags = listOf("logo", "rozet", "daire")) { circle(0.5f, 0.5f, 0.5f); circle(0.5f, 0.5f, 0.41f) },
+        g("logo_shield", "Kalkan amblem", aspect = 0.82f, tags = listOf("logo", "kalkan", "amblem")) {
+            path(closed = true) { moveTo(0.5f, 0f); lineTo(1f, 0.12f); lineTo(1f, 0.45f); cubicTo(1f, 0.75f, 0.75f, 0.92f, 0.5f, 1f); cubicTo(0.25f, 0.92f, 0f, 0.75f, 0f, 0.45f); lineTo(0f, 0.12f) }
+            path(closed = true) { moveTo(0.5f, 0.08f); lineTo(0.9f, 0.18f); lineTo(0.9f, 0.45f); cubicTo(0.9f, 0.7f, 0.7f, 0.85f, 0.5f, 0.92f); cubicTo(0.3f, 0.85f, 0.1f, 0.7f, 0.1f, 0.45f); lineTo(0.1f, 0.18f) }
+        },
+        g("logo_hexagon", "Altıgen amblem", Fit.SQUARE, tags = listOf("logo", "altıgen", "amblem")) { polygon(0.5f, 0.5f, 0.5f, 6, rotate = 30f); polygon(0.5f, 0.5f, 0.4f, 6, rotate = 30f) },
+        g("logo_seal", "Mühür", Fit.SQUARE, tags = listOf("logo", "mühür", "rozet", "onay")) { star(0.5f, 0.5f, 0.5f, 0.44f, points = 24); circle(0.5f, 0.5f, 0.36f) },
+        g("logo_app_icon", "Uygulama simgesi", Fit.SQUARE, tags = listOf("logo", "simge", "uygulama")) { roundRect(0f, 0f, 1f, 1f, 0.22f) },
+        g("logo_laurel", "Defne dallı amblem", Fit.SQUARE, tags = listOf("logo", "defne", "ödül")) {
+            circle(0.5f, 0.46f, 0.26f)
+            for (side in listOf(-1f, 1f)) for (i in 0 until 7) {
+                val a = rad(110f + 22f * i); val x = 0.5f + side * 0.4f * cos(a).toFloat() * -1f; val y = 0.5f + 0.4f * sin(a).toFloat()
+                ellipse(x, y, 0.035f, 0.075f, rotate = (side * (20f + 22f * i)))
+            }
+        },
+        g("logo_monogram", "Monogram çerçevesi", Fit.SQUARE, tags = listOf("logo", "monogram", "baş harf")) {
+            shape(0.5f, 0f, 1f, 0.5f, 0.5f, 1f, 0f, 0.5f); shape(0.5f, 0.1f, 0.9f, 0.5f, 0.5f, 0.9f, 0.1f, 0.5f)
+        },
+        g("logo_ribbon_badge", "Kurdeleli rozet", aspect = 0.75f, tags = listOf("logo", "rozet", "kurdele", "ödül")) {
+            shape(0.3f, 0.6f, 0.45f, 0.62f, 0.38f, 1f, 0.3f, 0.92f, 0.2f, 0.98f); shape(0.7f, 0.6f, 0.55f, 0.62f, 0.62f, 1f, 0.7f, 0.92f, 0.8f, 0.98f)
+            circle(0.5f, 0.36f, 0.36f); circle(0.5f, 0.36f, 0.28f)
+        },
+        g("logo_wings", "Kanatlı amblem", aspect = 2.2f, tags = listOf("logo", "kanat", "amblem")) {
+            circle(0.5f, 0.5f, 0.2f)
+            path(closed = true) { moveTo(0.36f, 0.42f); cubicTo(0.25f, 0.1f, 0.08f, 0.15f, 0f, 0.2f); cubicTo(0.1f, 0.35f, 0.15f, 0.6f, 0.36f, 0.62f) }
+            path(closed = true) { moveTo(0.64f, 0.42f); cubicTo(0.75f, 0.1f, 0.92f, 0.15f, 1f, 0.2f); cubicTo(0.9f, 0.35f, 0.85f, 0.6f, 0.64f, 0.62f) }
+        },
+        g("logo_star_circle", "Yıldızlı daire", Fit.SQUARE, tags = listOf("logo", "yıldız", "daire")) { circle(0.5f, 0.5f, 0.5f); star(0.5f, 0.52f, 0.34f, 0.14f, points = 5) },
+        g("logo_ring", "Halka", Fit.SQUARE, tags = listOf("logo", "halka", "çember")) { circle(0.5f, 0.5f, 0.5f); circle(0.5f, 0.5f, 0.3f) },
+        g("logo_tag", "Etiket", aspect = 1.8f, tags = listOf("logo", "etiket", "fiyat")) { shape(0f, 0f, 0.75f, 0f, 1f, 0.5f, 0.75f, 1f, 0f, 1f); circle(0.74f, 0.5f, 0.07f) },
+    )
+
+    // ------------------------------------------------------------------ v64 K4 tipografi
+
+    private fun typography(): List<LibShape> = listOf(
+        g("typo_quote_open", "Açılış tırnağı", aspect = 1.3f, tags = listOf("tırnak", "alıntı", "tipografi")) {
+            for (dx in listOf(0f, 0.55f)) { circle(dx + 0.22f, 0.68f, 0.2f); path(closed = true) { moveTo(dx + 0.06f, 0.62f); cubicTo(dx + 0.04f, 0.3f, dx + 0.2f, 0.08f, dx + 0.42f, 0f); lineTo(dx + 0.42f, 0.1f); cubicTo(dx + 0.26f, 0.2f, dx + 0.2f, 0.4f, dx + 0.22f, 0.5f) } }
+        },
+        g("typo_quote_close", "Kapanış tırnağı", aspect = 1.3f, tags = listOf("tırnak", "alıntı", "tipografi")) {
+            group(rotate = 180f) { for (dx in listOf(0f, 0.55f)) { circle(dx + 0.22f, 0.68f, 0.2f); path(closed = true) { moveTo(dx + 0.06f, 0.62f); cubicTo(dx + 0.04f, 0.3f, dx + 0.2f, 0.08f, dx + 0.42f, 0f); lineTo(dx + 0.42f, 0.1f); cubicTo(dx + 0.26f, 0.2f, dx + 0.2f, 0.4f, dx + 0.22f, 0.5f) } } }
+        },
+        g("typo_divider_diamond", "Elmaslı ayraç", aspect = 8f, tags = listOf("ayraç", "çizgi", "tipografi")) {
+            line(0f, 0.5f, 0.42f, 0.5f); line(0.58f, 0.5f, 1f, 0.5f); shape(0.5f, 0f, 0.56f, 0.5f, 0.5f, 1f, 0.44f, 0.5f)
+        },
+        g("typo_divider_dots", "Noktalı ayraç", aspect = 8f, tags = listOf("ayraç", "nokta", "tipografi")) {
+            line(0f, 0.5f, 0.38f, 0.5f); line(0.62f, 0.5f, 1f, 0.5f)
+            ellipse(0.44f, 0.5f, 0.025f, 0.22f); ellipse(0.5f, 0.5f, 0.035f, 0.32f); ellipse(0.56f, 0.5f, 0.025f, 0.22f)
+        },
+        g("typo_flourish", "Kıvrımlı süsleme", aspect = 4f, tags = listOf("süsleme", "kıvrım", "tipografi")) {
+            path { moveTo(0f, 0.5f); cubicTo(0.15f, 0f, 0.3f, 1f, 0.5f, 0.5f); cubicTo(0.7f, 0f, 0.85f, 1f, 1f, 0.5f) }
+            circle(0.5f, 0.5f, 0.06f)
+        },
+        g("typo_bracket_round", "Yay parantez çerçevesi", aspect = 2.4f, tags = listOf("parantez", "çerçeve", "tipografi")) {
+            arc(0.22f, 0.5f, 0.2f, 0.5f, 120f, 120f); arc(0.78f, 0.5f, 0.2f, 0.5f, -60f, 120f)
+            circle(0.5f, 0.5f, 0.04f)
+        },
+        g("typo_bracket_square", "Köşeli parantez çerçevesi", aspect = 2.4f, tags = listOf("parantez", "köşeli", "tipografi")) {
+            shape(0.1f, 0f, 0f, 0f, 0f, 1f, 0.1f, 1f, 0.1f, 0.94f, 0.03f, 0.94f, 0.03f, 0.06f, 0.1f, 0.06f)
+            shape(0.9f, 0f, 1f, 0f, 1f, 1f, 0.9f, 1f, 0.9f, 0.94f, 0.97f, 0.94f, 0.97f, 0.06f, 0.9f, 0.06f)
+        },
+        g("typo_swash", "Kuyruklu alt çizgi", aspect = 6f, tags = listOf("alt çizgi", "kuyruk", "tipografi")) {
+            path { moveTo(0f, 0.4f); cubicTo(0.3f, 0.9f, 0.7f, 0.9f, 0.9f, 0.35f); cubicTo(0.95f, 0.2f, 0.85f, 0f, 0.78f, 0.3f) }
+            ellipse(0.78f, 0.3f, 0.015f, 0.08f)
+        },
+        g("typo_frame_double", "Çift çizgili yazı çerçevesi", aspect = 2.6f, tags = listOf("çerçeve", "yazı", "tipografi")) { rect(0f, 0f, 1f, 1f); rect(0.03f, 0.08f, 0.94f, 0.84f) },
+        g("typo_corner", "Köşe süsü", Fit.SQUARE, tags = listOf("köşe", "süsleme", "tipografi")) {
+            path { moveTo(0f, 1f); lineTo(0f, 0.2f); cubicTo(0f, 0.05f, 0.05f, 0f, 0.2f, 0f); lineTo(1f, 0f) }
+            path { moveTo(0.12f, 0.6f); cubicTo(0.12f, 0.25f, 0.25f, 0.12f, 0.6f, 0.12f) }
+            circle(0.2f, 0.2f, 0.05f)
+        },
+        g("typo_bullet", "Elmas madde imi", Fit.SQUARE, tags = listOf("madde", "imi", "tipografi")) { shape(0.5f, 0f, 1f, 0.5f, 0.5f, 1f, 0f, 0.5f) },
+        g("typo_lines", "Yazı satır kılavuzu", aspect = 4f, tags = listOf("satır", "harf", "kılavuz", "tipografi")) {
+            rect(0f, 0f, 1f, 1f)
+            line(0f, 0.1f, 1f, 0.1f); style(line = com.karapp.drawguidance.content.vector.LineStyle.DASHED) { line(0f, 0.38f, 1f, 0.38f) }
+            line(0f, 0.7f, 1f, 0.7f); style(line = com.karapp.drawguidance.content.vector.LineStyle.DOTTED) { line(0f, 0.95f, 1f, 0.95f) }
+        },
+        g("typo_letter_grid", "Harf ızgarası", Fit.SQUARE, tags = listOf("harf", "ızgara", "tipografi")) {
+            rect(0f, 0f, 1f, 1f)
+            style(line = com.karapp.drawguidance.content.vector.LineStyle.DASHED) { line(0.5f, 0f, 0.5f, 1f); line(0f, 0.5f, 1f, 0.5f); line(0f, 0f, 1f, 1f); line(1f, 0f, 0f, 1f) }
         },
     )
 }

@@ -928,7 +928,7 @@ fun CanvasEditScreen(
     // v56 K9 madde 11: gelişmiş çizimde seçimi düzenleyen araçlar (Dönüştür, Yansıma, Nesne…) Seç yerine Düzenle satırında
     val editInEditRow = viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.TRANSFORM_PANEL)
     // v59 K24 basit modlarda (sanatsal çizim) Düzenle satırı yok: seçimi düzenleyen araçlar Seç çubuğunda
-    val editRow = editInEditRow && !kind.simple
+    val editRow = editInEditRow && !kind.simpleChrome
     // v59 K24 Seç çubuğu (mod çubuğu) çocuk modu dışında her modda taşınabilir, sekmeli alt panelde
     val movableModePanel = kind != com.karapp.drawguidance.data.model.CanvasKind.KIDS
     // v64 K2 vektörel çizimde Düzenle satırının başında Vektör araçları (şekillendirme fırçaları, kalem, eğrilik
@@ -1077,7 +1077,7 @@ fun CanvasEditScreen(
     }
 
     // v33 basit çizim (basit resim, basit not, çocuklar için): üstte tek menü; mod seçici yok
-    val simple = kind.simple
+    val simple = kind.simpleChrome
     val kids = kind == com.karapp.drawguidance.data.model.CanvasKind.KIDS
     val eraserOn = brush.brushType == BrushType.ERASER
     val simpleTexts = SimpleTexts(

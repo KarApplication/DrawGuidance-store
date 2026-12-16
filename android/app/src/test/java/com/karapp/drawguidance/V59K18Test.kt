@@ -65,6 +65,8 @@ class V59K18Test {
         assertTrue(spiral.all { it.x in -1e-3f..w + 1e-3f && it.y in -1e-3f..1.001f })
     }
 
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
+
     @Test
     fun featuredFirstOnlyOnArtCanvases() {
         for (k in listOf(CanvasKind.ART, CanvasKind.SIMPLE_ART)) {

@@ -82,6 +82,8 @@ class V59K24UiTest : V33EditorBase() {
         waitFor { compose.onAllNodes(hasText("Kaba")).fetchSemanticsNodes().isNotEmpty() }
     }
 
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
+
     @Test
     fun artisticSelectionShowsTransformPatternGradientInMovablePanel() {
         openKind("Sanatsal seçim", CanvasKind.SIMPLE_ART, listOf(line()))

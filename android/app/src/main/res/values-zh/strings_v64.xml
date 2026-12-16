@@ -125,4 +125,15 @@
     <string name="v64_tf_keep_ratio">保持比例</string>
     <string name="v64_tf_rotate">旋转</string>
     <string name="v64_tf_align_hint">单个对象与页面对齐,多个对象与选区对齐。</string>
+    <string name="v64_at_line">直线</string>
+    <string name="v64_at_ellipse">椭圆</string>
+    <string name="v64_at_rect">矩形</string>
+    <string name="v64_at_polygon">多边形</string>
+    <string name="v64_at_polyline">折线</string>
+    <string name="v64_at_bezier">贝塞尔曲线</string>
+    <string name="v64_at_freehand">自由路径</string>
+    <string name="v64_at_dynamic">动态画笔</string>
+    <string name="v64_at_dynamic_hint">动态画笔:画得快线条变细,画得慢线条变粗。</string>
+    <string name="v64_help_vector_tools">变形画笔、矢量铅笔、三点圆、套索和连接路径。</string>
+    <string name="v64_help_artistic">直线、椭圆、矩形、多边形、折线、贝塞尔曲线、自由路径和动态画笔。</string>
 </resources>

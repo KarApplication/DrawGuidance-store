@@ -57,7 +57,7 @@ class CatalogTest {
     /** v37 tohumda her modun ağı kendi sürümüyle ve not alma modunun yazı ağı ayrı kayıt olarak bulunur. */
     @Test
     fun seedCarriesTextNet() {
-        assertEquals(54000L, CatalogInfo.VERSION)
+        assertEquals(64000L, CatalogInfo.VERSION)
         val nets = CatalogCodec.bundledModeNets()
         assertEquals(ShapeMode.entries.map { it.name }.toSet() + CatalogInfo.TEXT_NET_MODE, nets.map { it.mode }.toSet())
         for (n in nets) {

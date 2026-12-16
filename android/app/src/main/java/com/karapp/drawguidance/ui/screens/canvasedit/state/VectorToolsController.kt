@@ -66,10 +66,10 @@ class VectorToolsController(
     fun openPanel() { _panel.value = true }
     fun closePanel() { cancelGesture(); _panel.value = false; _tool.value = null }
 
-    fun select(t: VectorTool?) {
+    fun select(t: VectorTool?, openPanel: Boolean = true) {
         cancelGesture()
         _tool.value = if (_tool.value == t) null else t
-        if (_tool.value != null) _panel.value = true
+        if (_tool.value != null && openPanel) _panel.value = true
     }
 
     /** Tuvaldeki aracı bırakır (panel açık kalır). */

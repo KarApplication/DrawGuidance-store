@@ -109,6 +109,8 @@ class V59CrashSweepUiTest : V33EditorBase() {
         assertTrue(vm().canvas.value!!.strokes.size >= 2)
     }
 
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
+
     @Test
     fun artisticSelectionShowsReadableTilesAndOpensPanels() {
         open("Çökme sanatsal", CanvasKind.SIMPLE_ART, sample())

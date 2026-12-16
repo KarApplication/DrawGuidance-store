@@ -34,6 +34,9 @@ enum ShapePicker {
     /// Tuval türünün seçici kategorileri (Android `ShapeRegistry.categories` kütüphane bölümü).
     static func categories(_ kind: CanvasKind) -> [PickerCategory] {
         if kind == .SIMPLE_NOTES { return categories(.NOTES) }
+        // v64 K4 madde 6.1 (Android `ShapeRegistry.artisticCategories` / `vectorCategories`)
+        if kind == .SIMPLE_ART { return artisticCategories() }
+        if kind == .ART { return vectorCategories() }
         // Yerleşik temel şekil kategorileri önce; not tuvalinde grafikler ve eğriler
         let builtins = ShapeCategory.forKind(kind).filter { $0 != .NOTE_GRAPHS }.map {
             PickerCategory(id: $0.rawValue, title: L($0.titleKey), section: "Temel", items: $0.shapes.map(\.rawValue))
@@ -48,6 +51,40 @@ enum ShapePicker {
             ? [PickerCategory(id: FEATURED_ID, title: I18n.tr("Öne çıkanlar"), section: "Temel", items: FEATURED.map { ShapeLibrary.PREFIX + $0 })]
             : []
         return featured + builtins + graphs + libraryCategories(kind)
+    }
+
+    static let ART_NATURE = "art_nature"
+    static let ART_OBJECTS = "art_objects"
+    static let LOGO = "gen_logo"
+    static let TYPOGRAPHY = "gen_typography"
+
+    private static func libItems(_ ids: [String]) -> [String] {
+        ids.flatMap { id in (ShapeLibrary.shared.categories.first { $0.id == id }?.shapes ?? []).map { ShapeLibrary.PREFIX + $0.id } }
+    }
+
+    /// Sanatsal çizim: çizim kılavuzları, doğa, nesneler.
+    static func artisticCategories() -> [PickerCategory] {
+        let lib = ShapeLibrary.shared
+        var out: [PickerCategory] = []
+        if let aids = lib.categories.first(where: { $0.id == DRAWING_AIDS }) {
+            out.append(PickerCategory(id: aids.id, title: I18n.tr(aids.title), section: "Temel", items: aids.shapes.map { ShapeLibrary.PREFIX + $0.id }))
+        }
+        func uniq(_ a: [String]) -> [String] { var seen = Set<String>(); return a.filter { seen.insert($0).inserted } }
+        out.append(PickerCategory(id: ART_NATURE, title: I18n.tr("Doğa"), section: "Temel",
+                                  items: uniq(ShapeCategory.SIMPLE_ART_NATURE.shapes.map(\.rawValue) + libItems(["draw_nature", "draw_animals"]))))
+        out.append(PickerCategory(id: ART_OBJECTS, title: I18n.tr("Nesneler"), section: "Temel",
+                                  items: uniq(ShapeCategory.SIMPLE_ART_THINGS.shapes.map(\.rawValue) + libItems(["draw_objects", "draw_food", "draw_vehicles", "draw_city"]))))
+        return out
+    }
+
+    /// Vektörel çizim: temel şekiller ve genel tasarım öğeleri, logo, tipografi (çizim yardımcıları yok).
+    static func vectorCategories() -> [PickerCategory] {
+        var out = [PickerCategory(id: ShapeCategory.ART_GENERAL.rawValue, title: L(ShapeCategory.ART_GENERAL.titleKey), section: "Temel",
+                                  items: ShapeCategory.ART_GENERAL.shapes.map(\.rawValue))]
+        out += ShapeLibrary.shared.categories.filter { $0.id.hasPrefix("gen_") && $0.id != DRAWING_AIDS }.map {
+            PickerCategory(id: $0.id, title: I18n.tr($0.title), section: "Temel", items: $0.shapes.map { ShapeLibrary.PREFIX + $0.id })
+        }
+        return out
     }
 
     private static func libraryCategories(_ kind: CanvasKind) -> [PickerCategory] {

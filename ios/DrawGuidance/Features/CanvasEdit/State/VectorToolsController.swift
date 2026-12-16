@@ -39,10 +39,10 @@ final class VectorToolsController: ObservableObject {
     func openPanel() { panel = true }
     func closePanel() { cancelGesture(); panel = false; tool = nil }
 
-    func select(_ t: VectorTool?) {
+    func select(_ t: VectorTool?, openPanel: Bool = true) {
         cancelGesture()
         tool = tool == t ? nil : t
-        if tool != nil { panel = true }
+        if tool != nil && openPanel { panel = true }
     }
 
     func stopTool() { cancelGesture(); tool = nil }

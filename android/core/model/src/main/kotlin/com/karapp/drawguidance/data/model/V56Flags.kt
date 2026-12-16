@@ -20,6 +20,8 @@ object V56Flags {
         RASTER_TOOLS,
         /** v64 K2 Düzenle › Vektör araçları (şekillendirme fırçaları, vektör kalem, eğrilik çemberi, kementler, birleştir). */
         VECTOR_TOOLS,
+        /** v64 K4 sanatsal çizimde Çiz satırındaki çizgi, elips, dikdörtgen, çokgen, çoklu çizgi, Bezier, serbest yol, dinamik fırça. */
+        ARTISTIC_TOOLS,
     }
 
     private val advanced = setOf(
@@ -45,7 +47,7 @@ object V56Flags {
             // v59 K24 sanatsal çizimde de döndürme/bozma/çarpıtma ayarları, tekrar (desen), görünüm (gradyan) ve efektler
             CanvasKind.SIMPLE_ART -> drawing + Feature.QUICK_BRUSH + Feature.QUICK_BRUSH_COLOR +
                 Feature.ADV_TRANSFORM + Feature.ADV_REPEAT + Feature.ADV_APPEARANCE + Feature.ADV_EFFECTS + Feature.ANIMATION +
-                Feature.RASTER_TOOLS
+                Feature.RASTER_TOOLS + Feature.ARTISTIC_TOOLS
             CanvasKind.COMIC -> drawing + Feature.RASTER_TOOLS
             CanvasKind.NOTES, CanvasKind.SIMPLE_NOTES -> setOf(
                 Feature.LIVE_FIX, Feature.LIVE_APPROVAL, Feature.CROSS_PAGE_PASTE, Feature.EXPORT_SVG_PSD_DXF, Feature.EYEDROPPER_LOUPE,

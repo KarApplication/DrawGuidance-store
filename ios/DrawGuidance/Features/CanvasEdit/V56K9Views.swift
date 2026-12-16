@@ -93,6 +93,8 @@ struct V56DrawExtras: View {
                 if vm.drawPreset == "texture" { vm.cancelDrawPreset() } else { vm.textureToolOpen = true }
             }
         }
+        // v64 K4 sanatsal çizim araçları
+        if vm.v56(.ARTISTIC_TOOLS) { V64ArtisticTools(vm: vm, vt: vm.vectorTools, brush: vm.brush) }
     }
 }
 

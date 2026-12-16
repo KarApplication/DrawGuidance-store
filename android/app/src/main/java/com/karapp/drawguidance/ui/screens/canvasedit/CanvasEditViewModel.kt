@@ -488,6 +488,26 @@ class CanvasEditViewModel(
         return alignObjects(align, if (units.size <= 1) com.karapp.drawguidance.data.model.V56Arrange.Ref.PAPER else com.karapp.drawguidance.data.model.V56Arrange.Ref.SELECTION)
     }
 
+    // ---------------------------------------------------------------- v64 K4 sanatsal çizim araçları
+
+    /** Çizgi, elips, dikdörtgen, çokgen: şekil aracı. */
+    fun artisticShape(kind: ShapeKind) { vectorTools.stopTool(); selectShape(kind) }
+
+    /** Çoklu çizgi ve Bezier eğrisi: kalem aracı. */
+    fun artisticPen() { vectorTools.stopTool(); startPen() }
+
+    /** Serbest yol: vektör kalem (yeniden dokununca kapanır). */
+    fun artisticFreehand() {
+        if (vectorTools.tool.value == com.karapp.drawguidance.ui.screens.canvasedit.state.VectorTool.PENCIL) { vectorTools.stopTool(); return }
+        if (_mode.value != EditMode.DRAW) setMode(EditMode.DRAW)
+        vectorTools.select(com.karapp.drawguidance.ui.screens.canvasedit.state.VectorTool.PENCIL, openPanel = false)
+    }
+
+    /** Dinamik fırça: hızlı çizince incelir, yavaş çizince kalınlaşır (fırçanın hız ayarı). */
+    fun toggleDynamicBrush() {
+        updateBrushTuning { t -> t.copy(pen = t.pen.copy(velocity = if (t.pen.velocity != null) null else -0.8f)) }
+    }
+
     /** v64 K3 katman hiyerarşisi (yalnız vektörel çizim). */
     fun layerTree(): com.karapp.drawguidance.ui.screens.canvasedit.components.LayerTreeActions? =
         if (!v56(com.karapp.drawguidance.data.model.V56Flags.Feature.VECTOR_TOOLS)) null else layerTreeActions

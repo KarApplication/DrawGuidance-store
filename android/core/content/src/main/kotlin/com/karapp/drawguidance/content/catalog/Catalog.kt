@@ -43,9 +43,10 @@ object CatalogInfo {
     /**
      * Uygulamayla gelen kataloğun sürümü (sunucunun tohum dosyası da bu sürümle üretilir). v38: 38000 (4+ elemanla
      * yeniden eğitilen mod ağları ve yazı ağının "yazı mı" kapısı). v43: 43000 (nesne kütüphanesi kaldırıldı; v42 genel
-     * şekiller). v54: 54000 (144 yeni çizim şablonu ve onlarla yeniden eğitilen mod ağları).
+     * şekiller). v54: 54000 (144 yeni çizim şablonu ve onlarla yeniden eğitilen mod ağları). v64: 64000 (logo ve tipografi
+     * şekilleri; var olan kurulumlarda yerleşik katalog yeniden yazılır).
      */
-    const val VERSION: Long = 54000L
+    const val VERSION: Long = 64000L
 
     /** Modların temel ağlarının biçimi. */
     const val MODE_NET_FORMAT = "modenet-int8-v1"

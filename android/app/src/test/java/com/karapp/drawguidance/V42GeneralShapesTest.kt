@@ -26,6 +26,8 @@ class V42GeneralShapesTest {
 
     private val objectSections = setOf("Nesneler", SketchLibrary.SECTION)
 
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
+
     @Test
     fun artPickersHaveGeneralShapesAndNoObjects() {
         for (kind in listOf(CanvasKind.ART, CanvasKind.SIMPLE_ART)) {

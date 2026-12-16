@@ -125,4 +125,15 @@
     <string name="v64_tf_keep_ratio">Арақатынасты сақтау</string>
     <string name="v64_tf_rotate">Бұру</string>
     <string name="v64_tf_align_hint">Бір нысан бетке, бірнеше нысан таңдауға қарай тураланады.</string>
+    <string name="v64_at_line">Сызық</string>
+    <string name="v64_at_ellipse">Эллипс</string>
+    <string name="v64_at_rect">Тіктөртбұрыш</string>
+    <string name="v64_at_polygon">Көпбұрыш</string>
+    <string name="v64_at_polyline">Сынық сызық</string>
+    <string name="v64_at_bezier">Безье қисығы</string>
+    <string name="v64_at_freehand">Еркін жол</string>
+    <string name="v64_at_dynamic">Динамикалық қылқалам</string>
+    <string name="v64_at_dynamic_hint">Динамикалық қылқаламда тез сызсаңыз сызық жіңішкереді, баяу сызсаңыз жуандайды.</string>
+    <string name="v64_help_vector_tools">Пішін өзгерту қылқаламдары, векторлық қарындаш, қисықтық шеңбері, лассолар және жолдарды біріктіру.</string>
+    <string name="v64_help_artistic">Сызық, эллипс, тіктөртбұрыш, көпбұрыш, сынық сызық, Безье қисығы, еркін жол және динамикалық қылқалам.</string>
 </resources>

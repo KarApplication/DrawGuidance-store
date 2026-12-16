@@ -75,6 +75,8 @@ enum CanvasKind: String, CaseIterable, Codable, Identifiable {
 
     var paged: Bool { self == .NOTES || self == .COMIC || self == .SIMPLE_NOTES }
     var simple: Bool { self == .SIMPLE_ART || self == .SIMPLE_NOTES || self == .NOTES || self == .KIDS }
+    /// v64 K4 tek menülü düzenleyici: sanatsal çizim gelişmiş çizimin menü düzenini kullanır.
+    var simpleChrome: Bool { simple && self != .SIMPLE_ART }
     var isNotes: Bool { base == .NOTES }
 
     func packMode() -> String {

@@ -125,4 +125,15 @@
     <string name="v64_tf_keep_ratio">अनुपात बनाए रखें</string>
     <string name="v64_tf_rotate">घुमाएँ</string>
     <string name="v64_tf_align_hint">एक ऑब्जेक्ट पेज के अनुसार, कई ऑब्जेक्ट चयन के अनुसार संरेखित होते हैं।</string>
+    <string name="v64_at_line">रेखा</string>
+    <string name="v64_at_ellipse">दीर्घवृत्त</string>
+    <string name="v64_at_rect">आयत</string>
+    <string name="v64_at_polygon">बहुभुज</string>
+    <string name="v64_at_polyline">पॉलीलाइन</string>
+    <string name="v64_at_bezier">बेज़ियर वक्र</string>
+    <string name="v64_at_freehand">फ्रीहैंड पथ</string>
+    <string name="v64_at_dynamic">डायनेमिक ब्रश</string>
+    <string name="v64_at_dynamic_hint">डायनेमिक ब्रश से तेज़ खींचने पर रेखा पतली और धीमे खींचने पर मोटी होती है।</string>
+    <string name="v64_help_vector_tools">आकार बदलने वाले ब्रश, वेक्टर पेंसिल, वक्रता वृत्त, लैसो और पथ जोड़ना।</string>
+    <string name="v64_help_artistic">रेखा, दीर्घवृत्त, आयत, बहुभुज, पॉलीलाइन, बेज़ियर वक्र, फ्रीहैंड पथ और डायनेमिक ब्रश।</string>
 </resources>

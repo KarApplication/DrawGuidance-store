@@ -125,4 +125,15 @@
     <string name="v64_tf_keep_ratio">縦横比を保持</string>
     <string name="v64_tf_rotate">回転</string>
     <string name="v64_tf_align_hint">1つのオブジェクトはページに、複数は選択範囲に整列します。</string>
+    <string name="v64_at_line">直線</string>
+    <string name="v64_at_ellipse">楕円</string>
+    <string name="v64_at_rect">長方形</string>
+    <string name="v64_at_polygon">多角形</string>
+    <string name="v64_at_polyline">折れ線</string>
+    <string name="v64_at_bezier">ベジェ曲線</string>
+    <string name="v64_at_freehand">フリーハンドパス</string>
+    <string name="v64_at_dynamic">ダイナミックブラシ</string>
+    <string name="v64_at_dynamic_hint">ダイナミックブラシでは速く描くと細く、ゆっくり描くと太くなります。</string>
+    <string name="v64_help_vector_tools">変形ブラシ、ベクター鉛筆、3点円、なげなわ、パスの連結。</string>
+    <string name="v64_help_artistic">直線、楕円、長方形、多角形、折れ線、ベジェ曲線、フリーハンドパス、ダイナミックブラシ。</string>
 </resources>

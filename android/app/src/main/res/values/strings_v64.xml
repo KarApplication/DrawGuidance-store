@@ -125,4 +125,15 @@
     <string name="v64_tf_keep_ratio">Oranı koru</string>
     <string name="v64_tf_rotate">Döndür</string>
     <string name="v64_tf_align_hint">Tek nesne kâğıda, birden çok nesne seçime göre hizalanır.</string>
+    <string name="v64_at_line">Çizgi</string>
+    <string name="v64_at_ellipse">Elips</string>
+    <string name="v64_at_rect">Dikdörtgen</string>
+    <string name="v64_at_polygon">Çokgen</string>
+    <string name="v64_at_polyline">Çoklu çizgi</string>
+    <string name="v64_at_bezier">Bezier eğrisi</string>
+    <string name="v64_at_freehand">Serbest yol</string>
+    <string name="v64_at_dynamic">Dinamik fırça</string>
+    <string name="v64_at_dynamic_hint">Dinamik fırçada çizgi hızlı çizince incelir, yavaş çizince kalınlaşır.</string>
+    <string name="v64_help_vector_tools">Şekillendirme fırçaları, vektör kalem, eğrilik çemberi, kementler ve yolları birleştirme.</string>
+    <string name="v64_help_artistic">Çizgi, elips, dikdörtgen, çokgen, çoklu çizgi, Bezier eğrisi, serbest yol ve dinamik fırça.</string>
 </resources>

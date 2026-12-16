@@ -277,6 +277,8 @@ class V45NotesPanelsUiTest : V45NotesComicUiBase() {
         assertFalse(exists("simple_tool_panels"))
     }
 
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
+
     @Test
     fun noPanelButtonInSimpleArt() {
         open("Basit resim", CanvasKind.SIMPLE_ART)

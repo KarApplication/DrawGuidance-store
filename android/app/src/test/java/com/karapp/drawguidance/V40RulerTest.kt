@@ -392,6 +392,8 @@ class V40RulerUiTest : V33EditorBase() {
         waitFor { vm().ruler.session.value == GuideSession.NONE && !exists("ruler_overlay") }
     }
 
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
+
     @Test
     fun templateGhostIsTracedButNotExported() {
         open("Kalıp", CanvasKind.ART)
@@ -431,6 +433,8 @@ class V40RulerUiTest : V33EditorBase() {
         assertEquals(2, strokes().size)
     }
 
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
+
     @Test
     fun libraryTemplateIsNotPartOfDocumentOrExport() {
         open("Kütüphane", CanvasKind.SIMPLE_ART)
@@ -455,6 +459,8 @@ class V40RulerUiTest : V33EditorBase() {
         strokes().single().points.forEach { p -> assertEquals(200f, hypot(p.x - 500f, p.y - 500f), 2f) }
     }
 
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
+
     @Test
     fun menuEntriesInEveryMode() {
         CanvasKind.entries.forEachIndexed { i, kind ->
@@ -477,6 +483,8 @@ class V40RulerUiTest : V33EditorBase() {
             waitFor { !exists("drawing_canvas") }
         }
     }
+
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
 
     @Test
     fun simpleModesHaveSeparateButtonsAndBottomBar() {

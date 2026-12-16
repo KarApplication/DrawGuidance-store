@@ -125,4 +125,15 @@
     <string name="v64_tf_keep_ratio">비율 유지</string>
     <string name="v64_tf_rotate">회전</string>
     <string name="v64_tf_align_hint">개체 하나는 페이지에, 여러 개는 선택 영역에 맞춰 정렬됩니다.</string>
+    <string name="v64_at_line">선</string>
+    <string name="v64_at_ellipse">타원</string>
+    <string name="v64_at_rect">사각형</string>
+    <string name="v64_at_polygon">다각형</string>
+    <string name="v64_at_polyline">폴리라인</string>
+    <string name="v64_at_bezier">베지어 곡선</string>
+    <string name="v64_at_freehand">자유 패스</string>
+    <string name="v64_at_dynamic">다이나믹 브러시</string>
+    <string name="v64_at_dynamic_hint">다이나믹 브러시는 빠르게 그리면 가늘고 천천히 그리면 굵어집니다.</string>
+    <string name="v64_help_vector_tools">모양 변형 브러시, 벡터 연필, 3점 원, 올가미, 패스 연결.</string>
+    <string name="v64_help_artistic">선, 타원, 사각형, 다각형, 폴리라인, 베지어 곡선, 자유 패스, 다이나믹 브러시.</string>
 </resources>

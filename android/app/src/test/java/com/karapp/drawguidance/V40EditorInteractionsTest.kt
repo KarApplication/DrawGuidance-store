@@ -289,6 +289,8 @@ class V40SimpleEditorTest : V33EditorBase() {
             .sortedWith(compareBy({ (compose.onNodeWithTag("simple_tool_$it").fetchSemanticsNode().positionInRoot.y / 40f).toInt() }, { compose.onNodeWithTag("simple_tool_$it").fetchSemanticsNode().positionInRoot.x }))
     }
 
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
+
     @Test
     fun simpleArtHasMoveNextToSelectAtFifthAndSixth() {
         // v48 dikey ekranda üç menü: Seç ve Taşı üçüncü menünün (seç ve düzenle) başında, yan yana
@@ -400,6 +402,8 @@ class V40SimpleEditorTest : V33EditorBase() {
         compose.onNodeWithTag("bg_transform_done").performClick()
         waitFor { !exists("bg_transform_overlay") }
     }
+
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
 
     @Test
     fun simpleArtBackgroundMovesAndResizes() = backgroundMovesAndUndoes(CanvasKind.SIMPLE_ART) {

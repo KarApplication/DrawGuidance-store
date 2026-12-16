@@ -8,7 +8,7 @@ struct V59SelectPanel: View {
     @ObservedObject var store: EditorStore
 
     private var hasSelection: Bool { !store.selectedIds.isEmpty }
-    private var artistic: Bool { store.canvas?.kind.simple == true && store.canvas?.kind != .KIDS }
+    private var artistic: Bool { store.canvas?.kind.simpleChrome == true && store.canvas?.kind != .KIDS }
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {

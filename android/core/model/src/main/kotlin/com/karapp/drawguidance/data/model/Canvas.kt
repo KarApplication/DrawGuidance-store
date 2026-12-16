@@ -53,6 +53,9 @@ enum class CanvasKind {
     /** v33 basit çizim türü (tek üst menü, sınırlı katalog). v51 not alma da basit çizim grubunda (tek üst menü). */
     val simple: Boolean get() = this == SIMPLE_ART || this == SIMPLE_NOTES || this == NOTES || this == KIDS
 
+    /** v64 K4 tek menülü (basit) düzenleyici: sanatsal çizim artık gelişmiş çizimin menü düzenini (Seç, Çiz, Ekle, Düzenle; panel düğmeleri) kullanır. */
+    val simpleChrome: Boolean get() = simple && this != SIMPLE_ART
+
     /** v33 not alma ailesi (not alma ve basit not alma). */
     val isNotes: Boolean get() = base == NOTES
 

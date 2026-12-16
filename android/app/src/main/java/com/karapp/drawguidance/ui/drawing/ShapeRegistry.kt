@@ -286,6 +286,11 @@ object ShapeRegistry {
         if (kind == CanvasKind.SIMPLE_NOTES) return categories(CanvasKind.NOTES) // v51 eski kayıt adı
         val out = ArrayList<PickerCategory>()
         val basicSection = "Temel"
+        // v64 K4 madde 6.1: sanatsal çizimde yalnız çizim kılavuzları, doğa ve nesneler; vektörel çizimde yalnız vektörel
+        // tasarım öğeleri (temel şekiller, oklar, yıldızlar, afişler, akış şeması, açıklama kutuları, semboller), logo ve
+        // tipografi
+        if (kind == CanvasKind.SIMPLE_ART) return artisticCategories()
+        if (kind == CanvasKind.ART) return vectorCategories()
         // v59 C13 resim tuvallerinde en üstte "Öne çıkanlar": yeni çizim yardımcıları ve en çok işe yarayan genel şekiller
         if (kind == CanvasKind.ART || kind == CanvasKind.SIMPLE_ART) {
             out += PickerCategory(FEATURED, title = FEATURED_TITLE, section = basicSection, items = featuredItems)
@@ -316,6 +321,37 @@ object ShapeRegistry {
         val audience = if (kind.isNotes) com.karapp.drawguidance.content.library.Audience.NOTES else com.karapp.drawguidance.content.library.Audience.ART
         ShapeLibrary.categories.filter { it.listed && (it.audience == audience || it.audience == com.karapp.drawguidance.content.library.Audience.BOTH) }.forEach { cat ->
             out += PickerCategory(cat.id, title = cat.title, section = cat.section.ifBlank { "Diğer" }, items = cat.shapes.map { ShapeLibrary.PREFIX + it.id })
+        }
+        return out
+    }
+
+    /** v64 K4 sanatsal çizimin kategorileri: çizim kılavuzları, doğa, nesneler (yerleşik basit çizimler ve hazır çizimler). */
+    const val ART_NATURE = "art_nature"
+    const val ART_OBJECTS = "art_objects"
+    val ARTISTIC_NATURE_LIB = listOf("draw_nature", "draw_animals")
+    val ARTISTIC_OBJECT_LIB = listOf("draw_objects", "draw_food", "draw_vehicles", "draw_city")
+
+    private fun libItems(ids: List<String>): List<String> = ids.flatMap { id ->
+        ShapeLibrary.categories.firstOrNull { it.id == id }?.shapes?.map { ShapeLibrary.PREFIX + it.id }.orEmpty()
+    }
+
+    fun artisticCategories(): List<PickerCategory> {
+        val gen = com.karapp.drawguidance.content.library.general.GeneralShapes
+        val aids = gen.categories.first { it.id == gen.DRAWING_AIDS }
+        return listOf(
+            PickerCategory(aids.id, title = aids.title, section = "Temel", items = aids.shapes.map { ShapeLibrary.PREFIX + it.id }),
+            PickerCategory(ART_NATURE, title = "Doğa", section = "Temel", items = (ShapeCategory.SIMPLE_ART_NATURE.shapes.map { it.name } + libItems(ARTISTIC_NATURE_LIB)).distinct()),
+            PickerCategory(ART_OBJECTS, title = "Nesneler", section = "Temel", items = (ShapeCategory.SIMPLE_ART_THINGS.shapes.map { it.name } + libItems(ARTISTIC_OBJECT_LIB)).distinct()),
+        )
+    }
+
+    /** v64 K4 vektörel çizimin kategorileri: temel şekiller ve genel tasarım öğeleri, logo, tipografi (çizim yardımcıları yok). */
+    fun vectorCategories(): List<PickerCategory> {
+        val gen = com.karapp.drawguidance.content.library.general.GeneralShapes
+        val out = ArrayList<PickerCategory>()
+        out += PickerCategory(ShapeCategory.ART_GENERAL.name, builtin = ShapeCategory.ART_GENERAL, section = "Temel", items = ShapeCategory.ART_GENERAL.shapes.map { it.name })
+        gen.categories.filter { it.id != gen.DRAWING_AIDS }.forEach { cat ->
+            out += PickerCategory(cat.id, title = cat.title, section = "Temel", items = cat.shapes.map { ShapeLibrary.PREFIX + it.id })
         }
         return out
     }

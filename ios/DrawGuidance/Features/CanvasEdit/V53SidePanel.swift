@@ -560,7 +560,7 @@ struct BrushSettingsEditor: View {
             PropSection(title: L("brush_color_label")) {
                 ColorRow(hex: brush.settings.colorHex, id: "properties_brush_color") { vm.updateBrushColor($0) }
             }
-            if vm.store.canvas?.kind.simple != true {
+            if vm.store.canvas?.kind.simpleChrome != true {
                 // v51 gelişmiş fırça ayarları
                 List { BrushAdvancedSections(brush: brush) }
                     .listStyle(.insetGrouped)

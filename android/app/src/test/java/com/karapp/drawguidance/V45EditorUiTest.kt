@@ -380,6 +380,8 @@ class V45PortraitLabelsTest : V45EditorBase() {
         }
     }
 
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
+
     @Test
     fun simpleModesUnchangedNoInlineLabels() {
         // v48 basit modların dikey ekranında da her düğmenin adı simgenin yanında (üç menü)
@@ -439,6 +441,8 @@ class V45ToolGroupsTest : V45EditorBase() {
         }
         shot("v45-groups-comic-add")
     }
+
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
 
     @Test
     fun simpleMenusGroupedByFour() {
@@ -511,6 +515,8 @@ class V45CanvasMenusTest : V45EditorBase() {
     private fun assertNoOldMenus() {
         listOf("canvas_context_menu", "add_here_menu", "bg_transform_bar").forEach { assertFalse("$it kaldırıldı", exists(it)) }
     }
+
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
 
     @Test
     fun selectionMenuHasFiveActionsAtCornerAndEachWorks() {

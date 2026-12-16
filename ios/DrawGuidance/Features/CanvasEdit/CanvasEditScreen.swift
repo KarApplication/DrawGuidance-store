@@ -27,7 +27,7 @@ struct CanvasEditScreen: View {
             if vm.loaded {
                 if vm.store.canvas?.kind == .KIDS {
                     KidsToolbar(vm: vm, store: vm.store, brush: vm.brush, shapes: vm.shapes, challengeUi: challengeUi)
-                } else if vm.store.canvas?.kind.simple == true {
+                } else if vm.store.canvas?.kind.simpleChrome == true {
                     SimpleToolbar(vm: vm, store: vm.store, brush: vm.brush, ruler: vm.ruler, sheet: $sheet, brushPickerOpen: $brushPickerOpen, addUi: addUi)
                 } else {
                     AdvancedMenus(vm: vm, store: vm.store, brush: vm.brush, ruler: vm.ruler, shapes: vm.shapes, sheet: $sheet,

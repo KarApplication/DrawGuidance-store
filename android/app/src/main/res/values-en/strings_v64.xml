@@ -125,4 +125,15 @@
     <string name="v64_tf_keep_ratio">Keep proportions</string>
     <string name="v64_tf_rotate">Rotate</string>
     <string name="v64_tf_align_hint">A single object aligns to the page; several objects align to the selection.</string>
+    <string name="v64_at_line">Line</string>
+    <string name="v64_at_ellipse">Ellipse</string>
+    <string name="v64_at_rect">Rectangle</string>
+    <string name="v64_at_polygon">Polygon</string>
+    <string name="v64_at_polyline">Polyline</string>
+    <string name="v64_at_bezier">Bezier curve</string>
+    <string name="v64_at_freehand">Freehand path</string>
+    <string name="v64_at_dynamic">Dynamic brush</string>
+    <string name="v64_at_dynamic_hint">With the dynamic brush, lines get thinner when drawn fast and thicker when drawn slowly.</string>
+    <string name="v64_help_vector_tools">Reshaping brushes, vector pencil, curvature circle, lassos and joining paths.</string>
+    <string name="v64_help_artistic">Line, ellipse, rectangle, polygon, polyline, Bezier curve, freehand path and dynamic brush.</string>
 </resources>

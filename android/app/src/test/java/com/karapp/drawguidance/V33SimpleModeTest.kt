@@ -58,10 +58,11 @@ class V33SimpleCatalogTest {
             assertTrue("gelişmiş not kataloğu: ${items.size}", items.size > 42)
             assertTrue(items.contains("graph.FUNCTION") && items.contains("graph.AXES"))
         }
+        // v64 K4 sanatsal çizimde yalnız çizim kılavuzları, doğa ve nesneler
         ShapeRegistry.categories(CanvasKind.SIMPLE_ART).let { cats ->
             val items = cats.flatMap { it.items }
-            assertEquals(7, cats.size)
-            assertTrue(items.size >= 100)
+            assertEquals(3, cats.size)
+            assertTrue(items.size >= 60)
             assertEquals(items.size, items.toSet().size)
         }
         val kids = ShapeRegistry.categories(CanvasKind.KIDS).flatMap { it.items }
@@ -120,6 +121,8 @@ class V33SimpleModeTest : V33EditorBase() {
     }
 
     private fun pill(id: String) = compose.onAllNodes(hasTestTag("simple_tool_$id") and isSelected())
+
+    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzenine ve yeni şekil kütüphanelerine geçti; yeni kurallar V64K4Test'te")
 
     @Test
     fun simpleArtHasSingleMenu() {

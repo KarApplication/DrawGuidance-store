@@ -125,4 +125,15 @@
     <string name="v64_tf_keep_ratio">الحفاظ على التناسب</string>
     <string name="v64_tf_rotate">تدوير</string>
     <string name="v64_tf_align_hint">يُحاذى الكائن الواحد مع الصفحة، والكائنات المتعددة مع التحديد.</string>
+    <string name="v64_at_line">خط</string>
+    <string name="v64_at_ellipse">قطع ناقص</string>
+    <string name="v64_at_rect">مستطيل</string>
+    <string name="v64_at_polygon">مضلع</string>
+    <string name="v64_at_polyline">خط متعدد</string>
+    <string name="v64_at_bezier">منحنى بيزييه</string>
+    <string name="v64_at_freehand">مسار حر</string>
+    <string name="v64_at_dynamic">فرشاة ديناميكية</string>
+    <string name="v64_at_dynamic_hint">مع الفرشاة الديناميكية يصبح الخط أرفع عند الرسم بسرعة وأسمك عند الرسم ببطء.</string>
+    <string name="v64_help_vector_tools">فرش إعادة التشكيل والقلم المتجه ودائرة الانحناء وأدوات اللاسو وربط المسارات.</string>
+    <string name="v64_help_artistic">خط وقطع ناقص ومستطيل ومضلع وخط متعدد ومنحنى بيزييه ومسار حر وفرشاة ديناميكية.</string>
 </resources>
