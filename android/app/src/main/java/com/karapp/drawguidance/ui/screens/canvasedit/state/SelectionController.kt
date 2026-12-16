@@ -69,6 +69,21 @@ class SelectionController(private val store: EditorStore, private val host: Edit
         return n
     }
 
+    /** v64 K2 içine alan kement: kutusu bütünüyle kementin ([encloses]) içinde kalan elemanlar seçilir. */
+    fun selectEnclosed(add: Boolean, encloses: (androidx.compose.ui.geometry.Rect) -> Boolean): Int {
+        val index = store.currentIndex()
+        val locked = store.lockedIds()
+        val found = LinkedHashSet<String>()
+        var n = 0
+        for (e in index.elements) {
+            if (e.hidden || e.strokeIds.any { it in locked }) continue
+            val b = ElementOps.selectionBounds(index.strokes, e.strokeIds.toSet()) ?: continue
+            if (encloses(b)) { found += e.allIds; n++ }
+        }
+        store.select(index.expand(if (add) store.selection + found else found))
+        return n
+    }
+
     /** Seçim modunda dokunulan noktadaki elemanı (grubuyla) seçime ekler. */
     fun selectAt(x: Float, y: Float, tolerance: Float): Boolean {
         val index = store.currentIndex()

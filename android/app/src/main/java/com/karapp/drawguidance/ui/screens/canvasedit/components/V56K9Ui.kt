@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.AutoFixNormal
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Flip
+import androidx.compose.material.icons.filled.Gesture
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Transform
@@ -45,6 +46,9 @@ fun v56SelectionEditItems(
     onColorAdjust: () -> Unit,
     onObject: () -> Unit,
 ): List<ToolItem> = listOfNotNull(
+    // v64 K2 vektörel çizimde Vektör araçları (şekillendirme fırçaları, kalem, eğrilik çemberi, kementler, birleştir)
+    if (viewModel.v56(V56Flags.Feature.VECTOR_TOOLS)) ToolItem(Icons.Filled.Gesture, stringResource(R.string.v64_vt_title), { viewModel.openVectorTools() },
+        selected = viewModel.vectorTools.panel.collectAsState().value, tag = "v64_vector_tools_open") else null,
     // v56 aşama 6: Dönüştür paneli, yansıma, sıvılaştır
     if (viewModel.v56(V56Flags.Feature.TRANSFORM_PANEL)) ToolItem(Icons.Filled.Transform, stringResource(R.string.v56_transform), { viewModel.openTransform() }, enabled = hasSelection, tag = "v56_open_transform") else null,
     if (viewModel.v56(V56Flags.Feature.REFLECTION_LIQUIFY)) ToolItem(Icons.Filled.Flip, stringResource(R.string.v56_reflection), { viewModel.reflectSelection() }, enabled = hasSelection, tag = "v56_reflection") else null,
@@ -89,6 +93,8 @@ fun rememberV56PanelTabs(
     val objectTitle = stringResource(R.string.v56_object_menu)
     val transformTitle = stringResource(R.string.v56_transform)
     val liquifyTitle = stringResource(R.string.v56_liquify)
+    val vectorOn = viewModel.vectorTools.panel.collectAsState().value
+    val vectorTitle = stringResource(R.string.v64_vt_title)
     val catTitles = objectTabs.associateWith { stringResource(it.title) }
     return buildList {
         if (objectMenuOpen) add(BottomTab("object", Icons.Filled.Category, objectTitle, { setObjectMenu(false) }) {
@@ -108,6 +114,9 @@ fun rememberV56PanelTabs(
         // v56 K10 madde 2.1: sihirli değnek ayarları da alt panel sekmesi (uyarı çipiyle çakışmaz)
         if (wandOn) add(BottomTab("wand", Icons.Filled.AutoFixNormal, wandTitle, { viewModel.toggleCanvasPick(CanvasPick.MAGIC_WAND) }) {
             V56WandPanel(viewModel)
+        })
+        if (vectorOn) add(BottomTab("vector_tools", Icons.Filled.Gesture, vectorTitle, { viewModel.vectorTools.closePanel() }) {
+            V64VectorToolsPanel(viewModel)
         })
         if (liquifyOn) add(BottomTab("liquify", Icons.Filled.Waves, liquifyTitle, { viewModel.liquify.cancel() }) {
             V56LiquifyBar(viewModel.liquify)

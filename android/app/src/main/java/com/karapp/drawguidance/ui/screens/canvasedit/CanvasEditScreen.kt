@@ -1637,6 +1637,12 @@ fun CanvasEditScreen(
                     com.karapp.drawguidance.ui.screens.canvasedit.components.V56LiquifyOverlay(viewModel.liquify, viewport)
                 }
             }
+            // v64 K2 vektör aracı tuvalde çalışırken
+            if (viewModel.vectorTools.tool.collectAsState().value != null) {
+                Box(Modifier.fillMaxSize()) {
+                    com.karapp.drawguidance.ui.screens.canvasedit.components.V64VectorToolOverlay(viewModel.vectorTools, viewport)
+                }
+            }
             com.karapp.drawguidance.ui.screens.canvasedit.components.V56ShapeRedirectDialog(viewModel)
             com.karapp.drawguidance.ui.screens.canvasedit.components.V56TempBackButton(viewModel, Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(16.dp))
             if (textureToolOpen) com.karapp.drawguidance.ui.screens.canvasedit.components.InlineDock {

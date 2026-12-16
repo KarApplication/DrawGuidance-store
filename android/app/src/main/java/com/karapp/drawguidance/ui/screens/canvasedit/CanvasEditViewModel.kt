@@ -450,6 +450,36 @@ class CanvasEditViewModel(
         },
     )
     val liquify = com.karapp.drawguidance.ui.screens.canvasedit.state.LiquifyController(store)
+    /** v64 K2 vektörel çizimde Düzenle › Vektör araçları. */
+    val vectorTools by lazy {
+        com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolsController(
+            store,
+            inkColor = { brush.inkColor() },
+            brushSize = { brush.settings.value.sizePx },
+            brushType = { brush.settings.value.brushType },
+            shapeStyle = { shapes.newShapeStyle() },
+            selectInPolygon = { poly -> selection.selectInArea(add = false) { com.karapp.drawguidance.ui.screens.canvasedit.editor.AreaSelect.inside(poly, it) } },
+            selectEnclosed = { poly -> selection.selectEnclosed(add = false) { b -> com.karapp.drawguidance.data.model.V64VectorTools.encloses(poly, b.left, b.top, b.right, b.bottom) } },
+        )
+    }
+
+    /** v64 K2 Vektör araçları panelini açar (yalnız vektörel çizim). */
+    fun openVectorTools() {
+        if (!v56(com.karapp.drawguidance.data.model.V56Flags.Feature.VECTOR_TOOLS)) return
+        liquify.cancel(); transform.cancel()
+        vectorTools.openPanel()
+    }
+
+    /** v64 K2 panelden mevcut araçlara geçiş: elips/daire şekil modu, kement ve sihirli değnek Seç'te. */
+    fun vectorToolShape(kind: ShapeKind) { vectorTools.stopTool(); selectShape(kind) }
+    fun vectorToolPick(pick: com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick) {
+        vectorTools.stopTool()
+        if (_canvasPick.value != pick) toggleCanvasPick(pick) else if (_mode.value != EditMode.SELECT) setMode(EditMode.SELECT)
+    }
+
+    /** v64 K2 seçili açık yolları birleştirir (tek yolsa kapatır). */
+    fun joinPaths(): Boolean = vectorTools.join()
+
     /** v40 sayfa ayarları (numara, üst/alt bilgi) ve CBZ dışa aktarma. */
     val v40 = com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController(store, this, imagesRepository) { id, settings -> repository.savePageSettings(id, settings) }
     /** v45 çizgi roman kapağı (Kapak ekle) ve not alma panelleri (Panel ekle). */
@@ -942,6 +972,8 @@ class CanvasEditViewModel(
         pen.onModeChange(mode)
         formulas.onModeChange(mode)
         if (mode != from) handwriting.reset()
+        // v64 K2 mod değişince tuvaldeki vektör aracı bırakılır
+        if (mode != from) vectorTools.stopTool()
         // v56 aşama 9C bıçak yalnız Çiz'de, şekil oluşturucu yalnız Seç'te
         if (mode != EditMode.DRAW && drawing.knife != null) stopKnife()
         if (mode != EditMode.SELECT && builderActive) cancelShapeBuilder()
@@ -1193,7 +1225,7 @@ class CanvasEditViewModel(
     /** v56 Dönüştür panelini açar (seçim gerekir). */
     fun openTransform(kind: com.karapp.drawguidance.data.model.TransformKind = com.karapp.drawguidance.data.model.TransformKind.UNIFORM): Boolean {
         if (!v56(com.karapp.drawguidance.data.model.V56Flags.Feature.TRANSFORM_PANEL)) return false
-        liquify.cancel()
+        liquify.cancel(); vectorTools.stopTool()
         return transform.open(kind)
     }
 
