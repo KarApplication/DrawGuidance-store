@@ -29,9 +29,32 @@ tuvalde sanatsal çizime yönlendirme), `V59K14dAnimationUiTest` (sanatsal çizi
 `.lproj` dosyaları yok), `V33SimpleCatalogTest.kindsAndCatalogs` (sanatsal çizim şekil kategorisi 9, test 7 bekliyor; K4'te
 şekil kütüphaneleri yenilenince güncellenecek), `V33ShapeEditMenuTest` ("Noktalar" düğmesi; v57'den beri satır değişti).
 
-## Sıradaki: K2
+## K2 (tamam): Düzenle › Vektör araçları
 
-Vektör düzenleme araçları (madde 2–4): genişlik, bük, girdap, büz, şişir, tarak, kristalleştir, buruştur; elips, daire,
-eğrilik dairesi, kement, kapsayan kement, çokgen kement, sihirli değnek (kontrol + Düzenle menüsüne toplu); vektör kalem,
-yumuşat, yol silgisi, birleştir. Mevcut altyapı: `ShapeTool` (`CanvasEditViewModel.kt`), `V56Arrange.Effect` (TWIRL, PUCKER,
-BLOAT nesne efekti olarak var), `ShapeController`, iOS karşılıkları.
+Vektörel çizimde Düzenle satırının ilk düğmesi "Vektör araçları" alt panel sekmesini açar (bayrak `VECTOR_TOOLS`, yalnız ART).
+Dört grup: **Şekillendir** (genişlik, bük, girdap, büzüştür, şişir, tarak, kristalleştir, buruştur, yumuşat, yol silgisi; boyut
+ve güç; genişlikte "İncelt", girdapta "Ters yön"), **Çiz** (vektör kalem, elips, daire, eğrilik çemberi), **Seç** (kement,
+çokgen kement, içine alan kement, sihirli değnek), **Yol** (birleştir).
+
+- Hesap: `V64VectorTools` (Android `core/model`, iOS `Core/Model`; aynı formüller, buruştur tohumu Java `hashCode`).
+- Denetleyici: `VectorToolsController` (Android `state/`, iOS `State/`). Fırçalar seçili vektör elemanlara, seçim yoksa
+  sayfadaki bütün vektör elemanlara uygulanır; kilitli katmanlar atlanır. Bir sürükleme tek geri alma adımıdır, dokunulmayan
+  elemanlar sıklaştırılmamış hâlleriyle kalır.
+- Genişlik: izin `params.pen.pressure = 1` ve `params.tip.maxSize = 2.5` (genişlik profili) olur, nokta basıncı kalınlığı taşır.
+  Şekillerde yok (şekil kenarı tek kalınlık).
+- Yol silgisi açık çizgileri böler; birleştir en yakın uçları bağlar, tek yol seçiliyse kapatır.
+- Vektör kalem: titreme alınır, Ramer–Douglas–Peucker ile sadeleşir; açık bir yolun ucundan başlanırsa o yol uzar. Seçili fırça
+  raster ise ince uçlu kalem kullanılır. Çizim yapan kalem ve silgi (Çiz menüsü) ayrıca duruyor.
+- Eğrilik çemberi: üç dokunma (ya da iki dokunma + sürükleme önizlemesi) daire şekli ekler.
+- İçine alan kement yalnız kutusu bütünüyle içinde kalanları, çokgen kement merkezi içinde kalanları seçer (kement gibi).
+- Elips, daire, kement ve sihirli değnek mevcut araçlara geçer (şekil modu, Seç).
+- Android'de `CanvasEditScreen` metot boyutu sınırında: Taşı/Genişlet satırları `components/CanvasEditRows.kt`'ye,
+  Vektör araçları düğmesi `v64VectorToolsItems` ve katman `V64VectorToolOverlay` ayrı dosyaya alındı. Yeni kod ekranın
+  gövdesine değil yardımcı composable'lara eklenmeli.
+
+Testler: Android `V64K2RulesTest` (7), `V64K2UiTest` (2); iOS `V64K2Tests` (7). Regresyon: V56*, V59K24*, V48*, V64* geçti.
+
+## Sıradaki: K3
+
+CorelDRAW vektör efektleri (karışım, kontur, bozma: it-çek/fermuar/burgu, gölge, iç gölge, blok gölge, zarf, ekstrüzyon, eğim,
+mercek, saydamlık, perspektif, PowerClip) ve 5.1 dönüştür/dolgu/kontur, 5.2 katman hiyerarşisi, 5.3 hizalama.
