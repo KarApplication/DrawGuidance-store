@@ -105,7 +105,19 @@ V59K18, V59K24); K14'te yeniden ele alınacak. Testler: Android `V64K4Test` (3 k
 İmzalı APK (1.17.0, 64) K4 sonunda kullanıcının isteğiyle verildi; değişen dosyalar PC proje klasörüne yazıldı,
 eskileri `_eski_v64\K2-K4\` altında.
 
-## Sıradaki: K5
+## K4b (tamam, 17 Aralık 2026): vektör araçları menülere dağıtıldı
+
+Eski tek "Vektör araçları" düğmesi kalktı (yalnız vektörel çizim, Android ve iOS):
+- Düzenle satırının başında **Şekillendir** (genişlik, bük, girdap, büz, şişir, tarak, kristalleştir, buruştur, yumuşat,
+  yol silgisi; boyut ve güç) ve **Yol** (birleştir). Alt panel yalnız açılan grubu gösterir; sekme adı grubun adı.
+- **Çiz** satırında vektör kalem, elips, daire, eğrilik çemberi (`v64VectorDrawItems`, iOS `V64VectorDrawTools`).
+- **Seç** satırında çokgen ve içine alan kement (`v64VectorSelectItems`, iOS `V64VectorSelectTools`); kement ve sihirli
+  değnek zaten oradaydı, panelden kaldırıldı.
+- `VectorToolGroup` (RESHAPE, DRAW, SELECT, PATH), `VectorTool.group`, `openVectorTools(group)`, `selectVectorTool(t)`.
+  Başka menü açılınca o menüye ait olmayan araç bırakılır.
+- Testler: Android `V64K2UiTest.vectorToolsAreSplitIntoMenus` (+ K2 testleri güncellendi, 10/10), iOS `V64K4bTests`.
+
+## Sıradaki: K4d, sonra K5
 
 Efektler penceresi (12 kategori; vektör şekline raster efekt canlı efekt olarak).
 

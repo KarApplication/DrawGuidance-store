@@ -931,8 +931,7 @@ fun CanvasEditScreen(
     val editRow = editInEditRow && !kind.simpleChrome
     // v59 K24 Seç çubuğu (mod çubuğu) çocuk modu dışında her modda taşınabilir, sekmeli alt panelde
     val movableModePanel = kind != com.karapp.drawguidance.data.model.CanvasKind.KIDS
-    // v64 K2 vektörel çizimde Düzenle satırının başında Vektör araçları (şekillendirme fırçaları, kalem, eğrilik
-    // çemberi, kementler, birleştir)
+    // v64 K4b vektörel çizimde Düzenle satırının başında Şekillendir ve Yol (kalem/eğrilik çemberi Çiz'de, kementler Seç'te)
     val vectorToolsItems = com.karapp.drawguidance.ui.screens.canvasedit.components.v64VectorToolsItems(viewModel)
     val selectionEditItems = com.karapp.drawguidance.ui.screens.canvasedit.components.v56SelectionEditItems(
         viewModel, hasSelection, selectedIds.size, objectMenuOpen || objectTabs.isNotEmpty(),
@@ -949,6 +948,8 @@ fun CanvasEditScreen(
         ) + listOfNotNull(
             // v56 sihirli değnek (2E, yalnız gelişmiş çizim) ve kement dolgu
             if (viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.ADV_SELECTION)) ToolItem(Icons.Filled.AutoFixNormal, stringResource(R.string.v56_magic_wand), { viewModel.toggleCanvasPick(com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.MAGIC_WAND) }, selected = canvasPick == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.MAGIC_WAND, tag = "select_magic_wand") else null,
+            null,
+        ) + com.karapp.drawguidance.ui.screens.canvasedit.components.v64VectorSelectItems(viewModel) + listOfNotNull(
             if (viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.LASSO_FILL)) ToolItem(Icons.Filled.FormatColorFill, stringResource(R.string.v56_element_lasso_fill), { viewModel.toggleCanvasPick(com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.LASSO_FILL) }, selected = canvasPick == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.LASSO_FILL, tag = "select_lasso_fill") else null,
         ) + listOf(
             ToolItem(Icons.Filled.ContentCopy, duplicateText, viewModel::duplicateSelected, enabled = hasSelection),

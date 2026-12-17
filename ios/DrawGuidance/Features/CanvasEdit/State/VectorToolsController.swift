@@ -8,7 +8,16 @@ enum VectorTool: String, CaseIterable {
     var reshape: V64VectorTools.Reshape? { V64VectorTools.Reshape(rawValue: rawValue) }
     /// Fırça dairesiyle sürüklenen araç mı (boyut ve güç ayarı var).
     var isBrush: Bool { reshape != nil }
+
+    /// v64 K4b aracın bulunduğu menü: Düzenle › Şekillendir, Çiz, Seç.
+    var group: VectorToolGroup {
+        if isBrush { return .RESHAPE }
+        return self == .PENCIL || self == .CURVATURE_CIRCLE ? .DRAW : .SELECT
+    }
 }
+
+/// v64 K4b vektör araçlarının menüleri (Android `VectorToolGroup`).
+enum VectorToolGroup: String { case RESHAPE, DRAW, SELECT, PATH }
 
 /// v64 K2 vektörel çizimin Düzenle › Vektör araçları (Android `VectorToolsController`): şekillendirme fırçaları, vektör
 /// kalem, eğrilik çemberi, çokgen ve içine alan kement, birleştir. Her sürükleme tek geri alma adımıdır.
@@ -24,6 +33,8 @@ final class VectorToolsController: ObservableObject {
 
     @Published private(set) var panel = false
     @Published private(set) var tool: VectorTool?
+    /// v64 K4b alt panelde gösterilen menü grubu.
+    @Published private(set) var group: VectorToolGroup = .RESHAPE
     @Published private(set) var radius: Float = 60
     @Published private(set) var strength: Float = 0.5
     @Published private(set) var invert = false
@@ -36,12 +47,16 @@ final class VectorToolsController: ObservableObject {
         self.shapeStyle = shapeStyle; self.selectInPolygon = selectInPolygon; self.selectEnclosed = selectEnclosed
     }
 
-    func openPanel() { panel = true }
+    func openPanel(_ g: VectorToolGroup = .RESHAPE) {
+        if tool?.group != g { cancelGesture(); tool = nil }
+        group = g; panel = true
+    }
     func closePanel() { cancelGesture(); panel = false; tool = nil }
 
     func select(_ t: VectorTool?, openPanel: Bool = true) {
         cancelGesture()
         tool = tool == t ? nil : t
+        if let t = tool { group = t.group }
         if tool != nil && openPanel { panel = true }
     }
 

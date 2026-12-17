@@ -375,6 +375,8 @@ struct AdvancedMenus: View {
                 vm.toggleCanvasPick(.MAGIC_WAND)
             }
         }
+        // v64 K4b vektörel çizimde çokgen ve içine alan kement
+        V64VectorSelectTools(vm: vm, vt: vm.vectorTools)
         if vm.v56(.LASSO_FILL) {
             ChromeButton(icon: "drop.fill", label: L("v56_element_lasso_fill"), selected: vm.canvasPick == .LASSO_FILL, id: "select_lasso_fill", anchor: TutorialV56.LASSO_FILL) {
                 vm.toggleCanvasPick(.LASSO_FILL)
@@ -420,7 +422,7 @@ struct AdvancedMenus: View {
         default:
             // v57 madde 1: şekil düzenlemede Düzenle satırı değişmez; nokta/çizgi araçları aynı satırda
             let shapeEditing = vm.mode == .SHAPE_EDIT
-            // v64 K2 vektörel çizimde Düzenle satırının başında Vektör araçları
+            // v64 K4b vektörel çizimde Düzenle satırının başında Şekillendir ve Yol
             V64VectorToolsButton(vm: vm, vt: vm.vectorTools)
             // v56 K10 ek: düzenlenemeyen seçimde düğme gizli
             if !shapeEditing && vm.canEditSelection() {

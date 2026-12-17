@@ -45,14 +45,43 @@ extension VectorTool {
     }
 }
 
-/// Vektörel çizimde Düzenle satırının başındaki Vektör araçları düğmesi.
+/// v64 K4b vektörel çizimde Düzenle satırının başındaki Şekillendir ve Yol düğmeleri (eski tek düğme kalktı).
 struct V64VectorToolsButton: View {
     @ObservedObject var vm: EditorViewModel
     @ObservedObject var vt: VectorToolsController
 
     var body: some View {
         if vm.v56(.VECTOR_TOOLS) {
-            ChromeButton(icon: "scribble.variable", label: L("v64_vt_title"), selected: vt.panel, id: "v64_vector_tools_open") { vm.openVectorTools() }
+            ChromeButton(icon: "scribble.variable", label: L("v64_vt_grp_reshape"), selected: vt.panel && vt.group == .RESHAPE, id: "v64_reshape_open") { vm.openVectorTools(.RESHAPE) }
+            ChromeButton(icon: "point.topleft.down.to.point.bottomright.curvepath", label: L("v64_vt_grp_path"), selected: vt.panel && vt.group == .PATH, id: "v64_path_open") { vm.openVectorTools(.PATH) }
+        }
+    }
+}
+
+/// v64 K4b Çiz menüsündeki vektör araçları: vektör kalem, elips, daire, eğrilik çemberi (yalnız vektörel çizim).
+struct V64VectorDrawTools: View {
+    @ObservedObject var vm: EditorViewModel
+    @ObservedObject var vt: VectorToolsController
+
+    var body: some View {
+        if vm.v56(.VECTOR_TOOLS) {
+            ChromeButton(icon: VectorTool.PENCIL.icon, label: L("v64_vt_pencil"), selected: vt.tool == .PENCIL, id: "tool_v64_vt_pencil") { vm.selectVectorTool(.PENCIL) }
+            ChromeButton(icon: "oval", label: L("v64_vt_ellipse"), id: "tool_v64_vt_ellipse") { vm.vectorToolShape(.ELLIPSE) }
+            ChromeButton(icon: "circle", label: L("v64_vt_circle"), id: "tool_v64_vt_circle") { vm.vectorToolShape(.CIRCLE) }
+            ChromeButton(icon: VectorTool.CURVATURE_CIRCLE.icon, label: L("v64_vt_curvature_circle"), selected: vt.tool == .CURVATURE_CIRCLE, id: "tool_v64_vt_curvature_circle") { vm.selectVectorTool(.CURVATURE_CIRCLE) }
+        }
+    }
+}
+
+/// v64 K4b Seç menüsündeki vektör kementleri (kement ve sihirli değnek Seç satırında zaten var).
+struct V64VectorSelectTools: View {
+    @ObservedObject var vm: EditorViewModel
+    @ObservedObject var vt: VectorToolsController
+
+    var body: some View {
+        if vm.v56(.VECTOR_TOOLS) {
+            ChromeButton(icon: VectorTool.POLY_LASSO.icon, label: L("v64_vt_poly_lasso"), selected: vt.tool == .POLY_LASSO, id: "v64_vt_poly_lasso") { vm.selectVectorTool(.POLY_LASSO) }
+            ChromeButton(icon: VectorTool.ENCLOSE_LASSO.icon, label: L("v64_vt_enclose_lasso"), selected: vt.tool == .ENCLOSE_LASSO, id: "v64_vt_enclose_lasso") { vm.selectVectorTool(.ENCLOSE_LASSO) }
         }
     }
 }
@@ -67,27 +96,17 @@ struct V64VectorToolsPanel: View {
         PanelAction(id: "v64_vt_\(t.rawValue.lowercased())", icon: t.icon, label: L(t.labelKey), selected: vt.tool == t) { vt.select(t) }
     }
 
+    /// v64 K4b yalnız açılan menünün grubu: Şekillendir (fırçalar) ya da Yol (birleştir); Çiz ve Seç araçları menüde.
     private var groups: [PanelGroup] {
-        let reshape = VectorTool.allCases.filter(\.isBrush).map(item)
-        let draw = [
-            item(.PENCIL),
-            PanelAction(id: "v64_vt_ellipse", icon: "oval", label: L("v64_vt_ellipse")) { vm.vectorToolShape(.ELLIPSE) },
-            PanelAction(id: "v64_vt_circle", icon: "circle", label: L("v64_vt_circle")) { vm.vectorToolShape(.CIRCLE) },
-            item(.CURVATURE_CIRCLE),
-        ]
-        let select = [
-            PanelAction(id: "v64_vt_lasso", icon: "lasso", label: L("v64_vt_lasso"), selected: vt.tool == nil && vm.canvasPick == .LASSO_SELECT) { vm.vectorToolPick(.LASSO_SELECT) },
-            item(.POLY_LASSO),
-            item(.ENCLOSE_LASSO),
-            PanelAction(id: "v64_vt_magic_wand", icon: "wand.and.stars", label: L("v64_vt_magic_wand"), selected: vt.tool == nil && vm.canvasPick == .MAGIC_WAND) { vm.vectorToolPick(.MAGIC_WAND) },
-        ]
-        let path = [PanelAction(id: "v64_vt_join", icon: "link", label: L("v64_vt_join")) { joinMessage = vm.joinPaths() ? nil : L("v64_vt_join_need") }]
-        return [
-            PanelGroup(title: L("v64_vt_grp_reshape"), icon: "scribble.variable", actions: reshape),
-            PanelGroup(title: L("v64_vt_grp_draw"), icon: "pencil", actions: draw),
-            PanelGroup(title: L("v64_vt_grp_select"), icon: "lasso", actions: select),
-            PanelGroup(title: L("v64_vt_grp_path"), icon: "point.topleft.down.to.point.bottomright.curvepath", actions: path),
-        ]
+        switch vt.group {
+        case .RESHAPE:
+            return [PanelGroup(title: L("v64_vt_grp_reshape"), icon: "scribble.variable", actions: VectorTool.allCases.filter(\.isBrush).map(item))]
+        case .PATH:
+            let path = [PanelAction(id: "v64_vt_join", icon: "link", label: L("v64_vt_join")) { joinMessage = vm.joinPaths() ? nil : L("v64_vt_join_need") }]
+            return [PanelGroup(title: L("v64_vt_grp_path"), icon: "point.topleft.down.to.point.bottomright.curvepath", actions: path)]
+        default:
+            return []
+        }
     }
 
     private var hintKey: String? {
@@ -116,7 +135,11 @@ struct V64VectorToolsPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            PanelGroupsView(groups: groups)
+            if groups.isEmpty {
+                if let t = vt.tool { Text(L(t.labelKey)).font(.subheadline.weight(.semibold)).accessibilityIdentifier("v64_vt_active") }
+            } else {
+                PanelGroupsView(groups: groups)
+            }
             if let h = hintKey { Text(L(h)).font(.caption).foregroundStyle(.secondary) }
             if let m = joinMessage { Text(m).font(.caption).foregroundStyle(.red).accessibilityIdentifier("v64_vt_join_msg") }
             if vt.tool?.isBrush == true {

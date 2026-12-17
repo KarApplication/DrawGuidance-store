@@ -91,7 +91,13 @@ fun rememberV56PanelTabs(
     val transformTitle = stringResource(R.string.v56_transform)
     val liquifyTitle = stringResource(R.string.v56_liquify)
     val vectorOn = viewModel.vectorTools.panel.collectAsState().value
-    val vectorTitle = stringResource(R.string.v64_vt_title)
+    // v64 K4b sekme adı açılan menünün grubu (Şekillendir, Çiz, Seç, Yol)
+    val vectorTitle = stringResource(when (viewModel.vectorTools.group.collectAsState().value) {
+        com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolGroup.RESHAPE -> R.string.v64_vt_grp_reshape
+        com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolGroup.DRAW -> R.string.v64_vt_grp_draw
+        com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolGroup.SELECT -> R.string.v64_vt_grp_select
+        com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolGroup.PATH -> R.string.v64_vt_grp_path
+    })
     val catTitles = objectTabs.associateWith { stringResource(it.title) }
     return buildList {
         if (objectMenuOpen) add(BottomTab("object", Icons.Filled.Category, objectTitle, { setObjectMenu(false) }) {

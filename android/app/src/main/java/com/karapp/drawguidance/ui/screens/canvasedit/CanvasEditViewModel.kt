@@ -523,10 +523,17 @@ class CanvasEditViewModel(
     }
 
     /** v64 K2 Vektör araçları panelini açar (yalnız vektörel çizim). */
-    fun openVectorTools() {
+    fun openVectorTools(group: com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolGroup = com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolGroup.RESHAPE) {
         if (!v56(com.karapp.drawguidance.data.model.V56Flags.Feature.VECTOR_TOOLS)) return
         liquify.cancel(); transform.cancel()
-        vectorTools.openPanel()
+        vectorTools.openPanel(group)
+    }
+
+    /** v64 K4b Çiz ve Seç menülerindeki vektör araçları: aracı seçer (seçenekleri alt panelde). */
+    fun selectVectorTool(t: com.karapp.drawguidance.ui.screens.canvasedit.state.VectorTool) {
+        if (!v56(com.karapp.drawguidance.data.model.V56Flags.Feature.VECTOR_TOOLS)) return
+        liquify.cancel(); transform.cancel()
+        vectorTools.select(t)
     }
 
     /** v64 K2 panelden mevcut araçlara geçiş: elips/daire şekil modu, kement ve sihirli değnek Seç'te. */

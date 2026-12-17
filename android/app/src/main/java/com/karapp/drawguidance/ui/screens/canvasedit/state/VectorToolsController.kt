@@ -24,7 +24,17 @@ enum class VectorTool(val reshape: V64VectorTools.Reshape? = null) {
 
     /** Fırça dairesiyle sürüklenen araç mı (boyut ve güç ayarı var). */
     val isBrush: Boolean get() = reshape != null
+
+    /** v64 K4b aracın bulunduğu menü: Düzenle › Şekillendir, Çiz, Seç. */
+    val group: VectorToolGroup get() = when {
+        isBrush -> VectorToolGroup.RESHAPE
+        this == PENCIL || this == CURVATURE_CIRCLE -> VectorToolGroup.DRAW
+        else -> VectorToolGroup.SELECT
+    }
 }
+
+/** v64 K4b vektör araçlarının menüleri: Düzenle › Şekillendir, Çiz, Seç, Düzenle › Yol. */
+enum class VectorToolGroup { RESHAPE, DRAW, SELECT, PATH }
 
 /**
  * v64 K2 vektörel çizimin Düzenle › Vektör araçları: şekillendirme fırçaları, vektör kalem, eğrilik çemberi, çokgen ve
@@ -63,12 +73,20 @@ class VectorToolsController(
     /** Eğrilik çemberinin önizlemesi (merkez x, y, yarıçap). */
     val circlePreview: StateFlow<FloatArray?> = _preview.asStateFlow()
 
-    fun openPanel() { _panel.value = true }
+    private val _group = MutableStateFlow(VectorToolGroup.RESHAPE)
+    /** v64 K4b alt panelde gösterilen menü grubu. */
+    val group: StateFlow<VectorToolGroup> = _group.asStateFlow()
+
+    fun openPanel(g: VectorToolGroup = VectorToolGroup.RESHAPE) {
+        if (_tool.value?.group != g) { cancelGesture(); _tool.value = null }
+        _group.value = g; _panel.value = true
+    }
     fun closePanel() { cancelGesture(); _panel.value = false; _tool.value = null }
 
     fun select(t: VectorTool?, openPanel: Boolean = true) {
         cancelGesture()
         _tool.value = if (_tool.value == t) null else t
+        _tool.value?.let { _group.value = it.group }
         if (_tool.value != null && openPanel) _panel.value = true
     }
 

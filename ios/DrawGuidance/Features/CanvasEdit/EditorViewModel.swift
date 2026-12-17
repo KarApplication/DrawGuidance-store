@@ -799,10 +799,17 @@ final class EditorViewModel: ObservableObject, EditorHost {
     }
 
     /// v64 K2 Vektör araçları panelini açar (yalnız vektörel çizim).
-    func openVectorTools() {
+    func openVectorTools(_ group: VectorToolGroup = .RESHAPE) {
         guard v56(.VECTOR_TOOLS) else { return }
         liquify.cancel(); transform.cancel()
-        vectorTools.openPanel()
+        vectorTools.openPanel(group)
+    }
+
+    /// v64 K4b Çiz ve Seç menülerindeki vektör araçları: aracı seçer (seçenekleri alt panelde).
+    func selectVectorTool(_ t: VectorTool) {
+        guard v56(.VECTOR_TOOLS) else { return }
+        liquify.cancel(); transform.cancel()
+        vectorTools.select(t)
     }
 
     /// v64 K2 panelden mevcut araçlara geçiş: elips/daire şekil modu, kement ve sihirli değnek Seç'te.

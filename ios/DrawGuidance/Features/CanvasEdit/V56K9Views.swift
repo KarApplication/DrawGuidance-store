@@ -95,6 +95,8 @@ struct V56DrawExtras: View {
         }
         // v64 K4 sanatsal çizim araçları
         if vm.v56(.ARTISTIC_TOOLS) { V64ArtisticTools(vm: vm, vt: vm.vectorTools, brush: vm.brush) }
+        // v64 K4b vektörel çizimin Çiz menüsündeki vektör araçları
+        V64VectorDrawTools(vm: vm, vt: vm.vectorTools)
     }
 }
 

@@ -294,7 +294,15 @@ struct V56PanelTabsHost: View {
                                content: AnyView(V56WandPanel(vm: vm))))
         }
         if vectorTools.panel {
-            t.append(BottomTab(id: "vector_tools", icon: "scribble.variable", title: L("v64_vt_title"), onClose: { vectorTools.closePanel() },
+            // v64 K4b sekme adı açılan menünün grubu
+            let groupTitle: String
+            switch vectorTools.group {
+            case .RESHAPE: groupTitle = "v64_vt_grp_reshape"
+            case .DRAW: groupTitle = "v64_vt_grp_draw"
+            case .SELECT: groupTitle = "v64_vt_grp_select"
+            case .PATH: groupTitle = "v64_vt_grp_path"
+            }
+            t.append(BottomTab(id: "vector_tools", icon: "scribble.variable", title: L(groupTitle), onClose: { vectorTools.closePanel() },
                                content: AnyView(V64VectorToolsPanel(vm: vm, vt: vectorTools))))
         }
         if liquify.target != nil {

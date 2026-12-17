@@ -35,6 +35,7 @@ import com.karapp.drawguidance.ui.i18n.Text
 import com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel
 import com.karapp.drawguidance.ui.screens.canvasedit.editor.ViewportState
 import com.karapp.drawguidance.ui.screens.canvasedit.state.VectorTool
+import com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolGroup
 import com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolsController
 import com.karapp.drawguidance.ui.theme.NeuTheme
 
@@ -73,17 +74,48 @@ private fun vectorToolIcon(t: VectorTool) = when (t) {
     VectorTool.ENCLOSE_LASSO -> Icons.Filled.HighlightAlt
 }
 
-/** v64 K2 vektörel çizimde Düzenle satırının başındaki Vektör araçları düğmesi (başka modda boş). */
+/**
+ * v64 K4b vektörel çizimde Düzenle satırının başındaki Şekillendir ve Yol düğmeleri (başka modda boş). Eski tek
+ * "Vektör araçları" düğmesi kalktı; Çiz ve Seç araçları kendi menülerinde.
+ */
 @Composable
 fun v64VectorToolsItems(viewModel: CanvasEditViewModel): List<ToolItem> {
     if (!viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.VECTOR_TOOLS)) return emptyList()
     val open by viewModel.vectorTools.panel.collectAsState()
-    return listOf(ToolItem(Icons.Filled.Gesture, stringResource(R.string.v64_vt_title), { viewModel.openVectorTools() }, selected = open, tag = "v64_vector_tools_open"))
+    val group by viewModel.vectorTools.group.collectAsState()
+    return listOf(
+        ToolItem(Icons.Filled.Gesture, stringResource(R.string.v64_vt_grp_reshape), { viewModel.openVectorTools(VectorToolGroup.RESHAPE) }, selected = open && group == VectorToolGroup.RESHAPE, tag = "v64_reshape_open"),
+        ToolItem(Icons.Filled.Timeline, stringResource(R.string.v64_vt_grp_path), { viewModel.openVectorTools(VectorToolGroup.PATH) }, selected = open && group == VectorToolGroup.PATH, tag = "v64_path_open"),
+    )
+}
+
+/** v64 K4b Çiz menüsündeki vektör araçları: vektör kalem, elips, daire, eğrilik çemberi (yalnız vektörel çizim). */
+@Composable
+fun v64VectorDrawItems(viewModel: CanvasEditViewModel): List<ToolItem> {
+    if (!viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.VECTOR_TOOLS)) return emptyList()
+    val tool by viewModel.vectorTools.tool.collectAsState()
+    return listOf(
+        ToolItem(vectorToolIcon(VectorTool.PENCIL), stringResource(R.string.v64_vt_pencil), { viewModel.selectVectorTool(VectorTool.PENCIL) }, selected = tool == VectorTool.PENCIL, tag = "v64_vt_pencil"),
+        ToolItem(Icons.Filled.Circle, stringResource(R.string.v64_vt_ellipse), { viewModel.vectorToolShape(ShapeKind.ELLIPSE) }, tag = "v64_vt_ellipse"),
+        ToolItem(Icons.Filled.RadioButtonUnchecked, stringResource(R.string.v64_vt_circle), { viewModel.vectorToolShape(ShapeKind.CIRCLE) }, tag = "v64_vt_circle"),
+        ToolItem(vectorToolIcon(VectorTool.CURVATURE_CIRCLE), stringResource(R.string.v64_vt_curvature_circle), { viewModel.selectVectorTool(VectorTool.CURVATURE_CIRCLE) }, selected = tool == VectorTool.CURVATURE_CIRCLE, tag = "v64_vt_curvature_circle"),
+    )
+}
+
+/** v64 K4b Seç menüsündeki vektör kementleri (kement ve sihirli değnek Seç satırında zaten var). */
+@Composable
+fun v64VectorSelectItems(viewModel: CanvasEditViewModel): List<ToolItem> {
+    if (!viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.VECTOR_TOOLS)) return emptyList()
+    val tool by viewModel.vectorTools.tool.collectAsState()
+    return listOf(
+        ToolItem(vectorToolIcon(VectorTool.POLY_LASSO), stringResource(R.string.v64_vt_poly_lasso), { viewModel.selectVectorTool(VectorTool.POLY_LASSO) }, selected = tool == VectorTool.POLY_LASSO, tag = "v64_vt_poly_lasso"),
+        ToolItem(vectorToolIcon(VectorTool.ENCLOSE_LASSO), stringResource(R.string.v64_vt_enclose_lasso), { viewModel.selectVectorTool(VectorTool.ENCLOSE_LASSO) }, selected = tool == VectorTool.ENCLOSE_LASSO, tag = "v64_vt_enclose_lasso"),
+    )
 }
 
 /**
- * v64 K2 Düzenle › Vektör araçları alt paneli: Şekillendir (fırçalar), Çiz (vektör kalem, elips, daire, eğrilik
- * çemberi), Seç (kementler, sihirli değnek), Yol (birleştir); fırçada boyut ve güç.
+ * v64 K2/K4b vektör araçlarının alt paneli. Yalnız açılan menünün grubu gösterilir: Şekillendir (fırçalar, boyut ve
+ * güç), Yol (birleştir); Çiz ve Seç araçlarında (menüden seçilir) yalnız ipucu ve aracın seçenekleri.
  */
 @Composable
 fun V64VectorToolsPanel(viewModel: CanvasEditViewModel) {
@@ -93,33 +125,21 @@ fun V64VectorToolsPanel(viewModel: CanvasEditViewModel) {
     val strength by vt.strength.collectAsState()
     val invert by vt.invert.collectAsState()
     val points by vt.points.collectAsState()
-    val pick by viewModel.canvasPick.collectAsState()
+    val group by vt.group.collectAsState()
     @Composable fun item(t: VectorTool) = PanelAction("v64_vt_${t.name.lowercase()}", vectorToolIcon(t), stringResource(vectorToolLabel(t)), tool == t) { vt.select(t) }
     val reshape = VectorTool.entries.filter { it.isBrush }.map { item(it) }
-    val draw = listOf(
-        item(VectorTool.PENCIL),
-        PanelAction("v64_vt_ellipse", Icons.Filled.Circle, stringResource(R.string.v64_vt_ellipse)) { viewModel.vectorToolShape(ShapeKind.ELLIPSE) },
-        PanelAction("v64_vt_circle", Icons.Filled.RadioButtonUnchecked, stringResource(R.string.v64_vt_circle)) { viewModel.vectorToolShape(ShapeKind.CIRCLE) },
-        item(VectorTool.CURVATURE_CIRCLE),
-    )
-    val select = listOf(
-        PanelAction("v64_vt_lasso", V44Icons.FreeSelect, stringResource(R.string.v64_vt_lasso), tool == null && pick == CanvasPick.LASSO_SELECT) { viewModel.vectorToolPick(CanvasPick.LASSO_SELECT) },
-        item(VectorTool.POLY_LASSO),
-        item(VectorTool.ENCLOSE_LASSO),
-        PanelAction("v64_vt_magic_wand", Icons.Filled.AutoFixNormal, stringResource(R.string.v64_vt_magic_wand), tool == null && pick == CanvasPick.MAGIC_WAND) { viewModel.vectorToolPick(CanvasPick.MAGIC_WAND) },
-    )
     val joinNeed = stringResource(R.string.v64_vt_join_need)
     var joinMessage by remember { mutableStateOf<String?>(null) }
     val path = listOf(
         PanelAction("v64_vt_join", Icons.Filled.Link, stringResource(R.string.v64_vt_join)) { joinMessage = if (viewModel.joinPaths()) null else joinNeed },
     )
     Column(Modifier.fillMaxWidth().testTag("v64_vector_tools"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        PanelGroups(listOf(
-            PanelGroup(stringResource(R.string.v64_vt_grp_reshape), Icons.Filled.Gesture, reshape),
-            PanelGroup(stringResource(R.string.v64_vt_grp_draw), Icons.Filled.Create, draw),
-            PanelGroup(stringResource(R.string.v64_vt_grp_select), Icons.Filled.HighlightAlt, select),
-            PanelGroup(stringResource(R.string.v64_vt_grp_path), Icons.Filled.Timeline, path),
-        ))
+        when (group) {
+            VectorToolGroup.RESHAPE -> PanelGroups(listOf(PanelGroup(stringResource(R.string.v64_vt_grp_reshape), Icons.Filled.Gesture, reshape)))
+            VectorToolGroup.PATH -> PanelGroups(listOf(PanelGroup(stringResource(R.string.v64_vt_grp_path), Icons.Filled.Timeline, path)))
+            // Çiz ve Seç araçları kendi menülerinde; panelde yalnız seçili aracın adı
+            else -> tool?.let { Text(stringResource(vectorToolLabel(it)), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("v64_vt_active")) }
+        }
         val hint = when {
             tool?.isBrush == true -> R.string.v64_vt_hint_brush
             tool == VectorTool.PENCIL -> R.string.v64_vt_hint_pencil

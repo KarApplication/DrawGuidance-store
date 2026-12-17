@@ -148,7 +148,7 @@ fun v56DrawExtraItems(viewModel: CanvasEditViewModel, onTexture: () -> Unit): Li
         if (presets) ToolItem(icons.DarkMode, stringResource(R.string.v56_shadow_layer), { toggle("shadow") { viewModel.addPresetLayer(com.karapp.drawguidance.data.model.V56Presets.Kind.SHADOW) } }, selected = active == "shadow", tag = "shadow_layer") else null,
         if (presets) ToolItem(icons.WbSunny, stringResource(R.string.v56_light_layer), { toggle("light") { viewModel.addPresetLayer(com.karapp.drawguidance.data.model.V56Presets.Kind.LIGHT) } }, selected = active == "light", tag = "light_layer") else null,
         if (viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.GRAIN)) ToolItem(icons.Texture, stringResource(R.string.v56_add_texture), { toggle("texture", onTexture) }, selected = active == "texture", tag = "texture") else null,
-    ) + v64ArtisticToolItems(viewModel)
+    ) + v64ArtisticToolItems(viewModel) + v64VectorDrawItems(viewModel)
 }
 
 /** Çiz › Doku: doku seçilir; "Fırça olarak" fırçaya uygular, "Tüm sayfayı kapla" etkin katmanın sayfasını doldurur. */

@@ -3,6 +3,7 @@ package com.karapp.drawguidance
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.karapp.drawguidance.data.model.BrushType
 import com.karapp.drawguidance.data.model.CanvasKind
@@ -156,8 +157,8 @@ class V64K2UiTest : V33EditorBase() {
     fun vectorToolsInEditRowAndWorkOnCanvas() {
         open("Vektör araçları", CanvasKind.ART)
         mode("Düzenle")
-        // Düzenle satırının başında
-        waitForText("Vektör araçları")
+        // v64 K4b Düzenle satırının başında Şekillendir ve Yol (eski tek düğme yok)
+        waitFor { has("Şekillendir") && has("Yol") }
         compose.runOnIdle { vm().openVectorTools() }
         waitFor { exists("v64_vector_tools") }
         // Kalem: titrek yol sadeleşip tek vektör çizgi olur
@@ -206,10 +207,47 @@ class V64K2UiTest : V33EditorBase() {
         waitFor { !exists("v64_vector_tools") && !exists("v64_vt_overlay") }
     }
 
+    private fun labelled(l: String) = androidx.compose.ui.test.hasText(l) or androidx.compose.ui.test.hasContentDescription(l)
+    private fun has(l: String) = compose.onAllNodes(labelled(l), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    /** Satır ekrandan taşabilir: dokunma yerine düğmenin tıklama eylemi. */
+    private fun tap(l: String) {
+        compose.onAllNodes(labelled(l) and androidx.compose.ui.test.hasClickAction(), useUnmergedTree = true)[0]
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+    }
+
+    /** v64 K4b araçlar menülere dağıtıldı: Düzenle › Şekillendir ve Yol, Çiz ve Seç satırlarında araçlar. */
+    @Test
+    fun vectorToolsAreSplitIntoMenus() {
+        open("Vektör menüleri", CanvasKind.ART)
+        mode("Düzenle")
+        waitFor { has("Şekillendir") }
+        tap("Şekillendir")
+        waitFor { exists("v64_vector_tools") && exists("v64_vt_width") }
+        assertFalse(exists("v64_vt_join"))
+        assertEquals(com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolGroup.RESHAPE, vm().vectorTools.group.value)
+        tap("Yol")
+        waitFor { exists("v64_vt_join") && !exists("v64_vt_width") }
+        // Çiz menüsü: vektör kalem, elips, daire, eğrilik çemberi
+        mode("Çiz")
+        waitFor { exists("tool_v64_vt_pencil") && exists("tool_v64_vt_curvature_circle") && exists("tool_v64_vt_ellipse") && exists("tool_v64_vt_circle") }
+        compose.onNodeWithTag("tool_v64_vt_pencil").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        waitFor { vm().vectorTools.tool.value == VectorTool.PENCIL }
+        assertEquals(com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolGroup.DRAW, vm().vectorTools.group.value)
+        waitFor { exists("v64_vt_active") }
+        // Seç menüsü: çokgen ve içine alan kement
+        mode("Seç")
+        waitFor { has("Çokgen kement") && has("İçine alan kement") }
+        tap("İçine alan kement")
+        waitFor { vm().vectorTools.tool.value == VectorTool.ENCLOSE_LASSO }
+        assertEquals(com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolGroup.SELECT, vm().vectorTools.group.value)
+    }
+
     @Test
     fun artisticDrawingHasNoVectorTools() {
         open("Sanatsal araçsız", CanvasKind.SIMPLE_ART)
         compose.runOnIdle { vm().openVectorTools() }
         assertFalse(vm().vectorTools.panel.value)
+        runCatching { mode("Düzenle") }
+        assertFalse(has("Şekillendir") || has("Yol"))
     }
 }
