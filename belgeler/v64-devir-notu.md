@@ -117,7 +117,22 @@ Eski tek "Vektör araçları" düğmesi kalktı (yalnız vektörel çizim, Andro
   Başka menü açılınca o menüye ait olmayan araç bırakılır.
 - Testler: Android `V64K2UiTest.vectorToolsAreSplitIntoMenus` (+ K2 testleri güncellendi, 10/10), iOS `V64K4bTests`.
 
-## Sıradaki: K4d, sonra K5
+## K4d (tamam, 17 Aralık 2026): özellikler penceresi ve kaydırma tutamacı
+
+- Seçili elemanın özellikleri (Android `V56SelectionProperties`) kaydırılabilir oldu: küçük telefonda konum/boyut
+  bölümü kesiliyordu ve erişilemiyordu (test bunu buldu). iOS'ta panel zaten `ScrollView` içinde.
+- Konum ve boyut alanları dar panelde (Android < 300 dp, iOS `ViewThatFits`) tek sütun; genişte ikişerli.
+- Her alanın sağında **kaydırma tutamacı** (`v64_tf_*_scrub`): sağa artırır, sola azaltır; adım hıza göre
+  (`V64Scrub`: yavaş 0,25, orta 1, hızlı 3, çok hızlı 8 birim/dp). Her sürükleme kendi `coalesce` anahtarıyla tek geri
+  alma adımı (`setSelectionBox(..., coalesce)`); oranı koru ile uyumlu, en küçük boyut 1. iOS'ta erişilebilirlik ayarı
+  (artır/azalt) da var.
+- Testler: Android `V64K4dRulesTest`, `V64K4dSmallPortraitTest` (320×568 dp: alanlar ≥ 72 dp, tutamaçlar ≥ 36×40 dp,
+  üst üste binme yok; tutamaçla genişlik artar, tek geri almayla döner, sola kaydırınca X azalır),
+  `V64K4dSmallLandscapeTest` (568×320 dp); iOS `V64K4dTests`.
+- Kapsam notu: fırça özelliklerinin tamamı için ayrıca görsel denetim yapılmadı; ölçüm testi konum/boyut bölümünü ve
+  bölümdeki bütün düğmelerin üst üste binmemesini kapsıyor.
+
+## Sıradaki: K4c (Krita gibi sanatsal çizim), sonra K5
 
 Efektler penceresi (12 kategori; vektör şekline raster efekt canlı efekt olarak).
 

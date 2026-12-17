@@ -467,10 +467,11 @@ class CanvasEditViewModel(
     fun selectionBox(): FloatArray? = store.canvas.value?.let { com.karapp.drawguidance.data.model.V64Props.box(it.strokes, store.selection - store.lockedIds()) }
 
     /** Seçimi verilen kutuya yerleştirir (tek geri alma adımı; art arda değişiklikler birleşir). */
-    fun setSelectionBox(x: Float, y: Float, w: Float, h: Float): Boolean {
+    /** [coalesce]: aynı anahtarlı ardışık değişiklikler tek geri alma adımıdır (v64 K4d kaydırma tutamacında sürükleme başına). */
+    fun setSelectionBox(x: Float, y: Float, w: Float, h: Float, coalesce: String = "v64-props-box"): Boolean {
         val c = store.canvas.value ?: return false
         val r = com.karapp.drawguidance.data.model.V64Props.setBox(c.strokes, store.selection - store.lockedIds(), x, y, w, h) ?: return false
-        store.commit(r, coalesce = "v64-props-box", useArea = false)
+        store.commit(r, coalesce = coalesce, useArea = false)
         return true
     }
 

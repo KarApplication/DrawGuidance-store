@@ -1,6 +1,13 @@
 package com.karapp.drawguidance.ui.screens.canvasedit.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,18 +56,33 @@ fun V64TransformSection(viewModel: CanvasEditViewModel) {
     Column(Modifier.fillMaxWidth().testTag("v64_props_transform"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(stringResource(R.string.v64_tf_title), style = MaterialTheme.typography.labelLarge, color = NeuTheme.colors.accent)
         val x = box[0]; val y = box[1]; val w = box[2] - box[0]; val h = box[3] - box[1]
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            NumberField(stringResource(R.string.v64_tf_x), x, "v64_tf_x", Modifier.weight(1f)) { viewModel.setSelectionBox(it, y, w, h) }
-            NumberField(stringResource(R.string.v64_tf_y), y, "v64_tf_y", Modifier.weight(1f)) { viewModel.setSelectionBox(x, it, w, h) }
+        // v64 K4d her alanın yanında kaydırma tutamacı: sağa artırır, sola azaltır; sürükleme başına tek geri alma adımı
+        fun width(nw: Float, key: String = "v64-props-box") {
+            val sw = nw.coerceAtLeast(1f)
+            val nh = if (keep && w > 0.01f) h * sw / w else h
+            viewModel.setSelectionBox(x, y, sw, nh, key)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            NumberField(stringResource(R.string.v64_tf_w), w, "v64_tf_w", Modifier.weight(1f)) { nw ->
-                val nh = if (keep && w > 0.01f) h * nw / w else h
-                viewModel.setSelectionBox(x, y, nw, nh)
-            }
-            NumberField(stringResource(R.string.v64_tf_h), h, "v64_tf_h", Modifier.weight(1f)) { nh ->
-                val nw = if (keep && h > 0.01f) w * nh / h else w
-                viewModel.setSelectionBox(x, y, nw, nh)
+        fun height(nh: Float, key: String = "v64-props-box") {
+            val sh = nh.coerceAtLeast(1f)
+            val nw = if (keep && h > 0.01f) w * sh / h else w
+            viewModel.setSelectionBox(x, y, nw, sh, key)
+        }
+        val fields: List<@Composable (Modifier) -> Unit> = listOf(
+            { m -> ScrubNumberField(stringResource(R.string.v64_tf_x), x, "v64_tf_x", m, { v, k -> viewModel.setSelectionBox(v, y, w, h, k) }) { viewModel.setSelectionBox(it, y, w, h) } },
+            { m -> ScrubNumberField(stringResource(R.string.v64_tf_y), y, "v64_tf_y", m, { v, k -> viewModel.setSelectionBox(x, v, w, h, k) }) { viewModel.setSelectionBox(x, it, w, h) } },
+            { m -> ScrubNumberField(stringResource(R.string.v64_tf_w), w, "v64_tf_w", m, { v, k -> width(v, k) }) { width(it) } },
+            { m -> ScrubNumberField(stringResource(R.string.v64_tf_h), h, "v64_tf_h", m, { v, k -> height(v, k) }) { height(it) } },
+        )
+        // v64 K4d dar panelde (küçük telefon dikey) her alan kendi satırında; genişte ikişerli
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+            if (maxWidth < 300.dp) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { fields.forEach { it(Modifier.fillMaxWidth()) } }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    fields.chunked(2).forEach { pair ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { pair.forEach { it(Modifier.weight(1f)) } }
+                    }
+                }
             }
         }
         NeuChip(stringResource(R.string.v64_tf_keep_ratio), keep, { keep = !keep }, Modifier.testTag("v64_tf_keep"))
@@ -84,6 +106,49 @@ fun V64TransformSection(viewModel: CanvasEditViewModel) {
     }
 }
 
+/**
+ * v64 K4d sayı alanı + sağındaki kaydırma tutamacı. Tutamaç yatay sürüklenir: sağa artırır, sola azaltır; adım hıza
+ * göre büyür ([V64Scrub]). Her sürükleme kendi anahtarıyla tek geri alma adımıdır.
+ */
+@Composable
+private fun ScrubNumberField(
+    label: String, value: Float, tag: String, modifier: Modifier,
+    onScrub: (Float, String) -> Unit, onDone: (Float) -> Unit,
+) {
+    val current by androidx.compose.runtime.rememberUpdatedState(value)
+    val scrub by androidx.compose.runtime.rememberUpdatedState(onScrub)
+    val accent = NeuTheme.colors.accent
+    Row(modifier, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        NumberField(label, value, tag, Modifier.weight(1f), onDone)
+        androidx.compose.foundation.layout.Box(
+            Modifier
+                .size(width = 40.dp, height = 52.dp)
+                .background(accent.copy(alpha = 0.12f), RoundedCornerShape(10.dp))
+                .testTag("${tag}_scrub")
+                .semantics { contentDescription = label + " ↔" }
+                .pointerInput(tag) {
+                    var key = ""
+                    var target = 0f
+                    var lastTime = 0L
+                    detectHorizontalDragGestures(
+                        onDragStart = { key = "v64-scrub-$tag-${System.nanoTime()}"; target = current; lastTime = System.currentTimeMillis() },
+                        onDragEnd = { key = "" },
+                        onDragCancel = { key = "" },
+                    ) { change, dx ->
+                        change.consume()
+                        val now = System.currentTimeMillis()
+                        target += V64Scrub.delta(dx / density, (now - lastTime).coerceAtLeast(1L))
+                        lastTime = now
+                        scrub(V64Scrub.round(target), key)
+                    }
+                },
+            contentAlignment = androidx.compose.ui.Alignment.Center,
+        ) {
+            androidx.compose.material3.Icon(Icons.Filled.SwapHoriz, contentDescription = null, tint = accent)
+        }
+    }
+}
+
 /** Sayı alanı: Bitti'ye basınca ya da odak çıkınca değer uygulanır. */
 @Composable
 private fun NumberField(label: String, value: Float, tag: String, modifier: Modifier, onDone: (Float) -> Unit) {
@@ -98,4 +163,19 @@ private fun NumberField(label: String, value: Float, tag: String, modifier: Modi
         keyboardActions = KeyboardActions(onDone = { commit() }),
         modifier = modifier.testTag(tag).onFocusChanged { st -> if (focused && !st.isFocused) commit(); focused = st.isFocused },
     )
+}
+
+/**
+ * v64 K4d kaydırma tutamacının adımı: yavaş sürüklemede ince (dp başına 0,25), orta hızda 1, hızlıda kaba (en çok 8)
+ * ayar. [dxDp] olaydaki yatay yol (dp), [dtMs] önceki olaydan geçen süre.
+ */
+object V64Scrub {
+    fun factor(speedDpPerMs: Float): Float = when {
+        speedDpPerMs < 0.15f -> 0.25f
+        speedDpPerMs < 0.6f -> 1f
+        speedDpPerMs < 1.5f -> 3f
+        else -> 8f
+    }
+    fun delta(dxDp: Float, dtMs: Long): Float = dxDp * factor(kotlin.math.abs(dxDp) / dtMs.coerceAtLeast(1L))
+    fun round(v: Float): Float = kotlin.math.round(v)
 }

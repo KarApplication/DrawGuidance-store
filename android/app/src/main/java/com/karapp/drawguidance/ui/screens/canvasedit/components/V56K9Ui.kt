@@ -1,5 +1,7 @@
 package com.karapp.drawguidance.ui.screens.canvasedit.components
 
+import androidx.compose.foundation.verticalScroll
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.foundation.layout.padding
@@ -278,8 +280,9 @@ fun V56SelectionProperties(
         if (viewModel.v56(V56Flags.Feature.ADV_ALIGN) || viewModel.v56(V56Flags.Feature.ADV_EFFECTS) || viewModel.v56(V56Flags.Feature.ADV_REPEAT))
             add(PanelAction("props_object", Icons.Filled.Category, stringResource(R.string.v56_object_menu), onClick = onObject))
     }
+    // v64 K4d küçük ekranda bütün seçenekler kaydırılarak erişilir (konum/boyut bölümü kesilmez)
     androidx.compose.foundation.layout.Column(
-        androidx.compose.ui.Modifier.padding(8.dp).testTag("properties_selection"),
+        androidx.compose.ui.Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(8.dp).testTag("properties_selection"),
         verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
     ) {
         com.karapp.drawguidance.ui.i18n.Text(stringResource(R.string.v53_selected_props), style = androidx.compose.material3.MaterialTheme.typography.titleSmall, color = colors.accent)

@@ -975,9 +975,10 @@ final class EditorViewModel: ObservableObject, EditorHost {
     func selectionBox() -> [Float]? { store.canvas.flatMap { V64Props.box($0.strokes, store.selection.subtracting(store.lockedIds())) } }
 
     @discardableResult
-    func setSelectionBox(_ x: Float, _ y: Float, _ w: Float, _ h: Float) -> Bool {
+    /// `coalesce`: aynı anahtarlı ardışık değişiklikler tek geri alma adımıdır (v64 K4d kaydırma tutamacında sürükleme başına).
+    func setSelectionBox(_ x: Float, _ y: Float, _ w: Float, _ h: Float, coalesce: String = "v64-props-box") -> Bool {
         guard let c = store.canvas, let r = V64Props.setBox(c.strokes, store.selection.subtracting(store.lockedIds()), x, y, w, h) else { return false }
-        store.commit(r, coalesce: "v64-props-box", useArea: false)
+        store.commit(r, coalesce: coalesce, useArea: false)
         return true
     }
 
