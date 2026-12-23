@@ -268,4 +268,11 @@
     <string name="v64_eq_note_not_ionic">此方程式中没有在水中以离子形式反应的物质，已显示化学式。</string>
     <string name="v64_eq_note_states">未注明状态：按溶解性规则推定。如需准确，可写 (aq)、(s)、(l)、(g)。</string>
     <string name="v64_eq_note_no_net">无净反应：两边离子相同。</string>
+    <!-- v64 K13 (F4) fizik şekilleri -->
+    <string name="v64_mag_one">一块磁铁</string>
+    <string name="v64_mag_attract">相吸的两块磁铁</string>
+    <string name="v64_mag_repel">相斥的两块磁铁</string>
+    <string name="v64_mag_flip">交换磁极</string>
+    <string name="v64_circuit_closed">开关闭合</string>
+    <string name="v64_note_out_of_scale">温度超出所选刻度范围，请选择其他刻度。</string>
 </resources>

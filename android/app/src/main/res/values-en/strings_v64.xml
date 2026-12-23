@@ -268,4 +268,11 @@
     <string name="v64_eq_note_not_ionic">No substance here reacts as ions in water, so the formulas are shown.</string>
     <string name="v64_eq_note_states">No states given: assumed from solubility rules. You can type (aq), (s), (l), (g) to be exact.</string>
     <string name="v64_eq_note_no_net">No net reaction: the same ions are on both sides.</string>
+    <!-- v64 K13 (F4) fizik şekilleri -->
+    <string name="v64_mag_one">One magnet</string>
+    <string name="v64_mag_attract">Two magnets attracting</string>
+    <string name="v64_mag_repel">Two magnets repelling</string>
+    <string name="v64_mag_flip">Swap the poles</string>
+    <string name="v64_circuit_closed">Switch closed</string>
+    <string name="v64_note_out_of_scale">The temperature is outside the chosen scale; pick another scale.</string>
 </resources>

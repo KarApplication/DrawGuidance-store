@@ -268,4 +268,11 @@
     <string name="v64_eq_note_not_ionic">Мұнда суда ион түрінде әрекеттесетін зат жоқ; формулалар көрсетілді.</string>
     <string name="v64_eq_note_states">Күйлер жазылмаған: ерігіштік ережелері бойынша болжанды. Дәл болуы үшін (aq), (s), (l), (g) жазуға болады.</string>
     <string name="v64_eq_note_no_net">Таза реакция жоқ: екі жақта бірдей иондар.</string>
+    <!-- v64 K13 (F4) fizik şekilleri -->
+    <string name="v64_mag_one">Бір магнит</string>
+    <string name="v64_mag_attract">Тартылатын екі магнит</string>
+    <string name="v64_mag_repel">Тебілетін екі магнит</string>
+    <string name="v64_mag_flip">Полюстерді ауыстыру</string>
+    <string name="v64_circuit_closed">Кілт тұйық</string>
+    <string name="v64_note_out_of_scale">Температура таңдалған шкаладан тыс; басқа шкаланы таңдаңыз.</string>
 </resources>

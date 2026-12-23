@@ -9,6 +9,7 @@ enum ParamShapes {
         InclineModel.shared, OhmModel.shared, FreeBodyModel.shared, FixedPulleyModel.shared, MovablePulleyModel.shared, LeverModel.shared,
         PeriodicCellModel.shared, BohrAtomModel.shared, EquationModel.shared, PeriodicTableModel.shared, OrbitalDiagramModel.shared, LewisDotModel.shared,
         SnellModel.shared, CircularMotionModel.shared, VectorAddModel.shared,
+        PlaneMirrorModel.shared, PrismModel.shared, MagnetModel.shared, CircuitModel.shared, LongitudinalWaveModel.shared, ThermometerModel.shared, ManometerModel.shared,
     ] + Molecules.all
 
     private static let byId: [String: ParamModel] = Dictionary(models.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })

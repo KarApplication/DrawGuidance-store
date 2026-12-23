@@ -268,4 +268,11 @@
     <string name="v64_eq_note_not_ionic">لا توجد مادة تتفاعل كأيونات في الماء هنا؛ تم عرض الصيغ.</string>
     <string name="v64_eq_note_states">لم تُكتب الحالات: افتُرضت وفق قواعد الذوبانية. يمكنك كتابة (aq) و(s) و(l) و(g) للدقة.</string>
     <string name="v64_eq_note_no_net">لا يوجد تفاعل صافٍ: الأيونات نفسها في الطرفين.</string>
+    <!-- v64 K13 (F4) fizik şekilleri -->
+    <string name="v64_mag_one">مغناطيس واحد</string>
+    <string name="v64_mag_attract">مغناطيسان متجاذبان</string>
+    <string name="v64_mag_repel">مغناطيسان متنافران</string>
+    <string name="v64_mag_flip">بدّل القطبين</string>
+    <string name="v64_circuit_closed">المفتاح مغلق</string>
+    <string name="v64_note_out_of_scale">درجة الحرارة خارج التدريج المختار؛ اختر تدريجًا آخر.</string>
 </resources>

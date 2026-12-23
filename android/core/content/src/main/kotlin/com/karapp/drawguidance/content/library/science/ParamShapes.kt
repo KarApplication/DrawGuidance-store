@@ -212,7 +212,10 @@ abstract class ParamModel(
     internal open fun drawMotion(b: VectorBuilder, lb: Lb, v: ParamValues, t: Double) {}
 
     /** v64 K10 tarama: süre boyunca değiştirilebilecek sayı parametreleri (sürgüsü olanlar). */
-    fun sweepable(v: ParamValues = values(null)): List<ParamDef> = defs.filter { shown(it, v) && it.kind != ParamKind.TEXT && !it.advanced && it.max > it.min && it.max - it.min < 1e8 }
+    open fun sweepable(v: ParamValues = values(null)): List<ParamDef> = defs.filter { shown(it, v) && it.kind != ParamKind.TEXT && !it.advanced && it.max > it.min && it.max - it.min < 1e8 }
+
+    /** v64 K13 taramanın aralığı (ör. termometrede ölçeğin aralığı). */
+    open fun sweepRange(d: ParamDef, v: ParamValues): Pair<Double, Double> = d.min to d.max
 
     /** v64 K13 [d] alanı bu değerlerle gösterilsin mi (ör. dönme açısı yalnız Newman görünümünde). */
     open fun shown(d: ParamDef, v: ParamValues): Boolean = true

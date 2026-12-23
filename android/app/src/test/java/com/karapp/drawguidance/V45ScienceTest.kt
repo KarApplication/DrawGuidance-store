@@ -118,7 +118,7 @@ class V45ScienceLogicTest {
         }
         // Parametresiz şekillerde model yok
         assertNull(ShapeRegistry.paramModel("CIRCLE"))
-        assertNull(ShapeRegistry.paramModel(V45Sci.lib("sci.phys.prism")))
+        assertNull(ShapeRegistry.paramModel(V45Sci.lib("sci.phys.sym_cell")))
         for (id in listOf("sci.phys.projectile", "sci.phys.transverse_wave", "sci.phys.spring_mass", "sci.phys.pendulum",
             "sci.phys.convex_lens", "sci.phys.concave_lens", "sci.phys.inclined_plane", "sci.phys.ohm_graph",
             "sci.geo.triangle", "sci.geo.circle", "sci.geo.polygon", "sci.math.parabola", "sci.bio.population_growth",
@@ -136,7 +136,7 @@ class V45ScienceLogicTest {
         val g0 = ShapeFactory.build("curve.sinus", Offset(0f, 0f), Offset(600f, 400f), V45Sci.STYLE, id = "c", order = 2)!!
         val graph = ShapeFactory.rebuild(g0, g0.shape!!.style, g0.shape!!.graph!!.copy(angleDeg = true))!!
         assertTrue(graph.shape!!.graph!!.angleDeg)
-        val plain = V45Sci.build("sci.phys.prism", id = "d").copy(order = 3)
+        val plain = V45Sci.build("sci.phys.sym_cell", id = "d").copy(order = 3)
         val list = listOf(proj, mol, graph, plain)
         val back = ContentCodec.decode(ContentCodec.encode(list))
         // Noktalar kayıtta yuvarlanır; şekil kaydı (değerler dahil) aynen geri gelir

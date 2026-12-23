@@ -169,7 +169,7 @@ fun SciErrorBox(error: ParamError, input: String, model: ParamModel?, onApply: (
 /** Uyarılar (sarı): çizim yapılır ama not düşülür. */
 @Composable
 fun SciNotes(codes: List<String>) {
-    if (codes.none { it in setOf("EXAMPLE_ISOMER", "STEREO_IGNORED", "LARGE", "APPROX_ELEMENT", "TOTAL_REFLECTION", "NO_SLIDE", "VIEW_NOT_APPLICABLE", "EQ_NOT_IONIC", "EQ_STATES_ASSUMED", "EQ_NO_NET") }) return
+    if (codes.none { it in setOf("EXAMPLE_ISOMER", "STEREO_IGNORED", "LARGE", "APPROX_ELEMENT", "TOTAL_REFLECTION", "NO_SLIDE", "VIEW_NOT_APPLICABLE", "EQ_NOT_IONIC", "EQ_STATES_ASSUMED", "EQ_NO_NET", "OUT_OF_SCALE") }) return
     Column(Modifier.fillMaxWidth().background(Color(0x33FFC107), RoundedCornerShape(10.dp)).padding(8.dp).testTag("param_notes"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         for (c in codes) {
             val res = when (c) {
@@ -183,6 +183,7 @@ fun SciNotes(codes: List<String>) {
                 "EQ_NO_NET" -> R.string.v64_eq_note_no_net
                 "VIEW_NOT_APPLICABLE" -> R.string.v64_sci_note_view
                 "NO_SLIDE" -> R.string.v64_note_no_slide
+                "OUT_OF_SCALE" -> R.string.v64_note_out_of_scale
                 else -> null
             } ?: continue
             Text(stringResource(res), style = MaterialTheme.typography.bodySmall, color = NeuTheme.colors.content)

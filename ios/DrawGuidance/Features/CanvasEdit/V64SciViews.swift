@@ -87,6 +87,7 @@ enum V64Sci {
         case "EQ_NO_NET": return L("v64_eq_note_no_net")
         case "VIEW_NOT_APPLICABLE": return L("v64_sci_note_view")
         case "NO_SLIDE": return L("v64_note_no_slide")
+        case "OUT_OF_SCALE": return L("v64_note_out_of_scale")
         default: return nil
         }
     }

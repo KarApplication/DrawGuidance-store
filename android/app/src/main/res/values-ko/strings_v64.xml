@@ -268,4 +268,11 @@
     <string name="v64_eq_note_not_ionic">물에서 이온으로 반응하는 물질이 없어 화학식을 표시했습니다.</string>
     <string name="v64_eq_note_states">상태가 없어 용해도 규칙으로 추정했습니다. 정확히 하려면 (aq), (s), (l), (g)를 쓰세요.</string>
     <string name="v64_eq_note_no_net">알짜 반응이 없습니다. 양쪽의 이온이 같습니다.</string>
+    <!-- v64 K13 (F4) fizik şekilleri -->
+    <string name="v64_mag_one">자석 하나</string>
+    <string name="v64_mag_attract">서로 당기는 두 자석</string>
+    <string name="v64_mag_repel">서로 미는 두 자석</string>
+    <string name="v64_mag_flip">극 바꾸기</string>
+    <string name="v64_circuit_closed">스위치 닫힘</string>
+    <string name="v64_note_out_of_scale">온도가 선택한 눈금 범위를 벗어났습니다. 다른 눈금을 고르세요.</string>
 </resources>

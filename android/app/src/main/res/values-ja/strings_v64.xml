@@ -268,4 +268,11 @@
     <string name="v64_eq_note_not_ionic">水中でイオンとして反応する物質がないため、化学式を表示しています。</string>
     <string name="v64_eq_note_states">状態の記入がないため、溶解度の規則から推定しました。(aq)、(s)、(l)、(g) を書くと正確になります。</string>
     <string name="v64_eq_note_no_net">正味の反応はありません。両辺のイオンが同じです。</string>
+    <!-- v64 K13 (F4) fizik şekilleri -->
+    <string name="v64_mag_one">磁石1つ</string>
+    <string name="v64_mag_attract">引き合う2つの磁石</string>
+    <string name="v64_mag_repel">反発し合う2つの磁石</string>
+    <string name="v64_mag_flip">極を入れ替える</string>
+    <string name="v64_circuit_closed">スイッチを閉じる</string>
+    <string name="v64_note_out_of_scale">温度が選んだ目盛りの範囲外です。別の目盛りを選んでください。</string>
 </resources>

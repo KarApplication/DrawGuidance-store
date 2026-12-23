@@ -268,4 +268,11 @@
     <string name="v64_eq_note_not_ionic">Здесь нет веществ, реагирующих в воде в виде ионов; показаны формулы.</string>
     <string name="v64_eq_note_states">Состояния не указаны: приняты по правилам растворимости. Для точности можно написать (aq), (s), (l), (g).</string>
     <string name="v64_eq_note_no_net">Реакция не идёт: с обеих сторон одни и те же ионы.</string>
+    <!-- v64 K13 (F4) fizik şekilleri -->
+    <string name="v64_mag_one">Один магнит</string>
+    <string name="v64_mag_attract">Два притягивающихся магнита</string>
+    <string name="v64_mag_repel">Два отталкивающихся магнита</string>
+    <string name="v64_mag_flip">Поменять полюса</string>
+    <string name="v64_circuit_closed">Ключ замкнут</string>
+    <string name="v64_note_out_of_scale">Температура вне выбранной шкалы; выберите другую шкалу.</string>
 </resources>

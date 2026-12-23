@@ -43,6 +43,7 @@ import com.karapp.drawguidance.content.library.science.MolView
 import com.karapp.drawguidance.content.library.science.ParamError
 import com.karapp.drawguidance.content.library.science.ParamKind
 import com.karapp.drawguidance.content.library.science.ParamModel
+import com.karapp.drawguidance.content.library.science.ThermometerModel
 import com.karapp.drawguidance.content.library.science.chem.ChemError
 import com.karapp.drawguidance.content.math.MathError
 import com.karapp.drawguidance.data.model.Stroke
@@ -139,7 +140,7 @@ private fun ParamStepper(label: String, onMinus: () -> Unit, onPlus: () -> Unit,
 }
 
 @Composable
-private fun molViewLabel(view: String): String = stringResource(
+private fun molViewLabel(view: String): String = ThermometerModel.choiceText(view) ?: stringResource(
     when (view) {
         MolView.CONDENSED -> R.string.v45_mol_condensed
         MolView.SKELETAL -> R.string.v45_mol_skeletal
@@ -167,6 +168,12 @@ private fun molViewLabel(view: String): String = stringResource(
         // v64 K12 periyodik tablo rengi
         "kind" -> R.string.v64_pt_kind
         "en" -> R.string.v64_pt_en
+        // v64 K13 (F4) fizik şekilleri
+        "mag_one" -> R.string.v64_mag_one
+        "mag_attract" -> R.string.v64_mag_attract
+        "mag_repel" -> R.string.v64_mag_repel
+        "mag_flip" -> R.string.v64_mag_flip
+        "circuit_closed" -> R.string.v64_circuit_closed
         else -> R.string.v45_mol_structural
     },
 )

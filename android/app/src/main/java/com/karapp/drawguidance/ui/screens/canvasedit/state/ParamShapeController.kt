@@ -170,7 +170,7 @@ class ParamShapeController(
             // 0 → en küçük → en büyük → en küçük (gidip gelir)
             val phase = (a.t % a.period) / a.period
             val tri = if (phase < 0.5) phase * 2 else 2 - phase * 2
-            return base + (a.sweep to com.karapp.drawguidance.content.library.science.ParamModel.store(d.min + (d.max - d.min) * tri))
+            return base + (a.sweep to com.karapp.drawguidance.content.library.science.ParamModel.store(m.sweepRange(d, m.values(base)).let { (lo, hi) -> lo + (hi - lo) * tri }))
         }
         return base + (com.karapp.drawguidance.content.library.science.ParamValues.TIME to com.karapp.drawguidance.content.library.science.ParamModel.store(a.t)) +
             (if (a.trace) mapOf(com.karapp.drawguidance.content.library.science.ParamValues.TRACE to "1") else emptyMap())

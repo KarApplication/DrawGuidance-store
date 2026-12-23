@@ -268,4 +268,11 @@
     <string name="v64_eq_note_not_ionic">Bu denklemde suda iyonlaşarak tepkimeye giren madde yok; formüller çizildi.</string>
     <string name="v64_eq_note_states">Haller yazılmadı: çözünürlük kurallarına göre varsayıldı. Kesin olsun diye (aq), (s), (l), (g) yazabilirsiniz.</string>
     <string name="v64_eq_note_no_net">Net tepkime yok: iki tarafta aynı iyonlar var.</string>
+    <!-- v64 K13 (F4) fizik şekilleri -->
+    <string name="v64_mag_one">Tek mıknatıs</string>
+    <string name="v64_mag_attract">Çeken iki mıknatıs</string>
+    <string name="v64_mag_repel">İten iki mıknatıs</string>
+    <string name="v64_mag_flip">Kutupları değiştir</string>
+    <string name="v64_circuit_closed">Anahtar kapalı</string>
+    <string name="v64_note_out_of_scale">Sıcaklık seçilen ölçeğin dışında; başka bir ölçek seçin.</string>
 </resources>

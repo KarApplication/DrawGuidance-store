@@ -268,4 +268,11 @@
     <string name="v64_eq_note_not_ionic">यहाँ कोई पदार्थ जल में आयनों के रूप में अभिक्रिया नहीं करता; सूत्र दिखाए गए हैं।</string>
     <string name="v64_eq_note_states">अवस्थाएँ नहीं लिखी गईं: विलेयता नियमों से मानी गईं। सटीकता के लिए (aq), (s), (l), (g) लिखें।</string>
     <string name="v64_eq_note_no_net">कोई नेट अभिक्रिया नहीं: दोनों ओर वही आयन हैं।</string>
+    <!-- v64 K13 (F4) fizik şekilleri -->
+    <string name="v64_mag_one">एक चुंबक</string>
+    <string name="v64_mag_attract">आकर्षित करते दो चुंबक</string>
+    <string name="v64_mag_repel">विकर्षित करते दो चुंबक</string>
+    <string name="v64_mag_flip">ध्रुव बदलें</string>
+    <string name="v64_circuit_closed">स्विच बंद (परिपथ पूरा)</string>
+    <string name="v64_note_out_of_scale">तापमान चुने हुए पैमाने से बाहर है; दूसरा पैमाना चुनें।</string>
 </resources>

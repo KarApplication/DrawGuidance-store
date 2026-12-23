@@ -169,6 +169,8 @@ class ParamModel: ParamShapeModel {
     func drawMotion(_ b: VectorBuilder, _ lb: Lb, _ v: ParamValues, _ t: Double) {}
     /// v64 K10 (F1) zamanla taranabilecek değerler.
     func sweepable(_ v: ParamValues? = nil) -> [ParamDef] { let v = v ?? values(nil); return defs.filter { shown($0, v) && $0.kind != .TEXT && !$0.advanced && $0.max > $0.min && $0.max - $0.min < 1e8 } }
+    /// v64 K13 taramanın aralığı (ör. termometrede ölçeğin aralığı).
+    func sweepRange(_ d: ParamDef, _ v: ParamValues) -> (Double, Double) { (d.min, d.max) }
     /// v64 K13 alan bu değerlerle gösterilsin mi (ör. dönme açısı yalnız Newman görünümünde).
     func shown(_ d: ParamDef, _ v: ParamValues) -> Bool { true }
     /// v64 K13 metin seçeneklerinden bu değerlerle geçerli olanlar.

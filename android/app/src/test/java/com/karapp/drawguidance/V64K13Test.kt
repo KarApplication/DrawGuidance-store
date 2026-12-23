@@ -115,4 +115,30 @@ class V64K13UiTest : V33EditorBase() {
         click("param_choice_eq_net"); waitFor { shape().shape!!.params?.get("view") == "eq_net" }
         waitFor { has("param_notes") }
     }
+
+    @Test
+    fun circuitSwitchAndMagnetSetupFromChips() {
+        openMolecule("sci.phys.circuit")
+        assertFalse("açık devrede çözüm adımı yok", has("param_steps_toggle"))
+        click("param_choice_circuit_closed")
+        waitFor { shape().shape!!.params?.get("switch") == "circuit_closed" && has("param_steps_toggle") }
+        compose.onNodeWithText("Anahtar kapalı", useUnmergedTree = true).assertExists()
+        compose.runOnIdle { vm().paramShapes.applyFormula("I = 0,5") }
+        waitFor { shape().shape!!.params?.get("R")?.toDouble() == 12.0 }
+        click("param_choice_circuit_closed")
+        waitFor { shape().shape!!.params?.get("switch").isNullOrEmpty() }
+    }
+
+    @Test
+    fun thermometerWarnsOutsideTheScale() {
+        openMolecule("sci.phys.thermometer")
+        assertFalse(has("param_notes"))
+        compose.onNodeWithText("35 … 42 °C", useUnmergedTree = true).assertExists()
+        click("param_choice_range_body")
+        waitFor { has("param_notes") } // 63 °C vücut ölçeğinin dışında
+        compose.runOnIdle { vm().paramShapes.applyFormula("F = 98,6") }
+        waitFor { abs((shape().shape!!.params?.get("T")?.toDouble() ?: 0.0) - 37.0) < 1e-3 && !has("param_notes") }
+        click("param_choice_temp_f")
+        waitFor { shape().shape!!.params?.get("unit") == "temp_f" }
+    }
 }

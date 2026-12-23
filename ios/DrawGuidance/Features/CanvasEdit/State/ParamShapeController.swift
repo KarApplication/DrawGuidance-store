@@ -146,7 +146,8 @@ final class ParamShapeController: ObservableObject {
             guard let d = m.def(key) else { return nil }
             let phase = a.t.truncatingRemainder(dividingBy: a.period) / a.period
             let tri = phase < 0.5 ? phase * 2 : 2 - phase * 2
-            out[key] = ParamModel.store(d.min + (d.max - d.min) * tri)
+            let (lo, hi) = m.sweepRange(d, m.values(base))
+            out[key] = ParamModel.store(lo + (hi - lo) * tri)
             return out
         }
         out[ParamValues.TIME] = ParamModel.store(a.t)
