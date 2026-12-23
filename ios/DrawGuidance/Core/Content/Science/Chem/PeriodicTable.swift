@@ -129,6 +129,68 @@ enum PeriodicTable {
         89: (5, 6, 1), 90: (5, 6, 2), 91: (5, 6, 1), 92: (5, 6, 1), 93: (5, 6, 1), 96: (5, 6, 1),
     ]
 
+    /// v64 K12 (Madde 5) Pauling elektronegatifliği (bilinmiyorsa 0; Android ile aynı tablo).
+    private static let EN: [Double] = [
+        2.20, 0, 0.98, 1.57, 2.04, 2.55, 3.04, 3.44, 3.98, 0, 0.93, 1.31, 1.61, 1.90, 2.19, 2.58, 3.16, 0,
+        0.82, 1.00, 1.36, 1.54, 1.63, 1.66, 1.55, 1.83, 1.88, 1.91, 1.90, 1.65, 1.81, 2.01, 2.18, 2.55, 2.96, 3.00,
+        0.82, 0.95, 1.22, 1.33, 1.6, 2.16, 1.9, 2.2, 2.28, 2.20, 1.93, 1.69, 1.78, 1.96, 2.05, 2.1, 2.66, 2.6,
+        0.79, 0.89, 1.10, 1.12, 1.13, 1.14, 1.13, 1.17, 1.2, 1.2, 1.1, 1.22, 1.23, 1.24, 1.25, 1.1, 1.27,
+        1.3, 1.5, 2.36, 1.9, 2.2, 2.20, 2.28, 2.54, 2.00, 1.62, 2.33, 2.02, 2.0, 2.2, 2.2,
+        0.7, 0.9, 1.1, 1.3, 1.5, 1.38, 1.36, 1.28, 1.13, 1.28, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3,
+    ]
+
+    static func electronegativity(_ z: Int) -> Double { z >= 1 && z <= EN.count ? EN[z - 1] : 0 }
+
+    /// v64 K12 tablodaki yer: (grup 1–18, periyot 1–7); lantanit/aktinitte grup 0.
+    static func position(_ z: Int) -> (Int, Int) {
+        let starts = [1, 3, 11, 19, 37, 55, 87, 119]
+        let p = (1...7).first { z < starts[$0] } ?? 7
+        let idx = z - starts[p - 1]
+        let g: Int
+        switch p {
+        case 1: g = z == 1 ? 1 : 18
+        case 2, 3: g = idx < 2 ? idx + 1 : idx + 11
+        case 4, 5: g = idx + 1
+        default: g = idx < 2 ? idx + 1 : idx <= 16 ? 0 : idx - 13
+        }
+        return (g, p)
+    }
+
+    static func block(_ z: Int) -> Character {
+        let g = position(z).0
+        if g == 0 { return "f" }
+        if z == 2 || g <= 2 { return "s" }
+        return g <= 12 ? "d" : "p"
+    }
+
+    /// v64 K12 elektron dizilimi, soy gaz kısaltmasıyla: "[Ar] 3d⁶ 4s²".
+    static func configuration(_ z: Int) -> String {
+        func fill(_ total: Int) -> [[Int]: Int] {
+            var occ: [[Int]: Int] = [:]
+            var left = total
+            for (n, l) in order {
+                if left <= 0 { break }
+                let take = min(left, 2 * (2 * l + 1))
+                occ[[n, l]] = take
+                left -= take
+            }
+            return occ
+        }
+        var occ = fill(z)
+        if let sh = exceptions[z] {
+            let src = sh.from > sh.to ? [sh.from, 0] : [sh.from, 3]
+            occ[src, default: 0] -= sh.count
+            if occ[src] == 0 { occ[src] = nil }
+            occ[[sh.to, 2], default: 0] += sh.count
+        }
+        let core = [(86, "[Rn]"), (54, "[Xe]"), (36, "[Kr]"), (18, "[Ar]"), (10, "[Ne]"), (2, "[He]")].first { $0.0 < z }
+        let coreOcc = core.map { fill($0.0) } ?? [:]
+        let sup = Array("⁰¹²³⁴⁵⁶⁷⁸⁹"), spdf = Array("spdf")
+        let rest = occ.filter { $0.value > 0 && coreOcc[$0.key] != $0.value }.sorted { a, b in a.key[0] != b.key[0] ? a.key[0] < b.key[0] : a.key[1] < b.key[1] }
+        let parts = rest.map { "\($0.key[0])\(spdf[$0.key[1]])" + String(String($0.value).map { sup[Int(String($0))!] }) }
+        return ([core?.1].compactMap { $0 } + parts).joined(separator: " ")
+    }
+
     /// Katmanlardaki elektron sayıları (K'dan dışa).
     static func shells(_ z: Int) -> [Int] {
         var count = [Int](repeating: 0, count: 8)

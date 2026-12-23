@@ -236,4 +236,8 @@
     <string name="v64_eq_why_no_arrow">अभिकारकों और उत्पादों को तीर से अलग करें: CH4 + 2O2 -> CO2 + 2H2O. साम्य के लिए &lt;=> लिखें।</string>
     <string name="v64_eq_why_unbalanced">द्रव्यमान संरक्षण: हर तत्व के परमाणु और कुल आवेश दोनों ओर बराबर होने चाहिए। संतुलित गुणांक लिखने के लिए सुझाव पर टैप करें।</string>
     <string name="v64_eq_why_cannot">एक ओर का तत्व दूसरी ओर नहीं है, या इन पदार्थों से एक अभिक्रिया नहीं बनती। सूत्र और दोनों पक्ष जाँचें।</string>
+    <string name="v64_note_total_reflection">पूर्ण आंतरिक परावर्तन: आपतन कोण क्रांतिक कोण से बड़ा है, प्रकाश दूसरे माध्यम में नहीं जाता।</string>
+    <string name="v64_note_no_slide">μ ≥ tanθ: घर्षण पर्याप्त है, गुटका नहीं फिसलता।</string>
+    <string name="v64_pt_kind">तत्व का प्रकार</string>
+    <string name="v64_pt_en">विद्युतऋणात्मकता</string>
 </resources>

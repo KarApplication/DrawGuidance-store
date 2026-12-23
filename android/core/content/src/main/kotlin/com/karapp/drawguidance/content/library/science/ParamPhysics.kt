@@ -548,6 +548,9 @@ internal object InclineModel : ParamModel(
         lb.c(pt.x, pt.y, "θ", 0.065f)
     }
 
+    /** v64 K12 μ ≥ tanθ ise blok kaymaz (uyarı). */
+    override fun notes(v: ParamValues): List<String> = if (acc(v) <= 1e-9) listOf("NO_SLIDE") else emptyList()
+
     /** v64 K10 (F1) blok 2 m'lik yolu a ivmesiyle kayar; μ yeterliyse (a = 0) kaymaz, canlandırma yalnız taramadır. */
     private const val PATH_M = 2.0
 

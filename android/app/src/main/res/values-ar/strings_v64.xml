@@ -236,4 +236,8 @@
     <string name="v64_eq_why_no_arrow">افصل المتفاعلات عن النواتج بسهم: CH4 + 2O2 -> CO2 + 2H2O. استخدم &lt;=> للتوازن.</string>
     <string name="v64_eq_why_unbalanced">حفظ الكتلة: يجب أن يتساوى عدد ذرات كل عنصر والشحنة الكلية في الطرفين. اضغط الاقتراح لكتابة المعاملات الموزونة.</string>
     <string name="v64_eq_why_cannot">عنصر في أحد الطرفين غير موجود في الآخر، أو لا تكوّن هذه الأنواع تفاعلًا واحدًا. راجع الصيغ والطرفين.</string>
+    <string name="v64_note_total_reflection">انعكاس كلي: زاوية السقوط أكبر من الزاوية الحرجة، فلا ينفذ الضوء إلى الوسط الثاني.</string>
+    <string name="v64_note_no_slide">μ ≥ tanθ: الاحتكاك كافٍ، لا ينزلق الجسم.</string>
+    <string name="v64_pt_kind">نوع العنصر</string>
+    <string name="v64_pt_en">الكهروسالبية</string>
 </resources>

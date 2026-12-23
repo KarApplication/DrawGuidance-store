@@ -65,6 +65,7 @@ struct ParamControlsBar: View {
     @State private var editing = false
     @State private var draft = ""
     @State private var support = false
+    @State private var stepsOpen = false
 
     var body: some View {
         if let stroke = shapes.selectedShape, let model = params.model(stroke) {
@@ -80,6 +81,9 @@ struct ParamControlsBar: View {
                         .buttonStyle(.bordered)
                         .accessibilityIdentifier("param_formula")
                         ForEach(model.defs, id: \.key) { d in defControl(d, values) }
+                        // v64 K10 canlandır, çözüm adımları, gezegen (satır sonunda)
+                        ParamExtraChips(params: params, stroke: stroke, model: model, g: values["g"],
+                                        hasSteps: params.error == nil && !model.steps(values).isEmpty, stepsOpen: $stepsOpen)
                         // v51 not almada vektör düzenleme yok
                         if store.canvas?.kind.isNotes != true {
                             Button { params.clearError(); shapes.selectTool(.NODES) } label: {
@@ -93,8 +97,7 @@ struct ParamControlsBar: View {
                 }
                 // v64 K10 canlandırma (hareket ya da parametre tarama)
                 ParamAnimBar(params: params, stroke: stroke, model: model)
-                ParamPlanetRow(params: params, model: model, g: values["g"])
-                if params.error == nil { ParamStepsBox(steps: model.steps(values)) }
+                if stepsOpen && params.error == nil { ParamStepsBox(steps: model.steps(values)) }
                 // v64 K9 hata kutusu, uyarılar ve "Neler destekleniyor?"
                 if let e = params.error {
                     SciErrorBox(error: e, input: params.lastInput, model: model) { _ = params.applyFormula($0) }.padding(.horizontal, 12)
@@ -157,6 +160,8 @@ struct ParamControlsBar: View {
         case MolView.CONDENSED: return L("v45_mol_condensed")
         case MolView.SKELETAL: return L("v45_mol_skeletal")
         case MolView.BALL: return L("v45_mol_3d")
+        case "kind": return L("v64_pt_kind")
+        case "en": return L("v64_pt_en")
         default: return L("v45_mol_structural")
         }
     }

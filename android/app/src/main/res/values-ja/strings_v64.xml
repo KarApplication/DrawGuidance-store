@@ -236,4 +236,8 @@
     <string name="v64_eq_why_no_arrow">反応物と生成物を矢印で区切ります：CH4 + 2O2 -> CO2 + 2H2O。平衡には &lt;=> を使います。</string>
     <string name="v64_eq_why_unbalanced">質量保存：各元素の原子数と電荷の合計は両辺で等しくなければなりません。提案をタップすると係数が入ります。</string>
     <string name="v64_eq_why_cannot">片方の辺にある元素がもう一方にないか、これらの物質では1つの反応になりません。化学式と両辺を確認してください。</string>
+    <string name="v64_note_total_reflection">全反射：入射角が臨界角より大きく、光は第2の媒質に入りません。</string>
+    <string name="v64_note_no_slide">μ ≥ tanθ：摩擦が十分なので物体は滑りません。</string>
+    <string name="v64_pt_kind">元素の種類</string>
+    <string name="v64_pt_en">電気陰性度</string>
 </resources>

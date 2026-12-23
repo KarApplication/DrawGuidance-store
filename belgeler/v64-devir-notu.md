@@ -214,7 +214,16 @@ menü), `@Ignore` edildi.
 - K9 düzeltmeleri: SMILES'ta köşeli parantezsiz iki harfli element ("CCNa" → [Na]), parantez içinde "Xq" bütün gösterilir, SMILES değerlik hatasında atom ve "kullanılan/izinli", element tekrar eden hidrojensiz yazım SMILES sayılır.
 - Testler: `V64K11ChemTest`, `V64K11EquationTest`; iOS `V64K11Tests`, `V64K11EquationTests`.
 
-## K12–K13 (bekliyor): fen planının devamı
+## K12 (tamam, 23 Aralık 2026): F5 şekilleri, periyodik tablo, iyon/izotop
+
+- `ParamPhysics2.kt` / `.swift`: `SnellModel` (n₁, n₂, θ₁; kırılma açısı, kritik açı; tam yansımada kırılan ışın yok, "TOTAL_REFLECTION" uyarısı; tutamak gelen ışın), `CircularMotionModel` (r, v, m; a, F, T; canlanır; çözüm adımları), `VectorAddModel` (A, α, B, β; uç uca + paralelkenar; R ve açısı; iki tutamak). Fizik kategorisinde sonda.
+- `InclineModel.notes`: a = 0 ise "NO_SLIDE" (μ ≥ tanθ).
+- `PeriodicTable`: `electronegativity`, `position` (grup, periyot), `block`, `configuration` ("[Ar] 3d⁶ 4s²", Cr/Cu/Pd/La istisnaları). `PeriodicTableModel` (`sci.chem.periodic_table`): vurgu yazımı element / "grup 2" / "periyot 3" / "s"…"f"; renk "kind" ya da "en" ısı haritası; tek elementte köşede ad, Z, A, dizilim, EN.
+- `ElementModel` (hücre ve Bohr): `q` (yük) ve `A` (kütle numarası) ileri değerleri; "Na+", "O2-", "Fe3+", "Fe^3+", "C-14", "¹⁴C", "235U"; Bohr'da katyonda dış katmandan elektron alınır (Fe³⁺: 2, 8, 13), nötron A − Z.
+- F2 düğmeleri (Canlandır, Çözüm adımları, gezegen) değer satırının sonuna alındı; canlandırma denetimleri yalnız oynarken görünür.
+- Testler: `V64K12PhysicsTest`, `V64K12PeriodicTest`, `V64K12IonTest`; iOS `V64K12Tests`.
+
+## K13 (bekliyor): fen planının devamı (yeni oturumlarda)
 
 ## K14 (23 Aralık 2026): denetim
 

@@ -110,6 +110,67 @@ object PeriodicTable {
         89 to Shift(5, 6, 1), 90 to Shift(5, 6, 2), 91 to Shift(5, 6, 1), 92 to Shift(5, 6, 1), 93 to Shift(5, 6, 1), 96 to Shift(5, 6, 1),
     )
 
+    /** v64 K12 (Madde 5) Pauling elektronegatifliği (bilinmiyorsa 0). */
+    private val EN = doubleArrayOf(
+        2.20, 0.0, 0.98, 1.57, 2.04, 2.55, 3.04, 3.44, 3.98, 0.0, 0.93, 1.31, 1.61, 1.90, 2.19, 2.58, 3.16, 0.0,
+        0.82, 1.00, 1.36, 1.54, 1.63, 1.66, 1.55, 1.83, 1.88, 1.91, 1.90, 1.65, 1.81, 2.01, 2.18, 2.55, 2.96, 3.00,
+        0.82, 0.95, 1.22, 1.33, 1.6, 2.16, 1.9, 2.2, 2.28, 2.20, 1.93, 1.69, 1.78, 1.96, 2.05, 2.1, 2.66, 2.6,
+        0.79, 0.89, 1.10, 1.12, 1.13, 1.14, 1.13, 1.17, 1.2, 1.2, 1.1, 1.22, 1.23, 1.24, 1.25, 1.1, 1.27,
+        1.3, 1.5, 2.36, 1.9, 2.2, 2.20, 2.28, 2.54, 2.00, 1.62, 2.33, 2.02, 2.0, 2.2, 2.2,
+        0.7, 0.9, 1.1, 1.3, 1.5, 1.38, 1.36, 1.28, 1.13, 1.28, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3,
+    )
+
+    fun electronegativity(z: Int): Double = EN.getOrElse(z - 1) { 0.0 }
+
+    /** v64 K12 tablodaki yer: (grup 1–18, periyot 1–7); lantanit/aktinitlerde grup 0 (alt satırlar). */
+    fun position(z: Int): Pair<Int, Int> {
+        val starts = intArrayOf(1, 3, 11, 19, 37, 55, 87, 119)
+        val p = (1..7).first { z < starts[it] }
+        val idx = z - starts[p - 1]
+        val g = when (p) {
+            1 -> if (z == 1) 1 else 18
+            2, 3 -> if (idx < 2) idx + 1 else idx + 11
+            4, 5 -> idx + 1
+            else -> if (idx < 2) idx + 1 else if (idx <= 16) 0 else idx - 13
+        }
+        return g to p
+    }
+
+    /** v64 K12 blok: s, p, d, f. */
+    fun block(z: Int): Char {
+        val (g, _) = position(z)
+        return when {
+            g == 0 -> 'f'
+            z == 2 || g <= 2 -> 's'
+            g <= 12 -> 'd'
+            else -> 'p'
+        }
+    }
+
+    /** v64 K12 elektron dizilimi, soy gaz kısaltmasıyla: "[Ar] 3d⁶ 4s²". */
+    fun configuration(z: Int): String {
+        val occ = LinkedHashMap<Pair<Int, Int>, Int>()
+        var left = z
+        for ((n, l) in order) {
+            if (left <= 0) break
+            val take = minOf(left, 2 * (2 * l + 1))
+            occ[n to l] = take
+            left -= take
+        }
+        exceptions[z]?.let { sh ->
+            val src = if (sh.from > sh.to) sh.from to 0 else sh.from to 3
+            occ[src] = (occ[src] ?: 0) - sh.count
+            if (occ[src] == 0) occ.remove(src)
+            occ[sh.to to 2] = (occ[sh.to to 2] ?: 0) + sh.count
+        }
+        val core = listOf(86 to "[Rn]", 54 to "[Xe]", 36 to "[Kr]", 18 to "[Ar]", 10 to "[Ne]", 2 to "[He]").firstOrNull { it.first < z }
+        val coreOcc = core?.let { c -> HashMap<Pair<Int, Int>, Int>().also { m -> var l2 = c.first; for ((n, l) in order) { if (l2 <= 0) break; val t = minOf(l2, 2 * (2 * l + 1)); m[n to l] = t; l2 -= t } } }.orEmpty()
+        val sup = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+        val rest = occ.filter { (k, v) -> v > 0 && coreOcc[k] != v }.toList().sortedWith(compareBy({ it.first.first }, { it.first.second }))
+        val parts = rest.map { (k, v) -> "${k.first}${"spdf"[k.second]}" + v.toString().map { sup[it - '0'] }.joinToString("") }
+        return (listOfNotNull(core?.second) + parts).joinToString(" ")
+    }
+
     /** Katmanlardaki elektron sayıları (K'dan dışa). */
     fun shells(z: Int): List<Int> {
         val count = IntArray(8)

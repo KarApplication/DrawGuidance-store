@@ -236,4 +236,8 @@
     <string name="v64_eq_why_no_arrow">Separate reactants and products with an arrow: CH4 + 2O2 -> CO2 + 2H2O. Use &lt;=> for an equilibrium.</string>
     <string name="v64_eq_why_unbalanced">Conservation of mass: each element\'s atom count and the total charge must be equal on both sides. Tap the suggestion to write balanced coefficients.</string>
     <string name="v64_eq_why_cannot">An element on one side is missing from the other, or these species don\'t form a single reaction. Check the formulas and both sides.</string>
+    <string name="v64_note_total_reflection">Total internal reflection: the angle of incidence exceeds the critical angle, so no light enters the second medium.</string>
+    <string name="v64_note_no_slide">μ ≥ tanθ: friction is enough, the block does not slide.</string>
+    <string name="v64_pt_kind">Element type</string>
+    <string name="v64_pt_en">Electronegativity</string>
 </resources>

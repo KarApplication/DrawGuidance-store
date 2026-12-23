@@ -12,7 +12,7 @@ struct ParamAnimBar: View {
     var body: some View {
         let a = params.anim?.strokeId == stroke.id ? params.anim : nil
         let hasMotion = model.motionPeriod(model.values(stroke.shape?.params)) != nil
-        if params.canAnimate(stroke) {
+        if params.canAnimate(stroke), a != nil {
             VStack(alignment: .leading, spacing: 4) {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -29,8 +29,6 @@ struct ParamAnimBar: View {
                             ForEach(model.sweepable(), id: \.key) { d in
                                 chip(L("v64_anim_sweep", d.symbol), nil, a.sweep == d.key, "param_anim_sweep_\(d.key)") { params.setSweep(d.key) }
                             }
-                        } else {
-                            chip(L("v64_anim_open"), "play.circle", false, "param_anim_open") { params.startAnim() }
                         }
                     }
                     .padding(.horizontal, 12)
@@ -68,52 +66,44 @@ struct ParamAnimBar: View {
     }
 }
 
-/// v64 K10 (F2) yer çekimi seçimi (g değeri olan şekillerde), tek seçim.
-struct ParamPlanetRow: View {
+/// v64 K10 değer satırının sonundaki ek düğmeler (Android `ParamExtraChips`): Canlandır, Çözüm adımları, gezegen.
+struct ParamExtraChips: View {
     @ObservedObject var params: ParamShapeController
+    let stroke: Stroke
     let model: ParamModel
     let g: Double
+    let hasSteps: Bool
+    @Binding var stepsOpen: Bool
 
     var body: some View {
+        if params.anim?.strokeId != stroke.id && params.canAnimate(stroke) {
+            Button { params.startAnim() } label: { Label(L("v64_anim_open"), systemImage: "play.circle") }
+                .buttonStyle(.bordered).accessibilityIdentifier("param_anim_open")
+        }
+        if hasSteps {
+            Button { stepsOpen.toggle() } label: { Label(L("v64_steps"), systemImage: "list.number") }
+                .buttonStyle(.bordered).tint(stepsOpen ? Color.accentColor : Color.secondary)
+                .accessibilityIdentifier("param_steps_toggle")
+        }
         if model.def("g") != nil {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    Text(L("v64_planet") + ":").font(.caption)
-                    ForEach(ParamModel.PLANETS, id: \.0) { key, value in
-                        Button { _ = params.setValue("g", value) } label: { Text("\(L("v64_planet_\(key)")) \(ParamModel.num(value))") }
-                            .buttonStyle(.bordered)
-                            .tint(abs(g - value) < 1e-6 ? Color.accentColor : Color.secondary)
-                            .accessibilityIdentifier("param_planet_\(key)")
-                    }
-                }
-                .padding(.horizontal, 12)
+            ForEach(ParamModel.PLANETS, id: \.0) { key, value in
+                Button { _ = params.setValue("g", value) } label: { Text("\(L("v64_planet_\(key)")) (g = \(ParamModel.num(value)))") }
+                    .buttonStyle(.bordered)
+                    .tint(abs(g - value) < 1e-6 ? Color.accentColor : Color.secondary)
+                    .accessibilityIdentifier("param_planet_\(key)")
             }
-            .accessibilityIdentifier("param_planets")
         }
     }
 }
 
-/// v64 K10 (F2) "Çözüm adımları": formül → değerler yerine konmuş → sonuç.
+/// v64 K10 (F2) çözüm adımlarının metni.
 struct ParamStepsBox: View {
     let steps: [String]
-    @State private var open = false
-
     var body: some View {
-        if !steps.isEmpty {
-            VStack(alignment: .leading, spacing: 2) {
-                Button { open.toggle() } label: { Label(L("v64_steps"), systemImage: "list.number") }
-                    .buttonStyle(.bordered)
-                    .tint(open ? Color.accentColor : Color.secondary)
-                    .accessibilityIdentifier("param_steps_toggle")
-                if open {
-                    VStack(alignment: .leading, spacing: 2) {
-                        ForEach(Array(steps.enumerated()), id: \.offset) { _, line in Text(line).font(.callout) }
-                    }
-                    .padding(.leading, 8)
-                    .accessibilityIdentifier("param_steps")
-                }
-            }
-            .padding(.horizontal, 12)
+        VStack(alignment: .leading, spacing: 2) {
+            ForEach(Array(steps.enumerated()), id: \.offset) { _, line in Text(line).font(.callout) }
         }
+        .padding(.horizontal, 20)
+        .accessibilityIdentifier("param_steps")
     }
 }

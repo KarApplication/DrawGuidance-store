@@ -22,7 +22,7 @@ internal object Chemistry {
                 beaker, erlenmeyerFlask, testTubes, volumetricFlask, graduatedCylinder, titration,
                 bunsen, spiritLamp, filtration, separatoryFunnel, distillation,
                 BohrAtomModel.shape, Molecules.water.shape, Molecules.methane.shape, Molecules.benzene.shape, nacl, PeriodicCellModel.shape, phScale,
-                Molecules.any2d.shape, Molecules.any3d.shape, EquationModel.shape,
+                Molecules.any2d.shape, Molecules.any3d.shape, EquationModel.shape, PeriodicTableModel.shape,
                 Molecules.propane.shape, Molecules.ethylene.shape, Molecules.ethanol.shape, Molecules.aceticAcid.shape,
                 Molecules.phenol.shape, Molecules.toluene.shape, Molecules.glycine.shape, Molecules.alanine.shape, Molecules.glucose.shape,
             ),

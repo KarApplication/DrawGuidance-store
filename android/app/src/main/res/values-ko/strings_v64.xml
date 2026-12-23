@@ -236,4 +236,8 @@
     <string name="v64_eq_why_no_arrow">반응물과 생성물을 화살표로 나누세요: CH4 + 2O2 -> CO2 + 2H2O. 평형은 &lt;=> 로 써요.</string>
     <string name="v64_eq_why_unbalanced">질량 보존: 각 원소의 원자 수와 전체 전하가 양쪽에서 같아야 해요. 제안을 누르면 맞춘 계수가 들어가요.</string>
     <string name="v64_eq_why_cannot">한쪽의 원소가 다른 쪽에 없거나, 이 물질들로는 하나의 반응이 되지 않아요. 화학식과 양쪽을 확인하세요.</string>
+    <string name="v64_note_total_reflection">전반사: 입사각이 임계각보다 커서 빛이 두 번째 매질로 들어가지 않아요.</string>
+    <string name="v64_note_no_slide">μ ≥ tanθ: 마찰이 충분해서 물체가 미끄러지지 않아요.</string>
+    <string name="v64_pt_kind">원소 종류</string>
+    <string name="v64_pt_en">전기 음성도</string>
 </resources>

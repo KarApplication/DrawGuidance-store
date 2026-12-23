@@ -144,6 +144,9 @@ private fun molViewLabel(view: String): String = stringResource(
         MolView.CONDENSED -> R.string.v45_mol_condensed
         MolView.SKELETAL -> R.string.v45_mol_skeletal
         MolView.BALL -> R.string.v45_mol_3d
+        // v64 K12 periyodik tablo rengi
+        "kind" -> R.string.v64_pt_kind
+        "en" -> R.string.v64_pt_en
         else -> R.string.v45_mol_structural
     },
 )
@@ -164,6 +167,8 @@ fun ParamControls(viewModel: CanvasEditViewModel, selected: Stroke?, modifier: M
     var editing by remember { mutableStateOf(false) }
     val values = model.values(raw)
     val formulaText = model.editText(raw)
+    val steps = model.steps(values)
+    var stepsOpen by remember { mutableStateOf(false) }
     Column(modifier.testTag("param_controls"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             NeuChip(formulaText, false, { editing = true }, Modifier.widthIn(max = 320.dp).testTag("param_formula"), icon = Icons.Filled.Functions)
@@ -188,16 +193,17 @@ fun ParamControls(viewModel: CanvasEditViewModel, selected: Stroke?, modifier: M
                     }
                 }
             }
+            // v64 K10 canlandır, çözüm adımları, gezegen (satır sonunda, yana kayar)
+            ParamExtraChips(ctl, selected, model, values["g"], steps.isNotEmpty() && error == null, stepsOpen) { stepsOpen = !stepsOpen }
             // v51 not almada vektör (nokta/çizgi) düzenleme yok
             if (viewModel.canvas.collectAsState().value?.kind?.isNotes != true) NeuButton(
                 stringResource(R.string.v45_vector_edit), { ctl.clearError(); viewModel.selectShapeTool(ShapeTool.NODES) },
                 Modifier.testTag("param_vector_edit"), icon = Icons.Filled.ScatterPlot,
             )
         }
-        // v64 K10 canlandırma (hareket ya da parametre tarama), yer çekimi seçimi, çözüm adımları
+        // v64 K10 canlandırma denetimleri (yalnız oynarken) ve açıksa çözüm adımları
         ParamAnimBar(ctl, selected, model)
-        ParamPlanetRow(ctl, model, values["g"])
-        if (error == null) ParamStepsBox(model.steps(values))
+        if (stepsOpen && error == null && steps.isNotEmpty()) ParamStepsBox(steps)
         // v64 K9 hata kutusu (neden, nerede, öneri) ve uyarılar; kimyada "Neler destekleniyor?"
         val lastInput by ctl.lastInput.collectAsState()
         error?.let { e -> SciErrorBox(e, lastInput, model, onApply = { ctl.applyFormula(it) }) }

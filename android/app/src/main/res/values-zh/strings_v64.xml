@@ -236,4 +236,8 @@
     <string name="v64_eq_why_no_arrow">用箭头分开反应物和生成物：CH4 + 2O2 -> CO2 + 2H2O。可逆反应用 &lt;=>。</string>
     <string name="v64_eq_why_unbalanced">质量守恒：每种元素的原子数和总电荷在两边必须相等。点按建议即可填入配平系数。</string>
     <string name="v64_eq_why_cannot">一边的元素在另一边没有，或这些物质不能构成一个反应。请检查化学式和两边。</string>
+    <string name="v64_note_total_reflection">全反射：入射角大于临界角，光不进入第二种介质。</string>
+    <string name="v64_note_no_slide">μ ≥ tanθ：摩擦力足够，物块不下滑。</string>
+    <string name="v64_pt_kind">元素类型</string>
+    <string name="v64_pt_en">电负性</string>
 </resources>

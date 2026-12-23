@@ -48,7 +48,7 @@ fun ParamAnimBar(ctl: ParamShapeController, selected: Stroke?, model: ParamModel
     // seçim değişince ya da panel kapanınca canlandırma biter, şekil eski haline döner
     DisposableEffect(selected?.id) { onDispose { ctl.stopAnim() } }
     if (selected == null || !ctl.canAnimate(selected)) return
-    val a = anim?.takeIf { it.strokeId == selected.id }
+    val a = anim?.takeIf { it.strokeId == selected.id } ?: return
     val values = model.values(selected.shape?.params)
     val hasMotion = model.motionPeriod(values) != null
     Column(Modifier.fillMaxWidth().testTag("param_anim"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -56,10 +56,7 @@ fun ParamAnimBar(ctl: ParamShapeController, selected: Stroke?, model: ParamModel
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (a == null) {
-                NeuChip(stringResource(R.string.v64_anim_open), false, { ctl.startAnim() }, Modifier.testTag("param_anim_open"), icon = Icons.Filled.Animation)
-                return@Row
-            }
+            if (a == null) return@Row
             NeuChip(
                 stringResource(if (a.playing) R.string.v64_anim_pause else R.string.v64_anim_play), a.playing, { ctl.togglePlay() },
                 Modifier.testTag("param_anim_play"), icon = if (a.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
@@ -76,7 +73,7 @@ fun ParamAnimBar(ctl: ParamShapeController, selected: Stroke?, model: ParamModel
                 stringResource(R.string.v64_anim_sweep, d.symbol), a.sweep == d.key, { ctl.setSweep(d.key) }, Modifier.testTag("param_anim_sweep_${d.key}"),
             )
         }
-        if (a != null) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.v64_anim_time), style = MaterialTheme.typography.labelMedium)
             Slider(
                 value = ((a.t % a.period) / a.period).toFloat().coerceIn(0f, 1f), onValueChange = { ctl.seek(it) },
@@ -87,34 +84,30 @@ fun ParamAnimBar(ctl: ParamShapeController, selected: Stroke?, model: ParamModel
     }
 }
 
-/** v64 K10 (F2) yer çekimi seçimi (g değeri olan şekillerde): Dünya, Ay, Mars, Jüpiter; tek seçim. */
+/**
+ * v64 K10 ek düğmeler, değer satırının sonunda (panel yüksekliği artmasın): "Canlandır", "Çözüm adımları" ve
+ * g değeri olan şekillerde gezegen seçimi (tek seçim).
+ */
 @Composable
-fun ParamPlanetRow(ctl: ParamShapeController, model: ParamModel, g: Double) {
-    if (model.def("g") == null) return
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("param_planets"),
-        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text("${stringResource(R.string.v64_planet)}:", style = MaterialTheme.typography.labelMedium)
-        for ((key, value) in ParamModel.PLANETS) {
-            val name = when (key) {
-                "earth" -> R.string.v64_planet_earth; "moon" -> R.string.v64_planet_moon
-                "mars" -> R.string.v64_planet_mars; else -> R.string.v64_planet_jupiter
-            }
-            NeuChip("${stringResource(name)} ${ParamModel.num(value)}", kotlin.math.abs(g - value) < 1e-6, { ctl.setValue("g", value) }, Modifier.testTag("param_planet_$key"))
+fun ParamExtraChips(ctl: ParamShapeController, selected: Stroke?, model: ParamModel, g: Double, hasSteps: Boolean, stepsOpen: Boolean, onSteps: () -> Unit) {
+    val anim by ctl.anim.collectAsState()
+    if (selected != null && anim?.strokeId != selected.id && ctl.canAnimate(selected)) {
+        NeuChip(stringResource(R.string.v64_anim_open), false, { ctl.startAnim() }, Modifier.testTag("param_anim_open"), icon = Icons.Filled.Animation)
+    }
+    if (hasSteps) NeuChip(stringResource(R.string.v64_steps), stepsOpen, onSteps, Modifier.testTag("param_steps_toggle"), icon = Icons.Filled.Timeline)
+    if (model.def("g") != null) for ((key, value) in ParamModel.PLANETS) {
+        val name = when (key) {
+            "earth" -> R.string.v64_planet_earth; "moon" -> R.string.v64_planet_moon
+            "mars" -> R.string.v64_planet_mars; else -> R.string.v64_planet_jupiter
         }
+        NeuChip("${stringResource(name)} (g = ${ParamModel.num(value)})", kotlin.math.abs(g - value) < 1e-6, { ctl.setValue("g", value) }, Modifier.testTag("param_planet_$key"))
     }
 }
 
-/** v64 K10 (F2) "Çözüm adımları": formül → değerler yerine konmuş → sonuç. */
+/** v64 K10 (F2) çözüm adımlarının metni: formül → değerler yerine konmuş → sonuç. */
 @Composable
 fun ParamStepsBox(steps: List<String>) {
-    if (steps.isEmpty()) return
-    var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        NeuChip(stringResource(R.string.v64_steps), open, { open = !open }, Modifier.testTag("param_steps_toggle"), icon = Icons.Filled.Timeline)
-        if (open) Column(Modifier.padding(start = 8.dp, top = 2.dp).testTag("param_steps")) {
-            for (line in steps) Text(line, style = MaterialTheme.typography.bodyMedium)
-        }
+    Column(Modifier.fillMaxWidth().padding(start = 8.dp, top = 2.dp).testTag("param_steps"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        for (line in steps) Text(line, style = MaterialTheme.typography.bodyMedium)
     }
 }

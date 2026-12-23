@@ -32,6 +32,8 @@ internal object Physics {
                 FixedPulleyModel.shape, MovablePulleyModel.shape, LeverModel.shape, barMagnet,
                 circuit, symCell, symResistor, symRheostat, symLamp, symSwitch, symAmmeter, symVoltmeter, symCapacitor,
                 WaveModel.shape, longitudinalWave, ProjectileModel.shape, OhmModel.shape, thermometer, manometer,
+                // v64 K12 (F5)
+                SnellModel.shape, CircularMotionModel.shape, VectorAddModel.shape,
             ),
         )
     }

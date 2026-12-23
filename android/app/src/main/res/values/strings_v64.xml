@@ -236,4 +236,8 @@
     <string name="v64_eq_why_no_arrow">Girenleri ve ürünleri okla ayırın: CH4 + 2O2 -> CO2 + 2H2O. Denge tepkimesi için &lt;=> yazın.</string>
     <string name="v64_eq_why_unbalanced">Kütlenin korunumu: her elementin atom sayısı ve toplam yük iki tarafta eşit olmalı. Öneriye dokunursanız denk katsayılar yazılır.</string>
     <string name="v64_eq_why_cannot">Bir taraftaki element öbür tarafta yok ya da bu türlerle tek bir tepkime kurulamıyor. Formülleri ve iki tarafı denetleyin.</string>
+    <string name="v64_note_total_reflection">Tam yansıma: gelme açısı kritik açıdan büyük, ışık ikinci ortama geçmez.</string>
+    <string name="v64_note_no_slide">μ ≥ tanθ: sürtünme yeterli, blok kaymaz.</string>
+    <string name="v64_pt_kind">Element türü</string>
+    <string name="v64_pt_en">Elektronegatiflik</string>
 </resources>

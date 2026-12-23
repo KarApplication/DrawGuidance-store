@@ -81,6 +81,8 @@ enum V64Sci {
         case "STEREO_IGNORED": return L("v64_sci_note_stereo")
         case "LARGE": return L("v64_sci_note_large")
         case "APPROX_ELEMENT": return L("v64_sci_note_approx")
+        case "TOTAL_REFLECTION": return L("v64_note_total_reflection")
+        case "NO_SLIDE": return L("v64_note_no_slide")
         default: return nil
         }
     }
