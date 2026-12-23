@@ -80,6 +80,8 @@ struct ParamControlsBar: View {
                         }
                         .buttonStyle(.bordered)
                         .accessibilityIdentifier("param_formula")
+                        // v64 K13 kapalı formülün başka yapıları (izomerler)
+                        ParamVariantChips(params: params, model: model, raw: raw)
                         ForEach(model.defs, id: \.key) { d in defControl(d, values) }
                         // v64 K10 canlandır, çözüm adımları, gezegen (satır sonunda)
                         ParamExtraChips(params: params, stroke: stroke, model: model, g: values["g"],

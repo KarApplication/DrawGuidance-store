@@ -165,3 +165,34 @@ struct ParamHelpButton: View {
             }
     }
 }
+
+/// v64 K13 (fen planı Madde 7) kapalı formülün başka yapıları (Android `ParamVariantChips`): "Başka yapı (2/7)" sıradakine
+/// geçer; adı bilinen yapılar ayrı düğme. İzomerler arka planda hesaplanır.
+struct ParamVariantChips: View {
+    @ObservedObject var params: ParamShapeController
+    let model: ParamModel
+    let raw: [String: String]
+    @State private var found: ParamVariants?
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if let v = found {
+                Button { params.setText(v.key, v.items[(v.current + 1) % v.items.count].text) } label: {
+                    Label(L("v64_iso_next", v.current + 1, v.items.count), systemImage: "wand.and.stars")
+                }
+                .buttonStyle(.bordered).accessibilityIdentifier("param_variant_next")
+                ForEach(Array(v.items.enumerated()).filter { !$0.element.name.isEmpty }, id: \.offset) { i, item in
+                    Button(item.name) { params.setText(v.key, item.text) }
+                        .buttonStyle(.bordered)
+                        .tint(i == v.current ? Color.accentColor : Color.secondary)
+                        .accessibilityIdentifier("param_variant_\(i)")
+                }
+            }
+        }
+        .task(id: [model.id: model.id].merging(raw) { a, _ in a }) {
+            let m = model, r = raw
+            let v = await Task.detached(priority: .userInitiated) { m.variants(r) }.value
+            if !Task.isCancelled { found = v }
+        }
+    }
+}

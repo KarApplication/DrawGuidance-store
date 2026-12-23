@@ -240,4 +240,6 @@
     <string name="v64_note_no_slide">μ ≥ tanθ：摩擦力足够，物块不下滑。</string>
     <string name="v64_pt_kind">元素类型</string>
     <string name="v64_pt_en">电负性</string>
+    <!-- v64 K13 izomer seçimi -->
+    <string name="v64_iso_next">其他结构 (%1$d/%2$d)</string>
 </resources>

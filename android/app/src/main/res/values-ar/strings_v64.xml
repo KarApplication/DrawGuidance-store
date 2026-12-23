@@ -240,4 +240,6 @@
     <string name="v64_note_no_slide">μ ≥ tanθ: الاحتكاك كافٍ، لا ينزلق الجسم.</string>
     <string name="v64_pt_kind">نوع العنصر</string>
     <string name="v64_pt_en">الكهروسالبية</string>
+    <!-- v64 K13 izomer seçimi -->
+    <string name="v64_iso_next">بنية أخرى (%1$d/%2$d)</string>
 </resources>

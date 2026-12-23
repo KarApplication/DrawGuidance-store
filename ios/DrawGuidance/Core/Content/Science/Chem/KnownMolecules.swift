@@ -181,9 +181,9 @@ enum KnownMolecules {
     private static let names: [String: KnownMolecule] = {
         var m: [String: KnownMolecule] = [:]
         for k in all {
-            for n in [k.name, k.en] + k.aliases {
+            for n in [k.name, k.en] + k.aliases + MoleculeNames.all(k) {
                 // kapalı formül gibi görünen takma adlar ("h2o") ad tablosuna girmez
-                if n.contains(where: { $0.isNumber }) && n.count <= 4 { continue }
+                if n.count <= 4 && !n.contains("-") && n.contains(where: { $0.isAsciiDigit }) { continue }
                 let kk = key(n)
                 if m[kk] == nil { m[kk] = k }
             }
@@ -224,8 +224,15 @@ enum KnownMolecules {
         }
         let limit = max(2, k.count / 3)
         // Kotlin `sortedBy` gibi kararlı sıralama (eşitlikte listedeki sıra)
-        return all.enumerated().map { ($0.element.name, dist(k, Array(key($0.element.name))), $0.offset) }.filter { $0.1 <= limit }
-            .sorted { $0.1 != $1.1 ? $0.1 < $1.1 : $0.2 < $1.2 }.prefix(n).map(\.0)
+        // v64 K13 öneri etkin dilde yazılır; o dildeki, Türkçe ve İngilizce adların en yakını sayılır
+        func near(_ m: KnownMolecule) -> Int { [MoleculeNames.name(m), m.name, m.en].map { dist(k, Array(key($0))) }.min()! }
+        var found: [(name: String, d: Int, at: Int)] = []
+        for (at, m) in all.enumerated() {
+            let d = near(m)
+            if d <= limit { found.append((name: MoleculeNames.name(m), d: d, at: at)) }
+        }
+        found.sort { $0.d != $1.d ? $0.d < $1.d : $0.at < $1.at }
+        return found.prefix(n).map { $0.name }
     }
     static func byHill(_ hill: String) -> KnownMolecule? { hills[hill] }
     static func bySignature(_ m: Molecule) -> KnownMolecule? { signatures[m.signature()] }

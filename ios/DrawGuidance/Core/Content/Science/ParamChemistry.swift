@@ -12,6 +12,7 @@ enum MolView {
 }
 
 final class MoleculeModel: ParamModel {
+    static let STRUCTURE = "structure"
     private let defaultFormula: String
     private let defaultView: String
 
@@ -24,6 +25,8 @@ final class MoleculeModel: ParamModel {
     private lazy var _defs = [
         ParamDef("formula", "", "Formül", kind: .TEXT, defaultText: defaultFormula),
         ParamDef("view", "", "Görünüm", kind: .TEXT, defaultText: defaultView, choices: MolView.all),
+        // v64 K13 "Başka yapı": kapalı formülün seçilen yapısı (SMILES); boşsa formülden okunan yapı
+        ParamDef(Self.STRUCTURE, "", "Yapı", kind: .TEXT, advanced: true),
     ]
     override var defs: [ParamDef] { _defs }
 
@@ -33,10 +36,11 @@ final class MoleculeModel: ParamModel {
     private static let lock = NSLock()
 
     /// Formül → okuma sonucu (son okunanlar önbellekte).
-    func result(_ formula: String) -> ChemResult? {
-        if let hit = Self.lock.withLock({ Self.cache[formula] }) { return hit }
-        let r = Chem.tryRead(formula).0
-        Self.store(formula, r)
+    func result(_ formula: String, smiles: Bool = false) -> ChemResult? {
+        let key = smiles ? "=" + formula : formula
+        if let hit = Self.lock.withLock({ Self.cache[key] }) { return hit }
+        let r = smiles ? Chem.readSmiles(formula) : Chem.tryRead(formula).0
+        Self.store(key, r)
         return r
     }
 
@@ -47,6 +51,34 @@ final class MoleculeModel: ParamModel {
         }
     }
 
+    /// v64 K13 seçilen yapı (kapalı formülü tutuyorsa) ya da formülün okunan yapısı.
+    func result(_ v: ParamValues) -> ChemResult? {
+        guard let base = result(v.text("formula")) else { return nil }
+        let chosen = v.text(Self.STRUCTURE)
+        guard !chosen.isEmpty, let r = result(chosen, smiles: true), r.mol.hill() == base.mol.hill() else { return base }
+        var warn = base.warnings.filter { $0 != .EXAMPLE_ISOMER }
+        if r.known == nil { warn.append(.EXAMPLE_ISOMER) }
+        return ChemResult(mol: r.mol, input: base.input, known: r.known, example: r.known == nil, kind: base.kind, warnings: warn)
+    }
+
+    private static var isomers: [String: [Isomers.Entry]] = [:]
+
+    /// v64 K13 kapalı formülle çizilen molekülün izomerleri (Android ile aynı).
+    override func variants(_ raw: [String: String]?) -> ParamVariants? {
+        let v = values(raw)
+        guard let r = result(v), r.kind == .FORMULA, let base = result(v.text("formula")) else { return nil }
+        let hill = r.mol.hill()
+        let list: [Isomers.Entry]
+        if let hit = Self.lock.withLock({ Self.isomers[hill] }) { list = hit } else {
+            list = Isomers.of(base.mol)
+            Self.lock.withLock { if Self.isomers.count >= 16 { Self.isomers.removeAll() }; Self.isomers[hill] = list }
+        }
+        if list.count < 2 { return nil }
+        let own = r.mol.signature()
+        return ParamVariants(key: Self.STRUCTURE, items: list.map { (text: $0.smiles, name: $0.known.map { MoleculeNames.name($0) } ?? "") },
+                             current: list.firstIndex { $0.mol.signature() == own } ?? 0)
+    }
+
     override func apply(_ raw: [String: String]?, _ text: String) -> ParamApply {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let (res, err) = Chem.tryRead(t)
@@ -54,17 +86,18 @@ final class MoleculeModel: ParamModel {
         Self.store(t, res)
         var out = raw ?? [:]
         out["formula"] = t
+        out[Self.STRUCTURE] = nil
         return .ok(out)
     }
 
-    override func notes(_ v: ParamValues) -> [String] { result(v.text("formula"))?.warnings.map(\.rawValue) ?? [] }
+    override func notes(_ v: ParamValues) -> [String] { result(v)?.warnings.map(\.rawValue) ?? [] }
 
     override func label(_ v: ParamValues) -> [String] {
         let f = v.text("formula")
-        guard let r = result(f) else { return [Chem.pretty(f)] }
+        guard let r = result(v) else { return [Chem.pretty(f)] }
         let hill = Chem.pretty(r.mol.hill())
         let first = r.kind == .NAME ? hill : Chem.pretty(f)
-        let name = r.example ? "örnek yapı" : (r.known?.name ?? "")
+        let name = r.example ? MoleculeNames.sample() : (r.known.map { MoleculeNames.name($0) } ?? "")
         let second = [name.isEmpty ? nil : name, hill != first ? hill : nil, "M = \(num(r.mol.mass(), 2)) g/mol"].compactMap { $0 }.joined(separator: " · ")
         return [first, second]
     }
@@ -73,7 +106,7 @@ final class MoleculeModel: ParamModel {
     private var top: Float { labelSize * 2.6 + 0.02 }
 
     override func draw(_ b: VectorBuilder, _ lb: Lb, _ v: ParamValues) {
-        guard let r = result(v.text("formula")) ?? result(defaultFormula) else { return }
+        guard let r = result(v) ?? result(defaultFormula) else { return }
         let view = MolView.all.contains(v.text("view")) ? v.text("view") : defaultView
         switch view {
         case MolView.BALL: drawBall(b, lb, r.mol)

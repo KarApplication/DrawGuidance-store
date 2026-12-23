@@ -1,5 +1,12 @@
 import Foundation
 
+/// v64 K13 `ParamModel.variants` sonucu: yazılacak metin ve ad (adsızsa boş), `current` şimdiki.
+struct ParamVariants {
+    let key: String
+    let items: [(text: String, name: String)]
+    let current: Int
+}
+
 /*
  * v45 parametreli (formülle ve tutamakla düzenlenen) fen ve geometri şekilleri (Android `ParamShapes.kt`).
  * Değerler şekil elemanında saklanır (ShapeSpec.params: anahtar → metin). Model her değer kümesinden çizimi, köşedeki
@@ -118,6 +125,9 @@ class ParamModel: ParamShapeModel {
     func curve(_ v: ParamValues) -> ((Double) -> Double)? { nil }
     func fit(_ f: @escaping (Double) -> Double, _ v: ParamValues) -> [String: Double]? { nil }
     func label(_ v: ParamValues) -> [String] { [] }
+    /// v64 K13 aynı değerlerle çizilebilen başka biçimler (ör. izomerler); yoksa nil. Hesabı uzun sürebilir (arka planda çağrılır).
+    func variants(_ raw: [String: String]?) -> ParamVariants? { nil }
+
     /// v64 K9 çizimi engellemeyen uyarı kodları (Android `notes`).
     func notes(_ v: ParamValues) -> [String] { [] }
 

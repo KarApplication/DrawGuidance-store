@@ -92,7 +92,10 @@ enum FxMisc {
 
     static func canny(_ src: FxImage, _ low: Float, _ high: Float) -> FxImage {
         let w = src.w, h = src.h, (gx, gy) = Fx.sobel(Fx.gauss(src, 1.4))
-        let mag = (0..<(w * h)).map { (gx[$0] * gx[$0] + gy[$0] * gy[$0]).squareRoot() / 4 }
+        let mag: [Float] = (0..<(w * h)).map { (i: Int) -> Float in
+            let e: Float = gx[i] * gx[i] + gy[i] * gy[i]
+            return e.squareRoot() / 4
+        }
         var nms = [Float](repeating: 0, count: w * h)
         if w > 2 && h > 2 {
             for y in 1..<(h - 1) { for x in 1..<(w - 1) {
@@ -170,8 +173,9 @@ enum FxMisc {
 
     private static func bgMask(_ src: FxImage, _ tolerance: Float) -> [Float] {
         let bc = borderColor(src), tol = max(1, tolerance * 4.41)
-        let raw = FxImage(src.w, src.h, src.px.map { c in
-            let d = Float((Fx.r(c) - Fx.r(bc)) * (Fx.r(c) - Fx.r(bc)) + (Fx.g(c) - Fx.g(bc)) * (Fx.g(c) - Fx.g(bc)) + (Fx.b(c) - Fx.b(bc)) * (Fx.b(c) - Fx.b(bc))).squareRoot()
+        let raw = FxImage(src.w, src.h, src.px.map { (c: UInt32) -> UInt32 in
+            let dr = Fx.r(c) - Fx.r(bc), dg = Fx.g(c) - Fx.g(bc), db = Fx.b(c) - Fx.b(bc)
+            let d = Float(dr * dr + dg * dg + db * db).squareRoot()
             return Fx.gray(255, d < tol ? 255 : 0)
         })
         return Fx.gauss(raw, 2).px.map { Float(Fx.r($0)) / 255 }

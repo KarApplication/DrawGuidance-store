@@ -24,8 +24,8 @@ final class PeriodicTableModel: ParamModel {
             guard let r = t.range(of: pattern, options: .regularExpression) else { return nil }
             return Int(String(t[r]).filter { $0.isNumber })
         }
-        if let g = num("^(g|grup|group|gr)\\\\s*:?\\\\s*[0-9]{1,2}$"), (1...18).contains(g) { return .group(g) }
-        if let p = num("^(p|periyot|period)\\\\s*:?\\\\s*[0-9]$"), (1...7).contains(p) { return .period(p) }
+        if let g = num("^(g|grup|group|gr)\\s*:?\\s*[0-9]{1,2}$"), (1...18).contains(g) { return .group(g) }
+        if let p = num("^(p|periyot|period)\\s*:?\\s*[0-9]$"), (1...7).contains(p) { return .period(p) }
         if t.range(of: "^[spdf]( *-? *(blok|block))?$", options: .regularExpression) != nil { return .block(t.first!) }
         return PeriodicTable.find(text).map { .one($0) }
     }

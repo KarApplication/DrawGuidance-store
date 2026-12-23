@@ -5,8 +5,10 @@ import com.karapp.drawguidance.content.library.science.chem.Chem
 import com.karapp.drawguidance.content.library.science.chem.ChemResult
 import com.karapp.drawguidance.content.library.science.chem.Elements
 import com.karapp.drawguidance.content.library.science.chem.Embed3D
+import com.karapp.drawguidance.content.library.science.chem.Isomers
 import com.karapp.drawguidance.content.library.science.chem.Layout2D
 import com.karapp.drawguidance.content.library.science.chem.Molecule
+import com.karapp.drawguidance.content.library.science.chem.MoleculeNames
 import com.karapp.drawguidance.content.vector.P
 import com.karapp.drawguidance.content.vector.VectorBuilder
 import kotlin.math.abs
@@ -45,6 +47,8 @@ internal class MoleculeModel(
     override val defs = listOf(
         ParamDef("formula", "", "Formül", ParamKind.TEXT, defaultText = defaultFormula),
         ParamDef("view", "", "Görünüm", ParamKind.TEXT, defaultText = defaultView, choices = MolView.all),
+        // v64 K13 "Başka yapı": kapalı formülün seçilen yapısı (SMILES); boşsa formülden okunan yapı
+        ParamDef(STRUCTURE, "", "Yapı", ParamKind.TEXT, advanced = true),
     )
 
     override fun editText(raw: Map<String, String>?): String = values(raw).text("formula")
@@ -52,24 +56,44 @@ internal class MoleculeModel(
     /** Formül → okuma sonucu (son okunanlar önbellekte). */
     fun result(formula: String): ChemResult? = cache.getOrPut(formula) { Chem.tryRead(formula).first }
 
+    /** v64 K13 seçilen yapı (kapalı formülü tutuyorsa) ya da formülün okunan yapısı. */
+    fun result(v: ParamValues): ChemResult? {
+        val base = result(v.text("formula")) ?: return null
+        val chosen = v.text(STRUCTURE).ifEmpty { return base }
+        val r = cache.getOrPut("=$chosen") { Chem.readSmiles(chosen) }?.takeIf { it.mol.hill() == base.mol.hill() } ?: return base
+        val warn = base.warnings - ChemResult.Warning.EXAMPLE_ISOMER + listOfNotNull(ChemResult.Warning.EXAMPLE_ISOMER.takeIf { r.known == null })
+        return ChemResult(r.mol, base.input, r.known, r.known == null, base.kind, warn)
+    }
+
+    /** v64 K13 kapalı formülle (ya da örnek yapıyla) çizilen molekülün izomerleri; ad, SMILES ve yarı açık formül tek yapıdır. */
+    override fun variants(raw: Map<String, String>?): ParamVariants? {
+        val v = values(raw)
+        val r = result(v) ?: return null
+        if (r.kind != ChemResult.Kind.FORMULA) return null
+        val list = isomers.getOrPut(r.mol.hill()) { Isomers.of(result(v.text("formula"))!!.mol) }
+        if (list.size < 2) return null
+        val own = r.mol.signature()
+        return ParamVariants(STRUCTURE, list.map { it.smiles to (it.known?.let { k -> MoleculeNames.name(k) } ?: "") }, list.indexOfFirst { it.mol.signature() == own }.coerceAtLeast(0))
+    }
+
     override fun apply(raw: Map<String, String>?, text: String): ParamApply {
         val t = text.trim()
         val (res, err) = Chem.tryRead(t)
         if (res == null) return ParamApply.Failed(ParamError(ParamError.Code.CHEMISTRY, err?.toString() ?: "", chem = err))
         cache[t] = res
-        return ParamApply.Ok(raw.orEmpty() + ("formula" to t))
+        return ParamApply.Ok(raw.orEmpty() - STRUCTURE + ("formula" to t))
     }
 
-    override fun notes(v: ParamValues): List<String> = result(v.text("formula"))?.warnings?.map { it.name }.orEmpty()
+    override fun notes(v: ParamValues): List<String> = result(v)?.warnings?.map { it.name }.orEmpty()
 
     override fun label(v: ParamValues): List<String> {
         val f = v.text("formula")
-        val r = result(f) ?: return listOf(Chem.pretty(f))
+        val r = result(v) ?: return listOf(Chem.pretty(f))
         val hill = Chem.pretty(r.mol.hill())
         val first = Chem.pretty(f).let { if (r.kind == ChemResult.Kind.NAME) hill else it }
         val name = when {
-            r.example -> "örnek yapı"
-            r.known != null -> r.known.name
+            r.example -> MoleculeNames.sample()
+            r.known != null -> MoleculeNames.name(r.known)
             else -> ""
         }
         val second = listOfNotNull(name.ifEmpty { null }, if (hill != first) hill else null, "M = ${num(r.mol.mass(), 2)} g/mol").joinToString(" · ")
@@ -81,7 +105,7 @@ internal class MoleculeModel(
     private val top: Float get() = labelSize * 2.6f + 0.02f
 
     override fun draw(b: VectorBuilder, lb: Lb, v: ParamValues) {
-        val r = result(v.text("formula")) ?: result(defaultFormula) ?: return
+        val r = result(v) ?: result(defaultFormula) ?: return
         when (v.text("view").takeIf { it in MolView.all } ?: defaultView) {
             MolView.BALL -> drawBall(b, lb, r.mol)
             MolView.CONDENSED -> draw2D(b, lb, r.mol, MolView.CONDENSED)
@@ -230,7 +254,12 @@ internal class MoleculeModel(
         }
     }
 
-    private companion object {
+    companion object {
+        /** v64 K13 seçilen yapının (SMILES) kayıt anahtarı. */
+        const val STRUCTURE = "structure"
+        private val isomers: MutableMap<String, List<Isomers.Entry>> = java.util.Collections.synchronizedMap(object : LinkedHashMap<String, List<Isomers.Entry>>(16, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<Isomers.Entry>>?) = size > 16
+        })
         private val cache: MutableMap<String, ChemResult?> = java.util.Collections.synchronizedMap(object : LinkedHashMap<String, ChemResult?>(64, 0.75f, true) {
             override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, ChemResult?>?) = size > 64
         })

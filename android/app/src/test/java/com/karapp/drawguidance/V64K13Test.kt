@@ -1,0 +1,76 @@
+package com.karapp.drawguidance
+
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.karapp.drawguidance.data.model.BrushType
+import com.karapp.drawguidance.data.model.CanvasKind
+import com.karapp.drawguidance.data.model.Stroke
+import com.karapp.drawguidance.data.repository.CanvasRepository
+import com.karapp.drawguidance.ui.screens.canvasedit.EditMode
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.koin.core.context.GlobalContext
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import kotlin.math.abs
+
+/** v64 K13 (fen planı Madde 7): "Başka yapı" izomerler arasında gezer, adlı yapı doğrudan seçilir, yeni formül seçimi siler. */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+class V64K13UiTest : V33EditorBase() {
+    private fun has(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    private fun click(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
+    private fun shape(): Stroke = canvas().strokes.single { it.brushType == BrushType.SHAPE }
+    private fun chosen() = shape().shape!!.params?.get("structure")
+
+    @Test
+    fun otherStructureCyclesAndNamedChipSelects() {
+        val s = com.karapp.drawguidance.ui.drawing.ShapeFactory.build(
+            com.karapp.drawguidance.content.library.ShapeLibrary.PREFIX + "sci.chem.molecule", Offset(100f, 100f), Offset(1100f, 800f),
+            com.karapp.drawguidance.data.model.ShapeStyle(strokeColorHex = "#263238", strokeWidth = 3f), id = "p", order = 0,
+        )!!
+        waitForText("Henüz bir tuvaliniz yok", substring = true)
+        runBlocking {
+            val repo = GlobalContext.get().get<CanvasRepository>()
+            val c = repo.createCanvas("Molekül", 1200, 900, "#FFFFFF", false, kind = CanvasKind.NOTES)
+            repo.saveStrokes(c.localId, listOf(listOf(s)))
+        }
+        waitForText("Molekül")
+        compose.onNodeWithText("Molekül").performClick()
+        waitFor { compose.onAllNodesWithTag("drawing_canvas").fetchSemanticsNodes().isNotEmpty() }
+        mode("Düzenle")
+        val size = canvasSize()
+        val m = 2 * 24f * compose.density.density
+        val scale = minOf((size.x - m) / 1200f, (size.y - m) / 900f)
+        val p = shape().points.minByOrNull { abs(it.x - 600f) + abs(it.y - 450f) }!!
+        tap(Offset((size.x - 1200f * scale) / 2f + p.x * scale, (size.y - 900f * scale) / 2f + p.y * scale))
+        waitFor { vm().mode.value == EditMode.SHAPE_EDIT && has("param_controls") }
+        // varsayılan yarı açık formül (C2H5OH) tek yapıdır: düğme yok
+        assertFalse(has("param_variant_next"))
+        compose.runOnIdle { vm().paramShapes.applyFormula("C4H10O") }
+        waitFor { has("param_variant_next") }
+        compose.onNodeWithText("Başka yapı (1/7)", useUnmergedTree = true).assertExists()
+        click("param_variant_1") // dietil eter
+        waitFor { chosen() == "CCOCC" }
+        waitFor { compose.onAllNodesWithTag("param_variant_next", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        waitForText("Başka yapı (2/7)")
+        click("param_variant_next")
+        waitFor { chosen() == "CC(C)CO" }
+        assertEquals("C4H10O", shape().shape!!.params!!["formula"])
+        compose.runOnIdle { vm().paramShapes.applyFormula("C2H6O") }
+        waitFor { chosen() == null }
+        waitForText("Başka yapı (1/2)")
+        assertNull(chosen())
+    }
+}

@@ -172,6 +172,8 @@ fun ParamControls(viewModel: CanvasEditViewModel, selected: Stroke?, modifier: M
     Column(modifier.testTag("param_controls"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             NeuChip(formulaText, false, { editing = true }, Modifier.widthIn(max = 320.dp).testTag("param_formula"), icon = Icons.Filled.Functions)
+            // v64 K13 kapalı formülün başka yapıları (izomerler)
+            ParamVariantChips(ctl, selected, model)
             for (d in model.defs) {
                 when {
                     d.kind == ParamKind.TEXT && d.choices.isNotEmpty() -> {

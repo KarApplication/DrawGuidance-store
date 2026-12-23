@@ -104,12 +104,17 @@ object Chem {
         throw ChemException(pickError(raw, s, errors))
     }
 
+    /** v64 K13 yalnız SMILES olarak okur ("CO" karbon monoksit değil metanoldür); okunamazsa null. */
+    fun readSmiles(text: String): ChemResult? = try { finish(Smiles.parse(text), text, ChemResult.Kind.SMILES, false) } catch (e: ChemException) { null }
+
     /** Okumayı dener: sonuç ya da hata. */
     fun tryRead(text: String): Pair<ChemResult?, ChemError?> = try { read(text) to null } catch (e: ChemException) { null to e.error }
 
     /** v64 K9 ad gibi görünen metin (harf, boşluk, tire; en az 4 harf; büyük harfle başlayan formül değil). */
     private fun looksLikeName(raw: String): Boolean {
         val t = raw.trim()
+        // v64 K13 Latin/Kiril dışı yazı (Arapça, Hintçe, Çince, Japonca, Korece) formül olamaz: ad
+        if (t.any { it >= '\u0600' && it.isLetter() && it.uppercaseChar() == it.lowercaseChar() }) return true
         if (t.length < 4 || t.any { !(it.isLetter() || it == ' ' || it == '-' || it.isDigit() || it == ',') }) return false
         val letters = t.filter { it.isLetter() }
         if (letters.length < 4) return false

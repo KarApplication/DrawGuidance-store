@@ -98,6 +98,9 @@ sealed class ParamApply {
     data class Failed(val error: ParamError) : ParamApply()
 }
 
+/** v64 K13 [ParamModel.variants] sonucu: [items] (kayda yazılacak metin, gösterilecek ad; adsızsa boş), [current] şimdiki. */
+class ParamVariants(val key: String, val items: List<Pair<String, String>>, val current: Int)
+
 /** Bir şeklin değerleri (eksikler varsayılan). */
 class ParamValues(val model: ParamModel, val raw: Map<String, String>) {
     private val cache = HashMap<String, Double>()
@@ -165,6 +168,12 @@ abstract class ParamModel(
 
     /** v64 K9 çizimi engellemeyen uyarı kodları (ör. kimyada örnek izomer); arayüz sarı satır olarak gösterir. */
     open fun notes(v: ParamValues): List<String> = emptyList()
+
+    /**
+     * v64 K13 aynı değerlerle çizilebilen başka biçimler (ör. aynı formülün izomerleri); yoksa null. Hesabı uzun
+     * sürebilir: arayüz arka planda çağırır. Seçilen biçim [withText] ile [ParamVariants.key]'e yazılır.
+     */
+    open fun variants(raw: Map<String, String>?): ParamVariants? = null
 
     /**
      * v64 K10 (F2) çözüm adımları: formül → değerler yerine konmuş hali → sonuç (ör. "T = 2π·√(L/g)",

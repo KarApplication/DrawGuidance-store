@@ -91,12 +91,17 @@ enum Chem {
         throw pickError(raw, s, errors)
     }
 
+    /// v64 K13 yalnız SMILES olarak okur ("CO" karbon monoksit değil metanoldür); okunamazsa nil.
+    static func readSmiles(_ text: String) -> ChemResult? { try? finish(Smiles.parse(text), text, .SMILES, false) }
+
     static func tryRead(_ text: String) -> (ChemResult?, ChemError?) {
         do { return (try read(text), nil) } catch let e as ChemError { return (nil, e) } catch { return (nil, ChemError(code: .SYNTAX)) }
     }
 
     private static func looksLikeName(_ raw: String) -> Bool {
         let t = raw.trimmingCharacters(in: .whitespaces)
+        // v64 K13 Latin/Kiril dışı yazı (Arapça, Hintçe, Çince, Japonca, Korece) formül olamaz: ad
+        if t.unicodeScalars.contains(where: { $0.value >= 0x600 && $0.properties.isAlphabetic && !$0.properties.isUppercase && !$0.properties.isLowercase }) { return true }
         if t.count < 4 || t.contains(where: { !($0.isLetter || $0 == " " || $0 == "-" || $0.isAsciiDigit || $0 == ",") }) { return false }
         let letters = t.filter(\.isLetter)
         if letters.count < 4 { return false }

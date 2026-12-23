@@ -25,6 +25,7 @@ object I18n {
     /** Etkin dil için tablo yüklenir (Türkçede tablo yok: metinler zaten Türkçe). */
     fun setLanguage(code: String) {
         val c = AppLanguage.of(code).code
+        com.karapp.drawguidance.content.library.science.chem.MoleculeNames.language = c // v64 K13 molekül adları
         if (c == language && (c == DEFAULT || table.isNotEmpty())) return
         // v56 K10: dilin tablosunda olmayan metin Türkçe kalmasın diye İngilizce tablo alta serilir
         table = when (c) {

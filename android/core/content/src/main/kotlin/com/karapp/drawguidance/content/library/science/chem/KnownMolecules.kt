@@ -180,9 +180,9 @@ object KnownMolecules {
 
     private val names: Map<String, KnownMolecule> by lazy {
         val m = HashMap<String, KnownMolecule>()
-        for (k in all) for (n in listOf(k.name, k.en) + k.aliases) {
+        for (k in all) for (n in listOf(k.name, k.en) + k.aliases + MoleculeNames.all(k)) {
             // kapalı formül gibi görünen takma adlar ("h2o") ad tablosuna girmez: formül yolu büyük/küçük harfe duyarlı
-            if (n.any { it.isDigit() } && n.length <= 4) continue
+            if (n.length <= 4 && '-' !in n && n.any { it.isDigit() }) continue
             m.putIfAbsent(key(n), k)
         }
         m
@@ -209,7 +209,8 @@ object KnownMolecules {
             }
             return d[b.length]
         }
-        return all.map { it.name to dist(k, key(it.name)) }
+        // v64 K13 öneri etkin dilde yazılır; o dildeki, Türkçe ve İngilizce adların en yakını sayılır
+        return all.map { m -> MoleculeNames.name(m).let { shown -> shown to listOf(shown, m.name, m.en).minOf { dist(k, key(it)) } } }
             .filter { it.second <= maxOf(2, k.length / 3) }
             .sortedBy { it.second }.take(n).map { it.first }
     }

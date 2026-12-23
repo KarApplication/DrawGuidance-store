@@ -226,3 +226,24 @@ fun ParamHelpButton(d: ParamDef) {
         modifier = Modifier.testTag("param_help_${d.key}"))
     if (open) ParamHelpDialog(d) { open = false }
 }
+
+/**
+ * v64 K13 (fen planı Madde 7) kapalı formülün başka yapıları: "Başka yapı (2/7)" sıradakine geçer; adı bilinen yapılar
+ * ayrı düğme. İzomerler arka planda hesaplanır, hazır olunca görünür.
+ */
+@Composable
+fun ParamVariantChips(ctl: com.karapp.drawguidance.ui.screens.canvasedit.state.ParamShapeController, selected: com.karapp.drawguidance.data.model.Stroke?, model: ParamModel) {
+    val raw = selected?.shape?.params.orEmpty()
+    val state by androidx.compose.runtime.produceState<com.karapp.drawguidance.content.library.science.ParamVariants?>(null, model, raw) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { model.variants(raw) }
+    }
+    val v = state ?: return
+    NeuChip(
+        stringResource(R.string.v64_iso_next, v.current + 1, v.items.size), false,
+        { ctl.setText(v.key, v.items[(v.current + 1) % v.items.size].first) },
+        Modifier.testTag("param_variant_next"), icon = Icons.Filled.AutoFixHigh,
+    )
+    v.items.forEachIndexed { i, (text, name) ->
+        if (name.isNotEmpty()) NeuChip(name, i == v.current, { ctl.setText(v.key, text) }, Modifier.testTag("param_variant_$i"))
+    }
+}

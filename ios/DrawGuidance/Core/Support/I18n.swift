@@ -24,6 +24,7 @@ enum I18n {
 
     static func setLanguage(_ code: String) {
         let c = code.lowercased()
+        MoleculeNames.language = c // v64 K13 molekül adları
         // v56 K10: dilin tablosunda olmayan metin Türkçe kalmasın diye İngilizce tablo alta serilir
         let t: [String: String] = c == DEFAULT ? [:] : (c == "en" ? load(c) : load("en").merging(load(c)) { _, new in new })
         lock.lock(); _language = c; table = t; lock.unlock()

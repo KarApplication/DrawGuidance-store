@@ -240,4 +240,6 @@
     <string name="v64_note_no_slide">μ ≥ tanθ: трения достаточно, брусок не скользит.</string>
     <string name="v64_pt_kind">Тип элемента</string>
     <string name="v64_pt_en">Электроотрицательность</string>
+    <!-- v64 K13 izomer seçimi -->
+    <string name="v64_iso_next">Другая структура (%1$d/%2$d)</string>
 </resources>
