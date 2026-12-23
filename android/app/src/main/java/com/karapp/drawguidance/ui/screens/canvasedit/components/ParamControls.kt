@@ -144,6 +144,16 @@ private fun molViewLabel(view: String): String = stringResource(
         MolView.CONDENSED -> R.string.v45_mol_condensed
         MolView.SKELETAL -> R.string.v45_mol_skeletal
         MolView.BALL -> R.string.v45_mol_3d
+        // v64 K13
+        MolView.LEWIS -> R.string.v64_mol_lewis
+        MolView.WEDGE -> R.string.v64_mol_wedge
+        MolView.CPK -> R.string.v64_mol_cpk
+        MolView.WIRE -> R.string.v64_mol_wire
+        MolView.NUMBERS -> R.string.v64_mol_numbers
+        MolView.GROUPS -> R.string.v64_mol_groups
+        MolView.GEOMETRY -> R.string.v64_mol_geometry
+        MolView.POLARITY -> R.string.v64_mol_polarity
+        MolView.COMPOSITION -> R.string.v64_mol_composition
         // v64 K12 periyodik tablo rengi
         "kind" -> R.string.v64_pt_kind
         "en" -> R.string.v64_pt_en
@@ -178,7 +188,8 @@ fun ParamControls(viewModel: CanvasEditViewModel, selected: Stroke?, modifier: M
                 when {
                     d.kind == ParamKind.TEXT && d.choices.isNotEmpty() -> {
                         val cur = values.text(d.key)
-                        for (c in d.choices) NeuChip(molViewLabel(c), cur == c, { ctl.setText(d.key, c) }, Modifier.testTag("param_choice_$c"))
+                        // v64 K13 tek seçenekli metin aç/kapa düğmesidir (bilgi katmanları)
+                        for (c in d.choices) NeuChip(molViewLabel(c), cur == c, { ctl.setText(d.key, if (d.choices.size == 1 && cur == c) "" else c) }, Modifier.testTag("param_choice_$c"))
                     }
                     d.kind == ParamKind.TEXT || d.advanced -> Unit
                     else -> {

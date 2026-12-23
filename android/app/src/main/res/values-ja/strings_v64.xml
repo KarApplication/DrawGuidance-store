@@ -242,4 +242,14 @@
     <string name="v64_pt_en">電気陰性度</string>
     <!-- v64 K13 izomer seçimi -->
     <string name="v64_iso_next">別の構造 (%1$d/%2$d)</string>
+    <!-- v64 K13 molekül görünümleri ve bilgi katmanları -->
+    <string name="v64_mol_lewis">ルイス構造</string>
+    <string name="v64_mol_wedge">くさび形表示</string>
+    <string name="v64_mol_cpk">空間充填</string>
+    <string name="v64_mol_wire">ワイヤーフレーム</string>
+    <string name="v64_mol_numbers">原子の番号</string>
+    <string name="v64_mol_groups">官能基</string>
+    <string name="v64_mol_geometry">形と結合角</string>
+    <string name="v64_mol_polarity">極性 (δ)</string>
+    <string name="v64_mol_composition">質量百分率</string>
 </resources>

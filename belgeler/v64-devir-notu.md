@@ -234,6 +234,15 @@ menü), `@Ignore` edildi.
 - **iOS düzeltmeleri** (Linux'ta Swift ile derlenirken bulundu): periyodik tabloda "grup 2"/"periyot 3" düzenli ifadesi fazla kaçışlıydı, hiç eşleşmiyordu; `FxMisc.swift`'te derleyicinin çözemediği iki ifade sadeleştirildi.
 - Testler: `V64K13IsomerTest` (9), `V64K13UiTest` (1); iOS `V64K13Tests` (4). Android ve iOS izomer listeleri 6 formülde birebir aynı.
 
+### K13b (tamam, 23 Aralık 2026): kimya Madde 3'ün ilk adımı (görünümler ve bilgi katmanları)
+
+- **Görünümler** (`MolView.LEWIS`, `WEDGE`, `CPK`, `WIRE`): Lewis (yalın çiftler, bağlardan ve birbirinden en uzak yönlere: `FreeSides.pick`), kama-kesikli (`flattest`: atomların üst üste binmediği, bağların çoğunun düzlemde kaldığı bakış; derinlik oranı 0,35 üstü kama/kesik), dolu küre (`cut`: van der Waals küreleri kesişme eğrisiyle), tel kafes (yarı yarıya element rengi).
+- **Bilgi katmanları** (`MolView.layers`; hepsi ayrı aç/kapa, her görünümde): atom numaraları (yazım sırası; IUPAC değil), fonksiyonel gruplar (15 tür, renkli vurgu ve açıklama), VSEPR geometrisi ve bağ açısı, polarite (δ⁺/δ⁻, ΔEN ≥ 0,5), kütlece yüzde. Hesap ve 9 dilde adlar `chem/MoleculeInfo` (iOS aynı tablo). Alt açıklama en çok 5 satır.
+- Genel kural: `ParamDef.choices` tek seçenekliyse arayüzde aç/kapa düğmesidir (Android `ParamControls`, iOS `ShapeEditControls`).
+- iOS çizimi `Core/Content/Science/MoleculeViews.swift`.
+- Testler: `V64K13ViewsTest` (önizleme ve döküm `-PpreviewDir` ile), `V64K13UiTest`; iOS `V64K13ViewsTests` (5). 139 molekül × 8 görünüm × 2 durumun dökümü iki platformda karşılaştırıldı: 2.224 çizimin 31'i farklı; incelenenler düzlemsel moleküllerde eşit derinlikteki atomların çizim sırası.
+- Kalan (K13c): Fischer, Haworth, Newman izdüşümleri; R/S ve E/Z (stereo işaretleri hâlâ okunup çizilmiyor).
+
 ### iOS çekirdeğini bulutta derleme (yeni)
 
 Swift 6.0.3 bu ortama kurulabiliyor: `https://download.swift.org/swift-6.0.3-release/ubuntu2404/swift-6.0.3-RELEASE/swift-6.0.3-RELEASE-ubuntu24.04.tar.gz`. UIKit/SwiftUI istemeyen dosyalar (`Core/Content/{Science,Math,Fx,Formula,Graph}`, `Vector*.swift`, `Core/Support/{KotlinCompat,KotlinRandom,JavaRandom,I18n}.swift`, `AndroidStrings` için küçük bir yer tutucu) bir SwiftPM paketine kopyalanıp `swift test` ile fen testleri çalıştırılır. SwiftUI ekranları için GitHub Actions gerekir.
@@ -259,6 +268,6 @@ Android testleri 8 GB ortamda: `--max-workers=1`, `-Pkotlin.compiler.execution.s
 
 Ahmet'in seçimi (23 Aralık 18:00): önce fen planına devam, derlemeler sonra.
 
-1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Sıra: Madde 3 (Lewis yapısı, kama-kesikli, CPK, tel kafes, Fischer/Haworth/Newman, bilgi katmanları) → Madde 6 kalanı (net iyonik, formül + molekül görünümü) → fizik F4 (düz ayna, prizma, mıknatıs, basit devre, termometre, manometre parametreli) → F3 → F5 kalanı (devre kurucu, hareket grafikleri, çarpışma, yüzme, basınç, ısı grafiği, elektrik alan) → F2 kalanı (birim, etiket modu) → F7 GIF/MP4 → kimya Madde 4 (gerçek 3B), Madde 8 → F8–F9 → biyoloji B1–B8. Her madde Android + iOS, 9 dil, testler.
+1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Sıra: Madde 3 kalanı (Fischer/Haworth/Newman, R/S, E/Z) → Madde 6 kalanı (net iyonik, formül + molekül görünümü) → fizik F4 (düz ayna, prizma, mıknatıs, basit devre, termometre, manometre parametreli) → F3 → F5 kalanı (devre kurucu, hareket grafikleri, çarpışma, yüzme, basınç, ısı grafiği, elektrik alan) → F2 kalanı (birim, etiket modu) → F7 GIF/MP4 → kimya Madde 4 (gerçek 3B), Madde 8 → F8–F9 → biyoloji B1–B8. Her madde Android + iOS, 9 dil, testler.
 2. Yeni kütüphane şekli eklenince iOS içerik dosyaları: `cd ios/tools/content-export && ../../../android/gradlew -p . -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs=-Xmx4500m run --args=<çıkış>` (in-process olmadan Kotlin süreci bellek yetmeyip yeniden başlıyor, saatlerce sürüyor; böyle ~2 dk); `catalog-vectors.bin`, `catalog-nets.bin`, `catalog-categories.json` → `ios/DrawGuidance/Resources/Content/`. `ios/tools/content-export/.gradle` izlenen dosyalar: commit'e katma.
 3. K14 kalanı, açılış optimizasyonu dahil (plandaki K14 satırı: ölçüm, Baseline Profile, ertelenen işler, istendiğinde yükleme, R8 (yalnız hiçbir özelliği bozmuyorsa; imzalı sürümde denenir, sorun çıkaran ayar geri alınır); Android ve iOS; fen işlerinden sonra, derlemelerden önce); sonra derlemeler (Android ve iOS) (imzalı test APK, Device Farm IPA; iOS derlemesi GitHub Actions ödemesi düzelince); K21 (araç grubu sayfaları, altında araç sayfaları) ve K22.

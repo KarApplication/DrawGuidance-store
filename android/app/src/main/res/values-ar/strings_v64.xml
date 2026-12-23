@@ -242,4 +242,14 @@
     <string name="v64_pt_en">الكهروسالبية</string>
     <!-- v64 K13 izomer seçimi -->
     <string name="v64_iso_next">بنية أخرى (%1$d/%2$d)</string>
+    <!-- v64 K13 molekül görünümleri ve bilgi katmanları -->
+    <string name="v64_mol_lewis">بنية لويس</string>
+    <string name="v64_mol_wedge">إسفين وخط متقطع</string>
+    <string name="v64_mol_cpk">ملء الفراغ</string>
+    <string name="v64_mol_wire">إطار سلكي</string>
+    <string name="v64_mol_numbers">أرقام الذرات</string>
+    <string name="v64_mol_groups">المجموعات الوظيفية</string>
+    <string name="v64_mol_geometry">الشكل والزاوية</string>
+    <string name="v64_mol_polarity">القطبية (δ)</string>
+    <string name="v64_mol_composition">التركيب المئوي</string>
 </resources>

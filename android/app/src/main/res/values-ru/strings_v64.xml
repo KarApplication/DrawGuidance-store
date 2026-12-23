@@ -242,4 +242,14 @@
     <string name="v64_pt_en">Электроотрицательность</string>
     <!-- v64 K13 izomer seçimi -->
     <string name="v64_iso_next">Другая структура (%1$d/%2$d)</string>
+    <!-- v64 K13 molekül görünümleri ve bilgi katmanları -->
+    <string name="v64_mol_lewis">Структура Льюиса</string>
+    <string name="v64_mol_wedge">Клин–штрих</string>
+    <string name="v64_mol_cpk">Объёмная модель</string>
+    <string name="v64_mol_wire">Каркасная модель</string>
+    <string name="v64_mol_numbers">Нумерация атомов</string>
+    <string name="v64_mol_groups">Функциональные группы</string>
+    <string name="v64_mol_geometry">Геометрия и угол</string>
+    <string name="v64_mol_polarity">Полярность (δ)</string>
+    <string name="v64_mol_composition">Массовые доли, %</string>
 </resources>

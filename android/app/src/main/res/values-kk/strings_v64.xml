@@ -242,4 +242,14 @@
     <string name="v64_pt_en">Электртерістік</string>
     <!-- v64 K13 izomer seçimi -->
     <string name="v64_iso_next">Басқа құрылым (%1$d/%2$d)</string>
+    <!-- v64 K13 molekül görünümleri ve bilgi katmanları -->
+    <string name="v64_mol_lewis">Льюис құрылымы</string>
+    <string name="v64_mol_wedge">Сына-үзік сызық</string>
+    <string name="v64_mol_cpk">Толық шарлар</string>
+    <string name="v64_mol_wire">Сым қаңқа</string>
+    <string name="v64_mol_numbers">Атом нөмірлері</string>
+    <string name="v64_mol_groups">Функционалдық топтар</string>
+    <string name="v64_mol_geometry">Геометрия және бұрыш</string>
+    <string name="v64_mol_polarity">Полярлық (δ)</string>
+    <string name="v64_mol_composition">Пайыздық құрам</string>
 </resources>

@@ -242,4 +242,14 @@
     <string name="v64_pt_en">전기 음성도</string>
     <!-- v64 K13 izomer seçimi -->
     <string name="v64_iso_next">다른 구조 (%1$d/%2$d)</string>
+    <!-- v64 K13 molekül görünümleri ve bilgi katmanları -->
+    <string name="v64_mol_lewis">루이스 구조</string>
+    <string name="v64_mol_wedge">쐐기–점선</string>
+    <string name="v64_mol_cpk">공간 채움</string>
+    <string name="v64_mol_wire">와이어프레임</string>
+    <string name="v64_mol_numbers">원자 번호 매기기</string>
+    <string name="v64_mol_groups">작용기</string>
+    <string name="v64_mol_geometry">구조와 결합각</string>
+    <string name="v64_mol_polarity">극성 (δ)</string>
+    <string name="v64_mol_composition">질량 백분율</string>
 </resources>

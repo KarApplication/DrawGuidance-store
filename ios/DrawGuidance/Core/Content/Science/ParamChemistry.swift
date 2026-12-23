@@ -8,7 +8,20 @@ enum MolView {
     static let CONDENSED = "condensed"
     static let SKELETAL = "skeletal"
     static let BALL = "3d"
-    static let all = [STRUCTURAL, CONDENSED, SKELETAL, BALL]
+    // v64 K13 (Madde 3)
+    static let LEWIS = "lewis"
+    static let WEDGE = "wedge"
+    static let CPK = "cpk"
+    static let WIRE = "wire"
+    static let all = [STRUCTURAL, CONDENSED, SKELETAL, LEWIS, WEDGE, BALL, CPK, WIRE]
+
+    /// v64 K13 açılıp kapanan bilgi katmanları (kayıt anahtarları).
+    static let NUMBERS = "numbers"
+    static let GROUPS = "groups"
+    static let GEOMETRY = "geometry"
+    static let POLARITY = "polarity"
+    static let COMPOSITION = "composition"
+    static let layers = [NUMBERS, GROUPS, GEOMETRY, POLARITY, COMPOSITION]
 }
 
 final class MoleculeModel: ParamModel {
@@ -27,7 +40,7 @@ final class MoleculeModel: ParamModel {
         ParamDef("view", "", "Görünüm", kind: .TEXT, defaultText: defaultView, choices: MolView.all),
         // v64 K13 "Başka yapı": kapalı formülün seçilen yapısı (SMILES); boşsa formülden okunan yapı
         ParamDef(Self.STRUCTURE, "", "Yapı", kind: .TEXT, advanced: true),
-    ]
+    ] + MolView.layers.map { ParamDef($0, "", $0, kind: .TEXT, choices: [$0]) } // tek seçenekli metin: aç/kapa
     override var defs: [ParamDef] { _defs }
 
     override func editText(_ raw: [String: String]?) -> String { values(raw).text("formula") }
@@ -103,22 +116,28 @@ final class MoleculeModel: ParamModel {
     }
 
     override var labelSize: Float { 0.07 * min(w, h) }
-    private var top: Float { labelSize * 2.6 + 0.02 }
+    var top: Float { labelSize * 2.6 + 0.02 }
 
     override func draw(_ b: VectorBuilder, _ lb: Lb, _ v: ParamValues) {
         guard let r = result(v) ?? result(defaultFormula) else { return }
         let view = MolView.all.contains(v.text("view")) ? v.text("view") : defaultView
+        let x = MolExtras(r.mol, v, w, h, labelSize)
+        x.drawFooter(lb)
         switch view {
-        case MolView.BALL: drawBall(b, lb, r.mol)
-        case MolView.CONDENSED: draw2D(b, lb, r.mol, MolView.CONDENSED)
-        case MolView.SKELETAL: draw2D(b, lb, r.mol, MolView.SKELETAL)
-        default: draw2D(b, lb, r.mol.explicitH(), MolView.STRUCTURAL)
+        case MolView.LEWIS: draw2D(b, lb, r.mol.explicitH(), MolView.LEWIS, x)
+        case MolView.WEDGE: drawWedge(b, lb, r.mol, x)
+        case MolView.CPK: drawSpace(b, lb, r.mol, x)
+        case MolView.WIRE: drawWire(b, lb, r.mol, x)
+        case MolView.BALL: drawBall(b, lb, r.mol, x)
+        case MolView.CONDENSED: draw2D(b, lb, r.mol, MolView.CONDENSED, x)
+        case MolView.SKELETAL: draw2D(b, lb, r.mol, MolView.SKELETAL, x)
+        default: draw2D(b, lb, r.mol.explicitH(), MolView.STRUCTURAL, x)
         }
     }
 
     // MARK: 2B
 
-    private func sup(_ charge: Int) -> String {
+    func sup(_ charge: Int) -> String {
         if charge == 0 { return "" }
         let sign = charge > 0 ? "⁺" : "⁻"
         if abs(charge) == 1 { return sign }
@@ -139,7 +158,7 @@ final class MoleculeModel: ParamModel {
         let a = m.atoms[i]
         let c = sup(a.charge)
         switch view {
-        case MolView.STRUCTURAL: return a.el + c
+        case MolView.STRUCTURAL, MolView.LEWIS: return a.el + c
         case MolView.SKELETAL:
             if a.el == "C" && a.charge == 0 && m.degree(i) > 0 { return "" }
             return left ? hs(a.h) + a.el + c : a.el + hs(a.h) + c
@@ -153,18 +172,19 @@ final class MoleculeModel: ParamModel {
         return Float(sum) * size
     }
 
-    private func draw2D(_ b: VectorBuilder, _ lb: Lb, _ m: Molecule, _ view: String) {
-        let pts = Layout2D.layout(m, crossH: view == MolView.STRUCTURAL)
+    private func draw2D(_ b: VectorBuilder, _ lb: Lb, _ m: Molecule, _ view: String, _ x: MolExtras) {
+        let full = view == MolView.STRUCTURAL || view == MolView.LEWIS
+        let pts = Layout2D.layout(m, crossH: full)
         if pts.isEmpty { return }
         let minX = pts.map(\.x).min()!, maxX = pts.map(\.x).max()!
         let minY = pts.map(\.y).min()!, maxY = pts.map(\.y).max()!
-        let availW = w - 0.08, availH = h - top - 0.04
-        let pad = 1.1
+        let availW = w - 0.08, availH = h - top - 0.04 - x.footer
+        let pad = view == MolView.LEWIS ? 1.6 : x.annotated ? 1.5 : 1.1
         let s = Float(min(min(Double(availW) / (maxX - minX + pad), Double(availH) / (maxY - minY + pad)), 0.3 * Double(min(w, h))))
         let ox = 0.04 + (availW - Float(maxX - minX) * s) / 2
         let oy = top + (availH - Float(maxY - minY) * s) / 2
         func at(_ i: Int) -> P { P(ox + Float(pts[i].x - minX) * s, oy + Float(maxY - pts[i].y) * s) }
-        let fs = s * (view == MolView.STRUCTURAL ? 0.42 : 0.38)
+        let fs: Float = s * (full ? 0.42 : 0.38)
         let texts = m.atoms.indices.map { i -> String in
             let p = at(i)
             let nbs = m.neighbors(i)
@@ -180,6 +200,7 @@ final class MoleculeModel: ParamModel {
             return min(min(ax < 1e-6 ? 9 : hw / ax, ay < 1e-6 ? 9 : hh / ay), 0.45 * s)
         }
         let rings = m.rings()
+        x.highlight(b, m, at) { _ in s * 0.36 }
         for bd in m.bonds {
             let pa = at(bd.a), pb = at(bd.b)
             let len = hypotf(pb.x - pa.x, pb.y - pa.y)
@@ -217,23 +238,33 @@ final class MoleculeModel: ParamModel {
             let t = texts[i]
             if t.isEmpty { continue }
             let p = at(i)
-            let col: String?
-            switch m.atoms[i].el {
-            case "O": col = "#C62828"
-            case "N": col = "#1565C0"
-            case "S": col = "#9E7C00"
-            case "Cl", "F": col = "#2E7D32"
-            case "Br": col = "#6D4C41"
-            case "P": col = "#E65100"
-            default: col = nil
-            }
-            lb.c(p.x, p.y, t, fs, col).tag("atom:\(i)")
+            lb.c(p.x, p.y, t, fs, textColor(m.atoms[i].el)).tag("atom:\(i)")
         }
+        // v64 K13 yalın çiftler (Lewis) ve bilgi yazıları: atomun boş yanlarına
+        let free = m.atoms.indices.map { MolFreeSides(m, $0, at) }
+        func edge(_ i: Int, _ a: Double, _ extra: Float) -> P {
+            let dx = Float(cos(a)), dy = Float(sin(a))
+            let t = texts[i]
+            let hw: Float = t.isEmpty ? 0 : textWidth(t, fs) / 2, hh: Float = t.isEmpty ? 0 : fs * 0.5
+            let d = min(abs(dx) < 1e-6 ? 9 : hw / abs(dx), abs(dy) < 1e-6 ? 9 : hh / abs(dy)) + extra
+            let p = at(i)
+            return P(p.x + dx * d, p.y + dy * d)
+        }
+        if view == MolView.LEWIS {
+            for i in m.atoms.indices {
+                for a in free[i].pick(m.lonePairs(i)) {
+                    let c = edge(i, a, fs * 0.2)
+                    let qx = Float(-sin(a)) * fs * 0.15, qy = Float(cos(a)) * fs * 0.15
+                    for k in [Float(-1), Float(1)] { b.circle(c.x + qx * k, c.y + qy * k, fs * 0.065).solid("#37474F").width(0.3).tag("lone:\(i)") }
+                }
+            }
+        }
+        x.annotate(lb, m, fs * 0.62) { i, size in edge(i, free[i].next(), size * 0.75) }
     }
 
     // MARK: 3B top-çubuk
 
-    private func light(_ hex: String) -> Bool {
+    func light(_ hex: String) -> Bool {
         let c = Int(hex.hasPrefix("#") ? String(hex.dropFirst()) : hex, radix: 16) ?? 0
         let r = (c >> 16) & 255, g = (c >> 8) & 255, bl = c & 255
         return 0.299 * Double(r) + 0.587 * Double(g) + 0.114 * Double(bl) > 150
@@ -241,25 +272,16 @@ final class MoleculeModel: ParamModel {
 
     private func ballR(_ el: String) -> Double { 0.2 + 0.3 * (Elements[el]?.radius ?? 0.7) }
 
-    private func drawBall(_ b: VectorBuilder, _ lb: Lb, _ mol: Molecule) {
+    private func drawBall(_ b: VectorBuilder, _ lb: Lb, _ mol: Molecule, _ x: MolExtras) {
         let m = mol.explicitH()
-        let raw = Embed3D.embed(m)
-        let p = Embed3D.planar(raw) ? raw : Embed3D.view(raw, 22, 16)
         let rad = m.atoms.map { ballR($0.el) }
-        let minX = p.indices.map { p[$0].x - rad[$0] }.min()!, maxX = p.indices.map { p[$0].x + rad[$0] }.max()!
-        let minY = p.indices.map { p[$0].y - rad[$0] }.min()!, maxY = p.indices.map { p[$0].y + rad[$0] }.max()!
-        let availW = w - 0.08, availH = h - top - 0.04
-        let s = Float(min(min(Double(availW) / (maxX - minX), Double(availH) / (maxY - minY)), 0.34 * Double(min(w, h))))
-        let ox = 0.04 + (availW - Float(maxX - minX) * s) / 2
-        let oy = top + (availH - Float(maxY - minY) * s) / 2
+        let pl = MolPlaced(m, wedge: false, x, x.annotated ? rad.map { $0 + 0.35 } : rad, 0.34, w: w, h: h, top: top)
+        let p = pl.p, s = pl.s
         let zMax = max(1.0, p.map { abs($0.z) }.max() ?? 0)
-        func at(_ i: Int) -> P { P(ox + Float(p[i].x - minX) * s, oy + Float(maxY - p[i].y) * s) }
+        func at(_ i: Int) -> P { pl.at(i) }
         func persp(_ i: Int) -> Float { Float(1 + 0.08 * p[i].z / zMax) }
-        let sortedBonds = m.bonds.enumerated().sorted { l, r in
-            let zl = (p[l.element.a].z + p[l.element.b].z) / 2, zr = (p[r.element.a].z + p[r.element.b].z) / 2
-            return zl != zr ? zl < zr : l.offset < r.offset
-        }.map(\.element)
-        for bd in sortedBonds {
+        x.highlight(b, m, at) { Float(rad[$0]) * s + s * 0.16 }
+        for bd in byDepth(m, p) {
             let a = at(bd.a), c = at(bd.b)
             let hw = s * 0.07
             if bd.order == 1 { b.bar(a.x, a.y, c.x, c.y, hw).fill("#B8BEC6").width(0.8).tag("bond") }
@@ -281,6 +303,7 @@ final class MoleculeModel: ParamModel {
             b.shine(c.x, c.y, r)
             lb.c(c.x, c.y + r * 0.04, m.atoms[i].el + sup(m.atoms[i].charge), r * 0.95, light(col) ? nil : "#FFFFFF")
         }
+        annotate3D(lb, m, x, pl, s * 0.34) { Float(rad[$0]) * s }
     }
 }
 

@@ -242,4 +242,14 @@
     <string name="v64_pt_en">电负性</string>
     <!-- v64 K13 izomer seçimi -->
     <string name="v64_iso_next">其他结构 (%1$d/%2$d)</string>
+    <!-- v64 K13 molekül görünümleri ve bilgi katmanları -->
+    <string name="v64_mol_lewis">路易斯结构</string>
+    <string name="v64_mol_wedge">楔形–虚线</string>
+    <string name="v64_mol_cpk">空间填充</string>
+    <string name="v64_mol_wire">线框</string>
+    <string name="v64_mol_numbers">原子编号</string>
+    <string name="v64_mol_groups">官能团</string>
+    <string name="v64_mol_geometry">构型与键角</string>
+    <string name="v64_mol_polarity">极性 (δ)</string>
+    <string name="v64_mol_composition">质量百分比</string>
 </resources>

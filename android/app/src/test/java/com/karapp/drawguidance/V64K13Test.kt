@@ -68,6 +68,14 @@ class V64K13UiTest : V33EditorBase() {
         click("param_variant_next")
         waitFor { chosen() == "CC(C)CO" }
         assertEquals("C4H10O", shape().shape!!.params!!["formula"])
+        // görünüm ve bilgi katmanları: görünüm tek seçim, katman aç/kapa
+        click("param_choice_lewis")
+        waitFor { shape().shape!!.params!!["view"] == "lewis" }
+        click("param_choice_groups"); waitFor { shape().shape!!.params!!["groups"] == "groups" }
+        click("param_choice_numbers"); waitFor { shape().shape!!.params!!["numbers"] == "numbers" }
+        assertEquals("groups", shape().shape!!.params!!["groups"])
+        click("param_choice_groups"); waitFor { shape().shape!!.params!!["groups"].isNullOrEmpty() }
+        assertEquals("CC(C)CO", chosen())
         compose.runOnIdle { vm().paramShapes.applyFormula("C2H6O") }
         waitFor { chosen() == null }
         waitForText("Başka yapı (1/2)")

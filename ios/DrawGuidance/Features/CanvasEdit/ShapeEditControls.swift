@@ -132,7 +132,8 @@ struct ParamControlsBar: View {
         if d.kind == .TEXT && !d.choices.isEmpty {
             let cur = values.text(d.key)
             ForEach(d.choices, id: \.self) { c in
-                Button { params.setText(d.key, c) } label: { Text(Self.molViewLabel(c)) }
+                // v64 K13 tek seçenekli metin aç/kapa düğmesidir (bilgi katmanları)
+                Button { params.setText(d.key, d.choices.count == 1 && cur == c ? "" : c) } label: { Text(Self.molViewLabel(c)) }
                     .buttonStyle(.bordered)
                     .tint(cur == c ? Color.accentColor : Color.secondary)
                     .accessibilityIdentifier("param_choice_\(c)")
@@ -162,6 +163,9 @@ struct ParamControlsBar: View {
         case MolView.CONDENSED: return L("v45_mol_condensed")
         case MolView.SKELETAL: return L("v45_mol_skeletal")
         case MolView.BALL: return L("v45_mol_3d")
+        // v64 K13
+        case MolView.LEWIS, MolView.WEDGE, MolView.CPK, MolView.WIRE: return L("v64_mol_\(view)")
+        case let c where MolView.layers.contains(c): return L("v64_mol_\(c)")
         case "kind": return L("v64_pt_kind")
         case "en": return L("v64_pt_en")
         default: return L("v45_mol_structural")

@@ -242,4 +242,14 @@
     <string name="v64_pt_en">Electronegativity</string>
     <!-- v64 K13 izomer seçimi -->
     <string name="v64_iso_next">Other structure (%1$d/%2$d)</string>
+    <!-- v64 K13 molekül görünümleri ve bilgi katmanları -->
+    <string name="v64_mol_lewis">Lewis structure</string>
+    <string name="v64_mol_wedge">Wedge–dash</string>
+    <string name="v64_mol_cpk">Space-filling</string>
+    <string name="v64_mol_wire">Wireframe</string>
+    <string name="v64_mol_numbers">Atom numbers</string>
+    <string name="v64_mol_groups">Functional groups</string>
+    <string name="v64_mol_geometry">Geometry and angle</string>
+    <string name="v64_mol_polarity">Polarity (δ)</string>
+    <string name="v64_mol_composition">Percent composition</string>
 </resources>

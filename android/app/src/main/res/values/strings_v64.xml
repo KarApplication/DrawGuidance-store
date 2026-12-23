@@ -242,4 +242,14 @@
     <string name="v64_pt_en">Elektronegatiflik</string>
     <!-- v64 K13 izomer seçimi -->
     <string name="v64_iso_next">Başka yapı (%1$d/%2$d)</string>
+    <!-- v64 K13 molekül görünümleri ve bilgi katmanları -->
+    <string name="v64_mol_lewis">Lewis yapısı</string>
+    <string name="v64_mol_wedge">Kama-kesikli</string>
+    <string name="v64_mol_cpk">Dolu küre</string>
+    <string name="v64_mol_wire">Tel kafes</string>
+    <string name="v64_mol_numbers">Atom numaraları</string>
+    <string name="v64_mol_groups">Fonksiyonel gruplar</string>
+    <string name="v64_mol_geometry">Geometri ve açı</string>
+    <string name="v64_mol_polarity">Polarite (δ)</string>
+    <string name="v64_mol_composition">Yüzde bileşim</string>
 </resources>

@@ -242,4 +242,14 @@
     <string name="v64_pt_en">विद्युतऋणात्मकता</string>
     <!-- v64 K13 izomer seçimi -->
     <string name="v64_iso_next">दूसरी संरचना (%1$d/%2$d)</string>
+    <!-- v64 K13 molekül görünümleri ve bilgi katmanları -->
+    <string name="v64_mol_lewis">लुईस संरचना</string>
+    <string name="v64_mol_wedge">वेज–डैश</string>
+    <string name="v64_mol_cpk">स्पेस-फिलिंग</string>
+    <string name="v64_mol_wire">वायरफ्रेम</string>
+    <string name="v64_mol_numbers">परमाणु क्रमांक</string>
+    <string name="v64_mol_groups">क्रियात्मक समूह</string>
+    <string name="v64_mol_geometry">ज्यामिति और कोण</string>
+    <string name="v64_mol_polarity">ध्रुवता (δ)</string>
+    <string name="v64_mol_composition">प्रतिशत संघटन</string>
 </resources>
