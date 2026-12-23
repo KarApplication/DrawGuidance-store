@@ -4,16 +4,8 @@ import com.karapp.drawguidance.content.library.Audience
 import com.karapp.drawguidance.content.library.Fit
 import com.karapp.drawguidance.content.library.LibCategory
 import com.karapp.drawguidance.content.library.LibShape
-import com.karapp.drawguidance.content.vector.INK_COLOR
-import com.karapp.drawguidance.content.vector.P
 import com.karapp.drawguidance.content.vector.VectorBuilder
-import kotlin.math.PI
-import kotlin.math.abs
 import kotlin.math.asin
-import kotlin.math.cos
-import kotlin.math.sin
-import kotlin.math.sqrt
-import kotlin.math.tan
 
 /** Fizik: optik, mekanik, elektrik, dalgalar ve ölçüm araçları. */
 internal object Physics {
