@@ -44,6 +44,11 @@ Tarih: 15 Aralık 2026. Taban: `KarApplication/DrawGuidance-store` `ios/v63` (`d
 | K8 | Not alma tablosu: 9×9 pasif ızgaradan seçilerek satır/sütun belirleme; eklendikten sonra alttaki Seç panelinden satır/sütun ve diğer ayarlar (12) | Tamam (23 Aralık) |
 | K9–K13 | Fen şekilleri planı (11, `fen-sekilleri-genisletme-plani.md`): ortak hata sistemi + parametre adları + kimya Madde 1–2; F1 canlandırma + F2; kimya 3, 5, 7; fizik F3–F5 + F7 GIF/MP4; kimya 4, 6, 8; fizik F8–F9; biyoloji B1–B8 | Bekliyor: plan belgesi bulunamadı |
 | K14 | Kütüphane soyutlamaları, kod, hız ve bellek optimizasyonu; iOS menü/panel/pencere düzeninin Android ile birebir aynılığının denetimi (13) | Kısmen (23 Aralık): etiket eşitliği, eski test |
+| K15 | Ad ve varsayılanlar (ek istek, 2026-12-23): **(1)** "Basit çizim" adı her yerde **Sanatsal çizim** olur (ana sayfa, tuval türü, eğitim ve karşılama metinleri, ayarlar, 9 dil; `SIMPLE_ART` kimliği değişmez). **(5)** Yapay zekâ önerisi yeni tuvallerde ve ilk kurulumda **kapalı** gelir; kullanıcı açarsa tuval başına hatırlanır, eski tuvallerin ayarı değişmez | Bekliyor |
+| K16 | Referans görseli kapatma (ek istek, 2026-12-23; madde 2): sanatsal çizimde referans katmanı/görseli gizlenebilir, kapatılabilir ve kaldırılabilir (katman panelinde ve referans seçiliyken Seç panelinde; tek geri alma adımı). Gizleme kayda yazılır | Bekliyor |
+| K17 | Menülerde tek seçim (ek istek, 2026-12-23; madde 3): bütün menü ve alt panellerde aynı anda iki seçeneğin seçili görünmesi taranır; özellik için gerekli değilse biri seçilince öbürü kapanır (ör. çizim aracı + seçim aracı, boya kutusu + gradyan, iki dönüşüm aracı). Gerekli birlikte seçimler (ör. simetri + fırça, ızgara yaslama + araç) korunur ve listelenir. Android ve iOS, testli | Bekliyor |
+| K18 | Üst menü düzeni (ek istek, 2026-12-23; madde 4): sanatsal ve vektörel çizimde en üst menünün düğmeleri dikeyde ve yatayda ilgi (aynı işe yarayanlar yan yana) ve kullanım sıklığına göre (en sık kullanılanlar başta, kaydırmadan görünür) yeniden sıralanır. Önce önerilen sıra tablosu Ahmet'e sunulur, onaydan sonra uygulanır; en küçük telefonda iki yönde ekran testleri | Bekliyor |
+| K19 | Sanatsal çizimde vektör efektleri (23 Aralık karşılaştırması; Kararlar: "raster efekt + vektör şekil = canlı efekt"): **(a)** K3 vektör efektleri (karışım, kontur, zarf, perspektif, PowerClip, it-çek, fermuar, burgu, gölge, iç gölge, blok gölge, ekstrüzyon, eğim, mercek, saydamlık) sanatsal çizimin vektör katmanındaki şekillerde de; **(b)** efekt penceresindeki raster efektler vektör şekle canlı efekt olarak (şekil vektör kalır, efekt sonradan değiştirilir ya da kaldırılır); bugün şekil önce resme çevriliyor | Bekliyor |
 
 Her kontrol noktası: Android Robolectric testleri, iOS derleme ve XCTest (CI'da), PC'ye ya da zip olarak değişen dosyalar,
 `belgeler/v64-devir-notu.md` ve bu tablonun güncellenmesi. İmzalı APK ve Device Farm IPA yalnız K14 sonunda.
@@ -82,6 +87,27 @@ genişletilir.
 | Dynamic brush | Yok (basınç ve eğim var, hıza bağlı dinamik yok) | Yeni |
 | Efekt penceresi (9) | ImageLook 16, FilterKind 5, ComicFilter 4, ayarlar (parlaklık, kontrast, eğriler, renk dengesi, HSL, vinyet, gren, keskinlik, bulanıklık), sıvılaştır | Ayrıntı: "Efekt listesi" bölümü (195 efekt: 35 var, 40 kısmen, 120 yeni). Var olanlar yeni pencereye taşınacak |
 | Tablo (12) | `v52_table_*` satır/sütun sayısı, başlık, çizgi, görünüm | Var. 9×9 seçici ve seç panelinden satır/sütun yeni |
+
+## Vektörel (K3) ve sanatsal (efekt listesi) efektlerin karşılaştırması (23 Aralık 2026)
+
+| Vektörel çizim (K2/K3, şekil vektör kalır) | Sanatsal listedeki karşılığı (raster) | Durum |
+|---|---|---|
+| Gölge | Drop Shadow (8) | İkisinde de var |
+| İç gölge | Inner Shadow (8) | İkisinde de var |
+| Eğim | Bevel (6), Bevel and Emboss (9) | İkisinde de var |
+| Burgu (canlı), girdap (K2) | Twirl, Swirl (7) | İkisinde de var |
+| Büz, şişir (K2) | Pinch, Bulge, Spherize (7) | İkisinde de var |
+| Kristalleştir (K2) | Crystallize (10) | Adı aynı, işi farklı (şekil kenarı / piksel hücre) |
+| Perspektif | Perspective Transform (7) | İkisinde de var |
+| Zarf, buruştur (K2) | Distort, Displacement Map, Wave, Ripple (7) | Kısmen |
+| Kontur (iç içe kopyalar) | Outline (6) | Kısmen (raster yalnız dış çizgi) |
+| Mercek: renklendir, aydınlat, ters çevir, büyüteç | Colorize/Tint (1), Screen/Soft Light (8), Invert (1), Fisheye/Spherize (7) | Kısmen (raster tek seferlik, mercek canlı) |
+| Saydamlık (düz, gradyan maske) | Transparency, Alpha Mask (12) | Kısmen (raster gradyan maske yok) |
+| Karışım (blend), blok gölge, ekstrüzyon, PowerClip, it-çek, fermuar | — | Yalnız vektörel |
+| — | Renk/ton, bulanıklık, keskinlik, gürültü, sanatsal boya, kenar bulma, ışık/parıltı, yüzey, piksel/palet, morfolojik (~170) | Yalnız sanatsal |
+
+Eksik: K3 vektör efektleri bugün yalnız vektörel çizimde (`VECTOR_TOOLS`); sanatsal çizimin vektör katmanında yok. Raster
+efektler vektör şekle canlı efekt olarak bağlanmadı (şekil önce resme çevriliyor). İkisi K19'da.
 
 ## Efekt penceresi: efekt listesi (Ahmet, 17 Aralık 2026)
 
