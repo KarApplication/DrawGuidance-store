@@ -3,7 +3,7 @@ import CoreGraphics
 import Foundation
 
 /// v43 tuval üstü seçme araçları (Android `CanvasPick`).
-enum CanvasPick { case NONE, EYEDROPPER, RECT_SELECT, LASSO_SELECT, MAGIC_WAND, LASSO_FILL }
+enum CanvasPick { case NONE, EYEDROPPER, RECT_SELECT, LASSO_SELECT, MAGIC_WAND, LASSO_FILL, /** v64 K4e */ BUCKET }
 
 /// v51 notta açılan geçici resim tuvali (tam ekran pencere öğesi).
 struct TempEditDoc: Identifiable, Equatable { let id: String }
@@ -32,6 +32,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
     @Published private(set) var mode: EditMode = .DRAW
     @Published private(set) var panel: PanelTab?
     @Published private(set) var canvasPick: CanvasPick = .NONE
+    /// v64 K4e etkin boya kutusunun boyası (nil: kapalı).
+    @Published private(set) var bucket: BucketPaint?
     /// v56 hızlı fırça seçici (son kullanılanlar, favoriler, köşe; mod başına).
     let quickBrush = QuickBrushStore()
     /// v56 damlalığın canlı renk dairesi: tuvaldeki nokta, altındaki renk, önceki renk.
@@ -611,7 +613,9 @@ final class EditorViewModel: ObservableObject, EditorHost {
         // v64 K2 mod değişince tuvaldeki vektör aracı bırakılır
         if mode != from { vectorTools?.stopTool() }
         if mode != .SELECT && mode != .SCALE && mode != .DRAW { canvasPick = .NONE }
-        if mode == .DRAW && canvasPick != .EYEDROPPER { canvasPick = .NONE }
+        if mode == .DRAW && canvasPick != .EYEDROPPER && canvasPick != .BUCKET { canvasPick = .NONE }
+        // v64 K4e boya kutusu yalnız Seç ve Çiz'de kalır
+        if canvasPick != .BUCKET { bucket = nil }
         if mode != .EDIT_PICK && mode != .SHAPE_EDIT { pendingShapeTool = nil }
         if mode != .EDIT_PICK { pendingSceneTool = nil }
         if mode != from { scene.endAll() }
@@ -1474,7 +1478,78 @@ final class EditorViewModel: ObservableObject, EditorHost {
     func toggleCanvasPick(_ pick: CanvasPick) {
         let next: CanvasPick = canvasPick == pick ? .NONE : pick
         canvasPick = next
+        if next != .BUCKET { bucket = nil }
         if [.RECT_SELECT, .LASSO_SELECT, .MAGIC_WAND, .LASSO_FILL].contains(next) && mode != .SELECT { setMode(.SELECT) }
+    }
+
+    // MARK: v64 K4e Boya kutusu ve gradyan (sanatsal ve vektörel çizim)
+
+    /// Boya kutusunu açar: Çiz ya da Seç'te kalınır (başka moddaysa Seç'e geçilir).
+    func startBucket(_ paint: BucketPaint) {
+        if mode != .SELECT && mode != .DRAW { setMode(.SELECT) }
+        bucket = paint
+        canvasPick = .BUCKET
+    }
+
+    func stopBucket() {
+        bucket = nil
+        if canvasPick == .BUCKET { canvasPick = .NONE }
+    }
+
+    /// Android `bucketAt`: dokunulan eleman önce seçilir, sonra boyanır (şekil/yazıda dolgu ya da dolgu gradyanı, kapalı
+    /// kalem çiziminde iç alan, açık çizgide mürekkep). Eleman yoksa çevreleyen kapalı çizim ya da şekil, o da yoksa
+    /// (düz renkte) çizgilerin çevirdiği alan; hiçbiri yoksa arka plan. Dönüş: "element", "region", "background" ya da nil.
+    @discardableResult
+    func bucketAt(_ point: P, tolerance: Float) -> String? {
+        guard let paint = bucket, let c = store.canvas else { return nil }
+        let locked = store.lockedIds()
+        let strokes = c.strokes
+        func fillable(_ s: Stroke) -> Bool {
+            ElementOps.canFill(s) && !s.hidden && !locked.contains(s.id) &&
+                (paint.gradient == nil || InkFill.isClosed(s) || (s.shape != nil && ShapeRenderer.isFillable(s)) || s.brushType == .TEXT)
+        }
+        var targets: Set<String> = []
+        if let el = ElementOps.hitTest(store.currentIndex(), point, tolerance: tolerance, skip: locked) {
+            targets = Set(el.allIds.filter { id in strokes.first { $0.id == id }.map(fillable) == true })
+        }
+        if targets.isEmpty {
+            let ink = InkFill.closedAt(strokes, point, locked: locked)
+            let shape = shapes.bucketCandidates(point, locked).first { fillable($0) && ShapeRenderer.isFillable($0) }
+            func rank(_ s: Stroke?) -> Int64 {
+                guard let s = s else { return -1 }
+                return Int64(s.order) * 1_000_000 + Int64(strokes.firstIndex { $0.id == s.id } ?? 0)
+            }
+            if let top = rank(ink) > rank(shape) ? ink : shape { targets = [top.id] }
+        }
+        if !targets.isEmpty {
+            let ink = Set(strokes.filter { targets.contains($0.id) && InkFill.isClosed($0) }.map(\.id))
+            var updated: [Stroke]
+            if let g = paint.gradient {
+                let avg = String(format: "#%06X", Gradients.average(g) & 0xFFFFFF)
+                let withInk = InkFill.apply(strokes, ink, avg)
+                let ids = targets.subtracting(ink).union(ink.map { InkFill.PREFIX + $0 })
+                updated = ElementOps.fillGradient(withInk, ids, g)
+            } else {
+                guard let hex = paint.colorHex else { return nil }
+                updated = InkFill.apply(ElementOps.fill(strokes, targets.subtracting(ink), hex), ink, hex)
+            }
+            store.select(targets)
+            if updated != strokes { store.commit(updated) }
+            return "element"
+        }
+        if let hex = paint.colorHex {
+            let before = shapes.regionColor
+            shapes.setRegionColor(hex)
+            let done = shapes.paintAt(point, locked: locked)
+            shapes.setRegionColor(before)
+            if done { return "region" }
+        }
+        if point.x < 0 || point.y < 0 || point.x > Float(c.width) || point.y > Float(c.height) { return nil }
+        store.select([])
+        var spec = c.pageBackground
+        spec.gradient = paint.gradient
+        applyBackground(paint.colorHex ?? c.pagePaperHex, spec, allPages: false)
+        return "background"
     }
 
     @discardableResult

@@ -136,4 +136,21 @@
     <string name="v64_at_dynamic_hint">Динамическая кисть: быстро — тоньше, медленно — толще.</string>
     <string name="v64_help_vector_tools">Кисти деформации, векторный карандаш, окружность по 3 точкам, лассо и соединение контуров.</string>
     <string name="v64_help_artistic">Линия, эллипс, прямоугольник, многоугольник, ломаная, кривая Безье, произвольный контур и динамическая кисть.</string>
+    <!-- v64 K4e boya kutusu, gradyan aracı, fırça rengi -->
+    <string name="v64_bucket_hint">Выберите цвет, затем коснитесь элемента. Он сначала выделяется, потом заливается; у замкнутого рисунка пером заливается внутренняя часть. Коснитесь пустого места, чтобы залить фон.</string>
+    <string name="v64_gradient_tool">Градиент</string>
+    <string name="v64_gradient_hint">Настройте градиент, затем коснитесь фигуры или замкнутого рисунка. Коснитесь пустого места, чтобы применить его к фону.</string>
+    <string name="v64_bucket_start">Начать заливку</string>
+    <string name="v64_brush_color">Цвет кисти</string>
+    <string name="v64_grad_presets">Готовые градиенты</string>
+    <string name="v64_grad_custom">Создать свой градиент</string>
+    <string name="v64_grad_stops">Цветовые точки</string>
+    <string name="v64_grad_add">Добавить точку</string>
+    <string name="v64_grad_remove">Удалить точку</string>
+    <string name="v64_grad_left">Сдвинуть влево</string>
+    <string name="v64_grad_right">Сдвинуть вправо</string>
+    <string name="v64_grad_reverse">Обратить</string>
+    <string name="v64_grad_linear">Линейный</string>
+    <string name="v64_grad_radial">Радиальный</string>
+    <string name="v64_grad_angle">Угол</string>
 </resources>

@@ -98,6 +98,8 @@ final class CanvasActions {
     var onLassoSelect: ([P]) -> Void = { _ in }
     /// v56 sihirli değnek dokunuşu ve kement dolgu yolu.
     var onMagicWand: (P, Float) -> Void = { _, _ in }
+    /// v64 K4e boya kutusuyla dokunuş.
+    var onBucket: (P, Float) -> Void = { _, _ in }
     var onLassoFill: ([P]) -> Void = { _ in }
     var eraserSize: () -> Float = { 24 }
     var draw3d: () -> Depth3D? = { nil }
@@ -180,6 +182,7 @@ enum CanvasTools {
         if pick == .RECT_SELECT && mode == .SELECT { return RectSelectTool() }
         if pick == .LASSO_SELECT && mode == .SELECT { return LassoSelectTool() }
         if pick == .MAGIC_WAND && mode == .SELECT { return MagicWandTool() }
+        if pick == .BUCKET && (mode == .SELECT || mode == .DRAW) { return BucketTool() }
         if pick == .LASSO_FILL && mode == .SELECT { return LassoSelectTool(fill: true) }
         return create(mode)
     }
@@ -575,6 +578,11 @@ final class RectSelectTool: CanvasTool {
     override func tap(_ ctx: GestureContext, _ point: P, _ upTime: Int64) {
         if !ctx.actions.onSelectAt(point, ctx.hitTolerance) { ctx.actions.onClearSelection() }
     }
+}
+
+/// v64 K4e boya kutusu: dokunulan eleman seçilip boyanır (boşsa arka plan).
+final class BucketTool: CanvasTool {
+    override func tap(_ ctx: GestureContext, _ point: P, _ upTime: Int64) { ctx.actions.onBucket(point, ctx.hitTolerance) }
 }
 
 /// v56 sihirli değnek: dokunulan elemana benzeyenler seçilir.

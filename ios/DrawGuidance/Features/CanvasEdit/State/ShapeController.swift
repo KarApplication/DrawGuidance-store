@@ -379,6 +379,9 @@ final class ShapeController: ObservableObject {
         return fillRegion(stroke, point, select: true, reportOpen: false)
     }
 
+    /// v64 K4e boya kutusunun aradığı şekiller (en üstteki önce).
+    func bucketCandidates(_ point: P, _ locked: Set<String>) -> [Stroke] { paintCandidates(point, locked) }
+
     private func paintCandidates(_ point: P, _ locked: Set<String>) -> [Stroke] {
         guard let current = store.canvas else { return [] }
         return current.strokes.enumerated()

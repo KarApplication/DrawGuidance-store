@@ -100,6 +100,8 @@ fun BackgroundPicker(
      * ayarları yine görünür.
      */
     showImages: Boolean = true,
+    /** v64 K4e sanatsal ve vektörel çizimde özel gradyan aracı ([V64GradientTool]). */
+    advancedGradient: Boolean = false,
 ) {
     val colors = NeuTheme.colors
     val items = rememberPaperItems()
@@ -110,7 +112,8 @@ fun BackgroundPicker(
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         // v27 gradyan kağıt (kağıt renginin yerine; resim ve desen üstüne)
         NeuSectionTitle(stringResource(R.string.gradient_title))
-        GradientPicker(spec.gradient, onChange = { onChange(spec.copy(gradient = it)) })
+        if (advancedGradient) V64GradientTool(spec.gradient, onChange = { onChange(spec.copy(gradient = it)) })
+        else GradientPicker(spec.gradient, onChange = { onChange(spec.copy(gradient = it)) })
         NeuSectionTitle(stringResource(R.string.bg_pattern))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().testTag("bg_patterns")) {
             item { NoneTile(selected = spec.patternId == null) { onChange(spec.copy(patternId = null)) } }

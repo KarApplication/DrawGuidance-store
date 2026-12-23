@@ -184,6 +184,9 @@ fun EditorToolRow(
     modifier: Modifier = Modifier,
     fillWidth: Boolean = true,
     onFill: () -> Unit = {},
+    /** v64 K4e boya kutusu etkin (sanatsal/vektörel çizim) ve Renk düğmesinin adı ("Fırça rengi"). */
+    fillActive: Boolean = false,
+    colorLabel: String? = null,
     /** Ekleme/düzenleme modlarında kalem ve silgi pasif. */
     drawToolsEnabled: Boolean = true,
     canRedo: Boolean = false,
@@ -290,7 +293,7 @@ fun EditorToolRow(
         // v63 Renk: silginin hemen ardında, simgesi seçili çizim renginde
         if (onColor != null) add(ToolSlot("color", selected = colorActive) {
             NeuIconButton(
-                Icons.Filled.Palette, stringResource(R.string.v63_color), onColor, size = button, selected = colorActive,
+                Icons.Filled.Palette, colorLabel ?: stringResource(R.string.v63_color), onColor, size = button, selected = colorActive,
                 tint = hexToColor(brushColorHex), modifier = Modifier.testTag("tool_color"),
             )
         })
@@ -342,7 +345,7 @@ fun EditorToolRow(
             })
         }
         // Boya kutusu: seçim yoksa arka plan, arka planı olan eleman seçiliyse onun dolgusu
-        add(ToolSlot("fill") { NeuIconButton(Icons.Filled.FormatColorFill, fillText, onFill, size = button, modifier = Modifier.tutorialAnchor(TutorialAnchor.FILL)) })
+        add(ToolSlot("fill", selected = fillActive) { NeuIconButton(Icons.Filled.FormatColorFill, fillText, onFill, size = button, selected = fillActive, modifier = Modifier.tutorialAnchor(TutorialAnchor.FILL).testTag("tool_fill")) })
         if (onBackground != null) add(ToolSlot("background") {
             NeuIconButton(Icons.Filled.Wallpaper, backgroundText, onBackground, size = button, modifier = Modifier.tutorialAnchor(TutorialAnchor.BACKGROUND))
         })

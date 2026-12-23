@@ -1046,7 +1046,9 @@ class CanvasEditViewModel(
         if (mode != EditMode.SELECT && builderActive) cancelShapeBuilder()
         // v43 alanla seçim yalnız Seç'te (Ölçekle'ye geçişte de kalır: Bitti ile Seç'e dönülür)
         if (mode != EditMode.SELECT && mode != EditMode.SCALE && mode != EditMode.DRAW) _canvasPick.value = com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE
-        if (mode == EditMode.DRAW && _canvasPick.value != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.EYEDROPPER) _canvasPick.value = com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE
+        if (mode == EditMode.DRAW && _canvasPick.value != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.EYEDROPPER && _canvasPick.value != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.BUCKET) _canvasPick.value = com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE
+        // v64 K4e boya kutusu yalnız Seç ve Çiz'de kalır
+        if (_canvasPick.value != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.BUCKET) _bucket.value = null
         // v34 Düzenle'de bekleyen şekil aracı Düzenle'den çıkınca (şekil düzenlemeye geçiş dışında) unutulur
         if (mode != EditMode.EDIT_PICK && mode != EditMode.SHAPE_EDIT) _pendingShapeTool.value = null
         if (mode != EditMode.EDIT_PICK) _pendingSceneTool.value = null
@@ -1437,12 +1439,86 @@ class CanvasEditViewModel(
     fun toggleCanvasPick(pick: com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick) {
         val next = if (_canvasPick.value == pick) com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE else pick
         _canvasPick.value = next
+        if (next != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.BUCKET) _bucket.value = null
         if ((next == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.RECT_SELECT ||
                 next == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.LASSO_SELECT ||
                 next == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.MAGIC_WAND ||
                 next == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.LASSO_FILL) && _mode.value != EditMode.SELECT) {
             setMode(EditMode.SELECT)
         }
+    }
+
+    // --- v64 K4e Boya kutusu ve gradyan (sanatsal ve vektörel çizim) ---
+
+    private val _bucket = MutableStateFlow<com.karapp.drawguidance.ui.screens.canvasedit.components.BucketPaint?>(null)
+    /** Etkin boya kutusunun boyası (null: kapalı). */
+    val bucket: StateFlow<com.karapp.drawguidance.ui.screens.canvasedit.components.BucketPaint?> = _bucket.asStateFlow()
+
+    /** Boya kutusunu [paint] ile açar: Çiz ya da Seç'te kalınır (başka moddaysa Seç'e geçilir). */
+    fun startBucket(paint: com.karapp.drawguidance.ui.screens.canvasedit.components.BucketPaint) {
+        if (_mode.value != EditMode.SELECT && _mode.value != EditMode.DRAW) setMode(EditMode.SELECT)
+        _bucket.value = paint
+        _canvasPick.value = com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.BUCKET
+    }
+
+    fun stopBucket() {
+        _bucket.value = null
+        if (_canvasPick.value == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.BUCKET) _canvasPick.value = com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE
+    }
+
+    /**
+     * v64 K4e boya kutusuyla dokunuş: dokunulan eleman önce seçilir, sonra boyanır. Şekil ve yazıda dolgu (gradyanda
+     * dolgu gradyanı), kalemle çizilmiş kapalı çizimde iç alan (dolgu parçası eklenir), açık çizgide mürekkep rengi.
+     * Dokunulan yerde eleman yoksa içini çevreleyen kapalı çizim ya da şekil, o da yoksa çizgilerin çevirdiği alan
+     * (düz renkte) aranır; hiçbiri yoksa arka plan boyanır. Tek dokunuş tek geri alma adımıdır. Ne boyandı: "element",
+     * "region", "background" ya da null.
+     */
+    fun bucketAt(x: Float, y: Float, tolerance: Float): String? {
+        val paint = _bucket.value ?: return null
+        val c = store.canvas.value ?: return null
+        val point = Offset(x, y)
+        val locked = store.lockedIds()
+        val strokes = c.strokes
+        fun fillable(s: Stroke) = ElementOps.canFill(s) && !s.hidden && s.id !in locked &&
+            (paint.gradient == null || com.karapp.drawguidance.ui.screens.canvasedit.editor.InkFill.isClosed(s) ||
+                (s.shape != null && com.karapp.drawguidance.ui.drawing.ShapeRenderer.isFillable(s)) || s.brushType == BrushType.TEXT)
+        var targets: Set<String> = ElementOps.hitTest(store.currentIndex(), point, tolerance, locked)
+            ?.allIds?.filterTo(HashSet()) { id -> strokes.firstOrNull { it.id == id }?.let(::fillable) == true }.orEmpty()
+        if (targets.isEmpty()) {
+            val ink = com.karapp.drawguidance.ui.screens.canvasedit.editor.InkFill.closedAt(strokes, point, locked)
+            val shape = shapes.paintCandidates(point, locked).firstOrNull { fillable(it) && com.karapp.drawguidance.ui.drawing.ShapeRenderer.isFillable(it) }
+            fun rank(s: Stroke?) = if (s == null) -1L else s.order.toLong() * 1_000_000L + strokes.indexOfFirst { it.id == s.id }
+            val top = if (rank(ink) > rank(shape)) ink else shape
+            if (top != null) targets = setOf(top.id)
+        }
+        if (targets.isNotEmpty()) {
+            val ink = strokes.filter { it.id in targets && com.karapp.drawguidance.ui.screens.canvasedit.editor.InkFill.isClosed(it) }.mapTo(HashSet()) { it.id }
+            val updated = if (paint.gradient != null) {
+                val g = paint.gradient
+                val avg = String.format("#%06X", com.karapp.drawguidance.ui.drawing.Gradients.average(g) and 0xFFFFFF)
+                val withInk = com.karapp.drawguidance.ui.screens.canvasedit.editor.InkFill.apply(strokes, ink, avg)
+                val fillIds = (targets - ink) + ink.map { com.karapp.drawguidance.ui.screens.canvasedit.editor.InkFill.PREFIX + it }
+                ElementOps.fillGradient(withInk, fillIds, g)
+            } else {
+                val hex = paint.colorHex ?: return null
+                com.karapp.drawguidance.ui.screens.canvasedit.editor.InkFill.apply(ElementOps.fill(strokes, targets - ink, hex), ink, hex)
+            }
+            store.select(targets)
+            if (updated != strokes) store.commit(updated)
+            return "element"
+        }
+        // Çizgilerin çevirdiği alan (açık şeklin bölgesi, birden çok çizginin kapattığı alan): yalnız düz renkte
+        paint.colorHex?.let { hex ->
+            val before = shapes.regionColor.value
+            shapes.setRegionColor(hex)
+            val done = shapes.paintAt(point, locked)
+            shapes.setRegionColor(before)
+            if (done) return "region"
+        }
+        if (point.x < 0f || point.y < 0f || point.x > c.width || point.y > c.height) return null
+        store.select(emptySet())
+        applyBackground(paint.colorHex ?: c.pagePaperHex, c.pageBackground.copy(gradient = paint.gradient), false)
+        return "background"
     }
 
     /** Damlalık: noktadaki renk fırça rengi olur (bir kez; araç kapanır). Renk bulunduysa onu döndürür. */

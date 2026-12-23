@@ -136,4 +136,21 @@
     <string name="v64_at_dynamic_hint">Динамикалық қылқаламда тез сызсаңыз сызық жіңішкереді, баяу сызсаңыз жуандайды.</string>
     <string name="v64_help_vector_tools">Пішін өзгерту қылқаламдары, векторлық қарындаш, қисықтық шеңбері, лассолар және жолдарды біріктіру.</string>
     <string name="v64_help_artistic">Сызық, эллипс, тіктөртбұрыш, көпбұрыш, сынық сызық, Безье қисығы, еркін жол және динамикалық қылқалам.</string>
+    <!-- v64 K4e boya kutusu, gradyan aracı, fırça rengi -->
+    <string name="v64_bucket_hint">Түсті таңдап, бояйтын элементті түртіңіз. Түртілген элемент алдымен таңдалады, содан кейін боялады; тұйық қалам суретінің іші боялады. Бос жерді түртсеңіз, фон боялады.</string>
+    <string name="v64_gradient_tool">Градиент</string>
+    <string name="v64_gradient_hint">Градиентті баптап, оны қолданатын пішінді не тұйық суретті түртіңіз. Бос жерді түртсеңіз, фонға қолданылады.</string>
+    <string name="v64_bucket_start">Бояуды бастау</string>
+    <string name="v64_brush_color">Қылқалам түсі</string>
+    <string name="v64_grad_presets">Дайын градиенттер</string>
+    <string name="v64_grad_custom">Өз градиентіңізді жасау</string>
+    <string name="v64_grad_stops">Түс нүктелері</string>
+    <string name="v64_grad_add">Нүкте қосу</string>
+    <string name="v64_grad_remove">Нүктені жою</string>
+    <string name="v64_grad_left">Солға жылжыту</string>
+    <string name="v64_grad_right">Оңға жылжыту</string>
+    <string name="v64_grad_reverse">Кері аудару</string>
+    <string name="v64_grad_linear">Сызықтық</string>
+    <string name="v64_grad_radial">Шеңберлі</string>
+    <string name="v64_grad_angle">Бұрыш</string>
 </resources>

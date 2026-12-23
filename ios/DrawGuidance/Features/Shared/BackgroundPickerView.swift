@@ -14,6 +14,8 @@ struct BackgroundPickerView: View {
     var onGallery: ((Data) -> Void)?
     /// Galeriden seçilmiş, henüz eklenmemiş resmin önizlemesi (formda).
     var galleryPreview: CGImage?
+    /// v64 K4e sanatsal ve vektörel çizimde gradyan, pencerenin özel gradyan aracında (burada gösterilmez).
+    var showGradients = true
     @State private var photo: PhotosPickerItem?
 
     static let patternColors = ["#7C89A6", "#7C9CC9", "#6FA287", "#D9935B", "#E57373", "#9C7CC9", "#8C95A3", "#3D4A5C", "#C9A227", "#FFFFFF"]
@@ -22,8 +24,8 @@ struct BackgroundPickerView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            title(L("gradient_title"))
-            ScrollView(.horizontal, showsIndicators: false) {
+            if showGradients { title(L("gradient_title")) }
+            if showGradients { ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     tile(L("bg_none"), spec.gradient == nil, id: "bg_gradient_none") { noneIcon } action: { spec.gradient = nil }
                     ForEach(Array(Gradients.presets.enumerated()), id: \.offset) { i, g in
@@ -32,7 +34,7 @@ struct BackgroundPickerView: View {
                         } action: { spec.gradient = g }
                     }
                 }
-            }
+            } }
             title(L("bg_pattern"))
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {

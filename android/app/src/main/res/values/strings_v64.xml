@@ -136,4 +136,21 @@
     <string name="v64_at_dynamic_hint">Dinamik fırçada çizgi hızlı çizince incelir, yavaş çizince kalınlaşır.</string>
     <string name="v64_help_vector_tools">Şekillendirme fırçaları, vektör kalem, eğrilik çemberi, kementler ve yolları birleştirme.</string>
     <string name="v64_help_artistic">Çizgi, elips, dikdörtgen, çokgen, çoklu çizgi, Bezier eğrisi, serbest yol ve dinamik fırça.</string>
+    <!-- v64 K4e boya kutusu, gradyan aracı, fırça rengi -->
+    <string name="v64_bucket_hint">Rengi seç, sonra boyamak istediğin elemana dokun. Dokunulan eleman önce seçilir, sonra boyanır; kapalı kalem çiziminin içi boyanır. Boş yere dokunursan arka plan boyanır.</string>
+    <string name="v64_gradient_tool">Gradyan</string>
+    <string name="v64_gradient_hint">Gradyanı ayarla, sonra uygulamak istediğin şekle ya da kapalı çizime dokun. Boş yere dokunursan arka plana uygulanır.</string>
+    <string name="v64_bucket_start">Boyamaya başla</string>
+    <string name="v64_brush_color">Fırça rengi</string>
+    <string name="v64_grad_presets">Hazır gradyanlar</string>
+    <string name="v64_grad_custom">Özel gradyan oluştur</string>
+    <string name="v64_grad_stops">Renk durakları</string>
+    <string name="v64_grad_add">Durak ekle</string>
+    <string name="v64_grad_remove">Durağı sil</string>
+    <string name="v64_grad_left">Sola taşı</string>
+    <string name="v64_grad_right">Sağa taşı</string>
+    <string name="v64_grad_reverse">Ters çevir</string>
+    <string name="v64_grad_linear">Doğrusal</string>
+    <string name="v64_grad_radial">Dairesel</string>
+    <string name="v64_grad_angle">Açı</string>
 </resources>

@@ -318,10 +318,18 @@ struct AdvancedMenus: View {
             brush.toggleEraser()
         }
         // v63 Renk: çizim rengi (fırça ve şekil) ve arka plan rengi penceresi
-        ChromeButton(icon: "paintpalette.fill", label: L("v63_color"), selected: sheet == .color,
+        // v64 K4e sanatsal ve vektörel çizimde "Fırça rengi" (arka plan rengi yok) ve pencereden seçilen boya kutusu
+        let artBucket = V64BucketRules.applies(kind)
+        ChromeButton(icon: "paintpalette.fill", label: L(artBucket ? "v64_brush_color" : "v63_color"), selected: sheet == .color,
                      tint: Color(hex: brush.settings.colorHex), id: "color_button") { sheet = .color }
-        ChromeButton(icon: "drop.fill", label: L("fill_color"), selected: vm.mode == .PAINT, id: "paint_button", anchor: TutorialAnchor.FILL) {
-            vm.chooseMode(vm.mode == .PAINT ? .DRAW : .PAINT)
+        if artBucket {
+            ChromeButton(icon: "drop.fill", label: L("fill_color"), selected: vm.bucket?.isGradient == false, id: "paint_button", anchor: TutorialAnchor.FILL) {
+                if vm.bucket?.isGradient == false { vm.stopBucket() } else { sheet = .bucket }
+            }
+        } else {
+            ChromeButton(icon: "drop.fill", label: L("fill_color"), selected: vm.mode == .PAINT, id: "paint_button", anchor: TutorialAnchor.FILL) {
+                vm.chooseMode(vm.mode == .PAINT ? .DRAW : .PAINT)
+            }
         }
         if !notes {
             ChromeButton(icon: "eyedropper", label: L("v43_eyedropper"), selected: vm.canvasPick == .EYEDROPPER, id: "eyedropper",
@@ -436,9 +444,18 @@ struct AdvancedMenus: View {
             if shapeEditing {
                 ShapeEditToolRow(vm: vm, shapes: shapes, inEditRow: true)
             } else {
-                ForEach([ShapeTool.NODES, .LINES, .FILL], id: \.self) { t in
+                // v64 K4e sanatsal ve vektörel çizimde Alan boya yerine Boya kutusu ve Gradyan
+                ForEach(V64BucketRules.applies(kind) ? [ShapeTool.NODES, .LINES] : [ShapeTool.NODES, .LINES, .FILL], id: \.self) { t in
                     ChromeButton(icon: ShapeEditToolRow.icon(t), label: ShapeEditToolRow.label(t), selected: vm.pendingShapeTool == t, id: "edit_tool_\(t)") {
                         vm.editShapeWith(t)
+                    }
+                }
+                if V64BucketRules.applies(kind) {
+                    ChromeButton(icon: "drop.fill", label: L("fill_color"), selected: vm.bucket?.isGradient == false, id: "v64_edit_bucket") {
+                        if vm.bucket?.isGradient == false { vm.stopBucket() } else { sheet = .bucket }
+                    }
+                    ChromeButton(icon: "square.fill.on.square.fill", label: L("v64_gradient_tool"), selected: vm.bucket?.isGradient == true, id: "v64_edit_gradient") {
+                        if vm.bucket?.isGradient == true { vm.stopBucket() } else { sheet = .gradient }
                     }
                 }
             }

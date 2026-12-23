@@ -101,6 +101,7 @@ fun BackgroundSheet(
     var draftPaper by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(paperHex) }
     var draftState by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BackgroundDraft(spec)) }
     val draft = draftState.spec
+    var paletteKey by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
     val dirty = draft != spec || !draftPaper.equals(paperHex, ignoreCase = true)
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) onGallery(uri) { assetId ->
@@ -146,12 +147,18 @@ fun BackgroundSheet(
                         Modifier.size(36.dp).clip(CircleShape)
                             .border(if (chosen) 3.dp else 1.dp, if (chosen) colors.accent else colors.contentMuted.copy(alpha = 0.4f), CircleShape)
                             .padding(4.dp).background(hexToColor(hex), CircleShape)
-                            .clickable { draftPaper = hex }
+                            .clickable { draftPaper = hex; paletteKey++ }
                             .semantics { contentDescription = hex; if (chosen) selected = true },
                     )
                 }
             }
+            // v64 K4e sanatsal ve vektörel çizimde kâğıt rengi renk seçiciyle (HSV/RGB), gradyan özel araçla
+            val advanced = V64BucketRules.applies(kind)
+            if (advanced) androidx.compose.runtime.key(paletteKey) {
+                HsvColorPicker(colorHex = draftPaper, onColorChange = { draftPaper = it.uppercase() }, modifier = Modifier.testTag("v64_bg_color_picker"))
+            }
             BackgroundPicker(
+                advancedGradient = advanced,
                 usage = if (kind.isNotes) PaperUsage.NOTE else PaperUsage.ART,
                 paperHex = draftPaper,
                 spec = draft,

@@ -136,4 +136,21 @@
     <string name="v64_at_dynamic_hint">With the dynamic brush, lines get thinner when drawn fast and thicker when drawn slowly.</string>
     <string name="v64_help_vector_tools">Reshaping brushes, vector pencil, curvature circle, lassos and joining paths.</string>
     <string name="v64_help_artistic">Line, ellipse, rectangle, polygon, polyline, Bezier curve, freehand path and dynamic brush.</string>
+    <!-- v64 K4e boya kutusu, gradyan aracı, fırça rengi -->
+    <string name="v64_bucket_hint">Pick a color, then tap the element to paint. The tapped element is selected first, then painted; a closed pen drawing gets its inside filled. Tap an empty spot to paint the background.</string>
+    <string name="v64_gradient_tool">Gradient</string>
+    <string name="v64_gradient_hint">Set up the gradient, then tap the shape or closed drawing to apply it. Tap an empty spot to apply it to the background.</string>
+    <string name="v64_bucket_start">Start painting</string>
+    <string name="v64_brush_color">Brush color</string>
+    <string name="v64_grad_presets">Preset gradients</string>
+    <string name="v64_grad_custom">Create custom gradient</string>
+    <string name="v64_grad_stops">Color stops</string>
+    <string name="v64_grad_add">Add stop</string>
+    <string name="v64_grad_remove">Delete stop</string>
+    <string name="v64_grad_left">Move left</string>
+    <string name="v64_grad_right">Move right</string>
+    <string name="v64_grad_reverse">Reverse</string>
+    <string name="v64_grad_linear">Linear</string>
+    <string name="v64_grad_radial">Radial</string>
+    <string name="v64_grad_angle">Angle</string>
 </resources>

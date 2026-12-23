@@ -278,13 +278,23 @@ struct BackgroundSheet: View {
                     ColorPicker(L("canvas_background_color_label"), selection: Binding(
                         get: { Color(hex: store.canvas?.pagePaperHex ?? "#FFFFFF") ?? .white },
                         set: { vm.setBackgroundColor($0.hexRGB, coalesce: "bg-color") }), supportsOpacity: false)
+                    // v64 K4e sanatsal ve vektörel çizimde renk HSV/RGB kanallarıyla, gradyan özel araçla
+                    if V64BucketRules.applies(kind) {
+                        V64ColorChannels(hex: Binding(get: { (store.canvas?.pagePaperHex ?? "#FFFFFF").uppercased() },
+                                                      set: { vm.setBackgroundColor($0, coalesce: "bg-color") }))
+                            .accessibilityIdentifier("v64_bg_color_picker")
+                        Text(L("gradient_title")).font(.caption.bold()).foregroundStyle(.secondary)
+                        V64GradientTool(value: Binding(get: { store.canvas?.pageBackground.gradient },
+                                                       set: { g in var spec = store.canvas?.pageBackground ?? BackgroundSpec(); spec.gradient = g; vm.setBackgroundSpec(spec) }))
+                    }
                     // v23 desen, resim ve gradyan (Android çizim ekranındaki arka plan penceresi)
                     BackgroundPickerView(
                         usage: kind.isNotes ? .NOTE : .ART,
                         paperHex: store.canvas?.pagePaperHex ?? "#FFFFFF",
                         spec: Binding(get: { store.canvas?.pageBackground ?? BackgroundSpec() }, set: { vm.setBackgroundSpec($0) }),
                         showImages: kind != .COMIC,
-                        onGallery: { vm.importBackground($0) })
+                        onGallery: { vm.importBackground($0) },
+                        showGradients: !V64BucketRules.applies(kind))
                     if vm.backgroundPerPage() {
                         Button(L("bg_apply_all")) { vm.applyBackgroundToAllPages() }
                             .accessibilityIdentifier("bg_apply_all")

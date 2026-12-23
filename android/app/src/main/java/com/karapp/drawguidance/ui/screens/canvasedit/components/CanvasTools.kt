@@ -137,7 +137,7 @@ internal abstract class CanvasTool {
 }
 
 /** v43 tuval üstü yardımcı araçlar: damlalık (Çiz ve Seç'te), dikdörtgenle ve kalemle alan seçimi (Seç'te). */
-enum class CanvasPick { NONE, EYEDROPPER, RECT_SELECT, LASSO_SELECT, /** v56 */ MAGIC_WAND, /** v56 */ LASSO_FILL }
+enum class CanvasPick { NONE, EYEDROPPER, RECT_SELECT, LASSO_SELECT, /** v56 */ MAGIC_WAND, /** v56 */ LASSO_FILL, /** v64 K4e */ BUCKET }
 
 internal object CanvasTools {
     fun create(mode: EditMode, pick: CanvasPick): CanvasTool = when {
@@ -147,6 +147,7 @@ internal object CanvasTools {
         pick == CanvasPick.LASSO_SELECT && mode == EditMode.SELECT -> LassoSelectTool()
         pick == CanvasPick.MAGIC_WAND && mode == EditMode.SELECT -> MagicWandTool()
         pick == CanvasPick.LASSO_FILL && mode == EditMode.SELECT -> LassoSelectTool(fill = true)
+        pick == CanvasPick.BUCKET && (mode == EditMode.SELECT || mode == EditMode.DRAW) -> BucketTool()
         else -> create(mode)
     }
 
@@ -495,6 +496,11 @@ internal class RectSelectTool : CanvasTool() {
 }
 
 /** v43 kalemle alan seçimi: çizilen kapalı çizginin içindeki elemanlar seçilir (çizgi tuvale eklenmez). */
+/** v64 K4e boya kutusu: dokunulan eleman seçilip boyanır (boşsa arka plan); sürükleme görünümü kaydırır. */
+internal class BucketTool : CanvasTool() {
+    override fun tap(ctx: GestureContext, point: Offset, upTime: Long) = ctx.actions.onBucket(point, ctx.hitTolerance)
+}
+
 /** v56 sihirli değnek: dokunulan elemana (ölçüt ve toleransa göre) benzeyen elemanlar seçilir; sürükleme kaydırır. */
 internal class MagicWandTool : CanvasTool() {
     override fun tap(ctx: GestureContext, point: Offset, upTime: Long) = ctx.actions.onMagicWand(point, ctx.hitTolerance)

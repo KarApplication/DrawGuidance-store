@@ -523,7 +523,7 @@ class ShapeController(
     }
 
     /** Dokunulan yerdeki boyanabilir şekiller: en üstteki önce; kilitli/gizli olanlar ve kutusu dışında kalanlar yok. */
-    private fun paintCandidates(point: Offset, locked: Set<String>): List<Stroke> {
+    internal fun paintCandidates(point: Offset, locked: Set<String>): List<Stroke> {
         val current = store.canvas.value ?: return emptyList()
         return current.strokes.withIndex()
             // v45 kalem şeklindeki fırça boyası ayrı bir şekil değil, boyadır: boyanacak şekil sayılmaz

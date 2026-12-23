@@ -54,9 +54,12 @@ fun V63ColorSheet(
     onBackgroundColor: (String) -> Unit,
     onDismiss: () -> Unit,
     onEyedropper: (() -> Unit)? = null,
+    /** v64 K4e yalnız fırça rengi: arka plan sekmesi yok, başlık "Fırça rengi". */
+    brushOnly: Boolean = false,
 ) {
     val colors = NeuTheme.colors
     var target by rememberSaveable { mutableStateOf(ColorTarget.DRAW) }
+    if (brushOnly) target = ColorTarget.DRAW
     var drawNow by remember { mutableStateOf(drawHex.uppercase()) }
     var bgNow by remember { mutableStateOf(backgroundHex.uppercase()) }
     val current = if (target == ColorTarget.DRAW) drawNow else bgNow
@@ -71,12 +74,12 @@ fun V63ColorSheet(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.v63_color_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+                Text(stringResource(if (brushOnly) R.string.v64_brush_color else R.string.v63_color_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
                 if (onEyedropper != null && target == ColorTarget.DRAW) NeuIconButton(
                     Icons.Filled.Colorize, stringResource(R.string.v43_eyedropper), onEyedropper, modifier = Modifier.testTag("v63_color_eyedropper"),
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (!brushOnly) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 ColorTargetChip(stringResource(R.string.v63_color_draw), drawNow, target == ColorTarget.DRAW, { target = ColorTarget.DRAW }, "v63_color_tab_draw")
                 ColorTargetChip(stringResource(R.string.v63_color_bg), bgNow, target == ColorTarget.BACKGROUND, { target = ColorTarget.BACKGROUND }, "v63_color_tab_bg")
             }

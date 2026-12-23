@@ -323,6 +323,9 @@ fun CanvasEditScreen(
     val penAnchors by viewModel.penAnchors.collectAsState()
     val penPending by viewModel.penPending.collectAsState()
     val canvasPick by viewModel.canvasPick.collectAsState()
+    // v64 K4e boya kutusu (sanatsal ve vektörel çizim): null kapalı, false renk, true gradyan penceresi
+    val bucketPaint by viewModel.bucket.collectAsState()
+    var bucketSheet by remember { mutableStateOf<Boolean?>(null) }
     val v56Area by viewModel.area.collectAsState()
     val harmonyDraft by viewModel.harmonyDraft.collectAsState()
     val placeDraft by viewModel.placeDraft.collectAsState()
@@ -747,6 +750,7 @@ fun CanvasEditScreen(
             onRectSelect = viewModel::rectSelect,
             onLassoSelect = viewModel::lassoSelect,
             onMagicWand = viewModel::magicWand,
+            onBucket = { p, t -> viewModel.bucketAt(p.x, p.y, t) },
             onLassoFill = { viewModel.lassoFill(it) },
             onPenEditDrag = viewModel::penEditDrag,
             onPenEraserFinished = { points, id -> viewModel.onStrokeFinished(points, id, penEraser = true) },
@@ -848,7 +852,12 @@ fun CanvasEditScreen(
         if (chosen.size == 1) viewModel.hideElements() else if (chosen.isNotEmpty() || hiddenCount > 0) hideOpen = true
     }
     val onCropTool: () -> Unit = { if (mode == EditMode.CROP) viewModel.finishAction() else viewModel.startAction(EditMode.CROP) }
-    val fillTool = ToolItem(Icons.Filled.FormatColorFill, stringResource(R.string.fill_color), { fillInitial = viewModel.currentFillColor() })
+    val artBucket = com.karapp.drawguidance.ui.screens.canvasedit.components.V64BucketRules.applies(kind)
+    val fillTool = if (artBucket) ToolItem(
+        Icons.Filled.FormatColorFill, stringResource(R.string.fill_color),
+        { if (bucketPaint?.isGradient == false) viewModel.stopBucket() else bucketSheet = false },
+        selected = bucketPaint?.isGradient == false, tag = "v64_draw_bucket",
+    ) else ToolItem(Icons.Filled.FormatColorFill, stringResource(R.string.fill_color), { fillInitial = viewModel.currentFillColor() })
     val cropTool = ToolItem(Icons.Filled.Crop, stringResource(R.string.mode_crop), onCropTool, selected = mode == EditMode.CROP)
     // v24 arka plan (kağıt rengi, desen, resim): Düzenle ve Çiz üst menülerinde
     val backgroundTool = ToolItem(Icons.Filled.Wallpaper, stringResource(R.string.add_background), { backgroundOpen = true }, selected = backgroundOpen || backgroundEdit)
@@ -905,7 +914,21 @@ fun CanvasEditScreen(
     )
     // v34 Düzenle: şekil düzenlemenin araçları doğrudan (seçili şekil o araçla açılır; seçim yoksa dokunulan şekil)
     val pendingShapeTool by viewModel.pendingShapeTool.collectAsState()
-    val shapeDirectTools = shapeDirectTools(pendingShapeTool, viewModel::editShapeWith)
+    val shapeDirectTools = shapeDirectTools(pendingShapeTool, viewModel::editShapeWith).let { tools ->
+        if (!artBucket) tools else tools.filterNot { it.tag == "edit_fill" } + listOf(
+            // v64 K4e Düzenle'de Alan boya yerine Boya kutusu ve Gradyan (pencereden seçilip dokunulan elemana uygulanır)
+            ToolItem(
+                Icons.Filled.FormatColorFill, stringResource(R.string.fill_color),
+                { if (bucketPaint?.isGradient == false) viewModel.stopBucket() else bucketSheet = false },
+                selected = bucketPaint?.isGradient == false, tag = "v64_edit_bucket",
+            ),
+            ToolItem(
+                Icons.Filled.Gradient, stringResource(R.string.v64_gradient_tool),
+                { if (bucketPaint?.isGradient == true) viewModel.stopBucket() else bucketSheet = true },
+                selected = bucketPaint?.isGradient == true, tag = "v64_edit_gradient",
+            ),
+        )
+    }
     // Taşı: seçimin konumu, ok düğmeleri (1 ya da 10 px), sayfada ortala
     val selectionOrigin = remember(canvas?.strokes, selectedIds) { viewModel.selectionOrigin() }
     val step = moveStep.toFloat()
@@ -1048,7 +1071,9 @@ fun CanvasEditScreen(
             onTogglePanel = viewModel::togglePanel,
             modifier = if (fill) Modifier.fillMaxWidth() else Modifier,
             fillWidth = fill,
-            onFill = { fillInitial = viewModel.currentFillColor() },
+            onFill = fillTool.onClick,
+            fillActive = artBucket && bucketPaint?.isGradient == false,
+            colorLabel = if (artBucket) stringResource(R.string.v64_brush_color) else null,
             drawToolsEnabled = mode.allowsDrawTools,
             canRedo = canRedo,
             onRedo = viewModel::redo,
@@ -1117,7 +1142,7 @@ fun CanvasEditScreen(
             if (!eraserOn) viewModel.toggleEraser()
         }))
         // v63 Renk: çizim rengi (fırça ve şekil) ve arka plan rengi; çocuk modunda kendi paleti var
-        if (!kids) add(com.karapp.drawguidance.ui.screens.canvasedit.components.SimpleTool("color", Icons.Filled.Palette, stringResource(R.string.v63_color), colorToolOpen, { colorToolOpen = true }))
+        if (!kids) add(com.karapp.drawguidance.ui.screens.canvasedit.components.SimpleTool("color", Icons.Filled.Palette, stringResource(if (artBucket) R.string.v64_brush_color else R.string.v63_color), colorToolOpen, { colorToolOpen = true }))
         add(com.karapp.drawguidance.ui.screens.canvasedit.components.SimpleTool("shape", Icons.Filled.Category, simpleTexts.shape, mode == EditMode.SHAPE, viewModel::openShapePicker))
         if (kids) add(challengeUi.tool())
         if (kind == com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_ART) add(practiceUi.tool(practiceRun != null))
@@ -2971,6 +2996,8 @@ fun CanvasEditScreen(
                     viewModel.updateBrushColor(hex)
                 },
                 onBackgroundColor = { hex -> viewModel.setBackgroundColor(hex, coalesce = "v63_bg_color") },
+                // v64 K4e sanatsal ve vektörel çizimde yalnız fırça rengi (arka plan Arka plan penceresinde)
+                brushOnly = artBucket,
                 onDismiss = { colorToolOpen = false; viewModel.endCoalesce() },
                 onEyedropper = if (kind.isNotes) null else ({ colorToolOpen = false; viewModel.eyedropFromColorSheet() }),
             )
@@ -3080,6 +3107,15 @@ fun CanvasEditScreen(
                 onColor = { viewModel.setBackgroundColor(it) },
                 onDismiss = { simpleBackgroundOpen = false },
                 onTransform = if (viewModel.backgroundTransform.available()) { { simpleBackgroundOpen = false; backgroundEdit = true } } else null,
+            )
+        }
+        bucketSheet?.let { gradientMode ->
+            com.karapp.drawguidance.ui.screens.canvasedit.components.V64BucketSheet(
+                gradientMode = gradientMode,
+                initialColorHex = bucketPaint?.colorHex ?: brush.colorHex,
+                initialGradient = bucketPaint?.gradient,
+                onStart = viewModel::startBucket,
+                onDismiss = { bucketSheet = null },
             )
         }
         fillInitial?.let { initial ->

@@ -195,6 +195,8 @@ class CanvasActions(
     val onLassoSelect: (List<Offset>) -> Unit = {},
     /** v56 sihirli değnek: dokunulan elemana benzeyenler seçilir. */
     val onMagicWand: (Offset, Float) -> Unit = { _, _ -> },
+    /** v64 K4e boya kutusuyla dokunuş. */
+    val onBucket: (Offset, Float) -> Unit = { _, _ -> },
     /** v56 kement dolgu: çizilen kapalı yol fırça rengiyle doldurulur. */
     val onLassoFill: (List<Offset>) -> Unit = {},
     val onPenEditDrag: (point: Offset, done: Boolean) -> Unit = { _, _ -> },

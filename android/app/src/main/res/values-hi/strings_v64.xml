@@ -136,4 +136,21 @@
     <string name="v64_at_dynamic_hint">डायनेमिक ब्रश से तेज़ खींचने पर रेखा पतली और धीमे खींचने पर मोटी होती है।</string>
     <string name="v64_help_vector_tools">आकार बदलने वाले ब्रश, वेक्टर पेंसिल, वक्रता वृत्त, लैसो और पथ जोड़ना।</string>
     <string name="v64_help_artistic">रेखा, दीर्घवृत्त, आयत, बहुभुज, पॉलीलाइन, बेज़ियर वक्र, फ्रीहैंड पथ और डायनेमिक ब्रश।</string>
+    <!-- v64 K4e boya kutusu, gradyan aracı, fırça rengi -->
+    <string name="v64_bucket_hint">रंग चुनें, फिर जिस तत्व को रंगना है उस पर टैप करें। टैप किया गया तत्व पहले चुना जाता है, फिर रंगा जाता है; बंद पेन ड्रॉइंग का अंदरूनी भाग भरा जाता है। खाली जगह पर टैप करें तो पृष्ठभूमि रंगी जाती है।</string>
+    <string name="v64_gradient_tool">ग्रेडिएंट</string>
+    <string name="v64_gradient_hint">ग्रेडिएंट सेट करें, फिर उसे लगाने के लिए आकृति या बंद ड्रॉइंग पर टैप करें। खाली जगह पर टैप करें तो यह पृष्ठभूमि पर लगता है।</string>
+    <string name="v64_bucket_start">रंगना शुरू करें</string>
+    <string name="v64_brush_color">ब्रश का रंग</string>
+    <string name="v64_grad_presets">तैयार ग्रेडिएंट</string>
+    <string name="v64_grad_custom">कस्टम ग्रेडिएंट बनाएँ</string>
+    <string name="v64_grad_stops">रंग स्टॉप</string>
+    <string name="v64_grad_add">स्टॉप जोड़ें</string>
+    <string name="v64_grad_remove">स्टॉप हटाएँ</string>
+    <string name="v64_grad_left">बाएँ ले जाएँ</string>
+    <string name="v64_grad_right">दाएँ ले जाएँ</string>
+    <string name="v64_grad_reverse">उलटें</string>
+    <string name="v64_grad_linear">रेखीय</string>
+    <string name="v64_grad_radial">वृत्ताकार</string>
+    <string name="v64_grad_angle">कोण</string>
 </resources>

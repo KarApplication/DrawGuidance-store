@@ -136,4 +136,21 @@
     <string name="v64_at_dynamic_hint">다이나믹 브러시는 빠르게 그리면 가늘고 천천히 그리면 굵어집니다.</string>
     <string name="v64_help_vector_tools">모양 변형 브러시, 벡터 연필, 3점 원, 올가미, 패스 연결.</string>
     <string name="v64_help_artistic">선, 타원, 사각형, 다각형, 폴리라인, 베지어 곡선, 자유 패스, 다이나믹 브러시.</string>
+    <!-- v64 K4e boya kutusu, gradyan aracı, fırça rengi -->
+    <string name="v64_bucket_hint">색을 고른 뒤 칠할 요소를 탭하세요. 탭한 요소가 먼저 선택되고 칠해집니다. 닫힌 펜 그림은 안쪽이 채워집니다. 빈 곳을 탭하면 배경이 칠해집니다.</string>
+    <string name="v64_gradient_tool">그라디언트</string>
+    <string name="v64_gradient_hint">그라디언트를 설정한 뒤 적용할 도형이나 닫힌 그림을 탭하세요. 빈 곳을 탭하면 배경에 적용됩니다.</string>
+    <string name="v64_bucket_start">칠하기 시작</string>
+    <string name="v64_brush_color">브러시 색</string>
+    <string name="v64_grad_presets">기본 그라디언트</string>
+    <string name="v64_grad_custom">사용자 그라디언트 만들기</string>
+    <string name="v64_grad_stops">색 정지점</string>
+    <string name="v64_grad_add">정지점 추가</string>
+    <string name="v64_grad_remove">정지점 삭제</string>
+    <string name="v64_grad_left">왼쪽으로</string>
+    <string name="v64_grad_right">오른쪽으로</string>
+    <string name="v64_grad_reverse">뒤집기</string>
+    <string name="v64_grad_linear">선형</string>
+    <string name="v64_grad_radial">원형</string>
+    <string name="v64_grad_angle">각도</string>
 </resources>

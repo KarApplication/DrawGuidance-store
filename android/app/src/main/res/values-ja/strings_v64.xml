@@ -136,4 +136,21 @@
     <string name="v64_at_dynamic_hint">ダイナミックブラシでは速く描くと細く、ゆっくり描くと太くなります。</string>
     <string name="v64_help_vector_tools">変形ブラシ、ベクター鉛筆、3点円、なげなわ、パスの連結。</string>
     <string name="v64_help_artistic">直線、楕円、長方形、多角形、折れ線、ベジェ曲線、フリーハンドパス、ダイナミックブラシ。</string>
+    <!-- v64 K4e boya kutusu, gradyan aracı, fırça rengi -->
+    <string name="v64_bucket_hint">色を選んでから、塗りたい要素をタップします。タップした要素がまず選択され、次に塗られます。閉じたペン描画は内側が塗られます。何もない所をタップすると背景が塗られます。</string>
+    <string name="v64_gradient_tool">グラデーション</string>
+    <string name="v64_gradient_hint">グラデーションを設定し、適用したい図形か閉じた描画をタップします。何もない所をタップすると背景に適用されます。</string>
+    <string name="v64_bucket_start">塗り始める</string>
+    <string name="v64_brush_color">ブラシの色</string>
+    <string name="v64_grad_presets">プリセット</string>
+    <string name="v64_grad_custom">カスタムを作成</string>
+    <string name="v64_grad_stops">カラーストップ</string>
+    <string name="v64_grad_add">ストップを追加</string>
+    <string name="v64_grad_remove">ストップを削除</string>
+    <string name="v64_grad_left">左へ移動</string>
+    <string name="v64_grad_right">右へ移動</string>
+    <string name="v64_grad_reverse">反転</string>
+    <string name="v64_grad_linear">線形</string>
+    <string name="v64_grad_radial">円形</string>
+    <string name="v64_grad_angle">角度</string>
 </resources>

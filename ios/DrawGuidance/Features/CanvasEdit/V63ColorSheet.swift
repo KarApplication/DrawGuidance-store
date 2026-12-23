@@ -11,6 +11,8 @@ struct V63ColorSheet: View {
     @ObservedObject var brush: BrushController
     @Environment(\.dismiss) private var dismiss
     @State private var target: Target = .draw
+    /// v64 K4e sanatsal ve vektörel çizimde yalnız fırça rengi.
+    private var brushOnly: Bool { V64BucketRules.applies(store.canvas?.kind) }
 
     static let quick = ["#1E1E1E", "#FFFFFF", "#E53935", "#FB8C00", "#FDD835", "#43A047", "#00897B", "#1E88E5", "#3949AB", "#8E24AA", "#D81B60", "#6D4C41"]
 
@@ -33,12 +35,12 @@ struct V63ColorSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Picker("", selection: $target) {
+                    if !brushOnly { Picker("", selection: $target) {
                         Text(L("v63_color_draw")).tag(Target.draw)
                         Text(L("v63_color_bg")).tag(Target.background)
                     }
                     .pickerStyle(.segmented)
-                    .accessibilityIdentifier("v63_color_tabs")
+                    .accessibilityIdentifier("v63_color_tabs") }
                     Text(L(target == .draw ? "v63_color_draw_hint" : "v63_color_bg_hint")).font(.caption).foregroundStyle(.secondary)
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 10) {
                         ForEach(Self.quick, id: \.self) { hex in
@@ -59,7 +61,7 @@ struct V63ColorSheet: View {
                 }
                 .padding(16)
             }
-            .navigationTitle(L("v63_color"))
+            .navigationTitle(L(brushOnly ? "v64_brush_color" : "v63_color"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("close")) { vm.store.endCoalesce(); dismiss() } } }
         }

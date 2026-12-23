@@ -132,6 +132,25 @@ Eski tek "Vektör araçları" düğmesi kalktı (yalnız vektörel çizim, Andro
 - Kapsam notu: fırça özelliklerinin tamamı için ayrıca görsel denetim yapılmadı; ölçüm testi konum/boyut bölümünü ve
   bölümdeki bütün düğmelerin üst üste binmemesini kapsıyor.
 
+## K4e (tamam, 23 Aralık 2026): boya kutusu, gradyan aracı, fırça rengi
+
+Yalnız sanatsal ve vektörel çizim (`V64BucketRules`), Android ve iOS:
+- **Boya kutusu** (Çiz'deki boya kutusu ve Düzenle'deki eski "Alan boya" tek adla): önce pencere (`V64BucketSheet`; hızlı
+  renkler + HSV/RGB), "Boyamaya başla" ile `CanvasPick.BUCKET` açılır, Çiz ya da Seç'te kalınır. Dokunuş (`bucketAt`):
+  dokunulan eleman önce seçilir sonra boyanır (şekil/yazı dolgusu, kapalı kalem çiziminin içi `InkFill`, açık çizgide
+  mürekkep); eleman yoksa içini çevreleyen kapalı çizim/şekil, o da yoksa çizgilerin çevirdiği alan (`shapes.paintAt`);
+  hiçbiri yoksa arka plan (`applyBackground`, tek geri alma adımı). Mod değişince (Seç/Çiz dışı) kapanır.
+- **Gradyan** (Düzenle): aynı akış, pencerede özel gradyan aracı; şekil/yazı/kapalı çizime dolgu gradyanı, boşta arka plana.
+- **Gradyan aracı** (`V64GradientTool`, iOS aynı adla): hazır gradyanlar, 2–6 durak (ekle, sil, sola/sağa taşı, ters
+  çevir, durağın rengi HSV/RGB), doğrusal/dairesel, açı kaydırıcısı, önizleme. Duraklar eşit aralıklı (`GradientSpec`
+  konum taşımıyor; "taşı" sırayı değiştirir).
+- **Fırça rengi**: Çiz menüsündeki Renk'in adı; pencerede arka plan sekmesi yok (`V63ColorSheet(brushOnly)`).
+- **Arka plan penceresi**: kâğıt rengi HSV/RGB seçiciyle, gradyan özel araçla (eski gradyan şeridi gizli).
+- Şekil düzenlemedeki alan boyama ("Boya kutusu" adıyla) aynen duruyor. Not almada ve çizgi romanda eski davranış.
+
+Testler: Android `V64K4eRulesTest` (2), `V64K4eUiTest` (3); `V39BucketAndSuggestTest.advancedPendingRegionFillSelectsThenPaints`
+çizgi romana alındı. iOS `V64K4eTests` (2). Önceden bozuk (taban 4bc3d13'te de): `V39GatingUiTest.suggestionShownButLockedOnFree`.
+
 ## Sıradaki: K4c (Krita gibi sanatsal çizim), sonra K5
 
 Efektler penceresi (12 kategori; vektör şekline raster efekt canlı efekt olarak).

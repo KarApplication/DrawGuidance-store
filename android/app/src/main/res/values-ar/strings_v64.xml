@@ -136,4 +136,21 @@
     <string name="v64_at_dynamic_hint">مع الفرشاة الديناميكية يصبح الخط أرفع عند الرسم بسرعة وأسمك عند الرسم ببطء.</string>
     <string name="v64_help_vector_tools">فرش إعادة التشكيل والقلم المتجه ودائرة الانحناء وأدوات اللاسو وربط المسارات.</string>
     <string name="v64_help_artistic">خط وقطع ناقص ومستطيل ومضلع وخط متعدد ومنحنى بيزييه ومسار حر وفرشاة ديناميكية.</string>
+    <!-- v64 K4e boya kutusu, gradyan aracı, fırça rengi -->
+    <string name="v64_bucket_hint">اختر لونًا ثم المس العنصر الذي تريد تلوينه. يُحدَّد العنصر الملموس أولًا ثم يُلوَّن؛ ويُملأ داخل الرسم المغلق بالقلم. المس مكانًا فارغًا لتلوين الخلفية.</string>
+    <string name="v64_gradient_tool">تدرّج</string>
+    <string name="v64_gradient_hint">اضبط التدرّج ثم المس الشكل أو الرسم المغلق لتطبيقه. المس مكانًا فارغًا لتطبيقه على الخلفية.</string>
+    <string name="v64_bucket_start">ابدأ التلوين</string>
+    <string name="v64_brush_color">لون الفرشاة</string>
+    <string name="v64_grad_presets">تدرّجات جاهزة</string>
+    <string name="v64_grad_custom">إنشاء تدرّج مخصّص</string>
+    <string name="v64_grad_stops">نقاط الألوان</string>
+    <string name="v64_grad_add">إضافة نقطة</string>
+    <string name="v64_grad_remove">حذف النقطة</string>
+    <string name="v64_grad_left">نقل لليسار</string>
+    <string name="v64_grad_right">نقل لليمين</string>
+    <string name="v64_grad_reverse">عكس</string>
+    <string name="v64_grad_linear">خطي</string>
+    <string name="v64_grad_radial">دائري</string>
+    <string name="v64_grad_angle">الزاوية</string>
 </resources>

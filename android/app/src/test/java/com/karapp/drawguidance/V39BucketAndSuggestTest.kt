@@ -228,7 +228,8 @@ class V39BucketAndSuggestTest : V37KidsBase() {
 
     @Test
     fun advancedPendingRegionFillSelectsThenPaints() {
-        open(CanvasKind.ART, "Alan boya", ai = false)
+        // v64 K4e sanatsal ve vektörel çizimde Düzenle'de Alan boya yerine Boya kutusu var; bekleyen alan boya çizgi romanda
+        open(CanvasKind.COMIC, "Alan boya", ai = false)
         compose.runOnIdle {
             vm().selectShapeId("lib.kid_house")
             vm().addShapeAt("g-h", Offset(500f, 500f))
