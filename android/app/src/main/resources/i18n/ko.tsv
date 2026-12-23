@@ -3997,3 +3997,724 @@ Sıvının yoğunluğu	액체의 밀도
 Açık hava basıncı	대기압
 Basınç farkı	압력 차
 Gazın basıncı	기체의 압력
+1. cismin hızı	물체 1의 속도
+2. cismin hızı	물체 2의 속도
+1. cismin kütlesi	물체 1의 질량
+2. cismin kütlesi	물체 2의 질량
+1. cismin son hızı	물체 1의 나중 속도
+2. cismin son hızı	물체 2의 나중 속도
+1. dalganın dalga boyu	파동 1의 파장
+2. dalganın dalga boyu	파동 2의 파장
+1. dalganın genliği	파동 1의 진폭
+2. dalganın genliği	파동 2의 진폭
+1. direnç	저항 1
+2. direnç	저항 2
+3. direnç	저항 3
+4. direnç	저항 4
+1. koldaki akım	가지 1의 전류
+2. koldaki akım	가지 2의 전류
+1. kondansatörün sığası	축전기 1의 전기 용량
+2. kondansatörün sığası	축전기 2의 전기 용량
+1. kuvvet	힘 1
+2. kuvvet	힘 2
+3. kuvvet	힘 3
+1. kuvvetin açısı	힘 1의 각도
+2. kuvvetin açısı	힘 2의 각도
+3. kuvvetin açısı	힘 3의 각도
+1. kütle	질량 1
+2. kütle	질량 2
+1. maddenin kütlesi	물질 1의 질량
+2. maddenin kütlesi	물질 2의 질량
+1. maddenin sıcaklığı	물질 1의 온도
+2. maddenin sıcaklığı	물질 2의 온도
+1. maddenin öz ısısı	물질 1의 비열
+2. maddenin öz ısısı	물질 2의 비열
+1. pilin gerilimi	전지 1의 전압
+2. pilin gerilimi	전지 2의 전압
+1. rengi kapat	색 1 끄기
+2. rengi kapat	색 2 끄기
+3. rengi kapat	색 3 끄기
+1. renk	색 1
+2. renk	색 2
+3. renk	색 3
+1. yayın sabiti	용수철 1의 상수
+2. yayın sabiti	용수철 2의 상수
+1. yük	전하 1
+2. yük	전하 2
+1. çarkın diş sayısı	톱니바퀴 1의 톱니 수
+2. çarkın diş sayısı	톱니바퀴 2의 톱니 수
+1. çarkın dönme hızı	톱니바퀴 1의 회전 속도
+2. çarkın dönme hızı	톱니바퀴 2의 회전 속도
+1. çarkın torku	톱니바퀴 1의 토크
+2. çarkın torku	톱니바퀴 2의 토크
+A girişi	입력 A
+B girişi	입력 B
+A = 1	A = 1
+B = 1	B = 1
+Aktif bölge (yükselteç)	활성 영역 (증폭기)
+Akı değişimi	자속 변화
+Akım geçen tel	전류가 흐르는 도선
+Akım kazancı	전류 증폭률
+Akım makarası	솔레노이드
+Akımın gerilimden geri kalması	전압에 대한 전류의 지연
+Akımın manyetik alanı	전류의 자기장
+Akıntının hızı	강물의 속력
+Akıntıya karşı yönelme açısı	물살을 거스르는 각도
+Akışkanın yoğunluğu	유체의 밀도
+Alfa, beta ve gama ışınlarının girginliği	알파선, 베타선, 감마선의 투과력
+Alt sıvının yoğunluğu	아래 액체의 밀도
+Alt sıvının yükselmesi	아래 액체의 상승 높이
+Alternatif akım ve fazör	교류와 위상자
+Alçaltıcı	감압
+Alüminyum	알루미늄
+Alüminyumu kaldır	알루미늄 치우기
+Alınan ısı	흡수한 열
+Alınıp verilen ısı	주고받은 열량
+Ampermetre	전류계
+Ampermetre ve voltmetre okuma	전류계와 전압계 읽기
+Artı yüklü çubuk	양전하를 띤 막대
+Asansörde görünür ağırlık	엘리베이터에서의 겉보기 무게
+Asansörün ivmesi (yukarı artı)	엘리베이터의 가속도 (위쪽이 +)
+Asılı kütle	매달린 질량
+Atom numarası (tek elektronlu)	원자 번호 (전자 1개)
+Atwood makinesi	애트우드 기계
+Atış yüksekliği	던지는 높이
+Aygıt	장치
+Açısal momentumun korunması	각운동량 보존
+Ağırlıkların toplamı	분동의 합
+Basit harmonik hareketin enerjisi	단진동의 에너지
+Basınç–hacim diyagramı	압력–부피 그래프
+Batan hacim	잠긴 부피
+Batar	가라앉는다
+Yüzer	뜬다
+Bağlama	연결 방식
+Bağlanma enerjisi	일함수
+Bağlantı	연결
+Başlangıç miktarı	처음 양
+Başlangıç seviyesi	처음 준위
+Bitiş seviyesi	나중 준위
+Başlangıç sıcaklığı	처음 온도
+Başlangıç yüksekliği	처음 높이
+Baştaki akım	처음 전류
+Baştaki açısal hız	처음 각속도
+Baştaki kuvvet	처음 힘
+Sondaki kuvvet	나중 힘
+Bernoulli ilkesi (daralan boru)	베르누이 원리 (좁아지는 관)
+Besleme gerilimi	공급 전압
+Beyz akımı	베이스 전류
+Bileşik kaplar	연통관
+Bileşke kuvvet	알짜힘
+Binicinin bölmesi (0–10)	라이더 눈금 (0–10)
+Binicinin kütlesi	라이더의 질량
+Bir pilin elektromotor kuvveti	전지 하나의 기전력
+Bir pilin iç direnci	전지 하나의 내부 저항
+Bir ucu kapalı boru	한쪽이 닫힌 관
+Birincil akım	1차 전류
+Birincil gerilim	1차 전압
+Birincil sarım sayısı	1차 감은 수
+İkincil akım	2차 전류
+İkincil gerilim	2차 전압
+İkincil sarım sayısı	2차 감은 수
+Bobinin alanı	코일의 넓이
+Borunun eğimi	관의 기울기
+Boya (çıkarmalı)	물감 (감산 혼합)
+Işık (toplamsal)	빛 (가산 혼합)
+Boyca	길이 팽창
+Yüzeyce	면적 팽창
+Hacimce	부피 팽창
+Boyca genleşme katsayısı	선팽창 계수
+Boşalma	방전
+Dolma	충전
+Buzdolabının gücü	냉장고의 전력
+Isıtıcının gücü	전열기의 전력
+Lambaların gücü	전등의 전력
+Buzun kütlesi	얼음의 질량
+Büyük pistondaki kuvvet	큰 피스톤의 힘
+Büyük pistonun alanı	큰 피스톤의 넓이
+Büyük pistonun yükselmesi	큰 피스톤의 상승
+Küçük pistona uygulanan kuvvet	작은 피스톤에 가한 힘
+Küçük pistonun alanı	작은 피스톤의 넓이
+Küçük pistonun inmesi	작은 피스톤의 하강
+Carnot çevrimi	카르노 순환
+Cisim–ekran uzaklığı	물체–스크린 거리
+Kaynak–cisim uzaklığı	광원–물체 거리
+Cismin boyu	물체의 크기
+Görüntünün boyu	상의 크기
+Cismin hacmi	물체의 부피
+Cismin kütlesi	물체의 질량
+Cismin yarıçapı	물체의 반지름
+Cismin yoğunluğu	물체의 밀도
+Coulomb kuvveti ve elektrik alan çizgileri	쿨롱 힘과 전기력선
+D: düğüm	D: 마디
+K: karın	K: 배
+DEĞİL	NOT
+VE	AND
+VEYA	OR
+VE DEĞİL	NAND
+VEYA DEĞİL	NOR
+ÖZEL VEYA	XOR
+Dalga leğeninde yansıma ve kırılma	물결통에서의 반사와 굴절
+Dar kesit	좁은 단면
+Dar kesitteki hız	좁은 곳의 속력
+Geniş kesit	넓은 단면
+Geniş kesitteki hız	넓은 곳의 속력
+Deliğin yüzeyden derinliği	수면에서 구멍까지의 깊이
+Denge sıcaklığı	평형 온도
+Dengede	평형
+Depolanan enerji	저장된 에너지
+Derin bölgedeki hız	깊은 곳의 속력
+Sığ bölgedeki hız	얕은 곳의 속력
+Destek ortada	받침점이 가운데
+Yük ortada	작용점이 가운데
+Kuvvet ortada	힘점이 가운데
+Değer	값
+Değeri gizle	값 숨기기
+Okuma alıştırması	읽기 연습
+Dielektrik katsayısı	유전 상수
+Dik	세움
+Yatık	눕힘
+Dinamometre	용수철저울
+Direnç devresi kurucu	저항 회로 만들기
+Dirençler (+ seri, // paralel)	저항 (+ 직렬, // 병렬)
+Dirençlerin akım–gerilim grafiği	저항의 전류–전압 그래프
+Diyot gerilim düşümü	다이오드 전압 강하
+Diyotla doğrultma	다이오드 정류
+Dişli çarklar ve kasnak	톱니바퀴와 벨트
+Düz kayış	평행 벨트
+Çapraz kayış	엇걸이 벨트
+Dokunma ile	접촉으로
+Etki ile	유도로
+Topraklama	접지
+Dolanma süresi	공전 주기
+Doppler olayı	도플러 효과
+Doyum (anahtar kapalı)	포화 (스위치 닫힘)
+Kesim (anahtar açık)	차단 (스위치 열림)
+Doğrultma	정류
+Duran dalga ve harmonikler	정상파와 배음
+Durum	상태
+Duruş	놓는 방법
+Dönme frekansı	회전 진동수
+Düz kap	곧은 그릇
+Yukarı genişleyen kap	위로 넓어지는 그릇
+Yukarı daralan kap	위로 좁아지는 그릇
+Düz tel	직선 도선
+Düşme süresi	낙하 시간
+Dış direnç	외부 저항
+Dış elektrik alan	외부 전기장
+Dış merkezlik	이심률
+Ekran uzaklığı	스크린까지의 거리
+Eksi yüklü çubuk	음전하를 띤 막대
+Eldeki kütle (her biri)	각 손의 질량
+Elektrik alan	전기장
+Elektrik motoru ve jeneratör	전동기와 발전기
+Elektriklenme	대전 방법
+Elektromanyetik indüksiyon	전자기 유도
+Elektronun kinetik enerjisi	전자의 운동 에너지
+Elektroskop ve topraklama	검전기와 접지
+Empedans	임피던스
+En büyük hız	최대 속력
+En büyük statik sürtünme	최대 정지 마찰력
+En uzak uzaklık	가장 먼 거리
+En yakın uzaklık	가장 가까운 거리
+Enerji korunumu rampası	에너지 보존 레일
+Erime ısısı	융해열
+Kaynama ısısı	기화열
+Esneklik katsayısı (1 esnek, 0 tam esnek olmayan)	반발 계수 (1 탄성, 0 완전 비탄성)
+Etkin akım	실효 전류
+Etkin gerilim	실효 전압
+Ev tesisatı ve enerji tüketimi	가정 배선과 에너지 사용량
+Eğik düzlem ve makara	빗면과 도르래
+Eğik düzlemdeki kütle	빗면 위의 질량
+Eş potansiyel çizgiler	등전위선
+Eşdeğer direnç	합성 저항
+Eşdeğer sığa	합성 전기 용량
+Eşdeğer yay sabiti	합성 용수철 상수
+Eşik frekansı	한계 진동수
+Eşit kollu terazi	양팔저울
+Faraday kafesi	패러데이 새장
+Kafes	새장
+Kafesi kaldır	새장 치우기
+Faz farkı	위상차
+Fiber optik	광섬유
+Filtre (0 filtresiz)	필터 (0 = 없음)
+Fotoelektrik olay	광전 효과
+Foton enerjisi	광자 에너지
+Fışkırma hızı	분출 속력
+Gelen ışığın şiddeti	입사광의 세기
+Geçen ışığın şiddeti	투과광의 세기
+Gemideki süre	우주선 안의 시간
+Geminin durgun boyu	우주선의 고유 길이
+Genleşme türü	팽창 종류
+Genlik (ses şiddeti)	진폭 (소리의 세기)
+Gerilim	전압
+Gerilim bölücü	전압 분배기
+Gerilim bölücü ve Wheatstone köprüsü	전압 분배기와 휘트스톤 브리지
+Wheatstone köprüsü	휘트스톤 브리지
+Gerçek, ters, küçük	실상, 도립, 축소
+Sanal, düz, büyük	허상, 정립, 확대
+Sanal, düz, küçük	허상, 정립, 축소
+Gezegenin kütlesi	행성의 질량
+Gezegenin yarıçapı	행성의 반지름
+Geçen süre	지난 시간
+Geçiş süresi	건너는 시간
+Giriş açısı	입사 각도
+Gölge ve yarı gölge	본그림자와 반그림자
+Görünür ışık	가시광선
+Morötesi	자외선
+Kızılötesi	적외선
+Gövdenin eylemsizlik momenti	몸통의 관성 모멘트
+Göz kusurları ve düzeltici mercek	눈의 이상과 교정 렌즈
+Gözlüklü	안경 착용
+Kusursuz göz	정상 눈
+Miyop	근시
+Hipermetrop	원시
+Kusurun derecesi	이상 정도
+retina	망막
+objektif	대물렌즈
+Günlük kullanma süresi	하루 사용 시간
+Hacim	부피
+Halkanın yarıçapı	원형 도선의 반지름
+Harcanan enerji	소비한 에너지
+Hareket grafikleri	운동 그래프
+Hareketli yük	움직이는 전하
+Hava direnci katsayısı	공기 저항 계수
+Hidrojenin enerji seviyeleri	수소의 에너지 준위
+Hidrolik kaldıraç (Pascal ilkesi)	유압 장치 (파스칼 원리)
+Hızın ışık hızına oranı	광속에 대한 속력의 비
+Isı alışverişi ve denge sıcaklığı	열교환과 평형 온도
+Isı alışverişsiz	단열
+Sabit basınç	등압
+Sabit hacim	등적
+Sabit sıcaklık	등온
+Isı iletkenliği	열전도율
+Isı ve hâl değişimi grafiği	가열과 상태 변화 그래프
+Isıl genleşme	열팽창
+Isının yayılması	열의 이동
+İletim	전도
+Konveksiyon	대류
+Işıma	복사
+Yayılma yolu	이동 방법
+Işığın frekansı	빛의 진동수
+Jeneratör	발전기
+Kabın şekli	그릇의 모양
+Kalan miktar	남은 양
+Kaldıraç türleri	지레의 종류
+Kaldıraç türü	지레의 종류
+Kaldırma kuvveti	부력
+Yüzme, batma ve kaldırma kuvveti	부력: 뜨고 가라앉기
+Kaptan fışkıran su	그릇에서 분출하는 물
+Katı basıncı	고체의 압력
+Sıvı basıncı	액체의 압력
+Kaybolan kinetik enerji	잃은 운동 에너지
+Kaynağın frekansı	음원의 진동수
+Kaynağın hızı	음원의 속력
+Kaynağın yarıçapı	광원의 반지름
+Kayığın suya göre hızı	물에 대한 배의 속력
+Kıyıya göre hız	강기슭에 대한 속력
+Nehir ve kayık	강과 배
+Nehrin genişliği	강의 폭
+Sürüklenme	떠내려간 거리
+Kaçıncı harmonik	배음 번호
+İki ucu bağlı tel	양 끝이 고정된 줄
+İki ucu açık boru	양쪽이 열린 관
+Kaçış hızı	탈출 속도
+Uydu yörüngesi ve kaçış hızı	인공위성 궤도와 탈출 속도
+Yörünge hızı	궤도 속력
+Kepler yasaları	케플러 법칙
+Yarı büyük eksen	긴반지름
+Yıldızın kütlesi	별의 질량
+Kütle çekim yasası	만유인력 법칙
+Merkezler arası uzaklık	중심 사이의 거리
+Kesit alanı	단면적
+Kinetik sürtünme katsayısı	운동 마찰 계수
+Statik sürtünme katsayısı	정지 마찰 계수
+Kirchhoff kuralları (iki halkalı devre)	키르히호프 법칙 (두 고리 회로)
+Orta koldaki akım	가운데 가지의 전류
+Orta koldaki direnç	가운데 가지의 저항
+Kollar açıkken uzaklık	팔을 벌렸을 때 거리
+Kollar kapalıyken uzaklık	팔을 오므렸을 때 거리
+Kollektör direnci	컬렉터 저항
+Kolun uzunluğu	손잡이의 길이
+Kondansatörlerin bağlanması	축전기의 연결
+Konumun genliğe oranı	진폭에 대한 변위의 비
+Kumpas (verniye) okuma	버니어 캘리퍼스 읽기
+Mikrometre okuma	마이크로미터 읽기
+Kurşun	납
+kurşun	납
+Kurşunu kaldır	납 치우기
+Kâğıt	종이
+kâğıt	종이
+Kâğıdı kaldır	종이 치우기
+Kuvvet kazancı	힘의 이득
+Kuvvet–yol grafiği ve iş	힘–거리 그래프와 일
+Kütle merkezinin desteğe uzaklığı	받침점에서 질량 중심까지의 거리
+Çekirdeğin kırılma indisi	코어의 굴절률
+Kılıfın kırılma indisi	클래딩의 굴절률
+Kırılma	굴절
+Yansıma	반사
+Olay	현상
+Kırınım ve çift yarıkta girişim	회절과 이중 슬릿 간섭
+Levha alanı	극판의 넓이
+Levhalar arası uzaklık	극판 사이의 거리
+Paralel levhalar ve elektrik alan	평행판과 전기장
+Makaranın uzunluğu	솔레노이드의 길이
+Mantık kapıları	논리 게이트
+Manyetik alan	자기장
+Manyetik kuvvet	자기력
+Neye etki ediyor	무엇에 작용하는가
+Mercekler arası uzaklık	렌즈 사이의 거리
+Mikroskobun ışın yolu	현미경의 빛의 경로
+Teleskop (iki mercekli sistem)	망원경 (두 렌즈)
+Mol sayısı	몰수
+Mıknatısın yeri	자석의 위치
+Objektifin odak uzaklığı	대물렌즈의 초점 거리
+Okülerin odak uzaklığı	접안렌즈의 초점 거리
+Tüp uzunluğu	경통 길이
+Orta ses	중간 음
+Ses altı (duyulmaz)	초저주파 (들리지 않음)
+Ses üstü (duyulmaz)	초음파 (들리지 않음)
+Ses dalgası	음파
+Sesin hızı	소리의 속력
+Ortalama güç	평균 전력
+Palanga	복합 도르래
+Makara sayısı	도르래 수
+Çekme kuvveti	당기는 힘
+Paralel	병렬
+Seri	직렬
+Seri ve paralel yaylar	용수철의 직렬과 병렬
+Pil sayısı	전지의 수
+İç dirençli piller	내부 저항이 있는 전지
+Uç gerilimi	단자 전압
+Polarizasyon	편광
+Süzgeçler arasındaki açı	편광판 사이의 각
+RC devresi: dolma ve boşalma	RC 회로: 충전과 방전
+RLC devresi ve rezonans	RLC 회로와 공명
+Rezonans frekansı	공명 진동수
+Özindükleme katsayısı	자체 유도 계수
+Renk karışımı	색 혼합
+Sarım sayısı	감은 수
+Sağ kefe ağır	오른쪽 접시가 무겁다
+Sol kefe ağır	왼쪽 접시가 무겁다
+Sağdaki kütle	오른쪽 질량
+Sağdaki tork	오른쪽 돌림힘
+Sağdaki uzaklık	오른쪽 거리
+Soldaki kütle	왼쪽 질량
+Soldaki tork	왼쪽 돌림힘
+Soldaki uzaklık	왼쪽 거리
+Soldaki üst sıvının yüksekliği	왼쪽 위 액체의 높이
+Üst sıvının yoğunluğu	위 액체의 밀도
+Serbest düşme	자유 낙하
+Yere çarpma hızı	바닥에 닿는 속력
+Yükseklik	높이
+Sigorta	퓨즈
+Silindirin yarıçapı	원통의 반지름
+Çıkrık	축바퀴
+Yükün yükselmesi	짐이 올라간 높이
+Tur sayısı	회전 수
+Son basınç	나중 압력
+Son hacim	나중 부피
+Son hız	나중 속도
+Son konum	나중 위치
+İlk basınç	처음 압력
+İlk boy, alan ya da hacim	처음 길이, 넓이 또는 부피
+İlk hacim	처음 부피
+İlk konum	처음 위치
+Yer değiştirme	변위
+Önce	충돌 전
+Sonra	충돌 후
+Çarpışma ve momentum	충돌과 운동량
+Toplam momentum	총운동량
+Soğuk kaynağın sıcaklığı	저온 열원의 온도
+Sıcak kaynağın sıcaklığı	고온 열원의 온도
+Su yüksekliği	물의 높이
+Suyun düştüğü uzaklık	물이 떨어지는 거리
+Süre	시간
+Süreç	과정
+Sıcaklık değişimi	온도 변화
+Sıcaklık farkı	온도 차
+Sıvı sütununun yüksekliği	액체 기둥의 높이
+Sığa	전기 용량
+Taban alanı	바닥 넓이
+Tabana etki eden kuvvet	바닥에 작용하는 힘
+Tahterevalli ve tork	시소와 돌림힘
+Tam dalga (köprü)	전파 (브리지)
+Yarım dalga	반파
+Taneciğin kütlesi	입자의 질량
+Tartının gösterdiği kuvvet	저울이 가리키는 힘
+Tek yarık	단일 슬릿
+Çift yarık	이중 슬릿
+Yarık	슬릿
+Yarık genişliği	슬릿 폭
+Yarıklar arası uzaklık	슬릿 간격
+Tele uzaklık	도선까지의 거리
+Telin uzunluğu	도선의 길이
+Tepe akımı	최대 전류
+Tepe gerilimi	최대 전압
+Toplam akım	전체 전류
+Toplam enerji	전체 에너지
+Toplam süre	전체 시간
+Toplam yük	전체 전하량
+Torricelli deneyi	토리첼리 실험
+Transformatör	변압기
+Yükseltici	승압
+Transistör: anahtar ve yükselteç	트랜지스터: 스위치와 증폭기
+Verim	효율
+Voltmetre	전압계
+Yarı ömür	반감기
+Yarı ömür sayısı	반감기 횟수
+Yarı ömür ve radyoaktif bozunma	반감기와 방사성 붕괴
+Yol boyunca ısıya dönüşen enerji	열로 바뀐 에너지
+Yoldaki yer (0 başlangıç, 1 son)	레일에서의 위치 (0 처음, 1 끝)
+İkinci tepenin yüksekliği	두 번째 언덕의 높이
+Yükler arası uzaklık	전하 사이의 거리
+Yükseklikten atış	높은 곳에서 던지기
+Zaman genişlemesi ve boy kısalması	시간 팽창과 길이 수축
+Zaman sabiti	시간 상수
+katı	고체
+gaz	기체
+erime	융해
+kaynama	끓음
+Çubuğun uzaklığı	막대의 거리
+Çubuğun yükü	막대의 전하
+Çukur ayna	오목 거울
+Tümsek ayna	볼록 거울
+Çukur ve tümsek ayna	오목 거울과 볼록 거울
+Ölçeğin sonu	눈금의 끝
+Ölçülen uzunluk	측정한 길이
+İdeal gaz ve piston	이상 기체와 피스톤
+İki dalganın girişimi	두 파동의 간섭
+İletkenin biçimi	도선의 모양
+İndüksiyon elektromotor kuvveti	유도 기전력
+İp gerilmesi	줄의 장력
+Bu hızlarla cisimler çarpışmaz: 1. cisim 2. cisme yetişemiyor.	이 속도에서는 충돌하지 않습니다. 물체 1이 물체 2를 따라잡지 못합니다.
+Bu kaldıraç türünde kolların sırası böyle olamaz: yük ortadaysa kuvvet kolu, kuvvet ortadaysa yük kolu daha uzundur.	이 종류의 지레에서는 팔 길이가 이럴 수 없습니다. 작용점이 가운데면 힘점 쪽, 힘점이 가운데면 작용점 쪽 팔이 더 깁니다.
+Cisim ikinci tepeyi aşamaz: kalan enerji o yüksekliğe yetmiyor.	물체가 두 번째 언덕을 넘지 못합니다. 남은 에너지가 그 높이에 부족합니다.
+Üstteki sıvı daha yoğun: gerçekte dibe çöker, sıvılar yer değiştirir.	위 액체의 밀도가 더 커서 실제로는 가라앉아 자리가 바뀝니다.
+Soğuk kaynak sıcak kaynaktan daha sıcak olamaz; bu değerlerle makine iş yapmaz.	저온 열원이 고온 열원보다 뜨거울 수 없습니다. 이 값에서는 기관이 일을 하지 않습니다.
+Devre okunamadı. Örnek yazım: 4 + (6 // 12). + seri, // paralel bağlar; en çok 9 direnç, hepsi sıfırdan büyük.	회로를 읽을 수 없습니다. 예: 4 + (6 // 12). +는 직렬, //는 병렬. 저항은 최대 9개, 모두 0보다 커야 합니다.
+Toplam akım sigortanın sınırını aşıyor: sigorta atar.	전체 전류가 퓨즈 한도를 넘어 퓨즈가 끊어집니다.
+Kaynak sesten hızlı: dalgalar üst üste binip şok dalgası (koni) oluşturur.	음원이 소리보다 빨라 파동이 겹쳐 충격파(원뿔)가 생깁니다.
+Cisim odakta: yansıyan ışınlar paraleldir, görüntü sonsuzda oluşur.	물체가 초점에 있어 반사 광선이 평행하고 상은 무한히 먼 곳에 생깁니다.
+Işın kılıfa kritik açıdan küçük açıyla geliyor: tam yansıma olmaz, ışık dışarı kaçar.	광선이 임계각보다 작은 각으로 클래딩에 닿아 전반사가 일어나지 않고 빛이 새어 나갑니다.
+Foton enerjisi bağlanma enerjisinden küçük: elektron sökülmez.	광자 에너지가 일함수보다 작아 전자가 튀어나오지 않습니다.
+Değer aletin ölçeğini aşıyor; daha büyük ölçekli alet kullanın.	값이 눈금 범위를 넘습니다. 범위가 더 큰 기구를 사용하세요.
+Fizik: mekanik	물리: 역학
+Fizik: enerji, akışkan ve ısı	물리: 에너지, 유체, 열
+Fizik: elektrik ve manyetizma	물리: 전기와 자기
+Fizik: dalga, optik ve modern	물리: 파동, 빛, 현대 물리
+atm	atm
+mol/L	mol/L
+pH	pH
+pOH	pOH
+1. elektrot	전극 1
+2. elektrot	전극 2
+1. gazın mol kütlesi	기체 1의 몰 질량
+2. gazın mol kütlesi	기체 2의 몰 질량
+1. gazın molü	기체 1의 몰수
+2. gazın molü	기체 2의 몰수
+1. çözeltinin derişimi	용액 1의 농도
+2. çözeltinin derişimi	용액 2의 농도
+100 g suya eklenen	물 100 g에 넣은 양
+A'nın katsayısı	A의 계수
+B'nin katsayısı	B의 계수
+C'nin katsayısı	C의 계수
+A'nın molü	A의 몰수
+B'nin molü	B의 몰수
+Aktiflik sırası	금속의 반응성 순서
+Aktivasyon enerjisi	활성화 에너지
+Alt kabuk enerji diyagramı	부껍질 에너지 준위도
+Alüminyum (Al)	알루미늄 (Al)
+Bakır (Cu)	구리 (Cu)
+Demir (Fe)	철 (Fe)
+Gümüş (Ag)	은 (Ag)
+Kurşun (Pb)	납 (Pb)
+Magnezyum (Mg)	마그네슘 (Mg)
+Nikel (Ni)	니켈 (Ni)
+Çinko (Zn)	아연 (Zn)
+Analiz (ayrışma)	분해
+Sentez	화합
+Yanma	연소
+Nötrleşme	중화
+Tekli yer değiştirme	단일 치환
+İkili yer değiştirme (çökelme)	이중 치환 (앙금 생성)
+Apolar kovalent	무극성 공유
+Polar kovalent	극성 공유
+İyonik	이온
+Metalik	금속
+Hidrojen bağı	수소 결합
+Dipol–dipol	쌍극자–쌍극자
+London kuvvetleri	런던 분산력
+Bağ	결합
+Oluşma aşaması	형성 단계
+Kimyasal bağlar ve etkileşimler	화학 결합과 분자 간 힘
+Asidik	산성
+Bazik	염기성
+Asit	산
+asit	산
+baz	염기
+Asidin derişimi	산의 농도
+Asidin hacmi	산의 부피
+Asidin pKa değeri	산의 pKa
+Bazın derişimi	염기의 농도
+Eklenen baz	넣은 염기
+Eklenen kuvvetli baz (eksi: asit)	넣은 강염기 (음수: 산)
+Kuvvetli asit	강산
+Zayıf asit	약산
+Zayıf asidin molü	약산의 몰수
+Konjuge bazın molü	짝염기의 몰수
+Tampon çözelti	완충 용액
+Titrasyon eğrisi	적정 곡선
+İndikatör	지시약
+Evrensel indikatör	만능 지시약
+Turnusol	리트머스
+Metil oranj	메틸 오렌지
+Fenolftalein	페놀프탈레인
+pH ölçeği ve indikatörler	pH 척도와 지시약
+Ayrılma oranı	분리 정도
+Karışımları ayırma	혼합물의 분리
+Süzme	거름
+Mıknatısla ayırma	자석으로 분리
+Buharlaştırma	증발
+Kromatografi	크로마토그래피
+süzgeç kâğıdı	거름종이
+demir	철
+kükürt	황
+yağ	기름
+tuz	소금
+Başlangıç H₂	처음 H₂
+Başlangıç N₂	처음 N₂
+Başlangıç derişimi	초기 농도
+Boyle (sabit sıcaklık)	보일 (온도 일정)
+Charles (sabit basınç)	샤를 (압력 일정)
+Gay-Lussac (sabit hacim)	게이뤼삭 (부피 일정)
+Gaz yasaları (Boyle, Charles, Gay-Lussac)	기체 법칙 (보일, 샤를, 게이뤼삭)
+Yasa	법칙
+İlk sıcaklık	처음 온도
+Son sıcaklık	나중 온도
+Gaz hacmi (0 °C, 1 atm)	기체 부피 (0 °C, 1 atm)
+Büret	뷰렛
+Erlenmayer	삼각 플라스크
+Kabın hacmi	용기의 용량
+Laboratuvar kabı ve hacim okuma	실험 용기와 부피 읽기
+Sıvının hacmi	액체의 부피
+Sıvının rengi	액체의 색
+Renksiz	무색
+Isıtma	가열
+Isıtılıyor	가열 중
+Isıt	가열하기
+Soğut	냉각하기
+Hacmi büyüt	부피 늘리기
+Hacmi küçült	부피 줄이기
+N₂ ekle	N₂ 넣기
+NH₃ ekle	NH₃ 넣기
+Katalizör ekle	촉매 넣기
+Katalizör	촉매
+Katalizörlü	촉매 있음
+Katalizörün düşürdüğü enerji	촉매가 낮춘 에너지
+Yapılan etki	가한 변화
+Denge girenlere kayar ←	평형이 반응물 쪽으로 이동 ←
+Denge ürünlere kayar →	평형이 생성물 쪽으로 이동 →
+Denge kaymaz	평형이 이동하지 않음
+Denge sabiti	평형 상수
+Denge ve Le Chatelier ilkesi	평형과 르샤틀리에 원리
+Derişim	농도
+Derişim ve seyreltme	농도와 희석
+Seyreltilmiş derişim	희석된 농도
+Eklenen su	넣은 물
+Çözeltinin hacmi	용액의 부피
+Çözünenin kütlesi	용질의 질량
+Derişim–zaman	농도–시간
+Hız–derişim	속도–농도
+Hız sabiti–sıcaklık	속도 상수–온도
+Hız sabiti	속도 상수
+Tepkime derecesi	반응 차수
+Tepkime enerji diyagramı	반응 에너지 그래프
+Tepkime entalpisi	반응 엔탈피
+Tepkime hızı	반응 속도
+Tepkime olmaz: metal daha aktif değil	반응하지 않음: 금속의 반응성이 더 크지 않음
+Tepkime olur: metal daha aktif	반응함: 금속의 반응성이 더 큼
+Tepkime türleri	반응의 종류
+Tepkime türü	반응 종류
+Difüzyon	확산
+Kısmi basınç	부분 압력
+Kısmi basınç ve difüzyon	부분 압력과 확산
+Toplam basınç	전체 압력
+Konu	주제
+Doymamış çözelti	불포화 용액
+Doymuş çözelti	포화 용액
+Çözünürlük ve sıcaklık	용해도와 온도
+Potasyum nitrat (KNO₃)	질산 칼륨 (KNO₃)
+Potasyum klorür (KCl)	염화 칼륨 (KCl)
+Yemek tuzu (NaCl)	소금 (NaCl)
+Karbondioksit gazı (CO₂)	이산화 탄소 (CO₂)
+Düşük sıcaklık	낮은 온도
+Yüksek sıcaklık	높은 온도
+Maxwell–Boltzmann dağılımı	맥스웰–볼츠만 분포
+Ekzotermik	발열
+Endotermik	흡열
+girenler	반응물
+ürünler	생성물
+Elektrolit	전해질
+Elektroliz	전기 분해
+Erimiş NaCl	용융 NaCl
+CuSO₄ çözeltisi	CuSO₄ 수용액
+Galvanik pil	갈바니 전지
+anot	산화 전극
+katot	환원 전극
+anot (+)	(+)극
+katot (−)	(−)극
+tuz köprüsü	염다리
+Çözeltideki iyon	용액 속 이온
+aktiflik artar	반응성 증가
+Demirin paslanması	철의 부식
+Paslanma olur	녹이 슨다
+Paslanma olmaz: su ve oksijen birlikte gerekir	녹슬지 않음: 물과 산소가 모두 필요
+Çinko demirden önce yükseltgenir	아연이 철보다 먼저 산화된다
+Koruma	보호
+Susuz ortam	물 없음
+Oksijensiz ortam	산소 없음
+Çinko kaplı	아연 도금
+Enerji yetersiz: tanecikler geri döner	에너지 부족: 입자가 튕겨 나감
+Etkin çarpışma: ürün oluşur	유효 충돌: 생성물이 생김
+Yönelme uygun değil: tanecikler geri döner	방향이 맞지 않음: 입자가 튕겨 나감
+Yönelme	방향
+Yanlış yönelme	잘못된 방향
+Çarpışma enerjisi	충돌 에너지
+Çarpışma teorisi	충돌 이론
+Erime noktası	녹는점
+Kaynama noktası	끓는점
+Katı	고체
+kritik nokta	임계점
+üçlü nokta	삼중점
+Maddenin hâlleri (tanecik modeli)	물질의 상태 (입자 모형)
+Suyun faz diyagramı	물의 상평형 그림
+Mol hesabı	몰 계산
+Mol kütlesi	몰 질량
+Sınırlayıcı bileşen ve verim	한계 반응물과 수득률
+Sınırlayıcı: A	한계 반응물: A
+Sınırlayıcı: B	한계 반응물: B
+Fonksiyonel gruplar	작용기
+Vurgulanan satır (0 hiçbiri)	강조할 행 (0 없음)
+alken	알켄
+alkin	알카인
+alkol	알코올
+eter	에테르
+aldehit	알데하이드
+keton	케톤
+karboksilli asit	카복실산
+ester	에스터
+amin	아민
+amit	아마이드
+Polimerleşme	중합
+Monomer	단위체
+Çizilen birim sayısı	그린 단위 수
+Eten (polietilen)	에텐 (폴리에틸렌)
+Vinil klorür (PVC)	염화 비닐 (PVC)
+Propen (polipropilen)	프로펜 (폴리프로필렌)
+Tetrafloroeten (teflon)	테트라플루오로에텐 (테플론)
+Kimya: konular	화학: 주제
+Kaynama noktası erime noktasından büyük olmalı.	끓는점은 녹는점보다 높아야 합니다.
+Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çizimde o değer kullanıldı.	흡열 반응의 활성화 에너지는 반응 엔탈피 이상입니다. 그림에는 그 값을 사용했습니다.
+Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	넣은 양이 완충 용량을 넘어 pH가 유지되지 않습니다.
+İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	두 반쪽 전지가 같아 전압이 생기지 않습니다. 다른 금속이나 농도를 고르세요.
+Sıvının hacmi kabın hacminden büyük: taşar.	액체가 용기 용량보다 많아 넘칩니다.

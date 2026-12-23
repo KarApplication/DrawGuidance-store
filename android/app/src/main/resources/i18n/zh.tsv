@@ -3997,3 +3997,724 @@ Sıvının yoğunluğu	液体密度
 Açık hava basıncı	大气压强
 Basınç farkı	压强差
 Gazın basıncı	气体压强
+1. cismin hızı	物体1的速度
+2. cismin hızı	物体2的速度
+1. cismin kütlesi	物体1的质量
+2. cismin kütlesi	物体2的质量
+1. cismin son hızı	物体1的末速度
+2. cismin son hızı	物体2的末速度
+1. dalganın dalga boyu	波1的波长
+2. dalganın dalga boyu	波2的波长
+1. dalganın genliği	波1的振幅
+2. dalganın genliği	波2的振幅
+1. direnç	电阻1
+2. direnç	电阻2
+3. direnç	电阻3
+4. direnç	电阻4
+1. koldaki akım	支路1的电流
+2. koldaki akım	支路2的电流
+1. kondansatörün sığası	电容器1的电容
+2. kondansatörün sığası	电容器2的电容
+1. kuvvet	力1
+2. kuvvet	力2
+3. kuvvet	力3
+1. kuvvetin açısı	力1的角度
+2. kuvvetin açısı	力2的角度
+3. kuvvetin açısı	力3的角度
+1. kütle	质量1
+2. kütle	质量2
+1. maddenin kütlesi	物质1的质量
+2. maddenin kütlesi	物质2的质量
+1. maddenin sıcaklığı	物质1的温度
+2. maddenin sıcaklığı	物质2的温度
+1. maddenin öz ısısı	物质1的比热容
+2. maddenin öz ısısı	物质2的比热容
+1. pilin gerilimi	电池1的电压
+2. pilin gerilimi	电池2的电压
+1. rengi kapat	关闭颜色1
+2. rengi kapat	关闭颜色2
+3. rengi kapat	关闭颜色3
+1. renk	颜色1
+2. renk	颜色2
+3. renk	颜色3
+1. yayın sabiti	弹簧1的劲度系数
+2. yayın sabiti	弹簧2的劲度系数
+1. yük	电荷1
+2. yük	电荷2
+1. çarkın diş sayısı	齿轮1的齿数
+2. çarkın diş sayısı	齿轮2的齿数
+1. çarkın dönme hızı	齿轮1的转速
+2. çarkın dönme hızı	齿轮2的转速
+1. çarkın torku	齿轮1的力矩
+2. çarkın torku	齿轮2的力矩
+A girişi	输入A
+B girişi	输入B
+A = 1	A = 1
+B = 1	B = 1
+Aktif bölge (yükselteç)	放大区
+Akı değişimi	磁通量变化
+Akım geçen tel	通电导线
+Akım kazancı	电流放大系数
+Akım makarası	螺线管
+Akımın gerilimden geri kalması	电流滞后于电压
+Akımın manyetik alanı	电流的磁场
+Akıntının hızı	水流速度
+Akıntıya karşı yönelme açısı	逆流偏角
+Akışkanın yoğunluğu	流体密度
+Alfa, beta ve gama ışınlarının girginliği	α、β、γ射线的穿透能力
+Alt sıvının yoğunluğu	下层液体的密度
+Alt sıvının yükselmesi	下层液体上升高度
+Alternatif akım ve fazör	交流电与相量
+Alçaltıcı	降压
+Alüminyum	铝
+Alüminyumu kaldır	移除铝板
+Alınan ısı	吸收的热量
+Alınıp verilen ısı	交换的热量
+Ampermetre	电流表
+Ampermetre ve voltmetre okuma	电流表和电压表读数
+Artı yüklü çubuk	带正电的棒
+Asansörde görünür ağırlık	电梯中的视重
+Asansörün ivmesi (yukarı artı)	电梯加速度（向上为正）
+Asılı kütle	悬挂质量
+Atom numarası (tek elektronlu)	原子序数（单电子）
+Atwood makinesi	阿特伍德机
+Atış yüksekliği	抛出高度
+Aygıt	装置
+Açısal momentumun korunması	角动量守恒
+Ağırlıkların toplamı	砝码总量
+Basit harmonik hareketin enerjisi	简谐运动的能量
+Basınç–hacim diyagramı	压强–体积图
+Batan hacim	浸没体积
+Batar	下沉
+Yüzer	漂浮
+Bağlama	连接方式
+Bağlanma enerjisi	逸出功
+Bağlantı	传动方式
+Başlangıç miktarı	初始量
+Başlangıç seviyesi	起始能级
+Bitiş seviyesi	终止能级
+Başlangıç sıcaklığı	初始温度
+Başlangıç yüksekliği	初始高度
+Baştaki akım	初始电流
+Baştaki açısal hız	初始角速度
+Baştaki kuvvet	初始力
+Sondaki kuvvet	末端力
+Bernoulli ilkesi (daralan boru)	伯努利原理（变窄的管）
+Besleme gerilimi	电源电压
+Beyz akımı	基极电流
+Bileşik kaplar	连通器
+Bileşke kuvvet	合力
+Binicinin bölmesi (0–10)	游码刻度（0–10）
+Binicinin kütlesi	游码质量
+Bir pilin elektromotor kuvveti	单个电池的电动势
+Bir pilin iç direnci	单个电池的内阻
+Bir ucu kapalı boru	一端封闭的管
+Birincil akım	初级电流
+Birincil gerilim	初级电压
+Birincil sarım sayısı	初级匝数
+İkincil akım	次级电流
+İkincil gerilim	次级电压
+İkincil sarım sayısı	次级匝数
+Bobinin alanı	线圈面积
+Borunun eğimi	管的倾角
+Boya (çıkarmalı)	颜料（减色）
+Işık (toplamsal)	光（加色）
+Boyca	线膨胀
+Yüzeyce	面膨胀
+Hacimce	体膨胀
+Boyca genleşme katsayısı	线膨胀系数
+Boşalma	放电
+Dolma	充电
+Buzdolabının gücü	冰箱功率
+Isıtıcının gücü	加热器功率
+Lambaların gücü	灯的功率
+Buzun kütlesi	冰的质量
+Büyük pistondaki kuvvet	大活塞上的力
+Büyük pistonun alanı	大活塞面积
+Büyük pistonun yükselmesi	大活塞上升高度
+Küçük pistona uygulanan kuvvet	小活塞上的力
+Küçük pistonun alanı	小活塞面积
+Küçük pistonun inmesi	小活塞下降距离
+Carnot çevrimi	卡诺循环
+Cisim–ekran uzaklığı	物体到屏的距离
+Kaynak–cisim uzaklığı	光源到物体的距离
+Cismin boyu	物高
+Görüntünün boyu	像高
+Cismin hacmi	物体体积
+Cismin kütlesi	物体质量
+Cismin yarıçapı	物体半径
+Cismin yoğunluğu	物体密度
+Coulomb kuvveti ve elektrik alan çizgileri	库仑力与电场线
+D: düğüm	D：波节
+K: karın	K：波腹
+DEĞİL	非
+VE	与
+VEYA	或
+VE DEĞİL	与非
+VEYA DEĞİL	或非
+ÖZEL VEYA	异或
+Dalga leğeninde yansıma ve kırılma	水波槽中的反射与折射
+Dar kesit	细截面
+Dar kesitteki hız	细处流速
+Geniş kesit	粗截面
+Geniş kesitteki hız	粗处流速
+Deliğin yüzeyden derinliği	小孔到液面的深度
+Denge sıcaklığı	平衡温度
+Dengede	平衡
+Depolanan enerji	储存的能量
+Derin bölgedeki hız	深水区波速
+Sığ bölgedeki hız	浅水区波速
+Destek ortada	支点在中间
+Yük ortada	阻力点在中间
+Kuvvet ortada	动力点在中间
+Değer	数值
+Değeri gizle	隐藏数值
+Okuma alıştırması	读数练习
+Dielektrik katsayısı	相对介电常数
+Dik	竖放
+Yatık	平放
+Dinamometre	弹簧测力计
+Direnç devresi kurucu	电阻电路搭建器
+Dirençler (+ seri, // paralel)	电阻（+ 串联，// 并联）
+Dirençlerin akım–gerilim grafiği	电阻的电流–电压图
+Diyot gerilim düşümü	二极管压降
+Diyotla doğrultma	二极管整流
+Dişli çarklar ve kasnak	齿轮与皮带轮
+Düz kayış	平行皮带
+Çapraz kayış	交叉皮带
+Dokunma ile	接触起电
+Etki ile	感应起电
+Topraklama	接地
+Dolanma süresi	公转周期
+Doppler olayı	多普勒效应
+Doyum (anahtar kapalı)	饱和（开关闭合）
+Kesim (anahtar açık)	截止（开关断开）
+Doğrultma	整流
+Duran dalga ve harmonikler	驻波与谐波
+Durum	状态
+Duruş	放置方式
+Dönme frekansı	转动频率
+Düz kap	直壁容器
+Yukarı genişleyen kap	上宽容器
+Yukarı daralan kap	上窄容器
+Düz tel	直导线
+Düşme süresi	下落时间
+Dış direnç	外电阻
+Dış elektrik alan	外电场
+Dış merkezlik	离心率
+Ekran uzaklığı	到屏的距离
+Eksi yüklü çubuk	带负电的棒
+Eldeki kütle (her biri)	每只手中的质量
+Elektrik alan	电场强度
+Elektrik motoru ve jeneratör	电动机与发电机
+Elektriklenme	起电方式
+Elektromanyetik indüksiyon	电磁感应
+Elektronun kinetik enerjisi	电子的动能
+Elektroskop ve topraklama	验电器与接地
+Empedans	阻抗
+En büyük hız	最大速度
+En büyük statik sürtünme	最大静摩擦力
+En uzak uzaklık	最远距离
+En yakın uzaklık	最近距离
+Enerji korunumu rampası	能量守恒轨道
+Erime ısısı	熔化热
+Kaynama ısısı	汽化热
+Esneklik katsayısı (1 esnek, 0 tam esnek olmayan)	恢复系数（1 弹性，0 完全非弹性）
+Etkin akım	有效电流
+Etkin gerilim	有效电压
+Ev tesisatı ve enerji tüketimi	家庭电路与用电量
+Eğik düzlem ve makara	斜面与滑轮
+Eğik düzlemdeki kütle	斜面上的质量
+Eş potansiyel çizgiler	等势线
+Eşdeğer direnç	等效电阻
+Eşdeğer sığa	等效电容
+Eşdeğer yay sabiti	等效劲度系数
+Eşik frekansı	截止频率
+Eşit kollu terazi	等臂天平
+Faraday kafesi	法拉第笼
+Kafes	笼
+Kafesi kaldır	移除笼子
+Faz farkı	相位差
+Fiber optik	光纤
+Filtre (0 filtresiz)	滤波（0＝无）
+Fotoelektrik olay	光电效应
+Foton enerjisi	光子能量
+Fışkırma hızı	喷出速度
+Gelen ışığın şiddeti	入射光强
+Geçen ışığın şiddeti	透射光强
+Gemideki süre	飞船上的时间
+Geminin durgun boyu	飞船静止长度
+Genleşme türü	膨胀类型
+Genlik (ses şiddeti)	振幅（响度）
+Gerilim	电压
+Gerilim bölücü	分压器
+Gerilim bölücü ve Wheatstone köprüsü	分压器与惠斯通电桥
+Wheatstone köprüsü	惠斯通电桥
+Gerçek, ters, küçük	实像、倒立、缩小
+Sanal, düz, büyük	虚像、正立、放大
+Sanal, düz, küçük	虚像、正立、缩小
+Gezegenin kütlesi	行星质量
+Gezegenin yarıçapı	行星半径
+Geçen süre	经过时间
+Geçiş süresi	渡河时间
+Giriş açısı	入射角度
+Gölge ve yarı gölge	本影与半影
+Görünür ışık	可见光
+Morötesi	紫外线
+Kızılötesi	红外线
+Gövdenin eylemsizlik momenti	躯干的转动惯量
+Göz kusurları ve düzeltici mercek	视力缺陷与矫正透镜
+Gözlüklü	戴眼镜
+Kusursuz göz	正常眼
+Miyop	近视
+Hipermetrop	远视
+Kusurun derecesi	度数
+retina	视网膜
+objektif	物镜
+Günlük kullanma süresi	每日使用时间
+Hacim	体积
+Halkanın yarıçapı	圆环半径
+Harcanan enerji	消耗的能量
+Hareket grafikleri	运动图像
+Hareketli yük	运动电荷
+Hava direnci katsayısı	空气阻力系数
+Hidrojenin enerji seviyeleri	氢原子能级
+Hidrolik kaldıraç (Pascal ilkesi)	液压机（帕斯卡原理）
+Hızın ışık hızına oranı	速度与光速之比
+Isı alışverişi ve denge sıcaklığı	热交换与平衡温度
+Isı alışverişsiz	绝热
+Sabit basınç	等压
+Sabit hacim	等容
+Sabit sıcaklık	等温
+Isı iletkenliği	导热系数
+Isı ve hâl değişimi grafiği	加热与物态变化曲线
+Isıl genleşme	热膨胀
+Isının yayılması	热传递
+İletim	传导
+Konveksiyon	对流
+Işıma	辐射
+Yayılma yolu	传递方式
+Işığın frekansı	光的频率
+Jeneratör	发电机
+Kabın şekli	容器形状
+Kalan miktar	剩余量
+Kaldıraç türleri	杠杆的种类
+Kaldıraç türü	杠杆类型
+Kaldırma kuvveti	浮力
+Yüzme, batma ve kaldırma kuvveti	浮沉与浮力
+Kaptan fışkıran su	容器小孔射流
+Katı basıncı	固体压强
+Sıvı basıncı	液体压强
+Kaybolan kinetik enerji	损失的动能
+Kaynağın frekansı	波源频率
+Kaynağın hızı	波源速度
+Kaynağın yarıçapı	光源半径
+Kayığın suya göre hızı	船相对水的速度
+Kıyıya göre hız	相对岸的速度
+Nehir ve kayık	小船渡河
+Nehrin genişliği	河宽
+Sürüklenme	漂移距离
+Kaçıncı harmonik	谐波次数
+İki ucu bağlı tel	两端固定的弦
+İki ucu açık boru	两端开口的管
+Kaçış hızı	逃逸速度
+Uydu yörüngesi ve kaçış hızı	卫星轨道与逃逸速度
+Yörünge hızı	轨道速度
+Kepler yasaları	开普勒定律
+Yarı büyük eksen	半长轴
+Yıldızın kütlesi	恒星质量
+Kütle çekim yasası	万有引力定律
+Merkezler arası uzaklık	中心间距离
+Kesit alanı	横截面积
+Kinetik sürtünme katsayısı	动摩擦因数
+Statik sürtünme katsayısı	静摩擦因数
+Kirchhoff kuralları (iki halkalı devre)	基尔霍夫定律（双回路）
+Orta koldaki akım	中间支路电流
+Orta koldaki direnç	中间支路电阻
+Kollar açıkken uzaklık	张开手臂时的距离
+Kollar kapalıyken uzaklık	收拢手臂时的距离
+Kollektör direnci	集电极电阻
+Kolun uzunluğu	曲柄长度
+Kondansatörlerin bağlanması	电容器的连接
+Konumun genliğe oranı	位移与振幅之比
+Kumpas (verniye) okuma	游标卡尺读数
+Mikrometre okuma	螺旋测微器读数
+Kurşun	铅
+kurşun	铅
+Kurşunu kaldır	移除铅板
+Kâğıt	纸
+kâğıt	纸
+Kâğıdı kaldır	移除纸
+Kuvvet kazancı	省力倍数
+Kuvvet–yol grafiği ve iş	力–位移图与功
+Kütle merkezinin desteğe uzaklığı	质心到支点的距离
+Çekirdeğin kırılma indisi	纤芯折射率
+Kılıfın kırılma indisi	包层折射率
+Kırılma	折射
+Yansıma	反射
+Olay	现象
+Kırınım ve çift yarıkta girişim	衍射与双缝干涉
+Levha alanı	极板面积
+Levhalar arası uzaklık	极板间距
+Paralel levhalar ve elektrik alan	平行板与电场
+Makaranın uzunluğu	螺线管长度
+Mantık kapıları	逻辑门
+Manyetik alan	磁感应强度
+Manyetik kuvvet	磁场力
+Neye etki ediyor	作用对象
+Mercekler arası uzaklık	透镜间距
+Mikroskobun ışın yolu	显微镜光路
+Teleskop (iki mercekli sistem)	望远镜（双透镜系统）
+Mol sayısı	物质的量
+Mıknatısın yeri	磁铁位置
+Objektifin odak uzaklığı	物镜焦距
+Okülerin odak uzaklığı	目镜焦距
+Tüp uzunluğu	镜筒长度
+Orta ses	中音
+Ses altı (duyulmaz)	次声（听不见）
+Ses üstü (duyulmaz)	超声（听不见）
+Ses dalgası	声波
+Sesin hızı	声速
+Ortalama güç	平均功率
+Palanga	滑轮组
+Makara sayısı	滑轮数
+Çekme kuvveti	拉力
+Paralel	并联
+Seri	串联
+Seri ve paralel yaylar	弹簧的串联与并联
+Pil sayısı	电池数
+İç dirençli piller	有内阻的电池
+Uç gerilimi	路端电压
+Polarizasyon	偏振
+Süzgeçler arasındaki açı	偏振片夹角
+RC devresi: dolma ve boşalma	RC电路：充电与放电
+RLC devresi ve rezonans	RLC电路与谐振
+Rezonans frekansı	谐振频率
+Özindükleme katsayısı	自感系数
+Renk karışımı	颜色混合
+Sarım sayısı	匝数
+Sağ kefe ağır	右盘较重
+Sol kefe ağır	左盘较重
+Sağdaki kütle	右侧质量
+Sağdaki tork	右侧力矩
+Sağdaki uzaklık	右侧距离
+Soldaki kütle	左侧质量
+Soldaki tork	左侧力矩
+Soldaki uzaklık	左侧距离
+Soldaki üst sıvının yüksekliği	左侧上层液体高度
+Üst sıvının yoğunluğu	上层液体密度
+Serbest düşme	自由落体
+Yere çarpma hızı	落地速度
+Yükseklik	高度
+Sigorta	保险丝
+Silindirin yarıçapı	轴半径
+Çıkrık	轮轴
+Yükün yükselmesi	重物上升高度
+Tur sayısı	转动圈数
+Son basınç	末压强
+Son hacim	末体积
+Son hız	末速度
+Son konum	末位置
+İlk basınç	初压强
+İlk boy, alan ya da hacim	初始长度、面积或体积
+İlk hacim	初体积
+İlk konum	初位置
+Yer değiştirme	位移
+Önce	碰撞前
+Sonra	碰撞后
+Çarpışma ve momentum	碰撞与动量
+Toplam momentum	总动量
+Soğuk kaynağın sıcaklığı	低温热源温度
+Sıcak kaynağın sıcaklığı	高温热源温度
+Su yüksekliği	水面高度
+Suyun düştüğü uzaklık	水的落点距离
+Süre	时间
+Süreç	过程
+Sıcaklık değişimi	温度变化
+Sıcaklık farkı	温差
+Sıvı sütununun yüksekliği	液柱高度
+Sığa	电容
+Taban alanı	底面积
+Tabana etki eden kuvvet	底面所受压力
+Tahterevalli ve tork	跷跷板与力矩
+Tam dalga (köprü)	全波（桥式）
+Yarım dalga	半波
+Taneciğin kütlesi	粒子质量
+Tartının gösterdiği kuvvet	秤的示数
+Tek yarık	单缝
+Çift yarık	双缝
+Yarık	狭缝
+Yarık genişliği	缝宽
+Yarıklar arası uzaklık	缝间距
+Tele uzaklık	到导线的距离
+Telin uzunluğu	导线长度
+Tepe akımı	峰值电流
+Tepe gerilimi	峰值电压
+Toplam akım	总电流
+Toplam enerji	总能量
+Toplam süre	总时间
+Toplam yük	总电荷量
+Torricelli deneyi	托里拆利实验
+Transformatör	变压器
+Yükseltici	升压
+Transistör: anahtar ve yükselteç	三极管：开关与放大
+Verim	效率
+Voltmetre	电压表
+Yarı ömür	半衰期
+Yarı ömür sayısı	半衰期个数
+Yarı ömür ve radyoaktif bozunma	半衰期与放射性衰变
+Yol boyunca ısıya dönüşen enerji	沿途转化为热的能量
+Yoldaki yer (0 başlangıç, 1 son)	轨道位置（0 起点，1 终点）
+İkinci tepenin yüksekliği	第二个坡的高度
+Yükler arası uzaklık	电荷间距
+Yükseklikten atış	高处抛体
+Zaman genişlemesi ve boy kısalması	时间膨胀与长度收缩
+Zaman sabiti	时间常数
+katı	固态
+gaz	气态
+erime	熔化
+kaynama	沸腾
+Çubuğun uzaklığı	棒的距离
+Çubuğun yükü	棒的电荷
+Çukur ayna	凹面镜
+Tümsek ayna	凸面镜
+Çukur ve tümsek ayna	凹面镜与凸面镜
+Ölçeğin sonu	量程
+Ölçülen uzunluk	被测长度
+İdeal gaz ve piston	理想气体与活塞
+İki dalganın girişimi	两列波的干涉
+İletkenin biçimi	导线形状
+İndüksiyon elektromotor kuvveti	感应电动势
+İp gerilmesi	绳的张力
+Bu hızlarla cisimler çarpışmaz: 1. cisim 2. cisme yetişemiyor.	此速度下两物体不会碰撞：物体1追不上物体2。
+Bu kaldıraç türünde kolların sırası böyle olamaz: yük ortadaysa kuvvet kolu, kuvvet ortadaysa yük kolu daha uzundur.	此类杠杆的力臂不可能如此：阻力点在中间时动力臂更长，动力点在中间时阻力臂更长。
+Cisim ikinci tepeyi aşamaz: kalan enerji o yüksekliğe yetmiyor.	物体越不过第二个坡：剩余能量达不到该高度。
+Üstteki sıvı daha yoğun: gerçekte dibe çöker, sıvılar yer değiştirir.	上层液体密度更大：实际上会下沉，两种液体互换位置。
+Soğuk kaynak sıcak kaynaktan daha sıcak olamaz; bu değerlerle makine iş yapmaz.	低温热源不能比高温热源更热；在这些数值下热机不做功。
+Devre okunamadı. Örnek yazım: 4 + (6 // 12). + seri, // paralel bağlar; en çok 9 direnç, hepsi sıfırdan büyük.	无法识别电路。示例：4 + (6 // 12)。+ 为串联，// 为并联；最多9个电阻，均大于零。
+Toplam akım sigortanın sınırını aşıyor: sigorta atar.	总电流超过保险丝额定值：保险丝熔断。
+Kaynak sesten hızlı: dalgalar üst üste binip şok dalgası (koni) oluşturur.	波源快于声音：波叠加形成激波（锥形）。
+Cisim odakta: yansıyan ışınlar paraleldir, görüntü sonsuzda oluşur.	物体在焦点处：反射光线平行，像成在无穷远。
+Işın kılıfa kritik açıdan küçük açıyla geliyor: tam yansıma olmaz, ışık dışarı kaçar.	光线以小于临界角的角度射到包层：不发生全反射，光会泄漏。
+Foton enerjisi bağlanma enerjisinden küçük: elektron sökülmez.	光子能量小于逸出功：没有电子逸出。
+Değer aletin ölçeğini aşıyor; daha büyük ölçekli alet kullanın.	数值超出仪器量程，请使用更大量程的仪器。
+Fizik: mekanik	物理：力学
+Fizik: enerji, akışkan ve ısı	物理：能量、流体与热
+Fizik: elektrik ve manyetizma	物理：电与磁
+Fizik: dalga, optik ve modern	物理：波、光学与近代
+atm	atm
+mol/L	mol/L
+pH	pH
+pOH	pOH
+1. elektrot	电极1
+2. elektrot	电极2
+1. gazın mol kütlesi	气体1的摩尔质量
+2. gazın mol kütlesi	气体2的摩尔质量
+1. gazın molü	气体1的物质的量
+2. gazın molü	气体2的物质的量
+1. çözeltinin derişimi	溶液1的浓度
+2. çözeltinin derişimi	溶液2的浓度
+100 g suya eklenen	加入100 g水中的量
+A'nın katsayısı	A的系数
+B'nin katsayısı	B的系数
+C'nin katsayısı	C的系数
+A'nın molü	A的物质的量
+B'nin molü	B的物质的量
+Aktiflik sırası	金属活动性顺序
+Aktivasyon enerjisi	活化能
+Alt kabuk enerji diyagramı	亚层能级图
+Alüminyum (Al)	铝 (Al)
+Bakır (Cu)	铜 (Cu)
+Demir (Fe)	铁 (Fe)
+Gümüş (Ag)	银 (Ag)
+Kurşun (Pb)	铅 (Pb)
+Magnezyum (Mg)	镁 (Mg)
+Nikel (Ni)	镍 (Ni)
+Çinko (Zn)	锌 (Zn)
+Analiz (ayrışma)	分解
+Sentez	化合
+Yanma	燃烧
+Nötrleşme	中和
+Tekli yer değiştirme	置换
+İkili yer değiştirme (çökelme)	复分解（沉淀）
+Apolar kovalent	非极性共价键
+Polar kovalent	极性共价键
+İyonik	离子键
+Metalik	金属键
+Hidrojen bağı	氢键
+Dipol–dipol	偶极–偶极
+London kuvvetleri	伦敦色散力
+Bağ	化学键
+Oluşma aşaması	形成阶段
+Kimyasal bağlar ve etkileşimler	化学键与分子间作用力
+Asidik	酸性
+Bazik	碱性
+Asit	酸
+asit	酸
+baz	碱
+Asidin derişimi	酸的浓度
+Asidin hacmi	酸的体积
+Asidin pKa değeri	酸的pKa
+Bazın derişimi	碱的浓度
+Eklenen baz	加入的碱
+Eklenen kuvvetli baz (eksi: asit)	加入的强碱（负值为酸）
+Kuvvetli asit	强酸
+Zayıf asit	弱酸
+Zayıf asidin molü	弱酸的物质的量
+Konjuge bazın molü	共轭碱的物质的量
+Tampon çözelti	缓冲溶液
+Titrasyon eğrisi	滴定曲线
+İndikatör	指示剂
+Evrensel indikatör	通用指示剂
+Turnusol	石蕊
+Metil oranj	甲基橙
+Fenolftalein	酚酞
+pH ölçeği ve indikatörler	pH标度与指示剂
+Ayrılma oranı	分离程度
+Karışımları ayırma	混合物的分离
+Süzme	过滤
+Mıknatısla ayırma	磁选
+Buharlaştırma	蒸发
+Kromatografi	色谱法
+süzgeç kâğıdı	滤纸
+demir	铁
+kükürt	硫
+yağ	油
+tuz	盐
+Başlangıç H₂	初始H₂
+Başlangıç N₂	初始N₂
+Başlangıç derişimi	初始浓度
+Boyle (sabit sıcaklık)	玻意耳（恒温）
+Charles (sabit basınç)	查理（恒压）
+Gay-Lussac (sabit hacim)	盖-吕萨克（恒容）
+Gaz yasaları (Boyle, Charles, Gay-Lussac)	气体定律（玻意耳、查理、盖-吕萨克）
+Yasa	定律
+İlk sıcaklık	初温
+Son sıcaklık	末温
+Gaz hacmi (0 °C, 1 atm)	气体体积（0 °C，1 atm）
+Büret	滴定管
+Erlenmayer	锥形瓶
+Kabın hacmi	容器容量
+Laboratuvar kabı ve hacim okuma	实验容器与体积读数
+Sıvının hacmi	液体体积
+Sıvının rengi	液体颜色
+Renksiz	无色
+Isıtma	加热
+Isıtılıyor	加热中
+Isıt	升温
+Soğut	降温
+Hacmi büyüt	增大体积
+Hacmi küçült	减小体积
+N₂ ekle	加入N₂
+NH₃ ekle	加入NH₃
+Katalizör ekle	加入催化剂
+Katalizör	催化剂
+Katalizörlü	有催化剂
+Katalizörün düşürdüğü enerji	催化剂降低的能量
+Yapılan etki	施加的改变
+Denge girenlere kayar ←	平衡向反应物移动 ←
+Denge ürünlere kayar →	平衡向生成物移动 →
+Denge kaymaz	平衡不移动
+Denge sabiti	平衡常数
+Denge ve Le Chatelier ilkesi	平衡与勒夏特列原理
+Derişim	浓度
+Derişim ve seyreltme	浓度与稀释
+Seyreltilmiş derişim	稀释后浓度
+Eklenen su	加入的水
+Çözeltinin hacmi	溶液体积
+Çözünenin kütlesi	溶质质量
+Derişim–zaman	浓度–时间
+Hız–derişim	速率–浓度
+Hız sabiti–sıcaklık	速率常数–温度
+Hız sabiti	速率常数
+Tepkime derecesi	反应级数
+Tepkime enerji diyagramı	反应能量图
+Tepkime entalpisi	反应焓变
+Tepkime hızı	反应速率
+Tepkime olmaz: metal daha aktif değil	不反应：该金属活动性不更强
+Tepkime olur: metal daha aktif	发生反应：该金属更活泼
+Tepkime türleri	反应类型
+Tepkime türü	反应类型
+Difüzyon	扩散
+Kısmi basınç	分压
+Kısmi basınç ve difüzyon	分压与扩散
+Toplam basınç	总压强
+Konu	主题
+Doymamış çözelti	不饱和溶液
+Doymuş çözelti	饱和溶液
+Çözünürlük ve sıcaklık	溶解度与温度
+Potasyum nitrat (KNO₃)	硝酸钾 (KNO₃)
+Potasyum klorür (KCl)	氯化钾 (KCl)
+Yemek tuzu (NaCl)	食盐 (NaCl)
+Karbondioksit gazı (CO₂)	二氧化碳气体 (CO₂)
+Düşük sıcaklık	较低温度
+Yüksek sıcaklık	较高温度
+Maxwell–Boltzmann dağılımı	麦克斯韦–玻尔兹曼分布
+Ekzotermik	放热
+Endotermik	吸热
+girenler	反应物
+ürünler	生成物
+Elektrolit	电解质
+Elektroliz	电解
+Erimiş NaCl	熔融NaCl
+CuSO₄ çözeltisi	CuSO₄溶液
+Galvanik pil	原电池
+anot	阳极
+katot	阴极
+anot (+)	阳极 (+)
+katot (−)	阴极 (−)
+tuz köprüsü	盐桥
+Çözeltideki iyon	溶液中的离子
+aktiflik artar	活动性增强
+Demirin paslanması	铁的锈蚀
+Paslanma olur	会生锈
+Paslanma olmaz: su ve oksijen birlikte gerekir	不生锈：需同时有水和氧气
+Çinko demirden önce yükseltgenir	锌先于铁被氧化
+Koruma	防护
+Susuz ortam	无水
+Oksijensiz ortam	无氧
+Çinko kaplı	镀锌
+Enerji yetersiz: tanecikler geri döner	能量不足：粒子弹开
+Etkin çarpışma: ürün oluşur	有效碰撞：生成产物
+Yönelme uygun değil: tanecikler geri döner	取向不合适：粒子弹开
+Yönelme	取向
+Yanlış yönelme	错误取向
+Çarpışma enerjisi	碰撞能量
+Çarpışma teorisi	碰撞理论
+Erime noktası	熔点
+Kaynama noktası	沸点
+Katı	固态
+kritik nokta	临界点
+üçlü nokta	三相点
+Maddenin hâlleri (tanecik modeli)	物质的状态（粒子模型）
+Suyun faz diyagramı	水的相图
+Mol hesabı	物质的量计算
+Mol kütlesi	摩尔质量
+Sınırlayıcı bileşen ve verim	限量反应物与产率
+Sınırlayıcı: A	限量反应物：A
+Sınırlayıcı: B	限量反应物：B
+Fonksiyonel gruplar	官能团
+Vurgulanan satır (0 hiçbiri)	高亮行（0＝无）
+alken	烯烃
+alkin	炔烃
+alkol	醇
+eter	醚
+aldehit	醛
+keton	酮
+karboksilli asit	羧酸
+ester	酯
+amin	胺
+amit	酰胺
+Polimerleşme	聚合
+Monomer	单体
+Çizilen birim sayısı	绘制的单元数
+Eten (polietilen)	乙烯（聚乙烯）
+Vinil klorür (PVC)	氯乙烯（PVC）
+Propen (polipropilen)	丙烯（聚丙烯）
+Tetrafloroeten (teflon)	四氟乙烯（特氟龙）
+Kimya: konular	化学：专题
+Kaynama noktası erime noktasından büyük olmalı.	沸点必须高于熔点。
+Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çizimde o değer kullanıldı.	吸热反应的活化能至少等于反应焓变；图中采用了该值。
+Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	加入量超过缓冲容量：pH不再保持。
+İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	两个半电池相同：不产生电压。请选择不同的金属或浓度。
+Sıvının hacmi kabın hacminden büyük: taşar.	液体体积超过容器容量：会溢出。

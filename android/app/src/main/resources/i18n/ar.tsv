@@ -3995,3 +3995,724 @@ Sıvının yoğunluğu	كثافة السائل
 Açık hava basıncı	الضغط الجوي
 Basınç farkı	فرق الضغط
 Gazın basıncı	ضغط الغاز
+1. cismin hızı	سرعة الجسم 1
+2. cismin hızı	سرعة الجسم 2
+1. cismin kütlesi	كتلة الجسم 1
+2. cismin kütlesi	كتلة الجسم 2
+1. cismin son hızı	السرعة النهائية للجسم 1
+2. cismin son hızı	السرعة النهائية للجسم 2
+1. dalganın dalga boyu	الطول الموجي للموجة 1
+2. dalganın dalga boyu	الطول الموجي للموجة 2
+1. dalganın genliği	سعة الموجة 1
+2. dalganın genliği	سعة الموجة 2
+1. direnç	المقاومة 1
+2. direnç	المقاومة 2
+3. direnç	المقاومة 3
+4. direnç	المقاومة 4
+1. koldaki akım	التيار في الفرع 1
+2. koldaki akım	التيار في الفرع 2
+1. kondansatörün sığası	سعة المكثف 1
+2. kondansatörün sığası	سعة المكثف 2
+1. kuvvet	القوة 1
+2. kuvvet	القوة 2
+3. kuvvet	القوة 3
+1. kuvvetin açısı	زاوية القوة 1
+2. kuvvetin açısı	زاوية القوة 2
+3. kuvvetin açısı	زاوية القوة 3
+1. kütle	الكتلة 1
+2. kütle	الكتلة 2
+1. maddenin kütlesi	كتلة المادة 1
+2. maddenin kütlesi	كتلة المادة 2
+1. maddenin sıcaklığı	درجة حرارة المادة 1
+2. maddenin sıcaklığı	درجة حرارة المادة 2
+1. maddenin öz ısısı	الحرارة النوعية للمادة 1
+2. maddenin öz ısısı	الحرارة النوعية للمادة 2
+1. pilin gerilimi	جهد البطارية 1
+2. pilin gerilimi	جهد البطارية 2
+1. rengi kapat	أوقف اللون 1
+2. rengi kapat	أوقف اللون 2
+3. rengi kapat	أوقف اللون 3
+1. renk	اللون 1
+2. renk	اللون 2
+3. renk	اللون 3
+1. yayın sabiti	ثابت النابض 1
+2. yayın sabiti	ثابت النابض 2
+1. yük	الشحنة 1
+2. yük	الشحنة 2
+1. çarkın diş sayısı	عدد أسنان الترس 1
+2. çarkın diş sayısı	عدد أسنان الترس 2
+1. çarkın dönme hızı	سرعة دوران الترس 1
+2. çarkın dönme hızı	سرعة دوران الترس 2
+1. çarkın torku	عزم الترس 1
+2. çarkın torku	عزم الترس 2
+A girişi	المدخل A
+B girişi	المدخل B
+A = 1	A = 1
+B = 1	B = 1
+Aktif bölge (yükselteç)	المنطقة الفعالة (مضخم)
+Akı değişimi	تغير التدفق
+Akım geçen tel	سلك يمر فيه تيار
+Akım kazancı	كسب التيار
+Akım makarası	ملف لولبي
+Akımın gerilimden geri kalması	تأخر التيار عن الجهد
+Akımın manyetik alanı	المجال المغناطيسي للتيار
+Akıntının hızı	سرعة تيار النهر
+Akıntıya karşı yönelme açısı	زاوية التوجه عكس التيار
+Akışkanın yoğunluğu	كثافة المائع
+Alfa, beta ve gama ışınlarının girginliği	نفاذية أشعة ألفا وبيتا وغاما
+Alt sıvının yoğunluğu	كثافة السائل السفلي
+Alt sıvının yükselmesi	ارتفاع السائل السفلي
+Alternatif akım ve fazör	التيار المتردد والمتجه الطوري
+Alçaltıcı	خافض للجهد
+Alüminyum	ألومنيوم
+Alüminyumu kaldır	أزل الألومنيوم
+Alınan ısı	الحرارة الممتصة
+Alınıp verilen ısı	الحرارة المتبادلة
+Ampermetre	أميتر
+Ampermetre ve voltmetre okuma	قراءة الأميتر والفولتميتر
+Artı yüklü çubuk	قضيب موجب الشحنة
+Asansörde görünür ağırlık	الوزن الظاهري في المصعد
+Asansörün ivmesi (yukarı artı)	تسارع المصعد (الأعلى موجب)
+Asılı kütle	الكتلة المعلقة
+Atom numarası (tek elektronlu)	العدد الذري (إلكترون واحد)
+Atwood makinesi	آلة أتوود
+Atış yüksekliği	ارتفاع الإطلاق
+Aygıt	الجهاز
+Açısal momentumun korunması	حفظ الزخم الزاوي
+Ağırlıkların toplamı	مجموع الأثقال
+Basit harmonik hareketin enerjisi	طاقة الحركة التوافقية البسيطة
+Basınç–hacim diyagramı	مخطط الضغط والحجم
+Batan hacim	الحجم المغمور
+Batar	يغرق
+Yüzer	يطفو
+Bağlama	التوصيل
+Bağlanma enerjisi	دالة الشغل
+Bağlantı	الربط
+Başlangıç miktarı	الكمية الابتدائية
+Başlangıç seviyesi	المستوى الابتدائي
+Bitiş seviyesi	المستوى النهائي
+Başlangıç sıcaklığı	درجة الحرارة الابتدائية
+Başlangıç yüksekliği	الارتفاع الابتدائي
+Baştaki akım	التيار الابتدائي
+Baştaki açısal hız	السرعة الزاوية الابتدائية
+Baştaki kuvvet	القوة في البداية
+Sondaki kuvvet	القوة في النهاية
+Bernoulli ilkesi (daralan boru)	مبدأ برنولي (أنبوب متضيق)
+Besleme gerilimi	جهد التغذية
+Beyz akımı	تيار القاعدة
+Bileşik kaplar	الأواني المستطرقة
+Bileşke kuvvet	القوة المحصلة
+Binicinin bölmesi (0–10)	موضع الراكب (0–10)
+Binicinin kütlesi	كتلة الراكب
+Bir pilin elektromotor kuvveti	القوة الدافعة لبطارية واحدة
+Bir pilin iç direnci	المقاومة الداخلية لبطارية واحدة
+Bir ucu kapalı boru	أنبوب مغلق من طرف واحد
+Birincil akım	تيار الابتدائي
+Birincil gerilim	جهد الابتدائي
+Birincil sarım sayısı	لفات الابتدائي
+İkincil akım	تيار الثانوي
+İkincil gerilim	جهد الثانوي
+İkincil sarım sayısı	لفات الثانوي
+Bobinin alanı	مساحة الملف
+Borunun eğimi	ميل الأنبوب
+Boya (çıkarmalı)	طلاء (طرحي)
+Işık (toplamsal)	ضوء (جمعي)
+Boyca	طولي
+Yüzeyce	سطحي
+Hacimce	حجمي
+Boyca genleşme katsayısı	معامل التمدد الطولي
+Boşalma	تفريغ
+Dolma	شحن
+Buzdolabının gücü	قدرة الثلاجة
+Isıtıcının gücü	قدرة السخان
+Lambaların gücü	قدرة المصابيح
+Buzun kütlesi	كتلة الجليد
+Büyük pistondaki kuvvet	القوة على المكبس الكبير
+Büyük pistonun alanı	مساحة المكبس الكبير
+Büyük pistonun yükselmesi	ارتفاع المكبس الكبير
+Küçük pistona uygulanan kuvvet	القوة على المكبس الصغير
+Küçük pistonun alanı	مساحة المكبس الصغير
+Küçük pistonun inmesi	هبوط المكبس الصغير
+Carnot çevrimi	دورة كارنو
+Cisim–ekran uzaklığı	البعد بين الجسم والشاشة
+Kaynak–cisim uzaklığı	البعد بين المصدر والجسم
+Cismin boyu	طول الجسم
+Görüntünün boyu	طول الصورة
+Cismin hacmi	حجم الجسم
+Cismin kütlesi	كتلة الجسم
+Cismin yarıçapı	نصف قطر الجسم
+Cismin yoğunluğu	كثافة الجسم
+Coulomb kuvveti ve elektrik alan çizgileri	قوة كولوم وخطوط المجال الكهربائي
+D: düğüm	D: عقدة
+K: karın	K: بطن
+DEĞİL	NOT
+VE	AND
+VEYA	OR
+VE DEĞİL	NAND
+VEYA DEĞİL	NOR
+ÖZEL VEYA	XOR
+Dalga leğeninde yansıma ve kırılma	الانعكاس والانكسار في حوض الموجات
+Dar kesit	المقطع الضيق
+Dar kesitteki hız	السرعة في المقطع الضيق
+Geniş kesit	المقطع الواسع
+Geniş kesitteki hız	السرعة في المقطع الواسع
+Deliğin yüzeyden derinliği	عمق الثقب تحت السطح
+Denge sıcaklığı	درجة حرارة الاتزان
+Dengede	متزن
+Depolanan enerji	الطاقة المخزنة
+Derin bölgedeki hız	السرعة في الماء العميق
+Sığ bölgedeki hız	السرعة في الماء الضحل
+Destek ortada	المرتكز في الوسط
+Yük ortada	الحمل في الوسط
+Kuvvet ortada	القوة في الوسط
+Değer	القيمة
+Değeri gizle	أخفِ القيمة
+Okuma alıştırması	تمرين قراءة
+Dielektrik katsayısı	ثابت العزل
+Dik	قائم
+Yatık	مستلقٍ
+Dinamometre	ميزان نابضي
+Direnç devresi kurucu	منشئ دوائر المقاومات
+Dirençler (+ seri, // paralel)	المقاومات (+ توالٍ، // توازٍ)
+Dirençlerin akım–gerilim grafiği	منحنى التيار والجهد للمقاومات
+Diyot gerilim düşümü	هبوط الجهد على الدايود
+Diyotla doğrultma	التقويم بالدايود
+Dişli çarklar ve kasnak	التروس والبكرات
+Düz kayış	سير مفتوح
+Çapraz kayış	سير متقاطع
+Dokunma ile	باللمس
+Etki ile	بالتأثير
+Topraklama	التأريض
+Dolanma süresi	زمن الدوران
+Doppler olayı	ظاهرة دوبلر
+Doyum (anahtar kapalı)	التشبع (المفتاح مغلق)
+Kesim (anahtar açık)	القطع (المفتاح مفتوح)
+Doğrultma	التقويم
+Duran dalga ve harmonikler	الموجات الموقوفة والتوافقيات
+Durum	الحالة
+Duruş	الوضعية
+Dönme frekansı	تردد الدوران
+Düz kap	إناء مستقيم
+Yukarı genişleyen kap	إناء يتسع لأعلى
+Yukarı daralan kap	إناء يضيق لأعلى
+Düz tel	سلك مستقيم
+Düşme süresi	زمن السقوط
+Dış direnç	المقاومة الخارجية
+Dış elektrik alan	المجال الكهربائي الخارجي
+Dış merkezlik	الاختلاف المركزي
+Ekran uzaklığı	بعد الشاشة
+Eksi yüklü çubuk	قضيب سالب الشحنة
+Eldeki kütle (her biri)	الكتلة في كل يد
+Elektrik alan	المجال الكهربائي
+Elektrik motoru ve jeneratör	المحرك والمولد الكهربائي
+Elektriklenme	طريقة الشحن
+Elektromanyetik indüksiyon	الحث الكهرومغناطيسي
+Elektronun kinetik enerjisi	الطاقة الحركية للإلكترون
+Elektroskop ve topraklama	الكشاف الكهربائي والتأريض
+Empedans	المعاوقة
+En büyük hız	أقصى سرعة
+En büyük statik sürtünme	أقصى احتكاك سكوني
+En uzak uzaklık	أبعد مسافة
+En yakın uzaklık	أقرب مسافة
+Enerji korunumu rampası	منحدر حفظ الطاقة
+Erime ısısı	حرارة الانصهار
+Kaynama ısısı	حرارة التبخر
+Esneklik katsayısı (1 esnek, 0 tam esnek olmayan)	معامل الارتداد (1 مرن، 0 غير مرن تمامًا)
+Etkin akım	التيار الفعال
+Etkin gerilim	الجهد الفعال
+Ev tesisatı ve enerji tüketimi	تمديدات المنزل واستهلاك الطاقة
+Eğik düzlem ve makara	المستوى المائل والبكرة
+Eğik düzlemdeki kütle	الكتلة على المستوى المائل
+Eş potansiyel çizgiler	خطوط تساوي الجهد
+Eşdeğer direnç	المقاومة المكافئة
+Eşdeğer sığa	السعة المكافئة
+Eşdeğer yay sabiti	ثابت النابض المكافئ
+Eşik frekansı	تردد العتبة
+Eşit kollu terazi	ميزان ذو كفتين
+Faraday kafesi	قفص فاراداي
+Kafes	القفص
+Kafesi kaldır	أزل القفص
+Faz farkı	فرق الطور
+Fiber optik	الألياف البصرية
+Filtre (0 filtresiz)	المرشح (0 بدون)
+Fotoelektrik olay	الظاهرة الكهروضوئية
+Foton enerjisi	طاقة الفوتون
+Fışkırma hızı	سرعة التدفق
+Gelen ışığın şiddeti	شدة الضوء الساقط
+Geçen ışığın şiddeti	شدة الضوء النافذ
+Gemideki süre	الزمن على السفينة
+Geminin durgun boyu	طول السفينة الساكنة
+Genleşme türü	نوع التمدد
+Genlik (ses şiddeti)	السعة (علو الصوت)
+Gerilim	الجهد
+Gerilim bölücü	مقسم الجهد
+Gerilim bölücü ve Wheatstone köprüsü	مقسم الجهد وجسر ويتستون
+Wheatstone köprüsü	جسر ويتستون
+Gerçek, ters, küçük	حقيقية، مقلوبة، مصغرة
+Sanal, düz, büyük	وهمية، معتدلة، مكبرة
+Sanal, düz, küçük	وهمية، معتدلة، مصغرة
+Gezegenin kütlesi	كتلة الكوكب
+Gezegenin yarıçapı	نصف قطر الكوكب
+Geçen süre	الزمن المنقضي
+Geçiş süresi	زمن العبور
+Giriş açısı	زاوية الدخول
+Gölge ve yarı gölge	الظل وشبه الظل
+Görünür ışık	ضوء مرئي
+Morötesi	فوق بنفسجي
+Kızılötesi	تحت الأحمر
+Gövdenin eylemsizlik momenti	عزم القصور للجذع
+Göz kusurları ve düzeltici mercek	عيوب الإبصار والعدسة المصححة
+Gözlüklü	مع نظارة
+Kusursuz göz	عين سليمة
+Miyop	قصر نظر
+Hipermetrop	طول نظر
+Kusurun derecesi	درجة العيب
+retina	شبكية
+objektif	الشيئية
+Günlük kullanma süresi	ساعات الاستخدام اليومية
+Hacim	الحجم
+Halkanın yarıçapı	نصف قطر الحلقة
+Harcanan enerji	الطاقة المستهلكة
+Hareket grafikleri	رسوم الحركة البيانية
+Hareketli yük	شحنة متحركة
+Hava direnci katsayısı	معامل مقاومة الهواء
+Hidrojenin enerji seviyeleri	مستويات طاقة الهيدروجين
+Hidrolik kaldıraç (Pascal ilkesi)	الرافعة الهيدروليكية (مبدأ باسكال)
+Hızın ışık hızına oranı	نسبة السرعة إلى سرعة الضوء
+Isı alışverişi ve denge sıcaklığı	التبادل الحراري ودرجة الاتزان
+Isı alışverişsiz	أديباتية
+Sabit basınç	ضغط ثابت
+Sabit hacim	حجم ثابت
+Sabit sıcaklık	درجة حرارة ثابتة
+Isı iletkenliği	التوصيلية الحرارية
+Isı ve hâl değişimi grafiği	منحنى التسخين وتغير الحالة
+Isıl genleşme	التمدد الحراري
+Isının yayılması	انتقال الحرارة
+İletim	التوصيل
+Konveksiyon	الحمل
+Işıma	الإشعاع
+Yayılma yolu	طريقة الانتقال
+Işığın frekansı	تردد الضوء
+Jeneratör	مولد
+Kabın şekli	شكل الإناء
+Kalan miktar	الكمية المتبقية
+Kaldıraç türleri	أنواع الروافع
+Kaldıraç türü	نوع الرافعة
+Kaldırma kuvveti	قوة الطفو
+Yüzme, batma ve kaldırma kuvveti	الطفو والغرق وقوة الدفع
+Kaptan fışkıran su	تدفق الماء من خزان
+Katı basıncı	ضغط الجسم الصلب
+Sıvı basıncı	ضغط السائل
+Kaybolan kinetik enerji	الطاقة الحركية المفقودة
+Kaynağın frekansı	تردد المصدر
+Kaynağın hızı	سرعة المصدر
+Kaynağın yarıçapı	نصف قطر المصدر
+Kayığın suya göre hızı	سرعة القارب بالنسبة للماء
+Kıyıya göre hız	السرعة بالنسبة للضفة
+Nehir ve kayık	النهر والقارب
+Nehrin genişliği	عرض النهر
+Sürüklenme	الانجراف
+Kaçıncı harmonik	رقم التوافقية
+İki ucu bağlı tel	وتر مثبت الطرفين
+İki ucu açık boru	أنبوب مفتوح الطرفين
+Kaçış hızı	سرعة الإفلات
+Uydu yörüngesi ve kaçış hızı	مدار القمر الصناعي وسرعة الإفلات
+Yörünge hızı	السرعة المدارية
+Kepler yasaları	قوانين كبلر
+Yarı büyük eksen	نصف المحور الأكبر
+Yıldızın kütlesi	كتلة النجم
+Kütle çekim yasası	قانون الجذب العام
+Merkezler arası uzaklık	المسافة بين المركزين
+Kesit alanı	مساحة المقطع
+Kinetik sürtünme katsayısı	معامل الاحتكاك الحركي
+Statik sürtünme katsayısı	معامل الاحتكاك السكوني
+Kirchhoff kuralları (iki halkalı devre)	قاعدتا كيرشوف (دائرة بحلقتين)
+Orta koldaki akım	التيار في الفرع الأوسط
+Orta koldaki direnç	المقاومة في الفرع الأوسط
+Kollar açıkken uzaklık	المسافة والذراعان ممدودتان
+Kollar kapalıyken uzaklık	المسافة والذراعان مضمومتان
+Kollektör direnci	مقاومة المجمع
+Kolun uzunluğu	طول الذراع
+Kondansatörlerin bağlanması	توصيل المكثفات
+Konumun genliğe oranı	نسبة الموضع إلى السعة
+Kumpas (verniye) okuma	قراءة القدمة ذات الورنية
+Mikrometre okuma	قراءة الميكرومتر
+Kurşun	رصاص
+kurşun	رصاص
+Kurşunu kaldır	أزل الرصاص
+Kâğıt	ورق
+kâğıt	ورق
+Kâğıdı kaldır	أزل الورق
+Kuvvet kazancı	الفائدة الميكانيكية
+Kuvvet–yol grafiği ve iş	منحنى القوة والمسافة والشغل
+Kütle merkezinin desteğe uzaklığı	بعد مركز الكتلة عن المرتكز
+Çekirdeğin kırılma indisi	معامل انكسار القلب
+Kılıfın kırılma indisi	معامل انكسار الغلاف
+Kırılma	الانكسار
+Yansıma	الانعكاس
+Olay	الظاهرة
+Kırınım ve çift yarıkta girişim	الحيود وتداخل الشق المزدوج
+Levha alanı	مساحة اللوح
+Levhalar arası uzaklık	المسافة بين اللوحين
+Paralel levhalar ve elektrik alan	اللوحان المتوازيان والمجال الكهربائي
+Makaranın uzunluğu	طول الملف
+Mantık kapıları	البوابات المنطقية
+Manyetik alan	المجال المغناطيسي
+Manyetik kuvvet	القوة المغناطيسية
+Neye etki ediyor	تؤثر في
+Mercekler arası uzaklık	المسافة بين العدستين
+Mikroskobun ışın yolu	مسار الأشعة في المجهر
+Teleskop (iki mercekli sistem)	التلسكوب (نظام بعدستين)
+Mol sayısı	عدد المولات
+Mıknatısın yeri	موضع المغناطيس
+Objektifin odak uzaklığı	البعد البؤري للشيئية
+Okülerin odak uzaklığı	البعد البؤري للعينية
+Tüp uzunluğu	طول الأنبوب
+Orta ses	صوت متوسط
+Ses altı (duyulmaz)	تحت سمعي (غير مسموع)
+Ses üstü (duyulmaz)	فوق سمعي (غير مسموع)
+Ses dalgası	موجة صوتية
+Sesin hızı	سرعة الصوت
+Ortalama güç	القدرة المتوسطة
+Palanga	البكرات المركبة
+Makara sayısı	عدد البكرات
+Çekme kuvveti	قوة السحب
+Paralel	توازٍ
+Seri	توالٍ
+Seri ve paralel yaylar	نوابض على التوالي والتوازي
+Pil sayısı	عدد البطاريات
+İç dirençli piller	بطاريات ذات مقاومة داخلية
+Uç gerilimi	جهد الطرفين
+Polarizasyon	الاستقطاب
+Süzgeçler arasındaki açı	الزاوية بين المرشحين
+RC devresi: dolma ve boşalma	دائرة RC: الشحن والتفريغ
+RLC devresi ve rezonans	دائرة RLC والرنين
+Rezonans frekansı	تردد الرنين
+Özindükleme katsayısı	معامل الحث الذاتي
+Renk karışımı	مزج الألوان
+Sarım sayısı	عدد اللفات
+Sağ kefe ağır	الكفة اليمنى أثقل
+Sol kefe ağır	الكفة اليسرى أثقل
+Sağdaki kütle	الكتلة اليمنى
+Sağdaki tork	العزم الأيمن
+Sağdaki uzaklık	المسافة اليمنى
+Soldaki kütle	الكتلة اليسرى
+Soldaki tork	العزم الأيسر
+Soldaki uzaklık	المسافة اليسرى
+Soldaki üst sıvının yüksekliği	ارتفاع السائل العلوي على اليسار
+Üst sıvının yoğunluğu	كثافة السائل العلوي
+Serbest düşme	السقوط الحر
+Yere çarpma hızı	سرعة الاصطدام بالأرض
+Yükseklik	الارتفاع
+Sigorta	المصهر
+Silindirin yarıçapı	نصف قطر الأسطوانة
+Çıkrık	الدولاب والمحور
+Yükün yükselmesi	ارتفاع الحمل
+Tur sayısı	عدد الدورات
+Son basınç	الضغط النهائي
+Son hacim	الحجم النهائي
+Son hız	السرعة النهائية
+Son konum	الموضع النهائي
+İlk basınç	الضغط الابتدائي
+İlk boy, alan ya da hacim	الطول أو المساحة أو الحجم الابتدائي
+İlk hacim	الحجم الابتدائي
+İlk konum	الموضع الابتدائي
+Yer değiştirme	الإزاحة
+Önce	قبل
+Sonra	بعد
+Çarpışma ve momentum	التصادم والزخم
+Toplam momentum	الزخم الكلي
+Soğuk kaynağın sıcaklığı	درجة حرارة المستودع البارد
+Sıcak kaynağın sıcaklığı	درجة حرارة المستودع الساخن
+Su yüksekliği	ارتفاع الماء
+Suyun düştüğü uzaklık	مسافة سقوط الماء
+Süre	الزمن
+Süreç	العملية
+Sıcaklık değişimi	تغير درجة الحرارة
+Sıcaklık farkı	فرق درجات الحرارة
+Sıvı sütununun yüksekliği	ارتفاع عمود السائل
+Sığa	السعة
+Taban alanı	مساحة القاعدة
+Tabana etki eden kuvvet	القوة على القاعدة
+Tahterevalli ve tork	الأرجوحة والعزم
+Tam dalga (köprü)	موجة كاملة (قنطرة)
+Yarım dalga	نصف موجة
+Taneciğin kütlesi	كتلة الجسيم
+Tartının gösterdiği kuvvet	القوة التي يبينها الميزان
+Tek yarık	شق مفرد
+Çift yarık	شق مزدوج
+Yarık	الشق
+Yarık genişliği	عرض الشق
+Yarıklar arası uzaklık	المسافة بين الشقين
+Tele uzaklık	البعد عن السلك
+Telin uzunluğu	طول السلك
+Tepe akımı	ذروة التيار
+Tepe gerilimi	ذروة الجهد
+Toplam akım	التيار الكلي
+Toplam enerji	الطاقة الكلية
+Toplam süre	الزمن الكلي
+Toplam yük	الشحنة الكلية
+Torricelli deneyi	تجربة توريتشيلي
+Transformatör	المحول الكهربائي
+Yükseltici	رافع للجهد
+Transistör: anahtar ve yükselteç	الترانزستور: مفتاح ومضخم
+Verim	الكفاءة
+Voltmetre	فولتميتر
+Yarı ömür	عمر النصف
+Yarı ömür sayısı	عدد أعمار النصف
+Yarı ömür ve radyoaktif bozunma	عمر النصف والاضمحلال الإشعاعي
+Yol boyunca ısıya dönüşen enerji	الطاقة المتحولة إلى حرارة
+Yoldaki yer (0 başlangıç, 1 son)	الموضع على المسار (0 بداية، 1 نهاية)
+İkinci tepenin yüksekliği	ارتفاع التلة الثانية
+Yükler arası uzaklık	المسافة بين الشحنتين
+Yükseklikten atış	قذف من ارتفاع
+Zaman genişlemesi ve boy kısalması	تمدد الزمن وتقلص الطول
+Zaman sabiti	ثابت الزمن
+katı	صلب
+gaz	غاز
+erime	انصهار
+kaynama	غليان
+Çubuğun uzaklığı	بعد القضيب
+Çubuğun yükü	شحنة القضيب
+Çukur ayna	مرآة مقعرة
+Tümsek ayna	مرآة محدبة
+Çukur ve tümsek ayna	المرايا المقعرة والمحدبة
+Ölçeğin sonu	نهاية التدريج
+Ölçülen uzunluk	الطول المقيس
+İdeal gaz ve piston	الغاز المثالي والمكبس
+İki dalganın girişimi	تداخل موجتين
+İletkenin biçimi	شكل الموصل
+İndüksiyon elektromotor kuvveti	القوة الدافعة المستحثة
+İp gerilmesi	شد الحبل
+Bu hızlarla cisimler çarpışmaz: 1. cisim 2. cisme yetişemiyor.	بهذه السرعات لا يتصادم الجسمان: الجسم 1 لا يلحق بالجسم 2.
+Bu kaldıraç türünde kolların sırası böyle olamaz: yük ortadaysa kuvvet kolu, kuvvet ortadaysa yük kolu daha uzundur.	لا يمكن أن يكون الذراعان هكذا في هذا النوع: إذا كان الحمل في الوسط فذراع القوة أطول، وإذا كانت القوة في الوسط فذراع الحمل أطول.
+Cisim ikinci tepeyi aşamaz: kalan enerji o yüksekliğe yetmiyor.	لا يستطيع الجسم تجاوز التلة الثانية: الطاقة المتبقية لا تكفي لهذا الارتفاع.
+Üstteki sıvı daha yoğun: gerçekte dibe çöker, sıvılar yer değiştirir.	السائل العلوي أكثر كثافة: في الواقع يهبط إلى الأسفل ويتبادل السائلان مكانيهما.
+Soğuk kaynak sıcak kaynaktan daha sıcak olamaz; bu değerlerle makine iş yapmaz.	لا يمكن أن يكون المستودع البارد أسخن من الساخن؛ بهذه القيم لا تنجز الآلة شغلًا.
+Devre okunamadı. Örnek yazım: 4 + (6 // 12). + seri, // paralel bağlar; en çok 9 direnç, hepsi sıfırdan büyük.	تعذرت قراءة الدائرة. مثال: 4 + (6 // 12). + توالٍ، // توازٍ؛ 9 مقاومات كحد أقصى، كلها أكبر من صفر.
+Toplam akım sigortanın sınırını aşıyor: sigorta atar.	التيار الكلي يتجاوز حد المصهر: ينصهر المصهر.
+Kaynak sesten hızlı: dalgalar üst üste binip şok dalgası (koni) oluşturur.	المصدر أسرع من الصوت: تتراكب الموجات مكوّنة موجة صدمية (مخروط).
+Cisim odakta: yansıyan ışınlar paraleldir, görüntü sonsuzda oluşur.	الجسم في البؤرة: الأشعة المنعكسة متوازية والصورة في اللانهاية.
+Işın kılıfa kritik açıdan küçük açıyla geliyor: tam yansıma olmaz, ışık dışarı kaçar.	يسقط الشعاع على الغلاف بزاوية أصغر من الحرجة: لا انعكاس كلي ويتسرب الضوء.
+Foton enerjisi bağlanma enerjisinden küçük: elektron sökülmez.	طاقة الفوتون أقل من دالة الشغل: لا يتحرر أي إلكترون.
+Değer aletin ölçeğini aşıyor; daha büyük ölçekli alet kullanın.	القيمة تتجاوز تدريج الأداة؛ استخدم أداة بمدى أكبر.
+Fizik: mekanik	الفيزياء: الميكانيكا
+Fizik: enerji, akışkan ve ısı	الفيزياء: الطاقة والموائع والحرارة
+Fizik: elektrik ve manyetizma	الفيزياء: الكهرباء والمغناطيسية
+Fizik: dalga, optik ve modern	الفيزياء: الموجات والبصريات والحديثة
+atm	atm
+mol/L	mol/L
+pH	pH
+pOH	pOH
+1. elektrot	القطب 1
+2. elektrot	القطب 2
+1. gazın mol kütlesi	الكتلة المولية للغاز 1
+2. gazın mol kütlesi	الكتلة المولية للغاز 2
+1. gazın molü	مولات الغاز 1
+2. gazın molü	مولات الغاز 2
+1. çözeltinin derişimi	تركيز المحلول 1
+2. çözeltinin derişimi	تركيز المحلول 2
+100 g suya eklenen	المضاف إلى 100 غ ماء
+A'nın katsayısı	معامل A
+B'nin katsayısı	معامل B
+C'nin katsayısı	معامل C
+A'nın molü	مولات A
+B'nin molü	مولات B
+Aktiflik sırası	سلسلة النشاط الكيميائي
+Aktivasyon enerjisi	طاقة التنشيط
+Alt kabuk enerji diyagramı	مخطط طاقة المستويات الفرعية
+Alüminyum (Al)	ألومنيوم (Al)
+Bakır (Cu)	نحاس (Cu)
+Demir (Fe)	حديد (Fe)
+Gümüş (Ag)	فضة (Ag)
+Kurşun (Pb)	رصاص (Pb)
+Magnezyum (Mg)	مغنيسيوم (Mg)
+Nikel (Ni)	نيكل (Ni)
+Çinko (Zn)	زنك (Zn)
+Analiz (ayrışma)	تفكك
+Sentez	اتحاد
+Yanma	احتراق
+Nötrleşme	تعادل
+Tekli yer değiştirme	إحلال أحادي
+İkili yer değiştirme (çökelme)	إحلال مزدوج (ترسيب)
+Apolar kovalent	تساهمية غير قطبية
+Polar kovalent	تساهمية قطبية
+İyonik	أيونية
+Metalik	فلزية
+Hidrojen bağı	رابطة هيدروجينية
+Dipol–dipol	ثنائي القطب–ثنائي القطب
+London kuvvetleri	قوى لندن
+Bağ	الرابطة
+Oluşma aşaması	مرحلة التكوّن
+Kimyasal bağlar ve etkileşimler	الروابط الكيميائية والتجاذبات
+Asidik	حمضي
+Bazik	قاعدي
+Asit	الحمض
+asit	حمض
+baz	قاعدة
+Asidin derişimi	تركيز الحمض
+Asidin hacmi	حجم الحمض
+Asidin pKa değeri	قيمة pKa للحمض
+Bazın derişimi	تركيز القاعدة
+Eklenen baz	القاعدة المضافة
+Eklenen kuvvetli baz (eksi: asit)	القاعدة القوية المضافة (سالب: حمض)
+Kuvvetli asit	حمض قوي
+Zayıf asit	حمض ضعيف
+Zayıf asidin molü	مولات الحمض الضعيف
+Konjuge bazın molü	مولات القاعدة المرافقة
+Tampon çözelti	محلول منظم
+Titrasyon eğrisi	منحنى المعايرة
+İndikatör	الكاشف
+Evrensel indikatör	كاشف عام
+Turnusol	عباد الشمس
+Metil oranj	برتقالي الميثيل
+Fenolftalein	فينولفثالين
+pH ölçeği ve indikatörler	مقياس pH والكواشف
+Ayrılma oranı	نسبة الفصل
+Karışımları ayırma	فصل المخاليط
+Süzme	ترشيح
+Mıknatısla ayırma	فصل بالمغناطيس
+Buharlaştırma	تبخير
+Kromatografi	كروماتوغرافيا
+süzgeç kâğıdı	ورق ترشيح
+demir	حديد
+kükürt	كبريت
+yağ	زيت
+tuz	ملح
+Başlangıç H₂	H₂ الابتدائي
+Başlangıç N₂	N₂ الابتدائي
+Başlangıç derişimi	التركيز الابتدائي
+Boyle (sabit sıcaklık)	بويل (درجة حرارة ثابتة)
+Charles (sabit basınç)	شارل (ضغط ثابت)
+Gay-Lussac (sabit hacim)	غاي-لوساك (حجم ثابت)
+Gaz yasaları (Boyle, Charles, Gay-Lussac)	قوانين الغازات (بويل، شارل، غاي-لوساك)
+Yasa	القانون
+İlk sıcaklık	درجة الحرارة الأولى
+Son sıcaklık	درجة الحرارة النهائية
+Gaz hacmi (0 °C, 1 atm)	حجم الغاز (0 °C، 1 atm)
+Büret	سحاحة
+Erlenmayer	دورق مخروطي
+Kabın hacmi	سعة الإناء
+Laboratuvar kabı ve hacim okuma	إناء المختبر وقراءة الحجم
+Sıvının hacmi	حجم السائل
+Sıvının rengi	لون السائل
+Renksiz	عديم اللون
+Isıtma	التسخين
+Isıtılıyor	يُسخَّن
+Isıt	سخّن
+Soğut	برّد
+Hacmi büyüt	زد الحجم
+Hacmi küçült	قلل الحجم
+N₂ ekle	أضف N₂
+NH₃ ekle	أضف NH₃
+Katalizör ekle	أضف حفازًا
+Katalizör	الحفاز
+Katalizörlü	مع حفاز
+Katalizörün düşürdüğü enerji	الطاقة التي يخفضها الحفاز
+Yapılan etki	التغيير المُجرى
+Denge girenlere kayar ←	ينزاح الاتزان نحو المتفاعلات ←
+Denge ürünlere kayar →	ينزاح الاتزان نحو النواتج →
+Denge kaymaz	لا ينزاح الاتزان
+Denge sabiti	ثابت الاتزان
+Denge ve Le Chatelier ilkesi	الاتزان ومبدأ لوشاتليه
+Derişim	التركيز
+Derişim ve seyreltme	التركيز والتخفيف
+Seyreltilmiş derişim	التركيز بعد التخفيف
+Eklenen su	الماء المضاف
+Çözeltinin hacmi	حجم المحلول
+Çözünenin kütlesi	كتلة المذاب
+Derişim–zaman	التركيز–الزمن
+Hız–derişim	السرعة–التركيز
+Hız sabiti–sıcaklık	ثابت السرعة–درجة الحرارة
+Hız sabiti	ثابت السرعة
+Tepkime derecesi	رتبة التفاعل
+Tepkime enerji diyagramı	مخطط طاقة التفاعل
+Tepkime entalpisi	إنثالبي التفاعل
+Tepkime hızı	سرعة التفاعل
+Tepkime olmaz: metal daha aktif değil	لا يحدث تفاعل: الفلز ليس أنشط
+Tepkime olur: metal daha aktif	يحدث تفاعل: الفلز أنشط
+Tepkime türleri	أنواع التفاعلات
+Tepkime türü	نوع التفاعل
+Difüzyon	الانتشار
+Kısmi basınç	الضغط الجزئي
+Kısmi basınç ve difüzyon	الضغط الجزئي والانتشار
+Toplam basınç	الضغط الكلي
+Konu	الموضوع
+Doymamış çözelti	محلول غير مشبع
+Doymuş çözelti	محلول مشبع
+Çözünürlük ve sıcaklık	الذائبية ودرجة الحرارة
+Potasyum nitrat (KNO₃)	نترات البوتاسيوم (KNO₃)
+Potasyum klorür (KCl)	كلوريد البوتاسيوم (KCl)
+Yemek tuzu (NaCl)	ملح الطعام (NaCl)
+Karbondioksit gazı (CO₂)	غاز ثاني أكسيد الكربون (CO₂)
+Düşük sıcaklık	درجة حرارة منخفضة
+Yüksek sıcaklık	درجة حرارة مرتفعة
+Maxwell–Boltzmann dağılımı	توزيع ماكسويل–بولتزمان
+Ekzotermik	طارد للحرارة
+Endotermik	ماص للحرارة
+girenler	المتفاعلات
+ürünler	النواتج
+Elektrolit	الإلكتروليت
+Elektroliz	التحليل الكهربائي
+Erimiş NaCl	NaCl المنصهر
+CuSO₄ çözeltisi	محلول CuSO₄
+Galvanik pil	الخلية الجلفانية
+anot	المصعد
+katot	المهبط
+anot (+)	المصعد (+)
+katot (−)	المهبط (−)
+tuz köprüsü	قنطرة ملحية
+Çözeltideki iyon	الأيون في المحلول
+aktiflik artar	يزداد النشاط
+Demirin paslanması	صدأ الحديد
+Paslanma olur	يحدث الصدأ
+Paslanma olmaz: su ve oksijen birlikte gerekir	لا صدأ: يلزم الماء والأكسجين معًا
+Çinko demirden önce yükseltgenir	يتأكسد الزنك قبل الحديد
+Koruma	الحماية
+Susuz ortam	بلا ماء
+Oksijensiz ortam	بلا أكسجين
+Çinko kaplı	مطلي بالزنك
+Enerji yetersiz: tanecikler geri döner	الطاقة غير كافية: ترتد الجسيمات
+Etkin çarpışma: ürün oluşur	تصادم فعال: يتكون ناتج
+Yönelme uygun değil: tanecikler geri döner	الاتجاه غير مناسب: ترتد الجسيمات
+Yönelme	الاتجاه
+Yanlış yönelme	اتجاه خاطئ
+Çarpışma enerjisi	طاقة التصادم
+Çarpışma teorisi	نظرية التصادم
+Erime noktası	درجة الانصهار
+Kaynama noktası	درجة الغليان
+Katı	صلب
+kritik nokta	النقطة الحرجة
+üçlü nokta	النقطة الثلاثية
+Maddenin hâlleri (tanecik modeli)	حالات المادة (نموذج الجسيمات)
+Suyun faz diyagramı	مخطط أطوار الماء
+Mol hesabı	حساب المولات
+Mol kütlesi	الكتلة المولية
+Sınırlayıcı bileşen ve verim	المتفاعل المحدد والمردود
+Sınırlayıcı: A	المحدد: A
+Sınırlayıcı: B	المحدد: B
+Fonksiyonel gruplar	المجموعات الوظيفية
+Vurgulanan satır (0 hiçbiri)	الصف المميز (0 بلا)
+alken	ألكين
+alkin	ألكاين
+alkol	كحول
+eter	إيثر
+aldehit	ألدهيد
+keton	كيتون
+karboksilli asit	حمض كربوكسيلي
+ester	إستر
+amin	أمين
+amit	أميد
+Polimerleşme	البلمرة
+Monomer	المونومر
+Çizilen birim sayısı	عدد الوحدات المرسومة
+Eten (polietilen)	إيثين (بولي إيثيلين)
+Vinil klorür (PVC)	كلوريد الفينيل (PVC)
+Propen (polipropilen)	بروبين (بولي بروبيلين)
+Tetrafloroeten (teflon)	رباعي فلوروإيثين (تفلون)
+Kimya: konular	الكيمياء: مواضيع
+Kaynama noktası erime noktasından büyük olmalı.	يجب أن تكون درجة الغليان أعلى من درجة الانصهار.
+Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çizimde o değer kullanıldı.	في التفاعل الماص للحرارة لا تقل طاقة التنشيط عن إنثالبي التفاعل؛ استُخدمت تلك القيمة في الرسم.
+Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	الكمية المضافة تتجاوز سعة المحلول المنظم: لم يعد pH ثابتًا.
+İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	نصفا الخلية متماثلان: لا جهد. اختر فلزًا أو تركيزًا مختلفًا.
+Sıvının hacmi kabın hacminden büyük: taşar.	حجم السائل أكبر من سعة الإناء: يفيض.

@@ -3985,3 +3985,724 @@ Sıvının yoğunluğu	Плотность жидкости
 Açık hava basıncı	Атмосферное давление
 Basınç farkı	Разность давлений
 Gazın basıncı	Давление газа
+1. cismin hızı	Скорость тела 1
+2. cismin hızı	Скорость тела 2
+1. cismin kütlesi	Масса тела 1
+2. cismin kütlesi	Масса тела 2
+1. cismin son hızı	Конечная скорость тела 1
+2. cismin son hızı	Конечная скорость тела 2
+1. dalganın dalga boyu	Длина волны 1
+2. dalganın dalga boyu	Длина волны 2
+1. dalganın genliği	Амплитуда волны 1
+2. dalganın genliği	Амплитуда волны 2
+1. direnç	Резистор 1
+2. direnç	Резистор 2
+3. direnç	Резистор 3
+4. direnç	Резистор 4
+1. koldaki akım	Ток в ветви 1
+2. koldaki akım	Ток в ветви 2
+1. kondansatörün sığası	Ёмкость конденсатора 1
+2. kondansatörün sığası	Ёмкость конденсатора 2
+1. kuvvet	Сила 1
+2. kuvvet	Сила 2
+3. kuvvet	Сила 3
+1. kuvvetin açısı	Угол силы 1
+2. kuvvetin açısı	Угол силы 2
+3. kuvvetin açısı	Угол силы 3
+1. kütle	Масса 1
+2. kütle	Масса 2
+1. maddenin kütlesi	Масса вещества 1
+2. maddenin kütlesi	Масса вещества 2
+1. maddenin sıcaklığı	Температура вещества 1
+2. maddenin sıcaklığı	Температура вещества 2
+1. maddenin öz ısısı	Удельная теплоёмкость вещества 1
+2. maddenin öz ısısı	Удельная теплоёмкость вещества 2
+1. pilin gerilimi	Напряжение батареи 1
+2. pilin gerilimi	Напряжение батареи 2
+1. rengi kapat	Выключить цвет 1
+2. rengi kapat	Выключить цвет 2
+3. rengi kapat	Выключить цвет 3
+1. renk	Цвет 1
+2. renk	Цвет 2
+3. renk	Цвет 3
+1. yayın sabiti	Жёсткость пружины 1
+2. yayın sabiti	Жёсткость пружины 2
+1. yük	Заряд 1
+2. yük	Заряд 2
+1. çarkın diş sayısı	Число зубьев колеса 1
+2. çarkın diş sayısı	Число зубьев колеса 2
+1. çarkın dönme hızı	Частота вращения колеса 1
+2. çarkın dönme hızı	Частота вращения колеса 2
+1. çarkın torku	Момент колеса 1
+2. çarkın torku	Момент колеса 2
+A girişi	Вход A
+B girişi	Вход B
+A = 1	A = 1
+B = 1	B = 1
+Aktif bölge (yükselteç)	Активный режим (усилитель)
+Akı değişimi	Изменение потока
+Akım geçen tel	Проводник с током
+Akım kazancı	Коэффициент усиления тока
+Akım makarası	Соленоид
+Akımın gerilimden geri kalması	Отставание тока от напряжения
+Akımın manyetik alanı	Магнитное поле тока
+Akıntının hızı	Скорость течения
+Akıntıya karşı yönelme açısı	Угол против течения
+Akışkanın yoğunluğu	Плотность жидкости
+Alfa, beta ve gama ışınlarının girginliği	Проникающая способность альфа-, бета- и гамма-лучей
+Alt sıvının yoğunluğu	Плотность нижней жидкости
+Alt sıvının yükselmesi	Подъём нижней жидкости
+Alternatif akım ve fazör	Переменный ток и фазор
+Alçaltıcı	Понижающий
+Alüminyum	Алюминий
+Alüminyumu kaldır	Убрать алюминий
+Alınan ısı	Полученное тепло
+Alınıp verilen ısı	Переданное тепло
+Ampermetre	Амперметр
+Ampermetre ve voltmetre okuma	Чтение амперметра и вольтметра
+Artı yüklü çubuk	Положительно заряженная палочка
+Asansörde görünür ağırlık	Кажущийся вес в лифте
+Asansörün ivmesi (yukarı artı)	Ускорение лифта (вверх — плюс)
+Asılı kütle	Подвешенная масса
+Atom numarası (tek elektronlu)	Атомный номер (один электрон)
+Atwood makinesi	Машина Атвуда
+Atış yüksekliği	Высота броска
+Aygıt	Устройство
+Açısal momentumun korunması	Сохранение момента импульса
+Ağırlıkların toplamı	Сумма гирь
+Basit harmonik hareketin enerjisi	Энергия гармонических колебаний
+Basınç–hacim diyagramı	Диаграмма давление–объём
+Batan hacim	Погружённый объём
+Batar	Тонет
+Yüzer	Плавает
+Bağlama	Соединение
+Bağlanma enerjisi	Работа выхода
+Bağlantı	Передача
+Başlangıç miktarı	Начальное количество
+Başlangıç seviyesi	Начальный уровень
+Bitiş seviyesi	Конечный уровень
+Başlangıç sıcaklığı	Начальная температура
+Başlangıç yüksekliği	Начальная высота
+Baştaki akım	Начальный ток
+Baştaki açısal hız	Начальная угловая скорость
+Baştaki kuvvet	Сила в начале
+Sondaki kuvvet	Сила в конце
+Bernoulli ilkesi (daralan boru)	Закон Бернулли (сужающаяся труба)
+Besleme gerilimi	Напряжение питания
+Beyz akımı	Ток базы
+Bileşik kaplar	Сообщающиеся сосуды
+Bileşke kuvvet	Равнодействующая сила
+Binicinin bölmesi (0–10)	Деление рейтера (0–10)
+Binicinin kütlesi	Масса рейтера
+Bir pilin elektromotor kuvveti	ЭДС одного элемента
+Bir pilin iç direnci	Внутреннее сопротивление элемента
+Bir ucu kapalı boru	Труба, закрытая с одного конца
+Birincil akım	Ток первичной обмотки
+Birincil gerilim	Напряжение первичной обмотки
+Birincil sarım sayısı	Витки первичной обмотки
+İkincil akım	Ток вторичной обмотки
+İkincil gerilim	Напряжение вторичной обмотки
+İkincil sarım sayısı	Витки вторичной обмотки
+Bobinin alanı	Площадь катушки
+Borunun eğimi	Наклон трубки
+Boya (çıkarmalı)	Краска (субтрактивное)
+Işık (toplamsal)	Свет (аддитивное)
+Boyca	Линейное
+Yüzeyce	Поверхностное
+Hacimce	Объёмное
+Boyca genleşme katsayısı	Коэффициент линейного расширения
+Boşalma	Разрядка
+Dolma	Зарядка
+Buzdolabının gücü	Мощность холодильника
+Isıtıcının gücü	Мощность нагревателя
+Lambaların gücü	Мощность ламп
+Buzun kütlesi	Масса льда
+Büyük pistondaki kuvvet	Сила на большом поршне
+Büyük pistonun alanı	Площадь большого поршня
+Büyük pistonun yükselmesi	Подъём большого поршня
+Küçük pistona uygulanan kuvvet	Сила на малом поршне
+Küçük pistonun alanı	Площадь малого поршня
+Küçük pistonun inmesi	Опускание малого поршня
+Carnot çevrimi	Цикл Карно
+Cisim–ekran uzaklığı	Расстояние тело–экран
+Kaynak–cisim uzaklığı	Расстояние источник–тело
+Cismin boyu	Высота предмета
+Görüntünün boyu	Высота изображения
+Cismin hacmi	Объём тела
+Cismin kütlesi	Масса тела
+Cismin yarıçapı	Радиус тела
+Cismin yoğunluğu	Плотность тела
+Coulomb kuvveti ve elektrik alan çizgileri	Сила Кулона и линии электрического поля
+D: düğüm	D: узел
+K: karın	K: пучность
+DEĞİL	НЕ
+VE	И
+VEYA	ИЛИ
+VE DEĞİL	И-НЕ
+VEYA DEĞİL	ИЛИ-НЕ
+ÖZEL VEYA	Исключающее ИЛИ
+Dalga leğeninde yansıma ve kırılma	Отражение и преломление в волновой ванне
+Dar kesit	Узкое сечение
+Dar kesitteki hız	Скорость в узком сечении
+Geniş kesit	Широкое сечение
+Geniş kesitteki hız	Скорость в широком сечении
+Deliğin yüzeyden derinliği	Глубина отверстия
+Denge sıcaklığı	Температура равновесия
+Dengede	В равновесии
+Depolanan enerji	Запасённая энергия
+Derin bölgedeki hız	Скорость на глубине
+Sığ bölgedeki hız	Скорость на мелководье
+Destek ortada	Опора посередине
+Yük ortada	Груз посередине
+Kuvvet ortada	Сила посередине
+Değer	Значение
+Değeri gizle	Скрыть значение
+Okuma alıştırması	Упражнение на чтение
+Dielektrik katsayısı	Диэлектрическая проницаемость
+Dik	Вертикально
+Yatık	Плашмя
+Dinamometre	Динамометр
+Direnç devresi kurucu	Конструктор цепи резисторов
+Dirençler (+ seri, // paralel)	Резисторы (+ последовательно, // параллельно)
+Dirençlerin akım–gerilim grafiği	График ток–напряжение резисторов
+Diyot gerilim düşümü	Падение напряжения на диоде
+Diyotla doğrultma	Выпрямление диодами
+Dişli çarklar ve kasnak	Зубчатые колёса и шкивы
+Düz kayış	Прямой ремень
+Çapraz kayış	Перекрёстный ремень
+Dokunma ile	Прикосновением
+Etki ile	Через влияние
+Topraklama	Заземление
+Dolanma süresi	Период обращения
+Doppler olayı	Эффект Доплера
+Doyum (anahtar kapalı)	Насыщение (ключ замкнут)
+Kesim (anahtar açık)	Отсечка (ключ разомкнут)
+Doğrultma	Выпрямление
+Duran dalga ve harmonikler	Стоячие волны и гармоники
+Durum	Состояние
+Duruş	Положение
+Dönme frekansı	Частота вращения
+Düz kap	Прямой сосуд
+Yukarı genişleyen kap	Сосуд, расширяющийся кверху
+Yukarı daralan kap	Сосуд, сужающийся кверху
+Düz tel	Прямой провод
+Düşme süresi	Время падения
+Dış direnç	Внешнее сопротивление
+Dış elektrik alan	Внешнее электрическое поле
+Dış merkezlik	Эксцентриситет
+Ekran uzaklığı	Расстояние до экрана
+Eksi yüklü çubuk	Отрицательно заряженная палочка
+Eldeki kütle (her biri)	Масса в каждой руке
+Elektrik alan	Электрическое поле
+Elektrik motoru ve jeneratör	Электродвигатель и генератор
+Elektriklenme	Электризация
+Elektromanyetik indüksiyon	Электромагнитная индукция
+Elektronun kinetik enerjisi	Кинетическая энергия электрона
+Elektroskop ve topraklama	Электроскоп и заземление
+Empedans	Импеданс
+En büyük hız	Максимальная скорость
+En büyük statik sürtünme	Максимальное трение покоя
+En uzak uzaklık	Наибольшее расстояние
+En yakın uzaklık	Наименьшее расстояние
+Enerji korunumu rampası	Горка: сохранение энергии
+Erime ısısı	Теплота плавления
+Kaynama ısısı	Теплота парообразования
+Esneklik katsayısı (1 esnek, 0 tam esnek olmayan)	Коэффициент восстановления (1 упругий, 0 неупругий)
+Etkin akım	Действующий ток
+Etkin gerilim	Действующее напряжение
+Ev tesisatı ve enerji tüketimi	Домашняя проводка и расход энергии
+Eğik düzlem ve makara	Наклонная плоскость и блок
+Eğik düzlemdeki kütle	Масса на наклонной плоскости
+Eş potansiyel çizgiler	Эквипотенциальные линии
+Eşdeğer direnç	Эквивалентное сопротивление
+Eşdeğer sığa	Эквивалентная ёмкость
+Eşdeğer yay sabiti	Эквивалентная жёсткость
+Eşik frekansı	Пороговая частота
+Eşit kollu terazi	Равноплечие весы
+Faraday kafesi	Клетка Фарадея
+Kafes	Клетка
+Kafesi kaldır	Убрать клетку
+Faz farkı	Разность фаз
+Fiber optik	Оптоволокно
+Filtre (0 filtresiz)	Фильтр (0 — нет)
+Fotoelektrik olay	Фотоэффект
+Foton enerjisi	Энергия фотона
+Fışkırma hızı	Скорость истечения
+Gelen ışığın şiddeti	Интенсивность падающего света
+Geçen ışığın şiddeti	Интенсивность прошедшего света
+Gemideki süre	Время на корабле
+Geminin durgun boyu	Собственная длина корабля
+Genleşme türü	Вид расширения
+Genlik (ses şiddeti)	Амплитуда (громкость)
+Gerilim	Напряжение
+Gerilim bölücü	Делитель напряжения
+Gerilim bölücü ve Wheatstone köprüsü	Делитель напряжения и мост Уитстона
+Wheatstone köprüsü	Мост Уитстона
+Gerçek, ters, küçük	Действительное, перевёрнутое, уменьшенное
+Sanal, düz, büyük	Мнимое, прямое, увеличенное
+Sanal, düz, küçük	Мнимое, прямое, уменьшенное
+Gezegenin kütlesi	Масса планеты
+Gezegenin yarıçapı	Радиус планеты
+Geçen süre	Прошедшее время
+Geçiş süresi	Время переправы
+Giriş açısı	Угол входа
+Gölge ve yarı gölge	Тень и полутень
+Görünür ışık	Видимый свет
+Morötesi	Ультрафиолет
+Kızılötesi	Инфракрасное
+Gövdenin eylemsizlik momenti	Момент инерции туловища
+Göz kusurları ve düzeltici mercek	Дефекты зрения и корректирующая линза
+Gözlüklü	В очках
+Kusursuz göz	Нормальный глаз
+Miyop	Близорукость
+Hipermetrop	Дальнозоркость
+Kusurun derecesi	Степень дефекта
+retina	сетчатка
+objektif	объектив
+Günlük kullanma süresi	Время работы в сутки
+Hacim	Объём
+Halkanın yarıçapı	Радиус витка
+Harcanan enerji	Затраченная энергия
+Hareket grafikleri	Графики движения
+Hareketli yük	Движущийся заряд
+Hava direnci katsayısı	Коэффициент сопротивления воздуха
+Hidrojenin enerji seviyeleri	Энергетические уровни водорода
+Hidrolik kaldıraç (Pascal ilkesi)	Гидравлический подъёмник (закон Паскаля)
+Hızın ışık hızına oranı	Отношение скорости к скорости света
+Isı alışverişi ve denge sıcaklığı	Теплообмен и температура равновесия
+Isı alışverişsiz	Адиабатный
+Sabit basınç	Постоянное давление
+Sabit hacim	Постоянный объём
+Sabit sıcaklık	Постоянная температура
+Isı iletkenliği	Теплопроводность
+Isı ve hâl değişimi grafiği	График нагревания и фазовых переходов
+Isıl genleşme	Тепловое расширение
+Isının yayılması	Теплопередача
+İletim	Теплопроводность
+Konveksiyon	Конвекция
+Işıma	Излучение
+Yayılma yolu	Способ передачи
+Işığın frekansı	Частота света
+Jeneratör	Генератор
+Kabın şekli	Форма сосуда
+Kalan miktar	Оставшееся количество
+Kaldıraç türleri	Виды рычагов
+Kaldıraç türü	Вид рычага
+Kaldırma kuvveti	Выталкивающая сила
+Yüzme, batma ve kaldırma kuvveti	Плавание, погружение и выталкивающая сила
+Kaptan fışkıran su	Истечение воды из сосуда
+Katı basıncı	Давление твёрдого тела
+Sıvı basıncı	Давление жидкости
+Kaybolan kinetik enerji	Потерянная кинетическая энергия
+Kaynağın frekansı	Частота источника
+Kaynağın hızı	Скорость источника
+Kaynağın yarıçapı	Радиус источника
+Kayığın suya göre hızı	Скорость лодки относительно воды
+Kıyıya göre hız	Скорость относительно берега
+Nehir ve kayık	Река и лодка
+Nehrin genişliği	Ширина реки
+Sürüklenme	Снос
+Kaçıncı harmonik	Номер гармоники
+İki ucu bağlı tel	Струна, закреплённая с двух концов
+İki ucu açık boru	Труба, открытая с двух концов
+Kaçış hızı	Вторая космическая скорость
+Uydu yörüngesi ve kaçış hızı	Орбита спутника и вторая космическая скорость
+Yörünge hızı	Орбитальная скорость
+Kepler yasaları	Законы Кеплера
+Yarı büyük eksen	Большая полуось
+Yıldızın kütlesi	Масса звезды
+Kütle çekim yasası	Закон всемирного тяготения
+Merkezler arası uzaklık	Расстояние между центрами
+Kesit alanı	Площадь сечения
+Kinetik sürtünme katsayısı	Коэффициент трения скольжения
+Statik sürtünme katsayısı	Коэффициент трения покоя
+Kirchhoff kuralları (iki halkalı devre)	Правила Кирхгофа (двухконтурная цепь)
+Orta koldaki akım	Ток в средней ветви
+Orta koldaki direnç	Сопротивление в средней ветви
+Kollar açıkken uzaklık	Расстояние с разведёнными руками
+Kollar kapalıyken uzaklık	Расстояние с прижатыми руками
+Kollektör direnci	Резистор коллектора
+Kolun uzunluğu	Длина рукояти
+Kondansatörlerin bağlanması	Соединение конденсаторов
+Konumun genliğe oranı	Отношение смещения к амплитуде
+Kumpas (verniye) okuma	Чтение штангенциркуля
+Mikrometre okuma	Чтение микрометра
+Kurşun	Свинец
+kurşun	свинец
+Kurşunu kaldır	Убрать свинец
+Kâğıt	Бумага
+kâğıt	бумага
+Kâğıdı kaldır	Убрать бумагу
+Kuvvet kazancı	Выигрыш в силе
+Kuvvet–yol grafiği ve iş	График сила–путь и работа
+Kütle merkezinin desteğe uzaklığı	Расстояние центра масс от опоры
+Çekirdeğin kırılma indisi	Показатель преломления сердцевины
+Kılıfın kırılma indisi	Показатель преломления оболочки
+Kırılma	Преломление
+Yansıma	Отражение
+Olay	Явление
+Kırınım ve çift yarıkta girişim	Дифракция и интерференция на двух щелях
+Levha alanı	Площадь пластин
+Levhalar arası uzaklık	Расстояние между пластинами
+Paralel levhalar ve elektrik alan	Параллельные пластины и электрическое поле
+Makaranın uzunluğu	Длина соленоида
+Mantık kapıları	Логические элементы
+Manyetik alan	Магнитное поле
+Manyetik kuvvet	Магнитная сила
+Neye etki ediyor	На что действует
+Mercekler arası uzaklık	Расстояние между линзами
+Mikroskobun ışın yolu	Ход лучей в микроскопе
+Teleskop (iki mercekli sistem)	Телескоп (система двух линз)
+Mol sayısı	Число молей
+Mıknatısın yeri	Положение магнита
+Objektifin odak uzaklığı	Фокусное расстояние объектива
+Okülerin odak uzaklığı	Фокусное расстояние окуляра
+Tüp uzunluğu	Длина тубуса
+Orta ses	Средний звук
+Ses altı (duyulmaz)	Инфразвук (не слышен)
+Ses üstü (duyulmaz)	Ультразвук (не слышен)
+Ses dalgası	Звуковая волна
+Sesin hızı	Скорость звука
+Ortalama güç	Средняя мощность
+Palanga	Полиспаст
+Makara sayısı	Число блоков
+Çekme kuvveti	Сила тяги
+Paralel	Параллельно
+Seri	Последовательно
+Seri ve paralel yaylar	Пружины последовательно и параллельно
+Pil sayısı	Число элементов
+İç dirençli piller	Элементы с внутренним сопротивлением
+Uç gerilimi	Напряжение на клеммах
+Polarizasyon	Поляризация
+Süzgeçler arasındaki açı	Угол между фильтрами
+RC devresi: dolma ve boşalma	RC-цепь: зарядка и разрядка
+RLC devresi ve rezonans	RLC-цепь и резонанс
+Rezonans frekansı	Резонансная частота
+Özindükleme katsayısı	Индуктивность
+Renk karışımı	Смешение цветов
+Sarım sayısı	Число витков
+Sağ kefe ağır	Правая чаша тяжелее
+Sol kefe ağır	Левая чаша тяжелее
+Sağdaki kütle	Масса справа
+Sağdaki tork	Момент справа
+Sağdaki uzaklık	Расстояние справа
+Soldaki kütle	Масса слева
+Soldaki tork	Момент слева
+Soldaki uzaklık	Расстояние слева
+Soldaki üst sıvının yüksekliği	Высота верхней жидкости слева
+Üst sıvının yoğunluğu	Плотность верхней жидкости
+Serbest düşme	Свободное падение
+Yere çarpma hızı	Скорость удара о землю
+Yükseklik	Высота
+Sigorta	Предохранитель
+Silindirin yarıçapı	Радиус барабана
+Çıkrık	Ворот
+Yükün yükselmesi	Подъём груза
+Tur sayısı	Число оборотов
+Son basınç	Конечное давление
+Son hacim	Конечный объём
+Son hız	Конечная скорость
+Son konum	Конечное положение
+İlk basınç	Начальное давление
+İlk boy, alan ya da hacim	Начальная длина, площадь или объём
+İlk hacim	Начальный объём
+İlk konum	Начальное положение
+Yer değiştirme	Перемещение
+Önce	До
+Sonra	После
+Çarpışma ve momentum	Столкновение и импульс
+Toplam momentum	Полный импульс
+Soğuk kaynağın sıcaklığı	Температура холодильника
+Sıcak kaynağın sıcaklığı	Температура нагревателя
+Su yüksekliği	Высота воды
+Suyun düştüğü uzaklık	Дальность струи
+Süre	Время
+Süreç	Процесс
+Sıcaklık değişimi	Изменение температуры
+Sıcaklık farkı	Разность температур
+Sıvı sütununun yüksekliği	Высота столба жидкости
+Sığa	Ёмкость
+Taban alanı	Площадь дна
+Tabana etki eden kuvvet	Сила на дно
+Tahterevalli ve tork	Качели и момент силы
+Tam dalga (köprü)	Двухполупериодное (мост)
+Yarım dalga	Однополупериодное
+Taneciğin kütlesi	Масса частицы
+Tartının gösterdiği kuvvet	Показание весов
+Tek yarık	Одна щель
+Çift yarık	Двойная щель
+Yarık	Щель
+Yarık genişliği	Ширина щели
+Yarıklar arası uzaklık	Расстояние между щелями
+Tele uzaklık	Расстояние до провода
+Telin uzunluğu	Длина провода
+Tepe akımı	Амплитуда тока
+Tepe gerilimi	Амплитуда напряжения
+Toplam akım	Общий ток
+Toplam enerji	Полная энергия
+Toplam süre	Общее время
+Toplam yük	Полный заряд
+Torricelli deneyi	Опыт Торричелли
+Transformatör	Трансформатор
+Yükseltici	Повышающий
+Transistör: anahtar ve yükselteç	Транзистор: ключ и усилитель
+Verim	КПД
+Voltmetre	Вольтметр
+Yarı ömür	Период полураспада
+Yarı ömür sayısı	Число периодов полураспада
+Yarı ömür ve radyoaktif bozunma	Период полураспада и радиоактивный распад
+Yol boyunca ısıya dönüşen enerji	Энергия, перешедшая в тепло
+Yoldaki yer (0 başlangıç, 1 son)	Положение на пути (0 начало, 1 конец)
+İkinci tepenin yüksekliği	Высота второй горки
+Yükler arası uzaklık	Расстояние между зарядами
+Yükseklikten atış	Бросок с высоты
+Zaman genişlemesi ve boy kısalması	Замедление времени и сокращение длины
+Zaman sabiti	Постоянная времени
+katı	твёрдое
+gaz	газ
+erime	плавление
+kaynama	кипение
+Çubuğun uzaklığı	Расстояние до палочки
+Çubuğun yükü	Заряд палочки
+Çukur ayna	Вогнутое зеркало
+Tümsek ayna	Выпуклое зеркало
+Çukur ve tümsek ayna	Вогнутое и выпуклое зеркала
+Ölçeğin sonu	Предел шкалы
+Ölçülen uzunluk	Измеряемая длина
+İdeal gaz ve piston	Идеальный газ и поршень
+İki dalganın girişimi	Интерференция двух волн
+İletkenin biçimi	Форма проводника
+İndüksiyon elektromotor kuvveti	ЭДС индукции
+İp gerilmesi	Натяжение нити
+Bu hızlarla cisimler çarpışmaz: 1. cisim 2. cisme yetişemiyor.	При таких скоростях тела не столкнутся: тело 1 не догонит тело 2.
+Bu kaldıraç türünde kolların sırası böyle olamaz: yük ortadaysa kuvvet kolu, kuvvet ortadaysa yük kolu daha uzundur.	В этом виде рычага плечи не могут быть такими: если груз посередине, длиннее плечо силы, если сила посередине — плечо груза.
+Cisim ikinci tepeyi aşamaz: kalan enerji o yüksekliğe yetmiyor.	Тело не преодолеет вторую горку: оставшейся энергии не хватает на эту высоту.
+Üstteki sıvı daha yoğun: gerçekte dibe çöker, sıvılar yer değiştirir.	Верхняя жидкость плотнее: на самом деле она опустится, и жидкости поменяются местами.
+Soğuk kaynak sıcak kaynaktan daha sıcak olamaz; bu değerlerle makine iş yapmaz.	Холодильник не может быть горячее нагревателя; при таких значениях машина работы не совершает.
+Devre okunamadı. Örnek yazım: 4 + (6 // 12). + seri, // paralel bağlar; en çok 9 direnç, hepsi sıfırdan büyük.	Цепь не распознана. Пример: 4 + (6 // 12). + — последовательно, // — параллельно; не более 9 резисторов, все больше нуля.
+Toplam akım sigortanın sınırını aşıyor: sigorta atar.	Общий ток превышает предел предохранителя: он сгорит.
+Kaynak sesten hızlı: dalgalar üst üste binip şok dalgası (koni) oluşturur.	Источник быстрее звука: волны складываются в ударную волну (конус).
+Cisim odakta: yansıyan ışınlar paraleldir, görüntü sonsuzda oluşur.	Предмет в фокусе: отражённые лучи параллельны, изображение в бесконечности.
+Işın kılıfa kritik açıdan küçük açıyla geliyor: tam yansıma olmaz, ışık dışarı kaçar.	Луч падает на оболочку под углом меньше критического: полного отражения нет, свет выходит наружу.
+Foton enerjisi bağlanma enerjisinden küçük: elektron sökülmez.	Энергия фотона меньше работы выхода: электрон не вылетает.
+Değer aletin ölçeğini aşıyor; daha büyük ölçekli alet kullanın.	Значение выходит за шкалу прибора; возьмите прибор с бо́льшим пределом.
+Fizik: mekanik	Физика: механика
+Fizik: enerji, akışkan ve ısı	Физика: энергия, жидкости и тепло
+Fizik: elektrik ve manyetizma	Физика: электричество и магнетизм
+Fizik: dalga, optik ve modern	Физика: волны, оптика и современная
+atm	atm
+mol/L	моль/л
+pH	pH
+pOH	pOH
+1. elektrot	Электрод 1
+2. elektrot	Электрод 2
+1. gazın mol kütlesi	Молярная масса газа 1
+2. gazın mol kütlesi	Молярная масса газа 2
+1. gazın molü	Количество газа 1 (моль)
+2. gazın molü	Количество газа 2 (моль)
+1. çözeltinin derişimi	Концентрация раствора 1
+2. çözeltinin derişimi	Концентрация раствора 2
+100 g suya eklenen	Добавлено на 100 г воды
+A'nın katsayısı	Коэффициент A
+B'nin katsayısı	Коэффициент B
+C'nin katsayısı	Коэффициент C
+A'nın molü	Количество A (моль)
+B'nin molü	Количество B (моль)
+Aktiflik sırası	Ряд активности металлов
+Aktivasyon enerjisi	Энергия активации
+Alt kabuk enerji diyagramı	Энергетическая диаграмма подуровней
+Alüminyum (Al)	Алюминий (Al)
+Bakır (Cu)	Медь (Cu)
+Demir (Fe)	Железо (Fe)
+Gümüş (Ag)	Серебро (Ag)
+Kurşun (Pb)	Свинец (Pb)
+Magnezyum (Mg)	Магний (Mg)
+Nikel (Ni)	Никель (Ni)
+Çinko (Zn)	Цинк (Zn)
+Analiz (ayrışma)	Разложение
+Sentez	Соединение
+Yanma	Горение
+Nötrleşme	Нейтрализация
+Tekli yer değiştirme	Замещение
+İkili yer değiştirme (çökelme)	Обмен (осаждение)
+Apolar kovalent	Ковалентная неполярная
+Polar kovalent	Ковалентная полярная
+İyonik	Ионная
+Metalik	Металлическая
+Hidrojen bağı	Водородная связь
+Dipol–dipol	Диполь–диполь
+London kuvvetleri	Лондоновские силы
+Bağ	Связь
+Oluşma aşaması	Стадия образования
+Kimyasal bağlar ve etkileşimler	Химические связи и взаимодействия
+Asidik	Кислая среда
+Bazik	Щелочная среда
+Asit	Кислота
+asit	кислота
+baz	основание
+Asidin derişimi	Концентрация кислоты
+Asidin hacmi	Объём кислоты
+Asidin pKa değeri	pKa кислоты
+Bazın derişimi	Концентрация основания
+Eklenen baz	Добавленное основание
+Eklenen kuvvetli baz (eksi: asit)	Добавлено сильного основания (минус — кислоты)
+Kuvvetli asit	Сильная кислота
+Zayıf asit	Слабая кислота
+Zayıf asidin molü	Количество слабой кислоты
+Konjuge bazın molü	Количество сопряжённого основания
+Tampon çözelti	Буферный раствор
+Titrasyon eğrisi	Кривая титрования
+İndikatör	Индикатор
+Evrensel indikatör	Универсальный индикатор
+Turnusol	Лакмус
+Metil oranj	Метилоранж
+Fenolftalein	Фенолфталеин
+pH ölçeği ve indikatörler	Шкала pH и индикаторы
+Ayrılma oranı	Степень разделения
+Karışımları ayırma	Разделение смесей
+Süzme	Фильтрование
+Mıknatısla ayırma	Разделение магнитом
+Buharlaştırma	Выпаривание
+Kromatografi	Хроматография
+süzgeç kâğıdı	фильтр
+demir	железо
+kükürt	сера
+yağ	масло
+tuz	соль
+Başlangıç H₂	Начальная H₂
+Başlangıç N₂	Начальная N₂
+Başlangıç derişimi	Начальная концентрация
+Boyle (sabit sıcaklık)	Бойль (постоянная температура)
+Charles (sabit basınç)	Шарль (постоянное давление)
+Gay-Lussac (sabit hacim)	Гей-Люссак (постоянный объём)
+Gaz yasaları (Boyle, Charles, Gay-Lussac)	Газовые законы (Бойль, Шарль, Гей-Люссак)
+Yasa	Закон
+İlk sıcaklık	Начальная температура
+Son sıcaklık	Конечная температура
+Gaz hacmi (0 °C, 1 atm)	Объём газа (0 °C, 1 атм)
+Büret	Бюретка
+Erlenmayer	Колба Эрленмейера
+Kabın hacmi	Вместимость сосуда
+Laboratuvar kabı ve hacim okuma	Лабораторная посуда и чтение объёма
+Sıvının hacmi	Объём жидкости
+Sıvının rengi	Цвет жидкости
+Renksiz	Бесцветный
+Isıtma	Нагревание
+Isıtılıyor	Нагревается
+Isıt	Нагреть
+Soğut	Охладить
+Hacmi büyüt	Увеличить объём
+Hacmi küçült	Уменьшить объём
+N₂ ekle	Добавить N₂
+NH₃ ekle	Добавить NH₃
+Katalizör ekle	Добавить катализатор
+Katalizör	Катализатор
+Katalizörlü	С катализатором
+Katalizörün düşürdüğü enerji	Снижение энергии катализатором
+Yapılan etki	Воздействие
+Denge girenlere kayar ←	Равновесие смещается к реагентам ←
+Denge ürünlere kayar →	Равновесие смещается к продуктам →
+Denge kaymaz	Равновесие не смещается
+Denge sabiti	Константа равновесия
+Denge ve Le Chatelier ilkesi	Равновесие и принцип Ле Шателье
+Derişim	Концентрация
+Derişim ve seyreltme	Концентрация и разбавление
+Seyreltilmiş derişim	Концентрация после разбавления
+Eklenen su	Добавленная вода
+Çözeltinin hacmi	Объём раствора
+Çözünenin kütlesi	Масса растворённого вещества
+Derişim–zaman	Концентрация–время
+Hız–derişim	Скорость–концентрация
+Hız sabiti–sıcaklık	Константа скорости–температура
+Hız sabiti	Константа скорости
+Tepkime derecesi	Порядок реакции
+Tepkime enerji diyagramı	Энергетическая диаграмма реакции
+Tepkime entalpisi	Энтальпия реакции
+Tepkime hızı	Скорость реакции
+Tepkime olmaz: metal daha aktif değil	Реакции нет: металл не активнее
+Tepkime olur: metal daha aktif	Реакция идёт: металл активнее
+Tepkime türleri	Типы реакций
+Tepkime türü	Тип реакции
+Difüzyon	Диффузия
+Kısmi basınç	Парциальное давление
+Kısmi basınç ve difüzyon	Парциальное давление и диффузия
+Toplam basınç	Общее давление
+Konu	Тема
+Doymamış çözelti	Ненасыщенный раствор
+Doymuş çözelti	Насыщенный раствор
+Çözünürlük ve sıcaklık	Растворимость и температура
+Potasyum nitrat (KNO₃)	Нитрат калия (KNO₃)
+Potasyum klorür (KCl)	Хлорид калия (KCl)
+Yemek tuzu (NaCl)	Поваренная соль (NaCl)
+Karbondioksit gazı (CO₂)	Углекислый газ (CO₂)
+Düşük sıcaklık	Низкая температура
+Yüksek sıcaklık	Высокая температура
+Maxwell–Boltzmann dağılımı	Распределение Максвелла–Больцмана
+Ekzotermik	Экзотермическая
+Endotermik	Эндотермическая
+girenler	реагенты
+ürünler	продукты
+Elektrolit	Электролит
+Elektroliz	Электролиз
+Erimiş NaCl	Расплав NaCl
+CuSO₄ çözeltisi	Раствор CuSO₄
+Galvanik pil	Гальванический элемент
+anot	анод
+katot	катод
+anot (+)	анод (+)
+katot (−)	катод (−)
+tuz köprüsü	солевой мостик
+Çözeltideki iyon	Ион в растворе
+aktiflik artar	активность растёт
+Demirin paslanması	Ржавление железа
+Paslanma olur	Ржавеет
+Paslanma olmaz: su ve oksijen birlikte gerekir	Не ржавеет: нужны и вода, и кислород
+Çinko demirden önce yükseltgenir	Цинк окисляется раньше железа
+Koruma	Защита
+Susuz ortam	Без воды
+Oksijensiz ortam	Без кислорода
+Çinko kaplı	С цинковым покрытием
+Enerji yetersiz: tanecikler geri döner	Энергии мало: частицы отскакивают
+Etkin çarpışma: ürün oluşur	Эффективное столкновение: образуется продукт
+Yönelme uygun değil: tanecikler geri döner	Неподходящая ориентация: частицы отскакивают
+Yönelme	Ориентация
+Yanlış yönelme	Неверная ориентация
+Çarpışma enerjisi	Энергия столкновения
+Çarpışma teorisi	Теория столкновений
+Erime noktası	Температура плавления
+Kaynama noktası	Температура кипения
+Katı	Твёрдое
+kritik nokta	критическая точка
+üçlü nokta	тройная точка
+Maddenin hâlleri (tanecik modeli)	Агрегатные состояния (модель частиц)
+Suyun faz diyagramı	Фазовая диаграмма воды
+Mol hesabı	Расчёт в молях
+Mol kütlesi	Молярная масса
+Sınırlayıcı bileşen ve verim	Лимитирующий реагент и выход
+Sınırlayıcı: A	Лимитирует: A
+Sınırlayıcı: B	Лимитирует: B
+Fonksiyonel gruplar	Функциональные группы
+Vurgulanan satır (0 hiçbiri)	Выделенная строка (0 — нет)
+alken	алкен
+alkin	алкин
+alkol	спирт
+eter	простой эфир
+aldehit	альдегид
+keton	кетон
+karboksilli asit	карбоновая кислота
+ester	сложный эфир
+amin	амин
+amit	амид
+Polimerleşme	Полимеризация
+Monomer	Мономер
+Çizilen birim sayısı	Число показанных звеньев
+Eten (polietilen)	Этен (полиэтилен)
+Vinil klorür (PVC)	Винилхлорид (ПВХ)
+Propen (polipropilen)	Пропен (полипропилен)
+Tetrafloroeten (teflon)	Тетрафторэтен (тефлон)
+Kimya: konular	Химия: темы
+Kaynama noktası erime noktasından büyük olmalı.	Температура кипения должна быть выше температуры плавления.
+Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çizimde o değer kullanıldı.	В эндотермической реакции энергия активации не меньше энтальпии реакции; на рисунке использовано это значение.
+Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	Добавка превышает ёмкость буфера: pH больше не удерживается.
+İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	Полуэлементы одинаковы: напряжения нет. Выберите другой металл или концентрацию.
+Sıvının hacmi kabın hacminden büyük: taşar.	Жидкости больше вместимости сосуда: перельётся.

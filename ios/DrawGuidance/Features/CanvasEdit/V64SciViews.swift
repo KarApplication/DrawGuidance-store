@@ -76,6 +76,8 @@ enum V64Sci {
     }
 
     static func noteText(_ code: String) -> String? {
+        // v64 K13 yeni şekillerin uyarıları içerik tablosundadır
+        if let t = SciChoices.notes[code] { return I18n.tr(t) }
         switch code {
         case "EXAMPLE_ISOMER": return L("v64_sci_note_isomer")
         case "STEREO_IGNORED": return L("v64_sci_note_stereo")

@@ -162,6 +162,7 @@ struct ParamControlsBar: View {
 
     static func molViewLabel(_ view: String) -> String {
         if let t = ThermometerModel.choiceText(view) { return t }
+        if let t = SciChoices.names[view] { return I18n.tr(t) }
         switch view {
         case MolView.CONDENSED: return L("v45_mol_condensed")
         case MolView.SKELETAL: return L("v45_mol_skeletal")

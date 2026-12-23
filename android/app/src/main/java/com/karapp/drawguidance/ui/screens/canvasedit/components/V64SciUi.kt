@@ -169,9 +169,11 @@ fun SciErrorBox(error: ParamError, input: String, model: ParamModel?, onApply: (
 /** Uyarılar (sarı): çizim yapılır ama not düşülür. */
 @Composable
 fun SciNotes(codes: List<String>) {
-    if (codes.none { it in setOf("EXAMPLE_ISOMER", "STEREO_IGNORED", "LARGE", "APPROX_ELEMENT", "TOTAL_REFLECTION", "NO_SLIDE", "VIEW_NOT_APPLICABLE", "EQ_NOT_IONIC", "EQ_STATES_ASSUMED", "EQ_NO_NET", "OUT_OF_SCALE") }) return
+    if (codes.none { it in setOf("EXAMPLE_ISOMER", "STEREO_IGNORED", "LARGE", "APPROX_ELEMENT", "TOTAL_REFLECTION", "NO_SLIDE", "VIEW_NOT_APPLICABLE", "EQ_NOT_IONIC", "EQ_STATES_ASSUMED", "EQ_NO_NET", "OUT_OF_SCALE") || it in com.karapp.drawguidance.content.library.science.SciChoices.notes }) return
     Column(Modifier.fillMaxWidth().background(Color(0x33FFC107), RoundedCornerShape(10.dp)).padding(8.dp).testTag("param_notes"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         for (c in codes) {
+            // v64 K13 yeni şekillerin uyarıları içerik modülündedir
+            com.karapp.drawguidance.content.library.science.SciChoices.notes[c]?.let { Text(I18n.tr(it), style = MaterialTheme.typography.bodySmall, color = NeuTheme.colors.content) }
             val res = when (c) {
                 "EXAMPLE_ISOMER" -> R.string.v64_sci_note_isomer
                 "STEREO_IGNORED" -> R.string.v64_sci_note_stereo

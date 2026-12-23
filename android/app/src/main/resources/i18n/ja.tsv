@@ -3996,3 +3996,724 @@ Sıvının yoğunluğu	液体の密度
 Açık hava basıncı	大気圧
 Basınç farkı	圧力差
 Gazın basıncı	気体の圧力
+1. cismin hızı	物体1の速度
+2. cismin hızı	物体2の速度
+1. cismin kütlesi	物体1の質量
+2. cismin kütlesi	物体2の質量
+1. cismin son hızı	物体1の衝突後の速度
+2. cismin son hızı	物体2の衝突後の速度
+1. dalganın dalga boyu	波1の波長
+2. dalganın dalga boyu	波2の波長
+1. dalganın genliği	波1の振幅
+2. dalganın genliği	波2の振幅
+1. direnç	抵抗1
+2. direnç	抵抗2
+3. direnç	抵抗3
+4. direnç	抵抗4
+1. koldaki akım	枝路1の電流
+2. koldaki akım	枝路2の電流
+1. kondansatörün sığası	コンデンサー1の電気容量
+2. kondansatörün sığası	コンデンサー2の電気容量
+1. kuvvet	力1
+2. kuvvet	力2
+3. kuvvet	力3
+1. kuvvetin açısı	力1の角度
+2. kuvvetin açısı	力2の角度
+3. kuvvetin açısı	力3の角度
+1. kütle	質量1
+2. kütle	質量2
+1. maddenin kütlesi	物質1の質量
+2. maddenin kütlesi	物質2の質量
+1. maddenin sıcaklığı	物質1の温度
+2. maddenin sıcaklığı	物質2の温度
+1. maddenin öz ısısı	物質1の比熱
+2. maddenin öz ısısı	物質2の比熱
+1. pilin gerilimi	電池1の電圧
+2. pilin gerilimi	電池2の電圧
+1. rengi kapat	色1を消す
+2. rengi kapat	色2を消す
+3. rengi kapat	色3を消す
+1. renk	色1
+2. renk	色2
+3. renk	色3
+1. yayın sabiti	ばね1のばね定数
+2. yayın sabiti	ばね2のばね定数
+1. yük	電荷1
+2. yük	電荷2
+1. çarkın diş sayısı	歯車1の歯数
+2. çarkın diş sayısı	歯車2の歯数
+1. çarkın dönme hızı	歯車1の回転数
+2. çarkın dönme hızı	歯車2の回転数
+1. çarkın torku	歯車1のトルク
+2. çarkın torku	歯車2のトルク
+A girişi	入力A
+B girişi	入力B
+A = 1	A = 1
+B = 1	B = 1
+Aktif bölge (yükselteç)	活性領域（増幅）
+Akı değişimi	磁束の変化
+Akım geçen tel	電流が流れる導線
+Akım kazancı	電流増幅率
+Akım makarası	ソレノイド
+Akımın gerilimden geri kalması	電圧に対する電流の遅れ
+Akımın manyetik alanı	電流がつくる磁場
+Akıntının hızı	川の流れの速さ
+Akıntıya karşı yönelme açısı	流れに逆らう向きの角度
+Akışkanın yoğunluğu	流体の密度
+Alfa, beta ve gama ışınlarının girginliği	アルファ線・ベータ線・ガンマ線の透過力
+Alt sıvının yoğunluğu	下の液体の密度
+Alt sıvının yükselmesi	下の液体の上昇
+Alternatif akım ve fazör	交流とフェーザ
+Alçaltıcı	降圧
+Alüminyum	アルミニウム
+Alüminyumu kaldır	アルミニウムを外す
+Alınan ısı	受け取る熱
+Alınıp verilen ısı	やりとりした熱量
+Ampermetre	電流計
+Ampermetre ve voltmetre okuma	電流計と電圧計の読み取り
+Artı yüklü çubuk	正に帯電した棒
+Asansörde görünür ağırlık	エレベーター内の見かけの重さ
+Asansörün ivmesi (yukarı artı)	エレベーターの加速度（上向き正）
+Asılı kütle	つるした質量
+Atom numarası (tek elektronlu)	原子番号（電子1個）
+Atwood makinesi	アトウッドの装置
+Atış yüksekliği	投げる高さ
+Aygıt	装置
+Açısal momentumun korunması	角運動量保存
+Ağırlıkların toplamı	分銅の合計
+Basit harmonik hareketin enerjisi	単振動のエネルギー
+Basınç–hacim diyagramı	圧力–体積図
+Batan hacim	沈んだ部分の体積
+Batar	沈む
+Yüzer	浮く
+Bağlama	つなぎ方
+Bağlanma enerjisi	仕事関数
+Bağlantı	つなぎ方
+Başlangıç miktarı	はじめの量
+Başlangıç seviyesi	はじめの準位
+Bitiş seviyesi	終わりの準位
+Başlangıç sıcaklığı	はじめの温度
+Başlangıç yüksekliği	はじめの高さ
+Baştaki akım	はじめの電流
+Baştaki açısal hız	はじめの角速度
+Baştaki kuvvet	はじめの力
+Sondaki kuvvet	終わりの力
+Bernoulli ilkesi (daralan boru)	ベルヌーイの定理（細くなる管）
+Besleme gerilimi	電源電圧
+Beyz akımı	ベース電流
+Bileşik kaplar	連通管
+Bileşke kuvvet	合力
+Binicinin bölmesi (0–10)	ライダーの目盛り（0–10）
+Binicinin kütlesi	ライダーの質量
+Bir pilin elektromotor kuvveti	電池1個の起電力
+Bir pilin iç direnci	電池1個の内部抵抗
+Bir ucu kapalı boru	閉管
+Birincil akım	1次電流
+Birincil gerilim	1次電圧
+Birincil sarım sayısı	1次巻数
+İkincil akım	2次電流
+İkincil gerilim	2次電圧
+İkincil sarım sayısı	2次巻数
+Bobinin alanı	コイルの面積
+Borunun eğimi	管の傾き
+Boya (çıkarmalı)	絵の具（減法混色）
+Işık (toplamsal)	光（加法混色）
+Boyca	長さ
+Yüzeyce	面積
+Hacimce	体積
+Boyca genleşme katsayısı	線膨張率
+Boşalma	放電
+Dolma	充電
+Buzdolabının gücü	冷蔵庫の消費電力
+Isıtıcının gücü	ヒーターの電力
+Lambaların gücü	照明の消費電力
+Buzun kütlesi	氷の質量
+Büyük pistondaki kuvvet	大きいピストンの力
+Büyük pistonun alanı	大きいピストンの面積
+Büyük pistonun yükselmesi	大きいピストンの上昇
+Küçük pistona uygulanan kuvvet	小さいピストンに加える力
+Küçük pistonun alanı	小さいピストンの面積
+Küçük pistonun inmesi	小さいピストンの下降
+Carnot çevrimi	カルノーサイクル
+Cisim–ekran uzaklığı	物体とスクリーンの距離
+Kaynak–cisim uzaklığı	光源と物体の距離
+Cismin boyu	物体の大きさ
+Görüntünün boyu	像の大きさ
+Cismin hacmi	物体の体積
+Cismin kütlesi	物体の質量
+Cismin yarıçapı	物体の半径
+Cismin yoğunluğu	物体の密度
+Coulomb kuvveti ve elektrik alan çizgileri	クーロン力と電気力線
+D: düğüm	D: 節
+K: karın	K: 腹
+DEĞİL	NOT
+VE	AND
+VEYA	OR
+VE DEĞİL	NAND
+VEYA DEĞİL	NOR
+ÖZEL VEYA	XOR
+Dalga leğeninde yansıma ve kırılma	水槽での波の反射と屈折
+Dar kesit	細い断面
+Dar kesitteki hız	細い部分の速さ
+Geniş kesit	太い断面
+Geniş kesitteki hız	太い部分の速さ
+Deliğin yüzeyden derinliği	水面から穴までの深さ
+Denge sıcaklığı	平衡温度
+Dengede	つり合っている
+Depolanan enerji	蓄えられたエネルギー
+Derin bölgedeki hız	深い部分の速さ
+Sığ bölgedeki hız	浅い部分の速さ
+Destek ortada	支点が中央
+Yük ortada	作用点が中央
+Kuvvet ortada	力点が中央
+Değer	値
+Değeri gizle	値を隠す
+Okuma alıştırması	読み取り練習
+Dielektrik katsayısı	比誘電率
+Dik	縦置き
+Yatık	横置き
+Dinamometre	ばねばかり
+Direnç devresi kurucu	抵抗回路ビルダー
+Dirençler (+ seri, // paralel)	抵抗（+ 直列、// 並列）
+Dirençlerin akım–gerilim grafiği	抵抗の電流–電圧グラフ
+Diyot gerilim düşümü	ダイオードの電圧降下
+Diyotla doğrultma	ダイオードによる整流
+Dişli çarklar ve kasnak	歯車とプーリー
+Düz kayış	平行ベルト
+Çapraz kayış	十字ベルト
+Dokunma ile	接触による
+Etki ile	静電誘導による
+Topraklama	接地
+Dolanma süresi	公転周期
+Doppler olayı	ドップラー効果
+Doyum (anahtar kapalı)	飽和（スイッチON）
+Kesim (anahtar açık)	遮断（スイッチOFF）
+Doğrultma	整流
+Duran dalga ve harmonikler	定常波と倍音
+Durum	状態
+Duruş	置き方
+Dönme frekansı	回転数
+Düz kap	まっすぐな容器
+Yukarı genişleyen kap	上に広がる容器
+Yukarı daralan kap	上に狭まる容器
+Düz tel	直線導線
+Düşme süresi	落下時間
+Dış direnç	外部抵抗
+Dış elektrik alan	外部電場
+Dış merkezlik	離心率
+Ekran uzaklığı	スクリーンまでの距離
+Eksi yüklü çubuk	負に帯電した棒
+Eldeki kütle (her biri)	片手のおもりの質量
+Elektrik alan	電場
+Elektrik motoru ve jeneratör	モーターと発電機
+Elektriklenme	帯電のしかた
+Elektromanyetik indüksiyon	電磁誘導
+Elektronun kinetik enerjisi	電子の運動エネルギー
+Elektroskop ve topraklama	箔検電器と接地
+Empedans	インピーダンス
+En büyük hız	最大の速さ
+En büyük statik sürtünme	最大静止摩擦力
+En uzak uzaklık	最も遠い距離
+En yakın uzaklık	最も近い距離
+Enerji korunumu rampası	エネルギー保存のレール
+Erime ısısı	融解熱
+Kaynama ısısı	蒸発熱
+Esneklik katsayısı (1 esnek, 0 tam esnek olmayan)	反発係数（1 弾性、0 完全非弾性）
+Etkin akım	実効電流
+Etkin gerilim	実効電圧
+Ev tesisatı ve enerji tüketimi	家庭の配線と消費電力量
+Eğik düzlem ve makara	斜面と滑車
+Eğik düzlemdeki kütle	斜面上の質量
+Eş potansiyel çizgiler	等電位線
+Eşdeğer direnç	合成抵抗
+Eşdeğer sığa	合成容量
+Eşdeğer yay sabiti	合成ばね定数
+Eşik frekansı	限界振動数
+Eşit kollu terazi	上皿てんびん
+Faraday kafesi	ファラデーケージ
+Kafes	ケージ
+Kafesi kaldır	ケージを外す
+Faz farkı	位相差
+Fiber optik	光ファイバー
+Filtre (0 filtresiz)	平滑（0＝なし）
+Fotoelektrik olay	光電効果
+Foton enerjisi	光子のエネルギー
+Fışkırma hızı	噴き出す速さ
+Gelen ışığın şiddeti	入射光の強さ
+Geçen ışığın şiddeti	透過光の強さ
+Gemideki süre	宇宙船内の時間
+Geminin durgun boyu	宇宙船の静止長
+Genleşme türü	膨張の種類
+Genlik (ses şiddeti)	振幅（音の大きさ）
+Gerilim	電圧
+Gerilim bölücü	分圧回路
+Gerilim bölücü ve Wheatstone köprüsü	分圧回路とホイートストンブリッジ
+Wheatstone köprüsü	ホイートストンブリッジ
+Gerçek, ters, küçük	実像・倒立・縮小
+Sanal, düz, büyük	虚像・正立・拡大
+Sanal, düz, küçük	虚像・正立・縮小
+Gezegenin kütlesi	惑星の質量
+Gezegenin yarıçapı	惑星の半径
+Geçen süre	経過時間
+Geçiş süresi	渡る時間
+Giriş açısı	入射する角度
+Gölge ve yarı gölge	本影と半影
+Görünür ışık	可視光
+Morötesi	紫外線
+Kızılötesi	赤外線
+Gövdenin eylemsizlik momenti	胴体の慣性モーメント
+Göz kusurları ve düzeltici mercek	目の屈折異常と矯正レンズ
+Gözlüklü	眼鏡あり
+Kusursuz göz	正常な目
+Miyop	近視
+Hipermetrop	遠視
+Kusurun derecesi	度数
+retina	網膜
+objektif	対物レンズ
+Günlük kullanma süresi	1日の使用時間
+Hacim	体積
+Halkanın yarıçapı	円形コイルの半径
+Harcanan enerji	使ったエネルギー
+Hareket grafikleri	運動のグラフ
+Hareketli yük	動く電荷
+Hava direnci katsayısı	空気抵抗係数
+Hidrojenin enerji seviyeleri	水素のエネルギー準位
+Hidrolik kaldıraç (Pascal ilkesi)	油圧ジャッキ（パスカルの原理）
+Hızın ışık hızına oranı	光速に対する速さの比
+Isı alışverişi ve denge sıcaklığı	熱のやりとりと平衡温度
+Isı alışverişsiz	断熱
+Sabit basınç	定圧
+Sabit hacim	定積
+Sabit sıcaklık	等温
+Isı iletkenliği	熱伝導率
+Isı ve hâl değişimi grafiği	加熱と状態変化のグラフ
+Isıl genleşme	熱膨張
+Isının yayılması	熱の伝わり方
+İletim	伝導
+Konveksiyon	対流
+Işıma	放射
+Yayılma yolu	伝わり方
+Işığın frekansı	光の振動数
+Jeneratör	発電機
+Kabın şekli	容器の形
+Kalan miktar	残りの量
+Kaldıraç türleri	てこの種類
+Kaldıraç türü	てこの種類
+Kaldırma kuvveti	浮力
+Yüzme, batma ve kaldırma kuvveti	浮き沈みと浮力
+Kaptan fışkıran su	容器から噴き出す水
+Katı basıncı	固体の圧力
+Sıvı basıncı	液体の圧力
+Kaybolan kinetik enerji	失われた運動エネルギー
+Kaynağın frekansı	音源の振動数
+Kaynağın hızı	音源の速さ
+Kaynağın yarıçapı	光源の半径
+Kayığın suya göre hızı	水に対する船の速さ
+Kıyıya göre hız	岸に対する速さ
+Nehir ve kayık	川を渡る船
+Nehrin genişliği	川幅
+Sürüklenme	流される距離
+Kaçıncı harmonik	倍音の番号
+İki ucu bağlı tel	両端固定の弦
+İki ucu açık boru	開管
+Kaçış hızı	脱出速度
+Uydu yörüngesi ve kaçış hızı	人工衛星の軌道と脱出速度
+Yörünge hızı	軌道速度
+Kepler yasaları	ケプラーの法則
+Yarı büyük eksen	軌道長半径
+Yıldızın kütlesi	恒星の質量
+Kütle çekim yasası	万有引力の法則
+Merkezler arası uzaklık	中心間の距離
+Kesit alanı	断面積
+Kinetik sürtünme katsayısı	動摩擦係数
+Statik sürtünme katsayısı	静止摩擦係数
+Kirchhoff kuralları (iki halkalı devre)	キルヒホッフの法則（2つの閉回路）
+Orta koldaki akım	中央の枝路の電流
+Orta koldaki direnç	中央の枝路の抵抗
+Kollar açıkken uzaklık	腕を広げたときの距離
+Kollar kapalıyken uzaklık	腕を縮めたときの距離
+Kollektör direnci	コレクタ抵抗
+Kolun uzunluğu	ハンドルの長さ
+Kondansatörlerin bağlanması	コンデンサーの接続
+Konumun genliğe oranı	振幅に対する変位の比
+Kumpas (verniye) okuma	ノギスの読み方
+Mikrometre okuma	マイクロメーターの読み方
+Kurşun	鉛
+kurşun	鉛
+Kurşunu kaldır	鉛を外す
+Kâğıt	紙
+kâğıt	紙
+Kâğıdı kaldır	紙を外す
+Kuvvet kazancı	力の利得
+Kuvvet–yol grafiği ve iş	力–距離グラフと仕事
+Kütle merkezinin desteğe uzaklığı	支点から重心までの距離
+Çekirdeğin kırılma indisi	コアの屈折率
+Kılıfın kırılma indisi	クラッドの屈折率
+Kırılma	屈折
+Yansıma	反射
+Olay	現象
+Kırınım ve çift yarıkta girişim	回折とヤングの干渉実験
+Levha alanı	極板の面積
+Levhalar arası uzaklık	極板間の距離
+Paralel levhalar ve elektrik alan	平行板と電場
+Makaranın uzunluğu	ソレノイドの長さ
+Mantık kapıları	論理ゲート
+Manyetik alan	磁場
+Manyetik kuvvet	磁気力
+Neye etki ediyor	力を受けるもの
+Mercekler arası uzaklık	レンズ間の距離
+Mikroskobun ışın yolu	顕微鏡の光路
+Teleskop (iki mercekli sistem)	望遠鏡（2枚のレンズ）
+Mol sayısı	物質量（mol）
+Mıknatısın yeri	磁石の位置
+Objektifin odak uzaklığı	対物レンズの焦点距離
+Okülerin odak uzaklığı	接眼レンズの焦点距離
+Tüp uzunluğu	鏡筒の長さ
+Orta ses	中くらいの音
+Ses altı (duyulmaz)	超低周波音（聞こえない）
+Ses üstü (duyulmaz)	超音波（聞こえない）
+Ses dalgası	音波
+Sesin hızı	音速
+Ortalama güç	平均電力
+Palanga	組み合わせ滑車
+Makara sayısı	滑車の数
+Çekme kuvveti	引く力
+Paralel	並列
+Seri	直列
+Seri ve paralel yaylar	直列ばねと並列ばね
+Pil sayısı	電池の数
+İç dirençli piller	内部抵抗のある電池
+Uç gerilimi	端子電圧
+Polarizasyon	偏光
+Süzgeçler arasındaki açı	偏光板のなす角
+RC devresi: dolma ve boşalma	RC回路：充電と放電
+RLC devresi ve rezonans	RLC回路と共振
+Rezonans frekansı	共振周波数
+Özindükleme katsayısı	自己インダクタンス
+Renk karışımı	混色
+Sarım sayısı	巻数
+Sağ kefe ağır	右の皿が重い
+Sol kefe ağır	左の皿が重い
+Sağdaki kütle	右の質量
+Sağdaki tork	右の力のモーメント
+Sağdaki uzaklık	右の距離
+Soldaki kütle	左の質量
+Soldaki tork	左の力のモーメント
+Soldaki uzaklık	左の距離
+Soldaki üst sıvının yüksekliği	左の上の液体の高さ
+Üst sıvının yoğunluğu	上の液体の密度
+Serbest düşme	自由落下
+Yere çarpma hızı	地面に当たる速さ
+Yükseklik	高さ
+Sigorta	ヒューズ
+Silindirin yarıçapı	軸の半径
+Çıkrık	輪軸
+Yükün yükselmesi	荷物の上昇
+Tur sayısı	回転の回数
+Son basınç	終わりの圧力
+Son hacim	終わりの体積
+Son hız	終わりの速度
+Son konum	終わりの位置
+İlk basınç	はじめの圧力
+İlk boy, alan ya da hacim	はじめの長さ・面積・体積
+İlk hacim	はじめの体積
+İlk konum	はじめの位置
+Yer değiştirme	変位
+Önce	衝突前
+Sonra	衝突後
+Çarpışma ve momentum	衝突と運動量
+Toplam momentum	運動量の和
+Soğuk kaynağın sıcaklığı	低温熱源の温度
+Sıcak kaynağın sıcaklığı	高温熱源の温度
+Su yüksekliği	水の高さ
+Suyun düştüğü uzaklık	水が落ちる距離
+Süre	時間
+Süreç	過程
+Sıcaklık değişimi	温度変化
+Sıcaklık farkı	温度差
+Sıvı sütununun yüksekliği	液柱の高さ
+Sığa	電気容量
+Taban alanı	底面積
+Tabana etki eden kuvvet	底面にかかる力
+Tahterevalli ve tork	シーソーと力のモーメント
+Tam dalga (köprü)	全波（ブリッジ）
+Yarım dalga	半波
+Taneciğin kütlesi	粒子の質量
+Tartının gösterdiği kuvvet	体重計が示す力
+Tek yarık	単スリット
+Çift yarık	二重スリット
+Yarık	スリット
+Yarık genişliği	スリットの幅
+Yarıklar arası uzaklık	スリットの間隔
+Tele uzaklık	導線からの距離
+Telin uzunluğu	導線の長さ
+Tepe akımı	最大電流
+Tepe gerilimi	最大電圧
+Toplam akım	全電流
+Toplam enerji	全エネルギー
+Toplam süre	全時間
+Toplam yük	全電気量
+Torricelli deneyi	トリチェリの実験
+Transformatör	変圧器
+Yükseltici	昇圧
+Transistör: anahtar ve yükselteç	トランジスタ：スイッチと増幅器
+Verim	効率
+Voltmetre	電圧計
+Yarı ömür	半減期
+Yarı ömür sayısı	半減期の回数
+Yarı ömür ve radyoaktif bozunma	半減期と放射性崩壊
+Yol boyunca ısıya dönüşen enerji	途中で熱になるエネルギー
+Yoldaki yer (0 başlangıç, 1 son)	レール上の位置（0 始点、1 終点）
+İkinci tepenin yüksekliği	2つ目の山の高さ
+Yükler arası uzaklık	電荷間の距離
+Yükseklikten atış	高所からの投射
+Zaman genişlemesi ve boy kısalması	時間の遅れと長さの収縮
+Zaman sabiti	時定数
+katı	固体
+gaz	気体
+erime	融解
+kaynama	沸騰
+Çubuğun uzaklığı	棒までの距離
+Çubuğun yükü	棒の電荷
+Çukur ayna	凹面鏡
+Tümsek ayna	凸面鏡
+Çukur ve tümsek ayna	凹面鏡と凸面鏡
+Ölçeğin sonu	目盛りの最大値
+Ölçülen uzunluk	測った長さ
+İdeal gaz ve piston	理想気体とピストン
+İki dalganın girişimi	2つの波の干渉
+İletkenin biçimi	導線の形
+İndüksiyon elektromotor kuvveti	誘導起電力
+İp gerilmesi	糸の張力
+Bu hızlarla cisimler çarpışmaz: 1. cisim 2. cisme yetişemiyor.	この速度では衝突しません。物体1が物体2に追いつけません。
+Bu kaldıraç türünde kolların sırası böyle olamaz: yük ortadaysa kuvvet kolu, kuvvet ortadaysa yük kolu daha uzundur.	この種類のてこでは腕の長さがこうなりません。作用点が中央なら力点側、力点が中央なら作用点側の腕が長くなります。
+Cisim ikinci tepeyi aşamaz: kalan enerji o yüksekliğe yetmiyor.	物体は2つ目の山を越えられません。残りのエネルギーがその高さに足りません。
+Üstteki sıvı daha yoğun: gerçekte dibe çöker, sıvılar yer değiştirir.	上の液体の方が密度が大きく、実際には沈んで入れ替わります。
+Soğuk kaynak sıcak kaynaktan daha sıcak olamaz; bu değerlerle makine iş yapmaz.	低温熱源は高温熱源より熱くできません。この値では機関は仕事をしません。
+Devre okunamadı. Örnek yazım: 4 + (6 // 12). + seri, // paralel bağlar; en çok 9 direnç, hepsi sıfırdan büyük.	回路を読み取れません。例：4 + (6 // 12)。+ は直列、// は並列。抵抗は9個まで、すべて0より大きい値。
+Toplam akım sigortanın sınırını aşıyor: sigorta atar.	合計電流がヒューズの限度を超え、ヒューズが切れます。
+Kaynak sesten hızlı: dalgalar üst üste binip şok dalgası (koni) oluşturur.	音源が音より速く、波が重なって衝撃波（円すい）になります。
+Cisim odakta: yansıyan ışınlar paraleldir, görüntü sonsuzda oluşur.	物体が焦点にあり、反射光は平行で像は無限遠にできます。
+Işın kılıfa kritik açıdan küçük açıyla geliyor: tam yansıma olmaz, ışık dışarı kaçar.	光線が臨界角より小さい角度でクラッドに当たり、全反射せず光が漏れます。
+Foton enerjisi bağlanma enerjisinden küçük: elektron sökülmez.	光子のエネルギーが仕事関数より小さく、電子は飛び出しません。
+Değer aletin ölçeğini aşıyor; daha büyük ölçekli alet kullanın.	値が目盛りの範囲を超えています。より大きい範囲の器具を使ってください。
+Fizik: mekanik	物理：力学
+Fizik: enerji, akışkan ve ısı	物理：エネルギー・流体・熱
+Fizik: elektrik ve manyetizma	物理：電気と磁気
+Fizik: dalga, optik ve modern	物理：波・光・現代物理
+atm	atm
+mol/L	mol/L
+pH	pH
+pOH	pOH
+1. elektrot	電極1
+2. elektrot	電極2
+1. gazın mol kütlesi	気体1のモル質量
+2. gazın mol kütlesi	気体2のモル質量
+1. gazın molü	気体1の物質量
+2. gazın molü	気体2の物質量
+1. çözeltinin derişimi	溶液1の濃度
+2. çözeltinin derişimi	溶液2の濃度
+100 g suya eklenen	水100 gに加えた量
+A'nın katsayısı	Aの係数
+B'nin katsayısı	Bの係数
+C'nin katsayısı	Cの係数
+A'nın molü	Aの物質量
+B'nin molü	Bの物質量
+Aktiflik sırası	金属のイオン化傾向
+Aktivasyon enerjisi	活性化エネルギー
+Alt kabuk enerji diyagramı	副殻のエネルギー図
+Alüminyum (Al)	アルミニウム (Al)
+Bakır (Cu)	銅 (Cu)
+Demir (Fe)	鉄 (Fe)
+Gümüş (Ag)	銀 (Ag)
+Kurşun (Pb)	鉛 (Pb)
+Magnezyum (Mg)	マグネシウム (Mg)
+Nikel (Ni)	ニッケル (Ni)
+Çinko (Zn)	亜鉛 (Zn)
+Analiz (ayrışma)	分解
+Sentez	化合
+Yanma	燃焼
+Nötrleşme	中和
+Tekli yer değiştirme	単置換
+İkili yer değiştirme (çökelme)	複分解（沈殿）
+Apolar kovalent	無極性共有結合
+Polar kovalent	極性共有結合
+İyonik	イオン結合
+Metalik	金属結合
+Hidrojen bağı	水素結合
+Dipol–dipol	双極子間力
+London kuvvetleri	ロンドン分散力
+Bağ	結合
+Oluşma aşaması	形成の段階
+Kimyasal bağlar ve etkileşimler	化学結合と分子間力
+Asidik	酸性
+Bazik	塩基性
+Asit	酸
+asit	酸
+baz	塩基
+Asidin derişimi	酸の濃度
+Asidin hacmi	酸の体積
+Asidin pKa değeri	酸のpKa
+Bazın derişimi	塩基の濃度
+Eklenen baz	加えた塩基
+Eklenen kuvvetli baz (eksi: asit)	加えた強塩基（負は酸）
+Kuvvetli asit	強酸
+Zayıf asit	弱酸
+Zayıf asidin molü	弱酸の物質量
+Konjuge bazın molü	共役塩基の物質量
+Tampon çözelti	緩衝液
+Titrasyon eğrisi	滴定曲線
+İndikatör	指示薬
+Evrensel indikatör	万能指示薬
+Turnusol	リトマス
+Metil oranj	メチルオレンジ
+Fenolftalein	フェノールフタレイン
+pH ölçeği ve indikatörler	pHと指示薬
+Ayrılma oranı	分離の割合
+Karışımları ayırma	混合物の分離
+Süzme	ろ過
+Mıknatısla ayırma	磁石による分離
+Buharlaştırma	蒸発乾固
+Kromatografi	クロマトグラフィー
+süzgeç kâğıdı	ろ紙
+demir	鉄
+kükürt	硫黄
+yağ	油
+tuz	塩
+Başlangıç H₂	はじめのH₂
+Başlangıç N₂	はじめのN₂
+Başlangıç derişimi	初濃度
+Boyle (sabit sıcaklık)	ボイル（温度一定）
+Charles (sabit basınç)	シャルル（圧力一定）
+Gay-Lussac (sabit hacim)	ゲイ＝リュサック（体積一定）
+Gaz yasaları (Boyle, Charles, Gay-Lussac)	気体の法則（ボイル・シャルル・ゲイ＝リュサック）
+Yasa	法則
+İlk sıcaklık	はじめの温度
+Son sıcaklık	終わりの温度
+Gaz hacmi (0 °C, 1 atm)	気体の体積（0 °C、1 atm）
+Büret	ビュレット
+Erlenmayer	三角フラスコ
+Kabın hacmi	容器の容量
+Laboratuvar kabı ve hacim okuma	実験器具と体積の読み取り
+Sıvının hacmi	液体の体積
+Sıvının rengi	液体の色
+Renksiz	無色
+Isıtma	加熱
+Isıtılıyor	加熱中
+Isıt	加熱する
+Soğut	冷却する
+Hacmi büyüt	体積を大きくする
+Hacmi küçült	体積を小さくする
+N₂ ekle	N₂を加える
+NH₃ ekle	NH₃を加える
+Katalizör ekle	触媒を加える
+Katalizör	触媒
+Katalizörlü	触媒あり
+Katalizörün düşürdüğü enerji	触媒で下がるエネルギー
+Yapılan etki	加える変化
+Denge girenlere kayar ←	平衡は反応物側へ ←
+Denge ürünlere kayar →	平衡は生成物側へ →
+Denge kaymaz	平衡は移動しない
+Denge sabiti	平衡定数
+Denge ve Le Chatelier ilkesi	化学平衡とルシャトリエの原理
+Derişim	濃度
+Derişim ve seyreltme	濃度と希釈
+Seyreltilmiş derişim	希釈後の濃度
+Eklenen su	加えた水
+Çözeltinin hacmi	溶液の体積
+Çözünenin kütlesi	溶質の質量
+Derişim–zaman	濃度–時間
+Hız–derişim	速度–濃度
+Hız sabiti–sıcaklık	速度定数–温度
+Hız sabiti	速度定数
+Tepkime derecesi	反応次数
+Tepkime enerji diyagramı	反応のエネルギー図
+Tepkime entalpisi	反応エンタルピー
+Tepkime hızı	反応速度
+Tepkime olmaz: metal daha aktif değil	反応しない：この金属の方が反応しやすくない
+Tepkime olur: metal daha aktif	反応する：この金属の方が反応しやすい
+Tepkime türleri	反応の種類
+Tepkime türü	反応の種類
+Difüzyon	拡散
+Kısmi basınç	分圧
+Kısmi basınç ve difüzyon	分圧と拡散
+Toplam basınç	全圧
+Konu	テーマ
+Doymamış çözelti	不飽和溶液
+Doymuş çözelti	飽和溶液
+Çözünürlük ve sıcaklık	溶解度と温度
+Potasyum nitrat (KNO₃)	硝酸カリウム (KNO₃)
+Potasyum klorür (KCl)	塩化カリウム (KCl)
+Yemek tuzu (NaCl)	食塩 (NaCl)
+Karbondioksit gazı (CO₂)	二酸化炭素 (CO₂)
+Düşük sıcaklık	低い温度
+Yüksek sıcaklık	高い温度
+Maxwell–Boltzmann dağılımı	マクスウェル＝ボルツマン分布
+Ekzotermik	発熱反応
+Endotermik	吸熱反応
+girenler	反応物
+ürünler	生成物
+Elektrolit	電解質
+Elektroliz	電気分解
+Erimiş NaCl	溶融NaCl
+CuSO₄ çözeltisi	CuSO₄水溶液
+Galvanik pil	ガルバニ電池
+anot	アノード
+katot	カソード
+anot (+)	陽極 (+)
+katot (−)	陰極 (−)
+tuz köprüsü	塩橋
+Çözeltideki iyon	溶液中のイオン
+aktiflik artar	反応しやすい
+Demirin paslanması	鉄のさび
+Paslanma olur	さびる
+Paslanma olmaz: su ve oksijen birlikte gerekir	さびない：水と酸素の両方が必要
+Çinko demirden önce yükseltgenir	亜鉛が鉄より先に酸化される
+Koruma	防食
+Susuz ortam	水なし
+Oksijensiz ortam	酸素なし
+Çinko kaplı	亜鉛めっき
+Enerji yetersiz: tanecikler geri döner	エネルギー不足：粒子は跳ね返る
+Etkin çarpışma: ürün oluşur	有効な衝突：生成物ができる
+Yönelme uygun değil: tanecikler geri döner	向きが不適切：粒子は跳ね返る
+Yönelme	向き
+Yanlış yönelme	誤った向き
+Çarpışma enerjisi	衝突のエネルギー
+Çarpışma teorisi	衝突理論
+Erime noktası	融点
+Kaynama noktası	沸点
+Katı	固体
+kritik nokta	臨界点
+üçlü nokta	三重点
+Maddenin hâlleri (tanecik modeli)	物質の三態（粒子モデル）
+Suyun faz diyagramı	水の状態図
+Mol hesabı	物質量の計算
+Mol kütlesi	モル質量
+Sınırlayıcı bileşen ve verim	限界反応物と収率
+Sınırlayıcı: A	限界反応物：A
+Sınırlayıcı: B	限界反応物：B
+Fonksiyonel gruplar	官能基
+Vurgulanan satır (0 hiçbiri)	強調する行（0＝なし）
+alken	アルケン
+alkin	アルキン
+alkol	アルコール
+eter	エーテル
+aldehit	アルデヒド
+keton	ケトン
+karboksilli asit	カルボン酸
+ester	エステル
+amin	アミン
+amit	アミド
+Polimerleşme	重合
+Monomer	単量体
+Çizilen birim sayısı	描く単位の数
+Eten (polietilen)	エテン（ポリエチレン）
+Vinil klorür (PVC)	塩化ビニル（PVC）
+Propen (polipropilen)	プロペン（ポリプロピレン）
+Tetrafloroeten (teflon)	テトラフルオロエテン（テフロン）
+Kimya: konular	化学：テーマ
+Kaynama noktası erime noktasından büyük olmalı.	沸点は融点より高くなければなりません。
+Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çizimde o değer kullanıldı.	吸熱反応の活性化エネルギーは反応エンタルピー以上です。図ではその値を使いました。
+Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	加えた量が緩衝能を超え、pHは保たれません。
+İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	両方の半電池が同じで電圧は生じません。別の金属か濃度を選んでください。
+Sıvının hacmi kabın hacminden büyük: taşar.	液体が容器の容量を超え、あふれます。

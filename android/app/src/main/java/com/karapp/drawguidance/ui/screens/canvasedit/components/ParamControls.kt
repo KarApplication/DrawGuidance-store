@@ -43,6 +43,8 @@ import com.karapp.drawguidance.content.library.science.MolView
 import com.karapp.drawguidance.content.library.science.ParamError
 import com.karapp.drawguidance.content.library.science.ParamKind
 import com.karapp.drawguidance.content.library.science.ParamModel
+import com.karapp.drawguidance.content.library.science.SciChoices
+import com.karapp.drawguidance.i18n.I18n
 import com.karapp.drawguidance.content.library.science.ThermometerModel
 import com.karapp.drawguidance.content.library.science.chem.ChemError
 import com.karapp.drawguidance.content.math.MathError
@@ -140,7 +142,7 @@ private fun ParamStepper(label: String, onMinus: () -> Unit, onPlus: () -> Unit,
 }
 
 @Composable
-private fun molViewLabel(view: String): String = ThermometerModel.choiceText(view) ?: stringResource(
+private fun molViewLabel(view: String): String = ThermometerModel.choiceText(view) ?: SciChoices.names[view]?.let { I18n.tr(it) } ?: stringResource(
     when (view) {
         MolView.CONDENSED -> R.string.v45_mol_condensed
         MolView.SKELETAL -> R.string.v45_mol_skeletal

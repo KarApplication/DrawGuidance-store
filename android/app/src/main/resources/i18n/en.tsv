@@ -4109,3 +4109,725 @@ Sıvının yoğunluğu	Density of the liquid
 Açık hava basıncı	Atmospheric pressure
 Basınç farkı	Pressure difference
 Gazın basıncı	Gas pressure
+1. cismin hızı	Velocity of body 1
+2. cismin hızı	Velocity of body 2
+1. cismin kütlesi	Mass of body 1
+2. cismin kütlesi	Mass of body 2
+1. cismin son hızı	Final velocity of body 1
+2. cismin son hızı	Final velocity of body 2
+1. dalganın dalga boyu	Wavelength of wave 1
+2. dalganın dalga boyu	Wavelength of wave 2
+1. dalganın genliği	Amplitude of wave 1
+2. dalganın genliği	Amplitude of wave 2
+1. direnç	Resistor 1
+2. direnç	Resistor 2
+3. direnç	Resistor 3
+4. direnç	Resistor 4
+1. koldaki akım	Current in branch 1
+2. koldaki akım	Current in branch 2
+1. kondansatörün sığası	Capacitance of capacitor 1
+2. kondansatörün sığası	Capacitance of capacitor 2
+1. kuvvet	Force 1
+2. kuvvet	Force 2
+3. kuvvet	Force 3
+1. kuvvetin açısı	Angle of force 1
+2. kuvvetin açısı	Angle of force 2
+3. kuvvetin açısı	Angle of force 3
+1. kütle	Mass 1
+2. kütle	Mass 2
+1. maddenin kütlesi	Mass of substance 1
+2. maddenin kütlesi	Mass of substance 2
+1. maddenin sıcaklığı	Temperature of substance 1
+2. maddenin sıcaklığı	Temperature of substance 2
+1. maddenin öz ısısı	Specific heat of substance 1
+2. maddenin öz ısısı	Specific heat of substance 2
+1. pilin gerilimi	Voltage of battery 1
+2. pilin gerilimi	Voltage of battery 2
+1. rengi kapat	Turn off colour 1
+2. rengi kapat	Turn off colour 2
+3. rengi kapat	Turn off colour 3
+1. renk	Colour 1
+2. renk	Colour 2
+3. renk	Colour 3
+1. yayın sabiti	Constant of spring 1
+2. yayın sabiti	Constant of spring 2
+1. yük	Charge 1
+2. yük	Charge 2
+1. çarkın diş sayısı	Teeth on gear 1
+2. çarkın diş sayısı	Teeth on gear 2
+1. çarkın dönme hızı	Speed of gear 1
+2. çarkın dönme hızı	Speed of gear 2
+1. çarkın torku	Torque of gear 1
+2. çarkın torku	Torque of gear 2
+A girişi	Input A
+B girişi	Input B
+A = 1	A = 1
+B = 1	B = 1
+Aktif bölge (yükselteç)	Active region (amplifier)
+Akı değişimi	Change in flux
+Akım geçen tel	Current-carrying wire
+Akım kazancı	Current gain
+Akım makarası	Solenoid
+Akımın gerilimden geri kalması	Lag of current behind voltage
+Akımın manyetik alanı	Magnetic field of a current
+Akıntının hızı	Speed of the current
+Akıntıya karşı yönelme açısı	Heading angle against the current
+Akışkanın yoğunluğu	Fluid density
+Alfa, beta ve gama ışınlarının girginliği	Penetration of alpha, beta and gamma rays
+Alt sıvının yoğunluğu	Density of the lower liquid
+Alt sıvının yükselmesi	Rise of the lower liquid
+Alternatif akım ve fazör	Alternating current and phasor
+Alçaltıcı	Step-down
+Alüminyum	Aluminium
+Alüminyumu kaldır	Remove the aluminium
+Alınan ısı	Heat taken in
+Alınıp verilen ısı	Heat exchanged
+Ampermetre	Ammeter
+Ampermetre ve voltmetre okuma	Reading an ammeter and a voltmeter
+Artı yüklü çubuk	Positively charged rod
+Asansörde görünür ağırlık	Apparent weight in a lift
+Asansörün ivmesi (yukarı artı)	Acceleration of the lift (up is positive)
+Asılı kütle	Hanging mass
+Atom numarası (tek elektronlu)	Atomic number (one electron)
+Atwood makinesi	Atwood machine
+Atış yüksekliği	Launch height
+Aygıt	Device
+Açısal momentumun korunması	Conservation of angular momentum
+Ağırlıkların toplamı	Total of the weights
+Basit harmonik hareketin enerjisi	Energy of simple harmonic motion
+Basınç–hacim diyagramı	Pressure–volume diagram
+Batan hacim	Submerged volume
+Batar	Sinks
+Yüzer	Floats
+Bağlama	Connection
+Bağlanma enerjisi	Work function
+Bağlantı	Coupling
+Başlangıç miktarı	Initial amount
+Başlangıç seviyesi	Starting level
+Bitiş seviyesi	Final level
+Başlangıç sıcaklığı	Initial temperature
+Başlangıç yüksekliği	Starting height
+Baştaki akım	Initial current
+Baştaki açısal hız	Initial angular velocity
+Baştaki kuvvet	Force at the start
+Sondaki kuvvet	Force at the end
+Bernoulli ilkesi (daralan boru)	Bernoulli's principle (narrowing pipe)
+Besleme gerilimi	Supply voltage
+Beyz akımı	Base current
+Bileşik kaplar	Communicating vessels
+Bileşke kuvvet	Resultant force
+Binicinin bölmesi (0–10)	Rider position (0–10)
+Binicinin kütlesi	Mass of the rider
+Bir pilin elektromotor kuvveti	EMF of one cell
+Bir pilin iç direnci	Internal resistance of one cell
+Bir ucu kapalı boru	Pipe closed at one end
+Birincil akım	Primary current
+Birincil gerilim	Primary voltage
+Birincil sarım sayısı	Primary turns
+İkincil akım	Secondary current
+İkincil gerilim	Secondary voltage
+İkincil sarım sayısı	Secondary turns
+Bobinin alanı	Area of the coil
+Borunun eğimi	Tilt of the tube
+Boya (çıkarmalı)	Paint (subtractive)
+Işık (toplamsal)	Light (additive)
+Boyca	Length
+Yüzeyce	Area
+Hacimce	Volume
+Boyca genleşme katsayısı	Coefficient of linear expansion
+Boşalma	Discharging
+Dolma	Charging
+Buzdolabının gücü	Power of the fridge
+Isıtıcının gücü	Power of the heater
+Lambaların gücü	Power of the lamps
+Buzun kütlesi	Mass of the ice
+Büyük pistondaki kuvvet	Force on the large piston
+Büyük pistonun alanı	Area of the large piston
+Büyük pistonun yükselmesi	Rise of the large piston
+Küçük pistona uygulanan kuvvet	Force on the small piston
+Küçük pistonun alanı	Area of the small piston
+Küçük pistonun inmesi	Drop of the small piston
+Carnot çevrimi	Carnot cycle
+Cisim–ekran uzaklığı	Object–screen distance
+Kaynak–cisim uzaklığı	Source–object distance
+Cismin boyu	Height of the object
+Görüntünün boyu	Height of the image
+Cismin hacmi	Volume of the body
+Cismin kütlesi	Mass of the body
+Cismin yarıçapı	Radius of the object
+Cismin yoğunluğu	Density of the body
+Coulomb kuvveti ve elektrik alan çizgileri	Coulomb force and electric field lines
+D: düğüm	D: node
+K: karın	K: antinode
+DEĞİL	NOT
+VE	AND
+VEYA	OR
+VE DEĞİL	NAND
+VEYA DEĞİL	NOR
+ÖZEL VEYA	XOR
+Dalga leğeninde yansıma ve kırılma	Reflection and refraction in a ripple tank
+Dar kesit	Narrow section
+Dar kesitteki hız	Speed in the narrow section
+Geniş kesit	Wide section
+Geniş kesitteki hız	Speed in the wide section
+Deliğin yüzeyden derinliği	Depth of the hole below the surface
+Denge sıcaklığı	Equilibrium temperature
+Dengede	Balanced
+Depolanan enerji	Stored energy
+Derin bölgedeki hız	Speed in deep water
+Sığ bölgedeki hız	Speed in shallow water
+Destek ortada	Fulcrum in the middle
+Yük ortada	Load in the middle
+Kuvvet ortada	Effort in the middle
+Değer	Value
+Değeri gizle	Hide the value
+Okuma alıştırması	Reading practice
+Dielektrik katsayısı	Dielectric constant
+Dik	Upright
+Yatık	Flat
+Dinamometre	Spring balance
+Direnç devresi kurucu	Resistor network builder
+Dirençler (+ seri, // paralel)	Resistors (+ series, // parallel)
+Dirençlerin akım–gerilim grafiği	Current–voltage graph of resistors
+Diyot gerilim düşümü	Diode voltage drop
+Diyotla doğrultma	Rectification with diodes
+Dişli çarklar ve kasnak	Gears and pulleys
+Düz kayış	Open belt
+Çapraz kayış	Crossed belt
+Dokunma ile	By contact
+Etki ile	By induction
+Topraklama	Earthing
+Dolanma süresi	Orbital period
+Doppler olayı	Doppler effect
+Doyum (anahtar kapalı)	Saturation (switch closed)
+Kesim (anahtar açık)	Cut-off (switch open)
+Doğrultma	Rectification
+Duran dalga ve harmonikler	Standing waves and harmonics
+Durum	State
+Duruş	Position
+Dönme frekansı	Rotation frequency
+Düz kap	Straight vessel
+Yukarı genişleyen kap	Vessel widening upwards
+Yukarı daralan kap	Vessel narrowing upwards
+Düz tel	Straight wire
+Düşme süresi	Fall time
+Dış direnç	External resistance
+Dış elektrik alan	External electric field
+Dış merkezlik	Eccentricity
+Ekran uzaklığı	Distance to the screen
+Eksi yüklü çubuk	Negatively charged rod
+Eldeki kütle (her biri)	Mass in each hand
+Elektrik alan	Electric field
+Elektrik motoru ve jeneratör	Electric motor and generator
+Elektriklenme	Charging method
+Elektromanyetik indüksiyon	Electromagnetic induction
+Elektronun kinetik enerjisi	Kinetic energy of the electron
+Elektroskop ve topraklama	Electroscope and earthing
+Empedans	Impedance
+En büyük hız	Maximum speed
+En büyük statik sürtünme	Maximum static friction
+En uzak uzaklık	Farthest distance
+En yakın uzaklık	Nearest distance
+Enerji korunumu rampası	Energy conservation ramp
+Erime ısısı	Heat of fusion
+Kaynama ısısı	Heat of vaporisation
+Esneklik katsayısı (1 esnek, 0 tam esnek olmayan)	Coefficient of restitution (1 elastic, 0 perfectly inelastic)
+Etkin akım	RMS current
+Etkin gerilim	RMS voltage
+Ev tesisatı ve enerji tüketimi	House wiring and energy use
+Eğik düzlem ve makara	Inclined plane and pulley
+Eğik düzlemdeki kütle	Mass on the incline
+Eş potansiyel çizgiler	Equipotential lines
+Eşdeğer direnç	Equivalent resistance
+Eşdeğer sığa	Equivalent capacitance
+Eşdeğer yay sabiti	Equivalent spring constant
+Eşik frekansı	Threshold frequency
+Eşit kollu terazi	Equal-arm balance
+Faraday kafesi	Faraday cage
+Kafes	Cage
+Kafesi kaldır	Remove the cage
+Faz farkı	Phase difference
+Fiber optik	Optical fibre
+Filtre (0 filtresiz)	Filter (0 = none)
+Fotoelektrik olay	Photoelectric effect
+Foton enerjisi	Photon energy
+Fışkırma hızı	Outflow speed
+Gelen ışığın şiddeti	Intensity of incoming light
+Geçen ışığın şiddeti	Intensity of transmitted light
+Gemideki süre	Time on the ship
+Geminin durgun boyu	Rest length of the ship
+Genleşme türü	Type of expansion
+Genlik (ses şiddeti)	Amplitude (loudness)
+Gerilim	Voltage
+Gerilim bölücü	Voltage divider
+Gerilim bölücü ve Wheatstone köprüsü	Voltage divider and Wheatstone bridge
+Wheatstone köprüsü	Wheatstone bridge
+Gerçek, ters, küçük	Real, inverted, smaller
+Sanal, düz, büyük	Virtual, upright, larger
+Sanal, düz, küçük	Virtual, upright, smaller
+Gezegenin kütlesi	Mass of the planet
+Gezegenin yarıçapı	Radius of the planet
+Geçen süre	Elapsed time
+Geçiş süresi	Crossing time
+Giriş açısı	Entry angle
+Gölge ve yarı gölge	Umbra and penumbra
+Görünür ışık	Visible light
+Morötesi	Ultraviolet
+Kızılötesi	Infrared
+Gövdenin eylemsizlik momenti	Moment of inertia of the body
+Göz kusurları ve düzeltici mercek	Eye defects and corrective lens
+Gözlüklü	With glasses
+Kusursuz göz	Normal eye
+Miyop	Short-sighted
+Hipermetrop	Long-sighted
+Kusurun derecesi	Degree of the defect
+retina	retina
+objektif	objective
+Günlük kullanma süresi	Daily hours of use
+Hacim	Volume
+Halkanın yarıçapı	Radius of the loop
+Harcanan enerji	Energy used
+Hareket grafikleri	Motion graphs
+Hareketli yük	Moving charge
+Hava direnci katsayısı	Air resistance coefficient
+Hidrojenin enerji seviyeleri	Energy levels of hydrogen
+Hidrolik kaldıraç (Pascal ilkesi)	Hydraulic lift (Pascal's principle)
+Hızın ışık hızına oranı	Speed as a fraction of light speed
+Isı alışverişi ve denge sıcaklığı	Heat exchange and equilibrium temperature
+Isı alışverişsiz	Adiabatic
+Sabit basınç	Constant pressure
+Sabit hacim	Constant volume
+Sabit sıcaklık	Constant temperature
+Isı iletkenliği	Thermal conductivity
+Isı ve hâl değişimi grafiği	Heating and change of state graph
+Isıl genleşme	Thermal expansion
+Isının yayılması	Heat transfer
+İletim	Conduction
+Konveksiyon	Convection
+Işıma	Radiation
+Yayılma yolu	Way of transfer
+Işığın frekansı	Frequency of the light
+Jeneratör	Generator
+Kabın şekli	Shape of the vessel
+Kalan miktar	Amount left
+Kaldıraç türleri	Classes of levers
+Kaldıraç türü	Class of lever
+Kaldırma kuvveti	Buoyant force
+Yüzme, batma ve kaldırma kuvveti	Floating, sinking and buoyancy
+Kaptan fışkıran su	Water jet from a tank
+Katı basıncı	Pressure of a solid
+Sıvı basıncı	Liquid pressure
+Kaybolan kinetik enerji	Kinetic energy lost
+Kaynağın frekansı	Frequency of the source
+Kaynağın hızı	Speed of the source
+Kaynağın yarıçapı	Radius of the source
+Kayığın suya göre hızı	Boat speed relative to the water
+Kıyıya göre hız	Speed relative to the bank
+Nehir ve kayık	River and boat
+Nehrin genişliği	Width of the river
+Sürüklenme	Drift
+Kaçıncı harmonik	Harmonic number
+İki ucu bağlı tel	String fixed at both ends
+İki ucu açık boru	Pipe open at both ends
+Kaçış hızı	Escape velocity
+Uydu yörüngesi ve kaçış hızı	Satellite orbit and escape velocity
+Yörünge hızı	Orbital speed
+Kepler yasaları	Kepler's laws
+Yarı büyük eksen	Semi-major axis
+Yıldızın kütlesi	Mass of the star
+Kütle çekim yasası	Law of gravitation
+Merkezler arası uzaklık	Distance between centres
+Kesit alanı	Cross-section area
+Kinetik sürtünme katsayısı	Coefficient of kinetic friction
+Statik sürtünme katsayısı	Coefficient of static friction
+Kirchhoff kuralları (iki halkalı devre)	Kirchhoff's rules (two-loop circuit)
+Orta koldaki akım	Current in the middle branch
+Orta koldaki direnç	Resistor in the middle branch
+Kollar açıkken uzaklık	Distance with arms out
+Kollar kapalıyken uzaklık	Distance with arms in
+Kollektör direnci	Collector resistor
+Kolun uzunluğu	Length of the crank
+Kondansatörlerin bağlanması	Capacitors in series and parallel
+Konumun genliğe oranı	Position as a fraction of amplitude
+Kumpas (verniye) okuma	Reading a vernier caliper
+Mikrometre okuma	Reading a micrometer
+Kurşun	Lead
+kurşun	lead
+Kurşunu kaldır	Remove the lead
+Kâğıt	Paper
+kâğıt	paper
+Kâğıdı kaldır	Remove the paper
+Kuvvet kazancı	Mechanical advantage
+Kuvvet–yol grafiği ve iş	Force–distance graph and work
+Kütle merkezinin desteğe uzaklığı	Distance of the centre of mass from the pivot
+Çekirdeğin kırılma indisi	Refractive index of the core
+Kılıfın kırılma indisi	Refractive index of the cladding
+Kırılma	Refraction
+Yansıma	Reflection
+Olay	Phenomenon
+Kırınım ve çift yarıkta girişim	Diffraction and double-slit interference
+Levha alanı	Plate area
+Levhalar arası uzaklık	Distance between the plates
+Paralel levhalar ve elektrik alan	Parallel plates and electric field
+Makaranın uzunluğu	Length of the solenoid
+Mantık kapıları	Logic gates
+Manyetik alan	Magnetic field
+Manyetik kuvvet	Magnetic force
+Neye etki ediyor	Acts on
+Mercekler arası uzaklık	Distance between the lenses
+Mikroskobun ışın yolu	Ray path in a microscope
+Teleskop (iki mercekli sistem)	Telescope (two-lens system)
+Mol sayısı	Number of moles
+Mıknatısın yeri	Position of the magnet
+Objektifin odak uzaklığı	Focal length of the objective
+Okülerin odak uzaklığı	Focal length of the eyepiece
+Tüp uzunluğu	Tube length
+Orta ses	Medium pitch
+Ses altı (duyulmaz)	Infrasound (not heard)
+Ses üstü (duyulmaz)	Ultrasound (not heard)
+Ses dalgası	Sound wave
+Sesin hızı	Speed of sound
+Ortalama güç	Average power
+Palanga	Block and tackle
+Makara sayısı	Number of pulleys
+Çekme kuvveti	Pulling force
+Paralel	Parallel
+Seri	Series
+Seri ve paralel yaylar	Springs in series and parallel
+Pil sayısı	Number of cells
+İç dirençli piller	Cells with internal resistance
+Uç gerilimi	Terminal voltage
+Polarizasyon	Polarisation
+Süzgeçler arasındaki açı	Angle between the filters
+RC devresi: dolma ve boşalma	RC circuit: charging and discharging
+RLC devresi ve rezonans	RLC circuit and resonance
+Rezonans frekansı	Resonance frequency
+Özindükleme katsayısı	Inductance
+Renk karışımı	Colour mixing
+Sarım sayısı	Number of turns
+Sağ kefe ağır	Right pan is heavier
+Sol kefe ağır	Left pan is heavier
+Sağdaki kütle	Mass on the right
+Sağdaki tork	Torque on the right
+Sağdaki uzaklık	Distance on the right
+Soldaki kütle	Mass on the left
+Soldaki tork	Torque on the left
+Soldaki uzaklık	Distance on the left
+Soldaki üst sıvının yüksekliği	Height of the upper liquid on the left
+Üst sıvının yoğunluğu	Density of the upper liquid
+Serbest düşme	Free fall
+Yere çarpma hızı	Impact speed
+Yükseklik	Height
+Sigorta	Fuse
+Silindirin yarıçapı	Radius of the drum
+Çıkrık	Wheel and axle
+Yükün yükselmesi	Rise of the load
+Tur sayısı	Number of turns made
+Son basınç	Final pressure
+Son hacim	Final volume
+Son hız	Final velocity
+Son konum	Final position
+İlk basınç	Initial pressure
+İlk boy, alan ya da hacim	Initial length, area or volume
+İlk hacim	Initial volume
+İlk konum	Initial position
+Yer değiştirme	Displacement
+Önce	Before
+Sonra	After
+Çarpışma ve momentum	Collision and momentum
+Toplam momentum	Total momentum
+Soğuk kaynağın sıcaklığı	Temperature of the cold reservoir
+Sıcak kaynağın sıcaklığı	Temperature of the hot reservoir
+Su yüksekliği	Water height
+Suyun düştüğü uzaklık	Distance where the water lands
+Süre	Time
+Süreç	Process
+Sıcaklık değişimi	Temperature change
+Sıcaklık farkı	Temperature difference
+Sıvı sütununun yüksekliği	Height of the liquid column
+Sığa	Capacitance
+Taban alanı	Base area
+Tabana etki eden kuvvet	Force on the base
+Tahterevalli ve tork	Seesaw and torque
+Tam dalga (köprü)	Full wave (bridge)
+Yarım dalga	Half wave
+Taneciğin kütlesi	Mass of the particle
+Tartının gösterdiği kuvvet	Force shown by the scale
+Tek yarık	Single slit
+Çift yarık	Double slit
+Yarık	Slit
+Yarık genişliği	Slit width
+Yarıklar arası uzaklık	Distance between the slits
+Tele uzaklık	Distance from the wire
+Telin uzunluğu	Length of the wire
+Tepe akımı	Peak current
+Tepe gerilimi	Peak voltage
+Toplam akım	Total current
+Toplam enerji	Total energy
+Toplam süre	Total time
+Toplam yük	Total charge
+Torricelli deneyi	Torricelli's experiment
+Transformatör	Transformer
+Yükseltici	Step-up
+Transistör: anahtar ve yükselteç	Transistor: switch and amplifier
+Verim	Efficiency
+Voltmetre	Voltmeter
+Yarı ömür	Half-life
+Yarı ömür sayısı	Number of half-lives
+Yarı ömür ve radyoaktif bozunma	Half-life and radioactive decay
+Yol boyunca ısıya dönüşen enerji	Energy turned into heat along the way
+Yoldaki yer (0 başlangıç, 1 son)	Position on the track (0 start, 1 end)
+İkinci tepenin yüksekliği	Height of the second hill
+Yükler arası uzaklık	Distance between the charges
+Yükseklikten atış	Projectile from a height
+Zaman genişlemesi ve boy kısalması	Time dilation and length contraction
+Zaman sabiti	Time constant
+katı	solid
+gaz	gas
+erime	melting
+kaynama	boiling
+Çubuğun uzaklığı	Distance of the rod
+Çubuğun yükü	Charge of the rod
+Çukur ayna	Concave mirror
+Tümsek ayna	Convex mirror
+Çukur ve tümsek ayna	Concave and convex mirrors
+Ölçeğin sonu	End of the scale
+Ölçülen uzunluk	Measured length
+İdeal gaz ve piston	Ideal gas and piston
+İki dalganın girişimi	Interference of two waves
+İletkenin biçimi	Shape of the conductor
+İndüksiyon elektromotor kuvveti	Induced EMF
+İp gerilmesi	Tension in the rope
+Bu hızlarla cisimler çarpışmaz: 1. cisim 2. cisme yetişemiyor.	At these velocities the bodies do not collide: body 1 cannot catch up with body 2.
+Bu kaldıraç türünde kolların sırası böyle olamaz: yük ortadaysa kuvvet kolu, kuvvet ortadaysa yük kolu daha uzundur.	The arms cannot be like this in this class: with the load in the middle the effort arm is longer, with the effort in the middle the load arm is longer.
+Cisim ikinci tepeyi aşamaz: kalan enerji o yüksekliğe yetmiyor.	The body cannot get over the second hill: the energy left is not enough for that height.
+Üstteki sıvı daha yoğun: gerçekte dibe çöker, sıvılar yer değiştirir.	The upper liquid is denser: in reality it sinks and the liquids change places.
+Soğuk kaynak sıcak kaynaktan daha sıcak olamaz; bu değerlerle makine iş yapmaz.	The cold reservoir cannot be hotter than the hot one; with these values the engine does no work.
+Devre okunamadı. Örnek yazım: 4 + (6 // 12). + seri, // paralel bağlar; en çok 9 direnç, hepsi sıfırdan büyük.	The circuit could not be read. Example: 4 + (6 // 12). + means series, // means parallel; at most 9 resistors, all greater than zero.
+Toplam akım sigortanın sınırını aşıyor: sigorta atar.	The total current exceeds the fuse rating: the fuse blows.
+Kaynak sesten hızlı: dalgalar üst üste binip şok dalgası (koni) oluşturur.	The source is faster than sound: the waves pile up into a shock wave (cone).
+Cisim odakta: yansıyan ışınlar paraleldir, görüntü sonsuzda oluşur.	The object is at the focus: the reflected rays are parallel and the image is at infinity.
+Işın kılıfa kritik açıdan küçük açıyla geliyor: tam yansıma olmaz, ışık dışarı kaçar.	The ray meets the cladding below the critical angle: no total reflection, light leaks out.
+Foton enerjisi bağlanma enerjisinden küçük: elektron sökülmez.	The photon energy is below the work function: no electron is released.
+Değer aletin ölçeğini aşıyor; daha büyük ölçekli alet kullanın.	The value is beyond the scale of the instrument; use one with a larger range.
+Fizik: mekanik	Physics: mechanics
+Fizik: enerji, akışkan ve ısı	Physics: energy, fluids and heat
+Fizik: elektrik ve manyetizma	Physics: electricity and magnetism
+Fizik: dalga, optik ve modern	Physics: waves, optics and modern
+atm	atm
+mol/L	mol/L
+pH	pH
+pOH	pOH
+1. elektrot	Electrode 1
+2. elektrot	Electrode 2
+1. gazın mol kütlesi	Molar mass of gas 1
+2. gazın mol kütlesi	Molar mass of gas 2
+1. gazın molü	Moles of gas 1
+2. gazın molü	Moles of gas 2
+1. çözeltinin derişimi	Concentration of solution 1
+2. çözeltinin derişimi	Concentration of solution 2
+100 g suya eklenen	Added to 100 g of water
+A'nın katsayısı	Coefficient of A
+B'nin katsayısı	Coefficient of B
+C'nin katsayısı	Coefficient of C
+A'nın molü	Moles of A
+B'nin molü	Moles of B
+Aktiflik sırası	Activity series
+Aktivasyon enerjisi	Activation energy
+Alt kabuk enerji diyagramı	Subshell energy diagram
+Alüminyum (Al)	Aluminium (Al)
+Bakır (Cu)	Copper (Cu)
+Demir (Fe)	Iron (Fe)
+Gümüş (Ag)	Silver (Ag)
+Kurşun (Pb)	Lead (Pb)
+Magnezyum (Mg)	Magnesium (Mg)
+Nikel (Ni)	Nickel (Ni)
+Çinko (Zn)	Zinc (Zn)
+Analiz (ayrışma)	Decomposition
+Sentez	Synthesis
+Yanma	Combustion
+Nötrleşme	Neutralisation
+Tekli yer değiştirme	Single displacement
+İkili yer değiştirme (çökelme)	Double displacement (precipitation)
+Apolar kovalent	Non-polar covalent
+Polar kovalent	Polar covalent
+İyonik	Ionic
+Metalik	Metallic
+Hidrojen bağı	Hydrogen bond
+Dipol–dipol	Dipole–dipole
+London kuvvetleri	London forces
+Bağ	Bond
+Oluşma aşaması	Stage of formation
+Kimyasal bağlar ve etkileşimler	Chemical bonds and interactions
+Asidik	Acidic
+Bazik	Basic
+Asit	Acid
+asit	acid
+baz	base
+Asidin derişimi	Concentration of the acid
+Asidin hacmi	Volume of the acid
+Asidin pKa değeri	pKa of the acid
+Bazın derişimi	Concentration of the base
+Eklenen baz	Base added
+Eklenen kuvvetli baz (eksi: asit)	Strong base added (negative: acid)
+Kuvvetli asit	Strong acid
+Zayıf asit	Weak acid
+Zayıf asidin molü	Moles of weak acid
+Konjuge bazın molü	Moles of conjugate base
+Tampon çözelti	Buffer solution
+Titrasyon eğrisi	Titration curve
+İndikatör	Indicator
+Evrensel indikatör	Universal indicator
+Turnusol	Litmus
+Metil oranj	Methyl orange
+Fenolftalein	Phenolphthalein
+pH ölçeği ve indikatörler	pH scale and indicators
+Ayrılma oranı	Degree of separation
+Karışımları ayırma	Separating mixtures
+Süzme	Filtration
+Mıknatısla ayırma	Magnetic separation
+Buharlaştırma	Evaporation
+Kromatografi	Chromatography
+süzgeç kâğıdı	filter paper
+demir	iron
+kükürt	sulfur
+yağ	oil
+tuz	salt
+Başlangıç H₂	Initial H₂
+Başlangıç N₂	Initial N₂
+Başlangıç derişimi	Initial concentration
+Boyle (sabit sıcaklık)	Boyle (constant temperature)
+Charles (sabit basınç)	Charles (constant pressure)
+Gay-Lussac (sabit hacim)	Gay-Lussac (constant volume)
+Gaz yasaları (Boyle, Charles, Gay-Lussac)	Gas laws (Boyle, Charles, Gay-Lussac)
+Yasa	Law
+İlk sıcaklık	Initial temperature
+Son sıcaklık	Final temperature
+Gaz hacmi (0 °C, 1 atm)	Gas volume (0 °C, 1 atm)
+Büret	Burette
+Erlenmayer	Conical flask
+Kabın hacmi	Capacity of the vessel
+Laboratuvar kabı ve hacim okuma	Lab vessel and volume reading
+Sıvının hacmi	Volume of the liquid
+Sıvının rengi	Colour of the liquid
+Renksiz	Colourless
+Isıtma	Heating
+Isıtılıyor	Heating on
+Isıt	Heat
+Soğut	Cool
+Hacmi büyüt	Increase the volume
+Hacmi küçült	Decrease the volume
+N₂ ekle	Add N₂
+NH₃ ekle	Add NH₃
+Katalizör ekle	Add a catalyst
+Katalizör	Catalyst
+Katalizörlü	With catalyst
+Katalizörün düşürdüğü enerji	Energy lowered by the catalyst
+Yapılan etki	Change made
+Denge girenlere kayar ←	Equilibrium shifts to the reactants ←
+Denge ürünlere kayar →	Equilibrium shifts to the products →
+Denge kaymaz	Equilibrium does not shift
+Denge sabiti	Equilibrium constant
+Denge ve Le Chatelier ilkesi	Equilibrium and Le Chatelier's principle
+Derişim	Concentration
+Derişim ve seyreltme	Concentration and dilution
+Seyreltilmiş derişim	Diluted concentration
+Eklenen su	Water added
+Çözeltinin hacmi	Volume of the solution
+Çözünenin kütlesi	Mass of the solute
+Derişim–zaman	Concentration–time
+Hız–derişim	Rate–concentration
+Hız sabiti–sıcaklık	Rate constant–temperature
+Hız sabiti	Rate constant
+Tepkime derecesi	Order of reaction
+Tepkime enerji diyagramı	Reaction energy diagram
+Tepkime entalpisi	Enthalpy of reaction
+Tepkime hızı	Reaction rate
+Tepkime olmaz: metal daha aktif değil	No reaction: the metal is not more active
+Tepkime olur: metal daha aktif	Reaction occurs: the metal is more active
+Tepkime türleri	Types of reactions
+Tepkime türü	Type of reaction
+Difüzyon	Diffusion
+Kısmi basınç	Partial pressure
+Kısmi basınç ve difüzyon	Partial pressure and diffusion
+Toplam basınç	Total pressure
+Konu	Topic
+Doymamış çözelti	Unsaturated solution
+Doymuş çözelti	Saturated solution
+Çözünürlük ve sıcaklık	Solubility and temperature
+Potasyum nitrat (KNO₃)	Potassium nitrate (KNO₃)
+Potasyum klorür (KCl)	Potassium chloride (KCl)
+Yemek tuzu (NaCl)	Table salt (NaCl)
+Karbondioksit gazı (CO₂)	Carbon dioxide gas (CO₂)
+Düşük sıcaklık	Lower temperature
+Yüksek sıcaklık	Higher temperature
+Maxwell–Boltzmann dağılımı	Maxwell–Boltzmann distribution
+Ekzotermik	Exothermic
+Endotermik	Endothermic
+girenler	reactants
+ürünler	products
+Elektrolit	Electrolyte
+Elektroliz	Electrolysis
+Erimiş NaCl	Molten NaCl
+CuSO₄ çözeltisi	CuSO₄ solution
+Galvanik pil	Galvanic cell
+anot	anode
+katot	cathode
+anot (+)	anode (+)
+katot (−)	cathode (−)
+tuz köprüsü	salt bridge
+Metal	Metal
+Çözeltideki iyon	Ion in the solution
+aktiflik artar	activity increases
+Demirin paslanması	Rusting of iron
+Paslanma olur	Rusting occurs
+Paslanma olmaz: su ve oksijen birlikte gerekir	No rusting: both water and oxygen are needed
+Çinko demirden önce yükseltgenir	Zinc is oxidised before iron
+Koruma	Protection
+Susuz ortam	No water
+Oksijensiz ortam	No oxygen
+Çinko kaplı	Zinc coated
+Enerji yetersiz: tanecikler geri döner	Not enough energy: the particles bounce back
+Etkin çarpışma: ürün oluşur	Effective collision: a product forms
+Yönelme uygun değil: tanecikler geri döner	Wrong orientation: the particles bounce back
+Yönelme	Orientation
+Yanlış yönelme	Wrong orientation
+Çarpışma enerjisi	Collision energy
+Çarpışma teorisi	Collision theory
+Erime noktası	Melting point
+Kaynama noktası	Boiling point
+Katı	Solid
+kritik nokta	critical point
+üçlü nokta	triple point
+Maddenin hâlleri (tanecik modeli)	States of matter (particle model)
+Suyun faz diyagramı	Phase diagram of water
+Mol hesabı	Mole calculation
+Mol kütlesi	Molar mass
+Sınırlayıcı bileşen ve verim	Limiting reactant and yield
+Sınırlayıcı: A	Limiting: A
+Sınırlayıcı: B	Limiting: B
+Fonksiyonel gruplar	Functional groups
+Vurgulanan satır (0 hiçbiri)	Highlighted row (0 none)
+alken	alkene
+alkin	alkyne
+alkol	alcohol
+eter	ether
+aldehit	aldehyde
+keton	ketone
+karboksilli asit	carboxylic acid
+ester	ester
+amin	amine
+amit	amide
+Polimerleşme	Polymerisation
+Monomer	Monomer
+Çizilen birim sayısı	Units drawn
+Eten (polietilen)	Ethene (polyethylene)
+Vinil klorür (PVC)	Vinyl chloride (PVC)
+Propen (polipropilen)	Propene (polypropylene)
+Tetrafloroeten (teflon)	Tetrafluoroethene (Teflon)
+Kimya: konular	Chemistry: topics
+Kaynama noktası erime noktasından büyük olmalı.	The boiling point must be higher than the melting point.
+Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çizimde o değer kullanıldı.	In an endothermic reaction the activation energy is at least the enthalpy of reaction; that value was used in the drawing.
+Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	The amount added exceeds the buffer capacity: the pH is no longer held.
+İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	Both half-cells are the same: no voltage. Choose a different metal or concentration.
+Sıvının hacmi kabın hacminden büyük: taşar.	The liquid is more than the vessel can hold: it overflows.

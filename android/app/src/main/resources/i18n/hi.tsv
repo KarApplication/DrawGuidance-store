@@ -4109,3 +4109,725 @@ Sıvının yoğunluğu	द्रव का घनत्व
 Açık hava basıncı	वायुमंडलीय दाब
 Basınç farkı	दाब का अंतर
 Gazın basıncı	गैस का दाब
+1. cismin hızı	पिंड 1 का वेग
+2. cismin hızı	पिंड 2 का वेग
+1. cismin kütlesi	पिंड 1 का द्रव्यमान
+2. cismin kütlesi	पिंड 2 का द्रव्यमान
+1. cismin son hızı	पिंड 1 का अंतिम वेग
+2. cismin son hızı	पिंड 2 का अंतिम वेग
+1. dalganın dalga boyu	तरंग 1 का तरंगदैर्ध्य
+2. dalganın dalga boyu	तरंग 2 का तरंगदैर्ध्य
+1. dalganın genliği	तरंग 1 का आयाम
+2. dalganın genliği	तरंग 2 का आयाम
+1. direnç	प्रतिरोध 1
+2. direnç	प्रतिरोध 2
+3. direnç	प्रतिरोध 3
+4. direnç	प्रतिरोध 4
+1. koldaki akım	शाखा 1 की धारा
+2. koldaki akım	शाखा 2 की धारा
+1. kondansatörün sığası	संधारित्र 1 की धारिता
+2. kondansatörün sığası	संधारित्र 2 की धारिता
+1. kuvvet	बल 1
+2. kuvvet	बल 2
+3. kuvvet	बल 3
+1. kuvvetin açısı	बल 1 का कोण
+2. kuvvetin açısı	बल 2 का कोण
+3. kuvvetin açısı	बल 3 का कोण
+1. kütle	द्रव्यमान 1
+2. kütle	द्रव्यमान 2
+1. maddenin kütlesi	पदार्थ 1 का द्रव्यमान
+2. maddenin kütlesi	पदार्थ 2 का द्रव्यमान
+1. maddenin sıcaklığı	पदार्थ 1 का तापमान
+2. maddenin sıcaklığı	पदार्थ 2 का तापमान
+1. maddenin öz ısısı	पदार्थ 1 की विशिष्ट ऊष्मा
+2. maddenin öz ısısı	पदार्थ 2 की विशिष्ट ऊष्मा
+1. pilin gerilimi	बैटरी 1 का वोल्टेज
+2. pilin gerilimi	बैटरी 2 का वोल्टेज
+1. rengi kapat	रंग 1 बंद करें
+2. rengi kapat	रंग 2 बंद करें
+3. rengi kapat	रंग 3 बंद करें
+1. renk	रंग 1
+2. renk	रंग 2
+3. renk	रंग 3
+1. yayın sabiti	स्प्रिंग 1 का स्थिरांक
+2. yayın sabiti	स्प्रिंग 2 का स्थिरांक
+1. yük	आवेश 1
+2. yük	आवेश 2
+1. çarkın diş sayısı	गियर 1 के दाँत
+2. çarkın diş sayısı	गियर 2 के दाँत
+1. çarkın dönme hızı	गियर 1 की घूर्णन गति
+2. çarkın dönme hızı	गियर 2 की घूर्णन गति
+1. çarkın torku	गियर 1 का बल आघूर्ण
+2. çarkın torku	गियर 2 का बल आघूर्ण
+A girişi	इनपुट A
+B girişi	इनपुट B
+A = 1	A = 1
+B = 1	B = 1
+Aktif bölge (yükselteç)	सक्रिय क्षेत्र (प्रवर्धक)
+Akı değişimi	फ्लक्स में परिवर्तन
+Akım geçen tel	धारावाही तार
+Akım kazancı	धारा लाभ
+Akım makarası	परिनालिका
+Akımın gerilimden geri kalması	वोल्टेज से धारा का पिछड़ना
+Akımın manyetik alanı	धारा का चुंबकीय क्षेत्र
+Akıntının hızı	धारा की चाल
+Akıntıya karşı yönelme açısı	धारा के विरुद्ध दिशा कोण
+Akışkanın yoğunluğu	तरल का घनत्व
+Alfa, beta ve gama ışınlarının girginliği	अल्फा, बीटा और गामा किरणों की भेदन क्षमता
+Alt sıvının yoğunluğu	निचले द्रव का घनत्व
+Alt sıvının yükselmesi	निचले द्रव की चढ़ाई
+Alternatif akım ve fazör	प्रत्यावर्ती धारा और फेज़र
+Alçaltıcı	अपचायी
+Alüminyum	ऐलुमिनियम
+Alüminyumu kaldır	ऐलुमिनियम हटाएँ
+Alınan ısı	ली गई ऊष्मा
+Alınıp verilen ısı	विनिमित ऊष्मा
+Ampermetre	अमीटर
+Ampermetre ve voltmetre okuma	अमीटर और वोल्टमीटर पढ़ना
+Artı yüklü çubuk	धनावेशित छड़
+Asansörde görünür ağırlık	लिफ्ट में आभासी भार
+Asansörün ivmesi (yukarı artı)	लिफ्ट का त्वरण (ऊपर धनात्मक)
+Asılı kütle	लटका द्रव्यमान
+Atom numarası (tek elektronlu)	परमाणु क्रमांक (एक इलेक्ट्रॉन)
+Atwood makinesi	एटवुड मशीन
+Atış yüksekliği	प्रक्षेपण ऊँचाई
+Aygıt	उपकरण
+Açısal momentumun korunması	कोणीय संवेग संरक्षण
+Ağırlıkların toplamı	बाटों का योग
+Basit harmonik hareketin enerjisi	सरल आवर्त गति की ऊर्जा
+Basınç–hacim diyagramı	दाब–आयतन आरेख
+Batan hacim	डूबा आयतन
+Batar	डूबता है
+Yüzer	तैरता है
+Bağlama	संयोजन
+Bağlanma enerjisi	कार्य फलन
+Bağlantı	युग्मन
+Başlangıç miktarı	आरंभिक मात्रा
+Başlangıç seviyesi	आरंभिक स्तर
+Bitiş seviyesi	अंतिम स्तर
+Başlangıç sıcaklığı	आरंभिक तापमान
+Başlangıç yüksekliği	आरंभिक ऊँचाई
+Baştaki akım	आरंभिक धारा
+Baştaki açısal hız	आरंभिक कोणीय वेग
+Baştaki kuvvet	आरंभ में बल
+Sondaki kuvvet	अंत में बल
+Bernoulli ilkesi (daralan boru)	बर्नूली सिद्धांत (सँकरी नली)
+Besleme gerilimi	आपूर्ति वोल्टेज
+Beyz akımı	बेस धारा
+Bileşik kaplar	संचारी बर्तन
+Bileşke kuvvet	परिणामी बल
+Binicinin bölmesi (0–10)	राइडर की स्थिति (0–10)
+Binicinin kütlesi	राइडर का द्रव्यमान
+Bir pilin elektromotor kuvveti	एक सेल का विद्युत वाहक बल
+Bir pilin iç direnci	एक सेल का आंतरिक प्रतिरोध
+Bir ucu kapalı boru	एक सिरे पर बंद नली
+Birincil akım	प्राथमिक धारा
+Birincil gerilim	प्राथमिक वोल्टेज
+Birincil sarım sayısı	प्राथमिक फेरे
+İkincil akım	द्वितीयक धारा
+İkincil gerilim	द्वितीयक वोल्टेज
+İkincil sarım sayısı	द्वितीयक फेरे
+Bobinin alanı	कुंडली का क्षेत्रफल
+Borunun eğimi	नली का झुकाव
+Boya (çıkarmalı)	रंगद्रव्य (व्यवकलनात्मक)
+Işık (toplamsal)	प्रकाश (योगात्मक)
+Boyca	लंबाई में
+Yüzeyce	क्षेत्रफल में
+Hacimce	आयतन में
+Boyca genleşme katsayısı	रैखिक प्रसार गुणांक
+Boşalma	विसर्जन
+Dolma	आवेशन
+Buzdolabının gücü	फ्रिज की शक्ति
+Isıtıcının gücü	हीटर की शक्ति
+Lambaların gücü	बत्तियों की शक्ति
+Buzun kütlesi	बर्फ का द्रव्यमान
+Büyük pistondaki kuvvet	बड़े पिस्टन पर बल
+Büyük pistonun alanı	बड़े पिस्टन का क्षेत्रफल
+Büyük pistonun yükselmesi	बड़े पिस्टन का उठना
+Küçük pistona uygulanan kuvvet	छोटे पिस्टन पर बल
+Küçük pistonun alanı	छोटे पिस्टन का क्षेत्रफल
+Küçük pistonun inmesi	छोटे पिस्टन का नीचे जाना
+Carnot çevrimi	कार्नो चक्र
+Cisim–ekran uzaklığı	वस्तु–पर्दा दूरी
+Kaynak–cisim uzaklığı	स्रोत–वस्तु दूरी
+Cismin boyu	वस्तु की ऊँचाई
+Görüntünün boyu	प्रतिबिंब की ऊँचाई
+Cismin hacmi	पिंड का आयतन
+Cismin kütlesi	पिंड का द्रव्यमान
+Cismin yarıçapı	वस्तु की त्रिज्या
+Cismin yoğunluğu	पिंड का घनत्व
+Coulomb kuvveti ve elektrik alan çizgileri	कूलॉम बल और विद्युत क्षेत्र रेखाएँ
+D: düğüm	D: निस्पंद
+K: karın	K: प्रस्पंद
+DEĞİL	NOT
+VE	AND
+VEYA	OR
+VE DEĞİL	NAND
+VEYA DEĞİL	NOR
+ÖZEL VEYA	XOR
+Dalga leğeninde yansıma ve kırılma	तरंग टंकी में परावर्तन और अपवर्तन
+Dar kesit	सँकरा अनुप्रस्थ
+Dar kesitteki hız	सँकरे भाग में चाल
+Geniş kesit	चौड़ा अनुप्रस्थ
+Geniş kesitteki hız	चौड़े भाग में चाल
+Deliğin yüzeyden derinliği	सतह से छेद की गहराई
+Denge sıcaklığı	साम्य तापमान
+Dengede	संतुलित
+Depolanan enerji	संचित ऊर्जा
+Derin bölgedeki hız	गहरे जल में चाल
+Sığ bölgedeki hız	उथले जल में चाल
+Destek ortada	आलंब बीच में
+Yük ortada	भार बीच में
+Kuvvet ortada	आयास बीच में
+Değer	मान
+Değeri gizle	मान छिपाएँ
+Okuma alıştırması	पठन अभ्यास
+Dielektrik katsayısı	परावैद्युतांक
+Dik	खड़ा
+Yatık	लेटा
+Dinamometre	कमानीदार तुला
+Direnç devresi kurucu	प्रतिरोध परिपथ निर्माता
+Dirençler (+ seri, // paralel)	प्रतिरोध (+ श्रेणी, // समांतर)
+Dirençlerin akım–gerilim grafiği	प्रतिरोधों का धारा–वोल्टेज ग्राफ
+Diyot gerilim düşümü	डायोड वोल्टेज पात
+Diyotla doğrultma	डायोड से दिष्टकरण
+Dişli çarklar ve kasnak	गियर और घिरनी
+Düz kayış	सीधा पट्टा
+Çapraz kayış	क्रॉस पट्टा
+Dokunma ile	स्पर्श द्वारा
+Etki ile	प्रेरण द्वारा
+Topraklama	भू-संपर्कन
+Dolanma süresi	परिक्रमण काल
+Doppler olayı	डॉप्लर प्रभाव
+Doyum (anahtar kapalı)	संतृप्ति (स्विच चालू)
+Kesim (anahtar açık)	अंतक (स्विच बंद)
+Doğrultma	दिष्टकरण
+Duran dalga ve harmonikler	अप्रगामी तरंगें और संनादी
+Durum	अवस्था
+Duruş	स्थिति
+Dönme frekansı	घूर्णन आवृत्ति
+Düz kap	सीधा पात्र
+Yukarı genişleyen kap	ऊपर चौड़ा पात्र
+Yukarı daralan kap	ऊपर सँकरा पात्र
+Düz tel	सीधा तार
+Düşme süresi	गिरने का समय
+Dış direnç	बाह्य प्रतिरोध
+Dış elektrik alan	बाह्य विद्युत क्षेत्र
+Dış merkezlik	उत्केंद्रता
+Ekran uzaklığı	पर्दे की दूरी
+Eksi yüklü çubuk	ऋणावेशित छड़
+Eldeki kütle (her biri)	प्रत्येक हाथ में द्रव्यमान
+Elektrik alan	विद्युत क्षेत्र
+Elektrik motoru ve jeneratör	विद्युत मोटर और जनित्र
+Elektriklenme	आवेशन विधि
+Elektromanyetik indüksiyon	विद्युत चुंबकीय प्रेरण
+Elektronun kinetik enerjisi	इलेक्ट्रॉन की गतिज ऊर्जा
+Elektroskop ve topraklama	विद्युतदर्शी और भू-संपर्कन
+Empedans	प्रतिबाधा
+En büyük hız	अधिकतम चाल
+En büyük statik sürtünme	अधिकतम स्थैतिक घर्षण
+En uzak uzaklık	अधिकतम दूरी
+En yakın uzaklık	निकटतम दूरी
+Enerji korunumu rampası	ऊर्जा संरक्षण ढाल
+Erime ısısı	गलन ऊष्मा
+Kaynama ısısı	वाष्पन ऊष्मा
+Esneklik katsayısı (1 esnek, 0 tam esnek olmayan)	प्रत्यास्थता गुणांक (1 प्रत्यास्थ, 0 पूर्ण अप्रत्यास्थ)
+Etkin akım	प्रभावी धारा
+Etkin gerilim	प्रभावी वोल्टेज
+Ev tesisatı ve enerji tüketimi	घरेलू वायरिंग और ऊर्जा खपत
+Eğik düzlem ve makara	आनत तल और घिरनी
+Eğik düzlemdeki kütle	आनत तल पर द्रव्यमान
+Eş potansiyel çizgiler	समविभव रेखाएँ
+Eşdeğer direnç	तुल्य प्रतिरोध
+Eşdeğer sığa	तुल्य धारिता
+Eşdeğer yay sabiti	तुल्य स्प्रिंग स्थिरांक
+Eşik frekansı	देहली आवृत्ति
+Eşit kollu terazi	समभुज तुला
+Faraday kafesi	फैराडे पिंजरा
+Kafes	पिंजरा
+Kafesi kaldır	पिंजरा हटाएँ
+Faz farkı	कलांतर
+Fiber optik	प्रकाशिक तंतु
+Filtre (0 filtresiz)	फ़िल्टर (0 = बिना)
+Fotoelektrik olay	प्रकाश विद्युत प्रभाव
+Foton enerjisi	फोटॉन ऊर्जा
+Fışkırma hızı	बहिर्स्राव वेग
+Gelen ışığın şiddeti	आपतित प्रकाश की तीव्रता
+Geçen ışığın şiddeti	पारगत प्रकाश की तीव्रता
+Gemideki süre	यान में समय
+Geminin durgun boyu	यान की विराम लंबाई
+Genleşme türü	प्रसार का प्रकार
+Genlik (ses şiddeti)	आयाम (प्रबलता)
+Gerilim	वोल्टेज
+Gerilim bölücü	वोल्टेज विभाजक
+Gerilim bölücü ve Wheatstone köprüsü	वोल्टेज विभाजक और व्हीटस्टोन सेतु
+Wheatstone köprüsü	व्हीटस्टोन सेतु
+Gerçek, ters, küçük	वास्तविक, उल्टा, छोटा
+Sanal, düz, büyük	आभासी, सीधा, बड़ा
+Sanal, düz, küçük	आभासी, सीधा, छोटा
+Gezegenin kütlesi	ग्रह का द्रव्यमान
+Gezegenin yarıçapı	ग्रह की त्रिज्या
+Geçen süre	बीता समय
+Geçiş süresi	पार करने का समय
+Giriş açısı	प्रवेश कोण
+Gölge ve yarı gölge	प्रच्छाया और उपच्छाया
+Görünür ışık	दृश्य प्रकाश
+Morötesi	पराबैंगनी
+Kızılötesi	अवरक्त
+Gövdenin eylemsizlik momenti	धड़ का जड़त्व आघूर्ण
+Göz kusurları ve düzeltici mercek	दृष्टि दोष और सुधारक लेंस
+Gözlüklü	चश्मे के साथ
+Kusursuz göz	सामान्य आँख
+Miyop	निकट दृष्टि
+Hipermetrop	दूर दृष्टि
+Kusurun derecesi	दोष की मात्रा
+retina	दृष्टिपटल
+objektif	अभिदृश्यक
+Günlük kullanma süresi	दैनिक उपयोग के घंटे
+Hacim	आयतन
+Halkanın yarıçapı	वलय की त्रिज्या
+Harcanan enerji	खर्च ऊर्जा
+Hareket grafikleri	गति के ग्राफ
+Hareketli yük	गतिमान आवेश
+Hava direnci katsayısı	वायु प्रतिरोध गुणांक
+Hidrojenin enerji seviyeleri	हाइड्रोजन के ऊर्जा स्तर
+Hidrolik kaldıraç (Pascal ilkesi)	हाइड्रोलिक लिफ्ट (पास्कल सिद्धांत)
+Hızın ışık hızına oranı	प्रकाश चाल से अनुपात
+Isı alışverişi ve denge sıcaklığı	ऊष्मा विनिमय और साम्य तापमान
+Isı alışverişsiz	रुद्धोष्म
+Sabit basınç	स्थिर दाब
+Sabit hacim	स्थिर आयतन
+Sabit sıcaklık	स्थिर तापमान
+Isı iletkenliği	ऊष्मा चालकता
+Isı ve hâl değişimi grafiği	तापन और अवस्था परिवर्तन ग्राफ
+Isıl genleşme	तापीय प्रसार
+Isının yayılması	ऊष्मा का संचरण
+İletim	चालन
+Konveksiyon	संवहन
+Işıma	विकिरण
+Yayılma yolu	संचरण विधि
+Işığın frekansı	प्रकाश की आवृत्ति
+Jeneratör	जनित्र
+Kabın şekli	पात्र का आकार
+Kalan miktar	शेष मात्रा
+Kaldıraç türleri	उत्तोलक के प्रकार
+Kaldıraç türü	उत्तोलक का प्रकार
+Kaldırma kuvveti	उत्प्लावन बल
+Yüzme, batma ve kaldırma kuvveti	तैरना, डूबना और उत्प्लावन
+Kaptan fışkıran su	टंकी से निकलती जलधारा
+Katı basıncı	ठोस का दाब
+Sıvı basıncı	द्रव का दाब
+Kaybolan kinetik enerji	खोई गतिज ऊर्जा
+Kaynağın frekansı	स्रोत की आवृत्ति
+Kaynağın hızı	स्रोत की चाल
+Kaynağın yarıçapı	स्रोत की त्रिज्या
+Kayığın suya göre hızı	जल के सापेक्ष नाव की चाल
+Kıyıya göre hız	तट के सापेक्ष चाल
+Nehir ve kayık	नदी और नाव
+Nehrin genişliği	नदी की चौड़ाई
+Sürüklenme	बहाव
+Kaçıncı harmonik	संनादी संख्या
+İki ucu bağlı tel	दोनों सिरों पर बँधी डोरी
+İki ucu açık boru	दोनों सिरों पर खुली नली
+Kaçış hızı	पलायन वेग
+Uydu yörüngesi ve kaçış hızı	उपग्रह कक्षा और पलायन वेग
+Yörünge hızı	कक्षीय चाल
+Kepler yasaları	केप्लर के नियम
+Yarı büyük eksen	अर्ध दीर्घ अक्ष
+Yıldızın kütlesi	तारे का द्रव्यमान
+Kütle çekim yasası	गुरुत्वाकर्षण का नियम
+Merkezler arası uzaklık	केंद्रों के बीच दूरी
+Kesit alanı	अनुप्रस्थ क्षेत्रफल
+Kinetik sürtünme katsayısı	गतिज घर्षण गुणांक
+Statik sürtünme katsayısı	स्थैतिक घर्षण गुणांक
+Kirchhoff kuralları (iki halkalı devre)	किरचॉफ के नियम (दो पाश परिपथ)
+Orta koldaki akım	मध्य शाखा की धारा
+Orta koldaki direnç	मध्य शाखा का प्रतिरोध
+Kollar açıkken uzaklık	हाथ फैलाने पर दूरी
+Kollar kapalıyken uzaklık	हाथ समेटने पर दूरी
+Kollektör direnci	कलेक्टर प्रतिरोध
+Kolun uzunluğu	हत्थे की लंबाई
+Kondansatörlerin bağlanması	संधारित्रों का संयोजन
+Konumun genliğe oranı	आयाम से स्थिति का अनुपात
+Kumpas (verniye) okuma	वर्नियर कैलीपर पढ़ना
+Mikrometre okuma	माइक्रोमीटर पढ़ना
+Kurşun	सीसा
+kurşun	सीसा
+Kurşunu kaldır	सीसा हटाएँ
+Kâğıt	कागज़
+kâğıt	कागज़
+Kâğıdı kaldır	कागज़ हटाएँ
+Kuvvet kazancı	यांत्रिक लाभ
+Kuvvet–yol grafiği ve iş	बल–दूरी ग्राफ और कार्य
+Kütle merkezinin desteğe uzaklığı	आलंब से द्रव्यमान केंद्र की दूरी
+Çekirdeğin kırılma indisi	क्रोड का अपवर्तनांक
+Kılıfın kırılma indisi	आवरण का अपवर्तनांक
+Kırılma	अपवर्तन
+Yansıma	परावर्तन
+Olay	परिघटना
+Kırınım ve çift yarıkta girişim	विवर्तन और द्वि-झिरी व्यतिकरण
+Levha alanı	पट्टिका का क्षेत्रफल
+Levhalar arası uzaklık	पट्टिकाओं के बीच दूरी
+Paralel levhalar ve elektrik alan	समांतर पट्टिकाएँ और विद्युत क्षेत्र
+Makaranın uzunluğu	परिनालिका की लंबाई
+Mantık kapıları	तर्क द्वार
+Manyetik alan	चुंबकीय क्षेत्र
+Manyetik kuvvet	चुंबकीय बल
+Neye etki ediyor	किस पर लगता है
+Mercekler arası uzaklık	लेंसों के बीच दूरी
+Mikroskobun ışın yolu	सूक्ष्मदर्शी में किरण पथ
+Teleskop (iki mercekli sistem)	दूरदर्शी (दो लेंस तंत्र)
+Mol sayısı	मोलों की संख्या
+Mıknatısın yeri	चुंबक की स्थिति
+Objektifin odak uzaklığı	अभिदृश्यक की फोकस दूरी
+Okülerin odak uzaklığı	नेत्रिका की फोकस दूरी
+Tüp uzunluğu	नली की लंबाई
+Orta ses	मध्यम स्वर
+Ses altı (duyulmaz)	अवश्रव्य (सुनाई नहीं देता)
+Ses üstü (duyulmaz)	पराश्रव्य (सुनाई नहीं देता)
+Ses dalgası	ध्वनि तरंग
+Sesin hızı	ध्वनि की चाल
+Ortalama güç	औसत शक्ति
+Palanga	घिरनी समूह
+Makara sayısı	घिरनियों की संख्या
+Çekme kuvveti	खिंचाव बल
+Paralel	समांतर
+Seri	श्रेणी
+Seri ve paralel yaylar	श्रेणी और समांतर स्प्रिंग
+Pil sayısı	सेलों की संख्या
+İç dirençli piller	आंतरिक प्रतिरोध वाले सेल
+Uç gerilimi	टर्मिनल वोल्टेज
+Polarizasyon	ध्रुवण
+Süzgeçler arasındaki açı	फ़िल्टरों के बीच कोण
+RC devresi: dolma ve boşalma	RC परिपथ: आवेशन और विसर्जन
+RLC devresi ve rezonans	RLC परिपथ और अनुनाद
+Rezonans frekansı	अनुनाद आवृत्ति
+Özindükleme katsayısı	स्वप्रेरकत्व
+Renk karışımı	रंग मिश्रण
+Sarım sayısı	फेरों की संख्या
+Sağ kefe ağır	दायाँ पलड़ा भारी
+Sol kefe ağır	बायाँ पलड़ा भारी
+Sağdaki kütle	दाईं ओर द्रव्यमान
+Sağdaki tork	दाईं ओर बल आघूर्ण
+Sağdaki uzaklık	दाईं ओर दूरी
+Soldaki kütle	बाईं ओर द्रव्यमान
+Soldaki tork	बाईं ओर बल आघूर्ण
+Soldaki uzaklık	बाईं ओर दूरी
+Soldaki üst sıvının yüksekliği	बाईं ओर ऊपरी द्रव की ऊँचाई
+Üst sıvının yoğunluğu	ऊपरी द्रव का घनत्व
+Serbest düşme	मुक्त पतन
+Yere çarpma hızı	टकराने की चाल
+Yükseklik	ऊँचाई
+Sigorta	फ़्यूज़
+Silindirin yarıçapı	बेलन की त्रिज्या
+Çıkrık	पहिया और धुरी
+Yükün yükselmesi	भार का उठना
+Tur sayısı	चक्करों की संख्या
+Son basınç	अंतिम दाब
+Son hacim	अंतिम आयतन
+Son hız	अंतिम वेग
+Son konum	अंतिम स्थिति
+İlk basınç	आरंभिक दाब
+İlk boy, alan ya da hacim	आरंभिक लंबाई, क्षेत्रफल या आयतन
+İlk hacim	आरंभिक आयतन
+İlk konum	आरंभिक स्थिति
+Yer değiştirme	विस्थापन
+Önce	पहले
+Sonra	बाद में
+Çarpışma ve momentum	टक्कर और संवेग
+Toplam momentum	कुल संवेग
+Soğuk kaynağın sıcaklığı	शीत स्रोत का तापमान
+Sıcak kaynağın sıcaklığı	तप्त स्रोत का तापमान
+Su yüksekliği	जल की ऊँचाई
+Suyun düştüğü uzaklık	जल गिरने की दूरी
+Süre	समय
+Süreç	प्रक्रम
+Sıcaklık değişimi	तापमान परिवर्तन
+Sıcaklık farkı	तापांतर
+Sıvı sütununun yüksekliği	द्रव स्तंभ की ऊँचाई
+Sığa	धारिता
+Taban alanı	आधार का क्षेत्रफल
+Tabana etki eden kuvvet	आधार पर बल
+Tahterevalli ve tork	सी-सॉ और बल आघूर्ण
+Tam dalga (köprü)	पूर्ण तरंग (सेतु)
+Yarım dalga	अर्ध तरंग
+Taneciğin kütlesi	कण का द्रव्यमान
+Tartının gösterdiği kuvvet	तुला द्वारा दर्शाया बल
+Tek yarık	एकल झिरी
+Çift yarık	द्वि झिरी
+Yarık	झिरी
+Yarık genişliği	झिरी की चौड़ाई
+Yarıklar arası uzaklık	झिरियों के बीच दूरी
+Tele uzaklık	तार से दूरी
+Telin uzunluğu	तार की लंबाई
+Tepe akımı	शिखर धारा
+Tepe gerilimi	शिखर वोल्टेज
+Toplam akım	कुल धारा
+Toplam enerji	कुल ऊर्जा
+Toplam süre	कुल समय
+Toplam yük	कुल आवेश
+Torricelli deneyi	टॉरिसेली का प्रयोग
+Transformatör	ट्रांसफ़ॉर्मर
+Yükseltici	उच्चायी
+Transistör: anahtar ve yükselteç	ट्रांजिस्टर: स्विच और प्रवर्धक
+Verim	दक्षता
+Voltmetre	वोल्टमीटर
+Yarı ömür	अर्धायु
+Yarı ömür sayısı	अर्धायुओं की संख्या
+Yarı ömür ve radyoaktif bozunma	अर्धायु और रेडियोधर्मी क्षय
+Yol boyunca ısıya dönüşen enerji	मार्ग में ऊष्मा बनी ऊर्जा
+Yoldaki yer (0 başlangıç, 1 son)	पथ पर स्थिति (0 आरंभ, 1 अंत)
+İkinci tepenin yüksekliği	दूसरी चोटी की ऊँचाई
+Yükler arası uzaklık	आवेशों के बीच दूरी
+Yükseklikten atış	ऊँचाई से प्रक्षेपण
+Zaman genişlemesi ve boy kısalması	काल विस्तारण और लंबाई संकुचन
+Zaman sabiti	काल स्थिरांक
+katı	ठोस
+gaz	गैस
+erime	गलन
+kaynama	क्वथन
+Çubuğun uzaklığı	छड़ की दूरी
+Çubuğun yükü	छड़ का आवेश
+Çukur ayna	अवतल दर्पण
+Tümsek ayna	उत्तल दर्पण
+Çukur ve tümsek ayna	अवतल और उत्तल दर्पण
+Ölçeğin sonu	पैमाने का अंत
+Ölçülen uzunluk	मापी गई लंबाई
+İdeal gaz ve piston	आदर्श गैस और पिस्टन
+İki dalganın girişimi	दो तरंगों का व्यतिकरण
+İletkenin biçimi	चालक का आकार
+İndüksiyon elektromotor kuvveti	प्रेरित विद्युत वाहक बल
+İp gerilmesi	रस्सी का तनाव
+Bu hızlarla cisimler çarpışmaz: 1. cisim 2. cisme yetişemiyor.	इन वेगों पर पिंड नहीं टकराते: पिंड 1, पिंड 2 तक नहीं पहुँचता।
+Bu kaldıraç türünde kolların sırası böyle olamaz: yük ortadaysa kuvvet kolu, kuvvet ortadaysa yük kolu daha uzundur.	इस प्रकार में भुजाएँ ऐसी नहीं हो सकतीं: भार बीच में हो तो आयास भुजा, आयास बीच में हो तो भार भुजा लंबी होती है।
+Cisim ikinci tepeyi aşamaz: kalan enerji o yüksekliğe yetmiyor.	पिंड दूसरी चोटी पार नहीं कर सकता: बची ऊर्जा उस ऊँचाई के लिए पर्याप्त नहीं।
+Üstteki sıvı daha yoğun: gerçekte dibe çöker, sıvılar yer değiştirir.	ऊपरी द्रव अधिक घना है: वास्तव में वह नीचे बैठ जाता है और द्रव स्थान बदल लेते हैं।
+Soğuk kaynak sıcak kaynaktan daha sıcak olamaz; bu değerlerle makine iş yapmaz.	शीत स्रोत तप्त स्रोत से गरम नहीं हो सकता; इन मानों पर इंजन कार्य नहीं करता।
+Devre okunamadı. Örnek yazım: 4 + (6 // 12). + seri, // paralel bağlar; en çok 9 direnç, hepsi sıfırdan büyük.	परिपथ पढ़ा नहीं जा सका। उदाहरण: 4 + (6 // 12). + श्रेणी, // समांतर; अधिकतम 9 प्रतिरोध, सभी शून्य से बड़े।
+Toplam akım sigortanın sınırını aşıyor: sigorta atar.	कुल धारा फ़्यूज़ की सीमा से अधिक है: फ़्यूज़ उड़ जाएगा।
+Kaynak sesten hızlı: dalgalar üst üste binip şok dalgası (koni) oluşturur.	स्रोत ध्वनि से तेज़ है: तरंगें मिलकर प्रघाती तरंग (शंकु) बनाती हैं।
+Cisim odakta: yansıyan ışınlar paraleldir, görüntü sonsuzda oluşur.	वस्तु फोकस पर है: परावर्तित किरणें समांतर हैं, प्रतिबिंब अनंत पर बनता है।
+Işın kılıfa kritik açıdan küçük açıyla geliyor: tam yansıma olmaz, ışık dışarı kaçar.	किरण आवरण पर क्रांतिक कोण से कम कोण पर गिरती है: पूर्ण परावर्तन नहीं, प्रकाश बाहर निकलता है।
+Foton enerjisi bağlanma enerjisinden küçük: elektron sökülmez.	फोटॉन ऊर्जा कार्य फलन से कम है: इलेक्ट्रॉन नहीं निकलता।
+Değer aletin ölçeğini aşıyor; daha büyük ölçekli alet kullanın.	मान यंत्र के पैमाने से बाहर है; बड़ी सीमा वाला यंत्र लें।
+Fizik: mekanik	भौतिकी: यांत्रिकी
+Fizik: enerji, akışkan ve ısı	भौतिकी: ऊर्जा, तरल और ऊष्मा
+Fizik: elektrik ve manyetizma	भौतिकी: विद्युत और चुंबकत्व
+Fizik: dalga, optik ve modern	भौतिकी: तरंग, प्रकाशिकी और आधुनिक
+atm	atm
+mol/L	mol/L
+pH	pH
+pOH	pOH
+1. elektrot	इलेक्ट्रोड 1
+2. elektrot	इलेक्ट्रोड 2
+1. gazın mol kütlesi	गैस 1 का मोलर द्रव्यमान
+2. gazın mol kütlesi	गैस 2 का मोलर द्रव्यमान
+1. gazın molü	गैस 1 के मोल
+2. gazın molü	गैस 2 के मोल
+1. çözeltinin derişimi	विलयन 1 की सांद्रता
+2. çözeltinin derişimi	विलयन 2 की सांद्रता
+100 g suya eklenen	100 g जल में मिलाया
+A'nın katsayısı	A का गुणांक
+B'nin katsayısı	B का गुणांक
+C'nin katsayısı	C का गुणांक
+A'nın molü	A के मोल
+B'nin molü	B के मोल
+Aktiflik sırası	सक्रियता श्रेणी
+Aktivasyon enerjisi	सक्रियण ऊर्जा
+Alt kabuk enerji diyagramı	उपकोश ऊर्जा आरेख
+Alüminyum (Al)	ऐलुमिनियम (Al)
+Bakır (Cu)	ताँबा (Cu)
+Demir (Fe)	लोहा (Fe)
+Gümüş (Ag)	चाँदी (Ag)
+Kurşun (Pb)	सीसा (Pb)
+Magnezyum (Mg)	मैग्नीशियम (Mg)
+Nikel (Ni)	निकल (Ni)
+Çinko (Zn)	जस्ता (Zn)
+Analiz (ayrışma)	अपघटन
+Sentez	संयोजन
+Yanma	दहन
+Nötrleşme	उदासीनीकरण
+Tekli yer değiştirme	एकल विस्थापन
+İkili yer değiştirme (çökelme)	द्विविस्थापन (अवक्षेपण)
+Apolar kovalent	अध्रुवीय सहसंयोजक
+Polar kovalent	ध्रुवीय सहसंयोजक
+İyonik	आयनिक
+Metalik	धात्विक
+Hidrojen bağı	हाइड्रोजन आबंध
+Dipol–dipol	द्विध्रुव–द्विध्रुव
+London kuvvetleri	लंडन बल
+Bağ	आबंध
+Oluşma aşaması	बनने का चरण
+Kimyasal bağlar ve etkileşimler	रासायनिक आबंध और अन्योन्य क्रियाएँ
+Asidik	अम्लीय
+Bazik	क्षारीय
+Asit	अम्ल
+asit	अम्ल
+baz	क्षार
+Asidin derişimi	अम्ल की सांद्रता
+Asidin hacmi	अम्ल का आयतन
+Asidin pKa değeri	अम्ल का pKa
+Bazın derişimi	क्षार की सांद्रता
+Eklenen baz	मिलाया गया क्षार
+Eklenen kuvvetli baz (eksi: asit)	मिलाया प्रबल क्षार (ऋण: अम्ल)
+Kuvvetli asit	प्रबल अम्ल
+Zayıf asit	दुर्बल अम्ल
+Zayıf asidin molü	दुर्बल अम्ल के मोल
+Konjuge bazın molü	संयुग्मी क्षार के मोल
+Tampon çözelti	बफ़र विलयन
+Titrasyon eğrisi	अनुमापन वक्र
+İndikatör	सूचक
+Evrensel indikatör	सार्वत्रिक सूचक
+Turnusol	लिटमस
+Metil oranj	मेथिल ऑरेंज
+Fenolftalein	फिनॉल्फ्थेलिन
+pH ölçeği ve indikatörler	pH पैमाना और सूचक
+Ayrılma oranı	पृथक्करण की मात्रा
+Karışımları ayırma	मिश्रणों का पृथक्करण
+Süzme	छानना
+Mıknatısla ayırma	चुंबकीय पृथक्करण
+Buharlaştırma	वाष्पीकरण
+Kromatografi	वर्णलेखन
+süzgeç kâğıdı	फ़िल्टर पत्र
+demir	लोहा
+kükürt	गंधक
+yağ	तेल
+tuz	लवण
+Başlangıç H₂	आरंभिक H₂
+Başlangıç N₂	आरंभिक N₂
+Başlangıç derişimi	आरंभिक सांद्रता
+Boyle (sabit sıcaklık)	बॉयल (स्थिर तापमान)
+Charles (sabit basınç)	चार्ल्स (स्थिर दाब)
+Gay-Lussac (sabit hacim)	गे-लुसाक (स्थिर आयतन)
+Gaz yasaları (Boyle, Charles, Gay-Lussac)	गैस नियम (बॉयल, चार्ल्स, गे-लुसाक)
+Yasa	नियम
+İlk sıcaklık	आरंभिक तापमान
+Son sıcaklık	अंतिम तापमान
+Gaz hacmi (0 °C, 1 atm)	गैस का आयतन (0 °C, 1 atm)
+Büret	ब्यूरेट
+Erlenmayer	शंक्वाकार फ्लास्क
+Kabın hacmi	पात्र की क्षमता
+Laboratuvar kabı ve hacim okuma	प्रयोगशाला पात्र और आयतन पठन
+Sıvının hacmi	द्रव का आयतन
+Sıvının rengi	द्रव का रंग
+Renksiz	रंगहीन
+Isıtma	तापन
+Isıtılıyor	गरम हो रहा है
+Isıt	गरम करें
+Soğut	ठंडा करें
+Hacmi büyüt	आयतन बढ़ाएँ
+Hacmi küçült	आयतन घटाएँ
+N₂ ekle	N₂ मिलाएँ
+NH₃ ekle	NH₃ मिलाएँ
+Katalizör ekle	उत्प्रेरक मिलाएँ
+Katalizör	उत्प्रेरक
+Katalizörlü	उत्प्रेरक सहित
+Katalizörün düşürdüğü enerji	उत्प्रेरक द्वारा घटाई ऊर्जा
+Yapılan etki	किया गया परिवर्तन
+Denge girenlere kayar ←	साम्य अभिकारकों की ओर ←
+Denge ürünlere kayar →	साम्य उत्पादों की ओर →
+Denge kaymaz	साम्य नहीं खिसकता
+Denge sabiti	साम्य स्थिरांक
+Denge ve Le Chatelier ilkesi	साम्य और ले शातेलिए सिद्धांत
+Derişim	सांद्रता
+Derişim ve seyreltme	सांद्रता और तनुकरण
+Seyreltilmiş derişim	तनु सांद्रता
+Eklenen su	मिलाया जल
+Çözeltinin hacmi	विलयन का आयतन
+Çözünenin kütlesi	विलेय का द्रव्यमान
+Derişim–zaman	सांद्रता–समय
+Hız–derişim	दर–सांद्रता
+Hız sabiti–sıcaklık	दर स्थिरांक–तापमान
+Hız sabiti	दर स्थिरांक
+Tepkime derecesi	अभिक्रिया की कोटि
+Tepkime enerji diyagramı	अभिक्रिया ऊर्जा आरेख
+Tepkime entalpisi	अभिक्रिया एन्थैल्पी
+Tepkime hızı	अभिक्रिया दर
+Tepkime olmaz: metal daha aktif değil	अभिक्रिया नहीं: धातु अधिक सक्रिय नहीं
+Tepkime olur: metal daha aktif	अभिक्रिया होती है: धातु अधिक सक्रिय
+Tepkime türleri	अभिक्रियाओं के प्रकार
+Tepkime türü	अभिक्रिया का प्रकार
+Difüzyon	विसरण
+Kısmi basınç	आंशिक दाब
+Kısmi basınç ve difüzyon	आंशिक दाब और विसरण
+Toplam basınç	कुल दाब
+Konu	विषय
+Doymamış çözelti	असंतृप्त विलयन
+Doymuş çözelti	संतृप्त विलयन
+Çözünürlük ve sıcaklık	विलेयता और तापमान
+Potasyum nitrat (KNO₃)	पोटैशियम नाइट्रेट (KNO₃)
+Potasyum klorür (KCl)	पोटैशियम क्लोराइड (KCl)
+Yemek tuzu (NaCl)	नमक (NaCl)
+Karbondioksit gazı (CO₂)	कार्बन डाइऑक्साइड गैस (CO₂)
+Düşük sıcaklık	निम्न तापमान
+Yüksek sıcaklık	उच्च तापमान
+Maxwell–Boltzmann dağılımı	मैक्सवेल–बोल्ट्ज़मान बंटन
+Ekzotermik	ऊष्माक्षेपी
+Endotermik	ऊष्माशोषी
+girenler	अभिकारक
+ürünler	उत्पाद
+Elektrolit	विद्युत अपघट्य
+Elektroliz	विद्युत अपघटन
+Erimiş NaCl	गलित NaCl
+CuSO₄ çözeltisi	CuSO₄ विलयन
+Galvanik pil	गैल्वानी सेल
+anot	ऐनोड
+katot	कैथोड
+anot (+)	ऐनोड (+)
+katot (−)	कैथोड (−)
+tuz köprüsü	लवण सेतु
+Metal	धातु
+Çözeltideki iyon	विलयन में आयन
+aktiflik artar	सक्रियता बढ़ती है
+Demirin paslanması	लोहे में जंग लगना
+Paslanma olur	जंग लगता है
+Paslanma olmaz: su ve oksijen birlikte gerekir	जंग नहीं: जल और ऑक्सीजन दोनों चाहिए
+Çinko demirden önce yükseltgenir	जस्ता लोहे से पहले ऑक्सीकृत होता है
+Koruma	सुरक्षा
+Susuz ortam	जल रहित
+Oksijensiz ortam	ऑक्सीजन रहित
+Çinko kaplı	जस्ता लेपित
+Enerji yetersiz: tanecikler geri döner	ऊर्जा अपर्याप्त: कण लौट जाते हैं
+Etkin çarpışma: ürün oluşur	प्रभावी टक्कर: उत्पाद बनता है
+Yönelme uygun değil: tanecikler geri döner	अभिविन्यास अनुपयुक्त: कण लौट जाते हैं
+Yönelme	अभिविन्यास
+Yanlış yönelme	गलत अभिविन्यास
+Çarpışma enerjisi	टक्कर ऊर्जा
+Çarpışma teorisi	टक्कर सिद्धांत
+Erime noktası	गलनांक
+Kaynama noktası	क्वथनांक
+Katı	ठोस
+kritik nokta	क्रांतिक बिंदु
+üçlü nokta	त्रिक बिंदु
+Maddenin hâlleri (tanecik modeli)	पदार्थ की अवस्थाएँ (कण मॉडल)
+Suyun faz diyagramı	जल का प्रावस्था आरेख
+Mol hesabı	मोल गणना
+Mol kütlesi	मोलर द्रव्यमान
+Sınırlayıcı bileşen ve verim	सीमांत अभिकर्मक और लब्धि
+Sınırlayıcı: A	सीमांत: A
+Sınırlayıcı: B	सीमांत: B
+Fonksiyonel gruplar	प्रकार्यात्मक समूह
+Vurgulanan satır (0 hiçbiri)	हाइलाइट पंक्ति (0 कोई नहीं)
+alken	ऐल्कीन
+alkin	ऐल्काइन
+alkol	ऐल्कोहॉल
+eter	ईथर
+aldehit	ऐल्डिहाइड
+keton	कीटोन
+karboksilli asit	कार्बोक्सिलिक अम्ल
+ester	एस्टर
+amin	ऐमीन
+amit	ऐमाइड
+Polimerleşme	बहुलकीकरण
+Monomer	एकलक
+Çizilen birim sayısı	दर्शाई इकाइयाँ
+Eten (polietilen)	एथीन (पॉलिएथिलीन)
+Vinil klorür (PVC)	विनाइल क्लोराइड (PVC)
+Propen (polipropilen)	प्रोपीन (पॉलिप्रोपिलीन)
+Tetrafloroeten (teflon)	टेट्राफ्लुओरोएथीन (टेफ्लॉन)
+Kimya: konular	रसायन: विषय
+Kaynama noktası erime noktasından büyük olmalı.	क्वथनांक गलनांक से अधिक होना चाहिए।
+Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çizimde o değer kullanıldı.	ऊष्माशोषी अभिक्रिया में सक्रियण ऊर्जा कम से कम अभिक्रिया एन्थैल्पी जितनी होती है; चित्र में वही मान लिया गया।
+Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	मिलाई मात्रा बफ़र क्षमता से अधिक है: pH अब स्थिर नहीं रहता।
+İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	दोनों अर्ध-सेल समान हैं: वोल्टेज नहीं बनता। भिन्न धातु या सांद्रता चुनें।
+Sıvının hacmi kabın hacminden büyük: taşar.	द्रव का आयतन पात्र से अधिक है: छलक जाएगा।

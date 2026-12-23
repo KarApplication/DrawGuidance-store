@@ -7,10 +7,19 @@ import com.karapp.drawguidance.content.library.LibCategory
  * ("Geometri" bölümü). Şekil kimlikleri "sci.<alan>.<ad>" biçimindedir ve kayıtta saklanır: değiştirilmemeli.
  */
 object ScienceLibrary {
+    private fun sciCategory(id: String, title: String, models: List<ParamModel>) =
+        LibCategory(id = id, title = title, audience = com.karapp.drawguidance.content.library.Audience.NOTES, section = "Fen", shapes = models.map { it.shape })
+
     val categories: List<LibCategory> by lazy {
         listOf(
             Physics.category,
+            // v64 K13: yeni parametreli şekiller konularına göre ayrı kategorilerde
+            sciCategory("sci_phys_mech", "Fizik: mekanik", SCI_MECHANICS),
+            sciCategory("sci_phys_matter", "Fizik: enerji, akışkan ve ısı", SCI_MATTER),
+            sciCategory("sci_phys_elec", "Fizik: elektrik ve manyetizma", SCI_ELECTRIC),
+            sciCategory("sci_phys_wave", "Fizik: dalga, optik ve modern", SCI_WAVES),
             Chemistry.category,
+            sciCategory("sci_chem_topics", "Kimya: konular", SCI_CHEMISTRY),
             Biology.category,
             Space.category,
             GeometryPlus.category,
