@@ -64,6 +64,7 @@ struct ParamControlsBar: View {
     @ObservedObject var params: ParamShapeController
     @State private var editing = false
     @State private var draft = ""
+    @State private var support = false
 
     var body: some View {
         if let stroke = shapes.selectedShape, let model = params.model(stroke) {
@@ -90,9 +91,22 @@ struct ParamControlsBar: View {
                     }
                     .padding(.horizontal, 12)
                 }
+                // v64 K10 canlandırma (hareket ya da parametre tarama)
+                ParamAnimBar(params: params, stroke: stroke, model: model)
+                ParamPlanetRow(params: params, model: model, g: values["g"])
+                if params.error == nil { ParamStepsBox(steps: model.steps(values)) }
+                // v64 K9 hata kutusu, uyarılar ve "Neler destekleniyor?"
                 if let e = params.error {
-                    Text(Self.errorText(e)).font(.footnote).foregroundStyle(.red).lineLimit(2).padding(.horizontal, 16)
-                        .accessibilityIdentifier("param_error")
+                    SciErrorBox(error: e, input: params.lastInput, model: model) { _ = params.applyFormula($0) }.padding(.horizontal, 12)
+                } else {
+                    SciNotes(codes: model.notes(values)).padding(.horizontal, 12)
+                }
+                if model.defs.contains(where: { $0.key == "formula" }) {
+                    Button(L("v64_sci_support_title")) { support = true }.font(.caption).padding(.horizontal, 16)
+                        .accessibilityIdentifier("param_support_open")
+                        .alert(L("v64_sci_support_title"), isPresented: $support) {
+                            Button(L("v64_sci_close"), role: .cancel) {}
+                        } message: { Text(L("v64_sci_support_body")) }
                 }
             }
             .padding(.vertical, 8)
@@ -120,8 +134,8 @@ struct ParamControlsBar: View {
             }
         } else if d.kind != .TEXT && !d.advanced {
             let v = values[d.key]
-            let unit = d.unit.isEmpty || d.unit == "°" ? d.unit : " \(d.unit)"
-            let label = "\(d.symbol) = \(ParamModel.num(v, 2))\(unit)"
+            // v64 K9 tam ad: "İlk hız (v): 20 m/s" (kesilmez; satır yana kayar), yanında "?" yardımı
+            let label = "\(V64Sci.name(d)): \(ParamModel.num(v, 2))\(V64Sci.unit(d))"
             HStack(spacing: 4) {
                 Button { _ = params.setValue(d.key, v - d.step) } label: { Image(systemName: "minus") }
                     .accessibilityLabel(L("v45_param_less", label))
@@ -132,7 +146,9 @@ struct ParamControlsBar: View {
             .padding(.horizontal, 10)
             .frame(height: 38)
             .background(Capsule().fill(Color(uiColor: .secondarySystemBackground)))
+            .overlay(Capsule().stroke(params.error?.key == d.key ? Color.red : Color.clear, lineWidth: 2))
             .accessibilityIdentifier("param_step_\(d.key)")
+            ParamHelpButton(d: d)
         }
     }
 
@@ -167,13 +183,18 @@ struct ParamControlsBar: View {
         let arg = parts.count > 1 ? parts[1] : ""
         switch code {
         case .EMPTY: return L("v45_chem_empty")
-        case .UNKNOWN_ELEMENT: return L("v45_chem_unknown_element", arg)
+        case .UNKNOWN_ELEMENT, .UNKNOWN_SYMBOL: return L("v64_sci_unknown_symbol", arg)
+        case .UNSUPPORTED_ELEMENT: return L("v64_sci_unsupported_element", arg)
+        case .CHARGE: return L("v64_sci_charge")
+        case .UNKNOWN_NAME: return L("v64_sci_unknown_name")
         case .VALENCE: return L("v45_chem_valence", arg)
         case .HYDROGEN_COUNT: return L("v45_chem_hydrogen")
         case .TOO_LARGE: return L("v45_chem_too_large", arg)
         case .IONIC: return L("v45_chem_ionic", arg)
         case .PARENTHESIS: return L("v45_chem_parenthesis")
         case .RING: return L("v45_chem_ring", arg)
+        case .NO_ARROW: return L("v64_eq_no_arrow")
+        case .UNBALANCED, .CANNOT_BALANCE: return L("v64_eq_cannot")
         case .SYNTAX, nil: return L("v45_chem_syntax")
         }
     }

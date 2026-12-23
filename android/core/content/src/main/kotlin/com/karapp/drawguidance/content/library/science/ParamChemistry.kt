@@ -55,10 +55,12 @@ internal class MoleculeModel(
     override fun apply(raw: Map<String, String>?, text: String): ParamApply {
         val t = text.trim()
         val (res, err) = Chem.tryRead(t)
-        if (res == null) return ParamApply.Failed(ParamError(ParamError.Code.CHEMISTRY, err?.toString() ?: ""))
+        if (res == null) return ParamApply.Failed(ParamError(ParamError.Code.CHEMISTRY, err?.toString() ?: "", chem = err))
         cache[t] = res
         return ParamApply.Ok(raw.orEmpty() + ("formula" to t))
     }
+
+    override fun notes(v: ParamValues): List<String> = result(v.text("formula"))?.warnings?.map { it.name }.orEmpty()
 
     override fun label(v: ParamValues): List<String> {
         val f = v.text("formula")

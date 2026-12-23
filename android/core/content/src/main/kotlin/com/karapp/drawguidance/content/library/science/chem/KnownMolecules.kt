@@ -115,6 +115,63 @@ object KnownMolecules {
         KnownMolecule("naftalin", "naphthalene", "C1=CC=C2C=CC=CC2=C1", listOf("naftalen")),
         // --- şekerler
         KnownMolecule("glikoz", "glucose", "OCC1OC(O)C(O)C(O)C1O", listOf("glukoz", "dekstroz", "üzüm şekeri")),
+        // --- v64 K11 (Madde 7) amino asitler
+        KnownMolecule("valin", "valine", "CC(C)C(N)C(=O)O"),
+        KnownMolecule("lösin", "leucine", "CC(C)CC(N)C(=O)O", listOf("losin", "lösin")),
+        KnownMolecule("izolösin", "isoleucine", "CCC(C)C(N)C(=O)O", listOf("izolosin")),
+        KnownMolecule("prolin", "proline", "OC(=O)C1CCCN1"),
+        KnownMolecule("fenilalanin", "phenylalanine", "NC(CC1=CC=CC=C1)C(=O)O"),
+        KnownMolecule("triptofan", "tryptophan", "NC(CC1=CNC2=CC=CC=C12)C(=O)O"),
+        KnownMolecule("metiyonin", "methionine", "CSCCC(N)C(=O)O", listOf("metionin")),
+        KnownMolecule("serin", "serine", "OCC(N)C(=O)O"),
+        KnownMolecule("treonin", "threonine", "CC(O)C(N)C(=O)O"),
+        KnownMolecule("sistein", "cysteine", "SCC(N)C(=O)O"),
+        KnownMolecule("tirozin", "tyrosine", "NC(CC1=CC=C(O)C=C1)C(=O)O"),
+        KnownMolecule("asparagin", "asparagine", "NC(=O)CC(N)C(=O)O"),
+        KnownMolecule("glutamin", "glutamine", "NC(=O)CCC(N)C(=O)O"),
+        KnownMolecule("aspartik asit", "aspartic acid", "OC(=O)CC(N)C(=O)O", listOf("aspartat")),
+        KnownMolecule("glutamik asit", "glutamic acid", "OC(=O)CCC(N)C(=O)O", listOf("glutamat")),
+        KnownMolecule("lizin", "lysine", "NCCCCC(N)C(=O)O"),
+        KnownMolecule("arjinin", "arginine", "NC(=N)NCCCC(N)C(=O)O", listOf("arginin")),
+        KnownMolecule("histidin", "histidine", "NC(CC1=CN=CN1)C(=O)O"),
+        // --- nükleobazlar
+        KnownMolecule("adenin", "adenine", "NC1=NC=NC2=C1N=CN2"),
+        KnownMolecule("guanin", "guanine", "NC1=NC2=C(N=CN2)C(=O)N1"),
+        KnownMolecule("sitozin", "cytosine", "NC1=NC(=O)NC=C1"),
+        KnownMolecule("timin", "thymine", "CC1=CNC(=O)NC1=O"),
+        KnownMolecule("urasil", "uracil", "O=C1C=CNC(=O)N1"),
+        // --- şekerler
+        KnownMolecule("fruktoz", "fructose", "OCC1OC(O)(CO)C(O)C1O", listOf("meyve şekeri")),
+        KnownMolecule("riboz", "ribose", "OCC1OC(O)C(O)C1O"),
+        KnownMolecule("deoksiriboz", "deoxyribose", "OCC1OC(O)CC1O"),
+        KnownMolecule("sakaroz", "sucrose", "OCC1OC(OC2(CO)OC(CO)C(O)C2O)C(O)C(O)C1O", listOf("sükroz", "çay şekeri")),
+        // --- yağ asitleri
+        KnownMolecule("palmitik asit", "palmitic acid", "CCCCCCCCCCCCCCCC(=O)O"),
+        KnownMolecule("stearik asit", "stearic acid", "CCCCCCCCCCCCCCCCCC(=O)O"),
+        KnownMolecule("oleik asit", "oleic acid", "CCCCCCCCC=CCCCCCCCC(=O)O"),
+        // --- ders kitabı ilaçları ve vitaminler
+        KnownMolecule("aspirin", "aspirin", "CC(=O)OC1=CC=CC=C1C(=O)O", listOf("asetilsalisilik asit")),
+        KnownMolecule("parasetamol", "paracetamol", "CC(=O)NC1=CC=C(O)C=C1", listOf("asetaminofen", "acetaminophen")),
+        KnownMolecule("kafein", "caffeine", "CN1C=NC2=C1C(=O)N(C)C(=O)N2C"),
+        KnownMolecule("ibuprofen", "ibuprofen", "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O"),
+        KnownMolecule("nikotin", "nicotine", "CN1CCCC1C1=CN=CC=C1"),
+        KnownMolecule("askorbik asit", "ascorbic acid", "OCC(O)C1OC(=O)C(O)=C1O", listOf("c vitamini", "vitamin c")),
+        KnownMolecule("sitrik asit", "citric acid", "OC(=O)CC(O)(CC(=O)O)C(=O)O", listOf("limon asidi")),
+        // --- çözücüler ve reaktifler
+        KnownMolecule("dimetil sülfoksit", "dimethyl sulfoxide", "CS(C)=O", listOf("dmso")),
+        KnownMolecule("tetrahidrofuran", "tetrahydrofuran", "C1CCOC1", listOf("thf")),
+        KnownMolecule("dimetilformamit", "dimethylformamide", "CN(C)C=O", listOf("dmf")),
+        KnownMolecule("piridin", "pyridine", "C1=CC=NC=C1"),
+        KnownMolecule("heptan", "heptane", "CCCCCCC"),
+        KnownMolecule("oktan", "octane", "CCCCCCCC"),
+        // --- yaygın iyonlar
+        KnownMolecule("hidroksit", "hydroxide", "[OH-]"),
+        KnownMolecule("amonyum", "ammonium", "[NH4+]"),
+        KnownMolecule("hidronyum", "hydronium", "[OH3+]", listOf("oksonyum")),
+        KnownMolecule("sülfat", "sulfate", "[O-]S(=O)(=O)[O-]", listOf("sulfat")),
+        KnownMolecule("nitrat", "nitrate", "[O-][N+](=O)[O-]"),
+        KnownMolecule("karbonat iyonu", "carbonate", "[O-]C(=O)[O-]"),
+        KnownMolecule("fosfat", "phosphate", "[O-]P(=O)([O-])[O-]"),
     )
 
     private fun key(s: String) = s.trim().lowercase(Locale.ROOT).replace('ı', 'i').replace('İ', 'i')
@@ -130,10 +187,32 @@ object KnownMolecules {
         }
         m
     }
-    private val hills: Map<String, KnownMolecule> by lazy { LinkedHashMap<String, KnownMolecule>().apply { for (k in all) putIfAbsent(k.hill, this@apply.let { k }) } }
+    // v64 K11 yüklü iyonlar kapalı formülle eşleşmez ("OH" yazılınca hidroksit iyonu çizilmez)
+    private val hills: Map<String, KnownMolecule> by lazy { LinkedHashMap<String, KnownMolecule>().apply { for (k in all) if (k.molecule().charge == 0) putIfAbsent(k.hill, k) } }
     private val signatures: Map<String, KnownMolecule> by lazy { HashMap<String, KnownMolecule>().apply { for (k in all) putIfAbsent(k.signature, k) } }
 
     fun byName(text: String): KnownMolecule? = names[key(text)]
+
+    /** v64 K9 yazılan ada en yakın en çok [n] bilinen ad (harf düzeltme uzaklığıyla). */
+    fun similar(text: String, n: Int = 3): List<String> {
+        val k = key(text)
+        if (k.isEmpty()) return emptyList()
+        fun dist(a: String, b: String): Int {
+            val d = IntArray(b.length + 1) { it }
+            for (i in 1..a.length) {
+                var prev = d[0]; d[0] = i
+                for (j in 1..b.length) {
+                    val t = d[j]
+                    d[j] = minOf(d[j] + 1, d[j - 1] + 1, prev + if (a[i - 1] == b[j - 1]) 0 else 1)
+                    prev = t
+                }
+            }
+            return d[b.length]
+        }
+        return all.map { it.name to dist(k, key(it.name)) }
+            .filter { it.second <= maxOf(2, k.length / 3) }
+            .sortedBy { it.second }.take(n).map { it.first }
+    }
     fun byHill(hill: String): KnownMolecule? = hills[hill]
     fun bySignature(m: Molecule): KnownMolecule? = signatures[m.signature()]
 }

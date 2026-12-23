@@ -212,4 +212,28 @@
     <string name="v64_param_help">%1$s について</string>
     <string name="v64_param_help_range">%1$s の有効範囲：%2$s – %3$s %4$s</string>
     <string name="v64_param_help_step">刻み：%1$s</string>
+    <string name="v64_anim_open">アニメーション</string>
+    <string name="v64_anim_play">再生</string>
+    <string name="v64_anim_pause">一時停止</string>
+    <string name="v64_anim_stop">停止</string>
+    <string name="v64_anim_loop">ループ</string>
+    <string name="v64_anim_trace">軌跡を残す</string>
+    <string name="v64_anim_freeze">このコマを固定</string>
+    <string name="v64_anim_speed">速度</string>
+    <string name="v64_anim_motion">運動</string>
+    <string name="v64_anim_sweep">変化：%1$s</string>
+    <string name="v64_anim_time">時間</string>
+    <string name="v64_steps">解き方</string>
+    <string name="v64_planet">重力</string>
+    <string name="v64_planet_earth">地球</string>
+    <string name="v64_planet_moon">月</string>
+    <string name="v64_planet_mars">火星</string>
+    <string name="v64_planet_jupiter">木星</string>
+    <string name="v64_eq_no_arrow">反応式に矢印がありません</string>
+    <string name="v64_eq_unbalanced">%1$s がつり合っていません：左 %2$s、右 %3$s</string>
+    <string name="v64_eq_cannot">この反応式は係数を決められません</string>
+    <string name="v64_eq_charge">電荷</string>
+    <string name="v64_eq_why_no_arrow">反応物と生成物を矢印で区切ります：CH4 + 2O2 -> CO2 + 2H2O。平衡には &lt;=> を使います。</string>
+    <string name="v64_eq_why_unbalanced">質量保存：各元素の原子数と電荷の合計は両辺で等しくなければなりません。提案をタップすると係数が入ります。</string>
+    <string name="v64_eq_why_cannot">片方の辺にある元素がもう一方にないか、これらの物質では1つの反応になりません。化学式と両辺を確認してください。</string>
 </resources>

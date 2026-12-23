@@ -7,7 +7,7 @@ enum ParamShapes {
         TriangleModel.shared, CircleModel.shared, PolygonModel.shared, ParabolaModel.shared, PopulationModel.shared,
         ProjectileModel.shared, WaveModel.shared, SpringModel.shared, PendulumModel.shared, LensModel.convex, LensModel.concave,
         InclineModel.shared, OhmModel.shared, FreeBodyModel.shared, FixedPulleyModel.shared, MovablePulleyModel.shared, LeverModel.shared,
-        PeriodicCellModel.shared, BohrAtomModel.shared,
+        PeriodicCellModel.shared, BohrAtomModel.shared, EquationModel.shared,
     ] + Molecules.all
 
     private static let byId: [String: ParamModel] = Dictionary(models.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })

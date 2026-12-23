@@ -212,4 +212,28 @@
     <string name="v64_param_help">О параметре %1$s</string>
     <string name="v64_param_help_range">Допустимый диапазон для %1$s: %2$s – %3$s %4$s</string>
     <string name="v64_param_help_step">Шаг: %1$s</string>
+    <string name="v64_anim_open">Анимировать</string>
+    <string name="v64_anim_play">Воспроизвести</string>
+    <string name="v64_anim_pause">Пауза</string>
+    <string name="v64_anim_stop">Стоп</string>
+    <string name="v64_anim_loop">Повтор</string>
+    <string name="v64_anim_trace">Оставлять след</string>
+    <string name="v64_anim_freeze">Зафиксировать кадр</string>
+    <string name="v64_anim_speed">Скорость</string>
+    <string name="v64_anim_motion">Движение</string>
+    <string name="v64_anim_sweep">Изменять: %1$s</string>
+    <string name="v64_anim_time">Время</string>
+    <string name="v64_steps">Шаги решения</string>
+    <string name="v64_planet">Тяготение</string>
+    <string name="v64_planet_earth">Земля</string>
+    <string name="v64_planet_moon">Луна</string>
+    <string name="v64_planet_mars">Марс</string>
+    <string name="v64_planet_jupiter">Юпитер</string>
+    <string name="v64_eq_no_arrow">В уравнении нет стрелки</string>
+    <string name="v64_eq_unbalanced">%1$s не уравнен: слева %2$s, справа %3$s</string>
+    <string name="v64_eq_cannot">Это уравнение нельзя уравнять</string>
+    <string name="v64_eq_charge">Заряд</string>
+    <string name="v64_eq_why_no_arrow">Разделите реагенты и продукты стрелкой: CH4 + 2O2 -> CO2 + 2H2O. Для равновесия пишите &lt;=>.</string>
+    <string name="v64_eq_why_unbalanced">Закон сохранения массы: число атомов каждого элемента и общий заряд должны быть равны в обеих частях. Нажмите на подсказку, чтобы подставить коэффициенты.</string>
+    <string name="v64_eq_why_cannot">Элемента из одной части нет в другой, или из этих веществ не получается одна реакция. Проверьте формулы и обе части.</string>
 </resources>

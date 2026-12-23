@@ -50,12 +50,14 @@ final class MoleculeModel: ParamModel {
     override func apply(_ raw: [String: String]?, _ text: String) -> ParamApply {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let (res, err) = Chem.tryRead(t)
-        guard let res else { return .failed(ParamError(code: .CHEMISTRY, detail: err?.description ?? "")) }
+        guard let res else { return .failed(ParamError(code: .CHEMISTRY, detail: err?.description ?? "", chem: err)) }
         Self.store(t, res)
         var out = raw ?? [:]
         out["formula"] = t
         return .ok(out)
     }
+
+    override func notes(_ v: ParamValues) -> [String] { result(v.text("formula"))?.warnings.map(\.rawValue) ?? [] }
 
     override func label(_ v: ParamValues) -> [String] {
         let f = v.text("formula")

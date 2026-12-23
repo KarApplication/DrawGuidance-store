@@ -7,6 +7,8 @@ final class ParamShapeController: ObservableObject {
     private let store: EditorStore
     private let selected: () -> Stroke?
     @Published private(set) var error: ParamError?
+    /// v64 K9 hatalı uygulanan son metin (hata kutusunda sorunlu bölüm altı çizili).
+    @Published private(set) var lastInput = ""
 
     private var dragKey: String?
     private var dragBox: FRect?
@@ -14,7 +16,7 @@ final class ParamShapeController: ObservableObject {
 
     init(_ store: EditorStore, selected: @escaping () -> Stroke?) { self.store = store; self.selected = selected }
 
-    func clearError() { error = nil }
+    func clearError() { error = nil; lastInput = "" }
 
     func model(_ stroke: Stroke?) -> ParamModel? { stroke?.shape.flatMap { ShapeFactory.paramModel($0.kind) } }
     func model() -> ParamModel? { model(selected()) }
@@ -23,15 +25,17 @@ final class ParamShapeController: ObservableObject {
 
     @discardableResult
     func applyFormula(_ text: String) -> Bool {
+        stopAnim() // v64 K10 değer değişince canlandırma biter
         guard let stroke = selected(), let model = model(stroke) else { return false }
         switch model.apply(raw(stroke), text) {
         case .ok(let params): error = nil; commit(stroke, params); return true
-        case .failed(let e): error = e; return false
+        case .failed(let e): lastInput = text; error = e; return false
         }
     }
 
     @discardableResult
     func setValue(_ key: String, _ value: Double) -> Bool {
+        stopAnim() // v64 K10 değer değişince canlandırma biter
         guard let stroke = selected(), let model = model(stroke), let next = model.setValue(raw(stroke), key, value) else { return false }
         error = nil
         commit(stroke, next)
@@ -39,6 +43,7 @@ final class ParamShapeController: ObservableObject {
     }
 
     func setText(_ key: String, _ text: String) {
+        stopAnim() // v64 K10 değer değişince canlandırma biter
         guard let stroke = selected(), let model = model(stroke) else { return }
         commit(stroke, model.withText(raw(stroke), key, text))
     }
@@ -57,12 +62,116 @@ final class ParamShapeController: ObservableObject {
         store.select([stroke.id])
     }
 
+    // MARK: - v64 K10 (F1) canlandırma: zamana bağlı hareket ya da parametre tarama
+
+    struct Anim: Equatable {
+        var strokeId: String
+        var playing = true
+        var speed: Float = 1
+        var loop = true
+        var trace = false
+        /// nil: zamana bağlı hareket; dolu: o parametre en küçük ile en büyük arasında gidip gelir.
+        var sweep: String?
+        var t: Double = 0
+        var period: Double = 2
+    }
+
+    @Published private(set) var anim: Anim?
+    private var timer: Timer?
+    private var lastTick = Date()
+    private var origin: (String, [String: String])?
+
+    func canAnimate(_ stroke: Stroke?) -> Bool {
+        guard let m = model(stroke) else { return false }
+        return m.motionPeriod(m.values(raw(stroke))) != nil || !m.sweepable().isEmpty
+    }
+
+    func startAnim(sweep: String? = nil) {
+        guard let stroke = selected(), let m = model(stroke) else { return }
+        let v = m.values(raw(stroke))
+        let motion = m.motionPeriod(v)
+        let key = sweep ?? (motion == nil ? m.sweepable().first?.key : nil)
+        if motion == nil && key == nil { return }
+        let period = key != nil ? 4 : min(max(motion ?? 2, 0.3), 30)
+        anim = Anim(strokeId: stroke.id, speed: anim?.speed ?? 1, trace: anim?.trace ?? false, sweep: key, period: period)
+        frame()
+        timer?.invalidate()
+        lastTick = Date()
+        timer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.tick() }
+        }
+    }
+
+    private func tick() {
+        let now = Date()
+        defer { lastTick = now }
+        guard var a = anim, a.playing else { return }
+        a.t += now.timeIntervalSince(lastTick) * Double(a.speed)
+        if a.t >= a.period && !a.loop { a.t = a.period; a.playing = false }
+        anim = a
+        frame()
+    }
+
+    func togglePlay() { anim?.playing.toggle() }
+    func setSpeed(_ s: Float) { anim?.speed = s }
+    func toggleLoop() { anim?.loop.toggle() }
+    func toggleTrace() { anim?.trace.toggle(); frame() }
+    /// Zaman çubuğu: [fraction] 0…1 (bir tur içinde).
+    func seek(_ fraction: Double) {
+        guard var a = anim else { return }
+        a.t = a.period * min(max(fraction, 0), 1); a.playing = false
+        anim = a; frame()
+    }
+    func setSweep(_ key: String?) { startAnim(sweep: key) }
+
+    /// Canlandırmayı durdurur; şekil eski haline döner.
+    func stopAnim() {
+        timer?.invalidate(); timer = nil
+        if anim != nil { anim = nil; _ = store.endPreview() }
+    }
+
+    /// "Bu kareyi sabitle": o anki görünüm şekle yazılır (geri alınabilir).
+    func freezeFrame() {
+        guard let a = anim, let values = frameParams(a) else { return }
+        stopAnim()
+        guard let stroke = store.canvas?.strokes.first(where: { $0.id == a.strokeId }) else { return }
+        commit(stroke, values)
+    }
+
+    private func frameParams(_ a: Anim) -> [String: String]? {
+        guard let stroke = store.canvas?.strokes.first(where: { $0.id == a.strokeId }), let m = model(stroke) else { return nil }
+        let base = (origin?.0 == a.strokeId ? origin?.1 : nil) ?? raw(stroke)
+        var out = base
+        if let key = a.sweep {
+            guard let d = m.def(key) else { return nil }
+            let phase = a.t.truncatingRemainder(dividingBy: a.period) / a.period
+            let tri = phase < 0.5 ? phase * 2 : 2 - phase * 2
+            out[key] = ParamModel.store(d.min + (d.max - d.min) * tri)
+            return out
+        }
+        out[ParamValues.TIME] = ParamModel.store(a.t)
+        if a.trace { out[ParamValues.TRACE] = "1" }
+        return out
+    }
+
+    private func frame() {
+        guard let a = anim else { return }
+        if !store.inPreview, let c = store.canvas { origin = (a.strokeId, c.strokes.first { $0.id == a.strokeId }?.shape?.params ?? [:]) }
+        guard let all = store.canvas?.strokes, let stroke = all.first(where: { $0.id == a.strokeId }),
+              let params = frameParams(a), let next = rebuilt(stroke, params) else { return }
+        store.previewStrokes(all.map { s in
+            guard s.id == a.strokeId else { return s }
+            var c = next; c.order = s.order; return c
+        })
+    }
+
     func handles(_ stroke: Stroke? = nil) -> [(String, P)] {
         guard let s = stroke ?? selected(), let model = model(s), let box = ShapeFactory.box(s) else { return [] }
         return model.unitHandles(raw(s)).map { h in (h.key, P(box.left + h.x * box.width, box.top + h.y * box.height)) }
     }
 
     func beginDrag(_ point: P, tolerance: Float) -> Bool {
+        stopAnim() // v64 K10 değer değişince canlandırma biter
         dragKey = nil
         guard let stroke = selected(),
               let hit = handles(stroke).min(by: { ($0.1 - point).distance < ($1.1 - point).distance }),

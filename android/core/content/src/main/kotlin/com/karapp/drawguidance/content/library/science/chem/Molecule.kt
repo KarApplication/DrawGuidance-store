@@ -14,6 +14,8 @@ class Element(
     val radius: Double,
     val color: String,
     val metal: Boolean = false,
+    /** v64 K9 değerleri element grubundan türetildi (ayrıntılı verisi yok). */
+    val derived: Boolean = false,
 )
 
 object Elements {
@@ -46,11 +48,72 @@ object Elements {
         Element("Ne", listOf(0), 8, 20.180, 0.58, "#80DEEA"),
         Element("Ar", listOf(0), 8, 39.948, 1.06, "#80DEEA"),
     )
-    private val bySymbol = list.associateBy { it.symbol }
+    private val core = list.associateBy { it.symbol }
+
+    /**
+     * v64 K9 (fen planı Madde 2) molekül motoru periyodik tablonun 118 elementinin hepsini tanır: ayrıntılı verisi
+     * olmayanların değerlik, yarıçap ve rengi element grubundan türetilir.
+     */
+    private val bySymbol: Map<String, Element> = buildMap {
+        putAll(core)
+        for (z in 1..118) {
+            val pt = PeriodicTable[z] ?: continue
+            if (pt.symbol !in core) put(pt.symbol, derived(pt))
+        }
+    }
+
+    private fun derived(pt: PtElement): Element {
+        val (val_, ve, metal) = when (pt.kind) {
+            ElementKind.ALKALI -> Triple(listOf(1), 1, true)
+            ElementKind.ALKALINE -> Triple(listOf(2), 2, true)
+            ElementKind.TRANSITION -> Triple(listOf(2, 3), 2, true)
+            ElementKind.LANTHANIDE, ElementKind.ACTINIDE -> Triple(listOf(3), 3, true)
+            ElementKind.POST_TRANSITION -> when (pt.symbol) {
+                "Ga", "In", "Tl", "Nh" -> Triple(listOf(3), 3, true)
+                "Sn", "Pb", "Fl" -> Triple(listOf(2, 4), 4, true)
+                "Bi", "Mc" -> Triple(listOf(3, 5), 5, true)
+                else -> Triple(listOf(2, 4), 6, true)
+            }
+            ElementKind.METALLOID -> when (pt.symbol) {
+                "Ge" -> Triple(listOf(4), 4, false)
+                "As", "Sb" -> Triple(listOf(3, 5), 5, false)
+                "Te" -> Triple(listOf(2, 4, 6), 6, false)
+                else -> Triple(listOf(2, 4), 6, false)
+            }
+            ElementKind.HALOGEN -> Triple(listOf(1), 7, false)
+            ElementKind.NOBLE -> when (pt.symbol) {
+                "Xe" -> Triple(listOf(0, 2, 4, 6), 8, false)
+                "Kr" -> Triple(listOf(0, 2), 8, false)
+                else -> Triple(listOf(0), 8, false)
+            }
+            ElementKind.NONMETAL -> Triple(listOf(2), 6, false)
+        }
+        val radius = when {
+            metal -> 1.35 + 0.004 * minOf(pt.z, 100)
+            else -> 0.7 + 0.006 * minOf(pt.z, 100)
+        }
+        return Element(pt.symbol, val_, ve, pt.mass, radius, pt.kind.color, metal = metal, derived = true)
+    }
 
     operator fun get(symbol: String): Element? = bySymbol[symbol]
     fun known(symbol: String) = symbol in bySymbol
     val symbols: Set<String> get() = bySymbol.keys
+
+    /**
+     * v64 K9 element olmayan bir yazım için öneri: büyük/küçük harf düzeltmesi ("CL" → "Cl", "co" → "Co"), iki
+     * elementin bitişik yazımı ("co" → "CO"). Öneri yoksa boş liste.
+     */
+    fun suggest(text: String): List<String> {
+        if (text.isEmpty() || text.length > 3) return emptyList()
+        val out = LinkedHashSet<String>()
+        val cap = text.lowercase().replaceFirstChar { it.uppercaseChar() }
+        if (known(cap) && cap != text) out += cap
+        if (text.length == 2) {
+            val a = text[0].uppercaseChar().toString(); val b = text[1].uppercaseChar().toString()
+            if (known(a) && known(b)) out += a + b
+        }
+        return out.toList()
+    }
 
     /**
      * Yüklü atomun değerlikleri: N⁺ 4, O⁺ 3, O⁻ 1, N⁻ 2, C⁻/C⁺ 3, B⁻ 4. Metal iyonları bağ yapmaz (0).
@@ -257,9 +320,31 @@ class Molecule(val atoms: MutableList<Atom> = ArrayList(), val bonds: MutableLis
 }
 
 /** Kimya okuma hatası; [code] uygulamada çevrilir, [arg] atom/simge, [pos] metindeki konum. */
-data class ChemError(val code: Code, val arg: String = "", val pos: Int = -1) {
+data class ChemError(
+    val code: Code,
+    val arg: String = "",
+    val pos: Int = -1,
+    /** v64 K9 sorunlu bölümün sonu (pos..end, end hariç); yoksa -1 (pos'taki tek karakter). */
+    val end: Int = -1,
+    /** v64 K9 öneri (dokununca alana yazılır): düzeltilmiş yazım ya da benzer adlar ("|" ile). */
+    val hint: String = "",
+    /** v64 K9 hangi okuma yoluyla bulundu (NAME, FORMULA, CONDENSED, SMILES). */
+    val readAs: String = "",
+    /** v64 K9 sorunlu atomun sırası (değerlik hatasında). */
+    val atom: Int = -1,
+    /** v64 K9 ek ayrıntı (değerlikte "bağ/izin"; büyüklükte "sayı/sınır"). */
+    val detail: String = "",
+) {
     enum class Code {
         EMPTY,
+        /** v64 K9 gerçek element ama bu yazımda/şekilde kullanılamıyor ([arg]; öneri [hint]). */
+        UNSUPPORTED_ELEMENT,
+        /** v64 K9 element değil ([arg]); en yakın öneri [hint]. */
+        UNKNOWN_SYMBOL,
+        /** v64 K9 iyonun yükü yapıyla uyuşmuyor. */
+        CHARGE,
+        /** v64 K9 ad tanınmadı; benzer adlar [hint]. */
+        UNKNOWN_NAME,
         /** Okunamayan karakter / yazım ([pos]). */
         SYNTAX,
         /** Bilinmeyen element ([arg]). */
@@ -276,6 +361,12 @@ data class ChemError(val code: Code, val arg: String = "", val pos: Int = -1) {
         PARENTHESIS,
         /** Halka numarası kapanmadı. */
         RING,
+        /** v64 K11 denklemde ok yok (→, ->, ⇌). */
+        NO_ARROW,
+        /** v64 K11 yazılan katsayılarla denklem denk değil: [arg] element (± yük), [detail] "sol/sağ"; denk hali [hint]. */
+        UNBALANCED,
+        /** v64 K11 denkleştirilemiyor (iki taraftaki elementler farklı ya da birden çok bağımsız tepkime). */
+        CANNOT_BALANCE,
     }
 
     override fun toString() = if (arg.isEmpty()) code.name else "${code.name}:$arg"

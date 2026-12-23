@@ -7,12 +7,15 @@ import Foundation
 
 /// Okuma sonucu.
 struct ChemResult {
-    enum Kind { case NAME, FORMULA, CONDENSED, SMILES }
+    enum Kind: String { case NAME, FORMULA, CONDENSED, SMILES }
+    /// v64 K9 çizimi engellemeyen notlar (Android `ChemResult.Warning`).
+    enum Warning: String { case EXAMPLE_ISOMER, STEREO_IGNORED, LARGE, APPROX_ELEMENT }
     let mol: Molecule
     let input: String
     let known: KnownMolecule?
     let example: Bool
     let kind: Kind
+    var warnings: [Warning] = []
 }
 
 /// Sıralı element sayıları (Kotlin `LinkedHashMap<String, Int>`).
@@ -24,7 +27,9 @@ extension Character {
 }
 
 enum Chem {
-    static let MAX_ATOMS = 40
+    /// v64 K9 en çok ağır atom 120 (önce 40); 60'ın üstünde iskelet görünümü önerilir.
+    static let MAX_ATOMS = 120
+    static let LARGE_ATOMS = 60
     private static let SUB: [Character] = Array("₀₁₂₃₄₅₆₇₈₉")
 
     /// Hill sırası: C, H, sonra alfabetik (karbon yoksa hepsi alfabetik).
@@ -63,39 +68,90 @@ enum Chem {
         return out
     }
 
-    /// Metni okur; okunamazsa ChemError fırlatır.
+    /// Metni okur; okunamazsa ChemError fırlatır. v64 K9: her okuma yolu denenir, en olası yolun hatası gösterilir.
     static func read(_ text: String) throws -> ChemResult {
         let raw = text.trimmingCharacters(in: .whitespacesAndNewlines)
         if raw.isEmpty { throw ChemError(code: .EMPTY) }
         if let k = KnownMolecules.byName(raw) { return ChemResult(mol: k.molecule(), input: raw, known: k, example: false, kind: .NAME) }
         let s = normalize(raw)
         if s.isEmpty { throw ChemError(code: .EMPTY) }
+        var errors: [ChemError] = []
+        func attempt(_ kind: ChemResult.Kind, _ f: () throws -> ChemResult) -> ChemResult? {
+            do { return try f() } catch let e as ChemError { var x = e; x.readAs = kind.rawValue; errors.append(x); return nil } catch { return nil }
+        }
         if let formula = pureFormula(s) {
             if let k = KnownMolecules.byHill(hill(formula)) { return ChemResult(mol: k.molecule(), input: raw, known: k, example: false, kind: .FORMULA) }
-            let mol = try Isomer.example(formula)
-            return try finish(mol, raw, .FORMULA, true)
+            if let r = attempt(.FORMULA, { try finish(try Isomer.example(formula), raw, .FORMULA, true) }) { return r }
         }
-        if hasPlainH(s) {
-            let cond: Molecule
-            do { cond = try Condensed.parse(s) } catch {
-                if let sm = try? Smiles.parse(s) { return try finish(sm, raw, .SMILES, false) }
-                throw error
-            }
-            return try finish(cond, raw, .CONDENSED, false)
+        if hasPlainH(s), let r = attempt(.CONDENSED, { try finish(try Condensed.parse(s), raw, .CONDENSED, false) }) { return r }
+        if let r = attempt(.SMILES, { try finish(try Smiles.parse(s), raw, .SMILES, false) }) { return r }
+        if looksLikeName(raw) {
+            errors.append(ChemError(code: .UNKNOWN_NAME, arg: raw, pos: 0, end: raw.count, hint: KnownMolecules.similar(raw).joined(separator: "|"), readAs: "NAME"))
         }
-        return try finish(try Smiles.parse(s), raw, .SMILES, false)
+        throw pickError(raw, s, errors)
     }
 
     static func tryRead(_ text: String) -> (ChemResult?, ChemError?) {
         do { return (try read(text), nil) } catch let e as ChemError { return (nil, e) } catch { return (nil, ChemError(code: .SYNTAX)) }
     }
 
+    private static func looksLikeName(_ raw: String) -> Bool {
+        let t = raw.trimmingCharacters(in: .whitespaces)
+        if t.count < 4 || t.contains(where: { !($0.isLetter || $0 == " " || $0 == "-" || $0.isAsciiDigit || $0 == ",") }) { return false }
+        let letters = t.filter(\.isLetter)
+        if letters.count < 4 { return false }
+        return Double(letters.filter(\.isLowercase).count) >= Double(letters.count) * 0.6
+    }
+
+    private static func pickError(_ raw: String, _ str: String, _ errors: [ChemError]) -> ChemError {
+        guard !errors.isEmpty else { return ChemError(code: .SYNTAX, pos: 0) }
+        let s = Array(str)
+        let aromatic = s.indices.contains { i in "cnosp".contains(s[i]) && (i == 0 || !s[i - 1].isUppercase || !Elements.known(String(s[i - 1]) + String(s[i]))) }
+        let smilesLike = s.contains { "[]=#@\\/%".contains($0) } || aromatic
+        // kapalı formül: her element bir kez geçer (CH5); yarı açık formülde tekrar eder (CH3CH2OH)
+        let symbols = Self.symbolTokens(str)
+        let closedFormula = pureFormula(str) != nil && symbols.count == Set(symbols).count
+        let prefer: String
+        if looksLikeName(raw) && !smilesLike { prefer = "NAME" } else if smilesLike { prefer = "SMILES" } else if closedFormula { prefer = "FORMULA" } else if hasPlainH(str) { prefer = "CONDENSED" } else if symbols.count != Set(symbols).count { prefer = "SMILES" } else { prefer = "FORMULA" }
+        let preferred = errors.first { $0.readAs == prefer }
+        // köşeli parantezsiz metal en açıklayıcı hatadır; genel "okunamadı" hatası, daha belirgin bir hata varsa gösterilmez
+        if let p = preferred, p.code != .SYNTAX { return p }
+        if let nm = errors.first(where: { $0.code == .UNKNOWN_NAME }) { return nm }
+        if let u = errors.first(where: { $0.code == .UNSUPPORTED_ELEMENT }) { return u }
+        return preferred ?? errors.max { $0.pos < $1.pos }!
+    }
+
+    /** Element sembolü biçimindeki parçalar (büyük harf + isteğe bağlı küçük harf). */
+    static func symbolTokens(_ s: String) -> [String] {
+        var out: [String] = []; let cs = Array(s)
+        var i = 0
+        while i < cs.count {
+            if cs[i].isUppercase {
+                if i + 1 < cs.count, cs[i + 1].isLowercase { out.append(String(cs[i...i + 1])); i += 2; continue }
+                out.append(String(cs[i]))
+            }
+            i += 1
+        }
+        return out
+    }
+
     private static func finish(_ mol: Molecule, _ raw: String, _ kind: ChemResult.Kind, _ example: Bool) throws -> ChemResult {
         let heavy = mol.atoms.filter { $0.el != "H" }.count
-        if heavy > MAX_ATOMS { throw ChemError(code: .TOO_LARGE, arg: String(MAX_ATOMS)) }
+        if heavy > MAX_ATOMS { throw ChemError(code: .TOO_LARGE, arg: String(MAX_ATOMS), detail: "\(heavy)/\(MAX_ATOMS)") }
         let bad = mol.valenceError()
-        if bad >= 0 { throw ChemError(code: .VALENCE, arg: mol.atoms[bad].el) }
-        return ChemResult(mol: mol, input: raw, known: KnownMolecules.bySignature(mol), example: example, kind: kind)
+        if bad >= 0 {
+            let a = mol.atoms[bad]
+            let used = mol.bondSum(bad) + a.h
+            let allowed = Elements.valences(a.el, a.charge).map(String.init).joined(separator: ",")
+            throw ChemError(code: .VALENCE, arg: a.el, atom: bad, detail: "\(used)/\(allowed)")
+        }
+        let known = KnownMolecules.bySignature(mol)
+        var w: [ChemResult.Warning] = []
+        if example && known == nil { w.append(.EXAMPLE_ISOMER) }
+        if raw.contains("@") || (kind == .SMILES && (raw.contains("/") || raw.contains("\\"))) { w.append(.STEREO_IGNORED) }
+        if heavy > LARGE_ATOMS { w.append(.LARGE) }
+        if mol.atoms.contains(where: { Elements[$0.el]?.derived == true }) { w.append(.APPROX_ELEMENT) }
+        return ChemResult(mol: mol, input: raw, known: known, example: example, kind: kind, warnings: w)
     }
 
     private static func hasPlainH(_ str: String) -> Bool {
@@ -235,7 +291,13 @@ enum Smiles {
                         el = String(body[k]); k += 1
                         if k < body.count && body[k].isLowercase && Elements.known(el + String(body[k])) { el += String(body[k]); k += 1 }
                     }
-                    if !Elements.known(el) { throw err(.UNKNOWN_ELEMENT, el) }
+                    if !Elements.known(el) {
+                        // "Xq" gibi iki harfli yazım bütün olarak gösterilir
+                        let shown = k < body.count && body[k].isLowercase ? el + String(body[k]) : el
+                        throw ChemError(code: .UNKNOWN_SYMBOL, arg: shown, pos: i + 1, end: i + 1 + k + shown.count - el.count, hint: Elements.suggest(shown).joined(separator: "|"))
+                    }
+                    // v64 K9 kiral işaret (@, @@) okunur, yok sayılır (uyarı)
+                    while k < body.count && body[k] == "@" { k += 1 }
                     var h = 0
                     if k < body.count && body[k] == "H" && el != "H" {
                         k += 1; h = 1
@@ -256,7 +318,22 @@ enum Smiles {
                     if c.isUppercase {
                         el = String(c)
                         if i + 1 < s.count && ((c == "C" && s[i + 1] == "l") || (c == "B" && s[i + 1] == "r")) { el += String(s[i + 1]); i += 1 }
-                        if !ORGANIC.contains(el) { throw err(.UNKNOWN_ELEMENT, el) }
+                        // v64 K9 "Na", "Ca", "Si" gibi (ikinci harfi aromatik atom olmayan) köşeli parantezsiz element
+                        if el.count == 1, i + 1 < s.count, s[i + 1].isLowercase, !AROMATIC.contains(s[i + 1]), Elements.known(el + String(s[i + 1])) {
+                            let two = el + String(s[i + 1])
+                            throw ChemError(code: .UNSUPPORTED_ELEMENT, arg: two, pos: i, end: i + 2, hint: "[\(two)]")
+                        }
+                        if !ORGANIC.contains(el) {
+                            // v64 K9 köşeli parantezsiz gerçek element: "[Na]" önerilir; "CL" gibi yazımda "Cl" (H yazım hatasıdır, ayrı)
+                            let two: String? = i + 1 < s.count && s[i + 1].isLowercase ? el + String(s[i + 1]) : nil
+                            if let real = [two, el].compactMap({ $0 }).first(where: { $0 != "H" && Elements.known($0) }) {
+                                throw ChemError(code: .UNSUPPORTED_ELEMENT, arg: real, pos: i, end: i + real.count, hint: "[\(real)]")
+                            }
+                            if i > 0 && s[i - 1].isUppercase, Elements.known(String(s[i - 1]) + String(c).lowercased()) {
+                                throw ChemError(code: .UNKNOWN_SYMBOL, arg: String(s[i - 1]) + String(c), pos: i - 1, end: i + 1, hint: String(s[i - 1]) + String(c).lowercased())
+                            }
+                            throw ChemError(code: .UNKNOWN_SYMBOL, arg: el, pos: i, end: i + el.count, hint: Elements.suggest(el).joined(separator: "|"))
+                        }
                     } else {
                         if !AROMATIC.contains(c) { throw err(.SYNTAX) }
                         el = c.uppercased(); aro = true
@@ -275,7 +352,9 @@ enum Smiles {
         for idx in m.atoms.indices where !bracket.contains(idx) {
             let a = m.atoms[idx]
             let used = m.bondSum(idx)
-            guard let v = Elements.valences(a.el, a.charge).first(where: { $0 >= used }) else { throw ChemError(code: .VALENCE, arg: a.el) }
+            guard let v = Elements.valences(a.el, a.charge).first(where: { $0 >= used }) else {
+                throw ChemError(code: .VALENCE, arg: a.el, atom: idx, detail: "\(used)/\(Elements.valences(a.el, a.charge).map(String.init).joined(separator: ","))")
+            }
             a.h = v - used
         }
         return m
@@ -355,7 +434,7 @@ enum Condensed {
                 } else if c.isUppercase {
                     var el = String(c)
                     if i + 1 < s.count && s[i + 1].isLowercase && Elements.known(el + String(s[i + 1])) { el += String(s[i + 1]); i += 1 }
-                    if !Elements.known(el) { throw err(.UNKNOWN_ELEMENT, el) }
+                    if !Elements.known(el) { throw ChemError(code: .UNKNOWN_SYMBOL, arg: el, pos: i - el.count + 1, end: i + 1, hint: Elements.suggest(el).joined(separator: "|")) }
                     i += 1
                     let count = digits() ?? 1
                     var h = 0
@@ -491,12 +570,12 @@ enum Isomer {
         for (k, v) in countsList { counts[k, default: 0] += v }
         let h = counts["H"] ?? 0
         for (el, _) in countsList {
-            guard let e = Elements[el] else { throw ChemError(code: .UNKNOWN_ELEMENT, arg: el) }
+            guard let e = Elements[el] else { throw ChemError(code: .UNKNOWN_SYMBOL, arg: el, hint: Elements.suggest(el).joined(separator: "|")) }
             if e.metal { throw ChemError(code: .IONIC, arg: el) }
             if e.valences == [0] && (counts.count > 1 || counts[el] != 1) { throw ChemError(code: .VALENCE, arg: el) }
         }
         let heavy = counts.filter { $0.key != "H" }.values.reduce(0, +)
-        if heavy > Chem.MAX_ATOMS { throw ChemError(code: .TOO_LARGE, arg: String(Chem.MAX_ATOMS)) }
+        if heavy > Chem.MAX_ATOMS { throw ChemError(code: .TOO_LARGE, arg: String(Chem.MAX_ATOMS), detail: "\(heavy)/\(Chem.MAX_ATOMS)") }
         if heavy == 0 {
             if h == 2 { let m = Molecule(); let a = m.add(Atom("H")); let b = m.add(Atom("H")); m.bond(a, b); return m }
             throw ChemError(code: .HYDROGEN_COUNT)

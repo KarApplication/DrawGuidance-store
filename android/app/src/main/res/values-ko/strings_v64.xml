@@ -212,4 +212,28 @@
     <string name="v64_param_help">%1$s 정보</string>
     <string name="v64_param_help_range">%1$s의 유효 범위: %2$s – %3$s %4$s</string>
     <string name="v64_param_help_step">단계: %1$s</string>
+    <string name="v64_anim_open">애니메이션</string>
+    <string name="v64_anim_play">재생</string>
+    <string name="v64_anim_pause">일시정지</string>
+    <string name="v64_anim_stop">정지</string>
+    <string name="v64_anim_loop">반복</string>
+    <string name="v64_anim_trace">자취 남기기</string>
+    <string name="v64_anim_freeze">이 장면 고정</string>
+    <string name="v64_anim_speed">속도</string>
+    <string name="v64_anim_motion">운동</string>
+    <string name="v64_anim_sweep">변화: %1$s</string>
+    <string name="v64_anim_time">시간</string>
+    <string name="v64_steps">풀이 단계</string>
+    <string name="v64_planet">중력</string>
+    <string name="v64_planet_earth">지구</string>
+    <string name="v64_planet_moon">달</string>
+    <string name="v64_planet_mars">화성</string>
+    <string name="v64_planet_jupiter">목성</string>
+    <string name="v64_eq_no_arrow">반응식에 화살표가 없어요</string>
+    <string name="v64_eq_unbalanced">%1$s이(가) 맞지 않아요: 왼쪽 %2$s, 오른쪽 %3$s</string>
+    <string name="v64_eq_cannot">이 반응식은 계수를 맞출 수 없어요</string>
+    <string name="v64_eq_charge">전하</string>
+    <string name="v64_eq_why_no_arrow">반응물과 생성물을 화살표로 나누세요: CH4 + 2O2 -> CO2 + 2H2O. 평형은 &lt;=> 로 써요.</string>
+    <string name="v64_eq_why_unbalanced">질량 보존: 각 원소의 원자 수와 전체 전하가 양쪽에서 같아야 해요. 제안을 누르면 맞춘 계수가 들어가요.</string>
+    <string name="v64_eq_why_cannot">한쪽의 원소가 다른 쪽에 없거나, 이 물질들로는 하나의 반응이 되지 않아요. 화학식과 양쪽을 확인하세요.</string>
 </resources>

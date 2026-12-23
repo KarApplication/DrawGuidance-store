@@ -111,6 +111,63 @@ enum KnownMolecules {
         KnownMolecule("nitrobenzen", "nitrobenzene", "[O-][N+](=O)C1=CC=CC=C1"),
         KnownMolecule("naftalin", "naphthalene", "C1=CC=C2C=CC=CC2=C1", ["naftalen"]),
         KnownMolecule("glikoz", "glucose", "OCC1OC(O)C(O)C(O)C1O", ["glukoz", "dekstroz", "üzüm şekeri"]),
+        // --- v64 K11 (Madde 7) amino asitler
+        KnownMolecule("valin", "valine", "CC(C)C(N)C(=O)O"),
+        KnownMolecule("lösin", "leucine", "CC(C)CC(N)C(=O)O", ["losin", "lösin"]),
+        KnownMolecule("izolösin", "isoleucine", "CCC(C)C(N)C(=O)O", ["izolosin"]),
+        KnownMolecule("prolin", "proline", "OC(=O)C1CCCN1"),
+        KnownMolecule("fenilalanin", "phenylalanine", "NC(CC1=CC=CC=C1)C(=O)O"),
+        KnownMolecule("triptofan", "tryptophan", "NC(CC1=CNC2=CC=CC=C12)C(=O)O"),
+        KnownMolecule("metiyonin", "methionine", "CSCCC(N)C(=O)O", ["metionin"]),
+        KnownMolecule("serin", "serine", "OCC(N)C(=O)O"),
+        KnownMolecule("treonin", "threonine", "CC(O)C(N)C(=O)O"),
+        KnownMolecule("sistein", "cysteine", "SCC(N)C(=O)O"),
+        KnownMolecule("tirozin", "tyrosine", "NC(CC1=CC=C(O)C=C1)C(=O)O"),
+        KnownMolecule("asparagin", "asparagine", "NC(=O)CC(N)C(=O)O"),
+        KnownMolecule("glutamin", "glutamine", "NC(=O)CCC(N)C(=O)O"),
+        KnownMolecule("aspartik asit", "aspartic acid", "OC(=O)CC(N)C(=O)O", ["aspartat"]),
+        KnownMolecule("glutamik asit", "glutamic acid", "OC(=O)CCC(N)C(=O)O", ["glutamat"]),
+        KnownMolecule("lizin", "lysine", "NCCCCC(N)C(=O)O"),
+        KnownMolecule("arjinin", "arginine", "NC(=N)NCCCC(N)C(=O)O", ["arginin"]),
+        KnownMolecule("histidin", "histidine", "NC(CC1=CN=CN1)C(=O)O"),
+        // --- nükleobazlar
+        KnownMolecule("adenin", "adenine", "NC1=NC=NC2=C1N=CN2"),
+        KnownMolecule("guanin", "guanine", "NC1=NC2=C(N=CN2)C(=O)N1"),
+        KnownMolecule("sitozin", "cytosine", "NC1=NC(=O)NC=C1"),
+        KnownMolecule("timin", "thymine", "CC1=CNC(=O)NC1=O"),
+        KnownMolecule("urasil", "uracil", "O=C1C=CNC(=O)N1"),
+        // --- şekerler
+        KnownMolecule("fruktoz", "fructose", "OCC1OC(O)(CO)C(O)C1O", ["meyve şekeri"]),
+        KnownMolecule("riboz", "ribose", "OCC1OC(O)C(O)C1O"),
+        KnownMolecule("deoksiriboz", "deoxyribose", "OCC1OC(O)CC1O"),
+        KnownMolecule("sakaroz", "sucrose", "OCC1OC(OC2(CO)OC(CO)C(O)C2O)C(O)C(O)C1O", ["sükroz", "çay şekeri"]),
+        // --- yağ asitleri
+        KnownMolecule("palmitik asit", "palmitic acid", "CCCCCCCCCCCCCCCC(=O)O"),
+        KnownMolecule("stearik asit", "stearic acid", "CCCCCCCCCCCCCCCCCC(=O)O"),
+        KnownMolecule("oleik asit", "oleic acid", "CCCCCCCCC=CCCCCCCCC(=O)O"),
+        // --- ders kitabı ilaçları ve vitaminler
+        KnownMolecule("aspirin", "aspirin", "CC(=O)OC1=CC=CC=C1C(=O)O", ["asetilsalisilik asit"]),
+        KnownMolecule("parasetamol", "paracetamol", "CC(=O)NC1=CC=C(O)C=C1", ["asetaminofen", "acetaminophen"]),
+        KnownMolecule("kafein", "caffeine", "CN1C=NC2=C1C(=O)N(C)C(=O)N2C"),
+        KnownMolecule("ibuprofen", "ibuprofen", "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O"),
+        KnownMolecule("nikotin", "nicotine", "CN1CCCC1C1=CN=CC=C1"),
+        KnownMolecule("askorbik asit", "ascorbic acid", "OCC(O)C1OC(=O)C(O)=C1O", ["c vitamini", "vitamin c"]),
+        KnownMolecule("sitrik asit", "citric acid", "OC(=O)CC(O)(CC(=O)O)C(=O)O", ["limon asidi"]),
+        // --- çözücüler ve reaktifler
+        KnownMolecule("dimetil sülfoksit", "dimethyl sulfoxide", "CS(C)=O", ["dmso"]),
+        KnownMolecule("tetrahidrofuran", "tetrahydrofuran", "C1CCOC1", ["thf"]),
+        KnownMolecule("dimetilformamit", "dimethylformamide", "CN(C)C=O", ["dmf"]),
+        KnownMolecule("piridin", "pyridine", "C1=CC=NC=C1"),
+        KnownMolecule("heptan", "heptane", "CCCCCCC"),
+        KnownMolecule("oktan", "octane", "CCCCCCCC"),
+        // --- yaygın iyonlar
+        KnownMolecule("hidroksit", "hydroxide", "[OH-]"),
+        KnownMolecule("amonyum", "ammonium", "[NH4+]"),
+        KnownMolecule("hidronyum", "hydronium", "[OH3+]", ["oksonyum"]),
+        KnownMolecule("sülfat", "sulfate", "[O-]S(=O)(=O)[O-]", ["sulfat"]),
+        KnownMolecule("nitrat", "nitrate", "[O-][N+](=O)[O-]"),
+        KnownMolecule("karbonat iyonu", "carbonate", "[O-]C(=O)[O-]"),
+        KnownMolecule("fosfat", "phosphate", "[O-]P(=O)([O-])[O-]"),
     ]
 
     private static func key(_ s: String) -> String {
@@ -135,7 +192,8 @@ enum KnownMolecules {
     }()
     private static let hills: [String: KnownMolecule] = {
         var m: [String: KnownMolecule] = [:]
-        for k in all where m[k.hill] == nil { m[k.hill] = k }
+        // v64 K11 yüklü iyonlar kapalı formülle eşleşmez
+        for k in all where m[k.hill] == nil && k.molecule().charge == 0 { m[k.hill] = k }
         return m
     }()
     private static let signatures: [String: KnownMolecule] = {
@@ -145,6 +203,30 @@ enum KnownMolecules {
     }()
 
     static func byName(_ text: String) -> KnownMolecule? { names[key(text)] }
+
+    /// v64 K9 yazılan ada en yakın en çok [n] bilinen ad (harf düzeltme uzaklığıyla; Android `similar`).
+    static func similar(_ text: String, _ n: Int = 3) -> [String] {
+        let k = Array(key(text))
+        if k.isEmpty { return [] }
+        func dist(_ a: [Character], _ b: [Character]) -> Int {
+            var d = Array(0...b.count)
+            if a.isEmpty { return b.count }
+            for i in 1...a.count {
+                var prev = d[0]; d[0] = i
+                if b.isEmpty { continue }
+                for j in 1...b.count {
+                    let t = d[j]
+                    d[j] = min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] == b[j - 1] ? 0 : 1))
+                    prev = t
+                }
+            }
+            return d[b.count]
+        }
+        let limit = max(2, k.count / 3)
+        // Kotlin `sortedBy` gibi kararlı sıralama (eşitlikte listedeki sıra)
+        return all.enumerated().map { ($0.element.name, dist(k, Array(key($0.element.name))), $0.offset) }.filter { $0.1 <= limit }
+            .sorted { $0.1 != $1.1 ? $0.1 < $1.1 : $0.2 < $1.2 }.prefix(n).map(\.0)
+    }
     static func byHill(_ hill: String) -> KnownMolecule? { hills[hill] }
     static func bySignature(_ m: Molecule) -> KnownMolecule? { signatures[m.signature()] }
 }

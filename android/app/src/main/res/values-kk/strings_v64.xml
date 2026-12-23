@@ -212,4 +212,28 @@
     <string name="v64_param_help">%1$s туралы</string>
     <string name="v64_param_help_range">%1$s үшін жарамды аралық: %2$s – %3$s %4$s</string>
     <string name="v64_param_help_step">Қадам: %1$s</string>
+    <string name="v64_anim_open">Жандандыру</string>
+    <string name="v64_anim_play">Ойнату</string>
+    <string name="v64_anim_pause">Кідірту</string>
+    <string name="v64_anim_stop">Тоқтату</string>
+    <string name="v64_anim_loop">Қайталау</string>
+    <string name="v64_anim_trace">Із қалдыру</string>
+    <string name="v64_anim_freeze">Осы кадрды бекіту</string>
+    <string name="v64_anim_speed">Жылдамдық</string>
+    <string name="v64_anim_motion">Қозғалыс</string>
+    <string name="v64_anim_sweep">Өзгерту: %1$s</string>
+    <string name="v64_anim_time">Уақыт</string>
+    <string name="v64_steps">Шешу қадамдары</string>
+    <string name="v64_planet">Ауырлық күші</string>
+    <string name="v64_planet_earth">Жер</string>
+    <string name="v64_planet_moon">Ай</string>
+    <string name="v64_planet_mars">Марс</string>
+    <string name="v64_planet_jupiter">Юпитер</string>
+    <string name="v64_eq_no_arrow">Теңдеуде көрсеткі жоқ</string>
+    <string name="v64_eq_unbalanced">%1$s теңескен жоқ: сол жақта %2$s, оң жақта %3$s</string>
+    <string name="v64_eq_cannot">Бұл теңдеуді теңестіру мүмкін емес</string>
+    <string name="v64_eq_charge">Заряд</string>
+    <string name="v64_eq_why_no_arrow">Әрекеттесушілер мен өнімдерді көрсеткімен бөліңіз: CH4 + 2O2 -> CO2 + 2H2O. Тепе-теңдік үшін &lt;=> жазыңыз.</string>
+    <string name="v64_eq_why_unbalanced">Массаның сақталуы: әр элементтің атом саны мен жалпы заряд екі жақта тең болуы керек. Теңескен коэффициенттер үшін ұсынысты түртіңіз.</string>
+    <string name="v64_eq_why_cannot">Бір жақтағы элемент екінші жақта жоқ немесе бұл заттардан бір реакция құралмайды. Формулалар мен екі жақты тексеріңіз.</string>
 </resources>

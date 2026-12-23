@@ -212,4 +212,28 @@
     <string name="v64_param_help">About %1$s</string>
     <string name="v64_param_help_range">Valid range for %1$s: %2$s – %3$s %4$s</string>
     <string name="v64_param_help_step">Step: %1$s</string>
+    <string name="v64_anim_open">Animate</string>
+    <string name="v64_anim_play">Play</string>
+    <string name="v64_anim_pause">Pause</string>
+    <string name="v64_anim_stop">Stop</string>
+    <string name="v64_anim_loop">Loop</string>
+    <string name="v64_anim_trace">Leave trace</string>
+    <string name="v64_anim_freeze">Keep this frame</string>
+    <string name="v64_anim_speed">Speed</string>
+    <string name="v64_anim_motion">Motion</string>
+    <string name="v64_anim_sweep">Sweep: %1$s</string>
+    <string name="v64_anim_time">Time</string>
+    <string name="v64_steps">Solution steps</string>
+    <string name="v64_planet">Gravity</string>
+    <string name="v64_planet_earth">Earth</string>
+    <string name="v64_planet_moon">Moon</string>
+    <string name="v64_planet_mars">Mars</string>
+    <string name="v64_planet_jupiter">Jupiter</string>
+    <string name="v64_eq_no_arrow">The equation has no arrow</string>
+    <string name="v64_eq_unbalanced">%1$s is not balanced: %2$s on the left, %3$s on the right</string>
+    <string name="v64_eq_cannot">This equation can\'t be balanced</string>
+    <string name="v64_eq_charge">Charge</string>
+    <string name="v64_eq_why_no_arrow">Separate reactants and products with an arrow: CH4 + 2O2 -> CO2 + 2H2O. Use &lt;=> for an equilibrium.</string>
+    <string name="v64_eq_why_unbalanced">Conservation of mass: each element\'s atom count and the total charge must be equal on both sides. Tap the suggestion to write balanced coefficients.</string>
+    <string name="v64_eq_why_cannot">An element on one side is missing from the other, or these species don\'t form a single reaction. Check the formulas and both sides.</string>
 </resources>

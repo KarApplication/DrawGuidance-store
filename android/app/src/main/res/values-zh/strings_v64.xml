@@ -212,4 +212,28 @@
     <string name="v64_param_help">关于 %1$s</string>
     <string name="v64_param_help_range">%1$s 的有效范围：%2$s – %3$s %4$s</string>
     <string name="v64_param_help_step">步长：%1$s</string>
+    <string name="v64_anim_open">动画</string>
+    <string name="v64_anim_play">播放</string>
+    <string name="v64_anim_pause">暂停</string>
+    <string name="v64_anim_stop">停止</string>
+    <string name="v64_anim_loop">循环</string>
+    <string name="v64_anim_trace">留下轨迹</string>
+    <string name="v64_anim_freeze">固定此帧</string>
+    <string name="v64_anim_speed">速度</string>
+    <string name="v64_anim_motion">运动</string>
+    <string name="v64_anim_sweep">扫描：%1$s</string>
+    <string name="v64_anim_time">时间</string>
+    <string name="v64_steps">解题步骤</string>
+    <string name="v64_planet">重力</string>
+    <string name="v64_planet_earth">地球</string>
+    <string name="v64_planet_moon">月球</string>
+    <string name="v64_planet_mars">火星</string>
+    <string name="v64_planet_jupiter">木星</string>
+    <string name="v64_eq_no_arrow">方程式中没有箭头</string>
+    <string name="v64_eq_unbalanced">%1$s 不平衡：左边 %2$s，右边 %3$s</string>
+    <string name="v64_eq_cannot">此方程式无法配平</string>
+    <string name="v64_eq_charge">电荷</string>
+    <string name="v64_eq_why_no_arrow">用箭头分开反应物和生成物：CH4 + 2O2 -> CO2 + 2H2O。可逆反应用 &lt;=>。</string>
+    <string name="v64_eq_why_unbalanced">质量守恒：每种元素的原子数和总电荷在两边必须相等。点按建议即可填入配平系数。</string>
+    <string name="v64_eq_why_cannot">一边的元素在另一边没有，或这些物质不能构成一个反应。请检查化学式和两边。</string>
 </resources>

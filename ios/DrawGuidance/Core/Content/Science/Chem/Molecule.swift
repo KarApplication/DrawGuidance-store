@@ -12,6 +12,8 @@ struct ChemElement {
     let radius: Double
     let color: String
     var metal = false
+    /// v64 K9 değerleri element grubundan türetildi.
+    var derived = false
 }
 
 enum Elements {
@@ -44,7 +46,62 @@ enum Elements {
         ChemElement(symbol: "Ne", valences: [0], ve: 8, mass: 20.180, radius: 0.58, color: "#80DEEA"),
         ChemElement(symbol: "Ar", valences: [0], ve: 8, mass: 39.948, radius: 1.06, color: "#80DEEA"),
     ]
-    private static let bySymbol: [String: ChemElement] = Dictionary(list.map { ($0.symbol, $0) }, uniquingKeysWith: { a, _ in a })
+    private static let core: [String: ChemElement] = Dictionary(list.map { ($0.symbol, $0) }, uniquingKeysWith: { a, _ in a })
+
+    /// v64 K9 (fen planı Madde 2) 118 elementin hepsi: ayrıntılı verisi olmayanlar element grubundan türetilir (Android ile aynı).
+    private static let bySymbol: [String: ChemElement] = {
+        var m = core
+        for pt in PeriodicTable.all where m[pt.symbol] == nil { m[pt.symbol] = derived(pt) }
+        return m
+    }()
+
+    private static func derived(_ pt: PtElement) -> ChemElement {
+        let v: ([Int], Int, Bool)
+        switch pt.kind {
+        case .ALKALI: v = ([1], 1, true)
+        case .ALKALINE: v = ([2], 2, true)
+        case .TRANSITION: v = ([2, 3], 2, true)
+        case .LANTHANIDE, .ACTINIDE: v = ([3], 3, true)
+        case .POST_TRANSITION:
+            switch pt.symbol {
+            case "Ga", "In", "Tl", "Nh": v = ([3], 3, true)
+            case "Sn", "Pb", "Fl": v = ([2, 4], 4, true)
+            case "Bi", "Mc": v = ([3, 5], 5, true)
+            default: v = ([2, 4], 6, true)
+            }
+        case .METALLOID:
+            switch pt.symbol {
+            case "Ge": v = ([4], 4, false)
+            case "As", "Sb": v = ([3, 5], 5, false)
+            case "Te": v = ([2, 4, 6], 6, false)
+            default: v = ([2, 4], 6, false)
+            }
+        case .HALOGEN: v = ([1], 7, false)
+        case .NOBLE:
+            switch pt.symbol {
+            case "Xe": v = ([0, 2, 4, 6], 8, false)
+            case "Kr": v = ([0, 2], 8, false)
+            default: v = ([0], 8, false)
+            }
+        case .NONMETAL: v = ([2], 6, false)
+        }
+        let z = Double(min(pt.z, 100))
+        let radius = v.2 ? 1.35 + 0.004 * z : 0.7 + 0.006 * z
+        return ChemElement(symbol: pt.symbol, valences: v.0, ve: v.1, mass: pt.mass, radius: radius, color: pt.kind.color, metal: v.2, derived: true)
+    }
+
+    /// v64 K9 element olmayan yazım için öneri ("CL" → "Cl", "co" → "Co", "CO").
+    static func suggest(_ text: String) -> [String] {
+        if text.isEmpty || text.count > 3 { return [] }
+        var out: [String] = []
+        let cap = text.prefix(1).uppercased() + text.dropFirst().lowercased()
+        if known(cap) && cap != text { out.append(cap) }
+        if text.count == 2 {
+            let a = String(text.first!).uppercased(), b = String(text.last!).uppercased()
+            if known(a) && known(b) && !out.contains(a + b) { out.append(a + b) }
+        }
+        return out
+    }
 
     static subscript(_ symbol: String) -> ChemElement? { bySymbol[symbol] }
     static func known(_ symbol: String) -> Bool { bySymbol[symbol] != nil }
@@ -296,9 +353,15 @@ func javaRadix36(_ v: Int32) -> String { String(Int64(v), radix: 36) }
 
 /// Kimya okuma hatası.
 struct ChemError: Equatable, CustomStringConvertible, Error {
-    enum Code: String { case EMPTY, SYNTAX, UNKNOWN_ELEMENT, VALENCE, HYDROGEN_COUNT, TOO_LARGE, IONIC, PARENTHESIS, RING }
+    enum Code: String { case EMPTY, UNSUPPORTED_ELEMENT, UNKNOWN_SYMBOL, CHARGE, UNKNOWN_NAME, SYNTAX, UNKNOWN_ELEMENT, VALENCE, HYDROGEN_COUNT, TOO_LARGE, IONIC, PARENTHESIS, RING, NO_ARROW, UNBALANCED, CANNOT_BALANCE }
     let code: Code
     var arg: String = ""
     var pos: Int = -1
+    /// v64 K9 sorunlu bölümün sonu, öneri ("|" ile), okuma yolu, sorunlu atom ve ayrıntı (Android ile aynı).
+    var end: Int = -1
+    var hint: String = ""
+    var readAs: String = ""
+    var atom: Int = -1
+    var detail: String = ""
     var description: String { arg.isEmpty ? code.rawValue : "\(code.rawValue):\(arg)" }
 }

@@ -105,11 +105,11 @@ class V45ChemistryTest {
     @Test
     fun errorsAreSpecific() {
         assertEquals(ChemError.Code.EMPTY, err("  ").code)
-        assertEquals(ChemError.Code.UNKNOWN_ELEMENT, err("XyZ").code)
+        assertEquals(ChemError.Code.UNKNOWN_SYMBOL, err("XyZ").code) // v64 K9 element değil
         assertEquals(ChemError.Code.HYDROGEN_COUNT, err("CH5").code)
         assertEquals(ChemError.Code.HYDROGEN_COUNT, err("C2H7").code)
         assertEquals(ChemError.Code.IONIC, err("Fe2O3").code)
-        assertEquals(ChemError.Code.TOO_LARGE, err("C50H102").code)
+        assertEquals(ChemError.Code.TOO_LARGE, err("C130H262").code) // v64 K9 sınır 120
         assertEquals(ChemError.Code.PARENTHESIS, err("C(").code)
         assertEquals(ChemError.Code.RING, err("C1CC").code)
         assertEquals("C", err("CH3CH2").arg) // CH2'nin bir bağı eksik
@@ -136,7 +136,7 @@ class V45ChemistryTest {
             val unsat = m.bonds.sumOf { it.order - 1 } + m.rings().size
             assertEquals("$f doymamışlık", dbe, unsat)
         }
-        assertTrue(read("C7H16").example)
+        assertTrue(read("C10H22").example)
         assertTrue(read("C9H12").mol.rings().isNotEmpty())
         // C2H6O bilinen (etanol), örnek değil
         assertFalse(read("C2H6O").example)
@@ -150,7 +150,8 @@ class V45ChemistryTest {
         for (k in all) {
             val m = k.molecule()
             assertEquals(k.name, -1, m.valenceError())
-            assertEquals(k.name, 0, m.charge)
+            // v64 K11 yaygın iyonlar (hidroksit, sülfat…) yüklüdür; tuzlar ve moleküller yüksüz
+            if (k.name in IONS) assertTrue(k.name, m.charge != 0) else assertEquals(k.name, 0, m.charge)
             // yapı imzası tekil: tablo girdisi kendi yapısından tanınır
             assertEquals(k.name, k, KnownMolecules.bySignature(m))
             assertEquals(k.name, k, KnownMolecules.byName(k.name))
@@ -264,7 +265,7 @@ class V45ChemistryTest {
         assertEquals("CH₃COOH", label)
         assertTrue(m.paths(raw).first { it.tag == "formula:1" }.label!!.contains("asetik asit"))
         // bilinmeyen kapalı formül: örnek yapı
-        val ex = (m.apply(null, "C7H16") as ParamApply.Ok).params
+        val ex = (m.apply(null, "C10H22") as ParamApply.Ok).params
         assertTrue(m.paths(ex).first { it.tag == "formula:1" }.label!!.startsWith("örnek yapı"))
         // hatalı formül: kimya hatası, değerler değişmez
         val bad = m.apply(raw, "CH5")
@@ -309,5 +310,9 @@ class V45ChemistryTest {
             val other = (model.apply(null, "CH4") as ParamApply.Ok).params
             assertNotEquals(id, model.paths(null).size, model.paths(other).size)
         }
+    }
+
+    private companion object {
+        val IONS = setOf("hidroksit", "amonyum", "hidronyum", "sülfat", "nitrat", "karbonat iyonu", "fosfat")
     }
 }

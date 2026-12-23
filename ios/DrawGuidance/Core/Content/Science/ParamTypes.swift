@@ -9,6 +9,10 @@ struct ParamError: Equatable {
     var code: Code
     var detail: String = ""
     var math: MathError? = nil
+    /// v64 K9 kimya hatası, sorunlu parametre ve öneri (Android ile aynı).
+    var chem: ChemError? = nil
+    var key: String = ""
+    var hint: String = ""
 }
 
 /// Uygulama sonucu (Android `ParamApply`).

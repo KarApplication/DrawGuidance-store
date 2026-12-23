@@ -3990,3 +3990,64 @@ Yön	Direction
 Örtüşme	Overlap
 Üst eşik	High threshold
 {0} renk palete eklendi	{0} colors added to the palette
+A açısı	Angle A
+Alan	Area
+Atom numarası	Atomic number
+Atış açısı	Launch angle
+B açısı	Angle B
+Başlangıç nüfusu	Initial population
+Büküm zamanı	Inflection time
+Büyüme hızı	Growth rate
+Büyütme	Magnification
+C açısı	Angle C
+Cismin uzaklığı	Object distance
+Dalga sayısı	Wave number
+En büyük akım	Maximum current
+En büyük yükseklik	Maximum height
+Eğim açısı	Incline angle
+Formül	Formula
+Genlik açısı	Angular amplitude
+Gerilim (I_max'ta)	Voltage (at I_max)
+Görüntünün uzaklığı	Image distance
+Kenar sayısı	Number of sides
+Kenar uzunluğu	Side length
+Kuvvet	Force
+Kuvvet kolu	Effort arm
+Kuvvetin açısı	Angle of the force
+Makaranın ağırlığı	Weight of the pulley
+Menzil	Range
+Normal kuvvet	Normal force
+Odak uzaklığı	Focal length
+Periyot	Period
+Sürtünme katsayısı	Friction coefficient
+Sürtünme kuvveti	Friction force
+Taşıma kapasitesi	Carrying capacity
+Uygulanan kuvvet	Applied force
+Uzama	Extension
+Uçuş süresi	Flight time
+Yay kuvveti	Spring force
+Yay sabiti	Spring constant
+Yer çekimi ivmesi	Gravitational acceleration
+Yük kolu	Load arm
+Yükselme	Rise
+Yükün ağırlığı	Weight of the load
+a katsayısı	Coefficient a
+a kenarı	Side a
+b katsayısı	Coefficient b
+b kenarı	Side b
+c katsayısı	Coefficient c
+c kenarı	Side c
+Çap	Diameter
+Çekilen ip	Rope pulled
+Çevre	Perimeter
+İlk hız	Initial speed
+İp uzunluğu	String length
+İvme	Acceleration
+İç açı	Interior angle
+Kimyasal denklem	Chemical equation
+Denklem	Equation
+denklem	equation
+tepkime	reaction
+denkleştirme	balancing
+katsayı	coefficient
+kütlenin korunumu	conservation of mass

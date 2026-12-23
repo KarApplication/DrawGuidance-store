@@ -11,6 +11,7 @@ import com.karapp.drawguidance.ui.drawing.ShapeRegistry
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 /**
  * v45 parametreli şekillerin (fizik, geometri, molekül…) düzenlenmesi: Düzenle'de açılan değer/formül penceresinin
@@ -26,7 +27,11 @@ class ParamShapeController(
     /** Son formül uygulamasının hatası (yoksa null). */
     val error: StateFlow<ParamError?> = _error.asStateFlow()
 
-    fun clearError() { _error.value = null }
+    fun clearError() { _error.value = null; _lastInput.value = "" }
+
+    private val _lastInput = MutableStateFlow("")
+    /** v64 K9 hatalı uygulanan son metin (hata kutusunda sorunlu bölüm altı çizili gösterilir). */
+    val lastInput: StateFlow<String> = _lastInput.asStateFlow()
 
     /** Seçili şeklin modeli (parametreli değilse null). */
     fun model(stroke: Stroke? = selected()): ParamModel? = stroke?.shape?.kind?.let { ShapeRegistry.paramModel(it) }
@@ -36,16 +41,18 @@ class ParamShapeController(
 
     /** Formül alanına yazılanı uygular; başarılıysa true. */
     fun applyFormula(text: String): Boolean {
+        stopAnim() // v64 K10 değer değişince canlandırma biter
         val stroke = selected() ?: return false
         val model = model(stroke) ?: return false
         return when (val r = model.apply(raw(stroke), text)) {
             is ParamApply.Ok -> { _error.value = null; commit(stroke, r.params); true }
-            is ParamApply.Failed -> { _error.value = r.error; false }
+            is ParamApply.Failed -> { _lastInput.value = text; _error.value = r.error; false }
         }
     }
 
     /** Tek sayısal değer (alan ya da adım düğmesi); birlikte geçersizse uygulanmaz. */
     fun setValue(key: String, value: Double): Boolean {
+        stopAnim() // v64 K10 değer değişince canlandırma biter
         val stroke = selected() ?: return false
         val model = model(stroke) ?: return false
         val next = model.setValue(raw(stroke), key, value) ?: return false
@@ -56,6 +63,7 @@ class ParamShapeController(
 
     /** Metin değeri (ör. molekül görünümü). */
     fun setText(key: String, text: String) {
+        stopAnim() // v64 K10 değer değişince canlandırma biter
         val stroke = selected() ?: return
         val model = model(stroke) ?: return
         commit(stroke, model.withText(raw(stroke), key, text))
@@ -74,6 +82,114 @@ class ParamShapeController(
         store.select(setOf(stroke.id))
     }
 
+    // --- v64 K10 (F1) canlandırma: zamana bağlı hareket ya da parametre tarama ---
+
+    /** Canlandırma durumu: [sweep] boşsa zamana bağlı hareket; doluysa o parametre aralığında gidip gelir. */
+    data class Anim(
+        val strokeId: String,
+        val playing: Boolean = true,
+        val speed: Float = 1f,
+        val loop: Boolean = true,
+        val trace: Boolean = false,
+        val sweep: String? = null,
+        /** Geçen süre (s). */
+        val t: Double = 0.0,
+        /** Bir tur (s). */
+        val period: Double = 2.0,
+    )
+
+    private val _anim = MutableStateFlow<Anim?>(null)
+    val anim: StateFlow<Anim?> = _anim.asStateFlow()
+    private var animJob: kotlinx.coroutines.Job? = null
+    private val animScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main.immediate + kotlinx.coroutines.SupervisorJob())
+
+    /** Seçili şekil canlandırılabilir mi (hareketi ya da taranacak parametresi var mı). */
+    fun canAnimate(stroke: Stroke? = selected()): Boolean {
+        val m = model(stroke) ?: return false
+        return m.motionPeriod(m.values(raw(stroke))) != null || m.sweepable().isNotEmpty()
+    }
+
+    /** Canlandırmayı başlatır: hareketi olan şekilde zaman, yoksa ilk taranabilir parametre. */
+    fun startAnim(sweep: String? = null) {
+        val stroke = selected() ?: return
+        val m = model(stroke) ?: return
+        val v = m.values(raw(stroke))
+        val motion = m.motionPeriod(v)
+        val key = sweep ?: if (motion == null) m.sweepable().firstOrNull()?.key else null
+        if (motion == null && key == null) return
+        val period = if (key != null) 4.0 else motion!!.coerceIn(0.3, 30.0)
+        _anim.value = Anim(stroke.id, sweep = key, period = period, trace = _anim.value?.trace ?: false, speed = _anim.value?.speed ?: 1f)
+        frame()
+        animJob?.cancel()
+        animJob = animScope.launch {
+            var last = android.os.SystemClock.uptimeMillis()
+            while (true) {
+                kotlinx.coroutines.delay(33)
+                val now = android.os.SystemClock.uptimeMillis()
+                val a = _anim.value ?: break
+                if (a.playing) {
+                    var t = a.t + (now - last) / 1000.0 * a.speed
+                    if (t >= a.period && !a.loop) { t = a.period; _anim.value = a.copy(t = t, playing = false) } else _anim.value = a.copy(t = t)
+                    frame()
+                }
+                last = now
+            }
+        }
+    }
+
+    fun togglePlay() { _anim.value?.let { _anim.value = it.copy(playing = !it.playing) } }
+    fun setSpeed(speed: Float) { _anim.value?.let { _anim.value = it.copy(speed = speed) } }
+    fun toggleLoop() { _anim.value?.let { _anim.value = it.copy(loop = !it.loop) } }
+    fun toggleTrace() { _anim.value?.let { _anim.value = it.copy(trace = !it.trace); frame() } }
+    /** Zaman çubuğu: [fraction] 0..1 (bir tur içinde). */
+    fun seek(fraction: Float) { _anim.value?.let { _anim.value = it.copy(t = it.period * fraction.coerceIn(0f, 1f), playing = false); frame() } }
+    fun setSweep(key: String?) { startAnim(key) }
+
+    /** Canlandırmayı durdurur; şekil eski haline döner. */
+    fun stopAnim() {
+        animJob?.cancel(); animJob = null
+        if (_anim.value != null) { _anim.value = null; store.endPreview() }
+    }
+
+    /** "Bu kareyi sabitle": o anki görünüm şekle yazılır (canlandırma biter; geri alınabilir). */
+    fun freezeFrame() {
+        val a = _anim.value ?: return
+        val values = frameParams(a) ?: return
+        stopAnim()
+        val stroke = store.canvas.value?.strokes?.firstOrNull { it.id == a.strokeId } ?: return
+        commit(stroke, values)
+    }
+
+    /** O anki karenin değerleri. */
+    private fun frameParams(a: Anim): Map<String, String>? {
+        val stroke = (store.canvas.value?.strokes)?.firstOrNull { it.id == a.strokeId } ?: return null
+        val m = model(stroke) ?: return null
+        val base = originalRaw(a.strokeId) ?: raw(stroke)
+        if (a.sweep != null) {
+            val d = m.def(a.sweep) ?: return null
+            // 0 → en küçük → en büyük → en küçük (gidip gelir)
+            val phase = (a.t % a.period) / a.period
+            val tri = if (phase < 0.5) phase * 2 else 2 - phase * 2
+            return base + (a.sweep to com.karapp.drawguidance.content.library.science.ParamModel.store(d.min + (d.max - d.min) * tri))
+        }
+        return base + (com.karapp.drawguidance.content.library.science.ParamValues.TIME to com.karapp.drawguidance.content.library.science.ParamModel.store(a.t)) +
+            (if (a.trace) mapOf(com.karapp.drawguidance.content.library.science.ParamValues.TRACE to "1") else emptyMap())
+    }
+
+    private var origin: Pair<String, Map<String, String>>? = null
+    private fun originalRaw(id: String): Map<String, String>? = origin?.takeIf { it.first == id }?.second
+
+    private fun frame() {
+        val a = _anim.value ?: return
+        val base = if (store.inPreview) null else store.canvas.value
+        if (base != null) origin = a.strokeId to (base.strokes.firstOrNull { it.id == a.strokeId }?.shape?.params.orEmpty())
+        val stroke = (store.canvas.value?.strokes)?.firstOrNull { it.id == a.strokeId } ?: return
+        val params = frameParams(a) ?: return
+        val next = rebuilt(stroke, params) ?: return
+        val all = store.canvas.value?.strokes ?: return
+        store.previewStrokes(all.map { if (it.id == a.strokeId) next.copy(order = it.order) else it })
+    }
+
     // --- Tutamaklar ---
 
     /** Tutamakların tuvaldeki yerleri (anahtar → nokta). */
@@ -90,6 +206,7 @@ class ParamShapeController(
 
     /** Sürükleme bir tutamaktan mı başlıyor? */
     fun beginDrag(point: Offset, tolerance: Float): Boolean {
+        stopAnim() // v64 K10 değer değişince canlandırma biter
         dragKey = null
         val stroke = selected() ?: return false
         val hit = handles(stroke).minByOrNull { (it.second - point).getDistance() } ?: return false

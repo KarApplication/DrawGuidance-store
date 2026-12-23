@@ -102,6 +102,28 @@ internal object ProjectileModel : ParamModel(
         lb.c((OX + end) / 2f, 0.97f, "R", 0.065f)
     }
 
+    // v64 K10 (F2) çözüm adımları: menzil, en büyük yükseklik, uçuş süresi
+    override fun steps(v: ParamValues): List<String> =
+        stepsFor("R = v²·sin(2θ)/g", v) + stepsFor("h = v²·sin²θ/(2g)", v) + stepsFor("t = 2v·sinθ/g", v)
+
+    // v64 K10 (F1) top yörüngede ilerler; hız bileşenleri (vx sabit, vy değişir) ve isteğe bağlı iz
+    override fun motionPeriod(v: ParamValues): Double = 2 * v["v"] * sin(rad(v["theta"])) / v["g"]
+
+    override fun drawMotion(b: VectorBuilder, lb: Lb, v: ParamValues, t: Double): Unit = with(b) {
+        val tf = motionPeriod(v)
+        val tt = if (tf > 0) t % tf else 0.0
+        val th = rad(v["theta"]); val sp = v["v"]; val g = v["g"]; val s = scale(v)
+        fun at(time: Double) = P(OX + (sp * cos(th) * time * s).toFloat(), GY - ((sp * sin(th) * time - g * time * time / 2) * s).toFloat())
+        if (v.trace && tt > 0) curve(samples = 60) { u -> at(tt * u) }.width(2f).stroke(Sc.RED).tag("trace")
+        val p = at(tt)
+        val vx = sp * cos(th); val vy = sp * sin(th) - g * tt
+        val k = 0.006f
+        vec(p.x, p.y, p.x + (vx * k).toFloat(), p.y, 0.03f, color = Sc.RAY, width = 1f)
+        if (abs(vy) > 0.3) vec(p.x, p.y, p.x, p.y - (vy * k).toFloat(), 0.03f, color = Sc.RAY, width = 1f)
+        circle(p.x, p.y, 0.035f).fill(Sc.RED).width(1f).tag("ball")
+        lb.c(p.x + (vx * k).toFloat() + 0.04f, p.y, "vx", 0.055f)
+    }
+
     override fun handles(v: ParamValues): List<ParamHandle> {
         val th = rad(v["theta"])
         val len = VEC0 + VEC_PER * v["v"].toFloat()
@@ -187,6 +209,19 @@ internal object WaveModel : ParamModel(
         lb.c(ax - 0.06f, AX + (a * YS / 2).toFloat(), "A", 0.07f)
     }
 
+    // v64 K10 (F1) dalga sağa ilerler (bir dalga boyu 2 sn); işaretli parçacık yalnız aşağı yukarı oynar
+    override fun motionPeriod(v: ParamValues): Double = 2.0
+
+    override fun drawMotion(b: VectorBuilder, lb: Lb, v: ParamValues, t: Double): Unit = with(b) {
+        val a = v["A"]; val k = v["k"]; val ph = 2 * PI * (t % 2.0) / 2.0
+        curve(samples = 240) { u -> val x = X_RANGE * u; P(X0 + (x * XS).toFloat(), AX - (a * sin(k * x - ph) * YS).toFloat()) }.width(2f).stroke(Sc.RED).tag("wave")
+        val x0 = X_RANGE * 0.3
+        val py = AX - (a * sin(k * x0 - ph) * YS).toFloat()
+        val px = X0 + (x0 * XS).toFloat()
+        line(px, AX - (a * YS).toFloat(), px, AX + (a * YS).toFloat()).dotted().width(0.6f)
+        circle(px, py, 0.03f).fill(Sc.RAY).width(1f).tag("particle")
+    }
+
     override fun handles(v: ParamValues): List<ParamHandle> {
         val c1 = PI / (2 * v["k"])
         return listOf(ParamHandle("crest", X0 + (c1 * XS).toFloat(), AX - (v["A"] * YS).toFloat()))
@@ -229,9 +264,12 @@ internal object SpringModel : ParamModel(
         val bx = REST + XS * v.f("x")
         hatch(0.1f, FLOOR, 0.1f, 0.1f, side = -1f, gap = 0.06f, len = 0.045f)
         hatch(0.1f, FLOOR, 1.72f, FLOOR, side = 1f, gap = 0.06f, len = 0.045f)
-        coil(0.1f, 0.55f, bx, 0.55f, turns = 11, r = 0.075f, lead = 0.07f, tilt = 0.4f)
-        rect(bx, 0.38f, 0.34f, FLOOR - 0.38f).fill(Sc.BLOCK).width(1.2f)
-        lb.c(bx + 0.17f, 0.55f, "m", 0.09f)
+        // v64 K10 canlandırılırken yay ve kütle hareketli parçada çizilir
+        if (v.time == null) {
+            coil(0.1f, 0.55f, bx, 0.55f, turns = 11, r = 0.075f, lead = 0.07f, tilt = 0.4f)
+            rect(bx, 0.38f, 0.34f, FLOOR - 0.38f).fill(Sc.BLOCK).width(1.2f)
+            lb.c(bx + 0.17f, 0.55f, "m", 0.09f)
+        }
         lb.c((0.1f + bx) / 2f, 0.4f, "k", 0.075f)
         line(REST, 0.22f, REST, FLOOR).dashed().width(0.7f)
         if (v["x"] > 0.005) {
@@ -242,6 +280,17 @@ internal object SpringModel : ParamModel(
             vec(bx + 0.34f, 0.47f, bx + 0.34f - fl - 0.04f, 0.47f, 0.035f, color = Sc.RED, width = 1f)
             lb.c(bx + 0.34f - fl / 2f - 0.02f, 0.43f, "F", 0.065f, Sc.RED)
         }
+    }
+
+    /** v64 K10 (F1) kütle (1 kg kabul) x genliğiyle titreşir: ω = √(k/m). */
+    override fun motionPeriod(v: ParamValues): Double = 2 * PI / sqrt(v["k"])
+
+    override fun drawMotion(b: VectorBuilder, lb: Lb, v: ParamValues, t: Double): Unit = with(b) {
+        val pos = v["x"] * cos(sqrt(v["k"]) * t)
+        val bx = REST + XS * pos.toFloat()
+        coil(0.1f, 0.55f, bx, 0.55f, turns = 11, r = 0.075f, lead = 0.07f, tilt = 0.4f)
+        rect(bx, 0.38f, 0.34f, FLOOR - 0.38f).fill(Sc.BLOCK).width(1.2f).tag("mass")
+        lb.c(bx + 0.17f, 0.55f, "m", 0.09f)
     }
 
     override fun handles(v: ParamValues) = listOf(ParamHandle("mass", REST + XS * v.f("x") + 0.17f, 0.55f))
@@ -288,9 +337,12 @@ internal object PendulumModel : ParamModel(
         line(PX, PY, left.x, left.y).dashed().width(0.8f)
         circle(left.x, left.y, BR).dashed().width(0.8f)
         val right = bob(amp)
-        line(PX, PY, right.x, right.y).width(1.1f)
-        circle(right.x, right.y, BR).fill("#90A4AE").width(1.2f)
-        shine(right.x, right.y, BR)
+        // v64 K10 canlandırılırken top hareketli parçada salınır
+        if (v.time == null) {
+            line(PX, PY, right.x, right.y).width(1.1f)
+            circle(right.x, right.y, BR).fill("#90A4AE").width(1.2f)
+            shine(right.x, right.y, BR)
+        } else circle(right.x, right.y, BR).dashed().width(0.8f)
         dot(PX, PY, 0.014f)
         if (amp > 3f) {
             angleArc(PX, PY, 0.14f, 90f - amp, amp)
@@ -299,6 +351,18 @@ internal object PendulumModel : ParamModel(
         }
         val mid = P((PX + right.x) / 2f + 0.05f, (PY + right.y) / 2f - 0.03f)
         lb.c(mid.x, mid.y, "L", 0.065f)
+    }
+
+    /** v64 K10 (F1) θ(t) = θ₀·cos(2πt/T). */
+    override fun motionPeriod(v: ParamValues): Double = 2 * PI * sqrt(v["L"] / v["g"])
+
+    override fun drawMotion(b: VectorBuilder, lb: Lb, v: ParamValues, t: Double): Unit = with(b) {
+        val l = LS * v.f("L") * scale(v)
+        val phi = v["theta"] * cos(2 * PI * t / motionPeriod(v))
+        val p = P(PX + l * sin(Math.toRadians(phi)).toFloat(), PY + l * cos(Math.toRadians(phi)).toFloat())
+        line(PX, PY, p.x, p.y).width(1.1f)
+        circle(p.x, p.y, BR).fill("#90A4AE").width(1.2f).tag("bob")
+        shine(p.x, p.y, BR)
     }
 
     override fun handles(v: ParamValues): List<ParamHandle> {
@@ -467,7 +531,9 @@ internal object InclineModel : ParamModel(
         val nv = P(u.y, -u.x)
         val along = min(0.72f, hypot(top.x - p0.x, top.y - p0.y) * 0.55f)
         val c = P(p0.x + u.x * along + nv.x * 0.1f, p0.y + u.y * along + nv.y * 0.1f)
-        group(rotate = -th.toFloat(), px = c.x, py = c.y) { rect(c.x - 0.1f, c.y - 0.1f, 0.2f, 0.2f).fill(Sc.BLOCK).width(1.2f) }
+        // v64 K10 canlandırılırken blok hareketli parçada kayar (yerinde kesik çizgili kalır)
+        if (v.time == null) group(rotate = -th.toFloat(), px = c.x, py = c.y) { rect(c.x - 0.1f, c.y - 0.1f, 0.2f, 0.2f).fill(Sc.BLOCK).width(1.2f) }
+        else group(rotate = -th.toFloat(), px = c.x, py = c.y) { rect(c.x - 0.1f, c.y - 0.1f, 0.2f, 0.2f).dashed().width(0.8f) }
         val g = 0.3f
         vec(c.x, c.y, c.x, c.y + g, 0.045f)
         val nlen = 0.3f * cos(rad(th)).toFloat()
@@ -480,6 +546,29 @@ internal object InclineModel : ParamModel(
         angleArc(p0.x, p0.y, 0.2f, -th.toFloat(), th.toFloat())
         val pt = onCircle(p0.x, p0.y, 0.28f, -th.toFloat() / 2.4f)
         lb.c(pt.x, pt.y, "θ", 0.065f)
+    }
+
+    /** v64 K10 (F1) blok 2 m'lik yolu a ivmesiyle kayar; μ yeterliyse (a = 0) kaymaz, canlandırma yalnız taramadır. */
+    private const val PATH_M = 2.0
+
+    override fun motionPeriod(v: ParamValues): Double? = acc(v).takeIf { it > 1e-6 }?.let { sqrt(2 * PATH_M / it) + 0.6 }
+
+    override fun drawMotion(b: VectorBuilder, lb: Lb, v: ParamValues, t: Double): Unit = with(b) {
+        val th = v["theta"]
+        val base = min(BASE.toDouble(), 0.72 / tan(rad(th))).toFloat()
+        val top = P(p0.x + base, (0.9 - base * tan(rad(th))).toFloat())
+        val u = P(cos(rad(th)).toFloat(), -sin(rad(th)).toFloat())
+        val nv = P(u.y, -u.x)
+        val len = hypot(top.x - p0.x, top.y - p0.y)
+        val s0 = len - 0.13f; val s1 = 0.12f
+        val dist = min(PATH_M, acc(v) * t * t / 2)
+        val along = s0 - (s0 - s1) * (dist / PATH_M).toFloat()
+        val c = P(p0.x + u.x * along + nv.x * 0.1f, p0.y + u.y * along + nv.y * 0.1f)
+        group(rotate = -th.toFloat(), px = c.x, py = c.y) { rect(c.x - 0.1f, c.y - 0.1f, 0.2f, 0.2f).fill(Sc.BLOCK).width(1.2f).tag("block") }
+        // hız oku eğim boyunca aşağı, hızla büyür
+        val sp = min(acc(v) * t, sqrt(2 * acc(v) * PATH_M))
+        val k = (0.025 * sp).toFloat().coerceAtMost(0.35f)
+        if (k > 0.01f) vec(c.x, c.y, c.x - u.x * k, c.y - u.y * k, 0.035f, color = Sc.RAY, width = 1f)
     }
 
     override fun handles(v: ParamValues): List<ParamHandle> {
@@ -542,6 +631,19 @@ internal object OhmModel : ParamModel(
         }
         line(X(0.0), Y(0.0), X(imax), Y(v["R"] * imax)).stroke(Sc.BLUE).width(1.8f).tag("curve")
         dot(X(imax), Y(v["R"] * imax), 0.014f, Sc.BLUE)
+    }
+
+    /** v64 K10 (F1) akım 0'dan I_max'a artar; nokta doğru üzerinde ilerler. */
+    override fun motionPeriod(v: ParamValues): Double = 3.0
+
+    override fun drawMotion(b: VectorBuilder, lb: Lb, v: ParamValues, t: Double): Unit = with(b) {
+        val imax = v["Imax"]; val vm = vmax(v)
+        val i = imax * ((t % 3.0) / 3.0)
+        val u = v["R"] * i
+        val x = (L + (i / imax) * (R_ - L - 0.08f)).toFloat(); val y = (B - (u / vm) * (B - T)).toFloat()
+        line(x, B, x, y).dotted().width(0.7f); line(L, y, x, y).dotted().width(0.7f)
+        circle(x, y, 0.025f).fill(Sc.RED).width(1f).tag("point")
+        lb.c(x + 0.02f, y - 0.06f, "I = ${n(i)} A; V = ${n(u, 1)} V", 0.045f)
     }
 
     override fun handles(v: ParamValues): List<ParamHandle> {

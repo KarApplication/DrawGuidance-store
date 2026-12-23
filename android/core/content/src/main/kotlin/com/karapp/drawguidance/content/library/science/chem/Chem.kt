@@ -17,13 +17,30 @@ data class ChemResult(
     val known: KnownMolecule?,
     val example: Boolean,
     val kind: Kind,
+    /** v64 K9 uyarılar: çizilir ama not düşülür. */
+    val warnings: List<Warning> = emptyList(),
 ) {
     enum class Kind { NAME, FORMULA, CONDENSED, SMILES }
+
+    /** v64 K9 çizimi engellemeyen notlar. */
+    enum class Warning {
+        /** Kapalı formülden kurulan tek örnek izomer. */
+        EXAMPLE_ISOMER,
+        /** Kiral (@, @@) ve cis/trans (/, \) işaretleri okunup yok sayıldı. */
+        STEREO_IGNORED,
+        /** Büyük molekül: sadeleştirilmiş (iskelet) görünüm önerilir. */
+        LARGE,
+        /** Değerleri element grubundan türetilen element var (yaklaşık çizim). */
+        APPROX_ELEMENT,
+    }
 }
 
 object Chem {
-    /** Çizim için en çok ağır atom. */
-    const val MAX_ATOMS = 40
+    /** Çizim için en çok ağır atom (v64 K9: 40'tan 120'ye). */
+    const val MAX_ATOMS = 120
+
+    /** v64 K9 bu sayının üstünde iskelet görünümü önerilir. */
+    const val LARGE_ATOMS = 60
 
     private val SUB = "₀₁₂₃₄₅₆₇₈₉"
 
@@ -72,35 +89,81 @@ object Chem {
         KnownMolecules.byName(raw)?.let { k -> return ChemResult(k.molecule(), raw, k, false, ChemResult.Kind.NAME) }
         val s = normalize(raw)
         if (s.isEmpty()) throw ChemException(ChemError(ChemError.Code.EMPTY))
+        // v64 K9 her okuma yolu denenir, hatalar toplanır; kullanıcıya girdinin görünüşüne en uygun yolun hatası gösterilir
+        val errors = ArrayList<ChemError>()
+        fun attempt(kind: ChemResult.Kind, f: () -> ChemResult): ChemResult? =
+            try { f() } catch (e: ChemException) { errors += e.error.copy(readAs = kind.name); null }
         val formula = pureFormula(s)
         if (formula != null) {
             KnownMolecules.byHill(hill(formula))?.let { k -> return ChemResult(k.molecule(), raw, k, false, ChemResult.Kind.FORMULA) }
-            val mol = Isomer.example(formula)
-            return finish(mol, raw, ChemResult.Kind.FORMULA, example = true)
+            attempt(ChemResult.Kind.FORMULA) { finish(Isomer.example(formula), raw, ChemResult.Kind.FORMULA, example = true) }?.let { return it }
         }
-        val hasH = hasPlainH(s)
-        if (hasH) {
-            val cond = try { Condensed.parse(s) } catch (e: ChemException) {
-                // SMILES'ta açık H yalnız köşeli parantezde olur; yine de dene
-                val sm = try { Smiles.parse(s) } catch (_: ChemException) { null }
-                if (sm != null) return finish(sm, raw, ChemResult.Kind.SMILES, false)
-                throw e
-            }
-            return finish(cond, raw, ChemResult.Kind.CONDENSED, false)
-        }
-        return finish(Smiles.parse(s), raw, ChemResult.Kind.SMILES, false)
+        if (hasPlainH(s)) attempt(ChemResult.Kind.CONDENSED) { finish(Condensed.parse(s), raw, ChemResult.Kind.CONDENSED, false) }?.let { return it }
+        attempt(ChemResult.Kind.SMILES) { finish(Smiles.parse(s), raw, ChemResult.Kind.SMILES, false) }?.let { return it }
+        if (looksLikeName(raw)) errors += ChemError(ChemError.Code.UNKNOWN_NAME, raw, 0, raw.length, hint = KnownMolecules.similar(raw).joinToString("|"), readAs = ChemResult.Kind.NAME.name)
+        throw ChemException(pickError(raw, s, errors))
     }
 
     /** Okumayı dener: sonuç ya da hata. */
     fun tryRead(text: String): Pair<ChemResult?, ChemError?> = try { read(text) to null } catch (e: ChemException) { null to e.error }
 
+    /** v64 K9 ad gibi görünen metin (harf, boşluk, tire; en az 4 harf; büyük harfle başlayan formül değil). */
+    private fun looksLikeName(raw: String): Boolean {
+        val t = raw.trim()
+        if (t.length < 4 || t.any { !(it.isLetter() || it == ' ' || it == '-' || it.isDigit() || it == ',') }) return false
+        val letters = t.filter { it.isLetter() }
+        if (letters.length < 4) return false
+        // "etanol", "2-metilpropan": küçük harf ağırlıklı; "CH3OH" gibi formüller büyük harf ve sayı ağırlıklı
+        return letters.count { it.isLowerCase() } >= letters.length * 0.6
+    }
+
+    /**
+     * v64 K9 en olası okuma yolunun hatası: ad gibi görünüyorsa ad; köşeli parantez, bağ işareti ya da küçük harfli
+     * aromatik atom varsa SMILES; düz H varsa yarı açık formül; eşitlikte metnin en ilerisine kadar okuyabilen yol.
+     */
+    private fun pickError(raw: String, s: String, errors: List<ChemError>): ChemError {
+        if (errors.isEmpty()) return ChemError(ChemError.Code.SYNTAX, pos = 0)
+        val aromatic = s.indices.any { i -> s[i] in "cnosp" && (i == 0 || !s[i - 1].isUpperCase() || !Elements.known("${s[i - 1]}${s[i]}")) }
+        val smilesLike = s.any { it in "[]=#@\\/%" } || aromatic
+        // kapalı formül: her element bir kez geçer (CH5, C2H7); yarı açık formülde tekrar eder (CH3CH2OH)
+        val symbols = Regex("[A-Z][a-z]?").findAll(s).map { it.value }.toList()
+        val closedFormula = pureFormula(s) != null && symbols.size == symbols.toSet().size
+        val prefer = when {
+            looksLikeName(raw) && !smilesLike -> ChemResult.Kind.NAME
+            smilesLike -> ChemResult.Kind.SMILES
+            closedFormula -> ChemResult.Kind.FORMULA
+            hasPlainH(s) -> ChemResult.Kind.CONDENSED
+            // hidrojensiz, element tekrar eden yazım (CCNa, C(C)(C)C) SMILES'tır; formülde sayı yazılırdı (C4)
+            symbols.size != symbols.toSet().size -> ChemResult.Kind.SMILES
+            else -> ChemResult.Kind.FORMULA
+        }
+        val preferred = errors.firstOrNull { it.readAs == prefer.name }
+        // köşeli parantezsiz metal en açıklayıcı hatadır; genel "okunamadı" hatası, daha belirgin bir hata varsa gösterilmez
+        return preferred?.takeIf { it.code != ChemError.Code.SYNTAX }
+            // ad gibi görünen ama SMILES'a da benzeyen yazım ("kafeinn"): SMILES okunamadıysa ad hatası
+            ?: errors.firstOrNull { it.code == ChemError.Code.UNKNOWN_NAME }
+            ?: errors.firstOrNull { it.code == ChemError.Code.UNSUPPORTED_ELEMENT }
+            ?: preferred ?: errors.maxByOrNull { it.pos }!!
+    }
+
     private fun finish(mol: Molecule, raw: String, kind: ChemResult.Kind, example: Boolean): ChemResult {
         val heavy = mol.atoms.count { it.el != "H" }
-        if (heavy > MAX_ATOMS) throw ChemException(ChemError(ChemError.Code.TOO_LARGE, MAX_ATOMS.toString()))
+        if (heavy > MAX_ATOMS) throw ChemException(ChemError(ChemError.Code.TOO_LARGE, MAX_ATOMS.toString(), detail = "$heavy/$MAX_ATOMS"))
         val bad = mol.valenceError()
-        if (bad >= 0) throw ChemException(ChemError(ChemError.Code.VALENCE, mol.atoms[bad].el))
+        if (bad >= 0) {
+            val a = mol.atoms[bad]
+            val used = mol.bondSum(bad) + a.h
+            val allowed = Elements.valences(a.el, a.charge).joinToString(",")
+            throw ChemException(ChemError(ChemError.Code.VALENCE, a.el, atom = bad, detail = "$used/$allowed"))
+        }
         val known = KnownMolecules.bySignature(mol)
-        return ChemResult(mol, raw, known, example, kind)
+        val warnings = buildList {
+            if (example && known == null) add(ChemResult.Warning.EXAMPLE_ISOMER)
+            if (raw.any { it == '@' } || (kind == ChemResult.Kind.SMILES && raw.any { it == '/' || it == '\\' })) add(ChemResult.Warning.STEREO_IGNORED)
+            if (heavy > LARGE_ATOMS) add(ChemResult.Warning.LARGE)
+            if (mol.atoms.any { Elements[it.el]?.derived == true }) add(ChemResult.Warning.APPROX_ELEMENT)
+        }
+        return ChemResult(mol, raw, known, example, kind, warnings)
     }
 
     /** Köşeli parantez dışında 'H' (element olarak) var mı? */
@@ -238,7 +301,13 @@ internal object Smiles {
                         el = body[k].toString(); k++
                         if (k < body.length && body[k].isLowerCase() && Elements.known(el + body[k])) { el += body[k]; k++ }
                     }
-                    if (!Elements.known(el)) err(ChemError.Code.UNKNOWN_ELEMENT, el)
+                    if (!Elements.known(el)) {
+                        // "Xq" gibi iki harfli yazım bütün olarak gösterilir
+                        val shown = if (k < body.length && body[k].isLowerCase()) el + body[k] else el
+                        throw ChemException(ChemError(ChemError.Code.UNKNOWN_SYMBOL, shown, i + 1, i + 1 + k + shown.length - el.length, hint = Elements.suggest(shown).joinToString("|")))
+                    }
+                    // v64 K9 kiral işaret (@, @@) okunur, yok sayılır (uyarı)
+                    while (k < body.length && body[k] == '@') k++
                     var h = 0
                     if (k < body.length && body[k] == 'H' && el != "H") {
                         k++; h = 1
@@ -260,7 +329,21 @@ internal object Smiles {
                     if (c.isUpperCase()) {
                         el = c.toString()
                         if (i + 1 < s.length && ((c == 'C' && s[i + 1] == 'l') || (c == 'B' && s[i + 1] == 'r'))) { el += s[i + 1]; i++ }
-                        if (el !in ORGANIC) err(ChemError.Code.UNKNOWN_ELEMENT, el)
+                        // v64 K9 "Na", "Ca", "Si" gibi (ikinci harfi aromatik atom olmayan) köşeli parantezsiz element: "[Na]" önerilir
+                        if (el.length == 1 && i + 1 < s.length && s[i + 1].isLowerCase() && s[i + 1] !in AROMATIC && Elements.known(el + s[i + 1])) {
+                            val two = el + s[i + 1]
+                            throw ChemException(ChemError(ChemError.Code.UNSUPPORTED_ELEMENT, two, i, i + 2, hint = "[$two]"))
+                        }
+                        if (el !in ORGANIC) {
+                            // v64 K9 iki harfli element köşeli parantezsiz: gerçek elementse "[Na]" önerilir (H yazım hatasıdır, ayrı)
+                            val two = if (i + 1 < s.length && s[i + 1].isLowerCase()) el + s[i + 1] else null
+                            val real = listOfNotNull(two, el).firstOrNull { it != "H" && Elements.known(it) }
+                            if (real != null) throw ChemException(ChemError(ChemError.Code.UNSUPPORTED_ELEMENT, real, i, i + real.length, hint = "[$real]"))
+                            // "CL" gibi büyük yazılmış iki harfli element: "Cl" önerilir
+                            val merged = if (i > 0 && s[i - 1].isUpperCase()) "${s[i - 1]}${c.lowercaseChar()}".takeIf { Elements.known(it) } else null
+                            if (merged != null) throw ChemException(ChemError(ChemError.Code.UNKNOWN_SYMBOL, s.substring(i - 1, i + 1), i - 1, i + 1, hint = merged))
+                            throw ChemException(ChemError(ChemError.Code.UNKNOWN_SYMBOL, el, i, i + el.length, hint = Elements.suggest(el).joinToString("|")))
+                        }
                     } else {
                         if (c !in AROMATIC) err(ChemError.Code.SYNTAX)
                         el = c.uppercaseChar().toString(); aro = true
@@ -280,7 +363,8 @@ internal object Smiles {
             if (idx in bracket) continue
             val a = m.atoms[idx]
             val used = m.bondSum(idx)
-            val v = Elements.valences(a.el, a.charge).firstOrNull { it >= used } ?: throw ChemException(ChemError(ChemError.Code.VALENCE, a.el))
+            val v = Elements.valences(a.el, a.charge).firstOrNull { it >= used }
+                ?: throw ChemException(ChemError(ChemError.Code.VALENCE, a.el, atom = idx, detail = "$used/${Elements.valences(a.el, a.charge).joinToString(",")}"))
             a.h = v - used
         }
         return m
@@ -356,7 +440,7 @@ internal object Condensed {
                     c.isUpperCase() -> {
                         var el = c.toString()
                         if (i + 1 < s.length && s[i + 1].isLowerCase() && Elements.known(el + s[i + 1])) { el += s[i + 1]; i++ }
-                        if (!Elements.known(el)) err(ChemError.Code.UNKNOWN_ELEMENT, el)
+                        if (!Elements.known(el)) throw ChemException(ChemError(ChemError.Code.UNKNOWN_SYMBOL, el, i - el.length + 1, i + 1, hint = Elements.suggest(el).joinToString("|")))
                         i++
                         val count = digits() ?: 1
                         var h = 0
@@ -486,12 +570,12 @@ internal object Isomer {
     fun example(counts: Map<String, Int>): Molecule {
         val h = counts["H"] ?: 0
         for (el in counts.keys) {
-            val e = Elements[el] ?: throw ChemException(ChemError(ChemError.Code.UNKNOWN_ELEMENT, el))
+            val e = Elements[el] ?: throw ChemException(ChemError(ChemError.Code.UNKNOWN_SYMBOL, el, hint = Elements.suggest(el).joinToString("|")))
             if (e.metal) throw ChemException(ChemError(ChemError.Code.IONIC, el))
             if (e.valences == listOf(0) && (counts.size > 1 || counts[el] != 1)) throw ChemException(ChemError(ChemError.Code.VALENCE, el))
         }
         val heavy = counts.filterKeys { it != "H" }.values.sum()
-        if (heavy > Chem.MAX_ATOMS) throw ChemException(ChemError(ChemError.Code.TOO_LARGE, Chem.MAX_ATOMS.toString()))
+        if (heavy > Chem.MAX_ATOMS) throw ChemException(ChemError(ChemError.Code.TOO_LARGE, Chem.MAX_ATOMS.toString(), detail = "$heavy/${Chem.MAX_ATOMS}"))
         if (heavy == 0) {
             if (h == 2) return Molecule().apply { val a = add(Atom("H")); val b = add(Atom("H")); bond(a, b) }
             throw ChemException(ChemError(ChemError.Code.HYDROGEN_COUNT))

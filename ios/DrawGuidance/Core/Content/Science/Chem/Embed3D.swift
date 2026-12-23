@@ -142,7 +142,44 @@ enum Embed3D {
             for i in comp where pos[i] == nil { pos[i] = V(shift, 0, 0) }
             shift = comp.map { pos[$0]!.x }.max()! + 3
         }
-        return orient(m, pos.map { $0! })
+        return orient(m, relax(m, pos.map { $0! }))
+    }
+
+    /// v64 K11 çakışma giderme (Android `Embed3D.relax`): bağ boyları, açılar ve halka içi uzaklıklar korunur.
+    private static func relax(_ m: Molecule, _ p0: [V]) -> [V] {
+        let n = p0.count
+        if n < 4 { return p0 }
+        var keep: [Int: Double] = [:]
+        func key(_ i: Int, _ j: Int) -> Int { i < j ? i * n + j : j * n + i }
+        for i in 0..<n {
+            let nb = m.neighbors(i)
+            for j in nb { keep[key(i, j)] = (p0[i] - p0[j]).len() }
+            for a in nb.indices {
+                for b in (a + 1)..<max(a + 1, nb.count) {
+                    let d = (p0[nb[a]] - p0[nb[b]]).len()
+                    keep[key(nb[a], nb[b])] = d < 0.95 ? 0.8 * ((p0[nb[a]] - p0[i]).len() + (p0[nb[b]] - p0[i]).len()) : d
+                }
+            }
+        }
+        for ring in m.rings() { for a in ring.indices { for b in (a + 1)..<max(a + 1, ring.count) { keep[key(ring[a], ring[b])] = (p0[ring[a]] - p0[ring[b]]).len() } } }
+        func rmin(_ i: Int, _ j: Int) -> Double { m.atoms[i].el == "H" || m.atoms[j].el == "H" ? 1.6 : 2.4 }
+        var clash = false
+        outer: for i in 0..<n { for j in (i + 1)..<max(i + 1, n) where (keep[key(i, j)] == nil || m.bondBetween(i, j) == nil) && (p0[i] - p0[j]).len() < 0.95 { clash = true; break outer } }
+        if !clash { return p0 }
+        var p = p0
+        for _ in 0..<400 {
+            for i in 0..<n {
+                for j in (i + 1)..<max(i + 1, n) {
+                    let d = p[i] - p[j]
+                    let len = max(d.len(), 1e-6)
+                    let target: Double
+                    if let k = keep[key(i, j)] { target = k } else if len < rmin(i, j) { target = rmin(i, j) } else { continue }
+                    let corr = d * ((len - target) / len * 0.5)
+                    p[i] = p[i] - corr; p[j] = p[j] + corr
+                }
+            }
+        }
+        return p
     }
 
     /// Ana eksenlere döndürme (Jacobi özdeğer); kök atom yukarıda kalır.

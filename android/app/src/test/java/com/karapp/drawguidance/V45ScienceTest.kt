@@ -167,7 +167,7 @@ class V45ScienceLogicTest {
         // 3B modelde her atom bir top
         assertEquals(8, ball.shape!!.subpaths.filter { it.tag?.startsWith("atom:") == true }.map { it.tag }.distinct().size)
         // Bilinmeyen yapı: örnek izomer, "örnek yapı" yazısıyla
-        val ex = V45Sci.build("sci.chem.molecule", mapOf("formula" to "C7H16"))
+        val ex = V45Sci.build("sci.chem.molecule", mapOf("formula" to "C10H22"))
         assertTrue(V45Sci.labels(ex)[1], V45Sci.labels(ex)[1].contains("örnek yapı"))
     }
 }
@@ -255,16 +255,16 @@ class V45ScienceUiTest : V33EditorBase() {
         val before = shape()
         typeInSheet("param_formula", "param_formula_sheet", "v = (3")
         waitFor { has("param_error") }
-        assertTrue(shown("param_error"), shown("param_error").contains("Parantez"))
+        assertTrue(shown("param_error_title"), shown("param_error_title").contains("Parantez"))
         assertEquals(before, shape())
         // Aralık dışı değer de uygulanmaz
         typeInSheet("param_formula", "param_formula_sheet", "θ = 120°")
-        waitFor { shown("param_error").contains("aralığın dışında") }
+        waitFor { shown("param_error_title").contains("aralığın dışında") }
         assertEquals(before, shape())
         shot("v45-param-error")
 
         // Adım düğmesi: v bir artar, hata kalkar
-        compose.onNode(hasContentDescription("v = 22,14 m/s artır") and hasAnyAncestor(hasTestTag("param_step_v"))).performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNode(hasContentDescription("İlk hız (v): 22,14 m/s artır") and hasAnyAncestor(hasTestTag("param_step_v"))).performSemanticsAction(SemanticsActions.OnClick)
         waitFor { (shape().shape!!.params!!["v"]!!.toDouble() - 23.136).let { abs(it) < 0.01 } }
         assertFalse(has("param_error"))
         assertTrue(V45Sci.labels(shape())[1], V45Sci.labels(shape())[1].startsWith("v = 23,14 m/s"))
@@ -306,7 +306,7 @@ class V45ScienceUiTest : V33EditorBase() {
         assertEquals(before, shape())
         // Bilinmeyen element
         typeInSheet("param_formula", "param_formula_sheet", "CXy4")
-        waitFor { shown("param_error").contains("element", ignoreCase = true) }
+        waitFor { shown("param_error_title").contains("element", ignoreCase = true) }
         assertEquals(before, shape())
         shot("v45-molecule-error")
     }

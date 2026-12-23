@@ -61,7 +61,8 @@ internal class Lb(private val b: VectorBuilder, w: Float, h: Float) {
     fun r(rx: Float, cy: Float, s: String, size: Float = 0.08f, color: String? = null) =
         b.text(rx - width(s, size), cy - size * 0.52f, s, size * k, color)
 
-    private fun width(s: String, size: Float) = s.sumOf { ch ->
+    /** v64 K11 yazı genişliği (yaklaşık). */
+    fun width(s: String, size: Float) = s.sumOf { ch ->
         when {
             ch == ' ' -> 0.3
             ch == 'i' || ch == 'l' || ch == 'ı' || ch == 'İ' || ch == ',' || ch == '.' || ch == 'I' -> 0.3

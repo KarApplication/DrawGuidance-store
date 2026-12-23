@@ -65,7 +65,17 @@ class Derived(
 data class ParamHandle(val key: String, val x: Float, val y: Float)
 
 /** Formül uygulamasının hatası. [math] ayrıştırma hatasıysa ayrıntısı. */
-data class ParamError(val code: Code, val detail: String = "", val math: MathError? = null) {
+data class ParamError(
+    val code: Code,
+    val detail: String = "",
+    val math: MathError? = null,
+    /** v64 K9 kimya hatası (konum, öneri, okuma yolu). */
+    val chem: com.karapp.drawguidance.content.library.science.chem.ChemError? = null,
+    /** v64 K9 sorunlu parametre (alan kırmızı çerçeveli). */
+    val key: String = "",
+    /** v64 K9 öneri (dokununca uygulanır; ör. en yakın geçerli değer). */
+    val hint: String = "",
+) {
     enum class Code {
         /** Yazım hatası ([math] dolu). */
         SYNTAX,
@@ -105,6 +115,18 @@ class ParamValues(val model: ParamModel, val raw: Map<String, String>) {
 
     operator fun get(key: String): Double = num(key)
 
+    /** v64 K10 (F1) canlandırmada geçen süre (s); canlandırılmıyorsa null. */
+    val time: Double? get() = raw[TIME]?.toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0 }
+
+    /** v64 K10 canlandırmada hareketli parçanın izi çizilsin mi. */
+    val trace: Boolean get() = raw[TRACE] == "1"
+
+    companion object {
+        /** Canlandırma zamanı (kayda yazılmaz; yalnız önizlemede ya da "Bu kareyi sabitle" ile). */
+        const val TIME = "__t"
+        const val TRACE = "__trace"
+    }
+
     /** Formüllerde sembol → değer (açılar derece). */
     fun symbols(): Map<String, Double> {
         val m = HashMap<String, Double>()
@@ -141,8 +163,47 @@ abstract class ParamModel(
     /** Köşedeki formül yazısının satırları (ilk satır formül, sonrakiler değerler). */
     abstract fun label(v: ParamValues): List<String>
 
+    /** v64 K9 çizimi engellemeyen uyarı kodları (ör. kimyada örnek izomer); arayüz sarı satır olarak gösterir. */
+    open fun notes(v: ParamValues): List<String> = emptyList()
+
+    /**
+     * v64 K10 (F2) çözüm adımları: formül → değerler yerine konmuş hali → sonuç (ör. "T = 2π·√(L/g)",
+     * "T = 2π·√(2/9,8)", "T = 2,84 s"). Köşe yazısındaki formülün sol yanı hesaplanan bir değer değilse boş.
+     */
+    open fun steps(v: ParamValues): List<String> = stepsFor(label(v).firstOrNull() ?: "", v)
+
+    /** [formula] ("T = 2π·√(L/g)") için adımlar; sol yan bir hesaplanan değer olmalı. */
+    protected fun stepsFor(formula: String, v: ParamValues): List<String> {
+        val f = formula.takeIf { it.count { c -> c == '=' } == 1 } ?: return emptyList()
+        val left = f.substringBefore('=').trim()
+        val right = f.substringAfter('=').trim()
+        val d = derived.firstOrNull { it.symbol == left } ?: return emptyList()
+        var sub = right
+        for (p in defs.filter { it.kind != ParamKind.TEXT }.sortedByDescending { it.symbol.length }) {
+            // Latin sembol harf arasında aranmaz (kx'teki k değil); Yunan sembol "sinθ" içinde de bulunur
+            val before = if (p.symbol.first() in 'α'..'ω' || p.symbol.first() in 'Α'..'Ω') "(?<![α-ωΑ-Ω])" else "(?<![\\p{L}_])"
+            val re = Regex(before + Regex.escape(p.symbol) + "(?![\\p{L}_₀-₉])")
+            val shown = num(v[p.key]) + if (p.kind == ParamKind.ANGLE) "°" else ""
+            sub = re.replace(sub) { m -> if (m.range.first > 0 && sub[m.range.first - 1].isDigit()) "·$shown" else shown }
+        }
+        val result = "$left = ${num(d.value(v))}${if (d.unit.isNotEmpty()) " ${d.unit}" else ""}"
+        return listOfNotNull(f, "$left = $sub".takeIf { sub != right }, result)
+    }
+
     /** Çizim (sanal birimlerde). */
     internal abstract fun draw(b: VectorBuilder, lb: Lb, v: ParamValues)
+
+    /**
+     * v64 K10 (F1) zamana bağlı hareket: bir turun süresi (s; hareketi olmayan şekilde null). Canlandırılırken
+     * [ParamValues.time] dolu olur ve [drawMotion] hareketli parçayı çizer.
+     */
+    open fun motionPeriod(v: ParamValues): Double? = null
+
+    /** v64 K10 hareketli parça (top, sarkaç, kütle, blok…) [t] anında; taban çizimin üstüne. */
+    internal open fun drawMotion(b: VectorBuilder, lb: Lb, v: ParamValues, t: Double) {}
+
+    /** v64 K10 tarama: süre boyunca değiştirilebilecek sayı parametreleri (sürgüsü olanlar). */
+    fun sweepable(): List<ParamDef> = defs.filter { it.kind != ParamKind.TEXT && !it.advanced && it.max > it.min && it.max - it.min < 1e8 }
 
     /** Tutamaklar (sanal birimlerde). */
     open fun handles(v: ParamValues): List<ParamHandle> = emptyList()
@@ -178,6 +239,7 @@ abstract class ParamModel(
             line(0f, 0f, FRAME_MARK, 0f).width(0f).tag(FRAME_TAG)
             line(w - FRAME_MARK, h, w, h).width(0f).tag(FRAME_TAG)
             draw(this, lb, v)
+            v.time?.let { t -> if (motionPeriod(v) != null) drawMotion(this, lb, v, t) }
             drawLabel(this, lb, v)
         }
     }
@@ -292,7 +354,10 @@ abstract class ParamModel(
                 val d = defs.firstOrNull { it.symbol == lhs.name && it.kind != ParamKind.TEXT }
                 if (d != null && cv != lhs.name) {
                     val value = evalRhs(rhs)
-                    if (value < d.min - 1e-9 || value > d.max + 1e-9) return failed(ParamError.Code.OUT_OF_RANGE, d.symbol)
+                    // v64 K9 aralık dışı: alan işaretlenir, en yakın geçerli değer önerilir
+                    if (value < d.min - 1e-9 || value > d.max + 1e-9) return ParamApply.Failed(ParamError(
+                        ParamError.Code.OUT_OF_RANGE, d.symbol, key = d.key, hint = "${d.symbol} = ${num(value.coerceIn(d.min, d.max), 2)}",
+                    ))
                     return ParamApply.Ok(withValue(raw, d.key, value))
                 }
                 val dv = derived.firstOrNull { it.symbol == lhs.name }
@@ -377,6 +442,9 @@ abstract class ParamModel(
         /** v45 görünmez kutu işaretinin etiketi ve boyu (sanal birim). */
         const val FRAME_TAG = "param:frame"
         const val FRAME_MARK = 0.001f
+
+        /** v64 K10 (F2) yer çekimi ivmesi seçimi (m/s²): anahtar → değer. */
+        val PLANETS: List<Pair<String, Double>> = listOf("earth" to 9.8, "moon" to 1.62, "mars" to 3.71, "jupiter" to 24.79)
 
         /** Kayıtta saklanan sayı (en çok 6 ondalık, Locale bağımsız). */
         fun store(v: Double): String {

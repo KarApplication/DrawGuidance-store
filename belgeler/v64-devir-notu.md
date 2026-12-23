@@ -188,9 +188,33 @@ menü), `@Ignore` edildi.
 - `TableController`: `selectedTable`, `updateSelected`, `addRow/removeRow/addCol/removeCol`, `toggleHeaderRow/Col`, `toggleZebra`, `nextBorder`, `editSelected`.
 - Testler: Android `V64K8TableTest` (ızgara hesabı, ızgaradan ekleme ve Seç paneli), iOS `V64K8TableTests`.
 
-## K9–K13 (bekliyor): fen şekilleri
+## K9 (tamam, 23 Aralık 2026): kimya hata sistemi (fen planı Madde 1–2)
 
-Plan `fen-sekilleri-genisletme-plani.md` depoda, claude.ai projesinde ve (23 Aralık'ta bağlı olmayan) bilgisayarda bulunamadı. Belge gelince yapılacak; K14'e geçildi.
+- `chem/Molecule.kt` `Elements`: 118 elementin hepsi (`PeriodicTable`'dan türetilen değerlik/boyut, `derived` işaretli), `suggest` (yakın semboller). `ChemError`'a `end`, `hint`, `readAs`, `atom`, `detail`; yeni kodlar `UNSUPPORTED_ELEMENT` (köşeli parantezsiz metal, "[Na]" önerisi), `UNKNOWN_SYMBOL` ("CL" → "Cl"), `CHARGE`, `UNKNOWN_NAME` (benzer adlar).
+- `Chem.read` her okuma yolunu dener, hataları toplar; `pickError` girdinin görünüşüne göre seçer (ad → SMILES işareti → kapalı formül (element tekrar etmez) → yarı açık formül), genel "okunamadı" yerine belirgin hata gösterilir. Sınır 120 ağır atom (`MAX_ATOMS`), 60'tan büyükte uyarı; kiral/cis-trans işaretleri okunur, çizilmez (`ChemResult.warnings`).
+- `ParamError`'a `chem`, `key`, `hint`; aralık dışı değerde "v = …" önerisi; `ParamModel.notes`.
+- Uygulama: `V64SciUi.kt` (`SciErrorBox` neden/yer/öneri, `SciNotes`, `SciSupportDialog` "Neler destekleniyor?", `ParamHelpDialog`/"?" düğmesi); adımlayıcılarda tam ad ("İlk hız (v): 20 m/s"); 62 parametre başlığı 8 dilin tsv dosyasında. iOS: `V64SciViews.swift`, `ShapeEditControls`.
+- Testler: `V64K9ChemTest`, güncellenen `V45ChemistryTest`; iOS `V64K9Tests`.
+
+## K10 (tamam, 23 Aralık 2026): canlandırma (F1) ve ortak özellikler (F2)
+
+- `ParamValues.time` ("__t"), `trace` ("__trace"); `ParamModel.motionPeriod`, `drawMotion` (zaman varsa `draw`dan sonra çizilir), `sweepable`. Hareket: eğik atış (top, vx/vy okları, iz), sarkaç, yay (ω = √k, 1 kg), dalga (2 sn'de bir dalga boyu, işaretli parçacık), eğik düzlem (2 m yol, μ yeterliyse hareket yok), Ohm (nokta doğru üzerinde). Hareketsiz şekillerde değer tarama (en küçük ↔ en büyük, 4 sn).
+- `ParamShapeController.Anim`, `startAnim/togglePlay/setSpeed/toggleLoop/toggleTrace/seek/setSweep/stopAnim/freezeFrame`: kareler `EditorStore.previewStrokes` ile (geri alma geçmişine girmez); Durdur eski hali geri getirir; "Bu kareyi sabitle" o anki değerleri (zaman dahil) şekle yazar. Değer değiştirilince canlandırma biter.
+- Arayüz `V64AnimUi.kt` (`ParamAnimBar`, `ParamPlanetRow`, `ParamStepsBox`); iOS `V64AnimViews.swift` (Timer 30 fps).
+- F2: gezegen seçimi (Dünya 9,8 / Ay 1,62 / Mars 3,71 / Jüpiter 24,79; g olan şekillerde), çözüm adımları (`steps`/`stepsFor`: formül → değerler yerine → sonuç; eğik atışta menzil, yükseklik, süre).
+- Kalan (K11'de): birim seçimi, etiket modu (Simgeler/Adlar/İkisi), makara ve kaldıraçta zamana bağlı hareket, F7 GIF/MP4 dışa aktarma.
+- Testler: `V64K10MotionTest`, `V64K10UiTest`; iOS `V64K10Tests`.
+
+## K11 (tamam, 23 Aralık 2026): kimyasal denklem ve bilinen moleküller
+
+- `chem/Equation.kt` (iOS `Equation.swift`): `CH4 + O2 -> CO2 + H2O` okunur (oklar `->`, `→`, `=`, `<=>`, `⇌`; `->[ısı]` koşul; hal (s)/(l)/(g)/(aq); yük `Fe^3+`, `Na+`, `Fe3+`, `Fe³⁺`, elektron `e-`; kristal suyu `·5H2O`). Katsayı yazılmadıysa kesirli Gauss eleme ile en küçük tam sayılar (kütle + yük korunumu; tek çözüm yoksa `CANNOT_BALANCE`); yazıldıysa denetlenir (`UNBALANCED`: element, "sol/sağ", denk hali öneri). `NO_ARROW`. Hata kutusu ve 9 dilde metinler (`v64_eq_*`).
+- `EquationModel` (`sci.chem.equation`, Kimya kategorisi): katsayılı formüller, hal, ok ya da denge oku, koşul, altında element sayıları ("H: 4 = 4"). iOS içerik dosyaları yeniden üretildi.
+- `KnownMolecules`: 50 yeni kayıt (20 amino asidin hepsi, 5 nükleobaz, fruktoz/riboz/deoksiriboz/sakaroz, palmitik/stearik/oleik asit, aspirin, parasetamol, kafein, ibuprofen, nikotin, C vitamini, sitrik asit, DMSO, THF, DMF, piridin, heptan, oktan, 7 yaygın iyon). Yüklü iyonlar kapalı formülle eşleşmez.
+- `Embed3D.relax`: ağaç yerleşiminde üst üste gelen atomlar (aspirin, nikotin) bağ boyu, açı ve halka korunarak itilir; çakışma yoksa değişiklik yok.
+- K9 düzeltmeleri: SMILES'ta köşeli parantezsiz iki harfli element ("CCNa" → [Na]), parantez içinde "Xq" bütün gösterilir, SMILES değerlik hatasında atom ve "kullanılan/izinli", element tekrar eden hidrojensiz yazım SMILES sayılır.
+- Testler: `V64K11ChemTest`, `V64K11EquationTest`; iOS `V64K11Tests`, `V64K11EquationTests`.
+
+## K12–K13 (bekliyor): fen planının devamı
 
 ## K14 (23 Aralık 2026): denetim
 
@@ -209,4 +233,4 @@ Plan `fen-sekilleri-genisletme-plani.md` depoda, claude.ai projesinde ve (23 Ara
 
 ## Sıradaki
 
-K9–K13 (plan belgesi gerekli); iOS derlemesi GitHub Actions ödemesi düzelince.
+K11–K13, K14 kalanı; sonra derlemeler (imzalı test APK, Device Farm IPA; iOS derlemesi GitHub Actions ödemesi düzelince); sonra K21–K22.

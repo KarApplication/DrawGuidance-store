@@ -157,7 +157,43 @@ object Embed3D {
             val maxX = comp.maxOf { pos[it]!!.x }
             shift = maxX + 3.0
         }
-        return orient(m, pos.map { it!! })
+        return orient(m, relax(m, pos.map { it!! }))
+    }
+
+    /**
+     * v64 K11 çakışma giderme: ağaç gibi yerleştirmede yan zincirler (aspirindeki gibi komşu halka uçları) üst üste
+     * gelebilir. Çakışma varsa bağ boyları, bağ açıları (1-3 uzaklıkları) ve halka içi uzaklıklar korunarak bağlı
+     * olmayan atomlar konum izdüşümüyle itilir. Çakışma yoksa hiçbir şey değişmez (VSEPR açıları aynen kalır).
+     */
+    private fun relax(m: Molecule, p0: List<V>): List<V> {
+        val n = p0.size
+        if (n < 4) return p0
+        val keep = HashMap<Long, Double>()
+        fun key(i: Int, j: Int) = if (i < j) i.toLong() * n + j else j.toLong() * n + i
+        for (i in 0 until n) {
+            val nb = m.neighbors(i)
+            for (j in nb) keep[key(i, j)] = (p0[i] - p0[j]).len()
+            for (a in nb.indices) for (b in a + 1 until nb.size) {
+                val d = (p0[nb[a]] - p0[nb[b]]).len()
+                // üst üste yerleşmiş iki komşu: açı yaklaşık 106° olacak uzaklık hedeflenir
+                keep[key(nb[a], nb[b])] = if (d < 0.95) 0.8 * ((p0[nb[a]] - p0[i]).len() + (p0[nb[b]] - p0[i]).len()) else d
+            }
+        }
+        for (ring in m.rings()) for (a in ring.indices) for (b in a + 1 until ring.size) keep[key(ring[a], ring[b])] = (p0[ring[a]] - p0[ring[b]]).len()
+        fun rmin(i: Int, j: Int) = if (m.atoms[i].el == "H" || m.atoms[j].el == "H") 1.6 else 2.4
+        fun clash(p: List<V>) = (0 until n).any { i -> (i + 1 until n).any { j -> (key(i, j) !in keep || m.bondBetween(i, j) == null) && (p[i] - p[j]).len() < 0.95 } }
+        if (!clash(p0)) return p0
+        val p = p0.toMutableList()
+        repeat(400) {
+            for (i in 0 until n) for (j in i + 1 until n) {
+                val d = p[i] - p[j]
+                val len = d.len().coerceAtLeast(1e-6)
+                val target = keep[key(i, j)] ?: rmin(i, j).takeIf { len < it } ?: continue
+                val corr = d * ((len - target) / len * 0.5)
+                p[i] = p[i] - corr; p[j] = p[j] + corr
+            }
+        }
+        return p
     }
 
     /** Ana eksenlere döndürme (Jacobi özdeğer); kök (en çok bağlı atom) yukarıda kalır. */

@@ -1,5 +1,7 @@
 package com.karapp.drawguidance.ui.screens.canvasedit.components
 
+import androidx.compose.foundation.border
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -93,6 +95,13 @@ fun chemErrorText(detail: String): String {
         ChemError.Code.IONIC -> stringResource(R.string.v45_chem_ionic, arg)
         ChemError.Code.PARENTHESIS -> stringResource(R.string.v45_chem_parenthesis)
         ChemError.Code.RING -> stringResource(R.string.v45_chem_ring, arg)
+        // v64 K9
+        ChemError.Code.UNKNOWN_SYMBOL -> stringResource(R.string.v64_sci_unknown_symbol, arg)
+        ChemError.Code.UNSUPPORTED_ELEMENT -> stringResource(R.string.v64_sci_unsupported_element, arg)
+        ChemError.Code.CHARGE -> stringResource(R.string.v64_sci_charge)
+        ChemError.Code.UNKNOWN_NAME -> stringResource(R.string.v64_sci_unknown_name)
+        ChemError.Code.NO_ARROW -> stringResource(R.string.v64_eq_no_arrow)
+        ChemError.Code.UNBALANCED, ChemError.Code.CANNOT_BALANCE -> stringResource(R.string.v64_eq_cannot)
         ChemError.Code.SYNTAX, null -> stringResource(R.string.v45_chem_syntax)
     }
 }
@@ -117,8 +126,10 @@ private fun ErrorLine(text: String, tag: String) {
 }
 
 @Composable
-private fun ParamStepper(label: String, onMinus: () -> Unit, onPlus: () -> Unit, tag: String) {
-    NeuSurface(shape = NeuPillShape, elevation = 3.dp, modifier = Modifier.testTag(tag)) {
+private fun ParamStepper(label: String, onMinus: () -> Unit, onPlus: () -> Unit, tag: String, error: Boolean = false) {
+    // v64 K9 hatalı alan kırmızı çerçeveli
+    val frame = if (error) Modifier.border(2.dp, NeuTheme.colors.danger, NeuPillShape) else Modifier
+    NeuSurface(shape = NeuPillShape, elevation = 3.dp, modifier = Modifier.testTag(tag).then(frame)) {
         Row(Modifier.padding(horizontal = 4.dp).height(40.dp), verticalAlignment = Alignment.CenterVertically) {
             NeuIconButton(Icons.Filled.Remove, stringResource(R.string.v45_param_less, label), onMinus, size = 32.dp)
             Text(label, Modifier.padding(horizontal = 8.dp), style = MaterialTheme.typography.labelLarge, color = NeuTheme.colors.content, maxLines = 1)
@@ -165,13 +176,15 @@ fun ParamControls(viewModel: CanvasEditViewModel, selected: Stroke?, modifier: M
                     d.kind == ParamKind.TEXT || d.advanced -> Unit
                     else -> {
                         val v = values[d.key]
-                        val unit = if (d.unit.isEmpty() || d.unit == "°") d.unit else " ${d.unit}"
+                        // v64 K9 tam ad: "İlk hız (v): 20 m/s" (kesilmez; satır yana kayar), yanında "?" yardımı
                         ParamStepper(
-                            "${d.symbol} = ${short(v)}$unit",
+                            "${V64Sci.name(d)}: ${short(v)}${V64Sci.unit(d)}",
                             onMinus = { ctl.setValue(d.key, v - d.step) },
                             onPlus = { ctl.setValue(d.key, v + d.step) },
                             tag = "param_step_${d.key}",
+                            error = error?.key == d.key,
                         )
+                        ParamHelpButton(d)
                     }
                 }
             }
@@ -181,7 +194,21 @@ fun ParamControls(viewModel: CanvasEditViewModel, selected: Stroke?, modifier: M
                 Modifier.testTag("param_vector_edit"), icon = Icons.Filled.ScatterPlot,
             )
         }
-        error?.let { ErrorLine(paramErrorText(it), "param_error") }
+        // v64 K10 canlandırma (hareket ya da parametre tarama), yer çekimi seçimi, çözüm adımları
+        ParamAnimBar(ctl, selected, model)
+        ParamPlanetRow(ctl, model, values["g"])
+        if (error == null) ParamStepsBox(model.steps(values))
+        // v64 K9 hata kutusu (neden, nerede, öneri) ve uyarılar; kimyada "Neler destekleniyor?"
+        val lastInput by ctl.lastInput.collectAsState()
+        error?.let { e -> SciErrorBox(e, lastInput, model, onApply = { ctl.applyFormula(it) }) }
+        if (error == null) SciNotes(model.notes(values))
+        if (model.defs.any { it.key == "formula" }) {
+            var support by remember { mutableStateOf(false) }
+            androidx.compose.material3.TextButton(onClick = { support = true }, modifier = Modifier.testTag("param_support_open")) {
+                Text(stringResource(R.string.v64_sci_support_title), style = MaterialTheme.typography.labelMedium, color = NeuTheme.colors.accent)
+            }
+            if (support) SciSupportDialog { support = false }
+        }
     }
     if (editing) {
         TextInputSheet(

@@ -77,6 +77,15 @@ final class ParamValues {
 
     subscript(_ key: String) -> Double { num(key) }
 
+    // v64 K10 (F1) canlandırma: o anki zaman (s) ve iz bırakma; kayıtta "__t", "__trace"
+    static let TIME = "__t"
+    static let TRACE = "__trace"
+    var time: Double? {
+        guard let s = raw[Self.TIME], let d = Double(s), d.isFinite, d >= 0 else { return nil }
+        return d
+    }
+    var trace: Bool { raw[Self.TRACE] == "1" }
+
     /// Formüllerde sembol → değer (açılar derece).
     func symbols() -> [String: Double] {
         var m: [String: Double] = [:]
@@ -109,7 +118,47 @@ class ParamModel: ParamShapeModel {
     func curve(_ v: ParamValues) -> ((Double) -> Double)? { nil }
     func fit(_ f: @escaping (Double) -> Double, _ v: ParamValues) -> [String: Double]? { nil }
     func label(_ v: ParamValues) -> [String] { [] }
+    /// v64 K9 çizimi engellemeyen uyarı kodları (Android `notes`).
+    func notes(_ v: ParamValues) -> [String] { [] }
+
+    /// v64 K10 (F2) yer çekimi seçimi (m/s²).
+    static let PLANETS: [(String, Double)] = [("earth", 9.8), ("moon", 1.62), ("mars", 3.71), ("jupiter", 24.79)]
+
+    /// v64 K10 (F2) çözüm adımları: formül → değerler yerine konmuş hali → sonuç (Android `steps`).
+    func steps(_ v: ParamValues) -> [String] { stepsFor(label(v).first ?? "", v) }
+
+    final func stepsFor(_ formula: String, _ v: ParamValues) -> [String] {
+        guard formula.filter({ $0 == "=" }).count == 1, let eq = formula.firstIndex(of: "=") else { return [] }
+        let left = formula[..<eq].trimmingCharacters(in: .whitespaces)
+        let right = formula[formula.index(after: eq)...].trimmingCharacters(in: .whitespaces)
+        guard let d = derived.first(where: { $0.symbol == left }) else { return [] }
+        var sub = right
+        for p in defs.filter({ $0.kind != .TEXT }).sorted(by: { $0.symbol.count > $1.symbol.count }) {
+            let greek = p.symbol.unicodeScalars.first.map { (0x391...0x3C9).contains($0.value) } ?? false
+            let before = greek ? "(?<![α-ωΑ-Ω])" : "(?<![\\p{L}_])"
+            guard let re = try? NSRegularExpression(pattern: before + NSRegularExpression.escapedPattern(for: p.symbol) + "(?![\\p{L}_₀-₉])") else { continue }
+            let shown = Self.num(v[p.key]) + (p.kind == .ANGLE ? "°" : "")
+            let ns = sub as NSString
+            var out = ""; var last = 0
+            for m in re.matches(in: sub, range: NSRange(location: 0, length: ns.length)) {
+                out += ns.substring(with: NSRange(location: last, length: m.range.location - last))
+                let prevDigit = m.range.location > 0 && CharacterSet.decimalDigits.contains(ns.substring(with: NSRange(location: m.range.location - 1, length: 1)).unicodeScalars.first!)
+                out += (prevDigit ? "·" : "") + shown
+                last = m.range.location + m.range.length
+            }
+            out += ns.substring(from: last)
+            sub = out
+        }
+        let result = "\(left) = \(Self.num(d.value(v)))\(d.unit.isEmpty ? "" : " " + d.unit)"
+        return [formula] + (sub != right ? ["\(left) = \(sub)"] : []) + [result]
+    }
     func draw(_ b: VectorBuilder, _ lb: Lb, _ v: ParamValues) {}
+    /// v64 K10 (F1) zamana bağlı hareketin bir turu (s); hareketi olmayan şekilde nil.
+    func motionPeriod(_ v: ParamValues) -> Double? { nil }
+    /// v64 K10 (F1) [t] anındaki hareketli parça.
+    func drawMotion(_ b: VectorBuilder, _ lb: Lb, _ v: ParamValues, _ t: Double) {}
+    /// v64 K10 (F1) zamanla taranabilecek değerler.
+    func sweepable() -> [ParamDef] { defs.filter { $0.kind != .TEXT && !$0.advanced && $0.max > $0.min && $0.max - $0.min < 1e8 } }
     func handles(_ v: ParamValues) -> [ParamHandle] { [] }
     func drag(_ v: ParamValues, _ key: String, _ x: Float, _ y: Float) -> [String: Double]? { nil }
     var labelRight: Bool { false }
@@ -138,6 +187,7 @@ class ParamModel: ParamShapeModel {
             b.line(0, 0, Self.FRAME_MARK, 0).width(0).tag(Self.FRAME_TAG)
             b.line(w - Self.FRAME_MARK, h, w, h).width(0).tag(Self.FRAME_TAG)
             draw(b, lb, v)
+            if let t = v.time, motionPeriod(v) != nil { drawMotion(b, lb, v, t) }
             drawLabel(lb, v)
         }
     }
@@ -239,7 +289,10 @@ class ParamModel: ParamShapeModel {
             if case let .variable(name) = lhs {
                 if let d = defs.first(where: { $0.symbol == name && $0.kind != .TEXT }), cv != name {
                     let value = try evalRhs(rhs)
-                    if value < d.min - 1e-9 || value > d.max + 1e-9 { return failed(.OUT_OF_RANGE, d.symbol) }
+                    // v64 K9 aralık dışı: alan işaretlenir, en yakın geçerli değer önerilir
+                    if value < d.min - 1e-9 || value > d.max + 1e-9 {
+                        return .failed(ParamError(code: .OUT_OF_RANGE, detail: d.symbol, key: d.key, hint: "\(d.symbol) = \(ParamModel.num(min(max(value, d.min), d.max), 2))"))
+                    }
                     return .ok(withValue(raw, d.key, value))
                 }
                 if let dv = derived.first(where: { $0.symbol == name }), cv != name || !rhs.variables().contains(curveArg) {

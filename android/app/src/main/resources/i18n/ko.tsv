@@ -3878,3 +3878,64 @@ Yön	방향
 Örtüşme	겹침
 Üst eşik	상한 임계값
 {0} renk palete eklendi	팔레트에 {0}개 색상 추가됨
+A açısı	각 A
+Alan	넓이
+Atom numarası	원자 번호
+Atış açısı	발사각
+B açısı	각 B
+Başlangıç nüfusu	초기 개체 수
+Büküm zamanı	변곡 시점
+Büyüme hızı	성장률
+Büyütme	배율
+C açısı	각 C
+Cismin uzaklığı	물체 거리
+Dalga sayısı	파수
+En büyük akım	최대 전류
+En büyük yükseklik	최고 높이
+Eğim açısı	경사각
+Formül	식
+Genlik açısı	각진폭
+Gerilim (I_max'ta)	전압 (I_max에서)
+Görüntünün uzaklığı	상 거리
+Kenar sayısı	변의 수
+Kenar uzunluğu	변의 길이
+Kuvvet	힘
+Kuvvet kolu	힘팔
+Kuvvetin açısı	힘의 각도
+Makaranın ağırlığı	도르래의 무게
+Menzil	사거리
+Normal kuvvet	수직항력
+Odak uzaklığı	초점 거리
+Periyot	주기
+Sürtünme katsayısı	마찰 계수
+Sürtünme kuvveti	마찰력
+Taşıma kapasitesi	환경 수용력
+Uygulanan kuvvet	가한 힘
+Uzama	늘어난 길이
+Uçuş süresi	비행 시간
+Yay kuvveti	탄성력
+Yay sabiti	용수철 상수
+Yer çekimi ivmesi	중력 가속도
+Yük kolu	작용팔
+Yükselme	올라간 높이
+Yükün ağırlığı	짐의 무게
+a katsayısı	계수 a
+a kenarı	변 a
+b katsayısı	계수 b
+b kenarı	변 b
+c katsayısı	계수 c
+c kenarı	변 c
+Çap	지름
+Çekilen ip	당긴 줄
+Çevre	둘레
+İlk hız	처음 속도
+İp uzunluğu	줄의 길이
+İvme	가속도
+İç açı	내각
+Kimyasal denklem	화학 반응식
+Denklem	반응식
+denklem	반응식
+tepkime	반응
+denkleştirme	계수 맞추기
+katsayı	계수
+kütlenin korunumu	질량 보존

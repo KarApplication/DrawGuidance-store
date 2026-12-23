@@ -212,4 +212,28 @@
     <string name="v64_param_help">%1$s के बारे में</string>
     <string name="v64_param_help_range">%1$s की मान्य सीमा: %2$s – %3$s %4$s</string>
     <string name="v64_param_help_step">चरण: %1$s</string>
+    <string name="v64_anim_open">एनिमेट करें</string>
+    <string name="v64_anim_play">चलाएँ</string>
+    <string name="v64_anim_pause">रोकें</string>
+    <string name="v64_anim_stop">बंद करें</string>
+    <string name="v64_anim_loop">दोहराएँ</string>
+    <string name="v64_anim_trace">निशान छोड़ें</string>
+    <string name="v64_anim_freeze">यह फ़्रेम रखें</string>
+    <string name="v64_anim_speed">गति</string>
+    <string name="v64_anim_motion">चाल</string>
+    <string name="v64_anim_sweep">स्वीप: %1$s</string>
+    <string name="v64_anim_time">समय</string>
+    <string name="v64_steps">हल के चरण</string>
+    <string name="v64_planet">गुरुत्व</string>
+    <string name="v64_planet_earth">पृथ्वी</string>
+    <string name="v64_planet_moon">चंद्रमा</string>
+    <string name="v64_planet_mars">मंगल</string>
+    <string name="v64_planet_jupiter">बृहस्पति</string>
+    <string name="v64_eq_no_arrow">समीकरण में तीर नहीं है</string>
+    <string name="v64_eq_unbalanced">%1$s संतुलित नहीं: बाईं ओर %2$s, दाईं ओर %3$s</string>
+    <string name="v64_eq_cannot">यह समीकरण संतुलित नहीं किया जा सकता</string>
+    <string name="v64_eq_charge">आवेश</string>
+    <string name="v64_eq_why_no_arrow">अभिकारकों और उत्पादों को तीर से अलग करें: CH4 + 2O2 -> CO2 + 2H2O. साम्य के लिए &lt;=> लिखें।</string>
+    <string name="v64_eq_why_unbalanced">द्रव्यमान संरक्षण: हर तत्व के परमाणु और कुल आवेश दोनों ओर बराबर होने चाहिए। संतुलित गुणांक लिखने के लिए सुझाव पर टैप करें।</string>
+    <string name="v64_eq_why_cannot">एक ओर का तत्व दूसरी ओर नहीं है, या इन पदार्थों से एक अभिक्रिया नहीं बनती। सूत्र और दोनों पक्ष जाँचें।</string>
 </resources>
