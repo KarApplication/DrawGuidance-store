@@ -260,4 +260,12 @@
     <string name="v64_mol_alpha">α</string>
     <string name="v64_mol_beta">β</string>
     <string name="v64_sci_note_view">यह दृश्य इस अणु पर लागू नहीं होता; संरचना सूत्र बनाया गया है।</string>
+    <!-- v64 K13 denklem görünümleri -->
+    <string name="v64_eq_formulas">सूत्र</string>
+    <string name="v64_eq_structures">सूत्र और अणु</string>
+    <string name="v64_eq_ionic">आयनिक समीकरण</string>
+    <string name="v64_eq_net">नेट आयनिक</string>
+    <string name="v64_eq_note_not_ionic">यहाँ कोई पदार्थ जल में आयनों के रूप में अभिक्रिया नहीं करता; सूत्र दिखाए गए हैं।</string>
+    <string name="v64_eq_note_states">अवस्थाएँ नहीं लिखी गईं: विलेयता नियमों से मानी गईं। सटीकता के लिए (aq), (s), (l), (g) लिखें।</string>
+    <string name="v64_eq_note_no_net">कोई नेट अभिक्रिया नहीं: दोनों ओर वही आयन हैं।</string>
 </resources>

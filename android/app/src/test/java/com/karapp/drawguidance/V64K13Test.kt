@@ -34,9 +34,9 @@ class V64K13UiTest : V33EditorBase() {
     private fun shape(): Stroke = canvas().strokes.single { it.brushType == BrushType.SHAPE }
     private fun chosen() = shape().shape!!.params?.get("structure")
 
-    private fun openMolecule() {
+    private fun openMolecule(kind: String = "sci.chem.molecule") {
         val s = com.karapp.drawguidance.ui.drawing.ShapeFactory.build(
-            com.karapp.drawguidance.content.library.ShapeLibrary.PREFIX + "sci.chem.molecule", Offset(100f, 100f), Offset(1100f, 800f),
+            com.karapp.drawguidance.content.library.ShapeLibrary.PREFIX + kind, Offset(100f, 100f), Offset(1100f, 800f),
             com.karapp.drawguidance.data.model.ShapeStyle(strokeColorHex = "#263238", strokeWidth = 3f), id = "p", order = 0,
         )!!
         waitForText("Henüz bir tuvaliniz yok", substring = true)
@@ -103,5 +103,16 @@ class V64K13UiTest : V33EditorBase() {
         compose.runOnIdle { vm().paramShapes.applyFormula("su") }
         waitFor { has("param_notes") }
         assertFalse(has("param_choice_haworth"))
+    }
+
+    @Test
+    fun equationShowsNetIonicView() {
+        openMolecule("sci.chem.equation")
+        waitFor { has("param_choice_eq_structures") }
+        assertFalse("yanma tepkimesinde iyonik görünüm yok", has("param_choice_eq_net"))
+        compose.runOnIdle { vm().paramShapes.applyFormula("AgNO3 + NaCl -> AgCl + NaNO3") }
+        waitFor { has("param_choice_eq_net") && has("param_choice_eq_ionic") }
+        click("param_choice_eq_net"); waitFor { shape().shape!!.params?.get("view") == "eq_net" }
+        waitFor { has("param_notes") }
     }
 }

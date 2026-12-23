@@ -260,4 +260,12 @@
     <string name="v64_mol_alpha">α</string>
     <string name="v64_mol_beta">β</string>
     <string name="v64_sci_note_view">لا ينطبق هذا العرض على هذا الجزيء؛ تم رسم الصيغة البنائية.</string>
+    <!-- v64 K13 denklem görünümleri -->
+    <string name="v64_eq_formulas">الصيغ</string>
+    <string name="v64_eq_structures">الصيغة والجزيء</string>
+    <string name="v64_eq_ionic">معادلة أيونية</string>
+    <string name="v64_eq_net">أيونية صافية</string>
+    <string name="v64_eq_note_not_ionic">لا توجد مادة تتفاعل كأيونات في الماء هنا؛ تم عرض الصيغ.</string>
+    <string name="v64_eq_note_states">لم تُكتب الحالات: افتُرضت وفق قواعد الذوبانية. يمكنك كتابة (aq) و(s) و(l) و(g) للدقة.</string>
+    <string name="v64_eq_note_no_net">لا يوجد تفاعل صافٍ: الأيونات نفسها في الطرفين.</string>
 </resources>

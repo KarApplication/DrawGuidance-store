@@ -82,6 +82,9 @@ enum V64Sci {
         case "LARGE": return L("v64_sci_note_large")
         case "APPROX_ELEMENT": return L("v64_sci_note_approx")
         case "TOTAL_REFLECTION": return L("v64_note_total_reflection")
+        case "EQ_NOT_IONIC": return L("v64_eq_note_not_ionic")
+        case "EQ_STATES_ASSUMED": return L("v64_eq_note_states")
+        case "EQ_NO_NET": return L("v64_eq_note_no_net")
         case "VIEW_NOT_APPLICABLE": return L("v64_sci_note_view")
         case "NO_SLIDE": return L("v64_note_no_slide")
         default: return nil

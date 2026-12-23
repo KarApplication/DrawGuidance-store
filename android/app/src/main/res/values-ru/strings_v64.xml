@@ -260,4 +260,12 @@
     <string name="v64_mol_alpha">α</string>
     <string name="v64_mol_beta">β</string>
     <string name="v64_sci_note_view">Этот вид не подходит для данной молекулы; показана структурная формула.</string>
+    <!-- v64 K13 denklem görünümleri -->
+    <string name="v64_eq_formulas">Формулы</string>
+    <string name="v64_eq_structures">Формула и молекула</string>
+    <string name="v64_eq_ionic">Ионное уравнение</string>
+    <string name="v64_eq_net">Сокращённое ионное</string>
+    <string name="v64_eq_note_not_ionic">Здесь нет веществ, реагирующих в воде в виде ионов; показаны формулы.</string>
+    <string name="v64_eq_note_states">Состояния не указаны: приняты по правилам растворимости. Для точности можно написать (aq), (s), (l), (g).</string>
+    <string name="v64_eq_note_no_net">Реакция не идёт: с обеих сторон одни и те же ионы.</string>
 </resources>

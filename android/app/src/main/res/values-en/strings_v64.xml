@@ -260,4 +260,12 @@
     <string name="v64_mol_alpha">α</string>
     <string name="v64_mol_beta">β</string>
     <string name="v64_sci_note_view">This view does not apply to this molecule; the structural formula is shown.</string>
+    <!-- v64 K13 denklem görünümleri -->
+    <string name="v64_eq_formulas">Formulas</string>
+    <string name="v64_eq_structures">Formula and molecule</string>
+    <string name="v64_eq_ionic">Ionic equation</string>
+    <string name="v64_eq_net">Net ionic</string>
+    <string name="v64_eq_note_not_ionic">No substance here reacts as ions in water, so the formulas are shown.</string>
+    <string name="v64_eq_note_states">No states given: assumed from solubility rules. You can type (aq), (s), (l), (g) to be exact.</string>
+    <string name="v64_eq_note_no_net">No net reaction: the same ions are on both sides.</string>
 </resources>

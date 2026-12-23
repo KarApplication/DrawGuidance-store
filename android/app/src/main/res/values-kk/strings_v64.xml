@@ -260,4 +260,12 @@
     <string name="v64_mol_alpha">α</string>
     <string name="v64_mol_beta">β</string>
     <string name="v64_sci_note_view">Бұл көрініс осы молекулаға қолданылмайды; құрылымдық формула сызылды.</string>
+    <!-- v64 K13 denklem görünümleri -->
+    <string name="v64_eq_formulas">Формулалар</string>
+    <string name="v64_eq_structures">Формула және молекула</string>
+    <string name="v64_eq_ionic">Иондық теңдеу</string>
+    <string name="v64_eq_net">Қысқартылған иондық</string>
+    <string name="v64_eq_note_not_ionic">Мұнда суда ион түрінде әрекеттесетін зат жоқ; формулалар көрсетілді.</string>
+    <string name="v64_eq_note_states">Күйлер жазылмаған: ерігіштік ережелері бойынша болжанды. Дәл болуы үшін (aq), (s), (l), (g) жазуға болады.</string>
+    <string name="v64_eq_note_no_net">Таза реакция жоқ: екі жақта бірдей иондар.</string>
 </resources>

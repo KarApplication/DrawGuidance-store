@@ -260,4 +260,12 @@
     <string name="v64_mol_alpha">α</string>
     <string name="v64_mol_beta">β</string>
     <string name="v64_sci_note_view">此表示法不适用于该分子，已绘制结构式。</string>
+    <!-- v64 K13 denklem görünümleri -->
+    <string name="v64_eq_formulas">化学式</string>
+    <string name="v64_eq_structures">化学式与分子</string>
+    <string name="v64_eq_ionic">离子方程式</string>
+    <string name="v64_eq_net">净离子方程式</string>
+    <string name="v64_eq_note_not_ionic">此方程式中没有在水中以离子形式反应的物质，已显示化学式。</string>
+    <string name="v64_eq_note_states">未注明状态：按溶解性规则推定。如需准确，可写 (aq)、(s)、(l)、(g)。</string>
+    <string name="v64_eq_note_no_net">无净反应：两边离子相同。</string>
 </resources>

@@ -260,4 +260,12 @@
     <string name="v64_mol_alpha">α</string>
     <string name="v64_mol_beta">β</string>
     <string name="v64_sci_note_view">Bu gösterim bu moleküle uygulanamaz; açık formül çizildi.</string>
+    <!-- v64 K13 denklem görünümleri -->
+    <string name="v64_eq_formulas">Formüller</string>
+    <string name="v64_eq_structures">Formül ve molekül</string>
+    <string name="v64_eq_ionic">İyonik denklem</string>
+    <string name="v64_eq_net">Net iyonik</string>
+    <string name="v64_eq_note_not_ionic">Bu denklemde suda iyonlaşarak tepkimeye giren madde yok; formüller çizildi.</string>
+    <string name="v64_eq_note_states">Haller yazılmadı: çözünürlük kurallarına göre varsayıldı. Kesin olsun diye (aq), (s), (l), (g) yazabilirsiniz.</string>
+    <string name="v64_eq_note_no_net">Net tepkime yok: iki tarafta aynı iyonlar var.</string>
 </resources>

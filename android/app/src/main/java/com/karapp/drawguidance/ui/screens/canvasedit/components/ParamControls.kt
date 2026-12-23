@@ -149,6 +149,10 @@ private fun molViewLabel(view: String): String = stringResource(
         MolView.FISCHER -> R.string.v64_mol_fischer
         MolView.HAWORTH -> R.string.v64_mol_haworth
         MolView.STEREO -> R.string.v64_mol_stereo
+        "eq_formulas" -> R.string.v64_eq_formulas
+        "eq_structures" -> R.string.v64_eq_structures
+        "eq_ionic" -> R.string.v64_eq_ionic
+        "eq_net" -> R.string.v64_eq_net
         "alpha" -> R.string.v64_mol_alpha
         "beta" -> R.string.v64_mol_beta
         MolView.LEWIS -> R.string.v64_mol_lewis

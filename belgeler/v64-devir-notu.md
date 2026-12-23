@@ -250,6 +250,13 @@ menü), `@Ignore` edildi.
 - Köşe yazısı sığmazsa (uzun SMILES) kapalı formül yazılır.
 - Testler: `V64K13StereoTest` (50 kadar molekülün R/S, E/Z adları RDKit 2026.09 ile aynı), `V64K13UiTest` (2); iOS `V64K13StereoTests`. 3.168 çizimin dökümünde öğeler iki platformda aynı; 55'inde sıra ya da binde birkaçlık yazı konumu farkı var.
 
+### K13d (tamam, 23 Aralık 2026): kimya Madde 6 kalanı (denklem görünümleri)
+
+- `EquationModel` görünümleri: `eq_formulas` (eski), `eq_structures` (her türün top-çubuk modeli aynı ölçekte, `MiniMolecule`), `eq_ionic` (seyirci iyonlar gri), `eq_net`. İyonik görünümler yalnız suda iyon tepkimesinde seçenek olur (`choicesFor`). Uzun denklem iki satıra bölünür.
+- `chem/Ionic`: tuz/baz/kuvvetli asit ayrıştırma, lise çözünürlük kuralları, seyirci iyonları çıkarma. Hal yazılmadıysa varsayılır (`EQ_STATES_ASSUMED` notu); zayıf asit/baz ve su molekül kalır; net tepkime yoksa `EQ_NO_NET`. Kompleks iyonlar (`[Cu(NH3)4]SO4`, `K4[Fe(CN)6]`) ayrıştırılmaz, molekül gibi kalır. CaSO₄ ve Ag₂SO₄ çözünmez, Ca(OH)₂ çözünür sayılır.
+- `Ionic.model`: tuz ve metal oksitlerin iyonlardan oluşan modeli (en çok 6 iyon).
+- Testler: `V64K13IonicTest` (5; 15 ders kitabı net iyonik denklemi, yük ve kütle korunumu), `V64K13UiTest` (3); iOS `V64K13IonicTests` (2). 8 denklem × 4 görünümün dökümü iki platformda birebir aynı.
+
 ### iOS çekirdeğini bulutta derleme (yeni)
 
 Swift 6.0.3 bu ortama kurulabiliyor: `https://download.swift.org/swift-6.0.3-release/ubuntu2404/swift-6.0.3-RELEASE/swift-6.0.3-RELEASE-ubuntu24.04.tar.gz`. UIKit/SwiftUI istemeyen dosyalar (`Core/Content/{Science,Math,Fx,Formula,Graph}`, `Vector*.swift`, `Core/Support/{KotlinCompat,KotlinRandom,JavaRandom,I18n}.swift`, `AndroidStrings` için küçük bir yer tutucu) bir SwiftPM paketine kopyalanıp `swift test` ile fen testleri çalıştırılır. SwiftUI ekranları için GitHub Actions gerekir.
@@ -275,7 +282,7 @@ Android testleri 8 GB ortamda: `--max-workers=1`, `-Pkotlin.compiler.execution.s
 
 Ahmet'in seçimi (23 Aralık 18:00): önce fen planına devam, derlemeler sonra.
 
-1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Sıra: Madde 6 kalanı (net iyonik, formül + molekül görünümü) → fizik F4 (düz ayna, prizma, mıknatıs, basit devre, termometre, manometre parametreli) → F3 → F5 kalanı (devre kurucu, hareket grafikleri, çarpışma, yüzme, basınç, ısı grafiği, elektrik alan) → F2 kalanı (birim, etiket modu) → F7 GIF/MP4 → kimya Madde 4 (gerçek 3B), Madde 8 → F8–F9 → biyoloji B1–B8. Her madde Android + iOS, 9 dil, testler.
+1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Sıra: fizik F4 (düz ayna, prizma, mıknatıs, basit devre, termometre, manometre parametreli) → F3 → F5 kalanı (devre kurucu, hareket grafikleri, çarpışma, yüzme, basınç, ısı grafiği, elektrik alan) → F2 kalanı (birim, etiket modu) → F7 GIF/MP4 → kimya Madde 4 (gerçek 3B), Madde 8 → F8–F9 → biyoloji B1–B8. Her madde Android + iOS, 9 dil, testler.
 2. Yeni kütüphane şekli eklenince iOS içerik dosyaları: `cd ios/tools/content-export && ../../../android/gradlew -p . -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs=-Xmx4500m run --args=<çıkış>` (in-process olmadan Kotlin süreci bellek yetmeyip yeniden başlıyor, saatlerce sürüyor; böyle ~2 dk); `catalog-vectors.bin`, `catalog-nets.bin`, `catalog-categories.json` → `ios/DrawGuidance/Resources/Content/`. `ios/tools/content-export/.gradle` izlenen dosyalar: commit'e katma.
 3. **K23** (Ahmet, 23 Aralık 21:38): not alma tuvali oluştururken Temel (varsayılan, lise düzeyi) / Gelişmiş (bütün ders şekilleri ve formülleri) anahtarı; ayrı mod değil. Eski not tuvalleri Gelişmiş sayılır, ayar tuval ayarlarından da değişir. Ayrıntı planda; fen işlerinden sonra, derlemelerden önce. Yeni eklenen her ders şekline düzeyi (lise / ileri) yazılır.
 4. K14 kalanı, açılış optimizasyonu dahil (plandaki K14 satırı: ölçüm, Baseline Profile, ertelenen işler, istendiğinde yükleme, R8 (yalnız hiçbir özelliği bozmuyorsa; imzalı sürümde denenir, sorun çıkaran ayar geri alınır); Android ve iOS; fen işlerinden sonra, derlemelerden önce); sonra derlemeler (Android ve iOS) (imzalı test APK, Device Farm IPA; iOS derlemesi GitHub Actions ödemesi düzelince); K21 (araç grubu sayfaları, altında araç sayfaları) ve K22.

@@ -167,6 +167,7 @@ struct ParamControlsBar: View {
         case MolView.BALL: return L("v45_mol_3d")
         // v64 K13
         case MolView.LEWIS, MolView.WEDGE, MolView.CPK, MolView.WIRE, MolView.NEWMAN, MolView.FISCHER, MolView.HAWORTH: return L("v64_mol_\(view)")
+        case "eq_formulas", "eq_structures", "eq_ionic", "eq_net": return L("v64_\(view)")
         case "alpha": return "α"
         case "beta": return "β"
         case let c where MolView.layers.contains(c): return L("v64_mol_\(c)")
