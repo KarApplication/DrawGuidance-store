@@ -48,6 +48,13 @@ struct Lb {
         b.text(rx - Lb.width(s, size), cy - size * 0.52, s, size * k, color: color)
     }
 
+    /// v64 K13 alt simgeli yazının genişliği (yaklaşık).
+    static func wide(_ s: String, _ size: Float) -> Float {
+        var sum = 0.0
+        for ch in s { sum += "₀₁₂₃₄₅₆₇₈₉⁺⁻".contains(ch) ? 0.4 : ch.isUppercase ? 0.7 : 0.56 }
+        return Float(sum) * size
+    }
+
     static func width(_ s: String, _ size: Float) -> Float {
         var sum = 0.0
         for ch in s {

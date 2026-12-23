@@ -145,6 +145,12 @@ private fun molViewLabel(view: String): String = stringResource(
         MolView.SKELETAL -> R.string.v45_mol_skeletal
         MolView.BALL -> R.string.v45_mol_3d
         // v64 K13
+        MolView.NEWMAN -> R.string.v64_mol_newman
+        MolView.FISCHER -> R.string.v64_mol_fischer
+        MolView.HAWORTH -> R.string.v64_mol_haworth
+        MolView.STEREO -> R.string.v64_mol_stereo
+        "alpha" -> R.string.v64_mol_alpha
+        "beta" -> R.string.v64_mol_beta
         MolView.LEWIS -> R.string.v64_mol_lewis
         MolView.WEDGE -> R.string.v64_mol_wedge
         MolView.CPK -> R.string.v64_mol_cpk
@@ -186,10 +192,11 @@ fun ParamControls(viewModel: CanvasEditViewModel, selected: Stroke?, modifier: M
             ParamVariantChips(ctl, selected, model)
             for (d in model.defs) {
                 when {
+                    !model.shown(d, values) -> Unit
                     d.kind == ParamKind.TEXT && d.choices.isNotEmpty() -> {
                         val cur = values.text(d.key)
                         // v64 K13 tek seçenekli metin aç/kapa düğmesidir (bilgi katmanları)
-                        for (c in d.choices) NeuChip(molViewLabel(c), cur == c, { ctl.setText(d.key, if (d.choices.size == 1 && cur == c) "" else c) }, Modifier.testTag("param_choice_$c"))
+                        for (c in model.choicesFor(d, values)) NeuChip(molViewLabel(c), cur == c, { ctl.setText(d.key, if (d.choices.size == 1 && cur == c) "" else c) }, Modifier.testTag("param_choice_$c"))
                     }
                     d.kind == ParamKind.TEXT || d.advanced -> Unit
                     else -> {

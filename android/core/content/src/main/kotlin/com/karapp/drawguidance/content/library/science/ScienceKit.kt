@@ -61,6 +61,11 @@ internal class Lb(private val b: VectorBuilder, w: Float, h: Float) {
     fun r(rx: Float, cy: Float, s: String, size: Float = 0.08f, color: String? = null) =
         b.text(rx - width(s, size), cy - size * 0.52f, s, size * k, color)
 
+    companion object {
+        /** v64 K13 alt simgeli yazının genişliği (yaklaşık). */
+        fun wide(s: String, size: Float): Float = s.sumOf { ch -> if (ch in "₀₁₂₃₄₅₆₇₈₉⁺⁻") 0.4 else if (ch.isUpperCase()) 0.7 else 0.56 }.toFloat() * size
+    }
+
     /** v64 K11 yazı genişliği (yaklaşık). */
     fun width(s: String, size: Float) = s.sumOf { ch ->
         when {

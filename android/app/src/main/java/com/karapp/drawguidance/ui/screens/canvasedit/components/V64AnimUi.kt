@@ -69,7 +69,7 @@ fun ParamAnimBar(ctl: ParamShapeController, selected: Stroke?, model: ParamModel
             if (hasMotion && a.sweep == null) NeuChip(stringResource(R.string.v64_anim_trace), a.trace, { ctl.toggleTrace() }, Modifier.testTag("param_anim_trace"), icon = Icons.Filled.Timeline)
             // ne canlandırılıyor: hareket ya da taranan parametre (tek seçim)
             if (hasMotion) NeuChip(stringResource(R.string.v64_anim_motion), a.sweep == null, { ctl.setSweep(null) }, Modifier.testTag("param_anim_motion"))
-            for (d in model.sweepable()) NeuChip(
+            for (d in model.sweepable(model.values(selected?.shape?.params))) NeuChip(
                 stringResource(R.string.v64_anim_sweep, d.symbol), a.sweep == d.key, { ctl.setSweep(d.key) }, Modifier.testTag("param_anim_sweep_${d.key}"),
             )
         }

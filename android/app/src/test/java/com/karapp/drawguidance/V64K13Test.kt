@@ -34,8 +34,7 @@ class V64K13UiTest : V33EditorBase() {
     private fun shape(): Stroke = canvas().strokes.single { it.brushType == BrushType.SHAPE }
     private fun chosen() = shape().shape!!.params?.get("structure")
 
-    @Test
-    fun otherStructureCyclesAndNamedChipSelects() {
+    private fun openMolecule() {
         val s = com.karapp.drawguidance.ui.drawing.ShapeFactory.build(
             com.karapp.drawguidance.content.library.ShapeLibrary.PREFIX + "sci.chem.molecule", Offset(100f, 100f), Offset(1100f, 800f),
             com.karapp.drawguidance.data.model.ShapeStyle(strokeColorHex = "#263238", strokeWidth = 3f), id = "p", order = 0,
@@ -56,6 +55,11 @@ class V64K13UiTest : V33EditorBase() {
         val p = shape().points.minByOrNull { abs(it.x - 600f) + abs(it.y - 450f) }!!
         tap(Offset((size.x - 1200f * scale) / 2f + p.x * scale, (size.y - 900f * scale) / 2f + p.y * scale))
         waitFor { vm().mode.value == EditMode.SHAPE_EDIT && has("param_controls") }
+    }
+
+    @Test
+    fun otherStructureCyclesAndNamedChipSelects() {
+        openMolecule()
         // varsayılan yarı açık formül (C2H5OH) tek yapıdır: düğme yok
         assertFalse(has("param_variant_next"))
         compose.runOnIdle { vm().paramShapes.applyFormula("C4H10O") }
@@ -67,18 +71,37 @@ class V64K13UiTest : V33EditorBase() {
         waitForText("Başka yapı (2/7)")
         click("param_variant_next")
         waitFor { chosen() == "CC(C)CO" }
-        assertEquals("C4H10O", shape().shape!!.params!!["formula"])
+        assertEquals("C4H10O", shape().shape!!.params?.get("formula"))
         // görünüm ve bilgi katmanları: görünüm tek seçim, katman aç/kapa
         click("param_choice_lewis")
-        waitFor { shape().shape!!.params!!["view"] == "lewis" }
-        click("param_choice_groups"); waitFor { shape().shape!!.params!!["groups"] == "groups" }
-        click("param_choice_numbers"); waitFor { shape().shape!!.params!!["numbers"] == "numbers" }
-        assertEquals("groups", shape().shape!!.params!!["groups"])
-        click("param_choice_groups"); waitFor { shape().shape!!.params!!["groups"].isNullOrEmpty() }
+        waitFor { shape().shape!!.params?.get("view") == "lewis" }
+        click("param_choice_groups"); waitFor { shape().shape!!.params?.get("groups") == "groups" }
+        click("param_choice_numbers"); waitFor { shape().shape!!.params?.get("numbers") == "numbers" }
+        assertEquals("groups", shape().shape!!.params?.get("groups"))
+        click("param_choice_groups"); waitFor { shape().shape!!.params?.get("groups").isNullOrEmpty() }
         assertEquals("CC(C)CO", chosen())
         compose.runOnIdle { vm().paramShapes.applyFormula("C2H6O") }
         waitFor { chosen() == null }
         waitForText("Başka yapı (1/2)")
         assertNull(chosen())
+    }
+
+    @Test
+    fun projectionsAppearOnlyWhereTheyApply() {
+        openMolecule()
+        compose.runOnIdle { vm().paramShapes.applyFormula("etan") }
+        waitFor { has("param_choice_newman") }
+        assertFalse(has("param_choice_haworth")); assertFalse(has("param_choice_fischer")); assertFalse(has("param_step_dihedral"))
+        click("param_choice_newman"); waitFor { has("param_step_dihedral") }
+        assertFalse("atom katmanları izdüşümde yok", has("param_choice_numbers"))
+        compose.runOnIdle { vm().paramShapes.applyFormula("glikoz") }
+        waitFor { has("param_choice_haworth") && has("param_choice_fischer") }
+        click("param_choice_haworth"); waitFor { has("param_choice_alpha") }
+        assertFalse(has("param_step_dihedral"))
+        click("param_choice_alpha"); waitFor { shape().shape!!.params?.get("anomer") == "alpha" }
+        // uygun olmayan moleküle geçince not düşülür
+        compose.runOnIdle { vm().paramShapes.applyFormula("su") }
+        waitFor { has("param_notes") }
+        assertFalse(has("param_choice_haworth"))
     }
 }

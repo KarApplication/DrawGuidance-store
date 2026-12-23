@@ -145,9 +145,23 @@ final class Bond: Hashable {
     func hash(into h: inout Hasher) { h.combine(ObjectIdentifier(self)) }
 }
 
+/// v64 K13 `Molecule.chiral` içinde atomda sayılı hidrojen.
+let IMPLICIT_H = -1
+
+/// v64 K13 çift bağın geometrisi: a=b, x a'nın, y b'nin komşusu; cis aynı yanda.
+struct DoubleGeo { let a: Int; let b: Int; let x: Int; let y: Int; let cis: Bool }
+
 final class Molecule {
     var atoms: [Atom]
     var bonds: [Bond]
+    /// v64 K13 kiral merkezler: atom → dört komşu; ilkinden bakınca diğerleri saat yönünün tersine (SMILES '@').
+    var chiral: [Int: [Int]] = [:]
+    /// v64 K13 çift bağ geometrileri (SMILES '/' ve '\\').
+    var geo: [DoubleGeo] = []
+    /// Okunup saklanamayan stereo işareti var mı (uyarı).
+    var stereoLost = false
+
+    private func withStereo(_ from: Molecule) -> Molecule { chiral = from.chiral; geo = from.geo; stereoLost = from.stereoLost; return self }
 
     init(_ atoms: [Atom] = [], _ bonds: [Bond] = []) { self.atoms = atoms; self.bonds = bonds }
 
@@ -159,7 +173,7 @@ final class Molecule {
     func bondSum(_ i: Int) -> Int { bonds.reduce(0) { $1.has(i) ? $0 + $1.order : $0 } }
     func degree(_ i: Int) -> Int { bonds.reduce(0) { $1.has(i) ? $0 + 1 : $0 } }
 
-    func copy() -> Molecule { Molecule(atoms.map { $0.copy() }, bonds.map { $0.copy() }) }
+    func copy() -> Molecule { Molecule(atoms.map { $0.copy() }, bonds.map { $0.copy() }).withStereo(self) }
 
     /// Element sayıları (bağlı H'ler dahil), ilk görülme sırasıyla.
     func counts() -> [(String, Int)] {
@@ -217,9 +231,12 @@ final class Molecule {
 
     /// Hidrojenleri ayrı atom yapan kopya. Yeni H'ler sonda.
     func explicitH() -> Molecule {
-        let m = Molecule(atoms.map { $0.copy(h: 0) }, bonds.map { $0.copy() })
+        let m = Molecule(atoms.map { $0.copy(h: 0) }, bonds.map { $0.copy() }).withStereo(self)
         for i in atoms.indices {
-            for _ in 0..<atoms[i].h { let h = m.add(Atom("H")); m.bond(i, h, 1) }
+            for _ in 0..<atoms[i].h {
+                let h = m.add(Atom("H")); m.bond(i, h, 1)
+                if let l = m.chiral[i] { m.chiral[i] = l.map { $0 == IMPLICIT_H ? h : $0 } }
+            }
         }
         return m
     }
@@ -255,6 +272,12 @@ final class Molecule {
         let res = Molecule()
         for i in atoms.indices where !drop[i] { map[i] = res.add(out[i]) }
         for b in bonds where !drop[b.a] && !drop[b.b] { res.bond(map[b.a], map[b.b], b.order) }
+        for (c, l) in chiral {
+            let n = l.map { $0 == IMPLICIT_H || drop[$0] ? IMPLICIT_H : map[$0] }
+            if n.filter({ $0 == IMPLICIT_H }).count <= 1 { res.chiral[map[c]] = n }
+        }
+        for g in geo where !drop[g.x] && !drop[g.y] { res.geo.append(DoubleGeo(a: map[g.a], b: map[g.b], x: map[g.x], y: map[g.y], cis: g.cis)) }
+        res.stereoLost = stereoLost
         return res
     }
 

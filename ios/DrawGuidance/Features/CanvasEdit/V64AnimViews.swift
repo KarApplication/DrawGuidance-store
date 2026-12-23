@@ -26,7 +26,7 @@ struct ParamAnimBar: View {
                             chip(L("v64_anim_loop"), "repeat", a.loop, "param_anim_loop") { params.toggleLoop() }
                             if hasMotion && a.sweep == nil { chip(L("v64_anim_trace"), "scribble", a.trace, "param_anim_trace") { params.toggleTrace() } }
                             if hasMotion { chip(L("v64_anim_motion"), nil, a.sweep == nil, "param_anim_motion") { params.setSweep(nil) } }
-                            ForEach(model.sweepable(), id: \.key) { d in
+                            ForEach(model.sweepable(model.values(params.raw(stroke))), id: \.key) { d in
                                 chip(L("v64_anim_sweep", d.symbol), nil, a.sweep == d.key, "param_anim_sweep_\(d.key)") { params.setSweep(d.key) }
                             }
                         }

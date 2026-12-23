@@ -32,6 +32,20 @@ object Layout2D {
         }
         val out = pos.map { it!! }
         relax(m, out)
+        // v64 K13 cis/trans: yanlış yandaki parça çift bağ doğrusuna göre yansıtılır (halka içindeki bağ değişmez)
+        for (g in m.geo) {
+            val a = out[g.a]; val b = out[g.b]
+            val dx = b.x - a.x; val dy = b.y - a.y
+            fun side(i: Int) = dx * (out[i].y - a.y) - dy * (out[i].x - a.x)
+            if ((side(g.x) * side(g.y) > 0) == g.cis) continue
+            val part = Stereo.fragment(m, g.b, g.a)
+            if (g.x in part) continue
+            val l2 = dx * dx + dy * dy
+            for (i in part) {
+                val t = ((out[i].x - a.x) * dx + (out[i].y - a.y) * dy) / l2
+                out[i].x = 2 * (a.x + t * dx) - out[i].x; out[i].y = 2 * (a.y + t * dy) - out[i].y
+            }
+        }
         return out
     }
 

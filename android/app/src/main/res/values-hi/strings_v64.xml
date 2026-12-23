@@ -252,4 +252,12 @@
     <string name="v64_mol_geometry">ज्यामिति और कोण</string>
     <string name="v64_mol_polarity">ध्रुवता (δ)</string>
     <string name="v64_mol_composition">प्रतिशत संघटन</string>
+    <!-- v64 K13 izdüşümler ve stereokimya -->
+    <string name="v64_mol_newman">न्यूमैन</string>
+    <string name="v64_mol_fischer">फ़िशर</string>
+    <string name="v64_mol_haworth">हावर्थ</string>
+    <string name="v64_mol_stereo">R/S और E/Z</string>
+    <string name="v64_mol_alpha">α</string>
+    <string name="v64_mol_beta">β</string>
+    <string name="v64_sci_note_view">यह दृश्य इस अणु पर लागू नहीं होता; संरचना सूत्र बनाया गया है।</string>
 </resources>

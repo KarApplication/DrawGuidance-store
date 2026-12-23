@@ -20,6 +20,21 @@ enum Layout2D {
         }
         let out = pos.map { $0! }
         relax(m, out)
+        // v64 K13 cis/trans: yanlış yandaki parça çift bağ doğrusuna göre yansıtılır
+        for g in m.geo {
+            let a = out[g.a], b = out[g.b]
+            let dx = b.x - a.x, dy = b.y - a.y
+            func side(_ i: Int) -> Double { dx * (out[i].y - a.y) - dy * (out[i].x - a.x) }
+            if (side(g.x) * side(g.y) > 0) == g.cis { continue }
+            let part = Stereo.fragment(m, g.b, g.a)
+            if part.contains(g.x) { continue }
+            let l2 = dx * dx + dy * dy
+            let ax = a.x, ay = a.y
+            for i in part {
+                let t = ((out[i].x - ax) * dx + (out[i].y - ay) * dy) / l2
+                out[i].x = 2 * (ax + t * dx) - out[i].x; out[i].y = 2 * (ay + t * dy) - out[i].y
+            }
+        }
         return out
     }
 

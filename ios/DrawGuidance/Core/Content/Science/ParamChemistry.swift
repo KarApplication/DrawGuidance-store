@@ -13,7 +13,12 @@ enum MolView {
     static let WEDGE = "wedge"
     static let CPK = "cpk"
     static let WIRE = "wire"
-    static let all = [STRUCTURAL, CONDENSED, SKELETAL, LEWIS, WEDGE, BALL, CPK, WIRE]
+    static let NEWMAN = "newman"
+    static let FISCHER = "fischer"
+    static let HAWORTH = "haworth"
+    static let all = [STRUCTURAL, CONDENSED, SKELETAL, LEWIS, WEDGE, BALL, CPK, WIRE, NEWMAN, FISCHER, HAWORTH]
+    /// v64 K13 yalnız uygun moleküllerde gösterilen izdüşümler.
+    static let projections = [NEWMAN, FISCHER, HAWORTH]
 
     /// v64 K13 açılıp kapanan bilgi katmanları (kayıt anahtarları).
     static let NUMBERS = "numbers"
@@ -21,11 +26,40 @@ enum MolView {
     static let GEOMETRY = "geometry"
     static let POLARITY = "polarity"
     static let COMPOSITION = "composition"
-    static let layers = [NUMBERS, GROUPS, GEOMETRY, POLARITY, COMPOSITION]
+    static let STEREO = "stereo"
+    static let layers = [NUMBERS, GROUPS, GEOMETRY, POLARITY, COMPOSITION, STEREO]
 }
 
 final class MoleculeModel: ParamModel {
     static let STRUCTURE = "structure"
+    static let DIHEDRAL = "dihedral"
+    static let ANOMER = "anomer"
+    private static let ATOM_LAYERS: Set<String> = [MolView.NUMBERS, MolView.POLARITY, MolView.STEREO]
+
+    /// v64 K13 görünüm bu moleküle uygulanabilir mi.
+    private func fits(_ view: String, _ m: Molecule) -> Bool {
+        switch view {
+        case MolView.NEWMAN: return MolProject.newman(m) != nil
+        case MolView.FISCHER: return MolProject.fischer(m) != nil
+        case MolView.HAWORTH: return Stereo.form(m)?.ring != nil
+        default: return true
+        }
+    }
+
+    private func viewOf(_ v: ParamValues) -> String { MolView.all.contains(v.text("view")) ? v.text("view") : defaultView }
+
+    override func shown(_ d: ParamDef, _ v: ParamValues) -> Bool {
+        if d.key == Self.DIHEDRAL { return viewOf(v) == MolView.NEWMAN && result(v).map { fits(MolView.NEWMAN, $0.mol) } == true }
+        if d.key == Self.ANOMER { return viewOf(v) == MolView.HAWORTH && result(v).map { fits(MolView.HAWORTH, $0.mol) } == true }
+        if Self.ATOM_LAYERS.contains(d.key) { return !MolView.projections.contains(viewOf(v)) }
+        return true
+    }
+
+    override func choicesFor(_ d: ParamDef, _ v: ParamValues) -> [String] {
+        if d.key != "view" { return d.choices }
+        let m = result(v)?.mol
+        return d.choices.filter { c in !MolView.projections.contains(c) || (m.map { fits(c, $0) } ?? false) }
+    }
     private let defaultFormula: String
     private let defaultView: String
 
@@ -40,7 +74,11 @@ final class MoleculeModel: ParamModel {
         ParamDef("view", "", "Görünüm", kind: .TEXT, defaultText: defaultView, choices: MolView.all),
         // v64 K13 "Başka yapı": kapalı formülün seçilen yapısı (SMILES); boşsa formülden okunan yapı
         ParamDef(Self.STRUCTURE, "", "Yapı", kind: .TEXT, advanced: true),
-    ] + MolView.layers.map { ParamDef($0, "", $0, kind: .TEXT, choices: [$0]) } // tek seçenekli metin: aç/kapa
+    ] + MolView.layers.map { ParamDef($0, "", $0, kind: .TEXT, choices: [$0]) } + [ // tek seçenekli metin: aç/kapa
+        // v64 K13 izdüşüm ayarları
+        ParamDef(Self.DIHEDRAL, "φ", "Dönme açısı", kind: .ANGLE, default: 180, min: 0, max: 360, step: 15, unit: "°"),
+        ParamDef(Self.ANOMER, "", "Anomer", kind: .TEXT, defaultText: "beta", choices: ["alpha", "beta"]),
+    ]
     override var defs: [ParamDef] { _defs }
 
     override func editText(_ raw: [String: String]?) -> String { values(raw).text("formula") }
@@ -103,13 +141,16 @@ final class MoleculeModel: ParamModel {
         return .ok(out)
     }
 
-    override func notes(_ v: ParamValues) -> [String] { result(v)?.warnings.map(\.rawValue) ?? [] }
+    override func notes(_ v: ParamValues) -> [String] {
+        guard let r = result(v) else { return [] }
+        return r.warnings.map(\.rawValue) + (fits(viewOf(v), r.mol) ? [] : ["VIEW_NOT_APPLICABLE"])
+    }
 
     override func label(_ v: ParamValues) -> [String] {
         let f = v.text("formula")
         guard let r = result(v) else { return [Chem.pretty(f)] }
         let hill = Chem.pretty(r.mol.hill())
-        let first = r.kind == .NAME ? hill : Chem.pretty(f)
+        let first = r.kind == .NAME || textWidth(Chem.pretty(f), labelSize) > w - 0.06 ? hill : Chem.pretty(f) // v64 K13 sığmayan yazım yerine kapalı formül
         let name = r.example ? MoleculeNames.sample() : (r.known.map { MoleculeNames.name($0) } ?? "")
         let second = [name.isEmpty ? nil : name, hill != first ? hill : nil, "M = \(num(r.mol.mass(), 2)) g/mol"].compactMap { $0 }.joined(separator: " · ")
         return [first, second]
@@ -120,10 +161,25 @@ final class MoleculeModel: ParamModel {
 
     override func draw(_ b: VectorBuilder, _ lb: Lb, _ v: ParamValues) {
         guard let r = result(v) ?? result(defaultFormula) else { return }
-        let view = MolView.all.contains(v.text("view")) ? v.text("view") : defaultView
-        let x = MolExtras(r.mol, v, w, h, labelSize)
+        let view = fits(viewOf(v), r.mol) ? viewOf(v) : MolView.STRUCTURAL
+        let newman = view == MolView.NEWMAN ? MolProject.newman(r.mol) : nil
+        let fischer = view == MolView.FISCHER ? MolProject.fischer(r.mol) : nil
+        var lead: [String] = []
+        if let newman {
+            let c = MolProject.conformation(v[Self.DIHEDRAL], newman.named)
+            lead = ["φ = \(num(v[Self.DIHEDRAL], 2))°" + (c.isEmpty ? "" : ": " + MoleculeInfo.name(c))]
+        } else if let fischer {
+            lead = [MolProject.formName(r.mol, nil), fischer.rows.contains { $0.free } ? "* " + MoleculeInfo.name("unspecified") : nil].compactMap { $0 }
+        } else if view == MolView.HAWORTH {
+            lead = [MolProject.formName(r.mol, v.text(Self.ANOMER))].compactMap { $0 }
+        }
+        let x = MolExtras(r.mol, v, w, h, labelSize, lead)
         x.drawFooter(lb)
+        let low = h - 0.04 - x.footer
         switch view {
+        case MolView.NEWMAN: MolProject.drawNewman(b, lb, newman!, v[Self.DIHEDRAL], w, top, low)
+        case MolView.FISCHER: MolProject.drawFischer(b, lb, fischer!, w, top, low)
+        case MolView.HAWORTH: MolProject.drawHaworth(b, lb, Stereo.form(r.mol)!.ring!, v.text(Self.ANOMER) != "alpha", w, top, low)
         case MolView.LEWIS: draw2D(b, lb, r.mol.explicitH(), MolView.LEWIS, x)
         case MolView.WEDGE: drawWedge(b, lb, r.mol, x)
         case MolView.CPK: drawSpace(b, lb, r.mol, x)
@@ -201,6 +257,7 @@ final class MoleculeModel: ParamModel {
         }
         let rings = m.rings()
         x.highlight(b, m, at) { _ in s * 0.36 }
+        let stereoBonds = self.stereoBonds(m, pts)
         for bd in m.bonds {
             let pa = at(bd.a), pb = at(bd.b)
             let len = hypotf(pb.x - pa.x, pb.y - pa.y)
@@ -213,7 +270,10 @@ final class MoleculeModel: ParamModel {
             let ring = rings.first { $0.contains(bd.a) && $0.contains(bd.b) }
             switch bd.order {
             case 1:
-                b.line(a.x, a.y, c.x, c.y).width(1.3).tag("bond")
+                if let (from, up) = stereoBonds[bd] {
+                    // v64 K13 yapılandırması yazılmış merkezin bağı: dolu ya da kesikli kama (dar uç merkezde)
+                    wedgeBond(b, from == bd.a ? a : c, from == bd.a ? c : a, s * 0.11, up)
+                } else { b.line(a.x, a.y, c.x, c.y).width(1.3).tag("bond") }
             case 2:
                 if let ring {
                     let cx = ring.map { at($0).x }.reduce(0, +) / Float(ring.count)

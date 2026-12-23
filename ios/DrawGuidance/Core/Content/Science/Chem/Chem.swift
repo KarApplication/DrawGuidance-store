@@ -153,7 +153,7 @@ enum Chem {
         let known = KnownMolecules.bySignature(mol)
         var w: [ChemResult.Warning] = []
         if example && known == nil { w.append(.EXAMPLE_ISOMER) }
-        if raw.contains("@") || (kind == .SMILES && (raw.contains("/") || raw.contains("\\"))) { w.append(.STEREO_IGNORED) }
+        if mol.stereoLost { w.append(.STEREO_IGNORED) }
         if heavy > LARGE_ATOMS { w.append(.LARGE) }
         if mol.atoms.contains(where: { Elements[$0.el]?.derived == true }) { w.append(.APPROX_ELEMENT) }
         return ChemResult(mol: mol, input: raw, known: known, example: example, kind: kind, warnings: w)
@@ -245,6 +245,12 @@ enum Smiles {
         var rings: [Int: (Int, Int?)] = [:]
         var prev: Int? = nil
         var pending: Int? = nil
+        // v64 K13 stereo: komşuların yazım sırası (halka kapanışı yer tutucusu −100−n), kiral işaretler, yönlü bağlar
+        var order: [[Int]] = []
+        var marks: [(Int, Bool)] = []
+        var slopes: [(from: Int, to: Int, up: Int)] = []
+        var slope = 0
+        var lost = false
         var i = 0
         func err(_ code: ChemError.Code, _ arg: String = "") -> ChemError { ChemError(code: code, arg: arg, pos: i) }
         func connect(_ a: Int, _ b: Int, _ explicit: Int?) throws {
@@ -257,7 +263,13 @@ enum Smiles {
             let idx = m.add(atom)
             if aro { aromatic.insert(idx) }
             if br { bracket.insert(idx) }
-            if let p = prev { try connect(p, idx, pending) }
+            order.append([])
+            if let p = prev {
+                try connect(p, idx, pending)
+                order[p].append(idx); order[idx].append(p)
+                if slope != 0 { slopes.append((from: p, to: idx, up: slope)) }
+            }
+            slope = 0
             pending = nil
             prev = idx
         }
@@ -270,8 +282,8 @@ enum Smiles {
             case "=": pending = 2; i += 1
             case "#": pending = 3; i += 1
             case ":": pending = 0; i += 1
-            case "/", "\\": i += 1
-            case ".": prev = nil; pending = nil; i += 1
+            case "/", "\\": slope = c == "/" ? 1 : -1; i += 1
+            case ".": prev = nil; pending = nil; slope = 0; i += 1
             default:
                 if c.isAsciiDigit || c == "%" {
                     let num: Int
@@ -280,9 +292,12 @@ enum Smiles {
                         num = s[i + 1].digitValue * 10 + s[i + 2].digitValue; i += 3
                     } else { num = c.digitValue; i += 1 }
                     guard let p = prev else { throw err(.SYNTAX) }
+                    if slope != 0 { lost = true; slope = 0 }
                     if let open = rings.removeValue(forKey: num) {
                         try connect(open.0, p, pending ?? open.1)
-                    } else { rings[num] = (p, pending) }
+                        if let at = order[open.0].firstIndex(of: -100 - num) { order[open.0][at] = p }
+                        order[p].append(open.0)
+                    } else { rings[num] = (p, pending); order[p].append(-100 - num) }
                     pending = nil
                 } else if c == "[" {
                     guard let end = s[i...].firstIndex(of: "]") else { throw err(.PARENTHESIS) }
@@ -301,8 +316,10 @@ enum Smiles {
                         let shown = k < body.count && body[k].isLowercase ? el + String(body[k]) : el
                         throw ChemError(code: .UNKNOWN_SYMBOL, arg: shown, pos: i + 1, end: i + 1 + k + shown.count - el.count, hint: Elements.suggest(shown).joined(separator: "|"))
                     }
-                    // v64 K9 kiral işaret (@, @@) okunur, yok sayılır (uyarı)
+                    // v64 K13 kiral işaret (@, @@)
+                    let markAt = k
                     while k < body.count && body[k] == "@" { k += 1 }
+                    let mark = k - markAt
                     var h = 0
                     if k < body.count && body[k] == "H" && el != "H" {
                         k += 1; h = 1
@@ -317,6 +334,7 @@ enum Smiles {
                     if k != body.count { throw err(.SYNTAX) }
                     i = end + 1
                     try addAtom(Atom(el, h: h, charge: charge), aro, true)
+                    if mark > 0 { let me = m.atoms.count - 1; marks.append((me, mark == 1)); if h == 1 { order[me].append(IMPLICIT_H) } }
                 } else if c.isLetter {
                     var el: String
                     var aro = false
@@ -362,6 +380,22 @@ enum Smiles {
             }
             a.h = v - used
         }
+        // v64 K13 kiral merkezler (dört komşulu) ve çift bağ geometrileri
+        for (c, ccw) in marks {
+            let l = order[c]
+            if l.count != 4 || l.contains(where: { $0 < IMPLICIT_H }) { lost = true; continue }
+            m.chiral[c] = ccw ? l : [l[0], l[1], l[3], l[2]]
+        }
+        func side(_ a: Int) -> (Int, Int)? {
+            for (f, t, d) in slopes { if f == a { return (t, d) }; if t == a { return (f, -d) } }
+            return nil
+        }
+        for b in m.bonds where b.order == 2 {
+            guard let x = side(b.a), let y = side(b.b) else { continue }
+            m.geo.append(DoubleGeo(a: b.a, b: b.b, x: x.0, y: y.0, cis: x.1 == y.1))
+        }
+        if !slopes.isEmpty && m.geo.isEmpty { lost = true }
+        m.stereoLost = lost
         return m
     }
 

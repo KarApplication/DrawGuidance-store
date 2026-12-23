@@ -141,7 +141,25 @@ class Bond(val a: Int, val b: Int, var order: Int = 1) {
     fun has(i: Int) = a == i || b == i
 }
 
+/** v64 K13 [Molecule.chiral] içinde atomda sayılı hidrojen. */
+const val IMPLICIT_H = -1
+
+/** v64 K13 çift bağın geometrisi: [a]=[b], [x] a'nın, [y] b'nin komşusu; [cis] aynı yanda. */
+data class DoubleGeo(val a: Int, val b: Int, val x: Int, val y: Int, val cis: Boolean)
+
 class Molecule(val atoms: MutableList<Atom> = ArrayList(), val bonds: MutableList<Bond> = ArrayList()) {
+    /**
+     * v64 K13 kiral merkezler: atom → dört komşu ([IMPLICIT_H] atomda sayılı H). İlkinden bakınca diğer üçü saat yönünün
+     * tersine sıralıdır (SMILES '@').
+     */
+    val chiral = HashMap<Int, List<Int>>()
+    /** v64 K13 çift bağ geometrileri (SMILES '/' ve '\\'). */
+    val geo = ArrayList<DoubleGeo>()
+    /** Okunup saklanamayan stereo işareti var mı (uyarı). */
+    var stereoLost = false
+
+    private fun withStereo(from: Molecule): Molecule { chiral.putAll(from.chiral); geo += from.geo; stereoLost = from.stereoLost; return this }
+
     fun add(a: Atom): Int { atoms += a; return atoms.size - 1 }
     fun bond(a: Int, b: Int, order: Int = 1): Bond { val x = Bond(a, b, order); bonds += x; return x }
     fun bondBetween(a: Int, b: Int) = bonds.firstOrNull { (it.a == a && it.b == b) || (it.a == b && it.b == a) }
@@ -150,7 +168,7 @@ class Molecule(val atoms: MutableList<Atom> = ArrayList(), val bonds: MutableLis
     fun bondSum(i: Int) = bonds.filter { it.has(i) }.sumOf { it.order }
     fun degree(i: Int) = bonds.count { it.has(i) }
 
-    fun copy(): Molecule = Molecule(atoms.map { it.copy() }.toMutableList(), bonds.map { it.copy() }.toMutableList())
+    fun copy(): Molecule = Molecule(atoms.map { it.copy() }.toMutableList(), bonds.map { it.copy() }.toMutableList()).withStereo(this)
 
     /** Element sayıları (bağlı H'ler dahil). */
     fun counts(): Map<String, Int> {
@@ -210,8 +228,11 @@ class Molecule(val atoms: MutableList<Atom> = ArrayList(), val bonds: MutableLis
 
     /** Hidrojenleri ayrı atom yapan kopya (açık formül çizimi ve 3B için). Yeni H'ler sonda. */
     fun explicitH(): Molecule {
-        val m = Molecule(atoms.map { it.copy(h = 0) }.toMutableList(), bonds.map { it.copy() }.toMutableList())
-        for (i in atoms.indices) repeat(atoms[i].h) { val h = m.add(Atom("H")); m.bond(i, h, 1) }
+        val m = Molecule(atoms.map { it.copy(h = 0) }.toMutableList(), bonds.map { it.copy() }.toMutableList()).withStereo(this)
+        for (i in atoms.indices) repeat(atoms[i].h) {
+            val h = m.add(Atom("H")); m.bond(i, h, 1)
+            m.chiral[i]?.let { l -> m.chiral[i] = l.map { if (it == IMPLICIT_H) h else it } }
+        }
         return m
     }
 
@@ -250,6 +271,12 @@ class Molecule(val atoms: MutableList<Atom> = ArrayList(), val bonds: MutableLis
         val res = Molecule()
         for (i in atoms.indices) if (!drop[i]) map[i] = res.add(out[i])
         for (b in bonds) if (!drop[b.a] && !drop[b.b]) res.bond(map[b.a], map[b.b], b.order)
+        for ((c, l) in chiral) {
+            val n = l.map { if (it == IMPLICIT_H || drop[it]) IMPLICIT_H else map[it] }
+            if (n.count { it == IMPLICIT_H } <= 1) res.chiral[map[c]] = n
+        }
+        for (g in geo) if (!drop[g.x] && !drop[g.y]) res.geo += DoubleGeo(map[g.a], map[g.b], map[g.x], map[g.y], g.cis)
+        res.stereoLost = stereoLost
         return res
     }
 

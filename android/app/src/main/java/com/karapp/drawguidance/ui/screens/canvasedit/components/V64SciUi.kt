@@ -169,7 +169,7 @@ fun SciErrorBox(error: ParamError, input: String, model: ParamModel?, onApply: (
 /** Uyarılar (sarı): çizim yapılır ama not düşülür. */
 @Composable
 fun SciNotes(codes: List<String>) {
-    if (codes.none { it in setOf("EXAMPLE_ISOMER", "STEREO_IGNORED", "LARGE", "APPROX_ELEMENT", "TOTAL_REFLECTION", "NO_SLIDE") }) return
+    if (codes.none { it in setOf("EXAMPLE_ISOMER", "STEREO_IGNORED", "LARGE", "APPROX_ELEMENT", "TOTAL_REFLECTION", "NO_SLIDE", "VIEW_NOT_APPLICABLE") }) return
     Column(Modifier.fillMaxWidth().background(Color(0x33FFC107), RoundedCornerShape(10.dp)).padding(8.dp).testTag("param_notes"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         for (c in codes) {
             val res = when (c) {
@@ -178,6 +178,7 @@ fun SciNotes(codes: List<String>) {
                 "LARGE" -> R.string.v64_sci_note_large
                 "APPROX_ELEMENT" -> R.string.v64_sci_note_approx
                 "TOTAL_REFLECTION" -> R.string.v64_note_total_reflection
+                "VIEW_NOT_APPLICABLE" -> R.string.v64_sci_note_view
                 "NO_SLIDE" -> R.string.v64_note_no_slide
                 else -> null
             } ?: continue

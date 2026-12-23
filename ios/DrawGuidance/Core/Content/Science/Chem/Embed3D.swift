@@ -142,7 +142,39 @@ enum Embed3D {
             for i in comp where pos[i] == nil { pos[i] = V(shift, 0, 0) }
             shift = comp.map { pos[$0]!.x }.max()! + 3
         }
-        return orient(m, relax(m, pos.map { $0! }))
+        return orient(m, stereo(m, relax(m, pos.map { $0! })))
+    }
+
+    /// v64 K13 yapılandırmayı uygular (Android `Embed3D.stereo`): ters merkezde iki dal yer değiştirir, ters çift bağda bir uç döner.
+    private static func stereo(_ m: Molecule, _ p0: [V]) -> [V] {
+        if m.chiral.isEmpty && m.geo.isEmpty { return p0 }
+        var p = p0
+        func turn(_ part: [Int], _ at: V, _ axis: V) { for i in part { p[i] = at + rotate(p[i] - at, axis, .pi) } }
+        func dot(_ a: V, _ b: V) -> Double { a.x * b.x + a.y * b.y + a.z * b.z }
+        for c in m.chiral.keys.sorted() {
+            let l = m.chiral[c]!
+            if l.contains(where: { $0 < 0 }) { continue }
+            let dirs: [[Double]] = l.map { let d = (p[$0] - p[c]).norm(); return [d.x, d.y, d.z] }
+            if Stereo.sign(dirs) >= 0 { continue }
+            var parts: [(n: Int, f: [Int])] = []
+            for n in l {
+                let f = Stereo.fragment(m, n, c)
+                if !l.contains(where: { $0 != n && f.contains($0) }) { parts.append((n: n, f: f)) }
+            }
+            let sorted = parts.enumerated().sorted { $0.element.f.count != $1.element.f.count ? $0.element.f.count < $1.element.f.count : $0.offset < $1.offset }.map { $0.element }
+            if sorted.count < 2 { continue }
+            let u = (p[sorted[0].n] - p[c]).norm(), w = (p[sorted[1].n] - p[c]).norm()
+            let axis = u + w
+            if dot(axis, axis).squareRoot() > 1e-6 { turn(sorted[0].f + sorted[1].f, p[c], axis) }
+        }
+        for g in m.geo {
+            let ax = (p[g.b] - p[g.a]).norm()
+            func off(_ i: Int, _ o: Int) -> V { let d = p[i] - p[o]; return d - ax * dot(d, ax) }
+            if (dot(off(g.x, g.a), off(g.y, g.b)) > 0) == g.cis { continue }
+            let part = Stereo.fragment(m, g.b, g.a)
+            if !part.contains(g.x) { turn(part, p[g.b], ax) }
+        }
+        return p
     }
 
     /// v64 K11 çakışma giderme (Android `Embed3D.relax`): bağ boyları, açılar ve halka içi uzaklıklar korunur.

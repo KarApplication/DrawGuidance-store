@@ -129,9 +129,11 @@ struct ParamControlsBar: View {
     }
 
     @ViewBuilder private func defControl(_ d: ParamDef, _ values: ParamValues) -> some View {
-        if d.kind == .TEXT && !d.choices.isEmpty {
+        if let m = params.model(shapes.selectedShape), !m.shown(d, values) {
+            EmptyView() // v64 K13 bu görünümde gerekmeyen alan
+        } else if d.kind == .TEXT && !d.choices.isEmpty {
             let cur = values.text(d.key)
-            ForEach(d.choices, id: \.self) { c in
+            ForEach(params.model(shapes.selectedShape)?.choicesFor(d, values) ?? d.choices, id: \.self) { c in
                 // v64 K13 tek seçenekli metin aç/kapa düğmesidir (bilgi katmanları)
                 Button { params.setText(d.key, d.choices.count == 1 && cur == c ? "" : c) } label: { Text(Self.molViewLabel(c)) }
                     .buttonStyle(.bordered)
@@ -164,7 +166,9 @@ struct ParamControlsBar: View {
         case MolView.SKELETAL: return L("v45_mol_skeletal")
         case MolView.BALL: return L("v45_mol_3d")
         // v64 K13
-        case MolView.LEWIS, MolView.WEDGE, MolView.CPK, MolView.WIRE: return L("v64_mol_\(view)")
+        case MolView.LEWIS, MolView.WEDGE, MolView.CPK, MolView.WIRE, MolView.NEWMAN, MolView.FISCHER, MolView.HAWORTH: return L("v64_mol_\(view)")
+        case "alpha": return "α"
+        case "beta": return "β"
         case let c where MolView.layers.contains(c): return L("v64_mol_\(c)")
         case "kind": return L("v64_pt_kind")
         case "en": return L("v64_pt_en")

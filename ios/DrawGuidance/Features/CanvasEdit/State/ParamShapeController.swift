@@ -83,14 +83,14 @@ final class ParamShapeController: ObservableObject {
 
     func canAnimate(_ stroke: Stroke?) -> Bool {
         guard let m = model(stroke) else { return false }
-        return m.motionPeriod(m.values(raw(stroke))) != nil || !m.sweepable().isEmpty
+        return m.motionPeriod(m.values(raw(stroke))) != nil || !m.sweepable(m.values(raw(stroke))).isEmpty
     }
 
     func startAnim(sweep: String? = nil) {
         guard let stroke = selected(), let m = model(stroke) else { return }
         let v = m.values(raw(stroke))
         let motion = m.motionPeriod(v)
-        let key = sweep ?? (motion == nil ? m.sweepable().first?.key : nil)
+        let key = sweep ?? (motion == nil ? m.sweepable(v).first?.key : nil)
         if motion == nil && key == nil { return }
         let period = key != nil ? 4 : min(max(motion ?? 2, 0.3), 30)
         anim = Anim(strokeId: stroke.id, speed: anim?.speed ?? 1, trace: anim?.trace ?? false, sweep: key, period: period)

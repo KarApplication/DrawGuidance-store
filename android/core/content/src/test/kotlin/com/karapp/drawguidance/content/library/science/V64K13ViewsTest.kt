@@ -125,8 +125,9 @@ class V64K13ViewsTest {
     fun dumpForParity() {
         val dir = com.karapp.drawguidance.content.Preview.dir ?: return
         File(dir, "views-android.txt").bufferedWriter().use { o ->
-            for (k in KnownMolecules.all) for (v in MolView.all) for (on in listOf(emptyList(), MolView.layers)) for (p in paths(k.name, v, *on.toTypedArray()))
-                o.write("${k.en}|$v|${on.size}|${p.tag ?: ""}|${p.label ?: ""}|" + p.points.joinToString(" ") { "%.3f,%.3f".format(java.util.Locale.ROOT, it.x, it.y) } + "\n")
+            val names = KnownMolecules.all.map { it.name } + listOf("N[C@@H](C)C(=O)O", "C/C=C\\C", "OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O", "O=C[C@H](O)[C@@H](O)[C@@H](O)[C@H](O)CO", "CC[C@](C)(O)C=C")
+            for (k in names) for (v in MolView.all) for (on in listOf(emptyList(), MolView.layers)) for (p in paths(k, v, *on.toTypedArray()))
+                o.write("$k|$v|${on.size}|${p.tag ?: ""}|${p.label ?: ""}|" + p.points.joinToString(" ") { "%.3f,%.3f".format(java.util.Locale.ROOT, it.x, it.y) } + "\n")
         }
     }
 }

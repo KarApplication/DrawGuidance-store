@@ -164,7 +164,7 @@ object Chem {
         val known = KnownMolecules.bySignature(mol)
         val warnings = buildList {
             if (example && known == null) add(ChemResult.Warning.EXAMPLE_ISOMER)
-            if (raw.any { it == '@' } || (kind == ChemResult.Kind.SMILES && raw.any { it == '/' || it == '\\' })) add(ChemResult.Warning.STEREO_IGNORED)
+            if (mol.stereoLost) add(ChemResult.Warning.STEREO_IGNORED)
             if (heavy > LARGE_ATOMS) add(ChemResult.Warning.LARGE)
             if (mol.atoms.any { Elements[it.el]?.derived == true }) add(ChemResult.Warning.APPROX_ELEMENT)
         }
@@ -252,6 +252,11 @@ internal object Smiles {
         val rings = HashMap<Int, Pair<Int, Int?>>()
         var prev: Int? = null
         var pending: Int? = null // 1,2,3; 0 = aromatik ':'
+        // v64 K13 stereo: komşuların yazım sırası (halka kapanışı yer tutucusu −100−n), kiral işaretler, yönlü bağlar
+        val order = ArrayList<MutableList<Int>>()
+        val marks = HashMap<Int, Boolean>() // atom → '@' mi ('@@' ise false)
+        val slopes = ArrayList<Triple<Int, Int, Int>>() // (nereden, nereye, +1 yukarı / −1 aşağı)
+        var slope = 0
         var i = 0
         fun err(code: ChemError.Code, arg: String = ""): Nothing = throw ChemException(ChemError(code, arg, i))
         fun connect(a: Int, b: Int, explicit: Int?) {
@@ -264,7 +269,13 @@ internal object Smiles {
             val idx = m.add(atom)
             if (aro) aromatic += idx
             if (br) bracket += idx
-            prev?.let { connect(it, idx, pending) }
+            order += ArrayList<Int>()
+            prev?.let {
+                connect(it, idx, pending)
+                order[it] += idx; order[idx] += it
+                if (slope != 0) slopes += Triple(it, idx, slope)
+            }
+            slope = 0
             pending = null
             prev = idx
         }
@@ -277,8 +288,8 @@ internal object Smiles {
                 c == '=' -> { pending = 2; i++ }
                 c == '#' -> { pending = 3; i++ }
                 c == ':' -> { pending = 0; i++ }
-                c == '/' || c == '\\' -> { i++ }
-                c == '.' -> { prev = null; pending = null; i++ }
+                c == '/' || c == '\\' -> { slope = if (c == '/') 1 else -1; i++ }
+                c == '.' -> { prev = null; pending = null; slope = 0; i++ }
                 c.isDigit() || c == '%' -> {
                     val num: Int
                     if (c == '%') {
@@ -287,9 +298,11 @@ internal object Smiles {
                     } else { num = c - '0'; i++ }
                     val p = prev ?: err(ChemError.Code.SYNTAX)
                     val open = rings.remove(num)
-                    if (open == null) { rings[num] = p to pending } else {
-                        val order = pending ?: open.second
-                        connect(open.first, p, order)
+                    if (slope != 0) { m.stereoLost = true; slope = 0 }
+                    if (open == null) { rings[num] = p to pending; order[p] += -100 - num } else {
+                        val at = order[open.first]; at[at.indexOf(-100 - num)] = p
+                        order[p] += open.first
+                        connect(open.first, p, pending ?: open.second)
                     }
                     pending = null
                 }
@@ -311,8 +324,10 @@ internal object Smiles {
                         val shown = if (k < body.length && body[k].isLowerCase()) el + body[k] else el
                         throw ChemException(ChemError(ChemError.Code.UNKNOWN_SYMBOL, shown, i + 1, i + 1 + k + shown.length - el.length, hint = Elements.suggest(shown).joinToString("|")))
                     }
-                    // v64 K9 kiral işaret (@, @@) okunur, yok sayılır (uyarı)
+                    // v64 K13 kiral işaret (@, @@)
+                    val at = k
                     while (k < body.length && body[k] == '@') k++
+                    val mark = k - at
                     var h = 0
                     if (k < body.length && body[k] == 'H' && el != "H") {
                         k++; h = 1
@@ -327,6 +342,7 @@ internal object Smiles {
                     if (k != body.length) err(ChemError.Code.SYNTAX)
                     i = end + 1
                     addAtom(Atom(el, h, charge), aro, true)
+                    if (mark > 0) { val me = m.atoms.size - 1; marks[me] = mark == 1; if (h == 1) order[me] += IMPLICIT_H }
                 }
                 c.isLetter() -> {
                     var el: String
@@ -372,6 +388,20 @@ internal object Smiles {
                 ?: throw ChemException(ChemError(ChemError.Code.VALENCE, a.el, atom = idx, detail = "$used/${Elements.valences(a.el, a.charge).joinToString(",")}"))
             a.h = v - used
         }
+        // v64 K13 kiral merkezler (dört komşulu) ve çift bağ geometrileri
+        for ((c, ccw) in marks) {
+            val l = order[c]
+            if (l.size != 4 || l.any { it < IMPLICIT_H }) { m.stereoLost = true; continue }
+            m.chiral[c] = if (ccw) l.toList() else listOf(l[0], l[1], l[3], l[2])
+        }
+        /** Bağın [a] ucundaki yönlü komşu: (komşu, a'nın üstünde +1 / altında −1). */
+        fun side(a: Int): Pair<Int, Int>? = slopes.firstNotNullOfOrNull { (f, t, d) -> if (f == a) t to d else if (t == a) f to -d else null }
+        var used = 0
+        for (b in m.bonds) if (b.order == 2) {
+            val x = side(b.a) ?: continue; val y = side(b.b) ?: continue
+            m.geo += DoubleGeo(b.a, b.b, x.first, y.first, x.second == y.second); used++
+        }
+        if (slopes.isNotEmpty() && used == 0) m.stereoLost = true
         return m
     }
 

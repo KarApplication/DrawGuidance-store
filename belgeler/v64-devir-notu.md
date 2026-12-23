@@ -241,7 +241,14 @@ menü), `@Ignore` edildi.
 - Genel kural: `ParamDef.choices` tek seçenekliyse arayüzde aç/kapa düğmesidir (Android `ParamControls`, iOS `ShapeEditControls`).
 - iOS çizimi `Core/Content/Science/MoleculeViews.swift`.
 - Testler: `V64K13ViewsTest` (önizleme ve döküm `-PpreviewDir` ile), `V64K13UiTest`; iOS `V64K13ViewsTests` (5). 139 molekül × 8 görünüm × 2 durumun dökümü iki platformda karşılaştırıldı: 2.224 çizimin 31'i farklı; incelenenler düzlemsel moleküllerde eşit derinlikteki atomların çizim sırası.
-- Kalan (K13c): Fischer, Haworth, Newman izdüşümleri; R/S ve E/Z (stereo işaretleri hâlâ okunup çizilmiyor).
+
+### K13c (tamam, 23 Aralık 2026): kimya Madde 3 kalanı (izdüşümler ve stereokimya)
+
+- **Stereokimya**: SMILES'taki `@`/`@@` ve `/`, `\\` artık okunup saklanır (`Molecule.chiral`, `geo`); 3B konumlar (`Embed3D.stereo`) ve 2B yerleşim (`Layout2D` cis/trans) buna uyar, 2B görünümlerde kiral merkeze dolu/kesikli kama çizilir. `chem/Stereo`: CIP öncelikleri (küre küre, sanal kopyalar), R/S, E/Z. `STEREO_IGNORED` yalnız gerçekten saklanamayan işarette. Yeni katman "R/S ve E/Z": belirtilmemiş merkez `*`. Halka kapanışındaki eğik işaretler desteklenmez (not düşer).
+- **İzdüşümler** (`MoleculeProjections`): Newman (en çok sübstitüentli zincir C–C bağı; "Dönme açısı" φ 0–360°, canlandırılabilir; çakışık/çapraz/gauche/anti adı), Fischer (en uzun karbon zinciri, en yükseltgenmiş uç üstte), Haworth (glikoz, fruktoz, riboz, deoksiriboz; α/β). Yapılandırması yazılmamış bilinen şekerler D-, amino asitler L- biçimiyle çizilir (`Stereo.forms`); prolin ve disakkaritler yok.
+- `ParamModel.shown(d, v)` (alan bu değerlerle görünsün mü), `choicesFor(d, v)` (geçerli seçenekler), `sweepable(v)`. Görünüm moleküle uymuyorsa açık formül çizilir, `VIEW_NOT_APPLICABLE` notu.
+- Köşe yazısı sığmazsa (uzun SMILES) kapalı formül yazılır.
+- Testler: `V64K13StereoTest` (50 kadar molekülün R/S, E/Z adları RDKit 2026.09 ile aynı), `V64K13UiTest` (2); iOS `V64K13StereoTests`. 3.168 çizimin dökümünde öğeler iki platformda aynı; 55'inde sıra ya da binde birkaçlık yazı konumu farkı var.
 
 ### iOS çekirdeğini bulutta derleme (yeni)
 
@@ -268,6 +275,7 @@ Android testleri 8 GB ortamda: `--max-workers=1`, `-Pkotlin.compiler.execution.s
 
 Ahmet'in seçimi (23 Aralık 18:00): önce fen planına devam, derlemeler sonra.
 
-1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Sıra: Madde 3 kalanı (Fischer/Haworth/Newman, R/S, E/Z) → Madde 6 kalanı (net iyonik, formül + molekül görünümü) → fizik F4 (düz ayna, prizma, mıknatıs, basit devre, termometre, manometre parametreli) → F3 → F5 kalanı (devre kurucu, hareket grafikleri, çarpışma, yüzme, basınç, ısı grafiği, elektrik alan) → F2 kalanı (birim, etiket modu) → F7 GIF/MP4 → kimya Madde 4 (gerçek 3B), Madde 8 → F8–F9 → biyoloji B1–B8. Her madde Android + iOS, 9 dil, testler.
+1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Sıra: Madde 6 kalanı (net iyonik, formül + molekül görünümü) → fizik F4 (düz ayna, prizma, mıknatıs, basit devre, termometre, manometre parametreli) → F3 → F5 kalanı (devre kurucu, hareket grafikleri, çarpışma, yüzme, basınç, ısı grafiği, elektrik alan) → F2 kalanı (birim, etiket modu) → F7 GIF/MP4 → kimya Madde 4 (gerçek 3B), Madde 8 → F8–F9 → biyoloji B1–B8. Her madde Android + iOS, 9 dil, testler.
 2. Yeni kütüphane şekli eklenince iOS içerik dosyaları: `cd ios/tools/content-export && ../../../android/gradlew -p . -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs=-Xmx4500m run --args=<çıkış>` (in-process olmadan Kotlin süreci bellek yetmeyip yeniden başlıyor, saatlerce sürüyor; böyle ~2 dk); `catalog-vectors.bin`, `catalog-nets.bin`, `catalog-categories.json` → `ios/DrawGuidance/Resources/Content/`. `ios/tools/content-export/.gradle` izlenen dosyalar: commit'e katma.
-3. K14 kalanı, açılış optimizasyonu dahil (plandaki K14 satırı: ölçüm, Baseline Profile, ertelenen işler, istendiğinde yükleme, R8 (yalnız hiçbir özelliği bozmuyorsa; imzalı sürümde denenir, sorun çıkaran ayar geri alınır); Android ve iOS; fen işlerinden sonra, derlemelerden önce); sonra derlemeler (Android ve iOS) (imzalı test APK, Device Farm IPA; iOS derlemesi GitHub Actions ödemesi düzelince); K21 (araç grubu sayfaları, altında araç sayfaları) ve K22.
+3. **K23** (Ahmet, 23 Aralık 21:38): not alma tuvali oluştururken Temel (varsayılan, lise düzeyi) / Gelişmiş (bütün ders şekilleri ve formülleri) anahtarı; ayrı mod değil. Ayrıntı planda; fen işlerinden sonra, derlemelerden önce. Yeni eklenen her ders şekline düzeyi (lise / ileri) yazılır.
+4. K14 kalanı, açılış optimizasyonu dahil (plandaki K14 satırı: ölçüm, Baseline Profile, ertelenen işler, istendiğinde yükleme, R8 (yalnız hiçbir özelliği bozmuyorsa; imzalı sürümde denenir, sorun çıkaran ayar geri alınır); Android ve iOS; fen işlerinden sonra, derlemelerden önce); sonra derlemeler (Android ve iOS) (imzalı test APK, Device Farm IPA; iOS derlemesi GitHub Actions ödemesi düzelince); K21 (araç grubu sayfaları, altında araç sayfaları) ve K22.

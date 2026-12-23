@@ -27,8 +27,8 @@ class V64K9ChemTest {
     @Test
     fun stereoMarksAreReadAndIgnored() {
         val r = ok("N[C@@H](C)C(=O)O")
-        assertTrue(ChemResult.Warning.STEREO_IGNORED in r.warnings)
-        assertTrue(ChemResult.Warning.STEREO_IGNORED in ok("C/C=C/C").warnings)
+        assertTrue("v64 K13: artık çizilir", ChemResult.Warning.STEREO_IGNORED !in r.warnings)
+        assertTrue(ChemResult.Warning.STEREO_IGNORED !in ok("C/C=C/C").warnings)
         assertTrue(ChemResult.Warning.STEREO_IGNORED !in ok("CCO").warnings)
     }
 

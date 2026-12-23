@@ -1,6 +1,7 @@
 package com.karapp.drawguidance.content.library.science
 
 import com.karapp.drawguidance.content.library.Fit
+import com.karapp.drawguidance.content.library.science.chem.Bond
 import com.karapp.drawguidance.content.library.science.chem.Chem
 import com.karapp.drawguidance.content.library.science.chem.ChemResult
 import com.karapp.drawguidance.content.library.science.chem.Elements
@@ -10,6 +11,7 @@ import com.karapp.drawguidance.content.library.science.chem.Layout2D
 import com.karapp.drawguidance.content.library.science.chem.Molecule
 import com.karapp.drawguidance.content.library.science.chem.MoleculeInfo
 import com.karapp.drawguidance.content.library.science.chem.MoleculeNames
+import com.karapp.drawguidance.content.library.science.chem.Stereo
 import com.karapp.drawguidance.content.vector.P
 import com.karapp.drawguidance.content.vector.VectorBuilder
 import kotlin.math.PI
@@ -42,7 +44,12 @@ object MolView {
     const val WEDGE = "wedge"
     const val CPK = "cpk"
     const val WIRE = "wire"
-    val all = listOf(STRUCTURAL, CONDENSED, SKELETAL, LEWIS, WEDGE, BALL, CPK, WIRE)
+    const val NEWMAN = "newman"
+    const val FISCHER = "fischer"
+    const val HAWORTH = "haworth"
+    val all = listOf(STRUCTURAL, CONDENSED, SKELETAL, LEWIS, WEDGE, BALL, CPK, WIRE, NEWMAN, FISCHER, HAWORTH)
+    /** v64 K13 yalnız uygun moleküllerde gösterilen izdüşümler. */
+    val projections = listOf(NEWMAN, FISCHER, HAWORTH)
 
     /** v64 K13 açılıp kapanan bilgi katmanları (kayıt anahtarları). */
     const val NUMBERS = "numbers"
@@ -50,7 +57,8 @@ object MolView {
     const val GEOMETRY = "geometry"
     const val POLARITY = "polarity"
     const val COMPOSITION = "composition"
-    val layers = listOf(NUMBERS, GROUPS, GEOMETRY, POLARITY, COMPOSITION)
+    const val STEREO = "stereo"
+    val layers = listOf(NUMBERS, GROUPS, GEOMETRY, POLARITY, COMPOSITION, STEREO)
 }
 
 internal class MoleculeModel(
@@ -68,7 +76,32 @@ internal class MoleculeModel(
         ParamDef("view", "", "Görünüm", ParamKind.TEXT, defaultText = defaultView, choices = MolView.all),
         // v64 K13 "Başka yapı": kapalı formülün seçilen yapısı (SMILES); boşsa formülden okunan yapı
         ParamDef(STRUCTURE, "", "Yapı", ParamKind.TEXT, advanced = true),
-    ) + MolView.layers.map { ParamDef(it, "", it, ParamKind.TEXT, choices = listOf(it)) } // tek seçenekli metin: aç/kapa
+    ) + MolView.layers.map { ParamDef(it, "", it, ParamKind.TEXT, choices = listOf(it)) } + listOf( // tek seçenekli metin: aç/kapa
+        // v64 K13 izdüşüm ayarları
+        ParamDef(DIHEDRAL, "φ", "Dönme açısı", ParamKind.ANGLE, 180.0, 0.0, 360.0, 15.0, "°"),
+        ParamDef(ANOMER, "", "Anomer", ParamKind.TEXT, defaultText = "beta", choices = listOf("alpha", "beta")),
+    )
+
+    /** v64 K13 görünüm bu moleküle uygulanabilir mi. */
+    private fun fits(view: String, m: Molecule): Boolean = when (view) {
+        MolView.NEWMAN -> MolProject.newman(m) != null
+        MolView.FISCHER -> MolProject.fischer(m) != null
+        MolView.HAWORTH -> Stereo.form(m)?.ring != null
+        else -> true
+    }
+
+    private fun view(v: ParamValues): String = v.text("view").takeIf { it in MolView.all } ?: defaultView
+
+    override fun shown(d: ParamDef, v: ParamValues): Boolean = when (d.key) {
+        DIHEDRAL -> view(v) == MolView.NEWMAN && result(v)?.let { fits(MolView.NEWMAN, it.mol) } == true
+        ANOMER -> view(v) == MolView.HAWORTH && result(v)?.let { fits(MolView.HAWORTH, it.mol) } == true
+        // izdüşümlerde atom katmanları çizilmez
+        in ATOM_LAYERS -> view(v) !in MolView.projections
+        else -> true
+    }
+
+    override fun choicesFor(d: ParamDef, v: ParamValues): List<String> =
+        if (d.key != "view") d.choices else result(v)?.mol.let { m -> d.choices.filter { it !in MolView.projections || (m != null && fits(it, m)) } }
 
     override fun editText(raw: Map<String, String>?): String = values(raw).text("formula")
 
@@ -103,13 +136,13 @@ internal class MoleculeModel(
         return ParamApply.Ok(raw.orEmpty() - STRUCTURE + ("formula" to t))
     }
 
-    override fun notes(v: ParamValues): List<String> = result(v)?.warnings?.map { it.name }.orEmpty()
+    override fun notes(v: ParamValues): List<String> = result(v)?.let { r -> r.warnings.map { it.name } + listOfNotNull("VIEW_NOT_APPLICABLE".takeIf { !fits(view(v), r.mol) }) }.orEmpty()
 
     override fun label(v: ParamValues): List<String> {
         val f = v.text("formula")
         val r = result(v) ?: return listOf(Chem.pretty(f))
         val hill = Chem.pretty(r.mol.hill())
-        val first = Chem.pretty(f).let { if (r.kind == ChemResult.Kind.NAME) hill else it }
+        val first = Chem.pretty(f).let { if (r.kind == ChemResult.Kind.NAME || textWidth(it, labelSize) > w - 0.06f) hill else it } // v64 K13 sığmayan yazım yerine kapalı formül
         val name = when {
             r.example -> MoleculeNames.sample()
             r.known != null -> MoleculeNames.name(r.known)
@@ -125,9 +158,21 @@ internal class MoleculeModel(
 
     override fun draw(b: VectorBuilder, lb: Lb, v: ParamValues) {
         val r = result(v) ?: result(defaultFormula) ?: return
-        val x = MolExtras(r.mol, v)
+        val view = view(v).takeIf { fits(it, r.mol) } ?: MolView.STRUCTURAL
+        val newman = if (view == MolView.NEWMAN) MolProject.newman(r.mol) else null
+        val lead: List<String> = when (view) {
+            MolView.NEWMAN -> listOf("φ = ${num(v[DIHEDRAL])}°" + MolProject.conformation(v[DIHEDRAL], newman!!.named).let { if (it.isEmpty()) "" else ": " + MoleculeInfo.name(it) })
+            MolView.FISCHER -> listOfNotNull(MolProject.formName(r.mol, null), "* " + MoleculeInfo.name("unspecified")).let { l -> if (MolProject.fischer(r.mol)!!.rows.any { it.free }) l else l.dropLast(1) }
+            MolView.HAWORTH -> listOfNotNull(MolProject.formName(r.mol, v.text(ANOMER)))
+            else -> emptyList()
+        }
+        val x = MolExtras(r.mol, v, lead)
         x.drawFooter(b, lb)
-        when (v.text("view").takeIf { it in MolView.all } ?: defaultView) {
+        val low = h - 0.04f - x.footer
+        when (view) {
+            MolView.NEWMAN -> MolProject.drawNewman(b, lb, newman!!, v[DIHEDRAL], w, top, low)
+            MolView.FISCHER -> MolProject.drawFischer(b, lb, MolProject.fischer(r.mol)!!, w, top, low)
+            MolView.HAWORTH -> MolProject.drawHaworth(b, lb, Stereo.form(r.mol)!!.ring!!, v.text(ANOMER) != "alpha", w, top, low)
             MolView.LEWIS -> draw2D(b, lb, r.mol.explicitH(), MolView.LEWIS, x)
             MolView.WEDGE -> drawWedge(b, lb, r.mol, x)
             MolView.CPK -> drawBall(b, lb, r.mol, x, cpk = true)
@@ -191,6 +236,7 @@ internal class MoleculeModel(
         }
         val rings = m.rings()
         x.highlight(b, m, ::at) { s * 0.36f }
+        val stereoBonds = stereoBonds(m, pts)
         for (bd in m.bonds) {
             val pa = at(bd.a); val pb = at(bd.b)
             val len = hypot(pb.x - pa.x, pb.y - pa.y)
@@ -202,7 +248,11 @@ internal class MoleculeModel(
             val off = s * 0.1f
             val ring = rings.firstOrNull { r -> r.contains(bd.a) && r.contains(bd.b) }
             when (bd.order) {
-                1 -> b.line(a.x, a.y, c.x, c.y).width(1.3f).tag("bond")
+                1 -> stereoBonds[bd]?.let { (from, up) ->
+                    // v64 K13 yapılandırması yazılmış merkezin bağı: dolu ya da kesikli kama (dar uç merkezde)
+                    val (s0, s1) = if (from == bd.a) a to c else c to a
+                    wedgeBond(b, s0, s1, s * 0.11f, up)
+                } ?: b.line(a.x, a.y, c.x, c.y).width(1.3f).tag("bond")
                 2 -> if (ring != null) {
                     // halkada: dış çizgi tam, iç çizgi halka merkezine doğru kısaltılmış
                     val cx = ring.map { at(it).x }.average().toFloat(); val cy = ring.map { at(it).y }.average().toFloat()
@@ -245,6 +295,38 @@ internal class MoleculeModel(
             for (k in listOf(-1f, 1f)) b.circle(c.x + ox2 * k, c.y + oy2 * k, fs * 0.065f).solid("#37474F").width(0.3f).tag("lone:$i")
         }
         x.annotate(lb, m, fs * 0.62f) { i, size -> edge(i, free[i].next(), size * 0.75f) }
+    }
+
+    /** v64 K13 2B yerleşimde her kiral merkez için bir bağ: (merkez, öne mi). */
+    private fun stereoBonds(m: Molecule, pts: List<Layout2D.Pt>): Map<Bond, Pair<Int, Boolean>> {
+        if (m.chiral.isEmpty()) return emptyMap()
+        val out = HashMap<Bond, Pair<Int, Boolean>>()
+        val rings = m.rings()
+        for ((c, l) in m.chiral.entries.sortedBy { it.key }) {
+            fun ringBond(n: Int) = rings.any { r -> c in r && n in r }
+            val order = l.filter { it >= 0 && m.bondBetween(c, it) !in out }
+                .sortedWith(compareBy({ if (ringBond(it)) 1 else 0 }, { if (it in m.chiral) 1 else 0 }, { m.degree(it) }, { it }))
+            for (n in order) {
+                val v = l.map { if (it < 0) null else doubleArrayOf(pts[it].x - pts[c].x, pts[it].y - pts[c].y, if (it == n) 1.0 else 0.0) }
+                val sum = DoubleArray(3); for (d in v) if (d != null) for (k in 0..2) sum[k] += d[k]
+                val f = Stereo.sign(v.map { it ?: doubleArrayOf(-sum[0], -sum[1], -1.0) })
+                if (abs(f) < 0.05) continue
+                out[m.bondBetween(c, n)!!] = c to (f > 0)
+                break
+            }
+        }
+        return out
+    }
+
+    /** Dolu ([up]) ya da kesikli kama; dar uç [p]. */
+    private fun wedgeBond(b: VectorBuilder, p: P, q: P, hw: Float, up: Boolean) {
+        val u = unit(q.x - p.x, q.y - p.y)
+        if (up) { b.poly(p.x, p.y, q.x - u.y * hw, q.y + u.x * hw, q.x + u.y * hw, q.y - u.x * hw, closed = true).solid("#37474F").width(0.5f).tag("wedge"); return }
+        for (k in 0..5) {
+            val t = (k + 0.5f) / 6f
+            val x = p.x + (q.x - p.x) * t; val y = p.y + (q.y - p.y) * t; val o = hw * t
+            b.line(x - u.y * o, y + u.x * o, x + u.y * o, y - u.x * o).width(1.2f).tag("dash")
+        }
     }
 
     private fun textColor(el: String): String? = when (el) { "O" -> "#C62828"; "N" -> "#1565C0"; "S" -> "#9E7C00"; "Cl", "F" -> "#2E7D32"; "Br" -> "#6D4C41"; "P" -> "#E65100"; else -> null }
@@ -293,15 +375,16 @@ internal class MoleculeModel(
     }
 
     /** v64 K13 bilgi katmanları: vurgu, numara, kısmi yük ve alttaki açıklama satırları. */
-    private inner class MolExtras(private val mol: Molecule, v: ParamValues) {
+    private inner class MolExtras(private val mol: Molecule, v: ParamValues, lead: List<String>) {
         private val on = MolView.layers.filter { v.text(it).isNotEmpty() }.toSet()
-        val annotated = MolView.NUMBERS in on || MolView.POLARITY in on
+        val annotated = MolView.NUMBERS in on || MolView.POLARITY in on || MolView.STEREO in on
         private val size = labelSize * 0.72f
         private val rows: List<List<Triple<String, String?, Float>>>
         val footer: Float
 
         init {
             val parts = ArrayList<List<Pair<String, String?>>>()
+            if (lead.isNotEmpty()) parts += lead.map { it to null }
             if (MolView.GROUPS in on) parts += MoleculeInfo.groups(mol).distinctBy { it.key }.map { "● " + MoleculeInfo.name(it.key) to it.color }
             if (MolView.GEOMETRY in on) {
                 val m = mol.explicitH()
@@ -311,6 +394,7 @@ internal class MoleculeModel(
                 val tr = MoleculeNames.language == "tr"
                 parts += MoleculeInfo.composition(mol).map { (el, p) -> (if (tr) "$el %${num(p, 1)}" else "$el ${num(p, 1)}%") to null }
             }
+            if (MolView.STEREO in on && Stereo.centers(mol).any { it !in mol.chiral }) parts += listOf("* " + MoleculeInfo.name("unspecified") to "#AD1457")
             // satırlara sığdır (her katman yeni satırdan başlar)
             val out = ArrayList<List<Triple<String, String?, Float>>>()
             for (p in parts) {
@@ -348,6 +432,14 @@ internal class MoleculeModel(
         }
 
         fun annotate(lb: Lb, m: Molecule, size: Float, place: (Int, Float) -> P) {
+            if (MolView.STEREO in on) {
+                val c = m.collapsedH() // ağır atomlar başta kaldığı için indeksler aynıdır (ayrı yazılmış H yoksa)
+                if (c.atoms.size == m.atoms.count { it.el != "H" }) {
+                    val heavy = m.atoms.indices.filter { m.atoms[it].el != "H" }
+                    for (i in Stereo.centers(c)) { val p = place(heavy[i], size); lb.c(p.x, p.y, Stereo.rs(c, i)?.let { "($it)" } ?: "*", size, "#AD1457").tag("stereo:${heavy[i]}") }
+                    for (g in c.geo) Stereo.ez(c, g)?.let { t -> val p = place(heavy[g.a], size); lb.c(p.x, p.y, "($t)", size, "#AD1457").tag("stereo:${heavy[g.a]}") }
+                }
+            }
             if (MolView.POLARITY in on) for (i in m.atoms.indices) {
                 val d = MoleculeInfo.partial(m, i)
                 if (d != 0) { val p = place(i, size); lb.c(p.x, p.y, if (d < 0) "δ⁻" else "δ⁺", size, if (d < 0) "#C62828" else "#1565C0").tag("delta:$i") }
@@ -416,12 +508,7 @@ internal class MoleculeModel(
                     val o = (k - (bd.order - 1) / 2f) * pl.s * 0.14f
                     b.line(ax - uy * o, ay + ux * o, cx - uy * o, cy + ux * o).width(1.3f).tag("bond")
                 }
-                dz > IN_PLANE * real -> b.poly(ax, ay, cx - uy * hw, cy + ux * hw, cx + uy * hw, cy - ux * hw, closed = true).solid("#37474F").width(0.5f).tag("wedge")
-                dz < -IN_PLANE * real -> for (k in 0..5) {
-                    val t = (k + 0.5f) / 6f
-                    val qx = ax + (cx - ax) * t; val qy = ay + (cy - ay) * t; val o = hw * t
-                    b.line(qx - uy * o, qy + ux * o, qx + uy * o, qy - ux * o).width(1.2f).tag("dash")
-                }
+                abs(dz) > IN_PLANE * real -> wedgeBond(b, P(ax, ay), P(cx, cy), hw, dz > 0)
                 else -> b.line(ax, ay, cx, cy).width(1.3f).tag("bond")
             }
         }
@@ -433,7 +520,7 @@ internal class MoleculeModel(
         if (!x.annotated) return
         val free = m.atoms.indices.map { FreeSides(m, it, pl::at) }
         x.annotate(lb, m, size) { i, sz ->
-            val a = free[i].next(); val p = pl.at(i); val d = radius(i) + sz * 0.6f
+            val a = free[i].next(); val p = pl.at(i); val d = radius(i) + sz * (0.6f + 0.35f * abs(cos(a)).toFloat())
             P(p.x + (cos(a) * d).toFloat(), p.y + (sin(a) * d).toFloat())
         }
     }
@@ -544,6 +631,9 @@ internal class MoleculeModel(
     }
 
     companion object {
+        const val DIHEDRAL = "dihedral"
+        const val ANOMER = "anomer"
+        private val ATOM_LAYERS = setOf(MolView.NUMBERS, MolView.POLARITY, MolView.STEREO)
         private const val MAX_ROWS = 5
         /** Bağın iki ucunun derinlik farkı / bağ boyu bundan küçükse bağ düzlemde sayılır. */
         private const val IN_PLANE = 0.35

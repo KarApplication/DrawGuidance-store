@@ -252,4 +252,12 @@
     <string name="v64_mol_geometry">الشكل والزاوية</string>
     <string name="v64_mol_polarity">القطبية (δ)</string>
     <string name="v64_mol_composition">التركيب المئوي</string>
+    <!-- v64 K13 izdüşümler ve stereokimya -->
+    <string name="v64_mol_newman">نيومان</string>
+    <string name="v64_mol_fischer">فيشر</string>
+    <string name="v64_mol_haworth">هاوورث</string>
+    <string name="v64_mol_stereo">R/S و E/Z</string>
+    <string name="v64_mol_alpha">α</string>
+    <string name="v64_mol_beta">β</string>
+    <string name="v64_sci_note_view">لا ينطبق هذا العرض على هذا الجزيء؛ تم رسم الصيغة البنائية.</string>
 </resources>

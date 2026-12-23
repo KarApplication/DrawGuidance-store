@@ -212,7 +212,13 @@ abstract class ParamModel(
     internal open fun drawMotion(b: VectorBuilder, lb: Lb, v: ParamValues, t: Double) {}
 
     /** v64 K10 tarama: süre boyunca değiştirilebilecek sayı parametreleri (sürgüsü olanlar). */
-    fun sweepable(): List<ParamDef> = defs.filter { it.kind != ParamKind.TEXT && !it.advanced && it.max > it.min && it.max - it.min < 1e8 }
+    fun sweepable(v: ParamValues = values(null)): List<ParamDef> = defs.filter { shown(it, v) && it.kind != ParamKind.TEXT && !it.advanced && it.max > it.min && it.max - it.min < 1e8 }
+
+    /** v64 K13 [d] alanı bu değerlerle gösterilsin mi (ör. dönme açısı yalnız Newman görünümünde). */
+    open fun shown(d: ParamDef, v: ParamValues): Boolean = true
+
+    /** v64 K13 metin seçeneklerinden bu değerlerle geçerli olanlar (ör. Haworth yalnız şekerlerde). */
+    open fun choicesFor(d: ParamDef, v: ParamValues): List<String> = d.choices
 
     /** Tutamaklar (sanal birimlerde). */
     open fun handles(v: ParamValues): List<ParamHandle> = emptyList()

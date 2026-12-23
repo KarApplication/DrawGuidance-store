@@ -106,7 +106,7 @@ class ParamShapeController(
     /** Seçili şekil canlandırılabilir mi (hareketi ya da taranacak parametresi var mı). */
     fun canAnimate(stroke: Stroke? = selected()): Boolean {
         val m = model(stroke) ?: return false
-        return m.motionPeriod(m.values(raw(stroke))) != null || m.sweepable().isNotEmpty()
+        return m.motionPeriod(m.values(raw(stroke))) != null || m.sweepable(m.values(raw(stroke))).isNotEmpty()
     }
 
     /** Canlandırmayı başlatır: hareketi olan şekilde zaman, yoksa ilk taranabilir parametre. */
@@ -115,7 +115,7 @@ class ParamShapeController(
         val m = model(stroke) ?: return
         val v = m.values(raw(stroke))
         val motion = m.motionPeriod(v)
-        val key = sweep ?: if (motion == null) m.sweepable().firstOrNull()?.key else null
+        val key = sweep ?: if (motion == null) m.sweepable(v).firstOrNull()?.key else null
         if (motion == null && key == null) return
         val period = if (key != null) 4.0 else motion!!.coerceIn(0.3, 30.0)
         _anim.value = Anim(stroke.id, sweep = key, period = period, trace = _anim.value?.trace ?: false, speed = _anim.value?.speed ?: 1f)

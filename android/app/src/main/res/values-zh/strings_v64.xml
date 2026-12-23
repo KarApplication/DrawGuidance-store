@@ -252,4 +252,12 @@
     <string name="v64_mol_geometry">构型与键角</string>
     <string name="v64_mol_polarity">极性 (δ)</string>
     <string name="v64_mol_composition">质量百分比</string>
+    <!-- v64 K13 izdüşümler ve stereokimya -->
+    <string name="v64_mol_newman">纽曼投影</string>
+    <string name="v64_mol_fischer">费歇尔投影</string>
+    <string name="v64_mol_haworth">哈沃斯投影</string>
+    <string name="v64_mol_stereo">R/S 与 E/Z</string>
+    <string name="v64_mol_alpha">α</string>
+    <string name="v64_mol_beta">β</string>
+    <string name="v64_sci_note_view">此表示法不适用于该分子，已绘制结构式。</string>
 </resources>

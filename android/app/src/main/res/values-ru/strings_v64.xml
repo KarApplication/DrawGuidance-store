@@ -252,4 +252,12 @@
     <string name="v64_mol_geometry">Геометрия и угол</string>
     <string name="v64_mol_polarity">Полярность (δ)</string>
     <string name="v64_mol_composition">Массовые доли, %</string>
+    <!-- v64 K13 izdüşümler ve stereokimya -->
+    <string name="v64_mol_newman">Ньюмен</string>
+    <string name="v64_mol_fischer">Фишер</string>
+    <string name="v64_mol_haworth">Хеуорс</string>
+    <string name="v64_mol_stereo">R/S и E/Z</string>
+    <string name="v64_mol_alpha">α</string>
+    <string name="v64_mol_beta">β</string>
+    <string name="v64_sci_note_view">Этот вид не подходит для данной молекулы; показана структурная формула.</string>
 </resources>

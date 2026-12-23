@@ -252,4 +252,12 @@
     <string name="v64_mol_geometry">구조와 결합각</string>
     <string name="v64_mol_polarity">극성 (δ)</string>
     <string name="v64_mol_composition">질량 백분율</string>
+    <!-- v64 K13 izdüşümler ve stereokimya -->
+    <string name="v64_mol_newman">뉴먼 투영</string>
+    <string name="v64_mol_fischer">피셔 투영</string>
+    <string name="v64_mol_haworth">하워스 투영</string>
+    <string name="v64_mol_stereo">R/S 및 E/Z</string>
+    <string name="v64_mol_alpha">α</string>
+    <string name="v64_mol_beta">β</string>
+    <string name="v64_sci_note_view">이 표시는 이 분자에 사용할 수 없어 구조식을 그렸습니다.</string>
 </resources>

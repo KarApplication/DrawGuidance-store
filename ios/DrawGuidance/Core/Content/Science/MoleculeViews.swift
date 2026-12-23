@@ -71,14 +71,14 @@ final class MolExtras {
     private(set) var rows: [[Item]] = []
     let footer: Float
 
-    init(_ mol: Molecule, _ v: ParamValues, _ w: Float, _ h: Float, _ labelSize: Float) {
+    init(_ mol: Molecule, _ v: ParamValues, _ w: Float, _ h: Float, _ labelSize: Float, _ lead: [String] = []) {
         let active = Set(MolView.layers.filter { !v.text($0).isEmpty })
         on = active
-        annotated = active.contains(MolView.NUMBERS) || active.contains(MolView.POLARITY)
+        annotated = active.contains(MolView.NUMBERS) || active.contains(MolView.POLARITY) || active.contains(MolView.STEREO)
         let size = labelSize * 0.72
         self.size = size
         self.h = h
-        var parts: [[(String, String?)]] = []
+        var parts: [[(String, String?)]] = lead.isEmpty ? [] : [lead.map { ($0, nil) }]
         if active.contains(MolView.GROUPS) {
             var seen = Set<String>()
             var list: [(String, String?)] = []
@@ -101,6 +101,7 @@ final class MolExtras {
                 (tr ? "\(el) %\(ParamModel.num(p, 1))" : "\(el) \(ParamModel.num(p, 1))%", nil)
             })
         }
+        if active.contains(MolView.STEREO), Stereo.centers(mol).contains(where: { mol.chiral[$0] == nil }) { parts.append([("* " + MoleculeInfo.name("unspecified"), "#AD1457")]) }
         var out: [[Item]] = []
         for p in parts {
             var row: [Item] = []
@@ -147,6 +148,14 @@ final class MolExtras {
     }
 
     func annotate(_ lb: Lb, _ m: Molecule, _ size: Float, _ place: (Int, Float) -> P) {
+        if on.contains(MolView.STEREO) {
+            let c = m.collapsedH()
+            let heavy = m.atoms.indices.filter { m.atoms[$0].el != "H" }
+            if c.atoms.count == heavy.count {
+                for i in Stereo.centers(c) { let p = place(heavy[i], size); lb.c(p.x, p.y, Stereo.rs(c, i).map { "(\($0))" } ?? "*", size, "#AD1457").tag("stereo:\(heavy[i])") }
+                for g in c.geo { if let t = Stereo.ez(c, g) { let p = place(heavy[g.a], size); lb.c(p.x, p.y, "(\(t))", size, "#AD1457").tag("stereo:\(heavy[g.a])") } }
+            }
+        }
         if on.contains(MolView.POLARITY) {
             for i in m.atoms.indices {
                 let d = MoleculeInfo.partial(m, i)
@@ -222,6 +231,44 @@ extension MoleculeModel {
         }
     }
 
+    /// v64 K13 2B yerleşimde her kiral merkez için bir bağ: (merkez, öne mi).
+    func stereoBonds(_ m: Molecule, _ pts: [Layout2D.Pt]) -> [Bond: (Int, Bool)] {
+        if m.chiral.isEmpty { return [:] }
+        var out: [Bond: (Int, Bool)] = [:]
+        let rings = m.rings()
+        for c in m.chiral.keys.sorted() {
+            let l = m.chiral[c]!
+            func rank(_ n: Int) -> [Int] { [rings.contains { $0.contains(c) && $0.contains(n) } ? 1 : 0, m.chiral[n] != nil ? 1 : 0, m.degree(n), n] }
+            let order = l.filter { $0 >= 0 && out[m.bondBetween(c, $0)!] == nil }.sorted { rank($0).lexicographicallyPrecedes(rank($1)) }
+            for n in order {
+                var sum = [0.0, 0.0, 0.0]
+                var v: [[Double]?] = []
+                for i in l {
+                    if i < 0 { v.append(nil); continue }
+                    let d = [pts[i].x - pts[c].x, pts[i].y - pts[c].y, i == n ? 1.0 : 0.0]
+                    for k in 0...2 { sum[k] += d[k] }
+                    v.append(d)
+                }
+                let f = Stereo.sign(v.map { $0 ?? [-sum[0], -sum[1], -1] })
+                if abs(f) < 0.05 { continue }
+                out[m.bondBetween(c, n)!] = (c, f > 0)
+                break
+            }
+        }
+        return out
+    }
+
+    /// Dolu (up) ya da kesikli kama; dar uç p.
+    func wedgeBond(_ b: VectorBuilder, _ p: P, _ q: P, _ hw: Float, _ up: Bool) {
+        let u = sciUnit(q.x - p.x, q.y - p.y)
+        if up { b.poly([p.x, p.y, q.x - u.y * hw, q.y + u.x * hw, q.x + u.y * hw, q.y - u.x * hw], closed: true).solid("#37474F").width(0.5).tag("wedge"); return }
+        for k in 0...5 {
+            let t = (Float(k) + 0.5) / 6
+            let x = p.x + (q.x - p.x) * t, y = p.y + (q.y - p.y) * t, o = hw * t
+            b.line(x - u.y * o, y + u.x * o, x + u.y * o, y - u.x * o).width(1.2).tag("dash")
+        }
+    }
+
     /// Kama-kesikli gösterim: öne gelen bağ dolu kama, arkaya giden kesikli kama, düzlemdeki düz çizgi.
     func drawWedge(_ b: VectorBuilder, _ lb: Lb, _ mol: Molecule, _ x: MolExtras) {
         let m = mol.explicitH()
@@ -245,14 +292,8 @@ extension MoleculeModel {
                     let o = (Float(k) - Float(bd.order - 1) / 2) * pl.s * 0.14
                     b.line(ax - uy * o, ay + ux * o, cx - uy * o, cy + ux * o).width(1.3).tag("bond")
                 }
-            } else if dz > limit {
-                b.poly([ax, ay, cx - uy * hw, cy + ux * hw, cx + uy * hw, cy - ux * hw], closed: true).solid("#37474F").width(0.5).tag("wedge")
-            } else if dz < -limit {
-                for k in 0...5 {
-                    let t = (Float(k) + 0.5) / 6
-                    let qx = ax + (cx - ax) * t, qy = ay + (cy - ay) * t, o = hw * t
-                    b.line(qx - uy * o, qy + ux * o, qx + uy * o, qy - ux * o).width(1.2).tag("dash")
-                }
+            } else if abs(dz) > limit {
+                wedgeBond(b, P(ax, ay), P(cx, cy), hw, dz > 0)
             } else {
                 b.line(ax, ay, cx, cy).width(1.3).tag("bond")
             }
@@ -268,7 +309,7 @@ extension MoleculeModel {
         if !x.annotated { return }
         let free = m.atoms.indices.map { MolFreeSides(m, $0, pl.at) }
         x.annotate(lb, m, size) { i, sz in
-            let a = free[i].next(), p = pl.at(i), d = Double(radius(i) + sz * 0.6)
+            let a = free[i].next(), p = pl.at(i), d = Double(radius(i) + sz * (0.6 + 0.35 * Float(abs(cos(a)))))
             return P(p.x + Float(cos(a) * d), p.y + Float(sin(a) * d))
         }
     }

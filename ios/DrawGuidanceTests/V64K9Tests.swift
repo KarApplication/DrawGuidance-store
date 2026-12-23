@@ -13,8 +13,8 @@ final class V64K9Tests: XCTestCase {
     }
 
     func testStereoIgnored() {
-        XCTAssertTrue(ok("N[C@@H](C)C(=O)O")?.warnings.contains(.STEREO_IGNORED) == true)
-        XCTAssertTrue(ok("C/C=C/C")?.warnings.contains(.STEREO_IGNORED) == true)
+        XCTAssertTrue(ok("N[C@@H](C)C(=O)O")?.warnings.contains(.STEREO_IGNORED) == false) // v64 K13: artık çizilir
+        XCTAssertTrue(ok("C/C=C/C")?.warnings.contains(.STEREO_IGNORED) == false)
         XCTAssertFalse(ok("CCO")?.warnings.contains(.STEREO_IGNORED) ?? true)
     }
 

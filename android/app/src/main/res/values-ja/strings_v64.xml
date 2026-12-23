@@ -252,4 +252,12 @@
     <string name="v64_mol_geometry">形と結合角</string>
     <string name="v64_mol_polarity">極性 (δ)</string>
     <string name="v64_mol_composition">質量百分率</string>
+    <!-- v64 K13 izdüşümler ve stereokimya -->
+    <string name="v64_mol_newman">ニューマン投影</string>
+    <string name="v64_mol_fischer">フィッシャー投影</string>
+    <string name="v64_mol_haworth">ハース投影</string>
+    <string name="v64_mol_stereo">R/S と E/Z</string>
+    <string name="v64_mol_alpha">α</string>
+    <string name="v64_mol_beta">β</string>
+    <string name="v64_sci_note_view">この表示はこの分子には使えません。構造式を表示しています。</string>
 </resources>

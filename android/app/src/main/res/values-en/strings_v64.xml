@@ -252,4 +252,12 @@
     <string name="v64_mol_geometry">Geometry and angle</string>
     <string name="v64_mol_polarity">Polarity (δ)</string>
     <string name="v64_mol_composition">Percent composition</string>
+    <!-- v64 K13 izdüşümler ve stereokimya -->
+    <string name="v64_mol_newman">Newman</string>
+    <string name="v64_mol_fischer">Fischer</string>
+    <string name="v64_mol_haworth">Haworth</string>
+    <string name="v64_mol_stereo">R/S and E/Z</string>
+    <string name="v64_mol_alpha">α</string>
+    <string name="v64_mol_beta">β</string>
+    <string name="v64_sci_note_view">This view does not apply to this molecule; the structural formula is shown.</string>
 </resources>

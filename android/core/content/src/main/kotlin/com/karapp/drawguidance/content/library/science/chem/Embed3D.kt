@@ -157,7 +157,31 @@ object Embed3D {
             val maxX = comp.maxOf { pos[it]!!.x }
             shift = maxX + 3.0
         }
-        return orient(m, relax(m, pos.map { it!! }))
+        return orient(m, stereo(m, relax(m, pos.map { it!! })))
+    }
+
+    /** v64 K13 yapılandırmayı uygular: ters merkezde iki dal yer değiştirir (açıortay çevresinde 180°), ters çift bağda bir uç döner. */
+    private fun stereo(m: Molecule, p0: List<V>): List<V> {
+        if (m.chiral.isEmpty() && m.geo.isEmpty()) return p0
+        val p = p0.toMutableList()
+        fun turn(part: Set<Int>, at: V, axis: V) { for (i in part) p[i] = at + rotate(p[i] - at, axis, PI) }
+        for ((c, l) in m.chiral.entries.sortedBy { it.key }) {
+            if (l.any { it < 0 }) continue
+            if (Stereo.sign(l.map { val d = (p[it] - p[c]).norm(); doubleArrayOf(d.x, d.y, d.z) }) >= 0) continue
+            val parts = l.map { it to Stereo.fragment(m, it, c) }.filter { (n, f) -> l.none { it != n && it in f } }.sortedBy { it.second.size }
+            if (parts.size < 2) continue
+            val u = (p[parts[0].first] - p[c]).norm(); val w = (p[parts[1].first] - p[c]).norm()
+            val axis = u + w
+            if (axis.len() > 1e-6) turn(parts[0].second + parts[1].second, p[c], axis)
+        }
+        for (g in m.geo) {
+            val ax = (p[g.b] - p[g.a]).norm()
+            fun off(i: Int, o: Int): V { val d = p[i] - p[o]; return d - ax * (d dot ax) }
+            if ((off(g.x, g.a) dot off(g.y, g.b) > 0) == g.cis) continue
+            val part = Stereo.fragment(m, g.b, g.a)
+            if (g.x !in part) turn(part, p[g.b], ax)
+        }
+        return p
     }
 
     /**

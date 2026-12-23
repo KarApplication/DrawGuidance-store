@@ -148,5 +148,11 @@ tshape|T biçimi|T-shaped|شكل T|T-आकार|T字形|T-тәрізді|T자�
 octahedral|düzgün sekizyüzlü|octahedral|ثماني الأوجه|अष्टफलकीय|正八面体形|октаэдрлік|팔면체형|октаэдрическая|八面体形
 squarepyramid|kare piramit|square pyramidal|هرم رباعي|वर्ग पिरामिडी|四角錐形|шаршылы пирамида|사각뿔형|квадратная пирамида|四方锥形
 squareplanar|kare düzlem|square planar|مربع مستو|वर्ग समतलीय|平面四角形|жазық шаршы|평면 사각형|плоская квадратная|平面正方形
+eclipsed|çakışık|eclipsed|كسوفي|ग्रस्त (eclipsed)|重なり形|тұтылған|가려진 형태|заслонённая|重叠式
+staggered|çapraz|staggered|متعاكس|सांतरित (staggered)|ねじれ形|тежелген|엇갈린 형태|заторможенная|交叉式
+gauche|gauche|gauche|غوش|गॉश|ゴーシュ形|гош|고우시|гош|邻位交叉式
+anti|anti|anti|مضاد|एंटी|アンチ形|анти|안티|анти|对位交叉式
+openchain|açık zincir|open chain|سلسلة مفتوحة|खुली शृंखला|鎖状構造|ашық тізбек|사슬 구조|открытая цепь|开链式
+unspecified|yapılandırma belirtilmemiş|configuration not specified|التكوين غير محدد|विन्यास निर्दिष्ट नहीं|立体配置の指定なし|конфигурациясы көрсетілмеген|입체 배열 미지정|конфигурация не указана|未指定构型
 """
 }
