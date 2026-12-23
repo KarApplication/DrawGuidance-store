@@ -170,4 +170,13 @@
     <string name="v64_kr_smart_patch">स्मार्ट पैच</string>
     <string name="v64_kr_measure">माप</string>
     <string name="v64_kr_reference">संदर्भ छवि</string>
+    <!-- v64 K5–K7 efekt penceresi -->
+    <string name="v64_fx_settings">सेटिंग्स</string>
+    <string name="v64_fx_reset">रीसेट</string>
+    <string name="v64_fx_no_target">प्रभाव लगाने के लिए कुछ नहीं है</string>
+    <string name="v64_fx_open">प्रभाव चुनें</string>
+    <string name="v64_table_grid_label">%1$d × %2$d</string>
+    <string name="v64_table_grid_hint">पंक्तियाँ और कॉलम चुनने के लिए ग्रिड पर खींचें या टैप करें। बड़ी तालिका के लिए नीचे के काउंटर उपयोग करें।</string>
+    <string name="v64_table_row_remove">अंतिम पंक्ति हटाएँ</string>
+    <string name="v64_table_col_remove">अंतिम कॉलम हटाएँ</string>
 </resources>

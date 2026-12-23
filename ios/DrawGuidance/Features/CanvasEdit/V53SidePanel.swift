@@ -189,7 +189,8 @@ struct LayersList: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 6) {
                 Button { _ = vm.layers.add() } label: {
-                    Label(L("v53_layer_add"), systemImage: "plus.circle.fill").font(.subheadline.weight(.semibold))
+                    // v64 K14 Android ile aynı: sanatsal çizimde "Boya katmanı"
+                    Label(L(V64Krita.applies(store.canvas?.kind) ? "v64_layer_add_paint" : "v53_layer_add"), systemImage: "plus.circle.fill").font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity).padding(10)
                         .background(RoundedRectangle(cornerRadius: 12).fill(Color.accentColor.opacity(0.12)))
                 }
@@ -330,6 +331,7 @@ struct LayersList: View {
                     Button { vm.setLayerVector(layer.id, !layer.vector) } label: {
                         Label(L(layer.vector ? "v64_layer_to_paint" : "v64_layer_to_vector"), systemImage: layer.vector ? "paintbrush" : "point.3.connected.trianglepath.dotted")
                     }
+                    .accessibilityIdentifier("v64_layer_kind_toggle")
                 }
                 Button { vm.layers.move(layer.id, 1) } label: { Label(L("order_forward"), systemImage: "arrow.up") }
                 Button { vm.layers.move(layer.id, -1) } label: { Label(L("order_backward"), systemImage: "arrow.down") }

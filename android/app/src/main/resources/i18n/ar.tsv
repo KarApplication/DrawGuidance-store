@@ -3558,3 +3558,321 @@ Referans	مرجع
 Vektör {0}	متجه {0}
 Uzunluk {0} px · Açı {1}°	الطول {0} بكسل · الزاوية {1}°
 Bir resim ekleyin; referans katmanına konur.	أضف صورة؛ ستوضع في طبقة المرجع.
+Parlaklık	السطوع
+Kontrast	التباين
+Otomatik kontrast	تباين تلقائي
+Pozlama	التعريض
+Gama düzeltme	تصحيح غاما
+Düzeyler	المستويات
+Eğriler	المنحنيات
+Renk dengesi	توازن الألوان
+Ton	تدرج اللون
+Doygunluk	التشبع
+Canlılık	الحيوية
+Sıcaklık	حرارة اللون
+Renk tonu	الصبغة
+Renkleri ters çevir	عكس الألوان
+Gri tonlama	تدرج رمادي
+Rengi sök	إزالة التشبع
+Eşik	العتبة
+Posterleştir	تقليل الدرجات
+Renklendir	تلوين
+Gradyan haritası	خريطة التدرج
+Renk arama tablosu (LUT)	جدول بحث الألوان (LUT)
+Seçici renk	لون انتقائي
+Kanal karıştırıcı	خلاط القنوات
+Renk aktarımı	نقل الألوان
+Rengi saydamlığa çevir	تحويل اللون إلى شفافية
+Kutu bulanıklığı	تمويه صندوقي
+Gauss bulanıklığı	تمويه غاوسي
+Hareket bulanıklığı	تمويه الحركة
+Dairesel bulanıklık	تمويه دائري
+Yakınlaştırma bulanıklığı	تمويه التكبير
+Mercek bulanıklığı	تمويه العدسة
+Bokeh bulanıklığı	تمويه بوكيه
+Yüzey bulanıklığı	تمويه السطح
+İki taraflı bulanıklık	تمويه ثنائي
+Medyan bulanıklığı	تمويه وسيط
+Yönlü bulanıklık	تمويه اتجاهي
+Açısal (dönme) bulanıklık	تمويه زاوي
+Tilt-shift bulanıklığı	تمويه الإمالة
+Alan derinliği bulanıklığı	تمويه عمق الميدان
+Akıllı bulanıklık	تمويه ذكي
+Keskinleştir	زيادة الحدة
+Keskinlik maskesi	قناع الحدة
+Yüksek geçiren	التمرير العالي
+Netlik	الوضوح
+Doku güçlendirme	تحسين الملمس
+Detay güçlendirme	تحسين التفاصيل
+Kenar güçlendirme	تحسين الحواف
+Yerel kontrast	التباين المحلي
+Yüksek frekans güçlendirme	تعزيز الترددات العالية
+Ortalama çıkarma	إزالة المتوسط
+Gürültü ekle	إضافة ضوضاء
+Gauss gürültüsü	ضوضاء غاوسية
+Düzgün gürültü	ضوضاء منتظمة
+Tuz-biber gürültüsü	ضوضاء الملح والفلفل
+Film greni	حبيبات الفيلم
+Kâğıt dokusu	ملمس الورق
+Tuval dokusu	ملمس القماش
+Suluboya kâğıdı dokusu	ملمس ورق الألوان المائية
+Gürültü azaltma	تقليل الضوضاء
+Gauss gürültü azaltma	تقليل الضوضاء الغاوسي
+Medyan gürültü giderme	إزالة الضوضاء الوسيطة
+Dalgacık gürültü giderme	إزالة الضوضاء بالمويجات
+Toz ve çizikler	الغبار والخدوش
+Yağlı boya	رسم زيتي
+Suluboya	ألوان مائية
+Guaj	غواش
+Akrilik boya	رسم أكريليك
+Kuru boya	أقلام ملونة
+Karakalem eskiz	رسم بالقلم الرصاص
+Kömür kalem	فحم
+Mürekkep çizim	رسم بالحبر
+Kalem ve mürekkep	قلم وحبر
+Yarım ton (raster nokta)	نقطي (هافتون)
+Çapraz tarama	تظليل متقاطع
+Noktalama	التنقيط
+Noktacılık	التنقيطية
+Çizgi sanatı	فن الخطوط
+Karikatür	كرتون
+Cel gölgelendirme	تظليل سيل
+Pop art	فن البوب
+Eski afiş	ملصق قديم
+Ahşap baskı	حفر خشبي
+Linol baskı	حفر لينو
+Gravür	نقش
+Asitle oyma (etching)	حفر بالحمض
+Taş baskı	طباعة حجرية
+Piksel sanatı	فن البكسل
+Kenar bulma	كشف الحواف
+Sobel kenarı	حافة سوبل
+Canny kenarı	حافة كاني
+Laplace kenarı	حافة لابلاس
+Prewitt kenarı	حافة بريويت
+Kontur bulma	كشف الخطوط الكنتورية
+Dış çizgi	خط خارجي
+Kenarları bul	إيجاد الحواف
+Kenar parıltısı	توهج الحواف
+Çizgi çıkarma	استخراج الخطوط
+Eskiz kenarları	حواف رسم تخطيطي
+Kabartma	نقش بارز
+Rölyef	نحت بارز
+Gölge	ظل مسقط
+İç gölge	ظل داخلي
+Dış parıltı	توهج خارجي
+İç parıltı	توهج داخلي
+Işıma (bloom)	توهج (بلوم)
+Gauss parıltısı	توهج غاوسي
+Işık hüzmeleri	أشعة الضوء
+Tanrı ışınları	أشعة إلهية
+Mercek parlaması	توهج العدسة
+Vinyet	تظليل الحواف
+Ortam ışığı	إضاءة محيطة
+Kenar ışığı	إضاءة الحافة
+Vurgular	الإضاءات
+Gölge güçlendirme	تعزيز الظلال
+Açma (dodge)	تفتيح (دودج)
+Yakma (burn)	تغميق (برن)
+Yumuşak ışık	ضوء ناعم
+Sert ışık	ضوء قاسٍ
+Dalgacık	تموج
+Burgu	لف
+Girdap	دوامة
+Sıkıştır	قرص
+Küreselleştir	تكوير
+Bozma	تشويه
+Yer değiştirme haritası	خريطة الإزاحة
+Perspektif dönüşüm	تحويل المنظور
+Mercek bozulması	تشوه العدسة
+Balık gözü	عين السمكة
+Kutupsal koordinatlar	إحداثيات قطبية
+Kaleydoskop	مشكال
+Döşe	تبليط
+Dikişsiz döşeme	تبليط سلس
+Kaydır (sarmalı)	إزاحة
+Eğ	قص
+Tümsek haritası	خريطة النتوءات
+Normal haritası	خريطة المتجهات العمودية
+Yükseklik haritası	خريطة الارتفاع
+Phong tümsek haritası	خريطة نتوءات فونغ
+Metal efekti	تأثير معدني
+Krom efekti	تأثير كروم
+Cam efekti	تأثير زجاجي
+Plastik efekti	تأثير بلاستيكي
+Eğim ve kabartma	حافة مائلة ونقش
+Yüzey rölyefi	نحت السطح
+Pikselleştir	تبكسل
+Mozaik	فسيفساء
+Kristalleştir	تبلور
+Noktala	تنقيط
+Renk nicemleme	تكميم الألوان
+Paletle	تطبيق لوحة ألوان
+Dizinli renk	ألوان مفهرسة
+Titreşim (dithering)	نقطنة (تنعيم)
+Sıralı titreşim	نقطنة مرتبة
+Floyd-Steinberg titreşimi	نقطنة فلويد-شتاينبرغ
+Bayer titreşimi	نقطنة باير
+Renk azaltma	تقليل الألوان
+Palet çıkarma	استخراج لوحة الألوان
+Aşındırma	تآكل
+Genişletme	تمدد
+Açma	فتح
+Kapama	إغلاق
+İskeletleştirme	تهيكل
+Morfolojik gradyan	تدرج مورفولوجي
+Uzaklık dönüşümü	تحويل المسافة
+Kontur çıkarma	استخراج الحدود
+Şekil yumuşatma	تنعيم الشكل
+Köşe yuvarlatma	تدوير الزوايا
+Otomatik renk	ألوان تلقائية
+Otomatik beyaz dengesi	توازن أبيض تلقائي
+Renk değiştirme	استبدال اللون
+Seçici bulanıklık	تمويه انتقائي
+Arka plan bulanıklığı	تمويه الخلفية
+Arka plan kaldırma	إزالة الخلفية
+Ön plan çıkarma	استخراج المقدمة
+Saydamlık maskesi	قناع الشفافية
+Saydamlık ayarı	ضبط الشفافية
+Kanal ayırma	عزل القناة
+Kanal en büyük	تعظيم القناة
+Kanal en küçük	تقليص القناة
+Normalleştir	تطبيع
+Dalgacık ayrıştırma	تفكيك بالمويجات
+Frekans ayırma	فصل الترددات
+Doku sentezi	توليف الملمس
+Desen üretme	توليد النقوش
+Fraktal üretme	توليد الكسيريات
+Küçük karolar	بلاطات صغيرة
+Renk ve ton	اللون والدرجة
+Bulanıklaştırma	التمويه
+Keskinleştirme ve detay	الحدة والتفاصيل
+Gürültü ve doku	الضوضاء والملمس
+Sanatsal efektler	تأثيرات فنية
+Kenar ve kontur	الحواف والخطوط
+Deformasyon ve geometrik	التشويه والهندسة
+Işık ve gölge	الضوء والظل
+Kabartma ve yüzey	النقش والسطح
+Piksel ve renk paleti	البكسل ولوحة الألوان
+Morfolojik ve şekil işleme	المعالجة المورفولوجية
+Özel görüntü işleme	معالجة خاصة للصور
+Adet	العدد
+Alt eşik	العتبة الدنيا
+Aralık	التباعد
+Açıklık	الإضاءة
+Bant	الحزم
+Bant genişliği	عرض الحزمة
+Bant konumu	موضع الحزمة
+Boyut	الحجم
+Camgöbeği	سماوي
+Camgöbeği–Kırmızı	سماوي–أحمر
+Dalga boyu	طول الموجة
+Damla sayısı	عدد القطرات
+Derinlik	العمق
+Derz	الفواصل
+Detay	التفاصيل
+Dikey	عمودي
+Dikey %	عمودي %
+Dikey eğim	الإمالة العمودية
+Dilim	الشرائح
+Diyafram	فتحة العدسة
+Doygunluk	التشبع
+Durak	الوقفات
+Düzey	المستوى
+Düzey sayısı	عدد المستويات
+Eflatun	أرجواني
+Eflatun–Yeşil	أرجواني–أخضر
+Eşik	العتبة
+Fırça boyu	حجم الفرشاة
+Fıçı / yastık	برميلي / وسادي
+Gama	غاما
+Genişlik	العرض
+Genlik	السعة
+Giriş beyazı	أبيض الإدخال
+Giriş siyahı	أسود الإدخال
+Gradyan	التدرج
+Gren	الحبيبات
+Gri	رمادي
+Gölge düzeyi	مستويات الظل
+Gölgeler	الظلال
+Görünüm	المظهر
+Hedef	الهدف
+Hedef ton	التدرج الهدف
+Hücre boyu	حجم الخلية
+Işık	الضوء
+Işık X	الضوء X
+Işık Y	الضوء Y
+Işık açısı	زاوية الضوء
+Kalınlık	السماكة
+Kanal	القناة
+Kanal biti	بتات القناة
+Karo boyu	حجم البلاطة
+Katman	الطبقة
+Kaydırma	الإزاحة
+Kaydırma X	إزاحة X
+Kaydırma Y	إزاحة Y
+Kaynak ton	التدرج المصدر
+Kenar eşiği	عتبة الحواف
+Kenar koyuluğu	قتامة الحواف
+Kontur sayısı	عدد الخطوط
+Kırmızı ← K	أحمر ← R
+Kırmızı ← M	أحمر ← B
+Kırmızı ← Y	أحمر ← G
+Kırpma %	القص %
+Lif	الألياف
+Matris	المصفوفة
+Mavi ← K	أزرق ← R
+Mavi ← M	أزرق ← B
+Mavi ← Y	أزرق ← G
+Merkez X	المركز X
+Merkez Y	المركز Y
+Miktar	المقدار
+Nokta aralığı	تباعد النقاط
+Nokta boyu	حجم النقطة
+Opaklık	العتامة
+Orta tonlar	الدرجات المتوسطة
+Palet	اللوحة
+Parlaklık	اللمعان
+Parça boyu	حجم الرقعة
+Piksel boyu	حجم البكسل
+Renk aralığı	نطاق اللون
+Renk düzeyi	مستويات اللون
+Renk farkı	فرق اللون
+Renk sayısı	عدد الألوان
+Renk tonu	درجة اللون
+Renkli	ملون
+Sapma	الانحراف
+Sarı–Mavi	أصفر–أزرق
+Tane boyu	حجم الحبيبات
+Tarama aralığı	تباعد التظليل
+Tek renk	أحادي اللون
+Ters	عكس
+Titreşim	النقطنة
+Tolerans	التفاوت
+Ton	الصبغة
+Ton aralığı	نطاق الدرجات
+Tram boyu	حجم الشبكة
+Tür	النوع
+Uzaklık	المسافة
+Uzunluk	الطول
+Vurgular	الإضاءات
+Yakınlık	التكبير
+Yarıçap	نصف القطر
+Yatay	أفقي
+Yatay %	أفقي %
+Yatay eğim	الإمالة الأفقية
+Yeşil ← K	أخضر ← R
+Yeşil ← M	أخضر ← B
+Yeşil ← Y	أخضر ← G
+Yoğunluk	الشدة
+Yoğunluk %	الكثافة %
+Yumuşaklık	النعومة
+Yumuşatma	التنعيم
+Yön	الاتجاه
+Çizgi aralığı	تباعد الخطوط
+Çıkış beyazı	أبيض الإخراج
+Çıkış siyahı	أسود الإخراج
+Ölçek	المقياس
+Örtüşme	التداخل
+Üst eşik	العتبة العليا
+{0} renk palete eklendi	تمت إضافة {0} لون إلى اللوحة

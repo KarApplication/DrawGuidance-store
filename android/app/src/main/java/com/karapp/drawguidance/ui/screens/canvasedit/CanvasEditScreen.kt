@@ -326,6 +326,8 @@ fun CanvasEditScreen(
     // v64 K4e boya kutusu (sanatsal ve vektörel çizim): null kapalı, false renk, true gradyan penceresi
     val bucketPaint by viewModel.bucket.collectAsState()
     var bucketSheet by remember { mutableStateOf<Boolean?>(null) }
+    // v64 K5–K7 efekt penceresi
+    var fxOpen by rememberSaveable { mutableStateOf(false) }
     val v56Area by viewModel.area.collectAsState()
     val harmonyDraft by viewModel.harmonyDraft.collectAsState()
     val placeDraft by viewModel.placeDraft.collectAsState()
@@ -931,6 +933,7 @@ fun CanvasEditScreen(
                 { if (bucketPaint?.isGradient == true) viewModel.stopBucket() else bucketSheet = true },
                 selected = bucketPaint?.isGradient == true, tag = "v64_edit_gradient",
             ),
+            ToolItem(Icons.Filled.AutoAwesome, stringResource(R.string.v64_fx_open), { fxOpen = true }, selected = fxOpen, tag = "v64_fx_open"),
         )
     }
     // Taşı: seçimin konumu, ok düğmeleri (1 ya da 10 px), sayfada ortala
@@ -952,6 +955,9 @@ fun CanvasEditScreen(
         ),
     )
     val selectionKind = remember(canvas?.strokes, selectedIds) { viewModel.selectionKind(selectedIds) }
+    // v64 K8 tek seçili tablonun araçları Seç panelinin başında (satır/sütun, başlıklar, çizgiler, ayarlar)
+    val selectedTableStroke = remember(canvas?.strokes, selectedIds) { viewModel.tables.selectedTable() }
+    val selectedTableItems = com.karapp.drawguidance.ui.screens.canvasedit.components.v64TableSelectItems(viewModel, selectedTableStroke)
     // v56 K9 madde 11: gelişmiş çizimde seçimi düzenleyen araçlar (Dönüştür, Yansıma, Nesne…) Seç yerine Düzenle satırında
     val editInEditRow = viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.TRANSFORM_PANEL)
     // v59 K24 basit modlarda (sanatsal çizim) Düzenle satırı yok: seçimi düzenleyen araçlar Seç çubuğunda
@@ -967,7 +973,7 @@ fun CanvasEditScreen(
     val inkEditItems = com.karapp.drawguidance.ui.screens.canvasedit.components.v56InkEditItems(viewModel, editInEditRow && selectionKind == SelectionKind.INK) { inkColorOpen = true }
     val toolItems: List<ToolItem>? = when (mode.rowKind) {
         ToolRowKind.DRAW -> null
-        ToolRowKind.SELECT -> listOf(
+        ToolRowKind.SELECT -> selectedTableItems + listOf(
             // v43 dikdörtgenle ve kalemle alan seçimi, damlalık (tuvale çizmez)
             ToolItem(com.karapp.drawguidance.ui.screens.canvasedit.components.V44Icons.RectSelect, stringResource(R.string.v43_select_rect), { viewModel.toggleCanvasPick(com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.RECT_SELECT) }, selected = canvasPick == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.RECT_SELECT),
             ToolItem(com.karapp.drawguidance.ui.screens.canvasedit.components.V44Icons.FreeSelect, stringResource(R.string.v43_select_lasso), { viewModel.toggleCanvasPick(com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.LASSO_SELECT) }, selected = canvasPick == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.LASSO_SELECT, tag = "select_lasso"),
@@ -1015,7 +1021,7 @@ fun CanvasEditScreen(
                 filterOpen, { filterOpen = true }, bgRemoveOpen, { bgRemoveOpen = true }, effectsOpen, { effectsOpen = true },
                 // v64 K1 vektörel çizimde piksel düzenleme yok: resim sanatsal çizimde düzenlenir
                 onArtistic = if (viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.RASTER_TOOLS)) null else viewModel::editSelectedImageInArtistic,
-            ) + sceneTools
+            ) + (if (artBucket) listOf(ToolItem(Icons.Filled.AutoAwesome, stringResource(R.string.v64_fx_open), { fxOpen = true }, selected = fxOpen, tag = "v64_fx_open_image")) else emptyList()) + sceneTools
             EditMode.DIAGRAM_EDIT -> listOf(
                 ToolItem(Icons.Filled.Palette, themeText, { diagramThemeOpen = true }),
                 fillTool,
@@ -1288,6 +1294,10 @@ fun CanvasEditScreen(
         }))
         if (selectedImage != null) add(com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(editImageText, Icons.Filled.Image, viewModel::editSelectedImage))
         if (selectedFormula != null) add(com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(editFormulaText, Icons.Filled.Functions, { viewModel.editFormula() }))
+        // v64 K8 seçili tablo: satır/sütun, başlıklar, çizgiler ve ayarlar alttaki Seç panelinde
+        selectedTableItems.forEach { t ->
+            add(com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(t.label, t.icon, t.onClick, primary = t.selected, enabled = t.enabled, tag = t.tag))
+        }
         // v17 çizim (fırça izi) düzenleme: renk, incelt, kalınlaştır, yumuşat
         if (selectionKind == SelectionKind.INK && !editRow) {
             add(com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(inkColorText, Icons.Filled.Palette, { inkColorOpen = true }))
@@ -3114,6 +3124,14 @@ fun CanvasEditScreen(
                 onColor = { viewModel.setBackgroundColor(it) },
                 onDismiss = { simpleBackgroundOpen = false },
                 onTransform = if (viewModel.backgroundTransform.available()) { { simpleBackgroundOpen = false; backgroundEdit = true } } else null,
+            )
+        }
+        if (fxOpen) {
+            com.karapp.drawguidance.ui.screens.canvasedit.components.V64EffectsSheet(
+                source = { side -> viewModel.fxPreviewSource(side) },
+                onApply = { id, v -> viewModel.applyFx(id, v) },
+                onExtractPalette = viewModel::extractPalette,
+                onDismiss = { fxOpen = false },
             )
         }
         bucketSheet?.let { gradientMode ->

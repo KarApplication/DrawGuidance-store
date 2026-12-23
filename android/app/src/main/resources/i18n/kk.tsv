@@ -3670,3 +3670,323 @@ Referans	Анықтама
 Vektör {0}	Вектор {0}
 Uzunluk {0} px · Açı {1}°	Ұзындығы {0} px · Бұрышы {1}°
 Bir resim ekleyin; referans katmanına konur.	Сурет қосыңыз; ол анықтама қабатына қойылады.
+Parlaklık	Жарықтық
+Kontrast	Контраст
+Otomatik kontrast	Авто контраст
+Pozlama	Экспозиция
+Gama düzeltme	Гамма түзету
+Düzeyler	Деңгейлер
+Eğriler	Қисықтар
+Renk dengesi	Түс балансы
+Ton	Реңк
+Doygunluk	Қанықтық
+Canlılık	Жандылық
+Sıcaklık	Түс температурасы
+Renk tonu	Түс реңкі
+Renkleri ters çevir	Түстерді керілеу
+Gri tonlama	Сұр реңк
+Rengi sök	Түссіздендіру
+Eşik	Шекті мән
+Posterleştir	Постерлеу
+Renklendir	Бояу
+Gradyan haritası	Градиент картасы
+Renk arama tablosu (LUT)	Түс кестесі (LUT)
+Seçici renk	Таңдамалы түс
+Kanal karıştırıcı	Арна араластырғыш
+Renk aktarımı	Түс тасымалдау
+Rengi saydamlığa çevir	Түсті мөлдірлікке
+Kutu bulanıklığı	Қорап бұлдырлығы
+Gauss bulanıklığı	Гаусс бұлдырлығы
+Hareket bulanıklığı	Қозғалыс бұлдырлығы
+Dairesel bulanıklık	Радиал бұлдырлық
+Yakınlaştırma bulanıklığı	Үлкейту бұлдырлығы
+Mercek bulanıklığı	Линза бұлдырлығы
+Bokeh bulanıklığı	Боке бұлдырлығы
+Yüzey bulanıklığı	Бет бұлдырлығы
+İki taraflı bulanıklık	Екіжақты бұлдырлық
+Medyan bulanıklığı	Медиана бұлдырлығы
+Yönlü bulanıklık	Бағытты бұлдырлық
+Açısal (dönme) bulanıklık	Бұрыштық бұлдырлық
+Tilt-shift bulanıklığı	Тилт-шифт бұлдырлығы
+Alan derinliği bulanıklığı	Өріс тереңдігі бұлдырлығы
+Akıllı bulanıklık	Ақылды бұлдырлық
+Keskinleştir	Айқындау
+Keskinlik maskesi	Айқындық маскасы
+Yüksek geçiren	Жоғары өткізгіш
+Netlik	Анықтық
+Doku güçlendirme	Текстураны күшейту
+Detay güçlendirme	Бөлшекті күшейту
+Kenar güçlendirme	Шетті күшейту
+Yerel kontrast	Жергілікті контраст
+Yüksek frekans güçlendirme	Жоғары жиілікті күшейту
+Ortalama çıkarma	Орташаны алу
+Gürültü ekle	Шу қосу
+Gauss gürültüsü	Гаусс шуы
+Düzgün gürültü	Біркелкі шу
+Tuz-biber gürültüsü	Тұз-бұрыш шуы
+Film greni	Пленка түйіршігі
+Kâğıt dokusu	Қағаз текстурасы
+Tuval dokusu	Кенеп текстурасы
+Suluboya kâğıdı dokusu	Акварель қағазы текстурасы
+Gürültü azaltma	Шуды азайту
+Gauss gürültü azaltma	Гаусс шуын азайту
+Medyan gürültü giderme	Медианалық шу жою
+Dalgacık gürültü giderme	Вейвлет шу жою
+Toz ve çizikler	Шаң және сызат
+Yağlı boya	Майлы бояу
+Suluboya	Акварель
+Guaj	Гуашь
+Akrilik boya	Акрил бояу
+Pastel	Пастель
+Kuru boya	Түрлі түсті қарындаш
+Karakalem eskiz	Қарындаш эскиз
+Kömür kalem	Көмір қарындаш
+Mürekkep çizim	Сия сурет
+Kalem ve mürekkep	Қалам мен сия
+Manga	Манга
+Yarım ton (raster nokta)	Жартылай тон
+Çapraz tarama	Айқас штрих
+Noktalama	Нүктелеу
+Noktacılık	Пуантилизм
+Çizgi sanatı	Сызық өнері
+Karikatür	Мультфильм
+Cel gölgelendirme	Cel көлеңкелеу
+Pop art	Поп-арт
+Eski afiş	Ескі афиша
+Ahşap baskı	Ағаш басылым
+Linol baskı	Линогравюра
+Gravür	Гравюра
+Asitle oyma (etching)	Офорт
+Taş baskı	Литография
+Piksel sanatı	Пиксель өнері
+Kenar bulma	Шетті анықтау
+Sobel kenarı	Собель шеті
+Canny kenarı	Кэнни шеті
+Laplace kenarı	Лаплас шеті
+Prewitt kenarı	Превитт шеті
+Kontur bulma	Контурды анықтау
+Dış çizgi	Сыртқы сызық
+Kenarları bul	Шеттерді табу
+Kenar parıltısı	Шет жарқырауы
+Çizgi çıkarma	Сызықтарды алу
+Eskiz kenarları	Эскиз шеттері
+Kabartma	Бедер
+Rölyef	Рельеф
+Gölge	Көлеңке
+İç gölge	Ішкі көлеңке
+Dış parıltı	Сыртқы жарқырау
+İç parıltı	Ішкі жарқырау
+Işıma (bloom)	Шашырау (bloom)
+Gauss parıltısı	Гаусс жарқырауы
+Işık hüzmeleri	Жарық сәулелері
+Tanrı ışınları	Құдай сәулелері
+Mercek parlaması	Линза жарқылы
+Vinyet	Виньетка
+Ortam ışığı	Қоршаған жарық
+Kenar ışığı	Шет жарығы
+Vurgular	Ашық тұстар
+Gölge güçlendirme	Көлеңкені күшейту
+Açma (dodge)	Ағарту (dodge)
+Yakma (burn)	Күйдіру (burn)
+Yumuşak ışık	Жұмсақ жарық
+Sert ışık	Қатты жарық
+Dalgacık	Толқынша
+Burgu	Бұрау
+Girdap	Иірім
+Sıkıştır	Қысу
+Küreselleştir	Сфералау
+Bozma	Бұрмалау
+Yer değiştirme haritası	Ығысу картасы
+Perspektif dönüşüm	Перспектива түрлендіру
+Mercek bozulması	Линза бұрмалануы
+Balık gözü	Балық көзі
+Kutupsal koordinatlar	Полярлық координаталар
+Kaleydoskop	Калейдоскоп
+Döşe	Тақтайша
+Dikişsiz döşeme	Тігіссіз тақтайша
+Kaydır (sarmalı)	Ығысу
+Eğ	Қиғаштау
+Tümsek haritası	Бұдыр картасы
+Normal haritası	Нормаль картасы
+Yükseklik haritası	Биіктік картасы
+Phong tümsek haritası	Фонг бұдыр картасы
+Metal efekti	Металл әсері
+Krom efekti	Хром әсері
+Cam efekti	Шыны әсері
+Plastik efekti	Пластик әсері
+Eğim ve kabartma	Көлбеу және бедер
+Yüzey rölyefi	Беттік рельеф
+Pikselleştir	Пиксельдеу
+Mozaik	Мозаика
+Kristalleştir	Кристалдау
+Noktala	Нүктелеу (пуантилизм)
+Renk nicemleme	Түс кванттау
+Paletle	Палитраға келтіру
+Dizinli renk	Индекстелген түс
+Titreşim (dithering)	Дизеринг
+Sıralı titreşim	Реттелген дизеринг
+Floyd-Steinberg titreşimi	Флойд-Стейнберг дизерингі
+Bayer titreşimi	Байер дизерингі
+Renk azaltma	Түсті азайту
+Palet çıkarma	Палитраны алу
+Aşındırma	Эрозия
+Genişletme	Кеңейту
+Açma	Ашу
+Kapama	Жабу
+İskeletleştirme	Қаңқалау
+Morfolojik gradyan	Морфологиялық градиент
+Uzaklık dönüşümü	Қашықтық түрлендіру
+Kontur çıkarma	Контурды алу
+Şekil yumuşatma	Пішінді тегістеу
+Köşe yuvarlatma	Бұрыштарды дөңгелету
+Otomatik renk	Авто түс
+Otomatik beyaz dengesi	Авто ақ теңгерімі
+Renk değiştirme	Түсті ауыстыру
+Seçici bulanıklık	Таңдамалы бұлдырлық
+Arka plan bulanıklığı	Фонды бұлдырлату
+Arka plan kaldırma	Фонды жою
+Ön plan çıkarma	Алдыңғы планды алу
+Saydamlık maskesi	Мөлдірлік маскасы
+Saydamlık ayarı	Мөлдірлікті баптау
+Kanal ayırma	Арнаны бөлу
+Kanal en büyük	Арна максимумы
+Kanal en küçük	Арна минимумы
+Normalleştir	Қалыпқа келтіру
+Dalgacık ayrıştırma	Вейвлет жіктеу
+Frekans ayırma	Жиілікті бөлу
+Doku sentezi	Текстура синтезі
+Desen üretme	Өрнек жасау
+Fraktal üretme	Фрактал жасау
+Küçük karolar	Кішкене тақтайшалар
+Renk ve ton	Түс және реңк
+Bulanıklaştırma	Бұлдырлату
+Keskinleştirme ve detay	Айқындық және бөлшек
+Gürültü ve doku	Шу және текстура
+Sanatsal efektler	Көркем әсерлер
+Kenar ve kontur	Шет және контур
+Deformasyon ve geometrik	Деформация және геометрия
+Işık ve gölge	Жарық және көлеңке
+Kabartma ve yüzey	Бедер және бет
+Piksel ve renk paleti	Пиксель және палитра
+Morfolojik ve şekil işleme	Морфологиялық өңдеу
+Özel görüntü işleme	Арнайы өңдеу
+Adet	Саны
+Alt eşik	Төменгі шек
+Aralık	Аралық
+Açıklık	Ашықтық
+Bant	Жолақ
+Bant genişliği	Жолақ ені
+Bant konumu	Жолақ орны
+Boyut	Өлшем
+Camgöbeği	Көгілдір
+Camgöbeği–Kırmızı	Көгілдір–Қызыл
+Dalga boyu	Толқын ұзындығы
+Damla sayısı	Тамшы саны
+Derinlik	Тереңдік
+Derz	Тігіс
+Detay	Бөлшек
+Dikey	Тік
+Dikey %	Тік %
+Dikey eğim	Тік еңіс
+Dilim	Бөлік
+Diyafram	Диафрагма
+Doygunluk	Қанықтық
+Durak	Саты
+Düzey	Деңгей
+Düzey sayısı	Деңгей саны
+Eflatun	Қызғылт көк
+Eflatun–Yeşil	Қызғылт көк–Жасыл
+Eşik	Шек
+Fırça boyu	Қылқалам өлшемі
+Fıçı / yastık	Бөшке / жастық
+Gama	Гамма
+Genişlik	Ені
+Genlik	Амплитуда
+Giriş beyazı	Кіріс ақ
+Giriş siyahı	Кіріс қара
+Gradyan	Градиент
+Gren	Түйіршік
+Gri	Сұр
+Gölge düzeyi	Көлеңке деңгейі
+Gölgeler	Көлеңкелер
+Görünüm	Көрініс
+Hedef	Мақсат
+Hedef ton	Мақсатты реңк
+Hücre boyu	Ұяшық өлшемі
+Işık	Жарық
+Işık X	Жарық X
+Işık Y	Жарық Y
+Işık açısı	Жарық бұрышы
+Kalınlık	Қалыңдық
+Kanal	Арна
+Kanal biti	Арна биті
+Karo boyu	Тақтайша өлшемі
+Katman	Қабат
+Kaydırma	Ығысу
+Kaydırma X	Ығысу X
+Kaydırma Y	Ығысу Y
+Kaynak ton	Бастапқы реңк
+Kenar eşiği	Шет шегі
+Kenar koyuluğu	Шет қоюлығы
+Kontur sayısı	Контур саны
+Kırmızı ← K	Қызыл ← R
+Kırmızı ← M	Қызыл ← B
+Kırmızı ← Y	Қызыл ← G
+Kırpma %	Кесу %
+Lif	Талшық
+Matris	Матрица
+Mavi ← K	Көк ← R
+Mavi ← M	Көк ← B
+Mavi ← Y	Көк ← G
+Merkez X	Орталық X
+Merkez Y	Орталық Y
+Miktar	Мөлшер
+Nokta aralığı	Нүкте аралығы
+Nokta boyu	Нүкте өлшемі
+Opaklık	Мөлдірсіздік
+Orta tonlar	Орта реңктер
+Palet	Палитра
+Parlaklık	Жылтырлық
+Parça boyu	Бөлік өлшемі
+Piksel boyu	Пиксель өлшемі
+Renk aralığı	Түс аралығы
+Renk düzeyi	Түс деңгейі
+Renk farkı	Түс айырмасы
+Renk sayısı	Түс саны
+Renk tonu	Түс реңкі
+Renkli	Түрлі түсті
+Sapma	Ауытқу
+Sarı–Mavi	Сары–Көк
+Tane boyu	Түйіршік өлшемі
+Tarama aralığı	Штрих аралығы
+Tek renk	Бір түсті
+Ters	Кері
+Titreşim	Дизер
+Tolerans	Төзімділік
+Ton	Реңк
+Ton aralığı	Реңк аралығы
+Tram boyu	Растр өлшемі
+Tür	Түрі
+Uzaklık	Қашықтық
+Uzunluk	Ұзындық
+Vurgular	Ашық тұстар
+Yakınlık	Жақындық
+Yarıçap	Радиус
+Yatay	Көлденең
+Yatay %	Көлденең %
+Yatay eğim	Көлденең еңіс
+Yeşil ← K	Жасыл ← R
+Yeşil ← M	Жасыл ← B
+Yeşil ← Y	Жасыл ← G
+Yoğunluk	Қарқындылық
+Yoğunluk %	Тығыздық %
+Yumuşaklık	Жұмсақтық
+Yumuşatma	Тегістеу
+Yön	Бағыт
+Çizgi aralığı	Сызық аралығы
+Çıkış beyazı	Шығыс ақ
+Çıkış siyahı	Шығыс қара
+Ölçek	Масштаб
+Örtüşme	Қабаттасу
+Üst eşik	Жоғарғы шек
+{0} renk palete eklendi	Палитраға {0} түс қосылды

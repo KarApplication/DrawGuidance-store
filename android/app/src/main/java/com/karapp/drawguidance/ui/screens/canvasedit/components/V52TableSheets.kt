@@ -182,6 +182,8 @@ fun TableCreateSheet(onDismiss: () -> Unit, onCreate: (Map<String, String>) -> U
             Text(stringResource(R.string.v52_add_table), style = MaterialTheme.typography.titleLarge)
             Text(stringResource(R.string.v52_table_create_hint), style = MaterialTheme.typography.bodySmall, color = colors.contentMuted)
             TablePreview(params, Modifier.fillMaxWidth().height(140.dp))
+            // v64 K8 9×9 ızgaradan satır/sütun (daha büyüğü için sayaçlar)
+            V64TableGrid(rows, cols, { r, c -> rows = r; cols = c }, Modifier.fillMaxWidth())
             Stepper(stringResource(R.string.v52_table_rows), rows, 1, TableShape.MAX_ROWS, "table_rows") { rows = it }
             Stepper(stringResource(R.string.v52_table_cols), cols, 1, TableShape.MAX_COLS, "table_cols") { cols = it }
             SwitchRow(stringResource(R.string.v52_table_header_row), header, "table_header_row") { header = it }

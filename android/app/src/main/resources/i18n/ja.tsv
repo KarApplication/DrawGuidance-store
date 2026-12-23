@@ -3559,3 +3559,321 @@ Referans	参照
 Vektör {0}	ベクター {0}
 Uzunluk {0} px · Açı {1}°	長さ {0} px · 角度 {1}°
 Bir resim ekleyin; referans katmanına konur.	画像を追加すると参照レイヤーに置かれます。
+Parlaklık	明るさ
+Kontrast	コントラスト
+Otomatik kontrast	自動コントラスト
+Pozlama	露出
+Gama düzeltme	ガンマ補正
+Düzeyler	レベル補正
+Eğriler	トーンカーブ
+Renk dengesi	カラーバランス
+Ton	色相
+Doygunluk	彩度
+Canlılık	自然な彩度
+Sıcaklık	色温度
+Renk tonu	色かぶり補正
+Renkleri ters çevir	色の反転
+Gri tonlama	グレースケール
+Rengi sök	彩度を下げる
+Eşik	2階調化
+Posterleştir	ポスタリゼーション
+Renklendir	カラー化
+Gradyan haritası	グラデーションマップ
+Renk arama tablosu (LUT)	カラールックアップ (LUT)
+Seçici renk	特定色域の選択
+Kanal karıştırıcı	チャンネルミキサー
+Renk aktarımı	カラー転写
+Rengi saydamlığa çevir	色を透明に
+Kutu bulanıklığı	ボックスぼかし
+Gauss bulanıklığı	ガウスぼかし
+Hareket bulanıklığı	モーションぼかし
+Dairesel bulanıklık	放射状ぼかし
+Yakınlaştırma bulanıklığı	ズームぼかし
+Mercek bulanıklığı	レンズぼかし
+Bokeh bulanıklığı	ボケ
+Yüzey bulanıklığı	表面ぼかし
+İki taraflı bulanıklık	バイラテラルぼかし
+Medyan bulanıklığı	中央値ぼかし
+Yönlü bulanıklık	方向ぼかし
+Açısal (dönme) bulanıklık	回転ぼかし
+Tilt-shift bulanıklığı	ティルトシフト
+Alan derinliği bulanıklığı	被写界深度ぼかし
+Akıllı bulanıklık	スマートぼかし
+Keskinleştir	シャープ
+Keskinlik maskesi	アンシャープマスク
+Yüksek geçiren	ハイパス
+Netlik	明瞭度
+Doku güçlendirme	テクスチャ強調
+Detay güçlendirme	ディテール強調
+Kenar güçlendirme	エッジ強調
+Yerel kontrast	ローカルコントラスト
+Yüksek frekans güçlendirme	高周波強調
+Ortalama çıkarma	平均除去
+Gürültü ekle	ノイズを加える
+Gauss gürültüsü	ガウスノイズ
+Düzgün gürültü	均一ノイズ
+Tuz-biber gürültüsü	ごま塩ノイズ
+Film greni	フィルムグレイン
+Kâğıt dokusu	紙のテクスチャ
+Tuval dokusu	キャンバスのテクスチャ
+Suluboya kâğıdı dokusu	水彩紙のテクスチャ
+Gürültü azaltma	ノイズ軽減
+Gauss gürültü azaltma	ガウスノイズ軽減
+Medyan gürültü giderme	中央値ノイズ除去
+Dalgacık gürültü giderme	ウェーブレットノイズ除去
+Toz ve çizikler	ダスト&スクラッチ
+Yağlı boya	油絵
+Suluboya	水彩
+Guaj	ガッシュ
+Akrilik boya	アクリル画
+Kuru boya	色鉛筆
+Karakalem eskiz	鉛筆スケッチ
+Kömür kalem	木炭
+Mürekkep çizim	インク画
+Kalem ve mürekkep	ペンとインク
+Yarım ton (raster nokta)	ハーフトーン
+Çapraz tarama	クロスハッチング
+Noktalama	点描画
+Noktacılık	点描
+Çizgi sanatı	線画
+Karikatür	カートゥーン
+Cel gölgelendirme	セルシェーディング
+Pop art	ポップアート
+Eski afiş	ヴィンテージポスター
+Ahşap baskı	木版画
+Linol baskı	リノカット
+Gravür	エングレービング
+Asitle oyma (etching)	エッチング
+Taş baskı	リトグラフ
+Piksel sanatı	ピクセルアート
+Kenar bulma	エッジ検出
+Sobel kenarı	ソーベル
+Canny kenarı	キャニー
+Laplace kenarı	ラプラシアン
+Prewitt kenarı	プレウィット
+Kontur bulma	輪郭検出
+Dış çizgi	アウトライン
+Kenarları bul	輪郭を検出
+Kenar parıltısı	エッジの光彩
+Çizgi çıkarma	線の抽出
+Eskiz kenarları	スケッチの輪郭
+Kabartma	エンボス
+Rölyef	レリーフ
+Gölge	ドロップシャドウ
+İç gölge	シャドウ (内側)
+Dış parıltı	光彩 (外側)
+İç parıltı	光彩 (内側)
+Işıma (bloom)	ブルーム
+Gauss parıltısı	ガウスグロー
+Işık hüzmeleri	光線
+Tanrı ışınları	天使の梯子
+Mercek parlaması	レンズフレア
+Vinyet	周辺光量補正
+Ortam ışığı	環境光
+Kenar ışığı	リムライト
+Vurgular	ハイライト
+Gölge güçlendirme	シャドウ強調
+Açma (dodge)	覆い焼き
+Yakma (burn)	焼き込み
+Yumuşak ışık	ソフトライト
+Sert ışık	ハードライト
+Dalgacık	波紋
+Burgu	ひねり
+Girdap	渦巻き
+Sıkıştır	つまむ
+Küreselleştir	球面
+Bozma	変形
+Yer değiştirme haritası	置き換えマップ
+Perspektif dönüşüm	遠近法変形
+Mercek bozulması	レンズ歪み
+Balık gözü	魚眼
+Kutupsal koordinatlar	極座標
+Kaleydoskop	万華鏡
+Döşe	タイル
+Dikişsiz döşeme	シームレスタイル
+Kaydır (sarmalı)	オフセット
+Eğ	せん断
+Tümsek haritası	バンプマップ
+Normal haritası	法線マップ
+Yükseklik haritası	ハイトマップ
+Phong tümsek haritası	フォンバンプマップ
+Metal efekti	メタリック
+Krom efekti	クローム
+Cam efekti	ガラス
+Plastik efekti	プラスチック
+Eğim ve kabartma	ベベルとエンボス
+Yüzey rölyefi	表面レリーフ
+Pikselleştir	ピクセレート
+Mozaik	モザイク
+Kristalleştir	結晶化
+Noktala	点描化
+Renk nicemleme	減色 (量子化)
+Paletle	パレット化
+Dizinli renk	インデックスカラー
+Titreşim (dithering)	ディザリング
+Sıralı titreşim	組織的ディザ
+Floyd-Steinberg titreşimi	フロイド-スタインバーグ
+Bayer titreşimi	ベイヤーディザ
+Renk azaltma	減色
+Palet çıkarma	パレット抽出
+Aşındırma	収縮
+Genişletme	膨張 (モルフォロジー)
+Açma	オープニング
+Kapama	クロージング
+İskeletleştirme	細線化
+Morfolojik gradyan	モルフォロジー勾配
+Uzaklık dönüşümü	距離変換
+Kontur çıkarma	輪郭抽出
+Şekil yumuşatma	形状の平滑化
+Köşe yuvarlatma	角を丸める
+Otomatik renk	自動カラー
+Otomatik beyaz dengesi	自動ホワイトバランス
+Renk değiştirme	色の置き換え
+Seçici bulanıklık	選択ぼかし
+Arka plan bulanıklığı	背景ぼかし
+Arka plan kaldırma	背景の削除
+Ön plan çıkarma	前景の抽出
+Saydamlık maskesi	アルファマスク
+Saydamlık ayarı	透明度の調整
+Kanal ayırma	チャンネル分離
+Kanal en büyük	チャンネル最大
+Kanal en küçük	チャンネル最小
+Normalleştir	正規化
+Dalgacık ayrıştırma	ウェーブレット分解
+Frekans ayırma	周波数分離
+Doku sentezi	テクスチャ合成
+Desen üretme	パターン生成
+Fraktal üretme	フラクタル生成
+Küçük karolar	小さなタイル
+Renk ve ton	色と階調
+Bulanıklaştırma	ぼかし
+Keskinleştirme ve detay	シャープと詳細
+Gürültü ve doku	ノイズとテクスチャ
+Sanatsal efektler	アート効果
+Kenar ve kontur	エッジと輪郭
+Deformasyon ve geometrik	変形と幾何
+Işık ve gölge	光と影
+Kabartma ve yüzey	エンボスと表面
+Piksel ve renk paleti	ピクセルとパレット
+Morfolojik ve şekil işleme	モルフォロジー
+Özel görüntü işleme	特殊画像処理
+Adet	数
+Alt eşik	下限しきい値
+Aralık	間隔
+Açıklık	明度
+Bant	帯
+Bant genişliği	帯の幅
+Bant konumu	帯の位置
+Boyut	サイズ
+Camgöbeği	シアン
+Camgöbeği–Kırmızı	シアン–レッド
+Dalga boyu	波長
+Damla sayısı	雨粒の数
+Derinlik	深さ
+Derz	目地
+Detay	詳細
+Dikey	垂直
+Dikey %	垂直 %
+Dikey eğim	垂直の傾き
+Dilim	分割数
+Diyafram	絞り羽根
+Doygunluk	彩度
+Durak	段
+Düzey	レベル
+Düzey sayısı	階調数
+Eflatun	マゼンタ
+Eflatun–Yeşil	マゼンタ–グリーン
+Eşik	しきい値
+Fırça boyu	ブラシサイズ
+Fıçı / yastık	樽型 / 糸巻き型
+Gama	ガンマ
+Genişlik	幅
+Genlik	振幅
+Giriş beyazı	入力ホワイト
+Giriş siyahı	入力ブラック
+Gradyan	グラデーション
+Gren	粒子
+Gri	グレー
+Gölge düzeyi	陰の段階
+Gölgeler	シャドウ
+Görünüm	ルック
+Hedef	ターゲット
+Hedef ton	置換後の色相
+Hücre boyu	セルサイズ
+Işık	光
+Işık X	光源 X
+Işık Y	光源 Y
+Işık açısı	光源の角度
+Kalınlık	太さ
+Kanal	チャンネル
+Kanal biti	チャンネルビット
+Karo boyu	タイルサイズ
+Katman	レイヤー
+Kaydırma	シフト
+Kaydırma X	オフセット X
+Kaydırma Y	オフセット Y
+Kaynak ton	元の色相
+Kenar eşiği	エッジのしきい値
+Kenar koyuluğu	輪郭の濃さ
+Kontur sayısı	輪郭数
+Kırmızı ← K	赤 ← R
+Kırmızı ← M	赤 ← B
+Kırmızı ← Y	赤 ← G
+Kırpma %	クリップ %
+Lif	木目
+Matris	行列
+Mavi ← K	青 ← R
+Mavi ← M	青 ← B
+Mavi ← Y	青 ← G
+Merkez X	中心 X
+Merkez Y	中心 Y
+Miktar	量
+Nokta aralığı	網点間隔
+Nokta boyu	点のサイズ
+Opaklık	不透明度
+Orta tonlar	中間調
+Palet	パレット
+Parlaklık	光沢
+Parça boyu	パッチサイズ
+Piksel boyu	ピクセルサイズ
+Renk aralığı	色域
+Renk düzeyi	色の段階
+Renk farkı	色差
+Renk sayısı	色数
+Renk tonu	色相
+Renkli	カラー
+Sapma	偏差
+Sarı–Mavi	イエロー–ブルー
+Tane boyu	粒子サイズ
+Tarama aralığı	ハッチ間隔
+Tek renk	モノクロ
+Ters	反転
+Titreşim	ディザ
+Tolerans	許容値
+Ton	色相
+Ton aralığı	階調範囲
+Tram boyu	スクリーントーンサイズ
+Tür	種類
+Uzaklık	距離
+Uzunluk	長さ
+Vurgular	ハイライト
+Yakınlık	ズーム
+Yarıçap	半径
+Yatay	水平
+Yatay %	水平 %
+Yatay eğim	水平の傾き
+Yeşil ← K	緑 ← R
+Yeşil ← M	緑 ← B
+Yeşil ← Y	緑 ← G
+Yoğunluk	強度
+Yoğunluk %	密度 %
+Yumuşaklık	柔らかさ
+Yumuşatma	滑らかさ
+Yön	方向
+Çizgi aralığı	線の間隔
+Çıkış beyazı	出力ホワイト
+Çıkış siyahı	出力ブラック
+Ölçek	スケール
+Örtüşme	重なり
+Üst eşik	上限しきい値
+{0} renk palete eklendi	{0} 色をパレットに追加しました

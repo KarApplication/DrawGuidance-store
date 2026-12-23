@@ -3560,3 +3560,321 @@ Referans	참조
 Vektör {0}	벡터 {0}
 Uzunluk {0} px · Açı {1}°	길이 {0} px · 각도 {1}°
 Bir resim ekleyin; referans katmanına konur.	이미지를 추가하면 참조 레이어에 놓입니다.
+Parlaklık	밝기
+Kontrast	대비
+Otomatik kontrast	자동 대비
+Pozlama	노출
+Gama düzeltme	감마 보정
+Düzeyler	레벨
+Eğriler	커브
+Renk dengesi	색상 균형
+Ton	색조
+Doygunluk	채도
+Canlılık	활기
+Sıcaklık	색온도
+Renk tonu	틴트
+Renkleri ters çevir	색 반전
+Gri tonlama	회색조
+Rengi sök	채도 제거
+Eşik	임계값
+Posterleştir	포스터화
+Renklendir	색상화
+Gradyan haritası	그라디언트 맵
+Renk arama tablosu (LUT)	색상 조회 (LUT)
+Seçici renk	선택 색상
+Kanal karıştırıcı	채널 믹서
+Renk aktarımı	색상 전송
+Rengi saydamlığa çevir	색을 투명도로
+Kutu bulanıklığı	박스 블러
+Gauss bulanıklığı	가우시안 블러
+Hareket bulanıklığı	모션 블러
+Dairesel bulanıklık	방사형 블러
+Yakınlaştırma bulanıklığı	줌 블러
+Mercek bulanıklığı	렌즈 블러
+Bokeh bulanıklığı	보케 블러
+Yüzey bulanıklığı	표면 블러
+İki taraflı bulanıklık	양방향 블러
+Medyan bulanıklığı	중간값 블러
+Yönlü bulanıklık	방향 블러
+Açısal (dönme) bulanıklık	회전 블러
+Tilt-shift bulanıklığı	틸트 시프트 블러
+Alan derinliği bulanıklığı	피사계 심도 블러
+Akıllı bulanıklık	스마트 블러
+Keskinleştir	선명하게
+Keskinlik maskesi	언샤프 마스크
+Yüksek geçiren	하이 패스
+Netlik	부분 대비
+Doku güçlendirme	텍스처 강화
+Detay güçlendirme	디테일 강화
+Kenar güçlendirme	가장자리 강화
+Yerel kontrast	국부 대비
+Yüksek frekans güçlendirme	고주파 강화
+Ortalama çıkarma	평균 제거
+Gürültü ekle	노이즈 추가
+Gauss gürültüsü	가우시안 노이즈
+Düzgün gürültü	균일 노이즈
+Tuz-biber gürültüsü	소금-후추 노이즈
+Film greni	필름 그레인
+Kâğıt dokusu	종이 질감
+Tuval dokusu	캔버스 질감
+Suluboya kâğıdı dokusu	수채화 종이 질감
+Gürültü azaltma	노이즈 감소
+Gauss gürültü azaltma	가우시안 노이즈 감소
+Medyan gürültü giderme	중간값 노이즈 제거
+Dalgacık gürültü giderme	웨이블릿 노이즈 제거
+Toz ve çizikler	먼지와 스크래치
+Yağlı boya	유화
+Suluboya	수채화
+Guaj	과슈
+Akrilik boya	아크릴화
+Kuru boya	색연필
+Karakalem eskiz	연필 스케치
+Kömür kalem	목탄
+Mürekkep çizim	잉크 드로잉
+Kalem ve mürekkep	펜과 잉크
+Yarım ton (raster nokta)	하프톤
+Çapraz tarama	크로스해칭
+Noktalama	점묘
+Noktacılık	점묘법
+Çizgi sanatı	라인 아트
+Karikatür	카툰
+Cel gölgelendirme	셀 셰이딩
+Pop art	팝 아트
+Eski afiş	빈티지 포스터
+Ahşap baskı	목판화
+Linol baskı	리노컷
+Gravür	인그레이빙
+Asitle oyma (etching)	에칭
+Taş baskı	석판화
+Piksel sanatı	픽셀 아트
+Kenar bulma	가장자리 검출
+Sobel kenarı	소벨 가장자리
+Canny kenarı	캐니 가장자리
+Laplace kenarı	라플라시안 가장자리
+Prewitt kenarı	프레윗 가장자리
+Kontur bulma	윤곽 검출
+Dış çizgi	외곽선
+Kenarları bul	가장자리 찾기
+Kenar parıltısı	가장자리 광채
+Çizgi çıkarma	선 추출
+Eskiz kenarları	스케치 가장자리
+Kabartma	엠보스
+Rölyef	부조
+Gölge	그림자
+İç gölge	내부 그림자
+Dış parıltı	외부 광선
+İç parıltı	내부 광선
+Işıma (bloom)	블룸
+Gauss parıltısı	가우시안 광채
+Işık hüzmeleri	빛줄기
+Tanrı ışınları	갓 레이
+Mercek parlaması	렌즈 플레어
+Vinyet	비네트
+Ortam ışığı	주변광
+Kenar ışığı	림 라이트
+Vurgular	하이라이트
+Gölge güçlendirme	그림자 강화
+Açma (dodge)	닷지
+Yakma (burn)	번
+Yumuşak ışık	소프트 라이트
+Sert ışık	하드 라이트
+Dalgacık	물결
+Burgu	비틀기
+Girdap	소용돌이
+Sıkıştır	오목
+Küreselleştir	구형화
+Bozma	왜곡
+Yer değiştirme haritası	변위 맵
+Perspektif dönüşüm	원근 변환
+Mercek bozulması	렌즈 왜곡
+Balık gözü	어안
+Kutupsal koordinatlar	극좌표
+Kaleydoskop	만화경
+Döşe	타일
+Dikişsiz döşeme	이음매 없는 타일
+Kaydır (sarmalı)	오프셋
+Eğ	기울이기
+Tümsek haritası	범프 맵
+Normal haritası	노멀 맵
+Yükseklik haritası	높이 맵
+Phong tümsek haritası	퐁 범프 맵
+Metal efekti	금속 효과
+Krom efekti	크롬 효과
+Cam efekti	유리 효과
+Plastik efekti	플라스틱 효과
+Eğim ve kabartma	베벨과 엠보스
+Yüzey rölyefi	표면 부조
+Pikselleştir	픽셀화
+Mozaik	모자이크
+Kristalleştir	결정화
+Noktala	점묘화
+Renk nicemleme	색상 양자화
+Paletle	팔레트 적용
+Dizinli renk	인덱스 색상
+Titreşim (dithering)	디더링
+Sıralı titreşim	정렬 디더링
+Floyd-Steinberg titreşimi	플로이드-스타인버그 디더링
+Bayer titreşimi	바이어 디더링
+Renk azaltma	색상 감소
+Palet çıkarma	팔레트 추출
+Aşındırma	침식
+Genişletme	팽창
+Açma	열림
+Kapama	닫힘
+İskeletleştirme	골격화
+Morfolojik gradyan	형태학적 그라디언트
+Uzaklık dönüşümü	거리 변환
+Kontur çıkarma	윤곽 추출
+Şekil yumuşatma	형태 다듬기
+Köşe yuvarlatma	모서리 둥글리기
+Otomatik renk	자동 색상
+Otomatik beyaz dengesi	자동 화이트 밸런스
+Renk değiştirme	색상 교체
+Seçici bulanıklık	선택 블러
+Arka plan bulanıklığı	배경 블러
+Arka plan kaldırma	배경 제거
+Ön plan çıkarma	전경 추출
+Saydamlık maskesi	알파 마스크
+Saydamlık ayarı	투명도 조정
+Kanal ayırma	채널 분리
+Kanal en büyük	채널 최대
+Kanal en küçük	채널 최소
+Normalleştir	정규화
+Dalgacık ayrıştırma	웨이블릿 분해
+Frekans ayırma	주파수 분리
+Doku sentezi	텍스처 합성
+Desen üretme	패턴 생성
+Fraktal üretme	프랙털 생성
+Küçük karolar	작은 타일
+Renk ve ton	색상 및 톤
+Bulanıklaştırma	블러
+Keskinleştirme ve detay	선명도 및 디테일
+Gürültü ve doku	노이즈 및 질감
+Sanatsal efektler	예술 효과
+Kenar ve kontur	가장자리 및 윤곽
+Deformasyon ve geometrik	왜곡 및 기하
+Işık ve gölge	빛과 그림자
+Kabartma ve yüzey	엠보스 및 표면
+Piksel ve renk paleti	픽셀 및 팔레트
+Morfolojik ve şekil işleme	형태학 처리
+Özel görüntü işleme	특수 이미지 처리
+Adet	개수
+Alt eşik	하한 임계값
+Aralık	간격
+Açıklık	밝기
+Bant	밴드
+Bant genişliği	밴드 폭
+Bant konumu	밴드 위치
+Boyut	크기
+Camgöbeği	시안
+Camgöbeği–Kırmızı	시안–빨강
+Dalga boyu	파장
+Damla sayısı	방울 수
+Derinlik	깊이
+Derz	줄눈
+Detay	디테일
+Dikey	세로
+Dikey %	세로 %
+Dikey eğim	세로 기울기
+Dilim	조각
+Diyafram	조리개
+Doygunluk	채도
+Durak	스톱
+Düzey	레벨
+Düzey sayısı	레벨 수
+Eflatun	마젠타
+Eflatun–Yeşil	마젠타–초록
+Eşik	임계값
+Fırça boyu	브러시 크기
+Fıçı / yastık	술통 / 실패
+Gama	감마
+Genişlik	폭
+Genlik	진폭
+Giriş beyazı	입력 흰색
+Giriş siyahı	입력 검정
+Gradyan	그라디언트
+Gren	그레인
+Gri	회색
+Gölge düzeyi	음영 단계
+Gölgeler	그림자
+Görünüm	룩
+Hedef	대상
+Hedef ton	대상 색조
+Hücre boyu	셀 크기
+Işık	빛
+Işık X	광원 X
+Işık Y	광원 Y
+Işık açısı	광원 각도
+Kalınlık	두께
+Kanal	채널
+Kanal biti	채널 비트
+Karo boyu	타일 크기
+Katman	레이어
+Kaydırma	이동
+Kaydırma X	오프셋 X
+Kaydırma Y	오프셋 Y
+Kaynak ton	원본 색조
+Kenar eşiği	가장자리 임계값
+Kenar koyuluğu	가장자리 어둡기
+Kontur sayısı	윤곽 수
+Kırmızı ← K	빨강 ← R
+Kırmızı ← M	빨강 ← B
+Kırmızı ← Y	빨강 ← G
+Kırpma %	클립 %
+Lif	결
+Matris	행렬
+Mavi ← K	파랑 ← R
+Mavi ← M	파랑 ← B
+Mavi ← Y	파랑 ← G
+Merkez X	중심 X
+Merkez Y	중심 Y
+Miktar	양
+Nokta aralığı	점 간격
+Nokta boyu	점 크기
+Opaklık	불투명도
+Orta tonlar	중간 톤
+Palet	팔레트
+Parlaklık	광택
+Parça boyu	패치 크기
+Piksel boyu	픽셀 크기
+Renk aralığı	색상 범위
+Renk düzeyi	색상 단계
+Renk farkı	색상 차이
+Renk sayısı	색상 수
+Renk tonu	색조
+Renkli	컬러
+Sapma	편차
+Sarı–Mavi	노랑–파랑
+Tane boyu	입자 크기
+Tarama aralığı	해칭 간격
+Tek renk	단색
+Ters	반전
+Titreşim	디더
+Tolerans	허용 오차
+Ton	색조
+Ton aralığı	톤 범위
+Tram boyu	스크린톤 크기
+Tür	유형
+Uzaklık	거리
+Uzunluk	길이
+Vurgular	하이라이트
+Yakınlık	확대
+Yarıçap	반경
+Yatay	가로
+Yatay %	가로 %
+Yatay eğim	가로 기울기
+Yeşil ← K	초록 ← R
+Yeşil ← M	초록 ← B
+Yeşil ← Y	초록 ← G
+Yoğunluk	강도
+Yoğunluk %	밀도 %
+Yumuşaklık	부드러움
+Yumuşatma	다듬기
+Yön	방향
+Çizgi aralığı	선 간격
+Çıkış beyazı	출력 흰색
+Çıkış siyahı	출력 검정
+Ölçek	크기 비율
+Örtüşme	겹침
+Üst eşik	상한 임계값
+{0} renk palete eklendi	팔레트에 {0}개 색상 추가됨

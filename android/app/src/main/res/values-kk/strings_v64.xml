@@ -170,4 +170,13 @@
     <string name="v64_kr_smart_patch">Ақылды жамау</string>
     <string name="v64_kr_measure">Өлшеу</string>
     <string name="v64_kr_reference">Анықтамалық сурет</string>
+    <!-- v64 K5–K7 efekt penceresi -->
+    <string name="v64_fx_settings">Баптаулар</string>
+    <string name="v64_fx_reset">Қалпына келтіру</string>
+    <string name="v64_fx_no_target">Әсер қолданатын ештеңе жоқ</string>
+    <string name="v64_fx_open">Әсер таңдау</string>
+    <string name="v64_table_grid_label">%1$d × %2$d</string>
+    <string name="v64_table_grid_hint">Жол мен баған санын таңдау үшін торды сүйреңіз не түртіңіз. Үлкенірек кесте үшін төмендегі санауыштарды қолданыңыз.</string>
+    <string name="v64_table_row_remove">Соңғы жолды жою</string>
+    <string name="v64_table_col_remove">Соңғы бағанды жою</string>
 </resources>

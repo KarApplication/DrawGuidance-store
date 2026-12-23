@@ -3670,3 +3670,323 @@ Referans	संदर्भ
 Vektör {0}	वेक्टर {0}
 Uzunluk {0} px · Açı {1}°	लंबाई {0} px · कोण {1}°
 Bir resim ekleyin; referans katmanına konur.	एक छवि जोड़ें; यह संदर्भ लेयर पर जाएगी।
+Parlaklık	चमक
+Kontrast	कंट्रास्ट
+Otomatik kontrast	स्वतः कंट्रास्ट
+Pozlama	एक्सपोज़र
+Gama düzeltme	गामा सुधार
+Düzeyler	लेवल्स
+Eğriler	कर्व्स
+Renk dengesi	रंग संतुलन
+Ton	ह्यू
+Doygunluk	संतृप्ति
+Canlılık	वाइब्रेंस
+Sıcaklık	तापमान
+Renk tonu	टिंट
+Renkleri ters çevir	रंग उलटें
+Gri tonlama	ग्रेस्केल
+Rengi sök	रंगहीन करें
+Eşik	थ्रेशोल्ड
+Posterleştir	पोस्टराइज़
+Renklendir	रंगीन करें
+Gradyan haritası	ग्रेडिएंट मैप
+Renk arama tablosu (LUT)	कलर लुकअप (LUT)
+Seçici renk	चयनात्मक रंग
+Kanal karıştırıcı	चैनल मिक्सर
+Renk aktarımı	रंग स्थानांतरण
+Rengi saydamlığa çevir	रंग को पारदर्शिता में
+Kutu bulanıklığı	बॉक्स ब्लर
+Gauss bulanıklığı	गॉसियन ब्लर
+Hareket bulanıklığı	मोशन ब्लर
+Dairesel bulanıklık	रेडियल ब्लर
+Yakınlaştırma bulanıklığı	ज़ूम ब्लर
+Mercek bulanıklığı	लेंस ब्लर
+Bokeh bulanıklığı	बोकेह ब्लर
+Yüzey bulanıklığı	सतह ब्लर
+İki taraflı bulanıklık	द्विपक्षीय ब्लर
+Medyan bulanıklığı	मीडियन ब्लर
+Yönlü bulanıklık	दिशात्मक ब्लर
+Açısal (dönme) bulanıklık	कोणीय ब्लर
+Tilt-shift bulanıklığı	टिल्ट-शिफ्ट ब्लर
+Alan derinliği bulanıklığı	डेप्थ ऑफ़ फ़ील्ड ब्लर
+Akıllı bulanıklık	स्मार्ट ब्लर
+Keskinleştir	शार्पन
+Keskinlik maskesi	अनशार्प मास्क
+Yüksek geçiren	हाई पास
+Netlik	स्पष्टता
+Doku güçlendirme	बनावट वृद्धि
+Detay güçlendirme	विवरण वृद्धि
+Kenar güçlendirme	किनारा वृद्धि
+Yerel kontrast	स्थानीय कंट्रास्ट
+Yüksek frekans güçlendirme	उच्च आवृत्ति वृद्धि
+Ortalama çıkarma	माध्य हटाना
+Gürültü ekle	नॉइज़ जोड़ें
+Gauss gürültüsü	गॉसियन नॉइज़
+Düzgün gürültü	समान नॉइज़
+Tuz-biber gürültüsü	नमक-काली मिर्च नॉइज़
+Film greni	फ़िल्म ग्रेन
+Kâğıt dokusu	कागज़ की बनावट
+Tuval dokusu	कैनवास बनावट
+Suluboya kâğıdı dokusu	वॉटरकलर कागज़ बनावट
+Gürültü azaltma	नॉइज़ कमी
+Gauss gürültü azaltma	गॉसियन नॉइज़ कमी
+Medyan gürültü giderme	मीडियन नॉइज़ हटाना
+Dalgacık gürültü giderme	वेवलेट नॉइज़ हटाना
+Toz ve çizikler	धूल और खरोंच
+Yağlı boya	तैल चित्र
+Suluboya	जलरंग
+Guaj	गुआश
+Akrilik boya	ऐक्रेलिक पेंटिंग
+Pastel	पेस्टल
+Kuru boya	रंगीन पेंसिल
+Karakalem eskiz	पेंसिल स्केच
+Kömür kalem	चारकोल
+Mürekkep çizim	स्याही चित्र
+Kalem ve mürekkep	पेन और स्याही
+Manga	मंगा
+Yarım ton (raster nokta)	हाफ़टोन
+Çapraz tarama	क्रॉसहैचिंग
+Noktalama	स्टिपलिंग
+Noktacılık	बिंदुवाद
+Çizgi sanatı	लाइन आर्ट
+Karikatür	कार्टून
+Cel gölgelendirme	सेल शेडिंग
+Pop art	पॉप आर्ट
+Eski afiş	पुराना पोस्टर
+Ahşap baskı	वुडकट
+Linol baskı	लिनोकट
+Gravür	उत्कीर्णन
+Asitle oyma (etching)	एचिंग
+Taş baskı	लिथोग्राफ़ी
+Piksel sanatı	पिक्सेल आर्ट
+Kenar bulma	किनारा पहचान
+Sobel kenarı	सोबेल किनारा
+Canny kenarı	कैनी किनारा
+Laplace kenarı	लाप्लासियन किनारा
+Prewitt kenarı	प्रीविट किनारा
+Kontur bulma	कंटूर पहचान
+Dış çizgi	आउटलाइन
+Kenarları bul	किनारे ढूँढें
+Kenar parıltısı	किनारा चमक
+Çizgi çıkarma	रेखा निष्कर्षण
+Eskiz kenarları	स्केच किनारे
+Kabartma	उभार
+Rölyef	रिलीफ़
+Gölge	छाया
+İç gölge	भीतरी छाया
+Dış parıltı	बाहरी चमक
+İç parıltı	भीतरी चमक
+Işıma (bloom)	ब्लूम
+Gauss parıltısı	गॉसियन चमक
+Işık hüzmeleri	प्रकाश किरणें
+Tanrı ışınları	गॉड रेज़
+Mercek parlaması	लेंस फ़्लेयर
+Vinyet	विग्नेट
+Ortam ışığı	परिवेशी प्रकाश
+Kenar ışığı	रिम लाइट
+Vurgular	हाइलाइट
+Gölge güçlendirme	छाया वृद्धि
+Açma (dodge)	डॉज
+Yakma (burn)	बर्न
+Yumuşak ışık	सॉफ़्ट लाइट
+Sert ışık	हार्ड लाइट
+Dalgacık	तरंग
+Burgu	मरोड़
+Girdap	भँवर
+Sıkıştır	पिंच
+Küreselleştir	गोलाकार
+Bozma	विकृत करें
+Yer değiştirme haritası	विस्थापन मैप
+Perspektif dönüşüm	परिप्रेक्ष्य रूपांतरण
+Mercek bozulması	लेंस विकृति
+Balık gözü	फ़िशआई
+Kutupsal koordinatlar	ध्रुवीय निर्देशांक
+Kaleydoskop	बहुरूपदर्शक
+Döşe	टाइल
+Dikişsiz döşeme	सहज टाइल
+Kaydır (sarmalı)	ऑफ़सेट
+Eğ	शियर
+Tümsek haritası	बम्प मैप
+Normal haritası	नॉर्मल मैप
+Yükseklik haritası	ऊँचाई मैप
+Phong tümsek haritası	फ़ॉन्ग बम्प मैप
+Metal efekti	धात्विक प्रभाव
+Krom efekti	क्रोम प्रभाव
+Cam efekti	काँच प्रभाव
+Plastik efekti	प्लास्टिक प्रभाव
+Eğim ve kabartma	बेवल और उभार
+Yüzey rölyefi	सतह रिलीफ़
+Pikselleştir	पिक्सेलेट
+Mozaik	मोज़ेक
+Kristalleştir	क्रिस्टलीकरण
+Noktala	बिंदु बनाएँ
+Renk nicemleme	रंग परिमाणीकरण
+Paletle	पैलेट लगाएँ
+Dizinli renk	अनुक्रमित रंग
+Titreşim (dithering)	डिथरिंग
+Sıralı titreşim	क्रमित डिथरिंग
+Floyd-Steinberg titreşimi	फ़्लॉयड-स्टाइनबर्ग डिथरिंग
+Bayer titreşimi	बेयर डिथरिंग
+Renk azaltma	रंग घटाना
+Palet çıkarma	पैलेट निष्कर्षण
+Aşındırma	क्षरण
+Genişletme	विस्तार
+Açma	ओपनिंग
+Kapama	क्लोज़िंग
+İskeletleştirme	कंकालीकरण
+Morfolojik gradyan	आकृतिक ग्रेडिएंट
+Uzaklık dönüşümü	दूरी रूपांतरण
+Kontur çıkarma	कंटूर निष्कर्षण
+Şekil yumuşatma	आकार चिकनाई
+Köşe yuvarlatma	कोने गोल करना
+Otomatik renk	स्वतः रंग
+Otomatik beyaz dengesi	स्वतः श्वेत संतुलन
+Renk değiştirme	रंग बदलना
+Seçici bulanıklık	चयनात्मक ब्लर
+Arka plan bulanıklığı	पृष्ठभूमि ब्लर
+Arka plan kaldırma	पृष्ठभूमि हटाना
+Ön plan çıkarma	अग्रभूमि निष्कर्षण
+Saydamlık maskesi	पारदर्शिता मास्क
+Saydamlık ayarı	पारदर्शिता समायोजन
+Kanal ayırma	चैनल अलगाव
+Kanal en büyük	चैनल अधिकतम
+Kanal en küçük	चैनल न्यूनतम
+Normalleştir	सामान्यीकरण
+Dalgacık ayrıştırma	वेवलेट विघटन
+Frekans ayırma	आवृत्ति पृथक्करण
+Doku sentezi	बनावट संश्लेषण
+Desen üretme	पैटर्न निर्माण
+Fraktal üretme	फ़्रैक्टल निर्माण
+Küçük karolar	छोटी टाइलें
+Renk ve ton	रंग और टोन
+Bulanıklaştırma	धुंधला करना
+Keskinleştirme ve detay	शार्पन और विवरण
+Gürültü ve doku	नॉइज़ और बनावट
+Sanatsal efektler	कलात्मक प्रभाव
+Kenar ve kontur	किनारे और कंटूर
+Deformasyon ve geometrik	विरूपण और ज्यामिति
+Işık ve gölge	प्रकाश और छाया
+Kabartma ve yüzey	उभार और सतह
+Piksel ve renk paleti	पिक्सेल और पैलेट
+Morfolojik ve şekil işleme	आकृतिक प्रसंस्करण
+Özel görüntü işleme	विशेष छवि प्रसंस्करण
+Adet	संख्या
+Alt eşik	निचली सीमा
+Aralık	अंतराल
+Açıklık	हल्कापन
+Bant	बैंड
+Bant genişliği	बैंड चौड़ाई
+Bant konumu	बैंड स्थिति
+Boyut	आकार
+Camgöbeği	सियान
+Camgöbeği–Kırmızı	सियान–लाल
+Dalga boyu	तरंगदैर्ध्य
+Damla sayısı	बूँदों की संख्या
+Derinlik	गहराई
+Derz	जोड़
+Detay	विवरण
+Dikey	लंबवत
+Dikey %	लंबवत %
+Dikey eğim	लंबवत झुकाव
+Dilim	खंड
+Diyafram	एपर्चर
+Doygunluk	संतृप्ति
+Durak	स्टॉप
+Düzey	स्तर
+Düzey sayısı	स्तरों की संख्या
+Eflatun	मैजेंटा
+Eflatun–Yeşil	मैजेंटा–हरा
+Eşik	सीमा
+Fırça boyu	ब्रश आकार
+Fıçı / yastık	बैरल / पिनकुशन
+Gama	गामा
+Genişlik	चौड़ाई
+Genlik	आयाम
+Giriş beyazı	इनपुट सफ़ेद
+Giriş siyahı	इनपुट काला
+Gradyan	ग्रेडिएंट
+Gren	ग्रेन
+Gri	स्लेटी
+Gölge düzeyi	छाया स्तर
+Gölgeler	छायाएँ
+Görünüm	रूप
+Hedef	लक्ष्य
+Hedef ton	लक्ष्य ह्यू
+Hücre boyu	सेल आकार
+Işık	प्रकाश
+Işık X	प्रकाश X
+Işık Y	प्रकाश Y
+Işık açısı	प्रकाश कोण
+Kalınlık	मोटाई
+Kanal	चैनल
+Kanal biti	प्रति चैनल बिट
+Karo boyu	टाइल आकार
+Katman	लेयर
+Kaydırma	खिसकाना
+Kaydırma X	ऑफ़सेट X
+Kaydırma Y	ऑफ़सेट Y
+Kaynak ton	स्रोत ह्यू
+Kenar eşiği	किनारा सीमा
+Kenar koyuluğu	किनारा गहरापन
+Kontur sayısı	कंटूर संख्या
+Kırmızı ← K	लाल ← R
+Kırmızı ← M	लाल ← B
+Kırmızı ← Y	लाल ← G
+Kırpma %	क्लिप %
+Lif	रेशे
+Matris	मैट्रिक्स
+Mavi ← K	नीला ← R
+Mavi ← M	नीला ← B
+Mavi ← Y	नीला ← G
+Merkez X	केंद्र X
+Merkez Y	केंद्र Y
+Miktar	मात्रा
+Nokta aralığı	बिंदु अंतराल
+Nokta boyu	बिंदु आकार
+Opaklık	अपारदर्शिता
+Orta tonlar	मध्य टोन
+Palet	पैलेट
+Parlaklık	चमक
+Parça boyu	पैच आकार
+Piksel boyu	पिक्सेल आकार
+Renk aralığı	रंग श्रेणी
+Renk düzeyi	रंग स्तर
+Renk farkı	रंग अंतर
+Renk sayısı	रंगों की संख्या
+Renk tonu	ह्यू
+Renkli	रंगीन
+Sapma	विचलन
+Sarı–Mavi	पीला–नीला
+Tane boyu	ग्रेन आकार
+Tarama aralığı	हैच अंतराल
+Tek renk	एकरंगी
+Ters	उलटा
+Titreşim	डिथर
+Tolerans	सहनशीलता
+Ton	ह्यू
+Ton aralığı	टोन श्रेणी
+Tram boyu	स्क्रीन आकार
+Tür	प्रकार
+Uzaklık	दूरी
+Uzunluk	लंबाई
+Vurgular	हाइलाइट्स
+Yakınlık	ज़ूम
+Yarıçap	त्रिज्या
+Yatay	क्षैतिज
+Yatay %	क्षैतिज %
+Yatay eğim	क्षैतिज झुकाव
+Yeşil ← K	हरा ← R
+Yeşil ← M	हरा ← B
+Yeşil ← Y	हरा ← G
+Yoğunluk	तीव्रता
+Yoğunluk %	घनत्व %
+Yumuşaklık	कोमलता
+Yumuşatma	चिकनाई
+Yön	दिशा
+Çizgi aralığı	रेखा अंतराल
+Çıkış beyazı	आउटपुट सफ़ेद
+Çıkış siyahı	आउटपुट काला
+Ölçek	पैमाना
+Örtüşme	अतिव्यापन
+Üst eşik	ऊपरी सीमा
+{0} renk palete eklendi	पैलेट में {0} रंग जोड़े गए

@@ -32,6 +32,32 @@ final class ImageController: ObservableObject {
         }
     }
 
+    /// v64 K5–K7 seçili resme efekt penceresindeki efekt (`V64Effects`).
+    func fxSelected(_ id: String, _ values: [String: Float]) {
+        processSelected(Self.MSG_EFFECT_FAIL) { px, w, h in (V64Effects.apply(id, FxImage(w, h, px), values).px, 0) }
+    }
+
+    /// v64 K5–K7 elemanların önizleme pikselleri (kayıt yok; en çok [maxSide] kenar).
+    func preview(_ ids: Set<String>, _ maxSide: Int) async -> Texture? {
+        guard let c = store.canvas else { return nil }
+        let sel = c.strokes.filter { ids.contains($0.id) && !$0.hidden }
+        if sel.isEmpty { return nil }
+        guard let bounds = sel.compactMap({ StrokeRenderer.paintBounds($0) }).reduce(nil as CGRect?, { acc, r in acc.map { $0.union(r) } ?? r }) else { return nil }
+        let r = bounds.intersection(CGRect(x: 0, y: 0, width: CGFloat(c.width), height: CGFloat(c.height)))
+        if r.isNull || r.width < 1 || r.height < 1 { return nil }
+        let scale = min(1, CGFloat(maxSide) / max(r.width, r.height))
+        let w = max(1, Int((r.width * scale).rounded(.up))), h = max(1, Int((r.height * scale).rounded(.up)))
+        let layers = c.layers
+        return await Task.detached(priority: .userInitiated) {
+            let image = Bitmaps.draw(w, h) { g in
+                g.scaleBy(x: scale, y: scale)
+                g.translateBy(x: -r.minX, y: -r.minY)
+                StrokeRenderer.drawStrokeList(g, sel, layers: layers)
+            }
+            return PixelCodec.texture(image, maxSide: maxSide)
+        }.value
+    }
+
     func removeBackgroundSelected(_ options: BackgroundOptions) {
         processSelected(Self.MSG_BG_FAIL, onDone: { [weak self] ratio in self?.host.emit(.backgroundRemoved(Int(ratio * 100))) }) { px, w, h in
             let mask = BackgroundRemover.mask(px, w, h, options)

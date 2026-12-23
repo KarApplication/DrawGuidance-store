@@ -50,7 +50,43 @@ final class TableController: ObservableObject {
 
     /// Değerleri değiştirip tabloyu yeniden kurar; satır/sütun eklenince kutu büyür (hücreler aynı boyda kalır).
     func update(coalesce: String? = nil, _ block: ([String: String]) -> [String: String]) {
-        guard let current = store.canvas, let s = table, let spec = s.shape else { return }
+        guard let s = table else { return }
+        update(s, coalesce, block)
+    }
+
+    // MARK: v64 K8 Seç panelinden (tek seçili tablo)
+
+    var selectedTable: Stroke? {
+        let ids = store.selection
+        guard ids.count == 1 else { return nil }
+        return store.canvas?.strokes.first { ids.contains($0.id) && TableShape.isTable($0.shape?.kind) }
+    }
+
+    func updateSelected(_ block: ([String: String]) -> [String: String]) {
+        guard let s = selectedTable else { return }
+        update(s, nil, block)
+    }
+
+    func addRow() { updateSelected { TableShape.insertRow($0, TableShape.rows($0)) } }
+    func removeRow() { updateSelected { TableShape.deleteRow($0, TableShape.rows($0) - 1) } }
+    func addCol() { updateSelected { TableShape.insertCol($0, TableShape.cols($0)) } }
+    func removeCol() { updateSelected { TableShape.deleteCol($0, TableShape.cols($0) - 1) } }
+    func toggleHeaderRow() { updateSelected { $0.merging(["hr": TableShape.flag($0, "hr", true) ? "0" : "1"]) { $1 } } }
+    func toggleHeaderCol() { updateSelected { $0.merging(["hc": TableShape.flag($0, "hc", false) ? "0" : "1"]) { $1 } } }
+    func toggleZebra() { updateSelected { $0.merging(["zebra": TableShape.flag($0, "zebra", true) ? "0" : "1"]) { $1 } } }
+
+    /// Kenarlık biçimini sıradakine geçirir.
+    func nextBorder() {
+        updateSelected { p in
+            let all = TableShape.borderStyles, i = all.firstIndex(of: p["border"] ?? "all") ?? 0
+            return p.merging(["border": all[(i + 1) % all.count]]) { $1 }
+        }
+    }
+
+    func editSelected() { if let s = selectedTable { edit(s.id) } }
+
+    private func update(_ s: Stroke, _ coalesce: String?, _ block: ([String: String]) -> [String: String]) {
+        guard let current = store.canvas, let spec = s.shape else { return }
         let old = spec.params ?? [:]
         let next = block(old)
         if next == old { return }

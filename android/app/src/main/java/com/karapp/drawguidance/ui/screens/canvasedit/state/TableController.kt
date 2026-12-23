@@ -60,8 +60,43 @@ class TableController(private val store: EditorStore, private val host: EditorHo
      * (hücreler aynı boyda kalır). [coalesce] aynı alana yazarken geri alma adımlarını birleştirir.
      */
     fun update(coalesce: String? = null, block: (Map<String, String>) -> Map<String, String>) {
-        val current = store.canvas.value ?: return
         val s = table() ?: return
+        update(s, coalesce, block)
+    }
+
+    // ------------------------------------------------------------------ v64 K8 Seç panelinden (seçili tablo)
+
+    /** Tek seçili tablo (Seç panelindeki tablo araçları için). */
+    fun selectedTable(): Stroke? {
+        val ids = store.selectedIds.value
+        if (ids.size != 1) return null
+        return store.canvas.value?.strokes?.firstOrNull { it.id in ids && TableShape.isTable(it.shape?.kind) }
+    }
+
+    fun updateSelected(block: (Map<String, String>) -> Map<String, String>) {
+        val s = selectedTable() ?: return
+        update(s, null, block)
+    }
+
+    fun addRow() = updateSelected { TableShape.insertRow(it, TableShape.rows(it)) }
+    fun removeRow() = updateSelected { TableShape.deleteRow(it, TableShape.rows(it) - 1) }
+    fun addCol() = updateSelected { TableShape.insertCol(it, TableShape.cols(it)) }
+    fun removeCol() = updateSelected { TableShape.deleteCol(it, TableShape.cols(it) - 1) }
+    fun toggleHeaderRow() = updateSelected { it + ("hr" to if (TableShape.flag(it, "hr", true)) "0" else "1") }
+    fun toggleHeaderCol() = updateSelected { it + ("hc" to if (TableShape.flag(it, "hc", false)) "0" else "1") }
+    fun toggleZebra() = updateSelected { it + ("zebra" to if (TableShape.flag(it, "zebra", true)) "0" else "1") }
+
+    /** Kenarlık biçimini sıradakine geçirir (hepsi, dış, satırlar, başlık, yok). */
+    fun nextBorder() = updateSelected {
+        val all = TableShape.borderStyles
+        it + ("border" to all[(all.indexOf(it["border"] ?: "all") + 1).mod(all.size)])
+    }
+
+    /** Seçili tablonun ayar penceresini açar. */
+    fun editSelected() { selectedTable()?.let { edit(it.id) } }
+
+    private fun update(s: Stroke, coalesce: String?, block: (Map<String, String>) -> Map<String, String>) {
+        val current = store.canvas.value ?: return
         val spec = s.shape ?: return
         val old = spec.params.orEmpty()
         val next = block(old)

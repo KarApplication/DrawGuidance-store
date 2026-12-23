@@ -3547,3 +3547,322 @@ Referans	Референс
 Vektör {0}	Вектор {0}
 Uzunluk {0} px · Açı {1}°	Длина {0} px · Угол {1}°
 Bir resim ekleyin; referans katmanına konur.	Добавьте изображение — оно попадёт на слой референса.
+Parlaklık	Яркость
+Kontrast	Контраст
+Otomatik kontrast	Автоконтраст
+Pozlama	Экспозиция
+Gama düzeltme	Гамма-коррекция
+Düzeyler	Уровни
+Eğriler	Кривые
+Renk dengesi	Цветовой баланс
+Ton	Оттенок
+Doygunluk	Насыщенность
+Canlılık	Сочность
+Sıcaklık	Температура
+Renk tonu	Оттенок (тинт)
+Renkleri ters çevir	Инверсия
+Gri tonlama	Оттенки серого
+Rengi sök	Обесцветить
+Eşik	Порог
+Posterleştir	Постеризация
+Renklendir	Тонирование
+Gradyan haritası	Карта градиента
+Renk arama tablosu (LUT)	Таблица цветов (LUT)
+Seçici renk	Выборочная коррекция цвета
+Kanal karıştırıcı	Микширование каналов
+Renk aktarımı	Перенос цвета
+Rengi saydamlığa çevir	Цвет в прозрачность
+Kutu bulanıklığı	Размытие по рамке
+Gauss bulanıklığı	Размытие по Гауссу
+Hareket bulanıklığı	Размытие в движении
+Dairesel bulanıklık	Радиальное размытие
+Yakınlaştırma bulanıklığı	Размытие наездом
+Mercek bulanıklığı	Размытие объектива
+Bokeh bulanıklığı	Боке
+Yüzey bulanıklığı	Размытие по поверхности
+İki taraflı bulanıklık	Билатеральное размытие
+Medyan bulanıklığı	Медианное размытие
+Yönlü bulanıklık	Направленное размытие
+Açısal (dönme) bulanıklık	Угловое размытие
+Tilt-shift bulanıklığı	Тилт-шифт
+Alan derinliği bulanıklığı	Глубина резкости
+Akıllı bulanıklık	Умное размытие
+Keskinleştir	Резкость
+Keskinlik maskesi	Нерезкая маска
+Yüksek geçiren	Цветовой контраст
+Netlik	Четкость
+Doku güçlendirme	Усиление текстуры
+Detay güçlendirme	Усиление деталей
+Kenar güçlendirme	Усиление краев
+Yerel kontrast	Локальный контраст
+Yüksek frekans güçlendirme	Усиление высоких частот
+Ortalama çıkarma	Удаление среднего
+Gürültü ekle	Добавить шум
+Gauss gürültüsü	Гауссов шум
+Düzgün gürültü	Равномерный шум
+Tuz-biber gürültüsü	Шум «соль и перец»
+Film greni	Зерно пленки
+Kâğıt dokusu	Текстура бумаги
+Tuval dokusu	Текстура холста
+Suluboya kâğıdı dokusu	Акварельная бумага
+Gürültü azaltma	Шумоподавление
+Gauss gürültü azaltma	Гауссово шумоподавление
+Medyan gürültü giderme	Медианное шумоподавление
+Dalgacık gürültü giderme	Вейвлет-шумоподавление
+Toz ve çizikler	Пыль и царапины
+Yağlı boya	Масляная живопись
+Suluboya	Акварель
+Guaj	Гуашь
+Akrilik boya	Акрил
+Pastel	Пастель
+Kuru boya	Цветные карандаши
+Karakalem eskiz	Карандашный набросок
+Kömür kalem	Уголь
+Mürekkep çizim	Рисунок тушью
+Kalem ve mürekkep	Перо и тушь
+Yarım ton (raster nokta)	Растр
+Çapraz tarama	Перекрестная штриховка
+Noktalama	Пунктир
+Noktacılık	Пуантилизм
+Çizgi sanatı	Линейный рисунок
+Karikatür	Мультяшный
+Cel gölgelendirme	Цел-шейдинг
+Pop art	Поп-арт
+Eski afiş	Винтажный плакат
+Ahşap baskı	Гравюра на дереве
+Linol baskı	Линогравюра
+Gravür	Гравировка
+Asitle oyma (etching)	Офорт
+Taş baskı	Литография
+Piksel sanatı	Пиксель-арт
+Kenar bulma	Обнаружение краев
+Sobel kenarı	Оператор Собеля
+Canny kenarı	Детектор Кэнни
+Laplace kenarı	Лапласиан
+Prewitt kenarı	Оператор Превитта
+Kontur bulma	Обнаружение контуров
+Dış çizgi	Обводка
+Kenarları bul	Выделение краев
+Kenar parıltısı	Свечение краев
+Çizgi çıkarma	Извлечение линий
+Eskiz kenarları	Контуры наброска
+Kabartma	Тиснение
+Rölyef	Рельеф
+Gölge	Тень
+İç gölge	Внутренняя тень
+Dış parıltı	Внешнее свечение
+İç parıltı	Внутреннее свечение
+Işıma (bloom)	Свечение (блум)
+Gauss parıltısı	Гауссово свечение
+Işık hüzmeleri	Лучи света
+Tanrı ışınları	Божественные лучи
+Mercek parlaması	Блик объектива
+Vinyet	Виньетка
+Ortam ışığı	Окружающий свет
+Kenar ışığı	Контровой свет
+Vurgular	Света
+Gölge güçlendirme	Усиление теней
+Açma (dodge)	Осветление
+Yakma (burn)	Затемнение
+Yumuşak ışık	Мягкий свет
+Sert ışık	Жесткий свет
+Dalgacık	Рябь
+Burgu	Скручивание
+Girdap	Водоворот
+Sıkıştır	Сжатие
+Küreselleştir	Сферизация
+Bozma	Искажение
+Yer değiştirme haritası	Карта смещения
+Perspektif dönüşüm	Перспектива
+Mercek bozulması	Дисторсия
+Balık gözü	Рыбий глаз
+Kutupsal koordinatlar	Полярные координаты
+Kaleydoskop	Калейдоскоп
+Döşe	Плитка
+Dikişsiz döşeme	Бесшовная плитка
+Kaydır (sarmalı)	Сдвиг
+Eğ	Сдвиг (скос)
+Tümsek haritası	Карта рельефа
+Normal haritası	Карта нормалей
+Yükseklik haritası	Карта высот
+Phong tümsek haritası	Рельеф по Фонгу
+Metal efekti	Металл
+Krom efekti	Хром
+Cam efekti	Стекло
+Plastik efekti	Пластик
+Eğim ve kabartma	Фаска и тиснение
+Yüzey rölyefi	Рельеф поверхности
+Pikselleştir	Пикселизация
+Mozaik	Мозаика
+Kristalleştir	Кристаллизация
+Noktala	Пуантель
+Renk nicemleme	Квантование цвета
+Paletle	Палитра
+Dizinli renk	Индексированные цвета
+Titreşim (dithering)	Дизеринг
+Sıralı titreşim	Упорядоченный дизеринг
+Floyd-Steinberg titreşimi	Флойд–Стейнберг
+Bayer titreşimi	Дизеринг Байера
+Renk azaltma	Уменьшение цветов
+Palet çıkarma	Извлечение палитры
+Aşındırma	Эрозия
+Genişletme	Дилатация
+Açma	Размыкание
+Kapama	Замыкание
+İskeletleştirme	Скелетизация
+Morfolojik gradyan	Морфологический градиент
+Uzaklık dönüşümü	Преобразование расстояний
+Kontur çıkarma	Извлечение контура
+Şekil yumuşatma	Сглаживание формы
+Köşe yuvarlatma	Скругление углов
+Otomatik renk	Автоцвет
+Otomatik beyaz dengesi	Автобаланс белого
+Renk değiştirme	Замена цвета
+Seçici bulanıklık	Выборочное размытие
+Arka plan bulanıklığı	Размытие фона
+Arka plan kaldırma	Удаление фона
+Ön plan çıkarma	Выделение переднего плана
+Saydamlık maskesi	Альфа-маска
+Saydamlık ayarı	Прозрачность
+Kanal ayırma	Изоляция канала
+Kanal en büyük	Максимум канала
+Kanal en küçük	Минимум канала
+Normalleştir	Нормализация
+Dalgacık ayrıştırma	Вейвлет-разложение
+Frekans ayırma	Частотное разложение
+Doku sentezi	Синтез текстуры
+Desen üretme	Генерация узора
+Fraktal üretme	Генерация фракталов
+Küçük karolar	Мелкая плитка
+Renk ve ton	Цвет и тон
+Bulanıklaştırma	Размытие
+Keskinleştirme ve detay	Резкость и детали
+Gürültü ve doku	Шум и текстура
+Sanatsal efektler	Художественные
+Kenar ve kontur	Края и контуры
+Deformasyon ve geometrik	Искажение и геометрия
+Işık ve gölge	Свет и тень
+Kabartma ve yüzey	Тиснение и поверхность
+Piksel ve renk paleti	Пиксели и палитра
+Morfolojik ve şekil işleme	Морфология
+Özel görüntü işleme	Особая обработка
+Adet	Количество
+Alt eşik	Нижний порог
+Aralık	Интервал
+Açıklık	Светлота
+Bant	Полосы
+Bant genişliği	Ширина полосы
+Bant konumu	Положение полосы
+Boyut	Размер
+Camgöbeği	Голубой
+Camgöbeği–Kırmızı	Голубой–Красный
+Dalga boyu	Длина волны
+Damla sayısı	Число капель
+Derinlik	Глубина
+Derz	Шов
+Detay	Детализация
+Dikey	По вертикали
+Dikey %	По вертикали %
+Dikey eğim	Наклон по вертикали
+Dilim	Сегменты
+Diyafram	Диафрагма
+Doygunluk	Насыщенность
+Durak	Ступени
+Düzey	Уровень
+Düzey sayısı	Число уровней
+Eflatun	Пурпурный
+Eflatun–Yeşil	Пурпурный–Зеленый
+Eşik	Порог
+Fırça boyu	Размер кисти
+Fıçı / yastık	Бочка / подушка
+Gama	Гамма
+Genişlik	Ширина
+Genlik	Амплитуда
+Giriş beyazı	Белая точка входа
+Giriş siyahı	Черная точка входа
+Gradyan	Градиент
+Gren	Зерно
+Gri	Серый
+Gölge düzeyi	Уровни тени
+Gölgeler	Тени
+Görünüm	Стиль
+Hedef	Цель
+Hedef ton	Целевой оттенок
+Hücre boyu	Размер ячейки
+Işık	Свет
+Işık X	Свет X
+Işık Y	Свет Y
+Işık açısı	Угол света
+Kalınlık	Толщина
+Kanal	Канал
+Kanal biti	Бит на канал
+Karo boyu	Размер плитки
+Katman	Слой
+Kaydırma	Сдвиг
+Kaydırma X	Смещение X
+Kaydırma Y	Смещение Y
+Kaynak ton	Исходный оттенок
+Kenar eşiği	Порог краев
+Kenar koyuluğu	Темнота краев
+Kontur sayısı	Число контуров
+Kırmızı ← K	Красный ← R
+Kırmızı ← M	Красный ← B
+Kırmızı ← Y	Красный ← G
+Kırpma %	Отсечение %
+Lif	Волокна
+Matris	Матрица
+Mavi ← K	Синий ← R
+Mavi ← M	Синий ← B
+Mavi ← Y	Синий ← G
+Merkez X	Центр X
+Merkez Y	Центр Y
+Miktar	Величина
+Nokta aralığı	Шаг точек
+Nokta boyu	Размер точки
+Opaklık	Непрозрачность
+Orta tonlar	Средние тона
+Palet	Палитра
+Parlaklık	Блеск
+Parça boyu	Размер фрагмента
+Piksel boyu	Размер пикселя
+Renk aralığı	Диапазон цвета
+Renk düzeyi	Уровни цвета
+Renk farkı	Разница цвета
+Renk sayısı	Число цветов
+Renk tonu	Оттенок
+Renkli	Цветной
+Sapma	Отклонение
+Sarı–Mavi	Желтый–Синий
+Tane boyu	Размер зерна
+Tarama aralığı	Шаг штриховки
+Tek renk	Монохромный
+Ters	Инвертировать
+Titreşim	Дизеринг
+Tolerans	Допуск
+Ton	Тон
+Ton aralığı	Тональный диапазон
+Tram boyu	Размер растра
+Tür	Тип
+Uzaklık	Расстояние
+Uzunluk	Длина
+Vurgular	Света
+Yakınlık	Масштаб
+Yarıçap	Радиус
+Yatay	По горизонтали
+Yatay %	По горизонтали %
+Yatay eğim	Наклон по горизонтали
+Yeşil ← K	Зеленый ← R
+Yeşil ← M	Зеленый ← B
+Yeşil ← Y	Зеленый ← G
+Yoğunluk	Интенсивность
+Yoğunluk %	Плотность %
+Yumuşaklık	Мягкость
+Yumuşatma	Сглаживание
+Yön	Направление
+Çizgi aralığı	Шаг линий
+Çıkış beyazı	Белая точка выхода
+Çıkış siyahı	Черная точка выхода
+Ölçek	Масштаб
+Örtüşme	Перекрытие
+Üst eşik	Верхний порог
+{0} renk palete eklendi	В палитру добавлено цветов: {0}

@@ -170,4 +170,13 @@
     <string name="v64_kr_smart_patch">스마트 패치</string>
     <string name="v64_kr_measure">측정</string>
     <string name="v64_kr_reference">참조 이미지</string>
+    <!-- v64 K5–K7 efekt penceresi -->
+    <string name="v64_fx_settings">설정</string>
+    <string name="v64_fx_reset">재설정</string>
+    <string name="v64_fx_no_target">효과를 적용할 대상이 없습니다</string>
+    <string name="v64_fx_open">효과 선택</string>
+    <string name="v64_table_grid_label">%1$d × %2$d</string>
+    <string name="v64_table_grid_hint">격자를 드래그하거나 탭해 행과 열 수를 고르세요. 더 큰 표는 아래 카운터를 사용하세요.</string>
+    <string name="v64_table_row_remove">마지막 행 삭제</string>
+    <string name="v64_table_col_remove">마지막 열 삭제</string>
 </resources>

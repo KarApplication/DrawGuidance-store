@@ -46,6 +46,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import androidx.compose.ui.test.hasText
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.koin.core.context.GlobalContext
@@ -321,22 +322,17 @@ class V44EditorTest : V38ChallengeBase() {
     // v45 kaydırılıp görünmeyen düğmenin kırpılmış sınırı boş olur; sıra için kırpılmamış konum kullanılır
     private fun left(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().positionInRoot.x
 
-    @org.junit.Ignore("v64 K4: sanatsal çizim gelişmiş menü düzeninde (basit üst menü yok); K14'te ele alınacak")
+    // v64 K14: sanatsal çizim (SIMPLE_ART) K4'ten beri gelişmiş menü düzeninde; dikdörtgen seçim ve damlalık Seç satırında
     @Test
     fun simpleTopMenuHasSelectToolsAndEyedropper() {
         open("Basit", CanvasKind.SIMPLE_ART)
-        waitFor { exists("simple_tool_rect_select") && exists("simple_tool_eyedropper") }
-        assertTrue(compose.onAllNodes(hasContentDescription("Dikdörtgenle seçim yap")).fetchSemanticsNodes().isNotEmpty())
-        // v48 basit modlarda serbest seçim (kement) yok
-        assertFalse(exists("simple_tool_free_select"))
-        // Seç penceresinde artık yoklar
-        compose.onNodeWithTag("simple_tool_select").performScrollTo().performClick()
-        waitFor { vm().mode.value == EditMode.SELECT }
-        assertTrue(compose.onAllNodes(hasContentDescription("Dikdörtgen seçim")).fetchSemanticsNodes().isEmpty())
-        assertTrue(compose.onAllNodes(hasContentDescription("Kalemle alan")).fetchSemanticsNodes().isEmpty())
-        compose.onNodeWithTag("simple_tool_rect_select").performScrollTo().performClick()
+        compose.runOnIdle { vm().chooseMode(EditMode.SELECT) }
+        val ctx = compose.activity
+        fun item(res: Int) = compose.onAllNodes(hasText(ctx.getString(res)) or hasContentDescription(ctx.getString(res)), useUnmergedTree = true)
+        waitFor { item(R.string.v43_select_rect).fetchSemanticsNodes().isNotEmpty() && item(R.string.v43_eyedropper).fetchSemanticsNodes().isNotEmpty() }
+        item(R.string.v43_select_rect)[0].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         waitFor { vm().canvasPick.value == CanvasPick.RECT_SELECT }
-        compose.onNodeWithTag("simple_tool_eyedropper").performScrollTo().performClick()
+        item(R.string.v43_eyedropper)[0].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         waitFor { vm().canvasPick.value == CanvasPick.EYEDROPPER }
     }
 

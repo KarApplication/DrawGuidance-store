@@ -3615,6 +3615,56 @@ class CanvasEditViewModel(
         gradient: com.karapp.drawguidance.content.image.GradientMap? = null,
     ) = images.effectsSelected(look, adjust, filter, gradient)
     fun removeImageBackground(options: com.karapp.drawguidance.content.image.BackgroundOptions) = images.removeBackgroundSelected(options)
+
+    // --- v64 K5–K7 efekt penceresi (195 efekt, 12 kategori) ---
+
+    private val fxPaletteStore: com.karapp.drawguidance.data.settings.ColorPaletteStore = paletteStore
+
+    private fun fxSingleImage(): Boolean = store.selection.size == 1 && store.selectedStroke { it.brushType == BrushType.IMAGE } != null
+
+    /**
+     * Efektin hedefi: seçili elemanlar; seçim yoksa sanatsal çizimde etkin katmanın, öteki modlarda sayfanın görünür
+     * elemanları. Boşsa null.
+     */
+    fun fxTargetIds(): Set<String>? {
+        val c = store.canvas.value ?: return null
+        if (store.selection.isNotEmpty()) return store.selection
+        val active = store.activeLayer.value
+        val artistic = c.kind == com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_ART
+        return c.strokes.filter { !it.hidden && it.brushType != BrushType.ERASER && (!artistic || com.karapp.drawguidance.data.model.Layers.of(it, c.layers) == active) }
+            .mapTo(HashSet()) { it.id }.takeIf { it.isNotEmpty() }
+    }
+
+    /** Önizleme kaynağı (küçültülmüş): seçili resim ya da hedef elemanların görüntüsü. */
+    suspend fun fxPreviewSource(maxSide: Int): android.graphics.Bitmap? =
+        if (fxSingleImage()) images.selectedPreviewSource(maxSide) else fxTargetIds()?.let { images.preview(it, maxSide) }
+
+    /**
+     * Efekti uygular: seçili resme doğrudan; öteki elemanlar (fırça izleri, şekiller) önce tek resme çevrilir
+     * (Krita'daki gibi efekt piksellere uygulanır), sonra efekt. Hedef yoksa false.
+     */
+    fun applyFx(id: String, values: Map<String, Float>): Boolean {
+        if (fxSingleImage()) { images.fxSelected(id, values); return true }
+        val ids = fxTargetIds() ?: return false
+        viewModelScope.launch {
+            images.rasterize(ids) ?: return@launch
+            images.fxSelected(id, values)
+        }
+        return true
+    }
+
+    /** Palet çıkarma: hedefin baskın renkleri renk paletine eklenir. */
+    fun extractPalette(colors: Int) {
+        viewModelScope.launch {
+            val bmp = fxPreviewSource(256) ?: return@launch
+            val w = bmp.width; val h = bmp.height; val px = IntArray(w * h)
+            val readable = com.karapp.drawguidance.platform.Compat.readable(bmp)
+            readable.getPixels(px, 0, w, 0, 0, w, h)
+            val pal = com.karapp.drawguidance.data.fx.Fx.palette(com.karapp.drawguidance.data.fx.FxImage(w, h, px), colors)
+            pal.forEach { c -> fxPaletteStore.add(String.format("#%06X", c and 0xFFFFFF)) }
+            emit(EditEvent.Message(com.karapp.drawguidance.i18n.I18n.trf("{0} renk palete eklendi", pal.size)))
+        }
+    }
     suspend fun selectedImagePreview(maxSide: Int): android.graphics.Bitmap? = images.selectedPreviewSource(maxSide)
     val vectorizeEmpty: StateFlow<Boolean> get() = imageEdit.empty
     fun vectorizeSelectedImage(options: com.karapp.drawguidance.content.trace.EdgeOptions, lineWidth: Float, keepImage: Boolean) =

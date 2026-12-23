@@ -170,4 +170,13 @@
     <string name="v64_kr_smart_patch">Умная заплатка</string>
     <string name="v64_kr_measure">Измерение</string>
     <string name="v64_kr_reference">Референс</string>
+    <!-- v64 K5–K7 efekt penceresi -->
+    <string name="v64_fx_settings">Настройки</string>
+    <string name="v64_fx_reset">Сбросить</string>
+    <string name="v64_fx_no_target">Не к чему применить эффект</string>
+    <string name="v64_fx_open">Выбрать эффект</string>
+    <string name="v64_table_grid_label">%1$d × %2$d</string>
+    <string name="v64_table_grid_hint">Проведите или нажмите по сетке, чтобы выбрать число строк и столбцов. Для большей таблицы используйте счётчики ниже.</string>
+    <string name="v64_table_row_remove">Удалить последнюю строку</string>
+    <string name="v64_table_col_remove">Удалить последний столбец</string>
 </resources>

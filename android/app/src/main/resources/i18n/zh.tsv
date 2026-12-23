@@ -3560,3 +3560,321 @@ Referans	参考
 Vektör {0}	矢量 {0}
 Uzunluk {0} px · Açı {1}°	长度 {0} px · 角度 {1}°
 Bir resim ekleyin; referans katmanına konur.	添加一张图像，它会放到参考图层上。
+Parlaklık	亮度
+Kontrast	对比度
+Otomatik kontrast	自动对比度
+Pozlama	曝光
+Gama düzeltme	伽马校正
+Düzeyler	色阶
+Eğriler	曲线
+Renk dengesi	色彩平衡
+Ton	色相
+Doygunluk	饱和度
+Canlılık	自然饱和度
+Sıcaklık	色温
+Renk tonu	色调
+Renkleri ters çevir	反相
+Gri tonlama	灰度
+Rengi sök	去色
+Eşik	阈值
+Posterleştir	色调分离
+Renklendir	着色
+Gradyan haritası	渐变映射
+Renk arama tablosu (LUT)	颜色查找 (LUT)
+Seçici renk	可选颜色
+Kanal karıştırıcı	通道混合器
+Renk aktarımı	颜色迁移
+Rengi saydamlığa çevir	颜色转透明
+Kutu bulanıklığı	方框模糊
+Gauss bulanıklığı	高斯模糊
+Hareket bulanıklığı	动感模糊
+Dairesel bulanıklık	径向模糊
+Yakınlaştırma bulanıklığı	缩放模糊
+Mercek bulanıklığı	镜头模糊
+Bokeh bulanıklığı	散景模糊
+Yüzey bulanıklığı	表面模糊
+İki taraflı bulanıklık	双边模糊
+Medyan bulanıklığı	中值模糊
+Yönlü bulanıklık	方向模糊
+Açısal (dönme) bulanıklık	旋转模糊
+Tilt-shift bulanıklığı	移轴模糊
+Alan derinliği bulanıklığı	景深模糊
+Akıllı bulanıklık	智能模糊
+Keskinleştir	锐化
+Keskinlik maskesi	USM锐化
+Yüksek geçiren	高反差保留
+Netlik	清晰度
+Doku güçlendirme	纹理增强
+Detay güçlendirme	细节增强
+Kenar güçlendirme	边缘增强
+Yerel kontrast	局部对比度
+Yüksek frekans güçlendirme	高频增强
+Ortalama çıkarma	均值去除
+Gürültü ekle	添加杂色
+Gauss gürültüsü	高斯噪声
+Düzgün gürültü	均匀噪声
+Tuz-biber gürültüsü	椒盐噪声
+Film greni	胶片颗粒
+Kâğıt dokusu	纸张纹理
+Tuval dokusu	画布纹理
+Suluboya kâğıdı dokusu	水彩纸纹理
+Gürültü azaltma	降噪
+Gauss gürültü azaltma	高斯降噪
+Medyan gürültü giderme	中值去噪
+Dalgacık gürültü giderme	小波去噪
+Toz ve çizikler	蒙尘与划痕
+Yağlı boya	油画
+Suluboya	水彩
+Guaj	水粉
+Akrilik boya	丙烯画
+Kuru boya	彩色铅笔
+Karakalem eskiz	铅笔素描
+Kömür kalem	炭笔
+Mürekkep çizim	墨水画
+Kalem ve mürekkep	钢笔墨水
+Yarım ton (raster nokta)	半调
+Çapraz tarama	交叉影线
+Noktalama	点画
+Noktacılık	点彩派
+Çizgi sanatı	线稿
+Karikatür	卡通
+Cel gölgelendirme	卡通渲染
+Pop art	波普艺术
+Eski afiş	复古海报
+Ahşap baskı	木刻
+Linol baskı	麻胶版画
+Gravür	雕刻
+Asitle oyma (etching)	蚀刻
+Taş baskı	石版画
+Piksel sanatı	像素画
+Kenar bulma	边缘检测
+Sobel kenarı	Sobel边缘
+Canny kenarı	Canny边缘
+Laplace kenarı	拉普拉斯边缘
+Prewitt kenarı	Prewitt边缘
+Kontur bulma	轮廓检测
+Dış çizgi	描边
+Kenarları bul	查找边缘
+Kenar parıltısı	边缘发光
+Çizgi çıkarma	线条提取
+Eskiz kenarları	素描边缘
+Kabartma	浮雕
+Rölyef	浮凸
+Gölge	投影
+İç gölge	内阴影
+Dış parıltı	外发光
+İç parıltı	内发光
+Işıma (bloom)	泛光
+Gauss parıltısı	高斯光晕
+Işık hüzmeleri	光线
+Tanrı ışınları	耶稣光
+Mercek parlaması	镜头光晕
+Vinyet	暗角
+Ortam ışığı	环境光
+Kenar ışığı	轮廓光
+Vurgular	高光
+Gölge güçlendirme	阴影增强
+Açma (dodge)	减淡
+Yakma (burn)	加深
+Yumuşak ışık	柔光
+Sert ışık	强光
+Dalgacık	波纹
+Burgu	扭曲
+Girdap	漩涡
+Sıkıştır	挤压
+Küreselleştir	球面化
+Bozma	扭曲变形
+Yer değiştirme haritası	置换贴图
+Perspektif dönüşüm	透视变换
+Mercek bozulması	镜头畸变
+Balık gözü	鱼眼
+Kutupsal koordinatlar	极坐标
+Kaleydoskop	万花筒
+Döşe	平铺
+Dikişsiz döşeme	无缝拼贴
+Kaydır (sarmalı)	位移
+Eğ	斜切
+Tümsek haritası	凹凸贴图
+Normal haritası	法线贴图
+Yükseklik haritası	高度图
+Phong tümsek haritası	Phong凹凸
+Metal efekti	金属效果
+Krom efekti	镀铬效果
+Cam efekti	玻璃效果
+Plastik efekti	塑料效果
+Eğim ve kabartma	斜面和浮雕
+Yüzey rölyefi	表面浮雕
+Pikselleştir	像素化
+Mozaik	马赛克
+Kristalleştir	晶格化
+Noktala	点状化
+Renk nicemleme	颜色量化
+Paletle	调色板化
+Dizinli renk	索引颜色
+Titreşim (dithering)	抖动
+Sıralı titreşim	有序抖动
+Floyd-Steinberg titreşimi	Floyd-Steinberg抖动
+Bayer titreşimi	拜耳抖动
+Renk azaltma	减少颜色
+Palet çıkarma	提取调色板
+Aşındırma	腐蚀
+Genişletme	膨胀
+Açma	开运算
+Kapama	闭运算
+İskeletleştirme	骨架化
+Morfolojik gradyan	形态学梯度
+Uzaklık dönüşümü	距离变换
+Kontur çıkarma	轮廓提取
+Şekil yumuşatma	形状平滑
+Köşe yuvarlatma	圆角化
+Otomatik renk	自动颜色
+Otomatik beyaz dengesi	自动白平衡
+Renk değiştirme	替换颜色
+Seçici bulanıklık	选择性模糊
+Arka plan bulanıklığı	背景模糊
+Arka plan kaldırma	移除背景
+Ön plan çıkarma	前景提取
+Saydamlık maskesi	Alpha蒙版
+Saydamlık ayarı	透明度调整
+Kanal ayırma	通道分离
+Kanal en büyük	通道最大化
+Kanal en küçük	通道最小化
+Normalleştir	标准化
+Dalgacık ayrıştırma	小波分解
+Frekans ayırma	频率分离
+Doku sentezi	纹理合成
+Desen üretme	图案生成
+Fraktal üretme	分形生成
+Küçük karolar	小瓷砖
+Renk ve ton	颜色与色调
+Bulanıklaştırma	模糊
+Keskinleştirme ve detay	锐化与细节
+Gürültü ve doku	杂色与纹理
+Sanatsal efektler	艺术效果
+Kenar ve kontur	边缘与轮廓
+Deformasyon ve geometrik	变形与几何
+Işık ve gölge	光影
+Kabartma ve yüzey	浮雕与表面
+Piksel ve renk paleti	像素与调色板
+Morfolojik ve şekil işleme	形态学处理
+Özel görüntü işleme	特殊图像处理
+Adet	数量
+Alt eşik	低阈值
+Aralık	间距
+Açıklık	明度
+Bant	条带
+Bant genişliği	条带宽度
+Bant konumu	条带位置
+Boyut	大小
+Camgöbeği	青色
+Camgöbeği–Kırmızı	青–红
+Dalga boyu	波长
+Damla sayısı	雨滴数量
+Derinlik	深度
+Derz	灰缝
+Detay	细节
+Dikey	垂直
+Dikey %	垂直 %
+Dikey eğim	垂直倾斜
+Dilim	分段
+Diyafram	光圈叶片
+Doygunluk	饱和度
+Durak	档
+Düzey	级别
+Düzey sayısı	级别数
+Eflatun	洋红
+Eflatun–Yeşil	洋红–绿
+Eşik	阈值
+Fırça boyu	画笔大小
+Fıçı / yastık	桶形 / 枕形
+Gama	伽马
+Genişlik	宽度
+Genlik	振幅
+Giriş beyazı	输入白场
+Giriş siyahı	输入黑场
+Gradyan	渐变
+Gren	颗粒
+Gri	灰色
+Gölge düzeyi	阴影级别
+Gölgeler	阴影
+Görünüm	风格
+Hedef	目标
+Hedef ton	目标色相
+Hücre boyu	单元格大小
+Işık	光
+Işık X	光源 X
+Işık Y	光源 Y
+Işık açısı	光照角度
+Kalınlık	粗细
+Kanal	通道
+Kanal biti	每通道位数
+Karo boyu	瓷砖大小
+Katman	图层
+Kaydırma	偏移
+Kaydırma X	偏移 X
+Kaydırma Y	偏移 Y
+Kaynak ton	源色相
+Kenar eşiği	边缘阈值
+Kenar koyuluğu	边缘深度
+Kontur sayısı	轮廓数量
+Kırmızı ← K	红 ← R
+Kırmızı ← M	红 ← B
+Kırmızı ← Y	红 ← G
+Kırpma %	裁剪 %
+Lif	纹理
+Matris	矩阵
+Mavi ← K	蓝 ← R
+Mavi ← M	蓝 ← B
+Mavi ← Y	蓝 ← G
+Merkez X	中心 X
+Merkez Y	中心 Y
+Miktar	数量
+Nokta aralığı	网点间距
+Nokta boyu	点大小
+Opaklık	不透明度
+Orta tonlar	中间调
+Palet	调色板
+Parlaklık	光泽度
+Parça boyu	块大小
+Piksel boyu	像素大小
+Renk aralığı	颜色范围
+Renk düzeyi	颜色级别
+Renk farkı	颜色差异
+Renk sayısı	颜色数
+Renk tonu	色相
+Renkli	彩色
+Sapma	偏差
+Sarı–Mavi	黄–蓝
+Tane boyu	颗粒大小
+Tarama aralığı	影线间距
+Tek renk	单色
+Ters	反转
+Titreşim	抖动
+Tolerans	容差
+Ton	色相
+Ton aralığı	色调范围
+Tram boyu	网屏大小
+Tür	类型
+Uzaklık	距离
+Uzunluk	长度
+Vurgular	高光
+Yakınlık	缩放
+Yarıçap	半径
+Yatay	水平
+Yatay %	水平 %
+Yatay eğim	水平倾斜
+Yeşil ← K	绿 ← R
+Yeşil ← M	绿 ← B
+Yeşil ← Y	绿 ← G
+Yoğunluk	强度
+Yoğunluk %	密度 %
+Yumuşaklık	柔和度
+Yumuşatma	平滑
+Yön	方向
+Çizgi aralığı	线间距
+Çıkış beyazı	输出白场
+Çıkış siyahı	输出黑场
+Ölçek	比例
+Örtüşme	重叠
+Üst eşik	高阈值
+{0} renk palete eklendi	已向调色板添加 {0} 种颜色

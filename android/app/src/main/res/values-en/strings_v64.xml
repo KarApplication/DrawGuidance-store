@@ -170,4 +170,13 @@
     <string name="v64_kr_smart_patch">Smart patch</string>
     <string name="v64_kr_measure">Measure</string>
     <string name="v64_kr_reference">Reference image</string>
+    <!-- v64 K5–K7 efekt penceresi -->
+    <string name="v64_fx_settings">Settings</string>
+    <string name="v64_fx_reset">Reset</string>
+    <string name="v64_fx_no_target">Nothing to apply the effect to</string>
+    <string name="v64_fx_open">Choose effect</string>
+    <string name="v64_table_grid_label">%1$d × %2$d</string>
+    <string name="v64_table_grid_hint">Drag or tap on the grid to choose rows and columns. Use the counters below for a larger table.</string>
+    <string name="v64_table_row_remove">Delete last row</string>
+    <string name="v64_table_col_remove">Delete last column</string>
 </resources>

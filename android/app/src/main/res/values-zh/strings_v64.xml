@@ -170,4 +170,13 @@
     <string name="v64_kr_smart_patch">智能修补</string>
     <string name="v64_kr_measure">测量</string>
     <string name="v64_kr_reference">参考图像</string>
+    <!-- v64 K5–K7 efekt penceresi -->
+    <string name="v64_fx_settings">设置</string>
+    <string name="v64_fx_reset">重置</string>
+    <string name="v64_fx_no_target">没有可应用效果的内容</string>
+    <string name="v64_fx_open">选择效果</string>
+    <string name="v64_table_grid_label">%1$d × %2$d</string>
+    <string name="v64_table_grid_hint">在网格上拖动或点按以选择行数和列数。更大的表格请使用下方计数器。</string>
+    <string name="v64_table_row_remove">删除最后一行</string>
+    <string name="v64_table_col_remove">删除最后一列</string>
 </resources>

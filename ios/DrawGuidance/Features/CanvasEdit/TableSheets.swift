@@ -125,6 +125,10 @@ struct TableCreateSheet: View {
                     TablePreview(p: params).frame(height: 140)
                 } footer: { Text(L("v52_table_create_hint")) }
                 Section {
+                    // v64 K8 9×9 ızgaradan satır/sütun (daha büyüğü için sayaçlar)
+                    V64TableGrid(rows: rows, cols: cols) { r, c in rows = r; cols = c }
+                }
+                Section {
                     Stepper(value: $rows, in: 1...TableShape.MAX_ROWS) { LabeledContent(L("v52_table_rows"), value: "\(rows)") }
                         .accessibilityIdentifier("table_rows")
                     Stepper(value: $cols, in: 1...TableShape.MAX_COLS) { LabeledContent(L("v52_table_cols"), value: "\(cols)") }

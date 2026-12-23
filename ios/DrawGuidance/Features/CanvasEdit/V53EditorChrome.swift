@@ -367,6 +367,8 @@ struct AdvancedMenus: View {
 
     // Seç: dikdörtgen ve serbest seçim, damlalık, kopyala, gizle, sil, grup ve sıra
     @ViewBuilder private var selectRow: some View {
+        // v64 K8 tek seçili tablonun araçları Seç satırının başında
+        V64TableSelectTools(vm: vm, store: store)
         ChromeButton(icon: "rectangle.dashed", label: L("v43_select_rect"), selected: vm.canvasPick == .RECT_SELECT, id: "rect_select",
                      anchor: TutorialAnchor.simple("rect_select")) { vm.toggleCanvasPick(.RECT_SELECT) }
         ChromeButton(icon: "lasso", label: L("v43_select_lasso"), selected: vm.canvasPick == .LASSO_SELECT, id: "lasso_select", anchor: TutorialV56.LASSO_SELECT) {
@@ -418,6 +420,9 @@ struct AdvancedMenus: View {
         case .IMAGE_EDIT:
             // v64 K1 foto düzenleme kalktı: resim araçları ya da (vektörel çizimde) sanatsal çizimde düzenle
             ChromeButton(icon: vm.v56(.RASTER_TOOLS) ? "camera.filters" : "paintbrush", label: L(vm.v56(.RASTER_TOOLS) ? "image_effects" : "v64_image_edit_artistic"), id: vm.v56(.RASTER_TOOLS) ? "image_tools" : "image_edit_artistic") { vm.openImageTools() }
+            if V64BucketRules.applies(kind) {
+                ChromeButton(icon: "sparkles", label: L("v64_fx_open"), selected: sheet == .effects, id: "v64_fx_open_image") { sheet = .effects }
+            }
             ChromeButton(icon: "crop", label: L("image_crop"), id: "image_crop") { vm.startAction(.CROP, target: store.selection) }
             ChromeButton(icon: "scribble.variable", label: L("vectorize_direct_auto"), selected: vm.imageEdit.tracing, id: "vectorize_auto", anchor: "vectorize_auto") {
                 vm.imageEdit.vectorize(EdgeOptions(mode: .AUTO), lineWidth: 2.5, keepImage: true)
@@ -458,6 +463,7 @@ struct AdvancedMenus: View {
                     ChromeButton(icon: "square.fill.on.square.fill", label: L("v64_gradient_tool"), selected: vm.bucket?.isGradient == true, id: "v64_edit_gradient") {
                         if vm.bucket?.isGradient == true { vm.stopBucket() } else { sheet = .gradient }
                     }
+                    ChromeButton(icon: "sparkles", label: L("v64_fx_open"), selected: sheet == .effects, id: "v64_fx_open") { sheet = .effects }
                 }
             }
             ChromeButton(icon: "rotate.right", label: L("mode_rotate"), selected: vm.mode == .ROTATE, enabled: hasSelection, id: "mode_ROTATE") {

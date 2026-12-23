@@ -3670,3 +3670,323 @@ Referans	Reference
 Vektör {0}	Vector {0}
 Uzunluk {0} px · Açı {1}°	Length {0} px · Angle {1}°
 Bir resim ekleyin; referans katmanına konur.	Add an image; it goes on the reference layer.
+Parlaklık	Brightness
+Kontrast	Contrast
+Otomatik kontrast	Auto Contrast
+Pozlama	Exposure
+Gama düzeltme	Gamma Correction
+Düzeyler	Levels
+Eğriler	Curves
+Renk dengesi	Color Balance
+Ton	Hue
+Doygunluk	Saturation
+Canlılık	Vibrance
+Sıcaklık	Temperature
+Renk tonu	Tint
+Renkleri ters çevir	Invert Colors
+Gri tonlama	Grayscale
+Rengi sök	Desaturate
+Eşik	Threshold
+Posterleştir	Posterize
+Renklendir	Colorize
+Gradyan haritası	Gradient Map
+Renk arama tablosu (LUT)	Color Lookup (LUT)
+Seçici renk	Selective Color
+Kanal karıştırıcı	Channel Mixer
+Renk aktarımı	Color Transfer
+Rengi saydamlığa çevir	Color to Alpha
+Kutu bulanıklığı	Box Blur
+Gauss bulanıklığı	Gaussian Blur
+Hareket bulanıklığı	Motion Blur
+Dairesel bulanıklık	Radial Blur
+Yakınlaştırma bulanıklığı	Zoom Blur
+Mercek bulanıklığı	Lens Blur
+Bokeh bulanıklığı	Bokeh Blur
+Yüzey bulanıklığı	Surface Blur
+İki taraflı bulanıklık	Bilateral Blur
+Medyan bulanıklığı	Median Blur
+Yönlü bulanıklık	Directional Blur
+Açısal (dönme) bulanıklık	Angular Blur
+Tilt-shift bulanıklığı	Tilt-Shift Blur
+Alan derinliği bulanıklığı	Depth of Field Blur
+Akıllı bulanıklık	Smart Blur
+Keskinleştir	Sharpen
+Keskinlik maskesi	Unsharp Mask
+Yüksek geçiren	High Pass
+Netlik	Clarity
+Doku güçlendirme	Texture Enhancement
+Detay güçlendirme	Detail Enhancement
+Kenar güçlendirme	Edge Enhancement
+Yerel kontrast	Local Contrast
+Yüksek frekans güçlendirme	High Frequency Enhancement
+Ortalama çıkarma	Mean Removal
+Gürültü ekle	Add Noise
+Gauss gürültüsü	Gaussian Noise
+Düzgün gürültü	Uniform Noise
+Tuz-biber gürültüsü	Salt and Pepper Noise
+Film greni	Film Grain
+Kâğıt dokusu	Paper Texture
+Tuval dokusu	Canvas Texture
+Suluboya kâğıdı dokusu	Watercolor Paper Texture
+Gürültü azaltma	Noise Reduction
+Gauss gürültü azaltma	Gaussian Noise Reduction
+Medyan gürültü giderme	Median Denoise
+Dalgacık gürültü giderme	Wavelet Denoise
+Toz ve çizikler	Dust and Scratches
+Yağlı boya	Oil Painting
+Suluboya	Watercolor
+Guaj	Gouache
+Akrilik boya	Acrylic Painting
+Pastel	Pastel
+Kuru boya	Colored Pencil
+Karakalem eskiz	Pencil Sketch
+Kömür kalem	Charcoal
+Mürekkep çizim	Ink Drawing
+Kalem ve mürekkep	Pen and Ink
+Manga	Manga
+Yarım ton (raster nokta)	Halftone
+Çapraz tarama	Crosshatching
+Noktalama	Stippling
+Noktacılık	Pointillism
+Çizgi sanatı	Line Art
+Karikatür	Cartoon
+Cel gölgelendirme	Cel Shading
+Pop art	Pop Art
+Eski afiş	Vintage Poster
+Ahşap baskı	Woodcut
+Linol baskı	Linocut
+Gravür	Engraving
+Asitle oyma (etching)	Etching
+Taş baskı	Lithography
+Piksel sanatı	Pixel Art
+Kenar bulma	Edge Detection
+Sobel kenarı	Sobel Edge
+Canny kenarı	Canny Edge
+Laplace kenarı	Laplacian Edge
+Prewitt kenarı	Prewitt Edge
+Kontur bulma	Contour Detection
+Dış çizgi	Outline
+Kenarları bul	Find Edges
+Kenar parıltısı	Edge Glow
+Çizgi çıkarma	Line Extraction
+Eskiz kenarları	Sketch Edges
+Kabartma	Emboss
+Rölyef	Relief
+Gölge	Drop Shadow
+İç gölge	Inner Shadow
+Dış parıltı	Outer Glow
+İç parıltı	Inner Glow
+Işıma (bloom)	Bloom
+Gauss parıltısı	Gaussian Glow
+Işık hüzmeleri	Light Rays
+Tanrı ışınları	God Rays
+Mercek parlaması	Lens Flare
+Vinyet	Vignette
+Ortam ışığı	Ambient Light
+Kenar ışığı	Rim Light
+Vurgular	Highlight
+Gölge güçlendirme	Shadow Enhancement
+Açma (dodge)	Dodge
+Yakma (burn)	Burn
+Yumuşak ışık	Soft Light
+Sert ışık	Hard Light
+Dalgacık	Ripple
+Burgu	Twirl
+Girdap	Swirl
+Sıkıştır	Pinch
+Küreselleştir	Spherize
+Bozma	Distort
+Yer değiştirme haritası	Displacement Map
+Perspektif dönüşüm	Perspective Transform
+Mercek bozulması	Lens Distortion
+Balık gözü	Fisheye
+Kutupsal koordinatlar	Polar Coordinates
+Kaleydoskop	Kaleidoscope
+Döşe	Tile
+Dikişsiz döşeme	Seamless Tile
+Kaydır (sarmalı)	Offset
+Eğ	Shear
+Tümsek haritası	Bump Map
+Normal haritası	Normal Map
+Yükseklik haritası	Height Map
+Phong tümsek haritası	Phong Bumpmap
+Metal efekti	Metallic Effect
+Krom efekti	Chrome Effect
+Cam efekti	Glass Effect
+Plastik efekti	Plastic Effect
+Eğim ve kabartma	Bevel and Emboss
+Yüzey rölyefi	Surface Relief
+Pikselleştir	Pixelize
+Mozaik	Mosaic
+Kristalleştir	Crystallize
+Noktala	Pointillize
+Renk nicemleme	Color Quantization
+Paletle	Palettize
+Dizinli renk	Index Color
+Titreşim (dithering)	Dithering
+Sıralı titreşim	Ordered Dithering
+Floyd-Steinberg titreşimi	Floyd-Steinberg Dithering
+Bayer titreşimi	Bayer Dithering
+Renk azaltma	Color Reduction
+Palet çıkarma	Palette Extraction
+Aşındırma	Erosion
+Genişletme	Dilation
+Açma	Opening
+Kapama	Closing
+İskeletleştirme	Skeletonization
+Morfolojik gradyan	Morphological Gradient
+Uzaklık dönüşümü	Distance Transform
+Kontur çıkarma	Contour Extraction
+Şekil yumuşatma	Shape Smoothing
+Köşe yuvarlatma	Corner Rounding
+Otomatik renk	Auto Color
+Otomatik beyaz dengesi	Auto White Balance
+Renk değiştirme	Color Replacement
+Seçici bulanıklık	Selective Blur
+Arka plan bulanıklığı	Background Blur
+Arka plan kaldırma	Background Removal
+Ön plan çıkarma	Foreground Extraction
+Saydamlık maskesi	Alpha Mask
+Saydamlık ayarı	Transparency Adjustment
+Kanal ayırma	Channel Isolation
+Kanal en büyük	Channel Maximize
+Kanal en küçük	Channel Minimize
+Normalleştir	Normalize
+Dalgacık ayrıştırma	Wavelet Decompose
+Frekans ayırma	Frequency Separation
+Doku sentezi	Texture Synthesis
+Desen üretme	Pattern Generation
+Fraktal üretme	Fractal Generation
+Küçük karolar	Small Tiles
+Renk ve ton	Color & Tone
+Bulanıklaştırma	Blur
+Keskinleştirme ve detay	Sharpen & Detail
+Gürültü ve doku	Noise & Texture
+Sanatsal efektler	Artistic
+Kenar ve kontur	Edges & Contours
+Deformasyon ve geometrik	Distort & Geometry
+Işık ve gölge	Light & Shadow
+Kabartma ve yüzey	Emboss & Surface
+Piksel ve renk paleti	Pixel & Palette
+Morfolojik ve şekil işleme	Morphology
+Özel görüntü işleme	Special
+Adet	Count
+Alt eşik	Low threshold
+Aralık	Spacing
+Açıklık	Lightness
+Bant	Bands
+Bant genişliği	Band width
+Bant konumu	Band position
+Boyut	Size
+Camgöbeği	Cyan
+Camgöbeği–Kırmızı	Cyan–Red
+Dalga boyu	Wavelength
+Damla sayısı	Drop count
+Derinlik	Depth
+Derz	Grout
+Detay	Detail
+Dikey	Vertical
+Dikey %	Vertical %
+Dikey eğim	Vertical tilt
+Dilim	Segments
+Diyafram	Aperture blades
+Doygunluk	Saturation
+Durak	Stops
+Düzey	Level
+Düzey sayısı	Levels
+Eflatun	Magenta
+Eflatun–Yeşil	Magenta–Green
+Eşik	Threshold
+Fırça boyu	Brush size
+Fıçı / yastık	Barrel / pincushion
+Gama	Gamma
+Genişlik	Width
+Genlik	Amplitude
+Giriş beyazı	Input white
+Giriş siyahı	Input black
+Gradyan	Gradient
+Gren	Grain
+Gri	Gray
+Gölge düzeyi	Shade levels
+Gölgeler	Shadows
+Görünüm	Look
+Hedef	Target
+Hedef ton	Target hue
+Hücre boyu	Cell size
+Işık	Light
+Işık X	Light X
+Işık Y	Light Y
+Işık açısı	Light angle
+Kalınlık	Thickness
+Kanal	Channel
+Kanal biti	Bits per channel
+Karo boyu	Tile size
+Katman	Layer
+Kaydırma	Shift
+Kaydırma X	Offset X
+Kaydırma Y	Offset Y
+Kaynak ton	Source hue
+Kenar eşiği	Edge threshold
+Kenar koyuluğu	Edge darkness
+Kontur sayısı	Contours
+Kırmızı ← K	Red ← R
+Kırmızı ← M	Red ← B
+Kırmızı ← Y	Red ← G
+Kırpma %	Clip %
+Lif	Grain lines
+Matris	Matrix
+Mavi ← K	Blue ← R
+Mavi ← M	Blue ← B
+Mavi ← Y	Blue ← G
+Merkez X	Center X
+Merkez Y	Center Y
+Miktar	Amount
+Nokta aralığı	Dot spacing
+Nokta boyu	Dot size
+Opaklık	Opacity
+Orta tonlar	Midtones
+Palet	Palette
+Parlaklık	Shininess
+Parça boyu	Patch size
+Piksel boyu	Pixel size
+Renk aralığı	Color range
+Renk düzeyi	Color levels
+Renk farkı	Color difference
+Renk sayısı	Colors
+Renk tonu	Hue
+Renkli	Colored
+Sapma	Deviation
+Sarı–Mavi	Yellow–Blue
+Tane boyu	Grain size
+Tarama aralığı	Hatch spacing
+Tek renk	Monochrome
+Ters	Invert
+Titreşim	Dither
+Tolerans	Tolerance
+Ton	Hue
+Ton aralığı	Tonal range
+Tram boyu	Screen size
+Tür	Type
+Uzaklık	Distance
+Uzunluk	Length
+Vurgular	Highlights
+Yakınlık	Zoom
+Yarıçap	Radius
+Yatay	Horizontal
+Yatay %	Horizontal %
+Yatay eğim	Horizontal tilt
+Yeşil ← K	Green ← R
+Yeşil ← M	Green ← B
+Yeşil ← Y	Green ← G
+Yoğunluk	Intensity
+Yoğunluk %	Density %
+Yumuşaklık	Softness
+Yumuşatma	Smoothing
+Yön	Direction
+Çizgi aralığı	Line spacing
+Çıkış beyazı	Output white
+Çıkış siyahı	Output black
+Ölçek	Scale
+Örtüşme	Overlap
+Üst eşik	High threshold
+{0} renk palete eklendi	{0} colors added to the palette

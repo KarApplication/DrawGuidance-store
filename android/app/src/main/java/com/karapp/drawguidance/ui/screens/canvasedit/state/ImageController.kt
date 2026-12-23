@@ -66,6 +66,27 @@ class ImageController(
         processSelected(MSG_EFFECT_FAIL) { px, w, h -> com.karapp.drawguidance.content.image.ImageFilters.applyAll(px, w, h, look, adjust, filter, gradient) }
     }
 
+    /** v64 K5–K7 seçili resme efekt penceresindeki efekt ([com.karapp.drawguidance.data.fx.V64Effects]). */
+    fun fxSelected(id: String, values: Map<String, Float>) =
+        processSelected(MSG_EFFECT_FAIL) { px, w, h -> com.karapp.drawguidance.data.fx.V64Effects.apply(id, com.karapp.drawguidance.data.fx.FxImage(w, h, px), values).px }
+
+    /** v64 K5–K7 elemanların önizleme görüntüsü (kayıt yok; en çok [maxSide] kenar). */
+    suspend fun preview(ids: Set<String>, maxSide: Int): android.graphics.Bitmap? {
+        val c = store.canvas.value ?: return null
+        val sel = c.strokes.filter { it.id in ids && !it.hidden }
+        if (sel.isEmpty()) return null
+        val bounds = sel.mapNotNull { com.karapp.drawguidance.ui.drawing.StrokeRenderer.paintBounds(it) }.reduceOrNull { a, b -> androidx.compose.ui.geometry.Rect(minOf(a.left, b.left), minOf(a.top, b.top), maxOf(a.right, b.right), maxOf(a.bottom, b.bottom)) } ?: return null
+        val r = bounds.intersect(androidx.compose.ui.geometry.Rect(0f, 0f, c.width.toFloat(), c.height.toFloat())).takeIf { it.width >= 1f && it.height >= 1f } ?: return null
+        val scale = minOf(1f, maxSide / maxOf(r.width, r.height))
+        val w = kotlin.math.ceil(r.width * scale).toInt().coerceAtLeast(1); val h = kotlin.math.ceil(r.height * scale).toInt().coerceAtLeast(1)
+        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            com.karapp.drawguidance.ui.drawing.StrokeRenderer.renderViewportCache(
+                sel, w, h, scale, androidx.compose.ui.geometry.Offset(-r.left * scale, -r.top * scale),
+                androidx.compose.ui.geometry.Rect(0f, 0f, w.toFloat(), h.toFloat()), layers = c.layers,
+            ).asAndroidBitmap()
+        }
+    }
+
     /** v30 seçili resmin arka planını kaldırır (saydam zeminli yeni resim; kaldırılan pay bildirilir). */
     fun removeBackgroundSelected(options: com.karapp.drawguidance.content.image.BackgroundOptions) =
         processSelected(MSG_BG_FAIL, onDone = { ratio -> host.emit(EditEvent.BackgroundRemoved((ratio * 100).toInt())) }) { px, w, h ->

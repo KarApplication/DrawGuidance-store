@@ -171,8 +171,32 @@ Testler: Android `V64K4cRulesTest` (3), `V64K4cUiTest` (3); iOS `V64K4cTests` (3
 *Codec*, V63*, V44*): 207 test; `V44EditorTest.simpleTopMenuHasSelectToolsAndEyedropper` K4'ten beri bozuk (eski basit
 menü), `@Ignore` edildi.
 
-## Sıradaki: K5
+## K5–K7 (tamam, 23 Aralık 2026): efekt seçme penceresi, 12 kategori
 
-Efektler penceresi (12 kategori; vektör şekline raster efekt canlı efekt olarak).
+- Motor: `android/core/model/.../data/fx/` (FxCore, V64Effects, FxColor, FxBlur, FxArt, FxGeo, FxMisc) ve iOS eşi `ios/DrawGuidance/Core/Content/Fx/`. ARGB `IntArray`/`[UInt32]` üzerinde deterministik; 194 efekt (Kabartma 6. ve 9. kategoride görünür: 195). Rastgele efektler sabit tohumlu xorshift32 (`Rng`) kullanır, iOS'ta aynı sonuç.
+- Pencere: Android `V64EffectsSheet` (`components/V64EffectsUi.kt`), iOS `V64EffectsSheet` (`V64EffectsViews.swift`). Düzenle satırında "Efekt seç" (`v64_fx_open`), sanatsal/vektörel çizimde resim düzenleme satırında da var. Kategori, efekt, ayar kaydırıcıları, canlı önizleme (320 px), Sıfırla, Uygula.
+- Hedef (`fxTargetIds`): seçim; seçim yoksa sanatsal çizimde etkin katman, ötekilerde sayfa. Tek resim doğrudan işlenir; öteki elemanlar önce tek resme çevrilir (`rasterize`), sonra efekt (tek geri alma adımı resim işlemede).
+- Palet çıkarma ayrıca baskın renkleri renk paletine ekler.
+- Adlar: 194 efekt, 12 kategori, 129 ayar adı `I18n.tr` tablolarında (8 dil); pencere metinleri `strings_v64.xml`.
+- Testler: Android `V64EffectsTest` (sayılar, tümü çalışır, deterministik, tam eşitlikler; Android ortalamaları), `V64EffectsUiTest`. iOS `V64EffectsTests` aynı deneme resminde Android'in kanal ortalamalarıyla karşılaştırır (±3).
+- Yapılmadı: vektör şekline raster efekti "canlı efekt" olarak bağlamak; şekiller efektten önce resme çevrilir. iOS henüz derlenmedi (GitHub Actions ödeme sorunu).
 
-17 Aralık 2026: Ahmet'in efekt listesi plana eklendi (`v64-plan.md` › "Efekt penceresi: efekt listesi"). 12 kategoride 195 efekt: 35'i uygulamada var (yeni pencereye taşınacak), 40'ı kısmen var (altyapısı kullanılacak), 120'si yeni. K5: kategori 1–4, K6: 5–8, K7: 9–12.
+## K8 (tamam, 23 Aralık 2026): not alma tablosu
+
+- "Tablo ekle" penceresinde 9×9 pasif ızgara (`V64TableGrid`, Android `components/V64TableUi.kt`, iOS `V64TableViews.swift`): dokunulan ya da sürüklenen hücreye kadarki alan satır × sütun olur; 9'dan büyüğü için eski sayaçlar duruyor.
+- Tablo eklenince seçili kalır; alttaki Seç panelinde (Android mod çubuğu `selectionActions`, iOS Seç satırı) tek seçili tablo için: Tabloyu düzenle (ayar penceresi), Alta satır ekle, Son satırı sil, Sağa sütun ekle, Son sütunu sil, Başlık satırı, Başlık sütunu, Dönüşümlü satır rengi, Çizgiler (biçimler arasında geçer). Her biri tek geri alma adımı.
+- `TableController`: `selectedTable`, `updateSelected`, `addRow/removeRow/addCol/removeCol`, `toggleHeaderRow/Col`, `toggleZebra`, `nextBorder`, `editSelected`.
+- Testler: Android `V64K8TableTest` (ızgara hesabı, ızgaradan ekleme ve Seç paneli), iOS `V64K8TableTests`.
+
+## K9–K13 (bekliyor): fen şekilleri
+
+Plan `fen-sekilleri-genisletme-plani.md` depoda, claude.ai projesinde ve (23 Aralık'ta bağlı olmayan) bilgisayarda bulunamadı. Belge gelince yapılacak; K14'e geçildi.
+
+## K14 (23 Aralık 2026): denetim
+
+- Android–iOS test etiketleri karşılaştırıldı (v64): iOS'ta katman türü değiştirme etiketi ve sanatsal çizimde "Boya katmanı" adı eklendi.
+- `V44Test.simpleTopMenuHasSelectToolsAndEyedropper` K4 düzenine göre yeniden yazıldı (artık yok sayılmıyor).
+
+## Sıradaki
+
+K9–K13 (plan belgesi gerekli); iOS derlemesi GitHub Actions ödemesi düzelince.
