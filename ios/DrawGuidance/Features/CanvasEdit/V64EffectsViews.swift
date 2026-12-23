@@ -12,17 +12,48 @@ extension EditorViewModel {
         return ids.isEmpty ? nil : ids
     }
 
-    func fxPreviewSource(_ maxSide: Int) async -> Texture? {
+    func fxPreviewSource(_ maxSide: Int, replaceLast: Bool = false) async -> Texture? {
         if fxSingleImage { return await images.selectedPreviewSource(maxSide) }
         guard let ids = fxTargetIds() else { return nil }
-        return await images.preview(ids, maxSide)
+        return await images.preview(ids, maxSide, dropLastFx: replaceLast)
     }
 
-    /// Efekti uygular: seçili resme doğrudan; öteki elemanlar önce tek resme çevrilir, sonra efekt.
+    /// v64 K19 canlı efekt hedefi: vektörel çizimde bütün elemanlar; sanatsal çizimde vektör katmanındakiler.
+    func fxLiveTarget(_ ids: Set<String>) -> Bool {
+        guard let c = store.canvas else { return false }
+        let targets = c.strokes.filter { ids.contains($0.id) }
+        if targets.isEmpty || targets.contains(where: { !RasterFxOps.eligible($0) }) { return false }
+        switch c.kind {
+        case .ART: return true
+        case .SIMPLE_ART: return targets.allSatisfy { s in c.layers.first { $0.id == Layers.of(s, c.layers) }?.vector == true }
+        default: return false
+        }
+    }
+
+    /// v64 K19 seçimdeki son canlı efekt.
+    func selectionLiveFx() -> RasterFx? {
+        store.canvas?.strokes.first { store.selection.contains($0.id) && RasterFxOps.has($0) }?.style2?.rasterFx.last
+    }
+
+    var selectionHasLiveFx: Bool { store.canvas?.strokes.contains { store.selection.contains($0.id) && RasterFxOps.has($0) } ?? false }
+
+    /// v64 K19 seçimdeki canlı efektleri kaldırır (tek geri alma adımı).
+    func clearLiveFx() {
+        guard let c = store.canvas, selectionHasLiveFx else { return }
+        store.commit(c.strokes.map { store.selection.contains($0.id) ? RasterFxOps.clear($0) : $0 })
+    }
+
+    /// Efekti uygular: seçili resme doğrudan; vektör elemanlara canlı efekt olarak (K19); boya katmanındaki izler önce tek
+    /// resme çevrilir, sonra efekt. [replaceLast]: seçimdeki son canlı efektin yerine.
     @discardableResult
-    func applyFx(_ id: String, _ values: [String: Float]) -> Bool {
+    func applyFx(_ id: String, _ values: [String: Float], replaceLast: Bool = false) -> Bool {
         if fxSingleImage { images.fxSelected(id, values); return true }
         guard let ids = fxTargetIds() else { return false }
+        if fxLiveTarget(ids), let c = store.canvas {
+            let fx = RasterFx(id: id, values: values)
+            store.commit(c.strokes.map { ids.contains($0.id) && RasterFxOps.eligible($0) ? RasterFxOps.add($0, fx, replaceLast: replaceLast) : $0 })
+            return true
+        }
         Task { @MainActor in
             guard await images.rasterize(ids) != nil else { return }
             images.fxSelected(id, values)
@@ -45,10 +76,13 @@ extension EditorViewModel {
 /// Sıfırla, İptal.
 struct V64EffectsSheet: View {
     @ObservedObject var vm: EditorViewModel
+    /// v64 K19 "Efekti değiştir": seçimdeki son canlı efekt açılır, Uygula onun yerine geçer.
+    var replacing: Bool = false
     @Environment(\.dismiss) private var dismiss
     @State private var category = 1
     @State private var effectId = V64Effects.of(1)[0].id
     @State private var values: [String: Float] = [:]
+    @State private var started = false
     @State private var base: FxImage?
     @State private var preview: CGImage?
     @State private var missing = false
@@ -100,9 +134,9 @@ struct V64EffectsSheet: View {
                     HStack {
                         Button(L("v64_fx_reset")) { values = [:] }.buttonStyle(.bordered).accessibilityIdentifier("v64_fx_reset")
                         Spacer()
-                        Button(L("v64_fx_apply")) {
+                        Button(L(replacing ? "v64_fx_replace" : "v64_fx_apply")) {
                             if effectId == "palette_extraction" { vm.extractPalette(Int(values["colors"] ?? 6)) }
-                            vm.applyFx(effectId, values); dismiss()
+                            vm.applyFx(effectId, values, replaceLast: replacing); dismiss()
                         }
                         .buttonStyle(.borderedProminent).disabled(missing).accessibilityIdentifier("v64_fx_apply")
                     }
@@ -116,7 +150,11 @@ struct V64EffectsSheet: View {
         .presentationDetents([.large])
         .accessibilityIdentifier("v64_fx_sheet")
         .task {
-            guard let t = await vm.fxPreviewSource(320) else { missing = true; return }
+            if replacing && !started, let fx = vm.selectionLiveFx(), let d = V64Effects.find(fx.id) {
+                category = d.category; effectId = d.id; values = fx.values
+            }
+            started = true
+            guard let t = await vm.fxPreviewSource(320, replaceLast: replacing) else { missing = true; return }
             base = FxImage(t.w, t.h, t.px)
         }
         .task(id: key + (base == nil ? "" : "b")) {

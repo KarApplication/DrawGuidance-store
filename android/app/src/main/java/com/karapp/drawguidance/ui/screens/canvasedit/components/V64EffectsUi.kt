@@ -63,11 +63,16 @@ fun V64EffectsSheet(
     onApply: (String, Map<String, Float>) -> Unit,
     onExtractPalette: (Int) -> Unit,
     onDismiss: () -> Unit,
+    /** v64 K19 canlı efekti değiştirirken başlangıç efekti ve ayarları. */
+    initialId: String? = null,
+    initialValues: Map<String, Float> = emptyMap(),
+    replacing: Boolean = false,
 ) {
     val colors = NeuTheme.colors
-    var category by remember { mutableIntStateOf(1) }
-    var effectId by remember { mutableStateOf(V64Effects.of(1).first().id) }
-    val values = remember { mutableStateMapOf<String, Float>() }
+    val start = initialId?.let { V64Effects.find(it) }
+    var category by remember { mutableIntStateOf(start?.category ?: 1) }
+    var effectId by remember { mutableStateOf(start?.id ?: V64Effects.of(1).first().id) }
+    val values = remember { mutableStateMapOf<String, Float>().apply { if (start != null) putAll(initialValues) } }
     var base by remember { mutableStateOf<FxImage?>(null) }
     var preview by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -134,7 +139,7 @@ fun V64EffectsSheet(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NeuButton(stringResource(R.string.v64_fx_reset), { values.clear() }, Modifier.weight(1f).testTag("v64_fx_reset"), icon = Icons.Filled.Restore)
                 NeuButton(stringResource(R.string.cancel_button), onDismiss, Modifier.weight(1f).testTag("v64_fx_cancel"), icon = Icons.Filled.Close)
-                NeuButton(stringResource(R.string.v64_fx_apply), {
+                NeuButton(stringResource(if (replacing) R.string.v64_fx_replace else R.string.v64_fx_apply), {
                     if (effectId == "palette_extraction") onExtractPalette((values["colors"] ?: 6f).toInt())
                     onApply(effectId, values.toMap()); onDismiss()
                 }, Modifier.weight(1f).testTag("v64_fx_apply"), primary = true, icon = Icons.Filled.Check, enabled = !missing)

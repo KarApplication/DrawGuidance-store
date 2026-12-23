@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v40 eğitimler: yenilikler grubu, basit resim ve basit not tanıtımları, güncellenen adımlar -->
 <resources>
-    <string name="tut40_offer_title_simple_art">シンプル描画へようこそ</string>
+    <string name="tut40_offer_title_simple_art">アート描画へようこそ</string>
     <string name="tut40_offer_title_simple_notes">シンプルノートへようこそ</string>
     <string name="tut40_art">新機能：定規、テンプレート、移動</string>
     <string name="tut40_art_text">長押しで移動、背景の移動、定規、図形テンプレート、CMYK保存。</string>
@@ -9,7 +9,7 @@
     <string name="tut40_notes_text">ページスクラバー、背景あり・なしの図、ページ番号とヘッダー・フッター、定規、PDFと保存先。</string>
     <string name="tut40_comic">新機能：キャラクターと背景</string>
     <string name="tut40_comic_text">キャラクター素材と背景素材、ページ番号、PDFとCBZ、定規、長押しで移動。</string>
-    <string name="tut40_simple_art">シンプル描画を知ろう</string>
+    <string name="tut40_simple_art">アート描画を知ろう</string>
     <string name="tut40_simple_art_text">ブラシ、図形、塗り、移動、テキストボックス、背景、定規、保存。</string>
     <string name="tut40_simple_notes">シンプルノートを知ろう</string>
     <string name="tut40_simple_notes_text">テキスト、ペン、図、定規、移動、ページ、PDF。</string>

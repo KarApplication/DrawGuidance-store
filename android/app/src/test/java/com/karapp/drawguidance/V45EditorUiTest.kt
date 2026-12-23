@@ -158,7 +158,9 @@ class V45EditorRulesTest {
 
     @Test fun artSwapsAddAndSelect() {
         // v47 her gelişmiş türde dört mod: Seç, Çiz, Ekle, Düzenle (Taşı ve Genişlet Düzenle'nin altında tek düğme)
-        for (k in listOf(CanvasKind.ART, CanvasKind.NOTES, CanvasKind.COMIC)) assertEquals(EditMode.Toolbar, modeToolbar(k))
+        for (k in listOf(CanvasKind.NOTES, CanvasKind.COMIC)) assertEquals(EditMode.Toolbar, modeToolbar(k))
+        // v64 K18 vektörel ve sanatsal çizimde Çiz, Seç, Düzenle, Ekle
+        for (k in listOf(CanvasKind.ART, CanvasKind.SIMPLE_ART)) assertEquals(listOf(EditMode.DRAW, EditMode.SELECT, EditMode.EDIT_PICK, EditMode.ADD), modeToolbar(k))
         assertEquals(listOf(EditMode.SELECT, EditMode.DRAW, EditMode.ADD, EditMode.EDIT_PICK), EditMode.Toolbar)
     }
 }

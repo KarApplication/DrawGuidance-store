@@ -47,6 +47,9 @@ final class VectorToolsController: ObservableObject {
         self.shapeStyle = shapeStyle; self.selectInPolygon = selectInPolygon; self.selectEnclosed = selectEnclosed
     }
 
+    /// v64 K17 araç açılınca öbür tuval araçlarını kapatmak için.
+    var onToolStart: (() -> Void)?
+
     func openPanel(_ g: VectorToolGroup = .RESHAPE) {
         if tool?.group != g { cancelGesture(); tool = nil }
         group = g; panel = true
@@ -56,7 +59,7 @@ final class VectorToolsController: ObservableObject {
     func select(_ t: VectorTool?, openPanel: Bool = true) {
         cancelGesture()
         tool = tool == t ? nil : t
-        if let t = tool { group = t.group }
+        if let t = tool { group = t.group; onToolStart?() }
         if tool != nil && openPanel { panel = true }
     }
 

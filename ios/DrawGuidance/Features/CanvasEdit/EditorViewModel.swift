@@ -247,6 +247,7 @@ final class EditorViewModel: ObservableObject, EditorHost {
             selectInPolygon: { [unowned self] poly in _ = selection.selectInArea(add: false) { AreaSelect.inside(poly, $0) } },
             selectEnclosed: { [unowned self] poly in _ = selection.selectEnclosed(add: false) { b in V64VectorTools.encloses(poly, b.left, b.top, b.right, b.bottom) } }
         )
+        vectorTools.onToolStart = { [unowned self] in exclusiveTool(.VECTOR) }
         v40 = V40ExportController(store, images: deps.images, repository: repo)
         v45 = V45NotesComicController(store, self, pages)
         formulas = FormulaController(store, self) { [unowned self] in brush }
@@ -696,6 +697,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
     func selectBrush(_ type: BrushType) {
         // v56 K10 madde 8: normal fırça seçilince parıltı/ışık/gölge/doku hazır ayarı kalkar
         cancelDrawPreset()
+        // v64 K17 fırça seçilince açık tuval aracı kapanır
+        exclusiveTool(.BRUSH)
         brush.select(type)
         if type != .ERASER { canvasPrefs.lastBrush = type.rawValue }
         if v56(.QUICK_BRUSH) { quickBrush.used(type) }
@@ -978,8 +981,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
 
     // MARK: v64 K4 sanatsal çizim araçları
 
-    func artisticShape(_ kind: ShapeKind) { vectorTools.stopTool(); selectShapeId(kind.rawValue); kritaTool = true }
-    func artisticPen() { vectorTools.stopTool(); pen.start(); kritaTool = true }
+    func artisticShape(_ kind: ShapeKind) { exclusiveTool(.SHAPE); vectorTools.stopTool(); selectShapeId(kind.rawValue); kritaTool = true }
+    func artisticPen() { exclusiveTool(.SHAPE); vectorTools.stopTool(); pen.start(); kritaTool = true }
     func artisticFreehand() {
         if vectorTools.tool == .PENCIL { vectorTools.stopTool(); return }
         if mode != .DRAW { setMode(.DRAW) }
@@ -1493,6 +1496,7 @@ final class EditorViewModel: ObservableObject, EditorHost {
 
     func toggleCanvasPick(_ pick: CanvasPick) {
         let next: CanvasPick = canvasPick == pick ? .NONE : pick
+        if next != .NONE { exclusiveTool(.PICK) }
         canvasPick = next
         if next != .BUCKET { bucket = nil }
         if next.kritaSelect && mode != .SELECT { setMode(.SELECT) }
@@ -1500,11 +1504,23 @@ final class EditorViewModel: ObservableObject, EditorHost {
         if [.RECT_SELECT, .LASSO_SELECT, .MAGIC_WAND, .LASSO_FILL].contains(next) && mode != .SELECT { setMode(.SELECT) }
     }
 
+    // MARK: v64 K17 aynı anda tek tuval aracı (Android `exclusiveTool`)
+
+    enum ToolSlot { case PICK, VECTOR, COLORIZE, SHAPE, BRUSH }
+
+    /// Bir tuval aracı açılınca öbürleri kapanır; renklendirme fırçayla karalandığı için fırça seçimi onu kapatmaz.
+    func exclusiveTool(_ keep: ToolSlot) {
+        if keep != .PICK && canvasPick != .NONE { canvasPick = .NONE; bucket = nil }
+        if keep != .VECTOR && vectorTools?.tool != nil { vectorTools.stopTool() }
+        if keep != .COLORIZE && keep != .BRUSH && colorize { colorize = false; colorizeIds = [] }
+    }
+
     // MARK: v64 K4e Boya kutusu ve gradyan (sanatsal ve vektörel çizim)
 
     /// Boya kutusunu açar: Çiz ya da Seç'te kalınır (başka moddaysa Seç'e geçilir).
     func startBucket(_ paint: BucketPaint) {
         if mode != .SELECT && mode != .DRAW { setMode(.SELECT) }
+        exclusiveTool(.PICK)
         bucket = paint
         canvasPick = .BUCKET
     }

@@ -71,9 +71,13 @@ class ImageController(
         processSelected(MSG_EFFECT_FAIL) { px, w, h -> com.karapp.drawguidance.data.fx.V64Effects.apply(id, com.karapp.drawguidance.data.fx.FxImage(w, h, px), values).px }
 
     /** v64 K5–K7 elemanların önizleme görüntüsü (kayıt yok; en çok [maxSide] kenar). */
-    suspend fun preview(ids: Set<String>, maxSide: Int): android.graphics.Bitmap? {
+    suspend fun preview(ids: Set<String>, maxSide: Int, dropLastFx: Boolean = false): android.graphics.Bitmap? {
         val c = store.canvas.value ?: return null
-        val sel = c.strokes.filter { it.id in ids && !it.hidden }
+        val sel = c.strokes.filter { it.id in ids && !it.hidden }.map { s ->
+            // v64 K19 canlı efekti değiştirirken önizleme son efekt olmadan
+            val st = s.style2
+            if (dropLastFx && st != null && st.rasterFx.isNotEmpty()) s.copy(style2 = st.copy(rasterFx = st.rasterFx.dropLast(1))) else s
+        }
         if (sel.isEmpty()) return null
         val bounds = sel.mapNotNull { com.karapp.drawguidance.ui.drawing.StrokeRenderer.paintBounds(it) }.reduceOrNull { a, b -> androidx.compose.ui.geometry.Rect(minOf(a.left, b.left), minOf(a.top, b.top), maxOf(a.right, b.right), maxOf(a.bottom, b.bottom)) } ?: return null
         val r = bounds.intersect(androidx.compose.ui.geometry.Rect(0f, 0f, c.width.toFloat(), c.height.toFloat())).takeIf { it.width >= 1f && it.height >= 1f } ?: return null

@@ -217,6 +217,8 @@ fun EditorToolRow(
     structureActive: Boolean = false,
     /** v56 K9 Çiz satırına taşınan araçlar (parıltı fırçası, gölge/ışık katmanı, doku). */
     drawExtras: List<ToolItem> = emptyList(),
+    /** v64 K18 vektörel ve sanatsal çizim sırası: renk grubu (renk, damlalık, boya kutusu) bir arada, seyrek araçlar sonda. */
+    artOrder: Boolean = false,
     /** v63 Renk: çizim rengi (fırça ve şekil) ve arka plan rengi penceresi; null: yok. */
     onColor: (() -> Unit)? = null,
     colorActive: Boolean = false,
@@ -275,7 +277,25 @@ fun EditorToolRow(
     val backgroundText = stringResource(R.string.add_background)
     val eraserOn = drawToolsEnabled && brushType == BrushType.ERASER
     // Tam genişlikte düğmeler satıra eşit aralıkla yayılır; dar ekranda satır kaydırılır
-    val slots = buildList {
+    fun MutableList<ToolSlot>.addFill() {
+            // Boya kutusu: seçim yoksa arka plan, arka planı olan eleman seçiliyse onun dolgusu
+        add(ToolSlot("fill", selected = fillActive) { NeuIconButton(Icons.Filled.FormatColorFill, fillText, onFill, size = button, selected = fillActive, modifier = Modifier.tutorialAnchor(TutorialAnchor.FILL).testTag("tool_fill")) })
+    }
+    fun MutableList<ToolSlot>.addRare() {
+            if (onPractice != null) add(ToolSlot("practice", selected = practiceActive) {
+                NeuIconButton(
+                    Icons.Filled.FitnessCenter, practiceText, onPractice, size = button, selected = practiceActive,
+                    modifier = Modifier.testTag("tool_practice"),
+                )
+            })
+            if (onStructure != null) add(ToolSlot("structure", selected = structureActive) {
+                NeuIconButton(
+                    Icons.Filled.Accessibility, stringResource(R.string.v53_struct_short), onStructure, size = button, selected = structureActive,
+                    modifier = Modifier.testTag("tool_structure"),
+                )
+            })
+    }
+    val slots = buildList<ToolSlot> {
         addAll(history)
         add(ToolSlot("brush") {
             NeuIconButton(
@@ -304,6 +324,8 @@ fun EditorToolRow(
                 enabled = drawToolsEnabled, modifier = Modifier.testTag("tool_eyedropper"),
             )
         })
+        // v64 K18 boya kutusu renk grubunda (renk ve damlalıktan hemen sonra)
+        if (artOrder) addFill()
         // v27 Kalem aracı (dokunarak köşe, sürükleyerek eğri): Ekle menüsünden buraya taşındı
         if (onPen != null) add(ToolSlot("pen", selected = penActive) {
             NeuIconButton(
@@ -324,18 +346,7 @@ fun EditorToolRow(
                 modifier = Modifier.testTag("tool_template").tutorialAnchor(TutorialAnchor.TEMPLATE),
             )
         })
-        if (onPractice != null) add(ToolSlot("practice", selected = practiceActive) {
-            NeuIconButton(
-                Icons.Filled.FitnessCenter, practiceText, onPractice, size = button, selected = practiceActive,
-                modifier = Modifier.testTag("tool_practice"),
-            )
-        })
-        if (onStructure != null) add(ToolSlot("structure", selected = structureActive) {
-            NeuIconButton(
-                Icons.Filled.Accessibility, stringResource(R.string.v53_struct_short), onStructure, size = button, selected = structureActive,
-                modifier = Modifier.testTag("tool_structure"),
-            )
-        })
+        if (!artOrder) addRare()
         drawExtras.forEach { item ->
             add(ToolSlot("x:${item.tag ?: item.label}", selected = item.selected) {
                 NeuIconButton(
@@ -344,8 +355,9 @@ fun EditorToolRow(
                 )
             })
         }
-        // Boya kutusu: seçim yoksa arka plan, arka planı olan eleman seçiliyse onun dolgusu
-        add(ToolSlot("fill", selected = fillActive) { NeuIconButton(Icons.Filled.FormatColorFill, fillText, onFill, size = button, selected = fillActive, modifier = Modifier.tutorialAnchor(TutorialAnchor.FILL).testTag("tool_fill")) })
+        // v64 K18 seyrek kullanılan alıştırma ve yapı kılavuzu sonda (arka plandan önce)
+        if (artOrder) addRare()
+        if (!artOrder) addFill()
         if (onBackground != null) add(ToolSlot("background") {
             NeuIconButton(Icons.Filled.Wallpaper, backgroundText, onBackground, size = button, modifier = Modifier.tutorialAnchor(TutorialAnchor.BACKGROUND))
         })
@@ -627,7 +639,15 @@ fun ModeSelector(
 
 /** v47 bütün gelişmiş türlerde dört mod: Seç, Çiz, Ekle, Düzenle (Taşı ve Genişlet Düzenle satırında tek düğme). */
 @Suppress("UNUSED_PARAMETER")
-fun modeToolbar(kind: com.karapp.drawguidance.data.model.CanvasKind): List<EditMode> = EditMode.Toolbar
+/** v64 K18 çizim kipleri (vektörel ve sanatsal): sık kullanılan önce, birbirine bağlı olanlar yan yana. */
+val ArtModeToolbar: List<EditMode> = listOf(EditMode.DRAW, EditMode.SELECT, EditMode.EDIT_PICK, EditMode.ADD)
+
+/**
+ * Mod menüsünün sırası. v64 K18: vektörel ve sanatsal çizimde Çiz, Seç, Düzenle, Ekle (en sık çizilir; seçilen eleman
+ * hemen düzenlenir; ekleme en seyrek); öteki modlarda v47 sırası.
+ */
+fun modeToolbar(kind: com.karapp.drawguidance.data.model.CanvasKind): List<EditMode> =
+    if (kind == com.karapp.drawguidance.data.model.CanvasKind.ART || kind == com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_ART) ArtModeToolbar else EditMode.Toolbar
 
 @Composable
 private fun ModeButton(
@@ -753,6 +773,8 @@ fun ModeBar(
     actions: List<ModeAction>? = null,
     /** Diyagram düzenlemede renk teması seçimi (null: gösterilmez). */
     onDiagramTheme: (() -> Unit)? = null,
+    /** v64 K20 not almada seçim düğmeleri alt alta dizilmez: tek satır, yatay kaydırmalı. */
+    scrollTiles: Boolean = false,
 ) {
     val colors = NeuTheme.colors
     NeuSurface(modifier = modifier.fillMaxWidth().testTag("mode_bar"), elevation = 10.dp) {
@@ -836,6 +858,13 @@ fun ModeBar(
                 if (editItems.size <= SelectionTiles.MAX_IN_ROW) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         editItems.forEach { a -> NeuButton(a.label, a.onClick, Modifier.weight(1f), primary = a.primary, enabled = a.enabled, icon = a.icon) }
+                    }
+                } else if (scrollTiles) {
+                    Row(
+                        Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()).testTag("selection_tiles"),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        editItems.forEach { a -> SelectionTile(a) }
                     }
                 } else {
                     @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)

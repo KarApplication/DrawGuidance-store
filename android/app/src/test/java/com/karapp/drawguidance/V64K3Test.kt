@@ -200,13 +200,14 @@ class V64K3UiTest : V33EditorBase() {
     }
 
     @Test
-    fun artisticDrawingHasNoVectorEffects() {
+    fun artisticDrawingHasVectorEffects() {
+        // v64 K19: vektör efektleri sanatsal çizimde de (vektör katmanındaki şekiller için)
         waitForText("Henüz bir tuvaliniz yok", substring = true)
         runBlocking { repo().createCanvas("Sanatsal", 1000, 1000, "#FFFFFF", aiEnabled = false, kind = CanvasKind.SIMPLE_ART) }
         waitForText("Sanatsal")
         compose.onAllNodes(hasText("Sanatsal"))[0].performClick()
         waitFor { exists("drawing_canvas") }
-        assertFalse(com.karapp.drawguidance.ui.screens.canvasedit.components.V56ObjectCategory.VECTOR_FX in
+        assertTrue(com.karapp.drawguidance.ui.screens.canvasedit.components.V56ObjectCategory.VECTOR_FX in
             com.karapp.drawguidance.ui.screens.canvasedit.components.v56ObjectCategories(vm()))
     }
 }

@@ -1,6 +1,10 @@
 package com.karapp.drawguidance.ui.screens.canvasedit.components
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.runtime.remember
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material.icons.filled.Check
@@ -59,6 +63,7 @@ fun v64KritaDrawItems(viewModel: CanvasEditViewModel): List<ToolItem> {
     val colorize by viewModel.colorize.collectAsState()
     val active by viewModel.activeLayer.collectAsState()
     val vector = canvas?.layers?.firstOrNull { it.id == active }?.vector == true
+    val refLayer = remember(canvas?.layers) { viewModel.referenceLayerId()?.let { id -> canvas?.layers?.firstOrNull { it.id == id } } }
     return listOfNotNull(
         ToolItem(
             if (vector) Icons.Filled.Polyline else Icons.Filled.Brush,
@@ -72,5 +77,14 @@ fun v64KritaDrawItems(viewModel: CanvasEditViewModel): List<ToolItem> {
         ToolItem(Icons.Filled.Straighten, stringResource(R.string.v64_kr_measure), { viewModel.toggleCanvasPick(CanvasPick.MEASURE) },
             selected = pick == CanvasPick.MEASURE, tag = "v64_kr_measure"),
         ToolItem(Icons.Filled.Image, stringResource(R.string.v64_kr_reference), { viewModel.requestReference() }, tag = "v64_kr_reference"),
+        // v64 K16 referans görselini gizle/göster ve kaldır (yalnız referans varken)
+        refLayer?.let {
+            ToolItem(
+                if (it.visible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                stringResource(if (it.visible) R.string.v64_kr_reference_hide else R.string.v64_kr_reference_show),
+                { viewModel.toggleReferenceVisible() }, selected = !it.visible, tag = "v64_kr_reference_toggle",
+            )
+        },
+        refLayer?.let { ToolItem(Icons.Filled.Delete, stringResource(R.string.v64_kr_reference_remove), { viewModel.removeReference() }, tag = "v64_kr_reference_remove") },
     )
 }

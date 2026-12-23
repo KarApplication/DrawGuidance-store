@@ -148,6 +148,9 @@ enum EditMode: String, CaseIterable {
     }
 
     static let toolbar: [EditMode] = [.SELECT, .DRAW, .ADD, .EDIT_PICK]
+    /// v64 K18 vektörel ve sanatsal çizimde Çiz, Seç, Düzenle, Ekle (Android `modeToolbar`).
+    static let artToolbar: [EditMode] = [.DRAW, .SELECT, .EDIT_PICK, .ADD]
+    static func toolbar(for kind: CanvasKind?) -> [EditMode] { kind == .ART || kind == .SIMPLE_ART ? artToolbar : toolbar }
 }
 
 /// v17 seçimin türü.

@@ -52,11 +52,13 @@ struct VectorStyle: Codable, Equatable {
     /// v56 aşama 9C değiştirilebilir efektler ve efektlerden önceki geometri.
     var effects: [VectorEffect] = []
     var effectBase: EffectBase? = nil
+    /// v64 K19 canlı raster efektleri (efekt penceresinden; eleman vektör kalır).
+    var rasterFx: [RasterFx] = []
 
     init() {}
 
     var isDefault: Bool { self == VectorStyle() }
-    var hasShapeOptions: Bool { var c = self; c.blend = .NORMAL; c.opacityMask = nil; c.effects = []; c.effectBase = nil; return c != VectorStyle() }
+    var hasShapeOptions: Bool { var c = self; c.blend = .NORMAL; c.opacityMask = nil; c.effects = []; c.effectBase = nil; c.rasterFx = []; return c != VectorStyle() }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: AnyKey.self)
@@ -65,7 +67,7 @@ struct VectorStyle: Codable, Equatable {
         dash = c.o("dash"); arrowStart = c.v("arrowStart", d.arrowStart); arrowEnd = c.v("arrowEnd", d.arrowEnd)
         patternId = c.o("patternId"); patternScale = c.v("patternScale", d.patternScale); freeGradient = c.o("freeGradient")
         blend = c.v("blend", d.blend); fills = c.v("fills", []); strokes = c.v("strokes", []); opacityMask = c.o("opacityMask")
-        effects = c.v("effects", []); effectBase = c.o("effectBase")
+        effects = c.v("effects", []); effectBase = c.o("effectBase"); rasterFx = c.v("rasterFx", [])
     }
 
     func encode(to encoder: Encoder) throws {
@@ -75,8 +77,46 @@ struct VectorStyle: Codable, Equatable {
         try c.o(dash, "dash"); try c.e(arrowStart, "arrowStart", d.arrowStart); try c.e(arrowEnd, "arrowEnd", d.arrowEnd)
         try c.o(patternId, "patternId"); try c.e(patternScale, "patternScale", d.patternScale); try c.o(freeGradient, "freeGradient")
         try c.e(blend, "blend", d.blend); try c.e(fills, "fills", []); try c.e(strokes, "strokes", []); try c.o(opacityMask, "opacityMask")
-        try c.e(effects, "effects", []); try c.o(effectBase, "effectBase")
+        try c.e(effects, "effects", []); try c.o(effectBase, "effectBase"); try c.e(rasterFx, "rasterFx", [])
     }
+}
+
+/// v64 K19 canlı raster efekti (Android `RasterFx`): efekt kimliği ve ayarları.
+struct RasterFx: Codable, Equatable, Hashable {
+    var id: String
+    var values: [String: Float] = [:]
+
+    init(id: String, values: [String: Float] = [:]) { self.id = id; self.values = values }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: AnyKey.self)
+        id = try c.req("id"); values = c.v("values", [:])
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: AnyKey.self)
+        try c.r(id, "id"); try c.e(values, "values", [:])
+    }
+}
+
+/// v64 K19 canlı efekt yardımcıları (Android `RasterFxOps`).
+enum RasterFxOps {
+    static func add(_ s: Stroke, _ fx: RasterFx, replaceLast: Bool = false) -> Stroke {
+        var st = s.style2 ?? VectorStyle()
+        if replaceLast && !st.rasterFx.isEmpty { st.rasterFx.removeLast() }
+        st.rasterFx.append(fx)
+        var o = s; o.style2 = st; return o
+    }
+
+    static func clear(_ s: Stroke) -> Stroke {
+        guard var st = s.style2, !st.rasterFx.isEmpty else { return s }
+        st.rasterFx = []
+        var o = s; o.style2 = st.isDefault ? nil : st; return o
+    }
+
+    static func plain(_ s: Stroke) -> Stroke { clear(s) }
+    static func has(_ s: Stroke) -> Bool { !(s.style2?.rasterFx.isEmpty ?? true) }
+    static func eligible(_ s: Stroke) -> Bool { s.brushType != .IMAGE && s.brushType != .ERASER && !s.hidden }
 }
 
 /// v56 aşama 9C efekt türleri ve efekt (Android `VectorEffect`).

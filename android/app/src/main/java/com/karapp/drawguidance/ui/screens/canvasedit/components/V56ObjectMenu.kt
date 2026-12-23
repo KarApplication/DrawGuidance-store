@@ -52,7 +52,9 @@ fun v56ObjectCategories(viewModel: CanvasEditViewModel): List<V56ObjectCategory>
         V56ObjectCategory.PATHFINDER -> viewModel.v56(V56Flags.Feature.ADV_PATHFINDER)
         V56ObjectCategory.PATH_EDIT -> viewModel.v56(V56Flags.Feature.ADV_NODES)
         V56ObjectCategory.REPEAT -> viewModel.v56(V56Flags.Feature.ADV_TRANSFORM) || viewModel.v56(V56Flags.Feature.ADV_REPEAT)
-        V56ObjectCategory.VECTOR_FX -> viewModel.v56(V56Flags.Feature.VECTOR_TOOLS)
+        // v64 K19 sanatsal çizimde de (vektör katmanındaki şekiller için)
+        V56ObjectCategory.VECTOR_FX -> viewModel.v56(V56Flags.Feature.VECTOR_TOOLS) ||
+            viewModel.canvas.value?.kind == com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_ART
     }
 }
 

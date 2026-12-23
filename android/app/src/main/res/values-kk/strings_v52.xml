@@ -17,7 +17,7 @@
     <string name="v52_live_auto_open">Эфирді автоматты ашу</string>
     <string name="v52_live_auto_open_hint">Өшірулі болса, қосылған эфир Кенепті тікелей эфирге шығару бетіндегі картадан ашылады</string>
     <string name="v52_home_practice">Жаттығулар</string>
-    <string name="v52_home_practice_simple_hint">Қарапайым сурет салумен қадамдық жаттығулар</string>
+    <string name="v52_home_practice_simple_hint">Көркем сурет салумен қадамдық жаттығулар</string>
     <string name="v52_home_practice_advanced_hint">Кеңейтілген сурет салумен барлық жаттығулар</string>
     <string name="v52_temp_shape_name">Пішінді өңдеу (уақытша)</string>
     <string name="v52_temp_shape_hint">Пішінді кеңейтілген сурет салу режимінде өңдеп жатырсыз. Осы кенептегінің бәрін жазбаңыздағы пішіннің орнына қою үшін Сақтау түймесін түртіңіз; өзгерістерден бас тарту үшін сақтамай шығыңыз.</string>

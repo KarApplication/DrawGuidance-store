@@ -24,12 +24,16 @@ class V58ModeNamesTest {
             "values-ja" to "ベクター描画", "values-kk" to "Векторлық сурет салу", "values-ko" to "벡터 드로잉", "values-ru" to "Векторное рисование",
             "values-zh" to "矢量绘图",
         )
+        // v64 K15: basit çizimin resim modu her yerde "Sanatsal Çizim"
         val simple = mapOf(
-            "values" to "Çizim", "values-en" to "Drawing", "values-ar" to "رسم", "values-hi" to "ड्रॉइंग", "values-ja" to "お絵かき",
-            "values-kk" to "Сурет салу", "values-ko" to "드로잉", "values-ru" to "Рисование", "values-zh" to "绘画",
+            "values" to "Sanatsal Çizim", "values-en" to "Artistic Drawing", "values-ar" to "الرسم الفني", "values-hi" to "कलात्मक ड्रॉइंग",
+            "values-ja" to "アート描画", "values-kk" to "Көркем сурет салу", "values-ko" to "예술 그리기", "values-ru" to "Художественное рисование",
+            "values-zh" to "艺术绘图",
         )
         for ((dir, name) in art) for (k in listOf("canvas_kind_art", "home_kind_art", "home_new_art", "v40_fb_mode_art")) assertEquals("$dir $k", name, value(dir, k))
         for ((dir, name) in simple) for (k in listOf("canvas_kind_simple_art", "home_kind_simple_art", "v40_fb_mode_simple_art")) assertEquals("$dir $k", name, value(dir, k))
+        assertEquals("Sanatsal çizim", value("values", "home_new_simple"))
+        assertEquals("Artistic drawing", value("values-en", "drawing_group_simple"))
         // İki mod her dilde ayrı adla görünür
         for (dir in art.keys) assertTrue(dir, value(dir, "canvas_kind_art") != value(dir, "canvas_kind_simple_art"))
     }

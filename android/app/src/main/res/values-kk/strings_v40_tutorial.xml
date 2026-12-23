@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v57 Kazakh (kk) -->
 <resources>
-    <string name="tut40_offer_title_simple_art">Қарапайым сурет салуға қош келдіңіз</string>
+    <string name="tut40_offer_title_simple_art">Көркем сурет салуға қош келдіңіз</string>
     <string name="tut40_offer_title_simple_notes">Қарапайым жазбаларға қош келдіңіз</string>
     <string name="tut40_art">Жаңа: сызғыш, үлгі және жылжыту</string>
     <string name="tut40_art_text">Басып тұрып жылжыту, фонды жылжыту, сызғыш, пішін үлгілері және CMYK сақтау.</string>
@@ -9,7 +9,7 @@
     <string name="tut40_notes_text">Бет жүгірткісі, фоны бар не фонсыз диаграммалар, бет нөмірлері, колонтитулдар, сызғыш, PDF және сақтау орны.</string>
     <string name="tut40_comic">Жаңа: кейіпкерлер мен фондар</string>
     <string name="tut40_comic_text">Дайын кейіпкерлер мен фондар, бет нөмірлері, PDF және CBZ, сызғыш және басып тұрып жылжыту.</string>
-    <string name="tut40_simple_art">Қарапайым сурет салумен танысу</string>
+    <string name="tut40_simple_art">Көркем сурет салумен танысу</string>
     <string name="tut40_simple_art_text">Қылқалам, пішіндер, бояу, жылжыту, мәтін жақтаулары, фон, сызғыш және сақтау.</string>
     <string name="tut40_simple_notes">Қарапайым жазбалармен танысу</string>
     <string name="tut40_simple_notes_text">Мәтін, қалам, диаграммалар, сызғыш, жылжыту, беттер және PDF.</string>

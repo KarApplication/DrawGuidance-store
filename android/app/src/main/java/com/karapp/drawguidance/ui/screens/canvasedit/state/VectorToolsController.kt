@@ -48,6 +48,8 @@ class VectorToolsController(
     private val shapeStyle: () -> ShapeStyle,
     private val selectInPolygon: (List<Offset>) -> Unit,
     private val selectEnclosed: (List<StrokePoint>) -> Unit,
+    /** v64 K17 araç açılınca öbür tuval araçlarını kapatmak için. */
+    private val onToolStart: () -> Unit = {},
 ) {
     private val _panel = MutableStateFlow(false)
     /** Vektör araçları paneli (alt panel sekmesi) açık mı. */
@@ -86,7 +88,7 @@ class VectorToolsController(
     fun select(t: VectorTool?, openPanel: Boolean = true) {
         cancelGesture()
         _tool.value = if (_tool.value == t) null else t
-        _tool.value?.let { _group.value = it.group }
+        _tool.value?.let { _group.value = it.group; onToolStart() }
         if (_tool.value != null && openPanel) _panel.value = true
     }
 

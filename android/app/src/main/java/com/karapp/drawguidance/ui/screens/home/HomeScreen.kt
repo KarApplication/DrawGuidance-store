@@ -263,7 +263,7 @@ fun HomeScreen(
                             expanded = null
                             val k = if (simple) CanvasKind.SIMPLE_ART else CanvasKind.ART
                             val size = k.defaultSize
-                            listViewModel.createCanvas(practiceName, size.width, size.height, "#FFFFFF", aiEnabled = true, kind = k, onCreated = { id ->
+                            listViewModel.createCanvas(practiceName, size.width, size.height, "#FFFFFF", aiEnabled = false, kind = k, onCreated = { id ->
                                 com.karapp.drawguidance.ui.screens.canvasedit.challenge.PracticeHandoff.put(id, com.karapp.drawguidance.ui.screens.canvasedit.challenge.PracticeHandoff.LIST)
                                 onOpenCanvas(id)
                             })

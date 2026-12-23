@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v40 eğitimler: yenilikler grubu, basit resim ve basit not tanıtımları, güncellenen adımlar -->
 <resources>
-    <string name="tut40_offer_title_simple_art">أهلًا بك في الرسم البسيط</string>
+    <string name="tut40_offer_title_simple_art">أهلًا بك في الرسم الفني</string>
     <string name="tut40_offer_title_simple_notes">أهلًا بك في الملاحظات البسيطة</string>
     <string name="tut40_art">جديد: المسطرة والقالب والنقل</string>
     <string name="tut40_art_text">النقل بالضغط المطوّل، ونقل الخلفية، والمسطرة، وقالب الشكل، والحفظ بنظام CMYK.</string>
@@ -9,7 +9,7 @@
     <string name="tut40_notes_text">شريط تمرير الصفحات، ومخططات بخلفية أو بدونها، وأرقام الصفحات والرأس والتذييل، والمسطرة، وPDF ومكان الحفظ.</string>
     <string name="tut40_comic">جديد: الشخصيات والخلفيات</string>
     <string name="tut40_comic_text">شخصيات وخلفيات جاهزة، وأرقام الصفحات، وPDF وCBZ، والمسطرة، والنقل بالضغط المطوّل.</string>
-    <string name="tut40_simple_art">تعرّف على الرسم البسيط</string>
+    <string name="tut40_simple_art">تعرّف على الرسم الفني</string>
     <string name="tut40_simple_art_text">الفرشاة والأشكال والتلوين والنقل ومربع النص والخلفية والمسطرة والحفظ.</string>
     <string name="tut40_simple_notes">تعرّف على الملاحظات البسيطة</string>
     <string name="tut40_simple_notes_text">النص والقلم والمخطط والمسطرة والنقل والصفحات وPDF.</string>

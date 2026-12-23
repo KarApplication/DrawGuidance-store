@@ -158,11 +158,11 @@ class CanvasFlowTest {
         // 1) Boş tuval listesi
         waitForText("Henüz bir tuvaliniz yok", substring = true)
 
-        // 2) Yeni Tuval modalı: cloud seçeneği yok, yalnızca yapay zeka anahtarı (v30: varsayılan AÇIK)
+        // 2) Yeni Tuval modalı: cloud seçeneği yok, yalnızca yapay zeka anahtarı (v64 K15: varsayılan KAPALI)
         compose.onNodeWithContentDescription("Yeni Tuval").performClick()
         waitForText("Yeni Tuval Oluştur")
         compose.onAllNodes(isToggleable()).assertCountEquals(1)
-        compose.onAllNodes(isToggleable())[0].assertIsOn()
+        compose.onAllNodes(isToggleable())[0].assertIsOff()
         assertTrue(compose.onAllNodesWithText("Cloud", substring = true, ignoreCase = true).fetchSemanticsNodes().isEmpty())
         compose.onNode(hasSetTextAction()).performTextInput("Test Tuvali")
         compose.onNodeWithText("Oluştur").clickInPopup()
@@ -171,7 +171,7 @@ class CanvasFlowTest {
         waitFor(10_000) { compose.onAllNodesWithTag("drawing_canvas").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Test Tuvali").assertIsDisplayed()
         val created = canvases().single()
-        assertEquals(true, created.aiEnabled)
+        assertEquals(false, created.aiEnabled)
 
         // 4) Çizim yapılır ve Room'a kaydedilir
         drawStroke(200f, 150f)

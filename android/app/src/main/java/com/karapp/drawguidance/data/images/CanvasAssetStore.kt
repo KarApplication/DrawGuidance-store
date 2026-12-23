@@ -71,6 +71,9 @@ object CanvasImageCache {
     }
 
     fun contains(id: String): Boolean = cache.get(id) != null
+
+    /** v64 K19 önbellekteki resim (yükleyici çağrılmaz; canlı efekt sonuçları için). */
+    fun peek(id: String): ImageBitmap? = cache.get(id)
 }
 
 /** Resim verisinin kaydı, yüklenmesi ve artık kullanılmayanların temizlenmesi. */

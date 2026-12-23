@@ -32,7 +32,9 @@ import org.robolectric.annotation.GraphicsMode
 class V47MenuRulesTest {
     @Test fun fourModesInOrder() {
         val expected = listOf(EditMode.SELECT, EditMode.DRAW, EditMode.ADD, EditMode.EDIT_PICK)
-        for (kind in listOf(CanvasKind.ART, CanvasKind.NOTES, CanvasKind.COMIC)) assertEquals(expected, modeToolbar(kind))
+        for (kind in listOf(CanvasKind.NOTES, CanvasKind.COMIC)) assertEquals(expected, modeToolbar(kind))
+        // v64 K18 vektörel ve sanatsal çizim kendi sırasında
+        assertEquals(listOf(EditMode.DRAW, EditMode.SELECT, EditMode.EDIT_PICK, EditMode.ADD), modeToolbar(CanvasKind.ART))
         // Taşı ve Genişlet Düzenle'nin aracı: mod menüsünde Düzenle seçili görünür, üst satırları kendi satırı
         assertEquals(EditMode.EDIT_PICK, EditMode.MOVE.menuFamily)
         assertEquals(EditMode.EDIT_PICK, EditMode.EXPAND.menuFamily)

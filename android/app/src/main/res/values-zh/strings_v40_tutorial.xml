@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v40 eğitimler: yenilikler grubu, basit resim ve basit not tanıtımları, güncellenen adımlar -->
 <resources>
-    <string name="tut40_offer_title_simple_art">欢迎使用简单绘图</string>
+    <string name="tut40_offer_title_simple_art">欢迎使用艺术绘图</string>
     <string name="tut40_offer_title_simple_notes">欢迎使用简单笔记</string>
     <string name="tut40_art">新功能：直尺、模板和移动</string>
     <string name="tut40_art_text">长按移动、移动背景、直尺、形状模板和 CMYK 保存。</string>
@@ -9,7 +9,7 @@
     <string name="tut40_notes_text">页面滑动条、有背景或无背景的图表、页码和页眉页脚、直尺、PDF 和保存位置。</string>
     <string name="tut40_comic">新功能：角色和背景</string>
     <string name="tut40_comic_text">现成角色和背景、页码、PDF 和 CBZ、直尺以及长按移动。</string>
-    <string name="tut40_simple_art">认识简单绘图</string>
+    <string name="tut40_simple_art">认识艺术绘图</string>
     <string name="tut40_simple_art_text">画笔、形状、上色、移动、文本框、背景、直尺和保存。</string>
     <string name="tut40_simple_notes">认识简单笔记</string>
     <string name="tut40_simple_notes_text">文字、笔、图表、直尺、移动、页面和 PDF。</string>

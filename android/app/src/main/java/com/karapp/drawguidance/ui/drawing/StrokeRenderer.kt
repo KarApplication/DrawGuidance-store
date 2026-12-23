@@ -48,6 +48,21 @@ object StrokeRenderer {
      * Elemana kırpma uygulanmışsa yalnızca kırpma dörtgeninin içi çizilir.
      */
     fun DrawScope.drawStroke(stroke: Stroke, offset: Offset = Offset.Zero) {
+        // v64 K19 canlı raster efekti: hazır sonuç resim olarak çizilir; yoksa arka planda hesaplanır (bu arada efektsiz)
+        if (stroke.style2?.rasterFx?.isNotEmpty() == true) {
+            val hit = V64LiveFx.cached(stroke) ?: if (!V64LiveFx.onMain()) V64LiveFx.now(stroke) else { V64LiveFx.request(stroke); null }
+            if (hit != null) {
+                val (img, r) = hit
+                drawIntoCanvas { c ->
+                    val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG or android.graphics.Paint.ANTI_ALIAS_FLAG)
+                    c.nativeCanvas.drawBitmap(img.asAndroidBitmap(), null,
+                        android.graphics.RectF(r.left + offset.x, r.top + offset.y, r.right + offset.x, r.bottom + offset.y), paint)
+                }
+                return
+            }
+            drawStroke(com.karapp.drawguidance.data.model.RasterFxOps.plain(stroke), offset)
+            return
+        }
         // v56 2E nesne karışım modu ve opaklık maskesi: eleman ara katmanda
         val st = stroke.style2
         if (st != null && (st.blend != com.karapp.drawguidance.data.model.LayerBlend.NORMAL || !st.opacityMask.isNullOrEmpty())) {

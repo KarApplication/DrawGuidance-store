@@ -17,7 +17,7 @@
     <string name="v52_live_auto_open">방송 자동으로 열기</string>
     <string name="v52_live_auto_open_hint">끄면 참여한 방송은 라이브 방송 페이지의 카드에서 엽니다</string>
     <string name="v52_home_practice">연습</string>
-    <string name="v52_home_practice_simple_hint">간단한 그리기로 단계별 연습</string>
+    <string name="v52_home_practice_simple_hint">예술 그리기로 단계별 연습</string>
     <string name="v52_home_practice_advanced_hint">고급 그리기의 모든 연습</string>
     <string name="v52_temp_shape_name">도형 편집(임시)</string>
     <string name="v52_temp_shape_hint">고급 그리기 모드에서 도형을 편집 중입니다. 저장을 누르면 이 캔버스의 모든 것이 노트의 도형을 대신합니다. 저장하지 않고 나가면 변경이 취소됩니다.</string>

@@ -37,7 +37,8 @@ enum V56ObjectCategory: String, CaseIterable {
             case .pathfinder: return vm.v56(.ADV_PATHFINDER)
             case .path_edit: return vm.v56(.ADV_NODES)
             case .repeat: return vm.v56(.ADV_TRANSFORM) || vm.v56(.ADV_REPEAT)
-            case .vector_fx: return vm.v56(.VECTOR_TOOLS)
+            // v64 K19 sanatsal çizimde de (vektör katmanındaki şekiller için)
+            case .vector_fx: return vm.v56(.VECTOR_TOOLS) || vm.store.canvas?.kind == .SIMPLE_ART
             }
         }
     }

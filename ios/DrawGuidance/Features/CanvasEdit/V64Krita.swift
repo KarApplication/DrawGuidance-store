@@ -127,6 +127,7 @@ extension EditorViewModel {
     }
 
     func toggleColorize() {
+        if !colorize { exclusiveTool(.COLORIZE) }
         colorize.toggle()
         if colorize { colorizeIds = []; if mode != .DRAW { setMode(.DRAW) } }
     }
@@ -166,6 +167,18 @@ extension EditorViewModel {
     func requestReference() {
         if !makeReference() { referencePick += 1; emit(.message(I18n.tr("Bir resim ekleyin; referans katmanına konur."))) }
     }
+
+    /// v64 K16 referans katmanı (kilitli, "Referans" adlı); yoksa nil.
+    func referenceLayerId() -> String? {
+        let name = I18n.tr("Referans")
+        return store.canvas?.layers.first { $0.locked && $0.name == name }?.id
+    }
+
+    /// v64 K16 referans görselini gizler ya da gösterir.
+    func toggleReferenceVisible() { if let id = referenceLayerId() { layers.toggleVisible(id) } }
+
+    /// v64 K16 referans görselini katmanıyla birlikte kaldırır.
+    func removeReference() { if let id = referenceLayerId() { layers.remove(id) } }
 
     func kritaGesture(_ pick: CanvasPick, _ points: [P], tolerance: Float = 8) {
         guard let c = store.canvas, let first = points.first, let last = points.last else { return }
@@ -251,6 +264,12 @@ struct V64KritaDrawTools: View {
             ChromeButton(icon: "bandage", label: L("v64_kr_smart_patch"), selected: vm.canvasPick == .SMART_PATCH, id: "v64_kr_smart_patch") { vm.toggleCanvasPick(.SMART_PATCH) }
             ChromeButton(icon: "ruler", label: L("v64_kr_measure"), selected: vm.canvasPick == .MEASURE, id: "v64_kr_measure") { vm.toggleCanvasPick(.MEASURE) }
             ChromeButton(icon: "photo", label: L("v64_kr_reference"), id: "v64_kr_reference") { vm.requestReference() }
+            // v64 K16 referans görselini gizle/göster ve kaldır
+            if let rid = vm.referenceLayerId(), let ref = store.canvas?.layers.first(where: { $0.id == rid }) {
+                ChromeButton(icon: ref.visible ? "eye.slash" : "eye", label: L(ref.visible ? "v64_kr_reference_hide" : "v64_kr_reference_show"),
+                             selected: !ref.visible, id: "v64_kr_reference_toggle") { vm.toggleReferenceVisible() }
+                ChromeButton(icon: "trash", label: L("v64_kr_reference_remove"), id: "v64_kr_reference_remove") { vm.removeReference() }
+            }
         }
     }
 }

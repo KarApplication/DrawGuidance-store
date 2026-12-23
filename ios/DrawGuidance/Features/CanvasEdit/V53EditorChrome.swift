@@ -246,7 +246,7 @@ struct AdvancedMenus: View {
     // Seç / Çiz / Ekle / Düzenle ve panel düğmeleri
     private var modeSelector: some View {
         ChromeBar(scroll: false, tag: "mode_selector") {
-            ForEach(EditMode.toolbar, id: \.self) { m in
+            ForEach(EditMode.toolbar(for: kind), id: \.self) { m in
                 ChromeButton(icon: Self.modeIcon(m), label: L(Self.modeLabel(m)), selected: vm.mode.menuFamily == m,
                              labelStyle: .below, id: "mode_\(m)", anchor: TutorialAnchor.mode(m)) { vm.chooseMode(m) }
                     .frame(maxWidth: .infinity)
@@ -322,6 +322,31 @@ struct AdvancedMenus: View {
         let artBucket = V64BucketRules.applies(kind)
         ChromeButton(icon: "paintpalette.fill", label: L(artBucket ? "v64_brush_color" : "v63_color"), selected: sheet == .color,
                      tint: Color(hex: brush.settings.colorHex), id: "color_button") { sheet = .color }
+        // v64 K18 vektörel ve sanatsal çizimde renk grubu (renk, damlalık, boya kutusu) bir arada; seyrek araçlar
+        // (alıştırma, yapı ve çizim yardımcıları, arka plan) sonda. Öteki modlarda eski sıra.
+        if artBucket {
+            eyedropperButton
+            fillButton(artBucket)
+            penButton
+            rulerButtons
+            V56DrawExtras(vm: vm)
+            rareButtons
+            backgroundButton
+        } else {
+            fillButton(artBucket)
+            if !notes {
+                eyedropperButton
+                penButton
+            }
+            rulerButtons
+            rareButtons
+            backgroundButton
+            // v56 K9 madde 8: parıltı fırçası, gölge ve ışık katmanı, doku Çiz menüsünde
+            V56DrawExtras(vm: vm)
+        }
+    }
+
+    @ViewBuilder private func fillButton(_ artBucket: Bool) -> some View {
         if artBucket {
             ChromeButton(icon: "drop.fill", label: L("fill_color"), selected: vm.bucket?.isGradient == false, id: "paint_button", anchor: TutorialAnchor.FILL) {
                 if vm.bucket?.isGradient == false { vm.stopBucket() } else { sheet = .bucket }
@@ -331,14 +356,21 @@ struct AdvancedMenus: View {
                 vm.chooseMode(vm.mode == .PAINT ? .DRAW : .PAINT)
             }
         }
-        if !notes {
-            ChromeButton(icon: "eyedropper", label: L("v43_eyedropper"), selected: vm.canvasPick == .EYEDROPPER, id: "eyedropper",
-                         anchor: TutorialAnchor.simple("eyedropper")) { vm.toggleCanvasPick(.EYEDROPPER) }
-            // v51 not almada kalem aracı (yol) yok
-            ChromeButton(icon: "scribble.variable", label: L("add_pen"), selected: vm.mode == .PEN, id: "pen_tool", anchor: TutorialAnchor.PEN) {
-                vm.chooseMode(vm.mode == .PEN ? .DRAW : .PEN)
-            }
+    }
+
+    private var eyedropperButton: some View {
+        ChromeButton(icon: "eyedropper", label: L("v43_eyedropper"), selected: vm.canvasPick == .EYEDROPPER, id: "eyedropper",
+                     anchor: TutorialAnchor.simple("eyedropper")) { vm.toggleCanvasPick(.EYEDROPPER) }
+    }
+
+    // v51 not almada kalem aracı (yol) yok
+    private var penButton: some View {
+        ChromeButton(icon: "scribble.variable", label: L("add_pen"), selected: vm.mode == .PEN, id: "pen_tool", anchor: TutorialAnchor.PEN) {
+            vm.chooseMode(vm.mode == .PEN ? .DRAW : .PEN)
         }
+    }
+
+    @ViewBuilder private var rulerButtons: some View {
         ChromeButton(icon: "ruler", label: L("v40_ruler"), selected: ruler.session == .RULER, id: "ruler_button", anchor: TutorialAnchor.RULER) {
             if ruler.session == .RULER { ruler.finish() } else { RulerOpen.ruler(vm, ruler) }
         }
@@ -346,6 +378,9 @@ struct AdvancedMenus: View {
                      id: "template_button", anchor: TutorialAnchor.TEMPLATE) {
             RulerOpen.template(vm, ruler)
         }
+    }
+
+    @ViewBuilder private var rareButtons: some View {
         if kind == .ART {
             ChromeButton(icon: "figure.strengthtraining.traditional", label: L("v50_practice"), selected: vm.practice.active, id: "practice_button") {
                 vm.practice.listOpen = true
@@ -360,15 +395,21 @@ struct AdvancedMenus: View {
         if kind == .ART {
             ChromeButton(icon: "squareshape.split.3x3", label: L("v52_helpers_short"), selected: vm.helpers.active, id: "helpers_button") { sheet = .helpers }
         }
+    }
+
+    private var backgroundButton: some View {
         ChromeButton(icon: "photo.on.rectangle", label: L("add_background"), id: "background_button", anchor: TutorialAnchor.BACKGROUND) { sheet = .background }
-        // v56 K9 madde 8: parıltı fırçası, gölge ve ışık katmanı, doku Çiz menüsünde
-        V56DrawExtras(vm: vm)
     }
 
     // Seç: dikdörtgen ve serbest seçim, damlalık, kopyala, gizle, sil, grup ve sıra
     @ViewBuilder private var selectRow: some View {
         // v64 K8 tek seçili tablonun araçları Seç satırının başında
         V64TableSelectTools(vm: vm, store: store)
+        // v64 K19 seçimde canlı efekt varsa: değiştir ve kaldır
+        if vm.selectionHasLiveFx {
+            ChromeButton(icon: "sparkles", label: L("v64_fx_edit_live"), id: "v64_fx_edit_live") { sheet = .effectsReplace }
+            ChromeButton(icon: "xmark.circle", label: L("v64_fx_clear_live"), id: "v64_fx_clear_live") { vm.clearLiveFx() }
+        }
         ChromeButton(icon: "rectangle.dashed", label: L("v43_select_rect"), selected: vm.canvasPick == .RECT_SELECT, id: "rect_select",
                      anchor: TutorialAnchor.simple("rect_select")) { vm.toggleCanvasPick(.RECT_SELECT) }
         ChromeButton(icon: "lasso", label: L("v43_select_lasso"), selected: vm.canvasPick == .LASSO_SELECT, id: "lasso_select", anchor: TutorialV56.LASSO_SELECT) {

@@ -38,9 +38,13 @@ final class ImageController: ObservableObject {
     }
 
     /// v64 K5–K7 elemanların önizleme pikselleri (kayıt yok; en çok [maxSide] kenar).
-    func preview(_ ids: Set<String>, _ maxSide: Int) async -> Texture? {
+    func preview(_ ids: Set<String>, _ maxSide: Int, dropLastFx: Bool = false) async -> Texture? {
         guard let c = store.canvas else { return nil }
-        let sel = c.strokes.filter { ids.contains($0.id) && !$0.hidden }
+        // v64 K19 canlı efekti değiştirirken önizleme son efekt olmadan
+        let sel = c.strokes.filter { ids.contains($0.id) && !$0.hidden }.map { s -> Stroke in
+            guard dropLastFx, var st = s.style2, !st.rasterFx.isEmpty else { return s }
+            st.rasterFx.removeLast(); var o = s; o.style2 = st; return o
+        }
         if sel.isEmpty { return nil }
         guard let bounds = sel.compactMap({ StrokeRenderer.paintBounds($0) }).reduce(nil as CGRect?, { acc, r in acc.map { $0.union(r) } ?? r }) else { return nil }
         let r = bounds.intersection(CGRect(x: 0, y: 0, width: CGFloat(c.width), height: CGFloat(c.height)))

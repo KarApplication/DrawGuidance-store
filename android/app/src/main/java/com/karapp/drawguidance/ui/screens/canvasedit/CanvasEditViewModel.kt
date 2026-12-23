@@ -452,6 +452,7 @@ class CanvasEditViewModel(
     val liquify = com.karapp.drawguidance.ui.screens.canvasedit.state.LiquifyController(store)
     /** v64 K2 vektörel çizimde Düzenle › Vektör araçları. */
     val vectorTools by lazy {
+        vectorToolsReady = true
         com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolsController(
             store,
             inkColor = { brush.inkColor() },
@@ -460,7 +461,28 @@ class CanvasEditViewModel(
             shapeStyle = { shapes.newShapeStyle() },
             selectInPolygon = { poly -> selection.selectInArea(add = false) { com.karapp.drawguidance.ui.screens.canvasedit.editor.AreaSelect.inside(poly, it) } },
             selectEnclosed = { poly -> selection.selectEnclosed(add = false) { b -> com.karapp.drawguidance.data.model.V64VectorTools.encloses(poly, b.left, b.top, b.right, b.bottom) } },
+            onToolStart = { exclusiveTool(ToolSlot.VECTOR) },
         )
+    }
+
+    /** v64 K17 aynı anda tek tuval aracı: hangi araç açıldı. */
+    enum class ToolSlot { PICK, VECTOR, COLORIZE, SHAPE, BRUSH }
+
+    private var vectorToolsReady = false
+
+    /**
+     * v64 K17 menülerde tek seçim: bir tuval aracı (alanla seçim, damlalık, boya kutusu, ölçü, akıllı yama; vektör
+     * şekillendirme araçları; renklendirme maskesi; sanatsal şekil/kalem; fırça seçimi) açılınca öbürleri kapanır.
+     * Birlikte gereken durumlar korunur: renklendirme fırçayla karalanır (fırça seçimi onu kapatmaz); simetri, ızgara,
+     * cetvel ve fırça hazır ayarları araç değildir.
+     */
+    fun exclusiveTool(keep: ToolSlot) {
+        if (keep != ToolSlot.PICK && _canvasPick.value != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE) {
+            _canvasPick.value = com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE
+            _bucket.value = null
+        }
+        if (keep != ToolSlot.VECTOR && vectorToolsReady && vectorTools.tool.value != null) vectorTools.stopTool()
+        if (keep != ToolSlot.COLORIZE && keep != ToolSlot.BRUSH && _colorize.value) { _colorize.value = false; colorizeIds.clear() }
     }
 
     /** v64 K3 Özellikler › Dönüştür: seçimin kutusu (sol, üst, sağ, alt). */
@@ -492,10 +514,10 @@ class CanvasEditViewModel(
     // ---------------------------------------------------------------- v64 K4 sanatsal çizim araçları
 
     /** Çizgi, elips, dikdörtgen, çokgen: şekil aracı. */
-    fun artisticShape(kind: ShapeKind) { vectorTools.stopTool(); selectShape(kind); kritaTool = true }
+    fun artisticShape(kind: ShapeKind) { exclusiveTool(ToolSlot.SHAPE); vectorTools.stopTool(); selectShape(kind); kritaTool = true }
 
     /** Çoklu çizgi ve Bezier eğrisi: kalem aracı. */
-    fun artisticPen() { vectorTools.stopTool(); startPen(); kritaTool = true }
+    fun artisticPen() { exclusiveTool(ToolSlot.SHAPE); vectorTools.stopTool(); startPen(); kritaTool = true }
 
     // ---------------------------------------------------------------- v64 K4c Krita gibi sanatsal çizim
 
@@ -539,6 +561,7 @@ class CanvasEditViewModel(
 
     /** Renklendirme maskesini açar/kapatır (açılınca Çiz'e geçilir). */
     fun toggleColorize() {
+        if (!_colorize.value) exclusiveTool(ToolSlot.COLORIZE)
         _colorize.value = !_colorize.value
         if (_colorize.value) { colorizeIds.clear(); if (_mode.value != EditMode.DRAW) setMode(EditMode.DRAW) }
     }
@@ -585,6 +608,18 @@ class CanvasEditViewModel(
 
     /** Referans görsel düğmesi: seçili resim referans olur; resim seçili değilse galeriden seçilen resim referans olur. */
     fun requestReference() { if (!makeReference()) _referencePick.value++ }
+
+    /** v64 K16 referans katmanı (kilitli, "Referans" adlı); yoksa null. */
+    fun referenceLayerId(): String? {
+        val name = com.karapp.drawguidance.i18n.I18n.tr("Referans")
+        return store.canvas.value?.layers?.firstOrNull { it.locked && it.name == name }?.id
+    }
+
+    /** v64 K16 referans görselini gizler ya da gösterir (tek geri alma adımı, kayda yazılır). */
+    fun toggleReferenceVisible() { referenceLayerId()?.let { layerOps.toggleVisible(it) } }
+
+    /** v64 K16 referans görselini katmanıyla birlikte kaldırır (geri alınabilir). */
+    fun removeReference() { referenceLayerId()?.let { layerOps.remove(it) } }
 
     private val _lastMeasure = MutableStateFlow<Pair<Offset, Offset>?>(null)
     /** Son ölçü (tuvalde çizgisiyle gösterilir). */
@@ -1317,6 +1352,8 @@ class CanvasEditViewModel(
     fun selectBrush(type: BrushType) {
         // v56 K10 madde 8: normal fırça seçilince parıltı/ışık/gölge/doku hazır ayarı kalkar
         cancelDrawPreset()
+        // v64 K17 fırça seçilince açık tuval aracı (ölçü, boya kutusu, vektör aracı…) kapanır
+        exclusiveTool(ToolSlot.BRUSH)
         brush.select(type)
         if (type != BrushType.ERASER) canvasPrefs.lastBrush = type.name
         if (v56(com.karapp.drawguidance.data.model.V56Flags.Feature.QUICK_BRUSH)) quickBrush.used(type)
@@ -1596,6 +1633,7 @@ class CanvasEditViewModel(
     /** Aracı açar; açıksa kapatır. Alanla seçim Seç modunda çalışır (gerekirse Seç'e geçilir). */
     fun toggleCanvasPick(pick: com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick) {
         val next = if (_canvasPick.value == pick) com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE else pick
+        if (next != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE) exclusiveTool(ToolSlot.PICK)
         _canvasPick.value = next
         if (next != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.BUCKET) _bucket.value = null
         // v64 K4c Krita seçim araçları Seç'te, akıllı yama ve ölçü Seç ya da Çiz'de
@@ -1619,6 +1657,7 @@ class CanvasEditViewModel(
     /** Boya kutusunu [paint] ile açar: Çiz ya da Seç'te kalınır (başka moddaysa Seç'e geçilir). */
     fun startBucket(paint: com.karapp.drawguidance.ui.screens.canvasedit.components.BucketPaint) {
         if (_mode.value != EditMode.SELECT && _mode.value != EditMode.DRAW) setMode(EditMode.SELECT)
+        exclusiveTool(ToolSlot.PICK)
         _bucket.value = paint
         _canvasPick.value = com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.BUCKET
     }
@@ -3635,22 +3674,55 @@ class CanvasEditViewModel(
             .mapTo(HashSet()) { it.id }.takeIf { it.isNotEmpty() }
     }
 
-    /** Önizleme kaynağı (küçültülmüş): seçili resim ya da hedef elemanların görüntüsü. */
-    suspend fun fxPreviewSource(maxSide: Int): android.graphics.Bitmap? =
-        if (fxSingleImage()) images.selectedPreviewSource(maxSide) else fxTargetIds()?.let { images.preview(it, maxSide) }
+    /** Önizleme kaynağı (küçültülmüş): seçili resim ya da hedef elemanların görüntüsü ([replaceLast]: son canlı efekt olmadan). */
+    suspend fun fxPreviewSource(maxSide: Int, replaceLast: Boolean = false): android.graphics.Bitmap? =
+        if (fxSingleImage()) images.selectedPreviewSource(maxSide) else fxTargetIds()?.let { images.preview(it, maxSide, dropLastFx = replaceLast) }
 
     /**
-     * Efekti uygular: seçili resme doğrudan; öteki elemanlar (fırça izleri, şekiller) önce tek resme çevrilir
-     * (Krita'daki gibi efekt piksellere uygulanır), sonra efekt. Hedef yoksa false.
+     * v64 K19 canlı efekt hedefi mi: vektörel çizimde bütün elemanlar; sanatsal çizimde vektör katmanındaki elemanlar.
+     * Boya katmanındaki fırça izleri Krita'daki gibi piksele çevrilir.
      */
-    fun applyFx(id: String, values: Map<String, Float>): Boolean {
+    fun fxLiveTarget(ids: Set<String>): Boolean {
+        val c = store.canvas.value ?: return false
+        val targets = c.strokes.filter { it.id in ids }
+        if (targets.isEmpty() || targets.any { !com.karapp.drawguidance.data.model.RasterFxOps.eligible(it) }) return false
+        return when (c.kind) {
+            com.karapp.drawguidance.data.model.CanvasKind.ART -> true
+            com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_ART -> targets.all { s -> c.layers.firstOrNull { it.id == com.karapp.drawguidance.data.model.Layers.of(s, c.layers) }?.vector == true }
+            else -> false
+        }
+    }
+
+    /**
+     * Efekti uygular: seçili resme doğrudan; vektör elemanlara canlı efekt olarak (eleman vektör kalır, sonradan
+     * değiştirilir ya da kaldırılır; v64 K19); boya katmanındaki izler önce tek resme çevrilir (Krita'daki gibi), sonra
+     * efekt. [replaceLast]: seçimdeki son canlı efektin yerine. Hedef yoksa false.
+     */
+    fun applyFx(id: String, values: Map<String, Float>, replaceLast: Boolean = false): Boolean {
         if (fxSingleImage()) { images.fxSelected(id, values); return true }
         val ids = fxTargetIds() ?: return false
+        if (fxLiveTarget(ids)) {
+            val c = store.canvas.value ?: return false
+            val fx = com.karapp.drawguidance.data.model.RasterFx(id, values)
+            store.commit(c.strokes.map { if (it.id in ids && com.karapp.drawguidance.data.model.RasterFxOps.eligible(it)) com.karapp.drawguidance.data.model.RasterFxOps.add(it, fx, replaceLast) else it })
+            return true
+        }
         viewModelScope.launch {
             images.rasterize(ids) ?: return@launch
             images.fxSelected(id, values)
         }
         return true
+    }
+
+    /** v64 K19 seçimdeki son canlı efekt (değiştirmek için) ya da null. */
+    fun selectionLiveFx(): com.karapp.drawguidance.data.model.RasterFx? =
+        store.canvas.value?.strokes?.firstOrNull { it.id in store.selection && com.karapp.drawguidance.data.model.RasterFxOps.has(it) }?.style2?.rasterFx?.lastOrNull()
+
+    /** v64 K19 seçimdeki canlı efektleri kaldırır (tek geri alma adımı). */
+    fun clearLiveFx() {
+        val c = store.canvas.value ?: return
+        if (c.strokes.none { it.id in store.selection && com.karapp.drawguidance.data.model.RasterFxOps.has(it) }) return
+        store.commit(c.strokes.map { if (it.id in store.selection) com.karapp.drawguidance.data.model.RasterFxOps.clear(it) else it })
     }
 
     /** Palet çıkarma: hedefin baskın renkleri renk paletine eklenir. */

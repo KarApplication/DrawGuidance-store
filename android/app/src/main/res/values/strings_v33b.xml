@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- v33 basit / gelişmiş çizim -->
-    <string name="canvas_kind_simple_art">Çizim</string>
+    <string name="canvas_kind_simple_art">Sanatsal Çizim</string>
     <string name="canvas_kind_simple_art_hint">Tek menü · 3 fırça grubu · 42 şekil (temel, doğa, eşyalar)</string>
     <string name="canvas_kind_simple_notes">Basit not alma</string>
     <string name="canvas_kind_simple_notes_hint">Tek menü · not kalemleri · 42 şekil · 10 diyagram · bütün formüller</string>
     <string name="canvas_kind_kids">Çocuklar için çizim</string>
     <string name="canvas_kind_kids_hint">86 çocuk şekli · çizgi film karakterleri · dokununca boyama</string>
-    <string name="canvas_kind_badge_simple_art">Basit</string>
+    <string name="canvas_kind_badge_simple_art">Sanatsal</string>
     <string name="canvas_kind_badge_simple_notes">Basit not</string>
     <string name="canvas_kind_badge_kids">Çocuk</string>
     <string name="canvas_kind_3d">3B şekil oluşturma</string>
     <string name="canvas_kind_3d_hint">3B tuval · 3B düzenleyicide açılır, 3B Şekillerim\'e kaydedilir</string>
-    <string name="drawing_group_simple">Basit çizim</string>
+    <string name="drawing_group_simple">Sanatsal çizim</string>
     <string name="drawing_group_simple_hint">Üstte tek menü, az ve anlaşılır seçenekler.</string>
     <string name="drawing_group_advanced">Gelişmiş çizim</string>
     <string name="drawing_group_advanced_hint">Bütün araçlar, modlar ve yapay zekâ özellikleri.</string>
     <string name="model3d_default_name">3B şekil</string>
     <string name="new_3d_title">Yeni 3B şekil</string>
     <string name="new_3d_hint">Adını yazın; 3B düzenleyici açılır. Kaydedince 3B Şekillerim\'de görünür (Tuvallerim\'de görünmez).</string>
-    <string name="home_new_simple">Basit çizim</string>
+    <string name="home_new_simple">Sanatsal çizim</string>
     <string name="home_new_simple_hint">Çizim, basit not, çocuklar için</string>
     <string name="home_new_advanced">Gelişmiş çizim</string>
     <string name="home_new_advanced_hint">Vektörel çizim, not, çizgi roman, 3B şekil</string>
-    <string name="home_kind_simple_art">Çizim</string>
+    <string name="home_kind_simple_art">Sanatsal Çizim</string>
     <string name="home_kind_simple_notes">Basit not</string>
     <string name="home_kind_kids">Çocuk çizimi</string>
     <string name="shape_cat_simple">Temel şekiller</string>

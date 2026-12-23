@@ -79,8 +79,8 @@ data class CanvasFormInitial(
     val width: Int = CanvasSizeTemplate.SQUARE.width,
     val height: Int = CanvasSizeTemplate.SQUARE.height,
     val backgroundColorHex: String = CanvasBackgroundSwatches.first(),
-    /** v30 yeni tuvallerde yapay zekâ öntanımlı açık. */
-    val aiEnabled: Boolean = true,
+    /** v64 K15 yeni tuvallerde yapay zekâ önerisi öntanımlı kapalı (kullanıcı açarsa tuvalde kalır). */
+    val aiEnabled: Boolean = false,
     val kind: CanvasKind = CanvasKind.ART,
     val background: com.karapp.drawguidance.data.model.BackgroundSpec = com.karapp.drawguidance.data.model.BackgroundSpec(),
 )

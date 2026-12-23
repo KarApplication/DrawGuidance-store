@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v40 eğitimler: yenilikler grubu, basit resim ve basit not tanıtımları, güncellenen adımlar -->
 <resources>
-    <string name="tut40_offer_title_simple_art">Добро пожаловать в простое рисование</string>
+    <string name="tut40_offer_title_simple_art">Добро пожаловать в художественное рисование</string>
     <string name="tut40_offer_title_simple_notes">Добро пожаловать в простые заметки</string>
     <string name="tut40_art">Новое: линейка, шаблон и перемещение</string>
     <string name="tut40_art_text">Перемещение удержанием, перемещение фона, линейка, шаблон фигуры и сохранение в CMYK.</string>
@@ -9,7 +9,7 @@
     <string name="tut40_notes_text">Прокрутка страниц, диаграммы с фоном и без, номера страниц, колонтитулы, линейка, PDF и место сохранения.</string>
     <string name="tut40_comic">Новое: персонажи и фоны</string>
     <string name="tut40_comic_text">Готовые персонажи и фоны, номера страниц, PDF и CBZ, линейка и перемещение удержанием.</string>
-    <string name="tut40_simple_art">Знакомство с простым рисованием</string>
+    <string name="tut40_simple_art">Знакомство с художественным рисованием</string>
     <string name="tut40_simple_art_text">Кисть, фигуры, покраска, перемещение, текстовое поле, фон, линейка и сохранение.</string>
     <string name="tut40_simple_notes">Знакомство с простыми заметками</string>
     <string name="tut40_simple_notes_text">Текст, ручка, диаграммы, линейка, перемещение, страницы и PDF.</string>

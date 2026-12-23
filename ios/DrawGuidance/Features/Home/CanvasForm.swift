@@ -182,7 +182,7 @@ struct CanvasFormSheet: View {
     static let paperSwatches = ["#FFFFFF", "#F6F1E7", "#E8EEF6", "#1E1E24", "#FDE7C8", "#D9F0E3"]
 
     init(isEditMode: Bool = false, kind: CanvasKind, kindChoices: [CanvasKind], name: String = "", width: Int? = nil, height: Int? = nil,
-         paperHex: String = "#FFFFFF", aiEnabled: Bool = true, background: BackgroundSpec = BackgroundSpec(),
+         paperHex: String = "#FFFFFF", aiEnabled: Bool = false, background: BackgroundSpec = BackgroundSpec(),
          onSubmit: @escaping (CanvasFormResult) -> Void) {
         self.isEditMode = isEditMode
         self.kindChoices = kindChoices

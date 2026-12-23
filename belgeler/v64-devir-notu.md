@@ -197,6 +197,16 @@ Plan `fen-sekilleri-genisletme-plani.md` depoda, claude.ai projesinde ve (23 Ara
 - Android–iOS test etiketleri karşılaştırıldı (v64): iOS'ta katman türü değiştirme etiketi ve sanatsal çizimde "Boya katmanı" adı eklendi.
 - `V44Test.simpleTopMenuHasSelectToolsAndEyedropper` K4 düzenine göre yeniden yazıldı (artık yok sayılmıyor).
 
+## K15–K20 (tamam, 23 Aralık 2026)
+
+- **K15:** basit çizimin adı her yerde "Sanatsal çizim" / modu "Sanatsal Çizim" (9 dil; `SIMPLE_ART` kimliği aynı). Yeni tuval formunda (`CanvasFormInitial.aiEnabled`) ve alıştırma tuvalinde yapay zekâ önerisi öntanımlı kapalı; çocuk tuvali değişmedi. iOS `CanvasForm` ve alıştırma aynı.
+- **K16:** referans görseli: Çiz satırında (Krita araçları) "Referansı gizle/göster" ve "Referansı kaldır" (`referenceLayerId`, `toggleReferenceVisible`, `removeReference`; geri alınabilir).
+- **K17:** aynı anda tek tuval aracı (`exclusiveTool(ToolSlot)`): alanla seçim/damlalık/boya kutusu/ölçü/akıllı yama (canvasPick), vektör şekillendirme aracı, renklendirme maskesi, sanatsal şekil/kalem ve fırça seçimi birbirini kapatır. Renklendirme fırçayla karalandığı için fırça seçimi onu kapatmaz; simetri, ızgara, cetvel ve fırça hazır ayarları araç sayılmaz.
+- **K18:** vektörel ve sanatsal çizimde mod sırası Çiz, Seç, Düzenle, Ekle (`modeToolbar`, iOS `EditMode.toolbar(for:)`); Çiz satırında renk grubu (renk, damlalık, boya kutusu) bir arada, seyrek araçlar (alıştırma, yapı ve çizim yardımcıları, arka plan) sonda (`artOrder`).
+- **K19:** vektör efektleri (Nesne › Vektör efektleri) sanatsal çizimde de. Efekt penceresindeki raster efektler vektör elemanlara canlı efekt: `VectorStyle.rasterFx: List<RasterFx>` (kayıtta yalnız doluysa yazılır), çizimde `V64LiveFx` efektsiz hali resme çevirip efektleri uygular, sonucu `CanvasImageCache`'te "fx:" anahtarıyla tutar (ana iş parçacığında hesaplanmaz; arka plan çizimlerinde hemen). Seç panelinde "Efekti değiştir" (pencere son efektle açılır, Değiştir son efektin yerine geçer) ve "Efektleri kaldır". Sanatsal çizimde boya katmanındaki izler eskisi gibi piksele çevrilir. iOS eşi `V64LiveFx.swift`, `RasterFxOps`.
+- **K20:** not almada alttaki Seç panelinin düğmeleri tek satır, yatay kaydırmalı (`ModeBar(scrollTiles)`); iOS alt panel satırları zaten yatay kaydırmalı.
+- Testler: Android `V64K15K20Test` (Rules 2, UI 5), güncellenen `V58ModeNamesTest`, `V30AiTest`, `CanvasFlowTest`, `V45EditorUiTest`, `V47MenuTest`, `V64K3Test`; iOS `V64K15K20Tests`, `V58Tests`. Regresyon (V64*, V63*, V39*, V52Table*, V45EditorUi, V47Menu, V17Logic, V30Ai): önceden bozuk `V39GatingUiTest` dışında geçti. Önceden bozuk: `V58ModeNamesTest.iosStringsAreRegenerated` (v59 K22'den beri `.lproj/Android.strings` yok), `CanvasFlowTest` (yeni tuval formu K1'de değişti).
+
 ## Sıradaki
 
 K9–K13 (plan belgesi gerekli); iOS derlemesi GitHub Actions ödemesi düzelince.

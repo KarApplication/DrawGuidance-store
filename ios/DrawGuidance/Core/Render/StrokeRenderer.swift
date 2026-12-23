@@ -5,6 +5,16 @@ import Foundation
 enum StrokeRenderer {
     /// Tek çizim: kırpma dörtgeni varsa içinde.
     static func drawStroke(_ c: CGContext, _ stroke: Stroke) {
+        // v64 K19 canlı raster efekti: hazır sonuç resim olarak; yoksa arka planda hesaplanır (bu arada efektsiz)
+        if !(stroke.style2?.rasterFx.isEmpty ?? true) {
+            var hit = V64LiveFx.cached(stroke)
+            if hit == nil {
+                if Thread.isMainThread { V64LiveFx.request(stroke) } else { hit = V64LiveFx.now(stroke) }
+            }
+            if let h = hit { Bitmaps.drawUpright(c, h.0, in: h.1); return }
+            drawStroke(c, RasterFxOps.plain(stroke))
+            return
+        }
         // v56 2E nesne karışım modu ve opaklık maskesi: eleman saydamlık katmanında
         if let st = stroke.style2, st.blend != .NORMAL || !(st.opacityMask ?? []).isEmpty {
             V56VectorPaint.withStyled(c, stroke, st) { drawStrokeBody(c, stroke) }

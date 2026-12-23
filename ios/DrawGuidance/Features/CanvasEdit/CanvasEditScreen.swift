@@ -214,6 +214,7 @@ struct CanvasEditScreen: View {
             case .bucket: V64BucketSheet(vm: vm, gradientMode: false)
             case .gradient: V64BucketSheet(vm: vm, gradientMode: true)
             case .effects: V64EffectsSheet(vm: vm)
+            case .effectsReplace: V64EffectsSheet(vm: vm, replacing: true)
             // v52 paylaşım ve yayın çizim sayfasının Diğer menüsünden
             case .share: NavigationStack { ShareView(mode: .send).toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("close")) { sheet = nil } } } }
             case .live: NavigationStack { ShareView(mode: .live).toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("close")) { sheet = nil } } } }
@@ -392,6 +393,8 @@ enum EditorSheet: String, Identifiable {
     case bucket, gradient
     /// v64 K5–K7 efekt penceresi
     case effects
+    /// v64 K19 canlı efekti değiştirme
+    case effectsReplace
     var id: String { rawValue }
 }
 

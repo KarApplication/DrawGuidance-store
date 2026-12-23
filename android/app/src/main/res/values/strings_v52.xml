@@ -17,7 +17,7 @@
     <string name="v52_live_auto_open">Yayını kendiliğinden aç</string>
     <string name="v52_live_auto_open_hint">Kapalıysa katılınan yayın Canlı tuval yayını sayfasındaki karttan açılır</string>
     <string name="v52_home_practice">Alıştırmalar</string>
-    <string name="v52_home_practice_simple_hint">Basit çizimle adım adım çizim alıştırmaları</string>
+    <string name="v52_home_practice_simple_hint">Sanatsal çizimle adım adım çizim alıştırmaları</string>
     <string name="v52_home_practice_advanced_hint">Gelişmiş çizimde tüm alıştırmalar</string>
     <string name="v52_temp_shape_name">Şekil düzenleme (geçici)</string>
     <string name="v52_temp_shape_hint">Şekli gelişmiş çizim modunda düzenliyorsun. Kaydet\'e dokununca tuvaldeki her şey nottaki şeklin yerine geçer; kaydetmeden çıkarsan değişiklikler atılır.</string>

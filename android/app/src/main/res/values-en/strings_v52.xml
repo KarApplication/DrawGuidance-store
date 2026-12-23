@@ -17,7 +17,7 @@
     <string name="v52_live_auto_open">Open broadcast automatically</string>
     <string name="v52_live_auto_open_hint">When off, a joined broadcast is opened from the card on the Live canvas broadcast page</string>
     <string name="v52_home_practice">Practices</string>
-    <string name="v52_home_practice_simple_hint">Step-by-step drawing practices with simple drawing</string>
+    <string name="v52_home_practice_simple_hint">Step-by-step drawing practices with artistic drawing</string>
     <string name="v52_home_practice_advanced_hint">All practices with advanced drawing</string>
     <string name="v52_temp_shape_name">Shape editing (temporary)</string>
     <string name="v52_temp_shape_hint">You are editing the shape in advanced drawing mode. Tap Save to put everything on this canvas in place of the shape in your note; leave without saving to discard changes.</string>

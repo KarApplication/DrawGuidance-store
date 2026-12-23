@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v40 eğitimler: yenilikler grubu, basit resim ve basit not tanıtımları, güncellenen adımlar -->
 <resources>
-    <string name="tut40_offer_title_simple_art">Welcome to simple drawing</string>
+    <string name="tut40_offer_title_simple_art">Welcome to artistic drawing</string>
     <string name="tut40_offer_title_simple_notes">Welcome to simple notes</string>
     <string name="tut40_art">New: ruler, template and moving</string>
     <string name="tut40_art_text">Hold to move, moving the background, the ruler, shape templates and CMYK saving.</string>
@@ -9,7 +9,7 @@
     <string name="tut40_notes_text">The page scrubber, diagrams with or without a background, page numbers, header and footer, the ruler, PDF and the save location.</string>
     <string name="tut40_comic">New: characters and backgrounds</string>
     <string name="tut40_comic_text">Ready-made characters and backgrounds, page numbers, PDF and CBZ, the ruler and hold to move.</string>
-    <string name="tut40_simple_art">Get to know simple drawing</string>
+    <string name="tut40_simple_art">Get to know artistic drawing</string>
     <string name="tut40_simple_art_text">Brush, shapes, paint, moving, text boxes, background, ruler and saving.</string>
     <string name="tut40_simple_notes">Get to know simple notes</string>
     <string name="tut40_simple_notes_text">Text, pen, diagrams, ruler, moving, pages and PDF.</string>

@@ -299,7 +299,8 @@ private struct HomeTab: View {
                     // v52 alıştırmalara doğrudan geçiş: alıştırma tuvali oluşturulur, alıştırma listesi açık gelir
                     kindRow(L("v52_home_practice"), L(g == .simple ? "v52_home_practice_simple_hint" : "v52_home_practice_advanced_hint"),
                             "figure.strengthtraining.traditional", "new_practice_\(g == .simple ? "SIMPLE" : "ADVANCED")") {
-                        let c = store.create(kind: g == .simple ? .SIMPLE_ART : .ART, name: L("v50_practice"))
+                        let pk: CanvasKind = g == .simple ? .SIMPLE_ART : .ART
+                        let c = store.create(kind: pk, name: L("v50_practice"), width: pk.defaultSize.width, height: pk.defaultSize.height, aiEnabled: false)
                         PracticeHandoff.put(c.localId, PracticeHandoff.LIST)
                         expanded = nil
                         onOpen(c)

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v40 eğitimler: yenilikler grubu, basit resim ve basit not tanıtımları, güncellenen adımlar -->
 <resources>
-    <string name="tut40_offer_title_simple_art">간단한 그리기에 오신 것을 환영해요</string>
+    <string name="tut40_offer_title_simple_art">예술 그리기에 오신 것을 환영해요</string>
     <string name="tut40_offer_title_simple_notes">간단한 노트에 오신 것을 환영해요</string>
     <string name="tut40_art">새 기능: 자, 템플릿, 이동</string>
     <string name="tut40_art_text">길게 눌러 이동, 배경 이동, 자, 도형 템플릿, CMYK 저장.</string>
@@ -9,7 +9,7 @@
     <string name="tut40_notes_text">페이지 스크러버, 배경 있는/없는 다이어그램, 페이지 번호와 머리글·바닥글, 자, PDF와 저장 위치.</string>
     <string name="tut40_comic">새 기능: 캐릭터와 배경</string>
     <string name="tut40_comic_text">기본 캐릭터와 배경, 페이지 번호, PDF와 CBZ, 자, 길게 눌러 이동.</string>
-    <string name="tut40_simple_art">간단한 그리기 알아보기</string>
+    <string name="tut40_simple_art">예술 그리기 알아보기</string>
     <string name="tut40_simple_art_text">붓, 도형, 칠하기, 이동, 글상자, 배경, 자, 저장.</string>
     <string name="tut40_simple_notes">간단한 노트 알아보기</string>
     <string name="tut40_simple_notes_text">글자, 펜, 다이어그램, 자, 이동, 페이지, PDF.</string>

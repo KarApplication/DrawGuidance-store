@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v40 eğitimler: yenilikler grubu, basit resim ve basit not tanıtımları, güncellenen adımlar -->
 <resources>
-    <string name="tut40_offer_title_simple_art">सरल ड्रॉइंग में आपका स्वागत है</string>
+    <string name="tut40_offer_title_simple_art">कलात्मक ड्रॉइंग में आपका स्वागत है</string>
     <string name="tut40_offer_title_simple_notes">सरल नोट्स में आपका स्वागत है</string>
     <string name="tut40_art">नया: रूलर, टेम्पलेट और खिसकाना</string>
     <string name="tut40_art_text">दबाकर खिसकाना, पृष्ठभूमि खिसकाना, रूलर, आकृति टेम्पलेट और CMYK सहेजना।</string>
@@ -9,7 +9,7 @@
     <string name="tut40_notes_text">पृष्ठ स्क्रबर, पृष्ठभूमि सहित या रहित आरेख, पृष्ठ संख्या, हेडर और फ़ुटर, रूलर, PDF और सहेजने का स्थान।</string>
     <string name="tut40_comic">नया: पात्र और पृष्ठभूमियाँ</string>
     <string name="tut40_comic_text">तैयार पात्र और पृष्ठभूमियाँ, पृष्ठ संख्या, PDF और CBZ, रूलर और दबाकर खिसकाना।</string>
-    <string name="tut40_simple_art">सरल ड्रॉइंग को जानें</string>
+    <string name="tut40_simple_art">कलात्मक ड्रॉइंग को जानें</string>
     <string name="tut40_simple_art_text">ब्रश, आकृतियाँ, रंगना, खिसकाना, टेक्स्ट बॉक्स, पृष्ठभूमि, रूलर और सहेजना।</string>
     <string name="tut40_simple_notes">सरल नोट्स को जानें</string>
     <string name="tut40_simple_notes_text">टेक्स्ट, पेन, आरेख, रूलर, खिसकाना, पृष्ठ और PDF।</string>

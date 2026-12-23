@@ -17,7 +17,7 @@
     <string name="v52_live_auto_open">प्रसारण अपने आप खोलें</string>
     <string name="v52_live_auto_open_hint">बंद होने पर शामिल हुआ प्रसारण लाइव कैनवस प्रसारण पृष्ठ के कार्ड से खोला जाता है</string>
     <string name="v52_home_practice">अभ्यास</string>
-    <string name="v52_home_practice_simple_hint">सरल ड्रॉइंग के साथ चरण-दर-चरण ड्रॉइंग अभ्यास</string>
+    <string name="v52_home_practice_simple_hint">कलात्मक ड्रॉइंग के साथ चरण-दर-चरण ड्रॉइंग अभ्यास</string>
     <string name="v52_home_practice_advanced_hint">उन्नत ड्रॉइंग के साथ सभी अभ्यास</string>
     <string name="v52_temp_shape_name">आकृति संपादन (अस्थायी)</string>
     <string name="v52_temp_shape_hint">आप उन्नत ड्रॉइंग मोड में आकृति संपादित कर रहे हैं। इस कैनवस की सभी चीज़ों को अपने नोट में आकृति की जगह रखने के लिए सहेजें पर टैप करें; बिना सहेजे जाने पर बदलाव छोड़ दिए जाते हैं।</string>

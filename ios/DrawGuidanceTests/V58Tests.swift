@@ -99,9 +99,10 @@ final class V58Tests: XCTestCase {
     /// v58 mod adları: gelişmiş resim "Vektörel Çizim", basit resim "Çizim" (Android ile aynı metinler, 9 dil).
     func testModeNames() throws {
         let expected: [String: (String, String)] = [
-            "tr": ("Vektörel Çizim", "Çizim"), "en": ("Vector Drawing", "Drawing"), "ar": ("رسم متجهي", "رسم"),
-            "ja": ("ベクター描画", "お絵かき"), "ko": ("벡터 드로잉", "드로잉"), "ru": ("Векторное рисование", "Рисование"),
-            "zh-Hans": ("矢量绘图", "绘画"), "hi": ("वेक्टर ड्रॉइंग", "ड्रॉइंग"), "kk": ("Векторлық сурет салу", "Сурет салу"),
+            // v64 K15: basit resim modu "Sanatsal Çizim"
+            "tr": ("Vektörel Çizim", "Sanatsal Çizim"), "en": ("Vector Drawing", "Artistic Drawing"), "ar": ("رسم متجهي", "الرسم الفني"),
+            "ja": ("ベクター描画", "アート描画"), "ko": ("벡터 드로잉", "예술 그리기"), "ru": ("Векторное рисование", "Художественное рисование"),
+            "zh-Hans": ("矢量绘图", "艺术绘图"), "hi": ("वेक्टर ड्रॉइंग", "कलात्मक ड्रॉइंग"), "kk": ("Векторлық сурет салу", "Көркем сурет салу"),
         ]
         for (lang, names) in expected {
             // v59 K22 tablolar sıkıştırılmış pakette

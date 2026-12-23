@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v40 eğitimler: yenilikler grubu, basit resim ve basit not tanıtımları, güncellenen adımlar -->
 <resources>
-    <string name="tut40_offer_title_simple_art">Basit çizime hoş geldin</string>
+    <string name="tut40_offer_title_simple_art">Sanatsal çizime hoş geldin</string>
     <string name="tut40_offer_title_simple_notes">Basit nota hoş geldin</string>
     <string name="tut40_art">Yeni: cetvel, kalıp ve taşıma</string>
     <string name="tut40_art_text">Basılı tutup taşıma, arka planı taşıma, cetvel, şekil kalıbı ve CMYK kaydetme.</string>
@@ -9,7 +9,7 @@
     <string name="tut40_notes_text">Sayfa kaydırıcı, zeminli ya da zeminsiz diyagram, sayfa numarası ve üst/alt bilgi, cetvel, PDF ve kaydetme yeri.</string>
     <string name="tut40_comic">Yeni: karakterler ve arka planlar</string>
     <string name="tut40_comic_text">Hazır karakterler ve arka planlar, sayfa numarası, PDF ve CBZ, cetvel ve basılı tutup taşıma.</string>
-    <string name="tut40_simple_art">Basit çizimi tanı</string>
+    <string name="tut40_simple_art">Sanatsal çizimi tanı</string>
     <string name="tut40_simple_art_text">Fırça, şekil, boya, taşıma, yazı kutusu, arka plan, cetvel ve kaydetme.</string>
     <string name="tut40_simple_notes">Basit notu tanı</string>
     <string name="tut40_simple_notes_text">Yazı, kalem, diyagram, cetvel, taşıma, sayfalar ve PDF.</string>

@@ -59,10 +59,49 @@ data class VectorStyle(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val effects: List<VectorEffect> = emptyList(),
     /** Efektlerden önceki geometri (efekt yokken null). */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val effectBase: EffectBase? = null,
+    /**
+     * v64 K19 canlı raster efektleri (efekt penceresinden): eleman vektör kalır; çizimde sırayla uygulanır, sonradan
+     * değiştirilir ya da kaldırılır.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val rasterFx: List<RasterFx> = emptyList(),
 ) {
     val isDefault: Boolean get() = this == VectorStyle()
     /** Yalnız şekil çiziminde etkili seçenekler var mı. */
-    val hasShapeOptions: Boolean get() = copy(blend = LayerBlend.NORMAL, opacityMask = null, effects = emptyList(), effectBase = null) != VectorStyle()
+    val hasShapeOptions: Boolean get() = copy(blend = LayerBlend.NORMAL, opacityMask = null, effects = emptyList(), effectBase = null, rasterFx = emptyList()) != VectorStyle()
+}
+
+/** v64 K19 canlı raster efekti: efekt kimliği (`V64Effects`) ve ayarları (öntanımlı olanlar yazılmaz). */
+@OptIn(ExperimentalSerializationApi::class)
+@Serializable
+data class RasterFx(
+    val id: String,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val values: Map<String, Float> = emptyMap(),
+)
+
+/** v64 K19 canlı efekt yardımcıları. */
+object RasterFxOps {
+    /** [s]'ye efekt ekler ([replaceLast]: son efektin yerine). */
+    fun add(s: Stroke, fx: RasterFx, replaceLast: Boolean = false): Stroke {
+        val st = s.style2 ?: VectorStyle()
+        val list = if (replaceLast && st.rasterFx.isNotEmpty()) st.rasterFx.dropLast(1) + fx else st.rasterFx + fx
+        return s.copy(style2 = st.copy(rasterFx = list))
+    }
+
+    /** Bütün canlı efektleri kaldırır. */
+    fun clear(s: Stroke): Stroke {
+        val st = s.style2 ?: return s
+        if (st.rasterFx.isEmpty()) return s
+        val next = st.copy(rasterFx = emptyList())
+        return s.copy(style2 = if (next.isDefault) null else next)
+    }
+
+    /** Efektsiz hali (çizimde efektten önceki görüntü). */
+    fun plain(s: Stroke): Stroke = clear(s)
+
+    fun has(s: Stroke): Boolean = s.style2?.rasterFx?.isNotEmpty() == true
+
+    /** Canlı efekt alabilen eleman: resim dışında görünen her şey (resme doğrudan uygulanır). */
+    fun eligible(s: Stroke): Boolean = s.brushType != BrushType.IMAGE && s.brushType != BrushType.ERASER && !s.hidden
 }
 
 /** v56 aşama 9C efekt türleri. */

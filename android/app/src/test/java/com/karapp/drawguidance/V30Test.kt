@@ -158,7 +158,7 @@ class V30HideTest : V30EditorBase() {
 }
 
 /**
- * v30 tuvalin yapay zekâ ayarı: yeni tuval formunda öntanımlı açık; düzenleyicinin ⋮ menüsünden kapatılınca o tuvalde
+ * v30 tuvalin yapay zekâ ayarı (v64 K15: yeni tuval formunda öntanımlı kapalı); düzenleyicinin ⋮ menüsünden kapatılınca o tuvalde
  * çizim önerisi gösterilmez, ayar tuvalle saklanır; yeniden açılınca öneriler döner.
  */
 @RunWith(AndroidJUnit4::class)
@@ -168,9 +168,12 @@ class V30AiTest : V30EditorBase() {
     @Test
     fun canvasAiSettingGatesSuggestions() {
         createCanvasAndOpen("Yapay")
-        assertTrue("yeni tuvalde yapay zekâ açık", canvas().aiEnabled)
+        // v64 K15: yeni tuvalde yapay zekâ önerisi öntanımlı kapalı; önce açılır, sonra kapatılıp denenir
+        assertTrue("yeni tuvalde yapay zekâ kapalı", !canvas().aiEnabled)
         compose.onNodeWithContentDescription("Diğer seçenekler").performClick()
         waitFor { exists("ai_menu_item") }
+        compose.onNodeWithTag("ai_menu_item").performClick()
+        waitFor { canvas().aiEnabled }
         compose.onNodeWithTag("ai_menu_item").performClick()
         waitFor { !canvas().aiEnabled }
         SystemBack.press()

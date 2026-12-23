@@ -328,6 +328,7 @@ fun CanvasEditScreen(
     var bucketSheet by remember { mutableStateOf<Boolean?>(null) }
     // v64 K5–K7 efekt penceresi
     var fxOpen by rememberSaveable { mutableStateOf(false) }
+    var fxReplace by rememberSaveable { mutableStateOf(false) }
     val v56Area by viewModel.area.collectAsState()
     val harmonyDraft by viewModel.harmonyDraft.collectAsState()
     val placeDraft by viewModel.placeDraft.collectAsState()
@@ -957,6 +958,8 @@ fun CanvasEditScreen(
     val selectionKind = remember(canvas?.strokes, selectedIds) { viewModel.selectionKind(selectedIds) }
     // v64 K8 tek seçili tablonun araçları Seç panelinin başında (satır/sütun, başlıklar, çizgiler, ayarlar)
     val selectedTableStroke = remember(canvas?.strokes, selectedIds) { viewModel.tables.selectedTable() }
+    // v64 K19 seçimde canlı raster efekti var mı
+    val selectionHasLiveFx = remember(canvas?.strokes, selectedIds) { canvas?.strokes?.any { it.id in selectedIds && com.karapp.drawguidance.data.model.RasterFxOps.has(it) } == true }
     val selectedTableItems = com.karapp.drawguidance.ui.screens.canvasedit.components.v64TableSelectItems(viewModel, selectedTableStroke)
     // v56 K9 madde 11: gelişmiş çizimde seçimi düzenleyen araçlar (Dönüştür, Yansıma, Nesne…) Seç yerine Düzenle satırında
     val editInEditRow = viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.TRANSFORM_PANEL)
@@ -973,7 +976,10 @@ fun CanvasEditScreen(
     val inkEditItems = com.karapp.drawguidance.ui.screens.canvasedit.components.v56InkEditItems(viewModel, editInEditRow && selectionKind == SelectionKind.INK) { inkColorOpen = true }
     val toolItems: List<ToolItem>? = when (mode.rowKind) {
         ToolRowKind.DRAW -> null
-        ToolRowKind.SELECT -> selectedTableItems + listOf(
+        ToolRowKind.SELECT -> selectedTableItems + (if (selectionHasLiveFx) listOf(
+            ToolItem(Icons.Filled.AutoAwesome, stringResource(R.string.v64_fx_edit_live), { fxReplace = true; fxOpen = true }, tag = "v64_fx_edit_live_row"),
+            ToolItem(Icons.Filled.Close, stringResource(R.string.v64_fx_clear_live), { viewModel.clearLiveFx() }, tag = "v64_fx_clear_live_row"),
+        ) else emptyList()) + listOf(
             // v43 dikdörtgenle ve kalemle alan seçimi, damlalık (tuvale çizmez)
             ToolItem(com.karapp.drawguidance.ui.screens.canvasedit.components.V44Icons.RectSelect, stringResource(R.string.v43_select_rect), { viewModel.toggleCanvasPick(com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.RECT_SELECT) }, selected = canvasPick == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.RECT_SELECT),
             ToolItem(com.karapp.drawguidance.ui.screens.canvasedit.components.V44Icons.FreeSelect, stringResource(R.string.v43_select_lasso), { viewModel.toggleCanvasPick(com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.LASSO_SELECT) }, selected = canvasPick == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.LASSO_SELECT, tag = "select_lasso"),
@@ -1107,6 +1113,7 @@ fun CanvasEditScreen(
             onStructure = if (kind == com.karapp.drawguidance.data.model.CanvasKind.ART || kind == com.karapp.drawguidance.data.model.CanvasKind.COMIC) ({ structureGuide.sheet = true }) else null,
             structureActive = structureGuide.active || structureGuide.sheet,
             drawExtras = com.karapp.drawguidance.ui.screens.canvasedit.components.v56DrawExtraItems(viewModel) { textureToolOpen = true },
+            artOrder = kind == com.karapp.drawguidance.data.model.CanvasKind.ART || kind == com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_ART,
             onColor = { colorToolOpen = true },
             colorActive = colorToolOpen,
         )
@@ -1294,6 +1301,11 @@ fun CanvasEditScreen(
         }))
         if (selectedImage != null) add(com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(editImageText, Icons.Filled.Image, viewModel::editSelectedImage))
         if (selectedFormula != null) add(com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(editFormulaText, Icons.Filled.Functions, { viewModel.editFormula() }))
+        // v64 K19 seçimde canlı efekt varsa: değiştir ve kaldır
+        if (selectionHasLiveFx) {
+            add(com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(stringResource(R.string.v64_fx_edit_live), Icons.Filled.AutoAwesome, { fxReplace = true; fxOpen = true }, tag = "v64_fx_edit_live"))
+            add(com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(stringResource(R.string.v64_fx_clear_live), Icons.Filled.Close, { viewModel.clearLiveFx() }, tag = "v64_fx_clear_live"))
+        }
         // v64 K8 seçili tablo: satır/sütun, başlıklar, çizgiler ve ayarlar alttaki Seç panelinde
         selectedTableItems.forEach { t ->
             add(com.karapp.drawguidance.ui.screens.canvasedit.components.ModeAction(t.label, t.icon, t.onClick, primary = t.selected, enabled = t.enabled, tag = t.tag))
@@ -2032,6 +2044,7 @@ fun CanvasEditScreen(
                     shapeTools = shapeToolList,
                     onPartStyle = { partStyleOpen = true },
                     selectionActions = selectionActions,
+                    scrollTiles = canvas?.kind == com.karapp.drawguidance.data.model.CanvasKind.NOTES,
                     title = when (mode) {
                         EditMode.FORMULA -> formulaTemplate?.let { "${modeLabelText(mode)}: ${com.karapp.drawguidance.i18n.I18n.tr(it.title)}" }
                         EditMode.SHAPE -> if (arrowFromBox != null) stringResource(R.string.mode_hint_arrow_from) else null
@@ -3127,11 +3140,16 @@ fun CanvasEditScreen(
             )
         }
         if (fxOpen) {
+            // v64 K19 "Efekti değiştir": seçimdeki son canlı efekt açılır, Uygula onun yerine geçer
+            val editing = remember(fxReplace) { if (fxReplace) viewModel.selectionLiveFx() else null }
             com.karapp.drawguidance.ui.screens.canvasedit.components.V64EffectsSheet(
-                source = { side -> viewModel.fxPreviewSource(side) },
-                onApply = { id, v -> viewModel.applyFx(id, v) },
+                source = { side -> viewModel.fxPreviewSource(side, replaceLast = editing != null) },
+                onApply = { id, v -> viewModel.applyFx(id, v, replaceLast = editing != null) },
                 onExtractPalette = viewModel::extractPalette,
-                onDismiss = { fxOpen = false },
+                onDismiss = { fxOpen = false; fxReplace = false },
+                initialId = editing?.id,
+                initialValues = editing?.values.orEmpty(),
+                replacing = editing != null,
             )
         }
         bucketSheet?.let { gradientMode ->

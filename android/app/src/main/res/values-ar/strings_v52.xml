@@ -17,7 +17,7 @@
     <string name="v52_live_auto_open">فتح البث تلقائيًا</string>
     <string name="v52_live_auto_open_hint">عند الإيقاف يُفتح البث من البطاقة في صفحة بث اللوحة المباشر</string>
     <string name="v52_home_practice">التمارين</string>
-    <string name="v52_home_practice_simple_hint">تمارين رسم خطوة بخطوة بالرسم البسيط</string>
+    <string name="v52_home_practice_simple_hint">تمارين رسم خطوة بخطوة بالرسم الفني</string>
     <string name="v52_home_practice_advanced_hint">جميع التمارين في الرسم المتقدم</string>
     <string name="v52_temp_shape_name">تحرير الشكل (مؤقت)</string>
     <string name="v52_temp_shape_hint">أنت تحرر الشكل في وضع الرسم المتقدم. اضغط حفظ ليحل كل ما في هذه اللوحة محل الشكل في ملاحظتك؛ وإذا خرجت دون حفظ تُلغى التغييرات.</string>
