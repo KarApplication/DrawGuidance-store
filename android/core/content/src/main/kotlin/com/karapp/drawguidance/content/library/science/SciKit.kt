@@ -2,6 +2,7 @@ package com.karapp.drawguidance.content.library.science
 
 import com.karapp.drawguidance.content.vector.INK_COLOR
 import com.karapp.drawguidance.content.vector.P
+import com.karapp.drawguidance.content.vector.VPath
 import com.karapp.drawguidance.content.vector.VectorBuilder
 import kotlin.math.PI
 import kotlin.math.abs
@@ -51,6 +52,29 @@ internal fun togP(key: String, title: String, id: String): ParamDef = ParamDef(k
 /** Serbest yazı (ör. DNA dizisi). */
 internal fun txtP(key: String, title: String, def: String): ParamDef = ParamDef(key, "", title, ParamKind.TEXT, defaultText = def)
 
+/** Metin araçları (iki platformda aynı): harfler, ayrılmış parçalar, büyük harf, son ek. */
+internal fun chars(s: String): List<String> = s.map { it.toString() }
+internal fun parts(s: String, sep: String): List<String> = s.split(sep).map { it.trim() }.filter { it != "" }
+internal fun upr(s: String): String = s.uppercase(java.util.Locale.ROOT)
+internal fun lwr(s: String): String = s.lowercase(java.util.Locale.ROOT)
+internal fun has(s: String, x: String): Boolean = s.contains(x)
+internal fun joined(l: List<String>, sep: String): String = l.joinToString(sep)
+
+private fun hexOf(s: String): IntArray { val v = s.drop(1).take(6).toInt(16); return intArrayOf(v shr 16, (v shr 8) and 255, v and 255) }
+private val mixed = java.util.concurrent.ConcurrentHashMap<String, String>()
+/** İki rengin karışımı ([t] 0: [a], 1: [b]). */
+internal fun mixC(a: String, b: String, t: Double): String = mixed.getOrPut("$a$b${(t * 1000).toInt()}") {
+    val x = hexOf(a); val y = hexOf(b); val q = (t * 1000).toInt() / 1000.0
+    "#" + (0..2).joinToString("") { val v = floor(x[it] + (y[it] - x[it]) * q + 0.5).toInt().coerceIn(0, 255); "0123456789ABCDEF"[v / 16].toString() + "0123456789ABCDEF"[v % 16] }
+}
+
+/** Etiket dili: uygulama [look]'u verir (dil kodu, boşsa uygulamanın dili; Türkçe ad → ad). Yazıya eklenen [KEEP] yeniden çevrilmesini önler. */
+object SciLang {
+    internal const val KEEP = "\u200B"
+    @Volatile var look: (String, String) -> String = { _, s -> s }
+    internal fun name(lang: String, s: String): String = look(lang, s)
+}
+
 /** Birim kutuya değil sanal tuvale Double koordinatlarla çizen kalem. */
 internal class Pen(val b: VectorBuilder, val lb: Lb) {
     fun line(x1: Double, y1: Double, x2: Double, y2: Double): VectorBuilder.Part = b.line(x1.toFloat(), y1.toFloat(), x2.toFloat(), y2.toFloat())
@@ -66,6 +90,8 @@ internal class Pen(val b: VectorBuilder, val lb: Lb) {
     fun dot(x: Double, y: Double, r: Double = 0.014, color: String = INK_COLOR): VectorBuilder.Part = circle(x, y, r).fill(color).noStroke()
     fun hatch(x1: Double, y1: Double, x2: Double, y2: Double, side: Double = 1.0) { b.hatch(x1.toFloat(), y1.toFloat(), x2.toFloat(), y2.toFloat(), side.toFloat()) }
     fun coil(x1: Double, y1: Double, x2: Double, y2: Double, turns: Int, r: Double) { b.coil(x1.toFloat(), y1.toFloat(), x2.toFloat(), y2.toFloat(), turns, r.toFloat()) }
+    /** Yazının yaklaşık genişliği. */
+    fun tw(s: String, size: Double): Double = lb.width(s, size.toFloat()).toDouble()
     fun ray(xy: List<Double>, color: String = Sc.RAY) { b.ray(*FloatArray(xy.size) { xy[it].toFloat() }, color = color) }
 
     /** Ortalı ve sola dayalı yazı. */
@@ -174,5 +200,6 @@ internal fun gravP(): ParamDef = ParamDef("g", "g", "Yer çekimi ivmesi", defaul
 
 /** v64 K13'te eklenen parametreli şekiller (kütüphanedeki sırayla). */
 internal val SCI_PHYSICS: List<ParamModel> get() = SCI_MECHANICS + SCI_MATTER + SCI_ELECTRIC + SCI_WAVES
-internal val SCI_MODELS: List<ParamModel> get() = SCI_PHYSICS + SCI_CHEMISTRY
+internal val SCI_BIOLOGY: List<ParamModel> get() = SCI_CELL + SCI_ECOLOGY + SCI_BODY
+internal val SCI_MODELS: List<ParamModel> get() = SCI_PHYSICS + SCI_CHEMISTRY + SCI_BIOLOGY + SCI_ORGANS
 internal fun <T> ArrayList<T>.dropLast1() { removeAt(size - 1) }

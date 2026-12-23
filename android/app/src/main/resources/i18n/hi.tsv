@@ -4831,3 +4831,738 @@ Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çiz
 Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	मिलाई मात्रा बफ़र क्षमता से अधिक है: pH अब स्थिर नहीं रहता।
 İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	दोनों अर्ध-सेल समान हैं: वोल्टेज नहीं बनता। भिन्न धातु या सांद्रता चुनें।
 Sıvının hacmi kabın hacminden büyük: taşar.	द्रव का आयतन पात्र से अधिक है: छलक जाएगा।
+2n = 2	2n = 2
+2n = 4	2n = 4
+2n = 6	2n = 6
+A	A
+C	C
+G	G
+T	T
+AA	AA
+Aa	Aa
+aa	aa
+klx	klx
+log N	log N
+Türkçe	Türkçe
+English	English
+Русский	Русский
+Қазақша	Қазақша
+العربية	العربية
+हिन्दी	हिन्दी
+中文	中文
+日本語	日本語
+한국어	한국어
+A bandı (değişmez)	A पट्टी (स्थिर)
+ATP harcanmaz	ATP खर्च नहीं होता
+ATP harcanır	ATP खर्च होता है
+ATP harcanır, zar kesecik oluşturur	ATP खर्च होता है, झिल्ली पुटिका बनाती है
+Akciğer atardamarı	फुप्फुस धमनी
+Akciğer toplardamarı	फुप्फुस शिरा
+Akciğer hacmi artar	फेफड़ों का आयतन बढ़ता है
+Akciğer hacmi azalır	फेफड़ों का आयतन घटता है
+Akson	अक्षतंतु
+Akson ucu	अक्षतंतु सिरा
+akson ucu	अक्षतंतु सिरा
+Aktif taşıma	सक्रिय परिवहन
+Akyuvar	श्वेत रक्त कोशिका
+Alel	युग्मविकल्पी
+alel	युग्मविकल्पी
+Alt ana toplardamar	अधर महाशिरा
+Üst ana toplardamar	ऊर्ध्व महाशिरा
+Alveolde CO₂ basıncı	कूपिका में CO₂ दाब
+Alveolde O₂ basıncı	कूपिका में O₂ दाब
+Kirli kanda CO₂ basıncı	विऑक्सीजनित रक्त में CO₂ दाब
+Kirli kanda O₂ basıncı	विऑक्सीजनित रक्त में O₂ दाब
+Alveolde gaz değişimi	कूपिका में गैस विनिमय
+Alveoldeki O₂ basıncı kandakinden yüksek değil: oksijen kana geçmez.	कूपिका में O₂ दाब रक्त से अधिक नहीं: ऑक्सीजन रक्त में नहीं जाती।
+Kandaki CO₂ basıncı alveoldekinden yüksek değil: karbondioksit dışarı verilemez.	रक्त में CO₂ दाब कूपिका से अधिक नहीं: कार्बन डाइऑक्साइड बाहर नहीं जा सकती।
+Alın lobu (frontal)	ललाट पालि
+Artkafa lobu (oksipital)	पश्चकपाल पालि
+Yan lob (parietal)	पार्श्विका पालि
+Şakak lobu (temporal)	शंख पालि
+Amilaz	एमाइलेज
+amilaz	एमाइलेज
+Pepsin	पेप्सिन
+Tripsin	ट्रिप्सिन
+Anafaz	पश्चावस्था
+Anafaz I	पश्चावस्था I
+Anafaz II	पश्चावस्था II
+Metafaz	मध्यावस्था
+Metafaz I	मध्यावस्था I
+Metafaz II	मध्यावस्था II
+Profaz	पूर्वावस्था
+Profaz I	पूर्वावस्था I
+Telofaz	अंत्यावस्था
+Telofaz I	अंत्यावस्था I
+İnterfaz	अंतरावस्था
+İki yavru hücre	दो संतति कोशिकाएँ
+Dört yavru hücre	चार संतति कोशिकाएँ
+Mitoz	समसूत्री विभाजन
+Mayoz	अर्धसूत्री विभाजन
+Mitoz ve mayoz	समसूत्री और अर्धसूत्री विभाजन
+Mitozun evresi	समसूत्री विभाजन की अवस्था
+Mayozun evresi	अर्धसूत्री विभाजन की अवस्था
+Bölünme	विभाजन
+Kromozom sayısı	गुणसूत्रों की संख्या
+Ayrılma	पृथक्करण
+Anlamlı zincir	कूटलेखन रज्जुक
+Kalıp zincir	टेम्पलेट रज्जुक
+Yazılan zincir	लिखा गया रज्जुक
+Anne	माता
+Baba	पिता
+Anne genotipi	माता का जीनप्ररूप
+Baba genotipi	पिता का जीनप्ररूप
+Anne ve babanın genotipi aynı karakterler için yazılmalı (aynı harfler, aynı sırada).	माता-पिता के जीनप्ररूप समान लक्षणों के लिए लिखें (समान अक्षर, समान क्रम)।
+Genotip okunamadı: her karakterin iki aleli olmalı ve aynı harfle yazılmalı. Örnek: Aa ya da AaBb.	जीनप्ररूप पढ़ा नहीं गया: हर लक्षण के दो युग्मविकल्पी एक ही अक्षर से लिखें। उदाहरण: Aa या AaBb।
+X'e bağlı kalıtımda annenin iki, babanın bir aleli vardır. Örnek: anne Aa, baba A.	X-सहलग्न वंशागति में माता के दो और पिता का एक युग्मविकल्पी होता है। उदाहरण: माता Aa, पिता A।
+Genotip oranı	जीनप्ररूप अनुपात
+Fenotip oranı	लक्षणप्ररूप अनुपात
+Kalıtım	वंशागति
+Tam baskınlık	पूर्ण प्रभाविता
+Eksik baskınlık	अपूर्ण प्रभाविता
+Eş baskınlık	सहप्रभाविता
+X'e bağlı	X-सहलग्न
+X'e bağlı çekinik	X-सहलग्न अप्रभावी
+Çekinik	अप्रभावी
+Baskın	प्रभावी
+Punnett karesi	पनेट वर्ग
+Soyağacı	वंशावली
+Taşıyıcılar	वाहक
+Taşıyıcıları gizle	वाहक छिपाएँ
+taşıyıcı	वाहक
+hasta	प्रभावित
+Çocuklar (E erkek, K kız, + hasta)	बच्चे (E पुरुष, K स्त्री, + प्रभावित)
+Çocuk listesi okunamadı. Örnek yazım: E- K+ E-. E erkek, K kız; + hasta, - sağlıklı; en çok 7 çocuk.	बच्चों की सूची पढ़ी नहीं गई। उदाहरण: E- K+ E-। E (या M) पुरुष, K (या F) स्त्री; + प्रभावित, - स्वस्थ; अधिकतम 7 बच्चे।
+İşaretli birey seçilen kalıtım tipiyle çelişiyor: bu anne ve babadan böyle bir çocuk olamaz.	चिह्नित व्यक्ति चुनी गई वंशागति से मेल नहीं खाता: इन माता-पिता की ऐसी संतान नहीं हो सकती।
+Antijen	प्रतिजन
+Antikor ve antijen	प्रतिरक्षी और प्रतिजन
+Antikor yalnız kendi antijenine bağlanır	प्रतिरक्षी केवल अपने प्रतिजन से जुड़ता है
+Biçimi uymayan antijene bağlanamaz	भिन्न आकार के प्रतिजन से नहीं जुड़ सकता
+Antikorun yapısı	प्रतिरक्षी की संरचना
+Uyan antijen	मेल खाता प्रतिजन
+Uymayan antijen	मेल न खाता प्रतिजन
+Bağlanma	बंधन
+Yaklaşma	निकट आना
+Bağışıklık yanıtı ve aşı	प्रतिरक्षा अनुक्रिया और टीका
+Aşı	टीका
+aşı	टीका
+Hastalık	रोग
+ilk hastalık	पहला रोग
+İlk karşılaşma	पहला संपर्क
+İkinci karşılaşma	दूसरा संपर्क
+Yalnız ilk karşılaşma	केवल पहला संपर्क
+Karşılaştırma	तुलना
+birincil yanıt	प्राथमिक अनुक्रिया
+ikincil yanıt: hızlı ve güçlü	द्वितीयक अनुक्रिया: तेज़ और प्रबल
+bellek hücreleri	स्मृति कोशिकाएँ
+mikrop	रोगाणु
+antikor	प्रतिरक्षी
+gün	दिन
+yıl	वर्ष
+Aort	महाधमनी
+Apandis	अपेंडिक्स
+Atım hacmi	स्ट्रोक आयतन
+Av–avcı ilişkisi	शिकारी–शिकार संबंध
+Av–avcı düzlemi	शिकार–शिकारी तल
+Zamana göre	समय के साथ
+Avcının ölüm hızı	शिकारी मृत्यु दर
+Avlanma hızı	शिकार दर
+Avın avcıya katkısı	शिकार से शिकारी को लाभ
+Avın çoğalma hızı	शिकार की वृद्धि दर
+Başlangıçta av	आरंभिक शिकार
+Başlangıçta avcı	आरंभिक शिकारी
+avcı	शिकारी
+Azot döngüsünde vurgulanan	नाइट्रोजन चक्र में हाइलाइट
+Karbon döngüsünde vurgulanan	कार्बन चक्र में हाइलाइट
+Su döngüsünde vurgulanan	जल चक्र में हाइलाइट
+Madde döngüleri	पदार्थ चक्र
+Döngü	चक्र
+Açılan bölüm	खुला भाग
+Ağ tabaka (retina)	दृष्टिपटल (रेटिना)
+Aşama	चरण
+Bakteri büyüme eğrisi	जीवाणु वृद्धि वक्र
+Bakteriyle bölünme	जीवाणु के साथ विभाजन
+Baldır kemiği	बहिर्जंघिका
+Kaval kemiği	अंतर्जंघिका
+Uyluk kemiği	ऊर्विका
+Diz kapağı	घुटने की चक्की
+Leğen kemiği	श्रोणि
+Pazı kemiği	प्रगंडिका
+Ön kol kemiği	बहिःप्रकोष्ठिका
+Dirsek kemiği	अंतःप्रकोष्ठिका
+Köprücük kemiği	हँसुली
+Göğüs kemiği	उरोस्थि
+Kaburga	पसली
+Omurga	मेरुदंड
+Çene kemiği	जबड़े की हड्डी
+Basamak sayısı	स्तरों की संख्या
+Baz sayısı 3'ün katı değil: sondaki bazlar okunmaz.	क्षारकों की संख्या 3 का गुणज नहीं: अंतिम क्षारक नहीं पढ़े जाते।
+Baz çifti	क्षारक युग्म
+Bazın yeri	क्षारक का स्थान
+Bazın yeri dizinin uzunluğundan büyük.	क्षारक का स्थान अनुक्रम की लंबाई से अधिक है।
+Yeni baz	नया क्षारक
+Başlangıç kodonu (AUG) yok: protein sentezi başlamaz.	आरंभ कोडॉन (AUG) नहीं: प्रोटीन संश्लेषण शुरू नहीं होता।
+Bitir kodonu (UAA, UAG, UGA) yok: zincir dizinin sonunda yarım kalır.	समापन कोडॉन (UAA, UAG, UGA) नहीं: शृंखला अंत में अधूरी रहती है।
+Kodon üç harften oluşur ve yalnız A, U, G, C içerir. Örnek: AUG.	कोडॉन में तीन अक्षर होते हैं और केवल A, U, G, C। उदाहरण: AUG।
+DNA dizisinde yalnız A, T, G, C harfleri olabilir (en çok 30 baz). Hatalı harfler kırmızı.	DNA अनुक्रम में केवल A, T, G, C हो सकते हैं (अधिकतम 30)। गलत अक्षर लाल हैं।
+DNA dizisi	DNA अनुक्रम
+DNA eşlenmesi	DNA प्रतिकृतिकरण
+DNA'dan ayrılma	DNA से अलग होना
+DNA'nın girişi	DNA का प्रवेश
+Her DNA'da bir eski, bir yeni zincir	हर DNA में एक पुराना, एक नया रज्जुक
+Okazaki parçaları	ओकाज़ाकी खंड
+kesintisiz zincir	अग्रगामी रज्जुक
+helikaz	हेलिकेज
+RNA polimeraz	RNA पॉलिमरेज
+Protein sentezi	प्रोटीन संश्लेषण
+Transkripsiyon	अनुलेखन
+transkripsiyon	अनुलेखन
+Translasyon	अनुवादन
+translasyon	अनुवादन
+İlerleme	प्रगति
+Kodon tablosu	कोडॉन तालिका
+Vurgulanan kodon	हाइलाइट कोडॉन
+dur	समाप्ति
+Mutasyon	उत्परिवर्तन
+Mutasyon türleri	उत्परिवर्तन के प्रकार
+Mutant	उत्परिवर्ती
+Normal	सामान्य
+Ekleme	अंतर्वेशन
+Silinme	विलोपन
+Sessiz: protein değişmez	मूक: प्रोटीन नहीं बदलता
+Yanlış anlamlı: bir amino asit değişir	मिसेंस: एक अमीनो अम्ल बदलता है
+Çerçeve kayması: sonraki bütün kodonlar değişir	फ्रेमशिफ्ट: आगे के सभी कोडॉन बदलते हैं
+Başlangıçtaki bakteri	आरंभिक जीवाणु
+En yüksek sayı	अधिकतम संख्या
+İkiye katlanma süresi	दोगुना होने का समय
+Uyum süresi	अनुकूलन समय
+Durağan evrenin süresi	स्थिर प्रावस्था की अवधि
+uyum	अनुकूलन
+üreme	वृद्धि
+durağan	स्थिर
+ölüm	मृत्यु
+Başçık	परागकोश
+Sapçık	पुंतंतु
+Taç yaprak	दल
+Çanak yaprak	बाह्यदल
+Dişicik tepesi	वर्तिकाग्र
+dişicik tepesi	वर्तिकाग्र
+Dişicik borusu	वर्तिका
+dişicik borusu	वर्तिका
+Tohum taslağı	बीजांड
+Çiçek sapı	पुष्पवृंत
+Yumurtalık	अंडाशय
+Besin	पोषक
+Emilen besin	अवशोषित पोषक
+Besin zinciri ve besin ağı	खाद्य शृंखला और खाद्य जाल
+Canlılar (yenen > yiyen; zincirler ; ile ayrılır)	जीव (भोजन > भक्षक; शृंखलाएँ ; से अलग)
+Kırmızı çerçeveli canlının besin ağıyla bağı yok. Örnek yazım: çim > tavşan > tilki.	लाल घेरे वाला जीव खाद्य जाल से जुड़ा नहीं है। उदाहरण: घास > खरगोश > लोमड़ी।
+Zincir kendine dönüyor: bir canlı dolaylı olarak kendini yiyemez.	शृंखला स्वयं पर लौटती है: कोई जीव परोक्ष रूप से स्वयं को नहीं खा सकता।
+En çok 14 canlı çizilebilir.	अधिकतम 14 जीव बनाए जा सकते हैं।
+çim	घास
+çekirge	टिड्डा
+yılan	साँप
+kartal	बाज
+Üretici	उत्पादक
+üretici	उत्पादक
+birincil tüketici	प्राथमिक उपभोक्ता
+ikincil tüketici	द्वितीयक उपभोक्ता
+üçüncül tüketici	तृतीयक उपभोक्ता
+dördüncül tüketici	चतुर्थक उपभोक्ता
+Ekolojik piramitler	पारिस्थितिक पिरामिड
+Enerji	ऊर्जा
+Biyokütle	जैवभार
+Sayı	संख्या
+Ters piramit	उल्टा पिरामिड
+Üreticilerdeki miktar	उत्पादकों में मात्रा
+Üst basamağa geçen oran	अगले स्तर तक जाने वाला अंश
+Bir basamaktan ötekine enerjinin genelde yaklaşık %10'u geçer; bu oran ondan çok uzak.	सामान्यतः लगभग 10% ऊर्जा अगले स्तर तक जाती है; यह अंश उससे बहुत अलग है।
+Beyin sapı	मस्तिष्क स्तंभ
+Beyincik	अनुमस्तिष्क
+Birleşme	संयोजन
+Çoğaltma	प्रतिलिपि बनाना
+Tutunma	चिपकना
+Hücrenin patlaması	कोशिका का फटना
+Konak DNA'sına katılma	परपोषी DNA में जुड़ना
+Litik	लयनकारी
+Lizojenik	लयजनक
+Litik döngünün evresi	लयनकारी चक्र की अवस्था
+Lizojenik döngünün evresi	लयजनक चक्र की अवस्था
+Litik döngü başlar	लयनकारी चक्र शुरू होता है
+profaj	प्रोफेज
+Virüsün çoğalması (litik ve lizojenik)	विषाणु का गुणन (लयनकारी और लयजनक)
+Virüs DNA'sı	विषाणु DNA
+Kuyruk kını	पुच्छ आच्छद
+Kuyruk iplikleri	पुच्छ तंतु
+Taban plakası	आधार पट्टिका
+Biseps gevşer, uzar	द्विशिरस्क शिथिल होकर लंबी होती है
+Biseps kasılır, kısalır	द्विशिरस्क सिकुड़कर छोटी होती है
+Triseps gevşer, uzar	त्रिशिरस्क शिथिल होकर लंबी होती है
+Triseps kasılır, kısalır	त्रिशिरस्क सिकुड़कर छोटी होती है
+Biseps kuvveti	द्विशिरस्क बल
+biseps	द्विशिरस्क
+triseps	त्रिशिरस्क
+dirsek	कोहनी
+Dirsek açısı	कोहनी का कोण
+Bükülme açısı	मुड़ने का कोण
+Eldeki kütle	हाथ में द्रव्यमान
+Kolun kasları ve kaldıraç	बाँह की पेशियाँ और उत्तोलक
+Bitkide taşıma (kök, gövde)	पौधों में परिवहन (जड़, तना)
+Bowman kapsülü	बोमन संपुट
+Bronş	श्वसनी
+Bronşçuk	श्वसनिका
+Lob	पालि
+Sağ akciğer	दायाँ फेफड़ा
+Sol akciğer	बायाँ फेफड़ा
+Soluk borusu	श्वासनली
+Sağ karıncık	दायाँ निलय
+Sol karıncık	बायाँ निलय
+Sağ kulakçık	दायाँ अलिंद
+Sol kulakçık	बायाँ अलिंद
+Kapakçık	कपाट
+Kalp kası	हृदय पेशी
+Bu değerler ders kitabındaki düşük tansiyon aralığında (büyük 90'dan ya da küçük 60'tan az).	ये मान पाठ्यपुस्तक के निम्न रक्तचाप के दायरे में हैं (प्रकुंचन 90 से या अनुशिथिलन 60 से कम)।
+Bu değerler ders kitabındaki yüksek tansiyon aralığında (büyük en az 140 ya da küçük en az 90).	ये मान पाठ्यपुस्तक के उच्च रक्तचाप के दायरे में हैं (प्रकुंचन 140 या अधिक, या अनुशिथिलन 90 या अधिक)।
+Büyük tansiyon	प्रकुंचन दाब
+Küçük tansiyon	अनुशिथिलन दाब
+Büyük tansiyon küçük tansiyondan yüksek olmalı.	प्रकुंचन दाब अनुशिथिलन दाब से अधिक होना चाहिए।
+Ortalama basınç	माध्य दाब
+Nabız	नाड़ी
+Kalbin dakikada pompaladığı kan	हृदय द्वारा प्रति मिनट पंप रक्त
+Büyük ve küçük dolaşım	दैहिक और फुप्फुसीय परिसंचरण
+büyük dolaşım	दैहिक परिसंचरण
+küçük dolaşım	फुप्फुसीय परिसंचरण
+oksijence zengin	ऑक्सीजन युक्त
+oksijence fakir	ऑक्सीजन रहित
+K kulakçık, R karıncık	K अलिंद, R निलय
+kirli kan	विऑक्सीजनित रक्त
+temiz kan	ऑक्सीजनित रक्त
+kılcal damar	केशिका
+alveol	कूपिका
+Böbrek atardamarı	वृक्क धमनी
+Böbrek toplardamarı	वृक्क शिरा
+Kabuk bölgesi	वल्कुट
+Öz bölgesi	मध्यांश
+Havuzcuk	वृक्क श्रोणि
+İdrar kanalı	मूत्रवाहिनी
+Böbrek üstü bezi	अधिवृक्क ग्रंथि
+Hipofiz	पीयूष ग्रंथि
+Tiroit	अवटु ग्रंथि
+Paratiroit	परावटु ग्रंथि
+Timus	थाइमस
+Pankreas	अग्न्याशय
+Testis	वृषण
+Endokrin bezler ve hormonlar	अंतःस्रावी ग्रंथियाँ और हार्मोन
+Vurgulanan bez	हाइलाइट ग्रंथि
+büyüme hormonu, TSH, ADH	वृद्धि हार्मोन, TSH, ADH
+tiroksin, kalsitonin	थायरॉक्सिन, कैल्सिटोनिन
+parathormon	पैराथॉर्मोन
+timosin	थाइमोसिन
+adrenalin, kortizol	एड्रिनलिन, कॉर्टिसोल
+insülin, glukagon	इंसुलिन, ग्लूकागन
+östrojen, progesteron	एस्ट्रोजन, प्रोजेस्टेरोन
+testosteron	टेस्टोस्टेरॉन
+büyümeyi ve öteki bezleri yönetir	वृद्धि और अन्य ग्रंथियों को नियंत्रित करती है
+metabolizma hızını ayarlar	उपापचय दर नियंत्रित करती है
+kandaki kalsiyumu artırır	रक्त में कैल्शियम बढ़ाती है
+T lenfositleri olgunlaştırır	T लसीकाणु परिपक्व करती है
+strese ve tehlikeye hazırlar	तनाव और ख़तरे के लिए तैयार करती है
+kan şekerini düzenler	रक्त शर्करा नियंत्रित करता है
+dişi üreme sistemini düzenler	मादा जनन तंत्र नियंत्रित करता है
+erkek üreme sistemini düzenler	नर जनन तंत्र नियंत्रित करता है
+Büyük oluk	बड़ी खाँच
+Hidrojen bağları	हाइड्रोजन आबंध
+Şeker–fosfat omurgası	शर्करा–फॉस्फेट रीढ़
+CO₂ derişimi	CO₂ सांद्रता
+Camsı cisim	काचाभ द्रव
+Damar tabaka	रक्तक पटल
+Sert tabaka	श्वेतपटल
+Göz bebeği	पुतली
+Göz merceği	नेत्र लेंस
+Görme siniri	दृक् तंत्रिका
+Kirpiksi cisim	पक्ष्माभ पिंड
+Kornea	कॉर्निया
+İris	परितारिका
+Sarı benek	पीत बिंदु
+Işınları göster	किरणें दिखाएँ
+Dakikadaki soluk	प्रति मिनट श्वास
+Dakikadaki soluk hacmi	प्रति मिनट श्वास आयतन
+Soluk hacmi	ज्वारीय आयतन
+Soluk alma	अंतःश्वसन
+Soluk verme	उच्छ्वसन
+Soluk alıp verme	श्वसन क्रिया
+Diyafram gevşer, kubbeleşir	डायाफ्राम शिथिल होकर गुंबदाकार होता है
+Diyafram kasılır, düzleşir	डायाफ्राम सिकुड़कर चपटा होता है
+diyafram	डायाफ्राम
+Kaburgalar alçalır	पसलियाँ नीचे जाती हैं
+Kaburgalar yükselir	पसलियाँ ऊपर उठती हैं
+İç basınç artar, hava çıkar	भीतरी दाब बढ़ता है, वायु निकलती है
+İç basınç düşer, hava girer	भीतरी दाब घटता है, वायु आती है
+Damarlar daralır, kıllar dikleşir	वाहिकाएँ सिकुड़ती हैं, रोम खड़े होते हैं
+Damarlar genişler, terleme artar	वाहिकाएँ फैलती हैं, पसीना बढ़ता है
+Dendrit	द्रुमिका
+dendrit	द्रुमिका
+Hücre gövdesi	कोशिका काय
+Miyelin kılıf	माइलिन आच्छद
+Ranvier boğumu	रैनवियर नोड
+Dentin	डेंटिन
+Mine	इनेमल
+Diş eti	मसूड़ा
+Diş özü	दंत मज्जा
+Kök kanalı	मूल नाल
+Deri (kesit)	त्वचा (काट)
+Dil	जीभ
+Dil ve burun	जीभ और नाक
+Tat tomurcuğu	स्वाद कलिका
+Organ	अंग
+Döner başlık	घूर्णी नोज़पीस
+Kaba ayar	स्थूल समायोजन
+İnce ayar	सूक्ष्म समायोजन
+Kondansör	संघनित्र
+Lam	स्लाइड
+Işık kaynağı	प्रकाश स्रोत
+Objektif	अभिदृश्यक
+Oküler	नेत्रिका
+Objektif büyütmesi	अभिदृश्यक आवर्धन
+Oküler büyütmesi	नेत्रिका आवर्धन
+Oküler alan sayısı	नेत्रिका क्षेत्र संख्या
+Toplam büyütme	कुल आवर्धन
+Görüş alanının çapı	दृष्टि क्षेत्र का व्यास
+Hücrenin boyu	कोशिका की लंबाई
+Çap boyunca sığan hücre	व्यास पर आने वाली कोशिकाएँ
+Mikroskopta büyütme ve ölçme	सूक्ष्मदर्शी में आवर्धन और मापन
+Işık mikroskobunda yaklaşık 1500 kattan sonra görüntü büyür ama yeni ayrıntı görünmez.	प्रकाश सूक्ष्मदर्शी में लगभग 1500 गुना के बाद चित्र बड़ा होता है पर नया विवरण नहीं दिखता।
+Dış görünüm	बाहरी दृश्य
+Dış zar	बाहरी झिल्ली
+İç zar	भीतरी झिल्ली
+Krista	क्रिस्टी
+Matriks	आधात्री
+Mitokondri DNA'sı	माइटोकॉन्ड्रियल DNA
+mitokondri	माइटोकॉन्ड्रिया
+Dışarıdaki tanecik	बाहर के कण
+İçerideki tanecik	भीतर के कण
+Eklem türleri	जोड़ों के प्रकार
+Oynar eklem	चल जोड़
+Yarı oynar eklem	अल्पचल जोड़
+Oynamaz eklem	अचल जोड़
+az hareket eder	थोड़ा हिलता है
+çok hareket eder	स्वतंत्र रूप से हिलता है
+hareket etmez	नहीं हिलता
+eklem kıkırdağı	जोड़ की उपास्थि
+eklem sıvısı	श्लेष द्रव
+kıkırdak disk	उपास्थि चक्रिका
+omur	कशेरुका
+kemik	हड्डी
+dikiş yeri	सीवन
+Ekzositoz	बहिःकोशिकता
+Endositoz	अंतःकोशिकता
+Kolaylaştırılmış difüzyon	सुगम विसरण
+Hücre zarından madde geçişi	कोशिका झिल्ली से परिवहन
+Geçiş	परिवहन
+Geçiş aşaması	परिवहन का चरण
+İki yanda tanecik sayısı eşit: net geçiş olmaz.	दोनों ओर कण समान: कोई शुद्ध गति नहीं।
+hücre dışı	कोशिका के बाहर
+hücre içi	कोशिका के भीतर
+Hücre içi derişim	कोशिका के भीतर सांद्रता
+Ortamın derişimi	माध्यम की सांद्रता
+Osmoz (plazmoliz, turgor, hemoliz)	परासरण (जीवद्रव्यकुंचन, स्फीति, रुधिरलयन)
+Hipertonik ortam	अतिपरासारी माध्यम
+Hipotonik ortam	अल्पपरासारी माध्यम
+Plazmoliz: su çıkar, koful küçülür	जीवद्रव्यकुंचन: जल निकलता है, रिक्तिका सिकुड़ती है
+Su girer: turgor basıncı artar	जल प्रवेश: स्फीति दाब बढ़ता है
+Su çıkar: hücre büzülür	जल निकलता है: कोशिका सिकुड़ती है
+Endoplazmik retikulum	अंतःप्रद्रव्यी जालिका
+Golgi aygıtı	गॉल्जी उपकरण
+Lizozom	लयनकाय
+Ribozom	राइबोसोम
+ribozom	राइबोसोम
+Koful	रिक्तिका
+Kloroplast	हरितलवक
+kloroplast	हरितलवक
+Sentrozom	तारककाय
+Sentromer	सेंट्रोमियर
+sentromer	सेंट्रोमियर
+Sitoplazma	कोशिकाद्रव्य
+Hücre duvarı	कोशिका भित्ति
+Halkasal DNA	वृत्ताकार DNA
+Kamçı	कशाभिका
+Pilus	पिली
+Plazmit	प्लाज्मिड
+Kan pulcuğu	बिंबाणु
+Lenfosit	लसीकाणु
+Kromozom	गुणसूत्र
+Kromozom, gen ve alel	गुणसूत्र, जीन और युग्मविकल्पी
+Gen	जीन
+Gen çiftleri	जीन युग्म
+Eşlenmiş (iki kromatitli)	द्विगुणित (दो अर्धगुणसूत्र)
+homolog kromozomlar	समजात गुणसूत्र
+anneden	माता से
+babadan	पिता से
+krossing over	जीन विनिमय
+Organeller ve görevleri	कोशिकांग और उनके कार्य
+Görev tablosu	कार्य तालिका
+Eşleştirme	मिलान
+Yanıtlar	उत्तर
+Yanıtları göster	उत्तर दिखाएँ
+yönetir, kalıtım bilgisini taşır	नियंत्रण करता है, आनुवंशिक सूचना रखता है
+oksijenli solunumla ATP üretir	वायवीय श्वसन से ATP बनाता है
+protein sentezler	प्रोटीन संश्लेषित करता है
+madde taşır, protein ve yağ üretir	पदार्थ ले जाती है, प्रोटीन और वसा बनाती है
+salgıları paketler	स्रावों को पैक करता है
+hücre içi sindirim yapar	कोशिका के भीतर पाचन करता है
+fotosentezle besin üretir	प्रकाश संश्लेषण से भोजन बनाता है
+su ve madde depolar	जल और पदार्थ संचित करती है
+iğ ipliklerini oluşturur	तर्कु तंतु बनाता है
+bitki hücresini korur, destekler	पादप कोशिका की रक्षा और सहारा
+Etiketler	लेबल
+Etiketleri gizle	लेबल छिपाएँ
+Etiket dili	लेबल की भाषा
+Etiket yazı boyu	लेबल का आकार
+Uygulama dili	ऐप की भाषा
+Vurgulanan bölüm	हाइलाइट भाग
+Vurgulanan olay	हाइलाइट प्रक्रिया
+Seçilenler	चुने हुए
+Hepsi	सभी
+Hiçbiri	कोई नहीं
+Kapalı	बंद
+Enzim	एंज़ाइम
+Enzim etkinliği (sıcaklık, pH)	एंज़ाइम सक्रियता (तापमान, pH)
+Yüksek sıcaklıkta enzimin yapısı bozulur; soğutulunca eski hâline dönmez.	उच्च तापमान पर एंज़ाइम विकृत हो जाता है; ठंडा करने पर ठीक नहीं होता।
+Sindirim enzimleri	पाचक एंज़ाइम
+Karbonhidrat	कार्बोहाइड्रेट
+karbonhidrat	कार्बोहाइड्रेट
+Protein	प्रोटीन
+protein	प्रोटीन
+Yağ	वसा
+mide	आमाशय
+Mide	आमाशय
+ince bağırsak	छोटी आँत
+İnce bağırsak	छोटी आँत
+Kalın bağırsak	बड़ी आँत
+Onikiparmak bağırsağı	ग्रहणी
+Göden bağırsağı	मलाशय
+Yemek borusu	ग्रासनली
+Karaciğer	यकृत
+Safra kesesi	पित्ताशय
+pankreas özsuyu	अग्न्याशयी रस
+son ürün	अंतिम उत्पाद
+pepsin, HCl	पेप्सिन, HCl
+tripsin, kimotripsin	ट्रिप्सिन, काइमोट्रिप्सिन
+lipaz	लाइपेज
+maltaz, laktaz, sükraz	माल्टेज, लैक्टेज, सुक्रेज
+peptidaz	पेप्टिडेज
+safra (lipaza yardımcı)	पित्त (लाइपेज का सहायक)
+glikoz, fruktoz, galaktoz	ग्लूकोज़, फ्रुक्टोज़, गैलेक्टोज़
+amino asit	अमीनो अम्ल
+yağ asidi, gliserol	वसा अम्ल, ग्लिसरॉल
+glikoz, amino asit	ग्लूकोज़, अमीनो अम्ल
+kana geçer	रक्त में जाता है
+lenfe geçer	लसीका में जाता है
+Kana geçenler	रक्त में जाने वाले
+Lenfe geçenler	लसीका में जाने वाले
+Villus ve emilim	रसांकुर और अवशोषण
+epitel hücresi	उपकला कोशिका
+mikrovillus	सूक्ष्मांकुर
+lenf kılcalı	लसीका केशिका
+kan kılcalı	रक्त केशिका
+Biyoloji: hücre ve kalıtım	जीवविज्ञान: कोशिका और आनुवंशिकता
+Biyoloji: ekoloji, bitki ve mikrop	जीवविज्ञान: पारिस्थितिकी, पादप और सूक्ष्मजीव
+Biyoloji: insan sistemleri	जीवविज्ञान: मानव तंत्र
+Fotosentez daha hızlı: oksijen verilir	प्रकाश संश्लेषण तेज़: ऑक्सीजन निकलती है
+Solunum daha hızlı: oksijen alınır	श्वसन तेज़: ऑक्सीजन ली जाती है
+Fotosentez hızı	प्रकाश संश्लेषण की दर
+Fotosentez ve solunum	प्रकाश संश्लेषण और श्वसन
+fotosentez	प्रकाश संश्लेषण
+solunum	श्वसन
+Işık şiddeti	प्रकाश तीव्रता
+Sınırlayan etken: karbondioksit	सीमांत कारक: कार्बन डाइऑक्साइड
+Sınırlayan etken: sıcaklık	सीमांत कारक: तापमान
+Sınırlayan etken: ışık	सीमांत कारक: प्रकाश
+Karbondioksit	कार्बन डाइऑक्साइड
+Yatay eksen	क्षैतिज अक्ष
+Çimlenme	अंकुरण
+Çimlenme olmaz: su, oksijen ve uygun sıcaklık birlikte gerekir. Işık çoğu tohumda gerekmez.	अंकुरण नहीं: जल, ऑक्सीजन और उपयुक्त तापमान सभी चाहिए। अधिकांश बीजों को प्रकाश नहीं चाहिए।
+Tohum ve çimlenme	बीज और अंकुरण
+Fasulye tohumu	सेम का बीज
+Mısır tanesi	मक्का का दाना
+tohum kabuğu	बीजावरण
+çenek (besin deposu)	बीजपत्र (भोजन भंडार)
+tek çenek	एक बीजपत्र
+besin doku (endosperm)	भोजन ऊतक (भ्रूणपोष)
+embriyonik gövde	भ्रूण प्ररोह
+embriyonik kök	मूलांकुर
+Su alıp şişer	जल लेकर फूलता है
+Kök çıkar	जड़ निकलती है
+Gövde uzar	तना बढ़ता है
+Yapraklar açılır: fotosentez başlar	पत्तियाँ खुलती हैं: प्रकाश संश्लेषण शुरू
+ışıksızda klorofil oluşmaz	प्रकाश बिना पर्णहरित नहीं बनता
+Gelişme	विकास
+Uygun	उपयुक्त
+Susuz	जल रहित
+Oksijensiz	ऑक्सीजन रहित
+Çok soğuk	बहुत ठंडा
+Işıksız	प्रकाश रहित
+Soğuk	ठंडा
+Sıcak	गरम
+Ortam sıcaklığı	परिवेश तापमान
+Tozlaşma ve döllenme	परागण और निषेचन
+Tozlaşma: polen dişicik tepesine konar	परागण: पराग वर्तिकाग्र पर गिरता है
+Polen tüpü yumurtalığa uzar	पराग नली अंडाशय तक बढ़ती है
+Çift döllenme	दोहरा निषेचन
+polen tüpü	पराग नली
+yumurta hücresi	अंड कोशिका
+polar çekirdekler	ध्रुवीय केंद्रक
+zigot	युग्मनज
+endosperm	भ्रूणपोष
+Stoma	रंध्र
+stoma	रंध्र
+stoma açıklığı	रंध्र छिद्र
+Stomanın açıklığı	रंध्र का खुलाव
+bekçi hücresi	द्वार कोशिका
+turgor yüksek	स्फीति अधिक
+turgor düşük	स्फीति कम
+Yaprak kesiti	पत्ती की काट
+Yaprağın yapısı ve stoma	पत्ती की संरचना और रंध्र
+kütikula	उपत्वचा
+epidermis	बाह्यत्वचा
+üst epidermis	ऊपरी बाह्यत्वचा
+alt epidermis	निचली बाह्यत्वचा
+palizat doku	खंभ ऊतक
+sünger doku	स्पंजी ऊतक
+parankima	मृदूतक
+ksilem	जाइलम
+floem	फ्लोएम
+ksilem: su ve mineral	जाइलम: जल और खनिज
+floem: besin	फ्लोएम: भोजन
+su ve mineral	जल और खनिज
+kambiyum	एधा
+korteks	वल्कुट
+endodermis	अंतस्त्वचा
+emici tüy	मूल रोम
+dağınık iletim demetleri	बिखरे संवहन बंडल
+Kök	जड़
+Taşıma	परिवहन
+Tek çenekli gövde	एकबीजपत्री तना
+Çift çenekli gövde	द्विबीजपत्री तना
+terleme	वाष्पोत्सर्जन
+buharlaşma	वाष्पीकरण
+yoğuşma	संघनन
+yağış	वर्षण
+yüzey akışı	सतही अपवाह
+yer altına sızma	अंतःस्यंदन
+beslenme	पोषण
+ayrıştırıcılar	अपघटक
+yanma	दहन
+çözünme	घुलना
+azot bağlama	नाइट्रोजन स्थिरीकरण
+nitrifikasyon	नाइट्रीकरण
+denitrifikasyon	विनाइट्रीकरण
+kökle alma	जड़ों से अवशोषण
+ayrışma	अपघटन
+ölü maddeler	मृत पदार्थ
+atmosferde CO₂	वायुमंडल में CO₂
+atmosferde N₂	वायुमंडल में N₂
+Nefron	वृक्काणु
+Süzülme	निस्यंदन
+süzülme	निस्यंदन
+Geri emilim	पुनः अवशोषण
+geri emilim	पुनः अवशोषण
+Salgılama	स्रवण
+salgılama	स्रवण
+Süzülme hızı	निस्यंदन दर
+Suyun geri emilimi	जल का पुनः अवशोषण
+Günlük süzüntü	दैनिक निस्यंद
+Günlük idrar	दैनिक मूत्र
+Süzülme hızı düşük: sağlıklı yetişkinde yaklaşık 125 mL/dk'dır.	निस्यंदन दर कम है: स्वस्थ वयस्क में लगभग 125 mL/मिनट होती है।
+glomerulus	केशिकागुच्छ
+yakın kıvrımlı kanal	निकटस्थ नलिका
+uzak kıvrımlı kanal	दूरस्थ नलिका
+Henle kulpu	हेनले का लूप
+toplama kanalı	संग्राहक नलिका
+idrar	मूत्र
+Refleks yayı	प्रतिवर्त चाप
+Uyartının yolu	आवेग का मार्ग
+reseptör (deri)	ग्राही (त्वचा)
+reseptör	ग्राही
+efektör (kas)	प्रभावी (पेशी)
+duyu nöronu	संवेदी न्यूरॉन
+motor nöron	प्रेरक न्यूरॉन
+ara nöron	मध्यवर्ती न्यूरॉन
+omurilik	मेरुरज्जु
+Sinaps	सिनैप्स
+İletim aşaması	संचरण का चरण
+Uyartı akson ucuna gelir	आवेग अक्षतंतु सिरे पर पहुँचता है
+Kesecikler zarla kaynaşır	पुटिकाएँ झिल्ली से जुड़ती हैं
+Nörotransmitter boşluğa salınır	तंत्रिकासंचारी दरार में निकलता है
+Reseptöre bağlanır: yeni uyartı başlar	ग्राही से जुड़ता है: नया आवेग शुरू
+sinaptik kesecik	सिनैप्टिक पुटिका
+sinaptik boşluk	सिनैप्टिक दरार
+Kasın kasılması (sarkomer)	पेशी संकुचन (सार्कोमियर)
+Kasılma	संकुचन
+Kasılmış	संकुचित
+Gevşemiş	शिथिल
+sarkomer	सार्कोमियर
+aktin	एक्टिन
+miyozin	मायोसिन
+H bölgesi	H क्षेत्र
+Z çizgisi	Z रेखा
+kulak kepçesi	कर्णपल्लव
+kulak yolu	कर्ण नाल
+kulak zarı	कर्णपटह
+çekiç	मुग्दरक
+örs	निहाई
+üzengi	रकाब
+salyangoz	कर्णावर्त
+yarım daire kanalları	अर्धवृत्ताकार नलिकाएँ
+östaki borusu	यूस्टेशियन नली
+işitme siniri	श्रवण तंत्रिका
+dermis	चर्म
+kıl	रोम
+yağ bezi	तेल ग्रंथि
+ter bezi	स्वेद ग्रंथि
+kan damarları	रक्त वाहिकाएँ
+yağ dokusu	वसा ऊतक
+dokunma reseptörü	स्पर्श ग्राही
+basınç reseptörü	दाब ग्राही
+çanaksı papilla	परिवृत अंकुरक
+yapraksı papilla	पत्राकार अंकुरक
+mantarsı papilla	छत्राकार अंकुरक
+tatlı, ekşi, tuzlu, acı, umami	मीठा, खट्टा, नमकीन, कड़वा, उमामी
+her bölgede algılanır	हर भाग में अनुभव होता है
+tat gözeneği	स्वाद छिद्र
+tat hücresi	स्वाद कोशिका
+destek hücresi	सहायक कोशिका
+tat siniri	स्वाद तंत्रिका
+burun boşluğu	नासा गुहा
+koku reseptörleri	घ्राण ग्राही
+koku soğancığı	घ्राण कंद
+koku tanecikleri	गंध कण
+antijen bağlanma yeri	प्रतिजन बंधन स्थल
+ağır zincir	भारी शृंखला
+hafif zincir	हल्की शृंखला
+disülfit bağı	डाइसल्फाइड आबंध
+Koroner damar	कोरोनरी वाहिका
+Göz kası	नेत्र पेशी
+Kör nokta	अंध बिंदु
+Ön oda	अग्र कक्ष
+Fosfat	फॉस्फेट
+Düz endoplazmik retikulum	चिकनी अंतर्द्रव्यी जालिका
+Peroksizom	परॉक्सीसोम
+ATP sentaz	ATP सिंथेज़
+Boyun halkası	कॉलर
+İğne	सूई
+Eozinofil	इओसिनोफिल
+Nötrofil	न्यूट्रोफिल
+Schwann hücresi	श्वान कोशिका
+Sinir ve damarlar	तंत्रिका और वाहिकाएँ
+Diş sementi	दंत सीमेंटम
+Diş bağı	परिदंत स्नायु
+Böbrek damarları	वृक्क वाहिकाएँ
+Alt çene kemiği	निचला जबड़ा
+Kürek kemiği	स्कंधास्थि
+El kemikleri	हाथ की हड्डियाँ
+Ayak kemikleri	पैर की हड्डियाँ
+Göz bebeğinin açıklığı	पुतली का फैलाव
+Kının kasılması	आवरण का संकुचन
+Çiçeğin açıklığı	फूल का खिलना
+DNA polimeraz	DNA पॉलीमरेज़

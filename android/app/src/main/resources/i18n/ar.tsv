@@ -4716,3 +4716,738 @@ Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çiz
 Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	الكمية المضافة تتجاوز سعة المحلول المنظم: لم يعد pH ثابتًا.
 İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	نصفا الخلية متماثلان: لا جهد. اختر فلزًا أو تركيزًا مختلفًا.
 Sıvının hacmi kabın hacminden büyük: taşar.	حجم السائل أكبر من سعة الإناء: يفيض.
+2n = 2	2n = 2
+2n = 4	2n = 4
+2n = 6	2n = 6
+A	A
+C	C
+G	G
+T	T
+AA	AA
+Aa	Aa
+aa	aa
+klx	klx
+log N	log N
+Türkçe	Türkçe
+English	English
+Русский	Русский
+Қазақша	Қазақша
+العربية	العربية
+हिन्दी	हिन्दी
+中文	中文
+日本語	日本語
+한국어	한국어
+A bandı (değişmez)	الشريط A (ثابت)
+ATP harcanmaz	لا يُستهلك ATP
+ATP harcanır	يُستهلك ATP
+ATP harcanır, zar kesecik oluşturur	يُستهلك ATP ويكوّن الغشاء حويصلة
+Akciğer atardamarı	الشريان الرئوي
+Akciğer toplardamarı	الوريد الرئوي
+Akciğer hacmi artar	يزداد حجم الرئتين
+Akciğer hacmi azalır	يقل حجم الرئتين
+Akson	المحور العصبي
+Akson ucu	نهاية المحور
+akson ucu	نهاية المحور
+Aktif taşıma	النقل النشط
+Akyuvar	خلية دم بيضاء
+Alel	الأليل
+alel	أليل
+Alt ana toplardamar	الوريد الأجوف السفلي
+Üst ana toplardamar	الوريد الأجوف العلوي
+Alveolde CO₂ basıncı	ضغط CO₂ في الحويصلة
+Alveolde O₂ basıncı	ضغط O₂ في الحويصلة
+Kirli kanda CO₂ basıncı	ضغط CO₂ في الدم غير المؤكسج
+Kirli kanda O₂ basıncı	ضغط O₂ في الدم غير المؤكسج
+Alveolde gaz değişimi	تبادل الغازات في الحويصلة
+Alveoldeki O₂ basıncı kandakinden yüksek değil: oksijen kana geçmez.	ضغط O₂ في الحويصلة ليس أعلى منه في الدم: لا ينتقل الأكسجين إلى الدم.
+Kandaki CO₂ basıncı alveoldekinden yüksek değil: karbondioksit dışarı verilemez.	ضغط CO₂ في الدم ليس أعلى منه في الحويصلة: لا يخرج ثاني أكسيد الكربون.
+Alın lobu (frontal)	الفص الجبهي
+Artkafa lobu (oksipital)	الفص القذالي
+Yan lob (parietal)	الفص الجداري
+Şakak lobu (temporal)	الفص الصدغي
+Amilaz	الأميليز
+amilaz	أميليز
+Pepsin	البيبسين
+Tripsin	التربسين
+Anafaz	الطور الانفصالي
+Anafaz I	الطور الانفصالي I
+Anafaz II	الطور الانفصالي II
+Metafaz	الطور الاستوائي
+Metafaz I	الطور الاستوائي I
+Metafaz II	الطور الاستوائي II
+Profaz	الطور التمهيدي
+Profaz I	الطور التمهيدي I
+Telofaz	الطور النهائي
+Telofaz I	الطور النهائي I
+İnterfaz	الطور البيني
+İki yavru hücre	خليتان ابنتان
+Dört yavru hücre	أربع خلايا ابنة
+Mitoz	الانقسام المتساوي
+Mayoz	الانقسام المنصف
+Mitoz ve mayoz	الانقسام المتساوي والمنصف
+Mitozun evresi	مرحلة الانقسام المتساوي
+Mayozun evresi	مرحلة الانقسام المنصف
+Bölünme	الانقسام
+Kromozom sayısı	عدد الكروموسومات
+Ayrılma	الانفصال
+Anlamlı zincir	السلسلة المشفِّرة
+Kalıp zincir	سلسلة القالب
+Yazılan zincir	السلسلة المكتوبة
+Anne	الأم
+Baba	الأب
+Anne genotipi	الطراز الجيني للأم
+Baba genotipi	الطراز الجيني للأب
+Anne ve babanın genotipi aynı karakterler için yazılmalı (aynı harfler, aynı sırada).	يجب كتابة الطراز الجيني للأبوين للصفات نفسها (الأحرف نفسها وبالترتيب نفسه).
+Genotip okunamadı: her karakterin iki aleli olmalı ve aynı harfle yazılmalı. Örnek: Aa ya da AaBb.	تعذرت قراءة الطراز الجيني: لكل صفة أليلان بالحرف نفسه. مثال: Aa أو AaBb.
+X'e bağlı kalıtımda annenin iki, babanın bir aleli vardır. Örnek: anne Aa, baba A.	في الوراثة المرتبطة بـ X للأم أليلان وللأب أليل واحد. مثال: الأم Aa، الأب A.
+Genotip oranı	نسبة الطرز الجينية
+Fenotip oranı	نسبة الطرز المظهرية
+Kalıtım	الوراثة
+Tam baskınlık	السيادة التامة
+Eksik baskınlık	السيادة غير التامة
+Eş baskınlık	السيادة المشتركة
+X'e bağlı	مرتبطة بـ X
+X'e bağlı çekinik	متنحية مرتبطة بـ X
+Çekinik	متنحية
+Baskın	سائدة
+Punnett karesi	مربع بانيت
+Soyağacı	شجرة النسب
+Taşıyıcılar	حاملو الصفة
+Taşıyıcıları gizle	إخفاء الحاملين
+taşıyıcı	حامل للصفة
+hasta	مصاب
+Çocuklar (E erkek, K kız, + hasta)	الأبناء (E ذكر، K أنثى، + مصاب)
+Çocuk listesi okunamadı. Örnek yazım: E- K+ E-. E erkek, K kız; + hasta, - sağlıklı; en çok 7 çocuk.	تعذرت قراءة قائمة الأبناء. مثال: E- K+ E-. ‏E (أو M) ذكر، K (أو F) أنثى؛ + مصاب، - سليم؛ 7 أبناء كحد أقصى.
+İşaretli birey seçilen kalıtım tipiyle çelişiyor: bu anne ve babadan böyle bir çocuk olamaz.	الفرد المحدد يتعارض مع نمط الوراثة المختار: لا يمكن لهذين الأبوين إنجاب طفل كهذا.
+Antijen	المستضد
+Antikor ve antijen	الجسم المضاد والمستضد
+Antikor yalnız kendi antijenine bağlanır	يرتبط الجسم المضاد بمستضده فقط
+Biçimi uymayan antijene bağlanamaz	لا يرتبط بمستضد شكله غير مناسب
+Antikorun yapısı	تركيب الجسم المضاد
+Uyan antijen	مستضد مطابق
+Uymayan antijen	مستضد غير مطابق
+Bağlanma	الارتباط
+Yaklaşma	الاقتراب
+Bağışıklık yanıtı ve aşı	الاستجابة المناعية واللقاح
+Aşı	لقاح
+aşı	لقاح
+Hastalık	مرض
+ilk hastalık	المرض الأول
+İlk karşılaşma	التعرض الأول
+İkinci karşılaşma	التعرض الثاني
+Yalnız ilk karşılaşma	التعرض الأول فقط
+Karşılaştırma	المقارنة
+birincil yanıt	استجابة أولية
+ikincil yanıt: hızlı ve güçlü	استجابة ثانوية: سريعة وقوية
+bellek hücreleri	خلايا الذاكرة
+mikrop	ميكروب
+antikor	جسم مضاد
+gün	يوم
+yıl	سنة
+Aort	الأبهر
+Apandis	الزائدة الدودية
+Atım hacmi	حجم الضربة
+Av–avcı ilişkisi	علاقة المفترس بالفريسة
+Av–avcı düzlemi	مستوى الفريسة–المفترس
+Zamana göre	بمرور الزمن
+Avcının ölüm hızı	معدل موت المفترس
+Avlanma hızı	معدل الافتراس
+Avın avcıya katkısı	فائدة الفريسة للمفترس
+Avın çoğalma hızı	معدل تكاثر الفريسة
+Başlangıçta av	الفرائس الابتدائية
+Başlangıçta avcı	المفترسات الابتدائية
+avcı	مفترس
+Azot döngüsünde vurgulanan	المميز في دورة النيتروجين
+Karbon döngüsünde vurgulanan	المميز في دورة الكربون
+Su döngüsünde vurgulanan	المميز في دورة الماء
+Madde döngüleri	دورات المواد
+Döngü	الدورة
+Açılan bölüm	الجزء المفتوح
+Ağ tabaka (retina)	الشبكية
+Aşama	المرحلة
+Bakteri büyüme eğrisi	منحنى نمو البكتيريا
+Bakteriyle bölünme	الانقسام مع البكتيريا
+Baldır kemiği	الشظية
+Kaval kemiği	الظنبوب
+Uyluk kemiği	عظم الفخذ
+Diz kapağı	الرضفة
+Leğen kemiği	الحوض
+Pazı kemiği	العضد
+Ön kol kemiği	الكعبرة
+Dirsek kemiği	الزند
+Köprücük kemiği	الترقوة
+Göğüs kemiği	القص
+Kaburga	ضلع
+Omurga	العمود الفقري
+Çene kemiği	عظم الفك
+Basamak sayısı	عدد المستويات
+Baz sayısı 3'ün katı değil: sondaki bazlar okunmaz.	عدد القواعد ليس من مضاعفات 3: لا تُقرأ القواعد الأخيرة.
+Baz çifti	زوج القواعد
+Bazın yeri	موضع القاعدة
+Bazın yeri dizinin uzunluğundan büyük.	موضع القاعدة أكبر من طول التسلسل.
+Yeni baz	القاعدة الجديدة
+Başlangıç kodonu (AUG) yok: protein sentezi başlamaz.	لا يوجد كودون بدء (AUG): لا يبدأ بناء البروتين.
+Bitir kodonu (UAA, UAG, UGA) yok: zincir dizinin sonunda yarım kalır.	لا يوجد كودون توقف (UAA، UAG، UGA): تبقى السلسلة ناقصة في النهاية.
+Kodon üç harften oluşur ve yalnız A, U, G, C içerir. Örnek: AUG.	يتكون الكودون من ثلاثة أحرف ويحتوي فقط على A وU وG وC. مثال: AUG.
+DNA dizisinde yalnız A, T, G, C harfleri olabilir (en çok 30 baz). Hatalı harfler kırmızı.	لا يحتوي تسلسل DNA إلا على A وT وG وC (30 قاعدة كحد أقصى). الأحرف الخاطئة بالأحمر.
+DNA dizisi	تسلسل DNA
+DNA eşlenmesi	تضاعف DNA
+DNA'dan ayrılma	الانفصال عن DNA
+DNA'nın girişi	دخول DNA
+Her DNA'da bir eski, bir yeni zincir	في كل DNA سلسلة قديمة وأخرى جديدة
+Okazaki parçaları	قطع أوكازاكي
+kesintisiz zincir	السلسلة القائدة
+helikaz	هيليكيز
+RNA polimeraz	بوليميريز RNA
+Protein sentezi	بناء البروتين
+Transkripsiyon	النسخ
+transkripsiyon	النسخ
+Translasyon	الترجمة
+translasyon	الترجمة
+İlerleme	التقدم
+Kodon tablosu	جدول الكودونات
+Vurgulanan kodon	الكودون المميز
+dur	توقف
+Mutasyon	الطفرة
+Mutasyon türleri	أنواع الطفرات
+Mutant	طافر
+Normal	طبيعي
+Ekleme	إضافة
+Silinme	حذف
+Sessiz: protein değişmez	صامتة: لا يتغير البروتين
+Yanlış anlamlı: bir amino asit değişir	مغلطة: يتغير حمض أميني واحد
+Çerçeve kayması: sonraki bütün kodonlar değişir	انزياح الإطار: تتغير كل الكودونات التالية
+Başlangıçtaki bakteri	البكتيريا الابتدائية
+En yüksek sayı	العدد الأقصى
+İkiye katlanma süresi	زمن التضاعف
+Uyum süresi	زمن التكيف
+Durağan evrenin süresi	مدة الطور الثابت
+uyum	تكيف
+üreme	نمو
+durağan	ثبات
+ölüm	موت
+Başçık	المتك
+Sapçık	الخيط
+Taç yaprak	بتلة
+Çanak yaprak	سبلة
+Dişicik tepesi	الميسم
+dişicik tepesi	الميسم
+Dişicik borusu	القلم
+dişicik borusu	القلم
+Tohum taslağı	البويضة
+Çiçek sapı	ساق الزهرة
+Yumurtalık	المبيض
+Besin	المغذي
+Emilen besin	المغذي الممتص
+Besin zinciri ve besin ağı	السلسلة والشبكة الغذائية
+Canlılar (yenen > yiyen; zincirler ; ile ayrılır)	الكائنات (المأكول > الآكل؛ افصل السلاسل بـ ;)
+Kırmızı çerçeveli canlının besin ağıyla bağı yok. Örnek yazım: çim > tavşan > tilki.	الكائن ذو الإطار الأحمر غير مرتبط بالشبكة. مثال: عشب > أرنب > ثعلب.
+Zincir kendine dönüyor: bir canlı dolaylı olarak kendini yiyemez.	تعود السلسلة إلى نفسها: لا يأكل الكائن نفسه بشكل غير مباشر.
+En çok 14 canlı çizilebilir.	يمكن رسم 14 كائنًا كحد أقصى.
+çim	عشب
+çekirge	جندب
+yılan	أفعى
+kartal	نسر
+Üretici	المنتِج
+üretici	منتِج
+birincil tüketici	مستهلك أولي
+ikincil tüketici	مستهلك ثانوي
+üçüncül tüketici	مستهلك ثالثي
+dördüncül tüketici	مستهلك رباعي
+Ekolojik piramitler	الأهرام البيئية
+Enerji	الطاقة
+Biyokütle	الكتلة الحيوية
+Sayı	الأعداد
+Ters piramit	هرم مقلوب
+Üreticilerdeki miktar	الكمية في المنتجات
+Üst basamağa geçen oran	النسبة المنتقلة إلى المستوى التالي
+Bir basamaktan ötekine enerjinin genelde yaklaşık %10'u geçer; bu oran ondan çok uzak.	عادة ينتقل نحو 10% من الطاقة من مستوى إلى آخر؛ وهذه النسبة بعيدة عن ذلك.
+Beyin sapı	جذع الدماغ
+Beyincik	المخيخ
+Birleşme	التجميع
+Çoğaltma	النسخ والتكاثر
+Tutunma	الالتصاق
+Hücrenin patlaması	انفجار الخلية
+Konak DNA'sına katılma	الاندماج في DNA العائل
+Litik	الدورة الحالّة
+Lizojenik	الدورة المستذيبة
+Litik döngünün evresi	مرحلة الدورة الحالّة
+Lizojenik döngünün evresi	مرحلة الدورة المستذيبة
+Litik döngü başlar	تبدأ الدورة الحالّة
+profaj	طليعة العاثية
+Virüsün çoğalması (litik ve lizojenik)	تكاثر الفيروس (الحالّ والمستذيب)
+Virüs DNA'sı	DNA الفيروس
+Kuyruk kını	غمد الذيل
+Kuyruk iplikleri	ألياف الذيل
+Taban plakası	الصفيحة القاعدية
+Biseps gevşer, uzar	ترتخي ذات الرأسين وتطول
+Biseps kasılır, kısalır	تنقبض ذات الرأسين وتقصر
+Triseps gevşer, uzar	ترتخي ثلاثية الرؤوس وتطول
+Triseps kasılır, kısalır	تنقبض ثلاثية الرؤوس وتقصر
+Biseps kuvveti	قوة ذات الرأسين
+biseps	ذات الرأسين
+triseps	ثلاثية الرؤوس
+dirsek	المرفق
+Dirsek açısı	زاوية المرفق
+Bükülme açısı	زاوية الانثناء
+Eldeki kütle	الكتلة في اليد
+Kolun kasları ve kaldıraç	عضلات الذراع والرافعة
+Bitkide taşıma (kök, gövde)	النقل في النبات (الجذر والساق)
+Bowman kapsülü	محفظة بومان
+Bronş	القصبة
+Bronşçuk	القصيبة
+Lob	الفص
+Sağ akciğer	الرئة اليمنى
+Sol akciğer	الرئة اليسرى
+Soluk borusu	القصبة الهوائية
+Sağ karıncık	البطين الأيمن
+Sol karıncık	البطين الأيسر
+Sağ kulakçık	الأذين الأيمن
+Sol kulakçık	الأذين الأيسر
+Kapakçık	الصمام
+Kalp kası	عضلة القلب
+Bu değerler ders kitabındaki düşük tansiyon aralığında (büyük 90'dan ya da küçük 60'tan az).	هذه القيم ضمن نطاق انخفاض ضغط الدم في الكتب (الانقباضي أقل من 90 أو الانبساطي أقل من 60).
+Bu değerler ders kitabındaki yüksek tansiyon aralığında (büyük en az 140 ya da küçük en az 90).	هذه القيم ضمن نطاق ارتفاع ضغط الدم في الكتب (الانقباضي 140 فأكثر أو الانبساطي 90 فأكثر).
+Büyük tansiyon	الضغط الانقباضي
+Küçük tansiyon	الضغط الانبساطي
+Büyük tansiyon küçük tansiyondan yüksek olmalı.	يجب أن يكون الضغط الانقباضي أعلى من الانبساطي.
+Ortalama basınç	الضغط المتوسط
+Nabız	النبض
+Kalbin dakikada pompaladığı kan	الدم الذي يضخه القلب في الدقيقة
+Büyük ve küçük dolaşım	الدورتان الكبرى والصغرى
+büyük dolaşım	الدورة الكبرى
+küçük dolaşım	الدورة الصغرى
+oksijence zengin	غني بالأكسجين
+oksijence fakir	فقير بالأكسجين
+K kulakçık, R karıncık	K أذين، R بطين
+kirli kan	دم غير مؤكسج
+temiz kan	دم مؤكسج
+kılcal damar	شعيرة دموية
+alveol	حويصلة هوائية
+Böbrek atardamarı	الشريان الكلوي
+Böbrek toplardamarı	الوريد الكلوي
+Kabuk bölgesi	القشرة
+Öz bölgesi	اللب
+Havuzcuk	حوض الكلية
+İdrar kanalı	الحالب
+Böbrek üstü bezi	الغدة الكظرية
+Hipofiz	الغدة النخامية
+Tiroit	الغدة الدرقية
+Paratiroit	جارات الدرقية
+Timus	الغدة الزعترية
+Pankreas	البنكرياس
+Testis	الخصية
+Endokrin bezler ve hormonlar	الغدد الصماء والهرمونات
+Vurgulanan bez	الغدة المميزة
+büyüme hormonu, TSH, ADH	هرمون النمو، TSH، ADH
+tiroksin, kalsitonin	ثيروكسين، كالسيتونين
+parathormon	هرمون جار الدرقية
+timosin	ثيموسين
+adrenalin, kortizol	أدرينالين، كورتيزول
+insülin, glukagon	إنسولين، غلوكاجون
+östrojen, progesteron	إستروجين، بروجسترون
+testosteron	تستوستيرون
+büyümeyi ve öteki bezleri yönetir	تتحكم في النمو والغدد الأخرى
+metabolizma hızını ayarlar	تضبط معدل الأيض
+kandaki kalsiyumu artırır	يرفع كالسيوم الدم
+T lenfositleri olgunlaştırır	تُنضج الخلايا اللمفاوية T
+strese ve tehlikeye hazırlar	تهيئ الجسم للتوتر والخطر
+kan şekerini düzenler	ينظم سكر الدم
+dişi üreme sistemini düzenler	ينظم الجهاز التناسلي الأنثوي
+erkek üreme sistemini düzenler	ينظم الجهاز التناسلي الذكري
+Büyük oluk	الأخدود الكبير
+Hidrojen bağları	الروابط الهيدروجينية
+Şeker–fosfat omurgası	هيكل السكر–الفوسفات
+CO₂ derişimi	تركيز CO₂
+Camsı cisim	الجسم الزجاجي
+Damar tabaka	المشيمية
+Sert tabaka	الصلبة
+Göz bebeği	البؤبؤ
+Göz merceği	عدسة العين
+Görme siniri	العصب البصري
+Kirpiksi cisim	الجسم الهدبي
+Kornea	القرنية
+İris	القزحية
+Sarı benek	البقعة الصفراء
+Işınları göster	إظهار الأشعة
+Dakikadaki soluk	الأنفاس في الدقيقة
+Dakikadaki soluk hacmi	حجم الهواء في الدقيقة
+Soluk hacmi	حجم النفس
+Soluk alma	الشهيق
+Soluk verme	الزفير
+Soluk alıp verme	التنفس
+Diyafram gevşer, kubbeleşir	يرتخي الحجاب الحاجز ويتقوس
+Diyafram kasılır, düzleşir	ينقبض الحجاب الحاجز ويتسطح
+diyafram	الحجاب الحاجز
+Kaburgalar alçalır	تنخفض الأضلاع
+Kaburgalar yükselir	ترتفع الأضلاع
+İç basınç artar, hava çıkar	يرتفع الضغط الداخلي ويخرج الهواء
+İç basınç düşer, hava girer	ينخفض الضغط الداخلي ويدخل الهواء
+Damarlar daralır, kıllar dikleşir	تضيق الأوعية وينتصب الشعر
+Damarlar genişler, terleme artar	تتسع الأوعية ويزداد التعرق
+Dendrit	التغصن
+dendrit	تغصن
+Hücre gövdesi	جسم الخلية
+Miyelin kılıf	غمد الميالين
+Ranvier boğumu	عقدة رانفييه
+Dentin	العاج
+Mine	المينا
+Diş eti	اللثة
+Diş özü	لب السن
+Kök kanalı	قناة الجذر
+Deri (kesit)	الجلد (مقطع)
+Dil	اللسان
+Dil ve burun	اللسان والأنف
+Tat tomurcuğu	برعم التذوق
+Organ	العضو
+Döner başlık	القطعة الأنفية
+Kaba ayar	الضبط التقريبي
+İnce ayar	الضبط الدقيق
+Kondansör	المكثف
+Lam	الشريحة
+Işık kaynağı	مصدر الضوء
+Objektif	الشيئية
+Oküler	العينية
+Objektif büyütmesi	تكبير الشيئية
+Oküler büyütmesi	تكبير العينية
+Oküler alan sayısı	رقم مجال العينية
+Toplam büyütme	التكبير الكلي
+Görüş alanının çapı	قطر مجال الرؤية
+Hücrenin boyu	طول الخلية
+Çap boyunca sığan hücre	الخلايا على طول القطر
+Mikroskopta büyütme ve ölçme	التكبير والقياس بالمجهر
+Işık mikroskobunda yaklaşık 1500 kattan sonra görüntü büyür ama yeni ayrıntı görünmez.	في المجهر الضوئي بعد نحو 1500 مرة تكبر الصورة دون تفاصيل جديدة.
+Dış görünüm	المظهر الخارجي
+Dış zar	الغشاء الخارجي
+İç zar	الغشاء الداخلي
+Krista	العُرف
+Matriks	الحشوة
+Mitokondri DNA'sı	DNA الميتوكوندريا
+mitokondri	ميتوكوندريا
+Dışarıdaki tanecik	الجسيمات في الخارج
+İçerideki tanecik	الجسيمات في الداخل
+Eklem türleri	أنواع المفاصل
+Oynar eklem	مفصل متحرك
+Yarı oynar eklem	مفصل محدود الحركة
+Oynamaz eklem	مفصل ثابت
+az hareket eder	يتحرك قليلًا
+çok hareket eder	يتحرك كثيرًا
+hareket etmez	لا يتحرك
+eklem kıkırdağı	غضروف المفصل
+eklem sıvısı	السائل الزلالي
+kıkırdak disk	قرص غضروفي
+omur	فقرة
+kemik	عظم
+dikiş yeri	درز
+Ekzositoz	الإخراج الخلوي
+Endositoz	الإدخال الخلوي
+Kolaylaştırılmış difüzyon	الانتشار الميسر
+Hücre zarından madde geçişi	النقل عبر الغشاء الخلوي
+Geçiş	النقل
+Geçiş aşaması	مرحلة النقل
+İki yanda tanecik sayısı eşit: net geçiş olmaz.	عدد الجسيمات متساوٍ على الجانبين: لا انتقال صافٍ.
+hücre dışı	خارج الخلية
+hücre içi	داخل الخلية
+Hücre içi derişim	التركيز داخل الخلية
+Ortamın derişimi	تركيز الوسط
+Osmoz (plazmoliz, turgor, hemoliz)	الأسموزية (البلزمة، الامتلاء، انحلال الدم)
+Hipertonik ortam	وسط مفرط التوتر
+Hipotonik ortam	وسط ناقص التوتر
+Plazmoliz: su çıkar, koful küçülür	بلزمة: يخرج الماء وتصغر الفجوة
+Su girer: turgor basıncı artar	يدخل الماء: يزداد ضغط الامتلاء
+Su çıkar: hücre büzülür	يخرج الماء: تنكمش الخلية
+Endoplazmik retikulum	الشبكة الإندوبلازمية
+Golgi aygıtı	جهاز غولجي
+Lizozom	الجسيم الحال
+Ribozom	الرايبوسوم
+ribozom	رايبوسوم
+Koful	الفجوة
+Kloroplast	البلاستيدة الخضراء
+kloroplast	بلاستيدة خضراء
+Sentrozom	الجسم المركزي
+Sentromer	القطعة المركزية
+sentromer	قطعة مركزية
+Sitoplazma	السيتوبلازم
+Hücre duvarı	جدار الخلية
+Halkasal DNA	DNA حلقي
+Kamçı	السوط
+Pilus	الشعيرة
+Plazmit	البلازميد
+Kan pulcuğu	الصفيحة الدموية
+Lenfosit	خلية لمفاوية
+Kromozom	الكروموسوم
+Kromozom, gen ve alel	الكروموسوم والجين والأليل
+Gen	الجين
+Gen çiftleri	أزواج الجينات
+Eşlenmiş (iki kromatitli)	متضاعف (كروماتيدان)
+homolog kromozomlar	كروموسومات متماثلة
+anneden	من الأم
+babadan	من الأب
+krossing over	العبور الجيني
+Organeller ve görevleri	العضيات ووظائفها
+Görev tablosu	جدول الوظائف
+Eşleştirme	المطابقة
+Yanıtlar	الإجابات
+Yanıtları göster	إظهار الإجابات
+yönetir, kalıtım bilgisini taşır	تدير الخلية وتحمل المعلومات الوراثية
+oksijenli solunumla ATP üretir	تنتج ATP بالتنفس الهوائي
+protein sentezler	يبني البروتينات
+madde taşır, protein ve yağ üretir	تنقل المواد وتصنع البروتينات والدهون
+salgıları paketler	يعبئ الإفرازات
+hücre içi sindirim yapar	يهضم داخل الخلية
+fotosentezle besin üretir	تصنع الغذاء بالبناء الضوئي
+su ve madde depolar	تخزن الماء والمواد
+iğ ipliklerini oluşturur	يكوّن خيوط المغزل
+bitki hücresini korur, destekler	يحمي الخلية النباتية ويدعمها
+Etiketler	التسميات
+Etiketleri gizle	إخفاء التسميات
+Etiket dili	لغة التسميات
+Etiket yazı boyu	حجم خط التسميات
+Uygulama dili	لغة التطبيق
+Vurgulanan bölüm	الجزء المميز
+Vurgulanan olay	العملية المميزة
+Seçilenler	المحدد
+Hepsi	الكل
+Hiçbiri	لا شيء
+Kapalı	إيقاف
+Enzim	الإنزيم
+Enzim etkinliği (sıcaklık, pH)	نشاط الإنزيم (الحرارة، pH)
+Yüksek sıcaklıkta enzimin yapısı bozulur; soğutulunca eski hâline dönmez.	في الحرارة العالية يتلف تركيب الإنزيم ولا يعود عند التبريد.
+Sindirim enzimleri	إنزيمات الهضم
+Karbonhidrat	الكربوهيدرات
+karbonhidrat	كربوهيدرات
+Protein	البروتين
+protein	بروتين
+Yağ	الدهون
+mide	المعدة
+Mide	المعدة
+ince bağırsak	الأمعاء الدقيقة
+İnce bağırsak	الأمعاء الدقيقة
+Kalın bağırsak	الأمعاء الغليظة
+Onikiparmak bağırsağı	الاثنا عشر
+Göden bağırsağı	المستقيم
+Yemek borusu	المريء
+Karaciğer	الكبد
+Safra kesesi	المرارة
+pankreas özsuyu	عصارة البنكرياس
+son ürün	الناتج النهائي
+pepsin, HCl	بيبسين، HCl
+tripsin, kimotripsin	تربسين، كيموتربسين
+lipaz	ليبيز
+maltaz, laktaz, sükraz	مالتيز، لاكتيز، سكريز
+peptidaz	ببتيديز
+safra (lipaza yardımcı)	الصفراء (تساعد الليبيز)
+glikoz, fruktoz, galaktoz	غلوكوز، فركتوز، غالاكتوز
+amino asit	حمض أميني
+yağ asidi, gliserol	حمض دهني، غليسرول
+glikoz, amino asit	غلوكوز، حمض أميني
+kana geçer	ينتقل إلى الدم
+lenfe geçer	ينتقل إلى اللمف
+Kana geçenler	المنتقل إلى الدم
+Lenfe geçenler	المنتقل إلى اللمف
+Villus ve emilim	الخملة والامتصاص
+epitel hücresi	خلية طلائية
+mikrovillus	زغيبة
+lenf kılcalı	شعيرة لمفية
+kan kılcalı	شعيرة دموية
+Biyoloji: hücre ve kalıtım	الأحياء: الخلية والوراثة
+Biyoloji: ekoloji, bitki ve mikrop	الأحياء: البيئة والنبات والميكروبات
+Biyoloji: insan sistemleri	الأحياء: أجهزة جسم الإنسان
+Fotosentez daha hızlı: oksijen verilir	البناء الضوئي أسرع: ينطلق الأكسجين
+Solunum daha hızlı: oksijen alınır	التنفس أسرع: يُمتص الأكسجين
+Fotosentez hızı	سرعة البناء الضوئي
+Fotosentez ve solunum	البناء الضوئي والتنفس
+fotosentez	البناء الضوئي
+solunum	التنفس
+Işık şiddeti	شدة الضوء
+Sınırlayan etken: karbondioksit	العامل المحدد: ثاني أكسيد الكربون
+Sınırlayan etken: sıcaklık	العامل المحدد: الحرارة
+Sınırlayan etken: ışık	العامل المحدد: الضوء
+Karbondioksit	ثاني أكسيد الكربون
+Yatay eksen	المحور الأفقي
+Çimlenme	الإنبات
+Çimlenme olmaz: su, oksijen ve uygun sıcaklık birlikte gerekir. Işık çoğu tohumda gerekmez.	لا إنبات: يلزم الماء والأكسجين وحرارة مناسبة معًا. لا تحتاج معظم البذور إلى الضوء.
+Tohum ve çimlenme	البذرة والإنبات
+Fasulye tohumu	بذرة الفاصوليا
+Mısır tanesi	حبة الذرة
+tohum kabuğu	غلاف البذرة
+çenek (besin deposu)	الفلقة (مخزن الغذاء)
+tek çenek	فلقة واحدة
+besin doku (endosperm)	النسيج المغذي (الإندوسبيرم)
+embriyonik gövde	سويقة الجنين
+embriyonik kök	جذير
+Su alıp şişer	تمتص الماء وتنتفخ
+Kök çıkar	يظهر الجذر
+Gövde uzar	تنمو الساق
+Yapraklar açılır: fotosentez başlar	تتفتح الأوراق: يبدأ البناء الضوئي
+ışıksızda klorofil oluşmaz	لا يتكون الكلوروفيل بلا ضوء
+Gelişme	النمو
+Uygun	مناسب
+Susuz	بلا ماء
+Oksijensiz	بلا أكسجين
+Çok soğuk	بارد جدًا
+Işıksız	بلا ضوء
+Soğuk	بارد
+Sıcak	حار
+Ortam sıcaklığı	حرارة الوسط
+Tozlaşma ve döllenme	التلقيح والإخصاب
+Tozlaşma: polen dişicik tepesine konar	التلقيح: تستقر حبة اللقاح على الميسم
+Polen tüpü yumurtalığa uzar	ينمو أنبوب اللقاح نحو المبيض
+Çift döllenme	الإخصاب المزدوج
+polen tüpü	أنبوب اللقاح
+yumurta hücresi	خلية البيضة
+polar çekirdekler	النواتان القطبيتان
+zigot	اللاقحة
+endosperm	الإندوسبيرم
+Stoma	الثغر
+stoma	ثغر
+stoma açıklığı	فتحة الثغر
+Stomanın açıklığı	اتساع الثغر
+bekçi hücresi	خلية حارسة
+turgor yüksek	امتلاء مرتفع
+turgor düşük	امتلاء منخفض
+Yaprak kesiti	مقطع الورقة
+Yaprağın yapısı ve stoma	تركيب الورقة والثغر
+kütikula	القشيرة
+epidermis	البشرة
+üst epidermis	البشرة العليا
+alt epidermis	البشرة السفلى
+palizat doku	النسيج العمادي
+sünger doku	النسيج الإسفنجي
+parankima	البرنشيمة
+ksilem	الخشب
+floem	اللحاء
+ksilem: su ve mineral	الخشب: الماء والأملاح
+floem: besin	اللحاء: الغذاء
+su ve mineral	الماء والأملاح
+kambiyum	الكامبيوم
+korteks	القشرة
+endodermis	البشرة الداخلية
+emici tüy	شعيرة جذرية
+dağınık iletim demetleri	حزم وعائية مبعثرة
+Kök	الجذر
+Taşıma	النقل
+Tek çenekli gövde	ساق أحادية الفلقة
+Çift çenekli gövde	ساق ثنائية الفلقة
+terleme	النتح
+buharlaşma	تبخر
+yoğuşma	تكاثف
+yağış	هطول
+yüzey akışı	جريان سطحي
+yer altına sızma	ترشح
+beslenme	التغذي
+ayrıştırıcılar	المحللات
+yanma	احتراق
+çözünme	ذوبان
+azot bağlama	تثبيت النيتروجين
+nitrifikasyon	نترتة
+denitrifikasyon	نزع النترتة
+kökle alma	امتصاص الجذور
+ayrışma	تحلل
+ölü maddeler	مواد ميتة
+atmosferde CO₂	CO₂ في الغلاف الجوي
+atmosferde N₂	N₂ في الغلاف الجوي
+Nefron	النفرون
+Süzülme	الترشيح
+süzülme	الترشيح
+Geri emilim	إعادة الامتصاص
+geri emilim	إعادة الامتصاص
+Salgılama	الإفراز
+salgılama	الإفراز
+Süzülme hızı	معدل الترشيح
+Suyun geri emilimi	إعادة امتصاص الماء
+Günlük süzüntü	الراشح اليومي
+Günlük idrar	البول اليومي
+Süzülme hızı düşük: sağlıklı yetişkinde yaklaşık 125 mL/dk'dır.	معدل الترشيح منخفض: يبلغ نحو 125 مل/دقيقة لدى البالغ السليم.
+glomerulus	الكبيبة
+yakın kıvrımlı kanal	الأنيبيب القريب
+uzak kıvrımlı kanal	الأنيبيب البعيد
+Henle kulpu	عروة هنلي
+toplama kanalı	القناة الجامعة
+idrar	البول
+Refleks yayı	القوس الانعكاسي
+Uyartının yolu	مسار السيال العصبي
+reseptör (deri)	مستقبل (الجلد)
+reseptör	مستقبل
+efektör (kas)	عضو الاستجابة (عضلة)
+duyu nöronu	عصبون حسي
+motor nöron	عصبون حركي
+ara nöron	عصبون موصل
+omurilik	الحبل الشوكي
+Sinaps	المشبك العصبي
+İletim aşaması	مرحلة النقل
+Uyartı akson ucuna gelir	يصل السيال إلى نهاية المحور
+Kesecikler zarla kaynaşır	تلتحم الحويصلات بالغشاء
+Nörotransmitter boşluğa salınır	يُفرز الناقل العصبي في الشق
+Reseptöre bağlanır: yeni uyartı başlar	يرتبط بالمستقبل: يبدأ سيال جديد
+sinaptik kesecik	حويصلة مشبكية
+sinaptik boşluk	الشق المشبكي
+Kasın kasılması (sarkomer)	انقباض العضلة (القسيم العضلي)
+Kasılma	الانقباض
+Kasılmış	منقبضة
+Gevşemiş	مرتخية
+sarkomer	قسيم عضلي
+aktin	أكتين
+miyozin	ميوسين
+H bölgesi	المنطقة H
+Z çizgisi	الخط Z
+kulak kepçesi	صيوان الأذن
+kulak yolu	القناة السمعية
+kulak zarı	طبلة الأذن
+çekiç	المطرقة
+örs	السندان
+üzengi	الركاب
+salyangoz	القوقعة
+yarım daire kanalları	القنوات الهلالية
+östaki borusu	قناة استاكيوس
+işitme siniri	العصب السمعي
+dermis	الأدمة
+kıl	شعرة
+yağ bezi	غدة دهنية
+ter bezi	غدة عرقية
+kan damarları	أوعية دموية
+yağ dokusu	نسيج دهني
+dokunma reseptörü	مستقبل اللمس
+basınç reseptörü	مستقبل الضغط
+çanaksı papilla	حليمة كأسية
+yapraksı papilla	حليمة ورقية
+mantarsı papilla	حليمة فطرية
+tatlı, ekşi, tuzlu, acı, umami	حلو، حامض، مالح، مر، أومامي
+her bölgede algılanır	تُحس في كل المناطق
+tat gözeneği	مسام التذوق
+tat hücresi	خلية ذوقية
+destek hücresi	خلية داعمة
+tat siniri	عصب التذوق
+burun boşluğu	التجويف الأنفي
+koku reseptörleri	مستقبلات الشم
+koku soğancığı	البصلة الشمية
+koku tanecikleri	جزيئات الرائحة
+antijen bağlanma yeri	موقع ارتباط المستضد
+ağır zincir	السلسلة الثقيلة
+hafif zincir	السلسلة الخفيفة
+disülfit bağı	رابطة ثنائي الكبريتيد
+Koroner damar	وعاء تاجي
+Göz kası	عضلة العين
+Kör nokta	البقعة العمياء
+Ön oda	الحجرة الأمامية
+Fosfat	فوسفات
+Düz endoplazmik retikulum	الشبكة الإندوبلازمية الملساء
+Peroksizom	بيروكسيسوم
+ATP sentaz	سينثاز ATP
+Boyun halkası	الطوق
+İğne	الإبرة
+Eozinofil	خلية حمضية
+Nötrofil	خلية متعادلة
+Schwann hücresi	خلية شوان
+Sinir ve damarlar	العصب والأوعية
+Diş sementi	ملاط السن
+Diş bağı	رباط السن
+Böbrek damarları	أوعية الكلية
+Alt çene kemiği	عظم الفك السفلي
+Kürek kemiği	لوح الكتف
+El kemikleri	عظام اليد
+Ayak kemikleri	عظام القدم
+Göz bebeğinin açıklığı	اتساع حدقة العين
+Kının kasılması	انقباض الغمد
+Çiçeğin açıklığı	تفتح الزهرة
+DNA polimeraz	بوليميراز DNA

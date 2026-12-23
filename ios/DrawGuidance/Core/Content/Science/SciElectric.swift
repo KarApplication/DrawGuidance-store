@@ -7,15 +7,15 @@ import Foundation
 final class RNode {
     let op: String; let value: Double; let kids: [RNode]
     init(_ op: String, _ value: Double, _ kids: [RNode]) { self.op = op; self.value = value; self.kids = kids }
-    fileprivate func r() -> Double {
+    func r() -> Double {
         if (op == "v") { return value }
         var sum = 0.0
         for k in (kids) { sum = sum + (op == "s" ? k.r() : 1 / max(k.r(), 1e-9))}
         return (op == "s" ? sum : 1 / sum)
     }
     /// Yan yana sığan sütun ve üst üste sığan satır sayısı. 
-    fileprivate func cols() -> Double { if (op == "v") { return 1.0 }; var a = 0.0; for k in (kids) { a = (op == "s" ? a + k.cols() : max(a, k.cols()))}; return a }
-    fileprivate func rows() -> Double { if (op == "v") { return 1.0 }; var a = 0.0; for k in (kids) { a = (op == "p" ? a + k.rows() : max(a, k.rows()))}; return a }
+    func cols() -> Double { if (op == "v") { return 1.0 }; var a = 0.0; for k in (kids) { a = (op == "s" ? a + k.cols() : max(a, k.cols()))}; return a }
+    func rows() -> Double { if (op == "v") { return 1.0 }; var a = 0.0; for k in (kids) { a = (op == "p" ? a + k.rows() : max(a, k.rows()))}; return a }
 }
 /// "10 + (20 // 30)" yazımını okur: + seri, // paralel, parantez. Hatalıysa null. 
 fileprivate func parseNet(_ s: String) -> RNode? {

@@ -4718,3 +4718,738 @@ Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çiz
 Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	加入量超过缓冲容量：pH不再保持。
 İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	两个半电池相同：不产生电压。请选择不同的金属或浓度。
 Sıvının hacmi kabın hacminden büyük: taşar.	液体体积超过容器容量：会溢出。
+2n = 2	2n = 2
+2n = 4	2n = 4
+2n = 6	2n = 6
+A	A
+C	C
+G	G
+T	T
+AA	AA
+Aa	Aa
+aa	aa
+klx	klx
+log N	log N
+Türkçe	Türkçe
+English	English
+Русский	Русский
+Қазақша	Қазақша
+العربية	العربية
+हिन्दी	हिन्दी
+中文	中文
+日本語	日本語
+한국어	한국어
+A bandı (değişmez)	A带（不变）
+ATP harcanmaz	不消耗ATP
+ATP harcanır	消耗ATP
+ATP harcanır, zar kesecik oluşturur	消耗ATP，膜形成囊泡
+Akciğer atardamarı	肺动脉
+Akciğer toplardamarı	肺静脉
+Akciğer hacmi artar	肺容积增大
+Akciğer hacmi azalır	肺容积减小
+Akson	轴突
+Akson ucu	轴突末梢
+akson ucu	轴突末梢
+Aktif taşıma	主动运输
+Akyuvar	白细胞
+Alel	等位基因
+alel	等位基因
+Alt ana toplardamar	下腔静脉
+Üst ana toplardamar	上腔静脉
+Alveolde CO₂ basıncı	肺泡CO₂分压
+Alveolde O₂ basıncı	肺泡O₂分压
+Kirli kanda CO₂ basıncı	静脉血CO₂分压
+Kirli kanda O₂ basıncı	静脉血O₂分压
+Alveolde gaz değişimi	肺泡中的气体交换
+Alveoldeki O₂ basıncı kandakinden yüksek değil: oksijen kana geçmez.	肺泡O₂分压不高于血液：氧气不进入血液。
+Kandaki CO₂ basıncı alveoldekinden yüksek değil: karbondioksit dışarı verilemez.	血液CO₂分压不高于肺泡：二氧化碳无法排出。
+Alın lobu (frontal)	额叶
+Artkafa lobu (oksipital)	枕叶
+Yan lob (parietal)	顶叶
+Şakak lobu (temporal)	颞叶
+Amilaz	淀粉酶
+amilaz	淀粉酶
+Pepsin	胃蛋白酶
+Tripsin	胰蛋白酶
+Anafaz	后期
+Anafaz I	后期 I
+Anafaz II	后期 II
+Metafaz	中期
+Metafaz I	中期 I
+Metafaz II	中期 II
+Profaz	前期
+Profaz I	前期 I
+Telofaz	末期
+Telofaz I	末期 I
+İnterfaz	间期
+İki yavru hücre	两个子细胞
+Dört yavru hücre	四个子细胞
+Mitoz	有丝分裂
+Mayoz	减数分裂
+Mitoz ve mayoz	有丝分裂与减数分裂
+Mitozun evresi	有丝分裂阶段
+Mayozun evresi	减数分裂阶段
+Bölünme	分裂
+Kromozom sayısı	染色体数目
+Ayrılma	分离
+Anlamlı zincir	编码链
+Kalıp zincir	模板链
+Yazılan zincir	输入的链
+Anne	母亲
+Baba	父亲
+Anne genotipi	母亲基因型
+Baba genotipi	父亲基因型
+Anne ve babanın genotipi aynı karakterler için yazılmalı (aynı harfler, aynı sırada).	父母的基因型必须针对相同性状书写（相同字母、相同顺序）。
+Genotip okunamadı: her karakterin iki aleli olmalı ve aynı harfle yazılmalı. Örnek: Aa ya da AaBb.	无法读取基因型：每个性状需用同一字母写两个等位基因。例如Aa或AaBb。
+X'e bağlı kalıtımda annenin iki, babanın bir aleli vardır. Örnek: anne Aa, baba A.	X连锁遗传中母亲有两个等位基因，父亲有一个。例如母亲Aa，父亲A。
+Genotip oranı	基因型比例
+Fenotip oranı	表现型比例
+Kalıtım	遗传方式
+Tam baskınlık	完全显性
+Eksik baskınlık	不完全显性
+Eş baskınlık	共显性
+X'e bağlı	X连锁
+X'e bağlı çekinik	X连锁隐性
+Çekinik	隐性
+Baskın	显性
+Punnett karesi	庞纳特方格
+Soyağacı	系谱图
+Taşıyıcılar	携带者
+Taşıyıcıları gizle	隐藏携带者
+taşıyıcı	携带者
+hasta	患者
+Çocuklar (E erkek, K kız, + hasta)	子女（E男，K女，+患病）
+Çocuk listesi okunamadı. Örnek yazım: E- K+ E-. E erkek, K kız; + hasta, - sağlıklı; en çok 7 çocuk.	无法读取子女列表。例如：E- K+ E-。E（或M）男，K（或F）女；+患病，-健康；最多7个。
+İşaretli birey seçilen kalıtım tipiyle çelişiyor: bu anne ve babadan böyle bir çocuk olamaz.	标记的个体与所选遗传方式矛盾：这对父母不可能有这样的孩子。
+Antijen	抗原
+Antikor ve antijen	抗体与抗原
+Antikor yalnız kendi antijenine bağlanır	抗体只与对应抗原结合
+Biçimi uymayan antijene bağlanamaz	不能与形状不符的抗原结合
+Antikorun yapısı	抗体的结构
+Uyan antijen	匹配的抗原
+Uymayan antijen	不匹配的抗原
+Bağlanma	结合
+Yaklaşma	接近
+Bağışıklık yanıtı ve aşı	免疫应答与疫苗
+Aşı	疫苗
+aşı	疫苗
+Hastalık	疾病
+ilk hastalık	首次患病
+İlk karşılaşma	首次接触
+İkinci karşılaşma	再次接触
+Yalnız ilk karşılaşma	仅首次接触
+Karşılaştırma	比较
+birincil yanıt	初次应答
+ikincil yanıt: hızlı ve güçlü	再次应答：快而强
+bellek hücreleri	记忆细胞
+mikrop	病原体
+antikor	抗体
+gün	天
+yıl	年
+Aort	主动脉
+Apandis	阑尾
+Atım hacmi	每搏输出量
+Av–avcı ilişkisi	捕食者与猎物
+Av–avcı düzlemi	猎物–捕食者平面
+Zamana göre	随时间
+Avcının ölüm hızı	捕食者死亡率
+Avlanma hızı	捕食率
+Avın avcıya katkısı	猎物对捕食者的贡献
+Avın çoğalma hızı	猎物增长率
+Başlangıçta av	初始猎物数
+Başlangıçta avcı	初始捕食者数
+avcı	捕食者
+Azot döngüsünde vurgulanan	氮循环中高亮
+Karbon döngüsünde vurgulanan	碳循环中高亮
+Su döngüsünde vurgulanan	水循环中高亮
+Madde döngüleri	物质循环
+Döngü	循环
+Açılan bölüm	解开部分
+Ağ tabaka (retina)	视网膜
+Aşama	阶段
+Bakteri büyüme eğrisi	细菌生长曲线
+Bakteriyle bölünme	随细菌分裂
+Baldır kemiği	腓骨
+Kaval kemiği	胫骨
+Uyluk kemiği	股骨
+Diz kapağı	髌骨
+Leğen kemiği	骨盆
+Pazı kemiği	肱骨
+Ön kol kemiği	桡骨
+Dirsek kemiği	尺骨
+Köprücük kemiği	锁骨
+Göğüs kemiği	胸骨
+Kaburga	肋骨
+Omurga	脊柱
+Çene kemiği	颌骨
+Basamak sayısı	级数
+Baz sayısı 3'ün katı değil: sondaki bazlar okunmaz.	碱基数不是3的倍数：末尾碱基不被读取。
+Baz çifti	碱基对
+Bazın yeri	碱基位置
+Bazın yeri dizinin uzunluğundan büyük.	碱基位置超出序列长度。
+Yeni baz	新碱基
+Başlangıç kodonu (AUG) yok: protein sentezi başlamaz.	没有起始密码子（AUG）：蛋白质合成不开始。
+Bitir kodonu (UAA, UAG, UGA) yok: zincir dizinin sonunda yarım kalır.	没有终止密码子（UAA、UAG、UGA）：肽链在末端未完成。
+Kodon üç harften oluşur ve yalnız A, U, G, C içerir. Örnek: AUG.	密码子由三个字母组成，仅含A、U、G、C。例如AUG。
+DNA dizisinde yalnız A, T, G, C harfleri olabilir (en çok 30 baz). Hatalı harfler kırmızı.	DNA序列只能含A、T、G、C（最多30个碱基）。错误字母显示为红色。
+DNA dizisi	DNA序列
+DNA eşlenmesi	DNA复制
+DNA'dan ayrılma	脱离DNA
+DNA'nın girişi	DNA注入
+Her DNA'da bir eski, bir yeni zincir	每个DNA含一条旧链和一条新链
+Okazaki parçaları	冈崎片段
+kesintisiz zincir	前导链
+helikaz	解旋酶
+RNA polimeraz	RNA聚合酶
+Protein sentezi	蛋白质合成
+Transkripsiyon	转录
+transkripsiyon	转录
+Translasyon	翻译
+translasyon	翻译
+İlerleme	进度
+Kodon tablosu	密码子表
+Vurgulanan kodon	高亮密码子
+dur	终止
+Mutasyon	突变
+Mutasyon türleri	突变类型
+Mutant	突变型
+Normal	正常
+Ekleme	插入
+Silinme	缺失
+Sessiz: protein değişmez	沉默：蛋白质不变
+Yanlış anlamlı: bir amino asit değişir	错义：一个氨基酸改变
+Çerçeve kayması: sonraki bütün kodonlar değişir	移码：其后所有密码子改变
+Başlangıçtaki bakteri	初始细菌数
+En yüksek sayı	最大数量
+İkiye katlanma süresi	倍增时间
+Uyum süresi	延迟期时长
+Durağan evrenin süresi	稳定期时长
+uyum	延迟期
+üreme	对数期
+durağan	稳定期
+ölüm	死亡
+Başçık	花药
+Sapçık	花丝
+Taç yaprak	花瓣
+Çanak yaprak	萼片
+Dişicik tepesi	柱头
+dişicik tepesi	柱头
+Dişicik borusu	花柱
+dişicik borusu	花柱
+Tohum taslağı	胚珠
+Çiçek sapı	花柄
+Yumurtalık	卵巢（子房）
+Besin	营养素
+Emilen besin	吸收的营养
+Besin zinciri ve besin ağı	食物链与食物网
+Canlılar (yenen > yiyen; zincirler ; ile ayrılır)	生物（被食者 > 捕食者；各链用 ; 分隔）
+Kırmızı çerçeveli canlının besin ağıyla bağı yok. Örnek yazım: çim > tavşan > tilki.	红框中的生物未与食物网相连。例如：草 > 兔 > 狐。
+Zincir kendine dönüyor: bir canlı dolaylı olarak kendini yiyemez.	食物链循环回自身：生物不能间接吃掉自己。
+En çok 14 canlı çizilebilir.	最多可绘制14种生物。
+çim	草
+çekirge	蝗虫
+yılan	蛇
+kartal	鹰
+Üretici	生产者
+üretici	生产者
+birincil tüketici	初级消费者
+ikincil tüketici	次级消费者
+üçüncül tüketici	三级消费者
+dördüncül tüketici	四级消费者
+Ekolojik piramitler	生态金字塔
+Enerji	能量
+Biyokütle	生物量
+Sayı	数量
+Ters piramit	倒金字塔
+Üreticilerdeki miktar	生产者中的量
+Üst basamağa geçen oran	传递到上一级的比例
+Bir basamaktan ötekine enerjinin genelde yaklaşık %10'u geçer; bu oran ondan çok uzak.	通常约10%的能量传到下一级；该比例相差很大。
+Beyin sapı	脑干
+Beyincik	小脑
+Birleşme	组装
+Çoğaltma	复制
+Tutunma	吸附
+Hücrenin patlaması	细胞裂解
+Konak DNA'sına katılma	整合到宿主DNA
+Litik	裂解
+Lizojenik	溶原
+Litik döngünün evresi	裂解周期阶段
+Lizojenik döngünün evresi	溶原周期阶段
+Litik döngü başlar	裂解周期开始
+profaj	原噬菌体
+Virüsün çoğalması (litik ve lizojenik)	病毒的增殖（裂解与溶原）
+Virüs DNA'sı	病毒DNA
+Kuyruk kını	尾鞘
+Kuyruk iplikleri	尾丝
+Taban plakası	基板
+Biseps gevşer, uzar	肱二头肌舒张变长
+Biseps kasılır, kısalır	肱二头肌收缩变短
+Triseps gevşer, uzar	肱三头肌舒张变长
+Triseps kasılır, kısalır	肱三头肌收缩变短
+Biseps kuvveti	肱二头肌力
+biseps	肱二头肌
+triseps	肱三头肌
+dirsek	肘
+Dirsek açısı	肘角
+Bükülme açısı	弯曲角度
+Eldeki kütle	手中质量
+Kolun kasları ve kaldıraç	手臂肌肉与杠杆
+Bitkide taşıma (kök, gövde)	植物的运输（根、茎）
+Bowman kapsülü	鲍曼囊
+Bronş	支气管
+Bronşçuk	细支气管
+Lob	肺叶
+Sağ akciğer	右肺
+Sol akciğer	左肺
+Soluk borusu	气管
+Sağ karıncık	右心室
+Sol karıncık	左心室
+Sağ kulakçık	右心房
+Sol kulakçık	左心房
+Kapakçık	瓣膜
+Kalp kası	心肌
+Bu değerler ders kitabındaki düşük tansiyon aralığında (büyük 90'dan ya da küçük 60'tan az).	属于教科书中的低血压范围（收缩压低于90或舒张压低于60）。
+Bu değerler ders kitabındaki yüksek tansiyon aralığında (büyük en az 140 ya da küçük en az 90).	属于教科书中的高血压范围（收缩压≥140或舒张压≥90）。
+Büyük tansiyon	收缩压
+Küçük tansiyon	舒张压
+Büyük tansiyon küçük tansiyondan yüksek olmalı.	收缩压必须高于舒张压。
+Ortalama basınç	平均压
+Nabız	脉搏
+Kalbin dakikada pompaladığı kan	心脏每分钟泵出的血量
+Büyük ve küçük dolaşım	体循环与肺循环
+büyük dolaşım	体循环
+küçük dolaşım	肺循环
+oksijence zengin	富氧
+oksijence fakir	缺氧
+K kulakçık, R karıncık	K心房，R心室
+kirli kan	静脉血
+temiz kan	动脉血
+kılcal damar	毛细血管
+alveol	肺泡
+Böbrek atardamarı	肾动脉
+Böbrek toplardamarı	肾静脉
+Kabuk bölgesi	皮质
+Öz bölgesi	髓质
+Havuzcuk	肾盂
+İdrar kanalı	输尿管
+Böbrek üstü bezi	肾上腺
+Hipofiz	垂体
+Tiroit	甲状腺
+Paratiroit	甲状旁腺
+Timus	胸腺
+Pankreas	胰腺
+Testis	睾丸
+Endokrin bezler ve hormonlar	内分泌腺与激素
+Vurgulanan bez	高亮腺体
+büyüme hormonu, TSH, ADH	生长激素、TSH、ADH
+tiroksin, kalsitonin	甲状腺素、降钙素
+parathormon	甲状旁腺激素
+timosin	胸腺素
+adrenalin, kortizol	肾上腺素、皮质醇
+insülin, glukagon	胰岛素、胰高血糖素
+östrojen, progesteron	雌激素、孕激素
+testosteron	睾酮
+büyümeyi ve öteki bezleri yönetir	调控生长和其他腺体
+metabolizma hızını ayarlar	调节代谢速率
+kandaki kalsiyumu artırır	升高血钙
+T lenfositleri olgunlaştırır	使T淋巴细胞成熟
+strese ve tehlikeye hazırlar	应对压力和危险
+kan şekerini düzenler	调节血糖
+dişi üreme sistemini düzenler	调节女性生殖系统
+erkek üreme sistemini düzenler	调节男性生殖系统
+Büyük oluk	大沟
+Hidrojen bağları	氢键
+Şeker–fosfat omurgası	糖–磷酸骨架
+CO₂ derişimi	CO₂浓度
+Camsı cisim	玻璃体
+Damar tabaka	脉络膜
+Sert tabaka	巩膜
+Göz bebeği	瞳孔
+Göz merceği	晶状体
+Görme siniri	视神经
+Kirpiksi cisim	睫状体
+Kornea	角膜
+İris	虹膜
+Sarı benek	黄斑
+Işınları göster	显示光线
+Dakikadaki soluk	每分钟呼吸次数
+Dakikadaki soluk hacmi	每分钟通气量
+Soluk hacmi	潮气量
+Soluk alma	吸气
+Soluk verme	呼气
+Soluk alıp verme	呼吸运动
+Diyafram gevşer, kubbeleşir	膈肌舒张上升
+Diyafram kasılır, düzleşir	膈肌收缩变平
+diyafram	膈肌
+Kaburgalar alçalır	肋骨下降
+Kaburgalar yükselir	肋骨上升
+İç basınç artar, hava çıkar	内压升高，气体排出
+İç basınç düşer, hava girer	内压降低，气体进入
+Damarlar daralır, kıllar dikleşir	血管收缩，毛发竖立
+Damarlar genişler, terleme artar	血管扩张，出汗增多
+Dendrit	树突
+dendrit	树突
+Hücre gövdesi	细胞体
+Miyelin kılıf	髓鞘
+Ranvier boğumu	郎飞结
+Dentin	牙本质
+Mine	牙釉质
+Diş eti	牙龈
+Diş özü	牙髓
+Kök kanalı	根管
+Deri (kesit)	皮肤（剖面）
+Dil	舌
+Dil ve burun	舌与鼻
+Tat tomurcuğu	味蕾
+Organ	器官
+Döner başlık	物镜转换器
+Kaba ayar	粗准焦螺旋
+İnce ayar	细准焦螺旋
+Kondansör	聚光器
+Lam	载玻片
+Işık kaynağı	光源
+Objektif	物镜
+Oküler	目镜
+Objektif büyütmesi	物镜放大倍数
+Oküler büyütmesi	目镜放大倍数
+Oküler alan sayısı	目镜视场数
+Toplam büyütme	总放大倍数
+Görüş alanının çapı	视野直径
+Hücrenin boyu	细胞长度
+Çap boyunca sığan hücre	沿直径排列的细胞数
+Mikroskopta büyütme ve ölçme	显微镜放大与测量
+Işık mikroskobunda yaklaşık 1500 kattan sonra görüntü büyür ama yeni ayrıntı görünmez.	光学显微镜超过约1500倍后，图像变大但看不到新的细节。
+Dış görünüm	外观
+Dış zar	外膜
+İç zar	内膜
+Krista	嵴
+Matriks	基质
+Mitokondri DNA'sı	线粒体DNA
+mitokondri	线粒体
+Dışarıdaki tanecik	外侧粒子
+İçerideki tanecik	内侧粒子
+Eklem türleri	关节类型
+Oynar eklem	可动关节
+Yarı oynar eklem	微动关节
+Oynamaz eklem	不动关节
+az hareket eder	微动
+çok hareket eder	活动自如
+hareket etmez	不动
+eklem kıkırdağı	关节软骨
+eklem sıvısı	滑液
+kıkırdak disk	椎间盘
+omur	椎骨
+kemik	骨
+dikiş yeri	骨缝
+Ekzositoz	胞吐
+Endositoz	胞吞
+Kolaylaştırılmış difüzyon	协助扩散
+Hücre zarından madde geçişi	跨膜物质运输
+Geçiş	运输
+Geçiş aşaması	运输阶段
+İki yanda tanecik sayısı eşit: net geçiş olmaz.	两侧粒子数相等：无净移动。
+hücre dışı	细胞外
+hücre içi	细胞内
+Hücre içi derişim	细胞内浓度
+Ortamın derişimi	外界浓度
+Osmoz (plazmoliz, turgor, hemoliz)	渗透（质壁分离、膨压、溶血）
+Hipertonik ortam	高渗环境
+Hipotonik ortam	低渗环境
+Plazmoliz: su çıkar, koful küçülür	质壁分离：失水，液泡缩小
+Su girer: turgor basıncı artar	吸水：膨压增大
+Su çıkar: hücre büzülür	失水：细胞皱缩
+Endoplazmik retikulum	内质网
+Golgi aygıtı	高尔基体
+Lizozom	溶酶体
+Ribozom	核糖体
+ribozom	核糖体
+Koful	液泡
+Kloroplast	叶绿体
+kloroplast	叶绿体
+Sentrozom	中心体
+Sentromer	着丝粒
+sentromer	着丝粒
+Sitoplazma	细胞质
+Hücre duvarı	细胞壁
+Halkasal DNA	环状DNA
+Kamçı	鞭毛
+Pilus	菌毛
+Plazmit	质粒
+Kan pulcuğu	血小板
+Lenfosit	淋巴细胞
+Kromozom	染色体
+Kromozom, gen ve alel	染色体、基因与等位基因
+Gen	基因
+Gen çiftleri	基因对
+Eşlenmiş (iki kromatitli)	已复制（两条染色单体）
+homolog kromozomlar	同源染色体
+anneden	来自母亲
+babadan	来自父亲
+krossing over	交叉互换
+Organeller ve görevleri	细胞器及其功能
+Görev tablosu	功能表
+Eşleştirme	连线匹配
+Yanıtlar	答案
+Yanıtları göster	显示答案
+yönetir, kalıtım bilgisini taşır	控制细胞，携带遗传信息
+oksijenli solunumla ATP üretir	有氧呼吸产生ATP
+protein sentezler	合成蛋白质
+madde taşır, protein ve yağ üretir	运输物质，合成蛋白质和脂质
+salgıları paketler	包装分泌物
+hücre içi sindirim yapar	进行胞内消化
+fotosentezle besin üretir	光合作用制造养料
+su ve madde depolar	储存水和物质
+iğ ipliklerini oluşturur	形成纺锤丝
+bitki hücresini korur, destekler	保护并支持植物细胞
+Etiketler	标签
+Etiketleri gizle	隐藏标签
+Etiket dili	标签语言
+Etiket yazı boyu	标签字号
+Uygulama dili	应用语言
+Vurgulanan bölüm	高亮部分
+Vurgulanan olay	高亮过程
+Seçilenler	所选
+Hepsi	全部
+Hiçbiri	无
+Kapalı	关闭
+Enzim	酶
+Enzim etkinliği (sıcaklık, pH)	酶活性（温度、pH）
+Yüksek sıcaklıkta enzimin yapısı bozulur; soğutulunca eski hâline dönmez.	高温使酶变性，冷却后不能恢复。
+Sindirim enzimleri	消化酶
+Karbonhidrat	糖类
+karbonhidrat	糖类
+Protein	蛋白质
+protein	蛋白质
+Yağ	脂肪
+mide	胃
+Mide	胃
+ince bağırsak	小肠
+İnce bağırsak	小肠
+Kalın bağırsak	大肠
+Onikiparmak bağırsağı	十二指肠
+Göden bağırsağı	直肠
+Yemek borusu	食道
+Karaciğer	肝脏
+Safra kesesi	胆囊
+pankreas özsuyu	胰液
+son ürün	终产物
+pepsin, HCl	胃蛋白酶、HCl
+tripsin, kimotripsin	胰蛋白酶、糜蛋白酶
+lipaz	脂肪酶
+maltaz, laktaz, sükraz	麦芽糖酶、乳糖酶、蔗糖酶
+peptidaz	肽酶
+safra (lipaza yardımcı)	胆汁（辅助脂肪酶）
+glikoz, fruktoz, galaktoz	葡萄糖、果糖、半乳糖
+amino asit	氨基酸
+yağ asidi, gliserol	脂肪酸、甘油
+glikoz, amino asit	葡萄糖、氨基酸
+kana geçer	进入血液
+lenfe geçer	进入淋巴
+Kana geçenler	进入血液的
+Lenfe geçenler	进入淋巴的
+Villus ve emilim	小肠绒毛与吸收
+epitel hücresi	上皮细胞
+mikrovillus	微绒毛
+lenf kılcalı	毛细淋巴管
+kan kılcalı	毛细血管
+Biyoloji: hücre ve kalıtım	生物：细胞与遗传
+Biyoloji: ekoloji, bitki ve mikrop	生物：生态、植物与微生物
+Biyoloji: insan sistemleri	生物：人体系统
+Fotosentez daha hızlı: oksijen verilir	光合作用更快：释放氧气
+Solunum daha hızlı: oksijen alınır	呼吸作用更快：吸收氧气
+Fotosentez hızı	光合速率
+Fotosentez ve solunum	光合作用与呼吸作用
+fotosentez	光合作用
+solunum	呼吸作用
+Işık şiddeti	光照强度
+Sınırlayan etken: karbondioksit	限制因素：二氧化碳
+Sınırlayan etken: sıcaklık	限制因素：温度
+Sınırlayan etken: ışık	限制因素：光照
+Karbondioksit	二氧化碳
+Yatay eksen	横轴
+Çimlenme	萌发
+Çimlenme olmaz: su, oksijen ve uygun sıcaklık birlikte gerekir. Işık çoğu tohumda gerekmez.	不会萌发：需同时有水、氧气和适宜温度。多数种子不需要光。
+Tohum ve çimlenme	种子与萌发
+Fasulye tohumu	菜豆种子
+Mısır tanesi	玉米籽粒
+tohum kabuğu	种皮
+çenek (besin deposu)	子叶（储存养料）
+tek çenek	单子叶
+besin doku (endosperm)	胚乳
+embriyonik gövde	胚芽
+embriyonik kök	胚根
+Su alıp şişer	吸水膨胀
+Kök çıkar	长出根
+Gövde uzar	茎伸长
+Yapraklar açılır: fotosentez başlar	叶展开：开始光合作用
+ışıksızda klorofil oluşmaz	无光不能形成叶绿素
+Gelişme	发育
+Uygun	适宜
+Susuz	无水
+Oksijensiz	无氧
+Çok soğuk	过冷
+Işıksız	无光
+Soğuk	冷
+Sıcak	热
+Ortam sıcaklığı	环境温度
+Tozlaşma ve döllenme	传粉与受精
+Tozlaşma: polen dişicik tepesine konar	传粉：花粉落在柱头上
+Polen tüpü yumurtalığa uzar	花粉管伸向子房
+Çift döllenme	双受精
+polen tüpü	花粉管
+yumurta hücresi	卵细胞
+polar çekirdekler	极核
+zigot	受精卵
+endosperm	胚乳
+Stoma	气孔
+stoma	气孔
+stoma açıklığı	气孔开口
+Stomanın açıklığı	气孔开度
+bekçi hücresi	保卫细胞
+turgor yüksek	膨压高
+turgor düşük	膨压低
+Yaprak kesiti	叶片剖面
+Yaprağın yapısı ve stoma	叶的结构与气孔
+kütikula	角质层
+epidermis	表皮
+üst epidermis	上表皮
+alt epidermis	下表皮
+palizat doku	栅栏组织
+sünger doku	海绵组织
+parankima	薄壁组织
+ksilem	木质部
+floem	韧皮部
+ksilem: su ve mineral	木质部：水和无机盐
+floem: besin	韧皮部：有机养料
+su ve mineral	水和无机盐
+kambiyum	形成层
+korteks	皮层
+endodermis	内皮层
+emici tüy	根毛
+dağınık iletim demetleri	散生维管束
+Kök	根
+Taşıma	运输
+Tek çenekli gövde	单子叶植物茎
+Çift çenekli gövde	双子叶植物茎
+terleme	蒸腾
+buharlaşma	蒸发
+yoğuşma	凝结
+yağış	降水
+yüzey akışı	地表径流
+yer altına sızma	下渗
+beslenme	摄食
+ayrıştırıcılar	分解者
+yanma	燃烧
+çözünme	溶解
+azot bağlama	固氮
+nitrifikasyon	硝化
+denitrifikasyon	反硝化
+kökle alma	根吸收
+ayrışma	分解
+ölü maddeler	死亡有机物
+atmosferde CO₂	大气中的CO₂
+atmosferde N₂	大气中的N₂
+Nefron	肾单位
+Süzülme	滤过
+süzülme	滤过
+Geri emilim	重吸收
+geri emilim	重吸收
+Salgılama	分泌
+salgılama	分泌
+Süzülme hızı	滤过率
+Suyun geri emilimi	水的重吸收
+Günlük süzüntü	每日滤液量
+Günlük idrar	每日尿量
+Süzülme hızı düşük: sağlıklı yetişkinde yaklaşık 125 mL/dk'dır.	滤过率偏低：健康成人约为125 mL/min。
+glomerulus	肾小球
+yakın kıvrımlı kanal	近曲小管
+uzak kıvrımlı kanal	远曲小管
+Henle kulpu	髓袢
+toplama kanalı	集合管
+idrar	尿液
+Refleks yayı	反射弧
+Uyartının yolu	兴奋的路径
+reseptör (deri)	感受器（皮肤）
+reseptör	受体
+efektör (kas)	效应器（肌肉）
+duyu nöronu	感觉神经元
+motor nöron	运动神经元
+ara nöron	中间神经元
+omurilik	脊髓
+Sinaps	突触
+İletim aşaması	传递阶段
+Uyartı akson ucuna gelir	兴奋到达轴突末梢
+Kesecikler zarla kaynaşır	囊泡与膜融合
+Nörotransmitter boşluğa salınır	神经递质释放到间隙
+Reseptöre bağlanır: yeni uyartı başlar	与受体结合：产生新的兴奋
+sinaptik kesecik	突触小泡
+sinaptik boşluk	突触间隙
+Kasın kasılması (sarkomer)	肌肉收缩（肌节）
+Kasılma	收缩
+Kasılmış	收缩状态
+Gevşemiş	舒张状态
+sarkomer	肌节
+aktin	肌动蛋白
+miyozin	肌球蛋白
+H bölgesi	H区
+Z çizgisi	Z线
+kulak kepçesi	耳廓
+kulak yolu	外耳道
+kulak zarı	鼓膜
+çekiç	锤骨
+örs	砧骨
+üzengi	镫骨
+salyangoz	耳蜗
+yarım daire kanalları	半规管
+östaki borusu	咽鼓管
+işitme siniri	听神经
+dermis	真皮
+kıl	毛发
+yağ bezi	皮脂腺
+ter bezi	汗腺
+kan damarları	血管
+yağ dokusu	脂肪组织
+dokunma reseptörü	触觉感受器
+basınç reseptörü	压觉感受器
+çanaksı papilla	轮廓乳头
+yapraksı papilla	叶状乳头
+mantarsı papilla	菌状乳头
+tatlı, ekşi, tuzlu, acı, umami	甜、酸、咸、苦、鲜
+her bölgede algılanır	各区域均可感受
+tat gözeneği	味孔
+tat hücresi	味细胞
+destek hücresi	支持细胞
+tat siniri	味觉神经
+burun boşluğu	鼻腔
+koku reseptörleri	嗅觉感受器
+koku soğancığı	嗅球
+koku tanecikleri	气味分子
+antijen bağlanma yeri	抗原结合位点
+ağır zincir	重链
+hafif zincir	轻链
+disülfit bağı	二硫键
+Koroner damar	冠状血管
+Göz kası	眼外肌
+Kör nokta	盲点
+Ön oda	前房
+Fosfat	磷酸
+Düz endoplazmik retikulum	滑面内质网
+Peroksizom	过氧化物酶体
+ATP sentaz	ATP合酶
+Boyun halkası	颈环
+İğne	针突
+Eozinofil	嗜酸性粒细胞
+Nötrofil	中性粒细胞
+Schwann hücresi	施万细胞
+Sinir ve damarlar	神经和血管
+Diş sementi	牙骨质
+Diş bağı	牙周韧带
+Böbrek damarları	肾内血管
+Alt çene kemiği	下颌骨
+Kürek kemiği	肩胛骨
+El kemikleri	手骨
+Ayak kemikleri	足骨
+Göz bebeğinin açıklığı	瞳孔开度
+Kının kasılması	尾鞘收缩
+Çiçeğin açıklığı	花的开放
+DNA polimeraz	DNA聚合酶

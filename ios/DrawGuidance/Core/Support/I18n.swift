@@ -25,9 +25,24 @@ enum I18n {
     static func setLanguage(_ code: String) {
         let c = code.lowercased()
         MoleculeNames.language = c // v64 K13 molekül adları
+        SciLang.look = label // v64 K13 organ etiketleri
         // v56 K10: dilin tablosunda olmayan metin Türkçe kalmasın diye İngilizce tablo alta serilir
         let t: [String: String] = c == DEFAULT ? [:] : (c == "en" ? load(c) : load("en").merging(load(c)) { _, new in new })
         lock.lock(); _language = c; table = t; lock.unlock()
+    }
+
+    private static var labelTables: [String: [String: String]] = [:]
+
+    /// v64 K13 fen şeklindeki etiketin [code] dilindeki adı (boşsa uygulamanın dili).
+    private static func label(_ code: String, _ s: String) -> String {
+        if code.isEmpty { return tr(s) }
+        if code == DEFAULT { return s }
+        lock.lock(); defer { lock.unlock() }
+        for c in [code, "en"] {
+            if labelTables[c] == nil { labelTables[c] = load(c) }
+            if let v = labelTables[c]?[s] { return v }
+        }
+        return s
     }
 
     static func load(_ code: String, bundle: Bundle = .main) -> [String: String] {

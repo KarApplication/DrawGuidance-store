@@ -21,6 +21,9 @@ object ScienceLibrary {
             Chemistry.category,
             sciCategory("sci_chem_topics", "Kimya: konular", SCI_CHEMISTRY),
             Biology.category,
+            sciCategory("sci_bio_cell", "Biyoloji: hücre ve kalıtım", SCI_CELL),
+            sciCategory("sci_bio_eco", "Biyoloji: ekoloji, bitki ve mikrop", SCI_ECOLOGY),
+            sciCategory("sci_bio_body", "Biyoloji: insan sistemleri", SCI_BODY),
             Space.category,
             GeometryPlus.category,
         )

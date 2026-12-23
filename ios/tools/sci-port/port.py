@@ -103,6 +103,8 @@ def fun(m):
     return f"{'override ' if ov else 'fileprivate '}func {name}({args})" + (f' -> {r}' if r else '')
 
 def code(s):
+    s = re.sub(r'\binternal fun (\w+)', r'fun \1__PUB', s)
+    s = re.sub(r'(?m)^([ ]+)fun (\w+)(?<!__PUB)(?=\()', r'\1fun \2__PUB', s)  # yerel işlev ve sınıf üyesi
     s = lists(s); s = ifexpr(s)
     s = re.sub(r'ArrayList<([^()]*?)>\(\)', lambda m: '[' + types(m[1]) + ']()', s)
     s = re.sub(r'\bval (\w+) = \[(\w+|\[\w+\])\]\(\)', r'var \1 = [\2]()', s)
@@ -140,6 +142,7 @@ def conv(src):
         if t == 'code': plain += x
         else: key = f'\u27e8{k}\u27e9'; subs[key] = x.replace('/**', '///').replace('*/', '') if t == 'com' and '\n' not in x else x; plain += key
     r = code(plain)
+    r = re.sub(r'fileprivate func (\w+)__PUB', r'func \1', r)
     return re.sub('\u27e8\\d+\u27e9', lambda m: subs[m[0]], r)
 
 def model(m):

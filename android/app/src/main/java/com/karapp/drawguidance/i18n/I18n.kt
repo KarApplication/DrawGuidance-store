@@ -26,6 +26,7 @@ object I18n {
     fun setLanguage(code: String) {
         val c = AppLanguage.of(code).code
         com.karapp.drawguidance.content.library.science.chem.MoleculeNames.language = c // v64 K13 molekül adları
+        com.karapp.drawguidance.content.library.science.SciLang.look = ::label // v64 K13 organ etiketleri
         if (c == language && (c == DEFAULT || table.isNotEmpty())) return
         // v56 K10: dilin tablosunda olmayan metin Türkçe kalmasın diye İngilizce tablo alta serilir
         table = when (c) {
@@ -34,6 +35,15 @@ object I18n {
             else -> load("en") + load(c)
         }
         language = c
+    }
+
+    private val labelTables = java.util.concurrent.ConcurrentHashMap<String, Map<String, String>>()
+
+    /** v64 K13 fen şeklindeki etiketin [code] dilindeki adı (boşsa uygulamanın dili). */
+    private fun label(code: String, s: String): String = when (code) {
+        "" -> tr(s)
+        DEFAULT -> s
+        else -> labelTables.getOrPut(code) { load(code) }[s] ?: labelTables.getOrPut("en") { load("en") }[s] ?: s
     }
 
     /** Dilin tablosu (testler ve kapsama denetimi için). */

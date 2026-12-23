@@ -4717,3 +4717,738 @@ Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çiz
 Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	加えた量が緩衝能を超え、pHは保たれません。
 İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	両方の半電池が同じで電圧は生じません。別の金属か濃度を選んでください。
 Sıvının hacmi kabın hacminden büyük: taşar.	液体が容器の容量を超え、あふれます。
+2n = 2	2n = 2
+2n = 4	2n = 4
+2n = 6	2n = 6
+A	A
+C	C
+G	G
+T	T
+AA	AA
+Aa	Aa
+aa	aa
+klx	klx
+log N	log N
+Türkçe	Türkçe
+English	English
+Русский	Русский
+Қазақша	Қазақша
+العربية	العربية
+हिन्दी	हिन्दी
+中文	中文
+日本語	日本語
+한국어	한국어
+A bandı (değişmez)	A帯（一定）
+ATP harcanmaz	ATPを使わない
+ATP harcanır	ATPを使う
+ATP harcanır, zar kesecik oluşturur	ATPを使い、膜が小胞をつくる
+Akciğer atardamarı	肺動脈
+Akciğer toplardamarı	肺静脈
+Akciğer hacmi artar	肺の体積が増える
+Akciğer hacmi azalır	肺の体積が減る
+Akson	軸索
+Akson ucu	軸索末端
+akson ucu	軸索末端
+Aktif taşıma	能動輸送
+Akyuvar	白血球
+Alel	対立遺伝子
+alel	対立遺伝子
+Alt ana toplardamar	下大静脈
+Üst ana toplardamar	上大静脈
+Alveolde CO₂ basıncı	肺胞のCO₂分圧
+Alveolde O₂ basıncı	肺胞のO₂分圧
+Kirli kanda CO₂ basıncı	静脈血のCO₂分圧
+Kirli kanda O₂ basıncı	静脈血のO₂分圧
+Alveolde gaz değişimi	肺胞でのガス交換
+Alveoldeki O₂ basıncı kandakinden yüksek değil: oksijen kana geçmez.	肺胞のO₂分圧が血液より高くないため、酸素は血液に入りません。
+Kandaki CO₂ basıncı alveoldekinden yüksek değil: karbondioksit dışarı verilemez.	血液のCO₂分圧が肺胞より高くないため、二酸化炭素を排出できません。
+Alın lobu (frontal)	前頭葉
+Artkafa lobu (oksipital)	後頭葉
+Yan lob (parietal)	頭頂葉
+Şakak lobu (temporal)	側頭葉
+Amilaz	アミラーゼ
+amilaz	アミラーゼ
+Pepsin	ペプシン
+Tripsin	トリプシン
+Anafaz	後期
+Anafaz I	第一分裂後期
+Anafaz II	第二分裂後期
+Metafaz	中期
+Metafaz I	第一分裂中期
+Metafaz II	第二分裂中期
+Profaz	前期
+Profaz I	第一分裂前期
+Telofaz	終期
+Telofaz I	第一分裂終期
+İnterfaz	間期
+İki yavru hücre	2個の娘細胞
+Dört yavru hücre	4個の娘細胞
+Mitoz	体細胞分裂
+Mayoz	減数分裂
+Mitoz ve mayoz	体細胞分裂と減数分裂
+Mitozun evresi	体細胞分裂の段階
+Mayozun evresi	減数分裂の段階
+Bölünme	分裂
+Kromozom sayısı	染色体数
+Ayrılma	分離
+Anlamlı zincir	コード鎖
+Kalıp zincir	鋳型鎖
+Yazılan zincir	入力した鎖
+Anne	母
+Baba	父
+Anne genotipi	母の遺伝子型
+Baba genotipi	父の遺伝子型
+Anne ve babanın genotipi aynı karakterler için yazılmalı (aynı harfler, aynı sırada).	両親の遺伝子型は同じ形質（同じ文字・同じ順）で書いてください。
+Genotip okunamadı: her karakterin iki aleli olmalı ve aynı harfle yazılmalı. Örnek: Aa ya da AaBb.	遺伝子型を読めません。形質ごとに同じ文字で2つの対立遺伝子を書いてください。例：Aa、AaBb。
+X'e bağlı kalıtımda annenin iki, babanın bir aleli vardır. Örnek: anne Aa, baba A.	X連鎖では母は2つ、父は1つの対立遺伝子をもちます。例：母 Aa、父 A。
+Genotip oranı	遺伝子型の比
+Fenotip oranı	表現型の比
+Kalıtım	遺伝様式
+Tam baskınlık	完全優性
+Eksik baskınlık	不完全優性
+Eş baskınlık	共優性
+X'e bağlı	X連鎖
+X'e bağlı çekinik	X連鎖劣性
+Çekinik	劣性
+Baskın	優性
+Punnett karesi	パネットの方形
+Soyağacı	家系図
+Taşıyıcılar	保因者
+Taşıyıcıları gizle	保因者を隠す
+taşıyıcı	保因者
+hasta	発症者
+Çocuklar (E erkek, K kız, + hasta)	子（E 男、K 女、+ 発症）
+Çocuk listesi okunamadı. Örnek yazım: E- K+ E-. E erkek, K kız; + hasta, - sağlıklı; en çok 7 çocuk.	子のリストを読めません。例：E- K+ E-。E（またはM）男、K（またはF）女、+ 発症、- 健康、最大7人。
+İşaretli birey seçilen kalıtım tipiyle çelişiyor: bu anne ve babadan böyle bir çocuk olamaz.	印の人は選んだ遺伝様式と矛盾します。この両親からこの子は生まれません。
+Antijen	抗原
+Antikor ve antijen	抗体と抗原
+Antikor yalnız kendi antijenine bağlanır	抗体は対応する抗原だけに結合する
+Biçimi uymayan antijene bağlanamaz	形の合わない抗原には結合できない
+Antikorun yapısı	抗体の構造
+Uyan antijen	合う抗原
+Uymayan antijen	合わない抗原
+Bağlanma	結合
+Yaklaşma	接近
+Bağışıklık yanıtı ve aşı	免疫応答とワクチン
+Aşı	ワクチン
+aşı	ワクチン
+Hastalık	病気
+ilk hastalık	最初の病気
+İlk karşılaşma	1回目の感染
+İkinci karşılaşma	2回目の感染
+Yalnız ilk karşılaşma	1回目のみ
+Karşılaştırma	比較
+birincil yanıt	一次応答
+ikincil yanıt: hızlı ve güçlü	二次応答：速くて強い
+bellek hücreleri	記憶細胞
+mikrop	病原体
+antikor	抗体
+gün	日
+yıl	年
+Aort	大動脈
+Apandis	虫垂
+Atım hacmi	1回拍出量
+Av–avcı ilişkisi	捕食者と被食者
+Av–avcı düzlemi	被食者–捕食者平面
+Zamana göre	時間変化
+Avcının ölüm hızı	捕食者の死亡率
+Avlanma hızı	捕食率
+Avın avcıya katkısı	捕食による増加率
+Avın çoğalma hızı	被食者の増加率
+Başlangıçta av	はじめの被食者
+Başlangıçta avcı	はじめの捕食者
+avcı	捕食者
+Azot döngüsünde vurgulanan	窒素循環で強調
+Karbon döngüsünde vurgulanan	炭素循環で強調
+Su döngüsünde vurgulanan	水の循環で強調
+Madde döngüleri	物質の循環
+Döngü	循環
+Açılan bölüm	ほどけた部分
+Ağ tabaka (retina)	網膜
+Aşama	段階
+Bakteri büyüme eğrisi	細菌の増殖曲線
+Bakteriyle bölünme	細菌とともに分裂
+Baldır kemiği	腓骨
+Kaval kemiği	脛骨
+Uyluk kemiği	大腿骨
+Diz kapağı	膝蓋骨
+Leğen kemiği	骨盤
+Pazı kemiği	上腕骨
+Ön kol kemiği	橈骨
+Dirsek kemiği	尺骨
+Köprücük kemiği	鎖骨
+Göğüs kemiği	胸骨
+Kaburga	肋骨
+Omurga	脊柱
+Çene kemiği	あごの骨
+Basamak sayısı	段の数
+Baz sayısı 3'ün katı değil: sondaki bazlar okunmaz.	塩基数が3の倍数でないため、末尾の塩基は読まれません。
+Baz çifti	塩基対
+Bazın yeri	塩基の位置
+Bazın yeri dizinin uzunluğundan büyük.	塩基の位置が配列の長さを超えています。
+Yeni baz	新しい塩基
+Başlangıç kodonu (AUG) yok: protein sentezi başlamaz.	開始コドン（AUG）がなく、タンパク質合成は始まりません。
+Bitir kodonu (UAA, UAG, UGA) yok: zincir dizinin sonunda yarım kalır.	終止コドン（UAA、UAG、UGA）がなく、鎖は末端で未完になります。
+Kodon üç harften oluşur ve yalnız A, U, G, C içerir. Örnek: AUG.	コドンは3文字で、A・U・G・Cだけを含みます。例：AUG。
+DNA dizisinde yalnız A, T, G, C harfleri olabilir (en çok 30 baz). Hatalı harfler kırmızı.	DNA配列はA・T・G・Cだけです（最大30塩基）。誤った文字は赤です。
+DNA dizisi	DNA配列
+DNA eşlenmesi	DNAの複製
+DNA'dan ayrılma	DNAからの離脱
+DNA'nın girişi	DNAの注入
+Her DNA'da bir eski, bir yeni zincir	各DNAに古い鎖と新しい鎖が1本ずつ
+Okazaki parçaları	岡崎フラグメント
+kesintisiz zincir	リーディング鎖
+helikaz	ヘリカーゼ
+RNA polimeraz	RNAポリメラーゼ
+Protein sentezi	タンパク質合成
+Transkripsiyon	転写
+transkripsiyon	転写
+Translasyon	翻訳
+translasyon	翻訳
+İlerleme	進み具合
+Kodon tablosu	コドン表
+Vurgulanan kodon	強調するコドン
+dur	終止
+Mutasyon	突然変異
+Mutasyon türleri	突然変異の種類
+Mutant	変異型
+Normal	正常
+Ekleme	挿入
+Silinme	欠失
+Sessiz: protein değişmez	サイレント：タンパク質は変わらない
+Yanlış anlamlı: bir amino asit değişir	ミスセンス：アミノ酸が1つ変わる
+Çerçeve kayması: sonraki bütün kodonlar değişir	フレームシフト：以降のコドンがすべて変わる
+Başlangıçtaki bakteri	はじめの細菌数
+En yüksek sayı	最大数
+İkiye katlanma süresi	倍加時間
+Uyum süresi	誘導期の長さ
+Durağan evrenin süresi	定常期の長さ
+uyum	誘導期
+üreme	対数期
+durağan	定常期
+ölüm	死滅
+Başçık	葯
+Sapçık	花糸
+Taç yaprak	花弁
+Çanak yaprak	がく片
+Dişicik tepesi	柱頭
+dişicik tepesi	柱頭
+Dişicik borusu	花柱
+dişicik borusu	花柱
+Tohum taslağı	胚珠
+Çiçek sapı	花柄
+Yumurtalık	卵巣・子房
+Besin	栄養素
+Emilen besin	吸収される栄養素
+Besin zinciri ve besin ağı	食物連鎖と食物網
+Canlılar (yenen > yiyen; zincirler ; ile ayrılır)	生物（食べられる > 食べる、連鎖は ; で区切る）
+Kırmızı çerçeveli canlının besin ağıyla bağı yok. Örnek yazım: çim > tavşan > tilki.	赤枠の生物は食物網につながっていません。例：草 > ウサギ > キツネ。
+Zincir kendine dönüyor: bir canlı dolaylı olarak kendini yiyemez.	連鎖が一巡しています。生物は間接的にも自分を食べられません。
+En çok 14 canlı çizilebilir.	描ける生物は最大14種です。
+çim	草
+çekirge	バッタ
+yılan	ヘビ
+kartal	ワシ
+Üretici	生産者
+üretici	生産者
+birincil tüketici	一次消費者
+ikincil tüketici	二次消費者
+üçüncül tüketici	三次消費者
+dördüncül tüketici	四次消費者
+Ekolojik piramitler	生態ピラミッド
+Enerji	エネルギー
+Biyokütle	生物量
+Sayı	個体数
+Ters piramit	逆ピラミッド
+Üreticilerdeki miktar	生産者の量
+Üst basamağa geçen oran	次の段へ移る割合
+Bir basamaktan ötekine enerjinin genelde yaklaşık %10'u geçer; bu oran ondan çok uzak.	ふつう次の段へ移るエネルギーは約10%で、この割合は大きく外れています。
+Beyin sapı	脳幹
+Beyincik	小脳
+Birleşme	組み立て
+Çoğaltma	複製
+Tutunma	吸着
+Hücrenin patlaması	溶菌
+Konak DNA'sına katılma	宿主DNAへの組み込み
+Litik	溶菌サイクル
+Lizojenik	溶原サイクル
+Litik döngünün evresi	溶菌サイクルの段階
+Lizojenik döngünün evresi	溶原サイクルの段階
+Litik döngü başlar	溶菌サイクルが始まる
+profaj	プロファージ
+Virüsün çoğalması (litik ve lizojenik)	ウイルスの増殖（溶菌・溶原）
+Virüs DNA'sı	ウイルスDNA
+Kuyruk kını	尾鞘
+Kuyruk iplikleri	尾部繊維
+Taban plakası	基盤
+Biseps gevşer, uzar	上腕二頭筋がゆるんで伸びる
+Biseps kasılır, kısalır	上腕二頭筋が収縮して短くなる
+Triseps gevşer, uzar	上腕三頭筋がゆるんで伸びる
+Triseps kasılır, kısalır	上腕三頭筋が収縮して短くなる
+Biseps kuvveti	上腕二頭筋の力
+biseps	上腕二頭筋
+triseps	上腕三頭筋
+dirsek	ひじ
+Dirsek açısı	ひじの角度
+Bükülme açısı	曲げる角度
+Eldeki kütle	手に持つ質量
+Kolun kasları ve kaldıraç	腕の筋肉とてこ
+Bitkide taşıma (kök, gövde)	植物の輸送（根・茎）
+Bowman kapsülü	ボーマン嚢
+Bronş	気管支
+Bronşçuk	細気管支
+Lob	葉
+Sağ akciğer	右肺
+Sol akciğer	左肺
+Soluk borusu	気管
+Sağ karıncık	右心室
+Sol karıncık	左心室
+Sağ kulakçık	右心房
+Sol kulakçık	左心房
+Kapakçık	弁
+Kalp kası	心筋
+Bu değerler ders kitabındaki düşük tansiyon aralığında (büyük 90'dan ya da küçük 60'tan az).	教科書の低血圧の範囲です（最高90未満または最低60未満）。
+Bu değerler ders kitabındaki yüksek tansiyon aralığında (büyük en az 140 ya da küçük en az 90).	教科書の高血圧の範囲です（最高140以上または最低90以上）。
+Büyük tansiyon	最高血圧
+Küçük tansiyon	最低血圧
+Büyük tansiyon küçük tansiyondan yüksek olmalı.	最高血圧は最低血圧より高くなければなりません。
+Ortalama basınç	平均血圧
+Nabız	心拍数
+Kalbin dakikada pompaladığı kan	1分間に心臓が送り出す血液
+Büyük ve küçük dolaşım	体循環と肺循環
+büyük dolaşım	体循環
+küçük dolaşım	肺循環
+oksijence zengin	酸素が多い
+oksijence fakir	酸素が少ない
+K kulakçık, R karıncık	K 心房、R 心室
+kirli kan	静脈血
+temiz kan	動脈血
+kılcal damar	毛細血管
+alveol	肺胞
+Böbrek atardamarı	腎動脈
+Böbrek toplardamarı	腎静脈
+Kabuk bölgesi	皮質
+Öz bölgesi	髄質
+Havuzcuk	腎う
+İdrar kanalı	輸尿管
+Böbrek üstü bezi	副腎
+Hipofiz	脳下垂体
+Tiroit	甲状腺
+Paratiroit	副甲状腺
+Timus	胸腺
+Pankreas	すい臓
+Testis	精巣
+Endokrin bezler ve hormonlar	内分泌腺とホルモン
+Vurgulanan bez	強調する腺
+büyüme hormonu, TSH, ADH	成長ホルモン、TSH、ADH
+tiroksin, kalsitonin	チロキシン、カルシトニン
+parathormon	パラトルモン
+timosin	チモシン
+adrenalin, kortizol	アドレナリン、コルチゾール
+insülin, glukagon	インスリン、グルカゴン
+östrojen, progesteron	エストロゲン、プロゲステロン
+testosteron	テストステロン
+büyümeyi ve öteki bezleri yönetir	成長と他の腺を調節する
+metabolizma hızını ayarlar	代謝の速さを調節する
+kandaki kalsiyumu artırır	血中カルシウムを増やす
+T lenfositleri olgunlaştırır	Tリンパ球を成熟させる
+strese ve tehlikeye hazırlar	ストレスや危険に備える
+kan şekerini düzenler	血糖値を調節する
+dişi üreme sistemini düzenler	女性の生殖器系を調節する
+erkek üreme sistemini düzenler	男性の生殖器系を調節する
+Büyük oluk	主溝
+Hidrojen bağları	水素結合
+Şeker–fosfat omurgası	糖–リン酸骨格
+CO₂ derişimi	CO₂濃度
+Camsı cisim	硝子体
+Damar tabaka	脈絡膜
+Sert tabaka	強膜
+Göz bebeği	瞳孔
+Göz merceği	水晶体
+Görme siniri	視神経
+Kirpiksi cisim	毛様体
+Kornea	角膜
+İris	虹彩
+Sarı benek	黄斑
+Işınları göster	光線を表示
+Dakikadaki soluk	1分間の呼吸数
+Dakikadaki soluk hacmi	1分間の換気量
+Soluk hacmi	1回換気量
+Soluk alma	吸気
+Soluk verme	呼気
+Soluk alıp verme	呼吸運動
+Diyafram gevşer, kubbeleşir	横隔膜がゆるんで盛り上がる
+Diyafram kasılır, düzleşir	横隔膜が収縮して平らになる
+diyafram	横隔膜
+Kaburgalar alçalır	肋骨が下がる
+Kaburgalar yükselir	肋骨が上がる
+İç basınç artar, hava çıkar	内圧が上がり空気が出る
+İç basınç düşer, hava girer	内圧が下がり空気が入る
+Damarlar daralır, kıllar dikleşir	血管が縮み、毛が立つ
+Damarlar genişler, terleme artar	血管が広がり、発汗が増える
+Dendrit	樹状突起
+dendrit	樹状突起
+Hücre gövdesi	細胞体
+Miyelin kılıf	髄鞘
+Ranvier boğumu	ランビエ絞輪
+Dentin	象牙質
+Mine	エナメル質
+Diş eti	歯ぐき
+Diş özü	歯髄
+Kök kanalı	根管
+Deri (kesit)	皮膚（断面）
+Dil	舌
+Dil ve burun	舌と鼻
+Tat tomurcuğu	味蕾
+Organ	器官
+Döner başlık	レボルバー
+Kaba ayar	粗動ねじ
+İnce ayar	微動ねじ
+Kondansör	コンデンサー
+Lam	スライドガラス
+Işık kaynağı	光源
+Objektif	対物レンズ
+Oküler	接眼レンズ
+Objektif büyütmesi	対物レンズの倍率
+Oküler büyütmesi	接眼レンズの倍率
+Oküler alan sayısı	接眼レンズの視野数
+Toplam büyütme	総合倍率
+Görüş alanının çapı	視野の直径
+Hücrenin boyu	細胞の長さ
+Çap boyunca sığan hücre	直径に並ぶ細胞の数
+Mikroskopta büyütme ve ölçme	顕微鏡の倍率と測定
+Işık mikroskobunda yaklaşık 1500 kattan sonra görüntü büyür ama yeni ayrıntı görünmez.	光学顕微鏡では約1500倍を超えると、像は大きくなっても新しい細部は見えません。
+Dış görünüm	外観
+Dış zar	外膜
+İç zar	内膜
+Krista	クリステ
+Matriks	マトリックス
+Mitokondri DNA'sı	ミトコンドリアDNA
+mitokondri	ミトコンドリア
+Dışarıdaki tanecik	外側の粒子
+İçerideki tanecik	内側の粒子
+Eklem türleri	関節の種類
+Oynar eklem	可動関節
+Yarı oynar eklem	半関節
+Oynamaz eklem	不動関節
+az hareket eder	少し動く
+çok hareket eder	よく動く
+hareket etmez	動かない
+eklem kıkırdağı	関節軟骨
+eklem sıvısı	滑液
+kıkırdak disk	椎間板
+omur	椎骨
+kemik	骨
+dikiş yeri	縫合
+Ekzositoz	エキソサイトーシス
+Endositoz	エンドサイトーシス
+Kolaylaştırılmış difüzyon	促進拡散
+Hücre zarından madde geçişi	細胞膜の物質輸送
+Geçiş	輸送
+Geçiş aşaması	輸送の段階
+İki yanda tanecik sayısı eşit: net geçiş olmaz.	両側の粒子数が等しく、正味の移動はありません。
+hücre dışı	細胞外
+hücre içi	細胞内
+Hücre içi derişim	細胞内の濃度
+Ortamın derişimi	外液の濃度
+Osmoz (plazmoliz, turgor, hemoliz)	浸透（原形質分離・膨圧・溶血）
+Hipertonik ortam	高張液
+Hipotonik ortam	低張液
+Plazmoliz: su çıkar, koful küçülür	原形質分離：水が出て液胞が縮む
+Su girer: turgor basıncı artar	水が入り、膨圧が上がる
+Su çıkar: hücre büzülür	水が出て、細胞が縮む
+Endoplazmik retikulum	小胞体
+Golgi aygıtı	ゴルジ体
+Lizozom	リソソーム
+Ribozom	リボソーム
+ribozom	リボソーム
+Koful	液胞
+Kloroplast	葉緑体
+kloroplast	葉緑体
+Sentrozom	中心体
+Sentromer	動原体
+sentromer	動原体
+Sitoplazma	細胞質
+Hücre duvarı	細胞壁
+Halkasal DNA	環状DNA
+Kamçı	べん毛
+Pilus	線毛
+Plazmit	プラスミド
+Kan pulcuğu	血小板
+Lenfosit	リンパ球
+Kromozom	染色体
+Kromozom, gen ve alel	染色体・遺伝子・対立遺伝子
+Gen	遺伝子
+Gen çiftleri	遺伝子の対
+Eşlenmiş (iki kromatitli)	複製後（2本の染色分体）
+homolog kromozomlar	相同染色体
+anneden	母由来
+babadan	父由来
+krossing over	乗換え
+Organeller ve görevleri	細胞小器官とはたらき
+Görev tablosu	はたらきの表
+Eşleştirme	組み合わせ
+Yanıtlar	答え
+Yanıtları göster	答えを表示
+yönetir, kalıtım bilgisini taşır	細胞を制御し遺伝情報をもつ
+oksijenli solunumla ATP üretir	酸素呼吸でATPをつくる
+protein sentezler	タンパク質を合成する
+madde taşır, protein ve yağ üretir	物質を運び、タンパク質と脂質をつくる
+salgıları paketler	分泌物を包む
+hücre içi sindirim yapar	細胞内で消化する
+fotosentezle besin üretir	光合成で養分をつくる
+su ve madde depolar	水や物質をためる
+iğ ipliklerini oluşturur	紡錘糸をつくる
+bitki hücresini korur, destekler	植物細胞を守り支える
+Etiketler	ラベル
+Etiketleri gizle	ラベルを隠す
+Etiket dili	ラベルの言語
+Etiket yazı boyu	ラベルの文字サイズ
+Uygulama dili	アプリの言語
+Vurgulanan bölüm	強調する部分
+Vurgulanan olay	強調する過程
+Seçilenler	選んだもの
+Hepsi	すべて
+Hiçbiri	なし
+Kapalı	オフ
+Enzim	酵素
+Enzim etkinliği (sıcaklık, pH)	酵素の活性（温度・pH）
+Yüksek sıcaklıkta enzimin yapısı bozulur; soğutulunca eski hâline dönmez.	高温では酵素が変性し、冷やしても元に戻りません。
+Sindirim enzimleri	消化酵素
+Karbonhidrat	炭水化物
+karbonhidrat	炭水化物
+Protein	タンパク質
+protein	タンパク質
+Yağ	脂肪
+mide	胃
+Mide	胃
+ince bağırsak	小腸
+İnce bağırsak	小腸
+Kalın bağırsak	大腸
+Onikiparmak bağırsağı	十二指腸
+Göden bağırsağı	直腸
+Yemek borusu	食道
+Karaciğer	肝臓
+Safra kesesi	胆のう
+pankreas özsuyu	すい液
+son ürün	最終産物
+pepsin, HCl	ペプシン、HCl
+tripsin, kimotripsin	トリプシン、キモトリプシン
+lipaz	リパーゼ
+maltaz, laktaz, sükraz	マルターゼ、ラクターゼ、スクラーゼ
+peptidaz	ペプチダーゼ
+safra (lipaza yardımcı)	胆汁（リパーゼを助ける）
+glikoz, fruktoz, galaktoz	グルコース、フルクトース、ガラクトース
+amino asit	アミノ酸
+yağ asidi, gliserol	脂肪酸、グリセリン
+glikoz, amino asit	グルコース、アミノ酸
+kana geçer	血液に入る
+lenfe geçer	リンパに入る
+Kana geçenler	血液に入るもの
+Lenfe geçenler	リンパに入るもの
+Villus ve emilim	柔毛と吸収
+epitel hücresi	上皮細胞
+mikrovillus	微柔毛
+lenf kılcalı	毛細リンパ管
+kan kılcalı	毛細血管
+Biyoloji: hücre ve kalıtım	生物：細胞と遺伝
+Biyoloji: ekoloji, bitki ve mikrop	生物：生態・植物・微生物
+Biyoloji: insan sistemleri	生物：人体のしくみ
+Fotosentez daha hızlı: oksijen verilir	光合成の方が速い：酸素を出す
+Solunum daha hızlı: oksijen alınır	呼吸の方が速い：酸素を取り込む
+Fotosentez hızı	光合成速度
+Fotosentez ve solunum	光合成と呼吸
+fotosentez	光合成
+solunum	呼吸
+Işık şiddeti	光の強さ
+Sınırlayan etken: karbondioksit	限定要因：二酸化炭素
+Sınırlayan etken: sıcaklık	限定要因：温度
+Sınırlayan etken: ışık	限定要因：光
+Karbondioksit	二酸化炭素
+Yatay eksen	横軸
+Çimlenme	発芽
+Çimlenme olmaz: su, oksijen ve uygun sıcaklık birlikte gerekir. Işık çoğu tohumda gerekmez.	発芽しません。水・酸素・適温がすべて必要です。多くの種子に光は不要です。
+Tohum ve çimlenme	種子と発芽
+Fasulye tohumu	インゲンマメの種子
+Mısır tanesi	トウモロコシの粒
+tohum kabuğu	種皮
+çenek (besin deposu)	子葉（養分をためる）
+tek çenek	1枚の子葉
+besin doku (endosperm)	胚乳
+embriyonik gövde	幼芽・胚軸
+embriyonik kök	幼根
+Su alıp şişer	水を吸ってふくらむ
+Kök çıkar	根が出る
+Gövde uzar	茎がのびる
+Yapraklar açılır: fotosentez başlar	葉が開き、光合成が始まる
+ışıksızda klorofil oluşmaz	光がないと葉緑素ができない
+Gelişme	成長
+Uygun	適温・適した環境
+Susuz	水なし
+Oksijensiz	酸素なし
+Çok soğuk	低温
+Işıksız	光なし
+Soğuk	寒い
+Sıcak	暑い
+Ortam sıcaklığı	周囲の温度
+Tozlaşma ve döllenme	受粉と受精
+Tozlaşma: polen dişicik tepesine konar	受粉：花粉が柱頭につく
+Polen tüpü yumurtalığa uzar	花粉管が子房へのびる
+Çift döllenme	重複受精
+polen tüpü	花粉管
+yumurta hücresi	卵細胞
+polar çekirdekler	極核
+zigot	受精卵
+endosperm	胚乳
+Stoma	気孔
+stoma	気孔
+stoma açıklığı	気孔の開口部
+Stomanın açıklığı	気孔の開き
+bekçi hücresi	孔辺細胞
+turgor yüksek	膨圧が高い
+turgor düşük	膨圧が低い
+Yaprak kesiti	葉の断面
+Yaprağın yapısı ve stoma	葉のつくりと気孔
+kütikula	クチクラ
+epidermis	表皮
+üst epidermis	上面表皮
+alt epidermis	下面表皮
+palizat doku	柵状組織
+sünger doku	海綿状組織
+parankima	柔組織
+ksilem	木部
+floem	師部
+ksilem: su ve mineral	木部：水と無機養分
+floem: besin	師部：養分
+su ve mineral	水と無機養分
+kambiyum	形成層
+korteks	皮層
+endodermis	内皮
+emici tüy	根毛
+dağınık iletim demetleri	散在する維管束
+Kök	根
+Taşıma	輸送
+Tek çenekli gövde	単子葉類の茎
+Çift çenekli gövde	双子葉類の茎
+terleme	蒸散
+buharlaşma	蒸発
+yoğuşma	凝結
+yağış	降水
+yüzey akışı	地表流出
+yer altına sızma	浸透
+beslenme	食べる
+ayrıştırıcılar	分解者
+yanma	燃焼
+çözünme	溶解
+azot bağlama	窒素固定
+nitrifikasyon	硝化
+denitrifikasyon	脱窒
+kökle alma	根からの吸収
+ayrışma	分解
+ölü maddeler	遺体・排出物
+atmosferde CO₂	大気中のCO₂
+atmosferde N₂	大気中のN₂
+Nefron	ネフロン
+Süzülme	ろ過
+süzülme	ろ過
+Geri emilim	再吸収
+geri emilim	再吸収
+Salgılama	分泌
+salgılama	分泌
+Süzülme hızı	ろ過速度
+Suyun geri emilimi	水の再吸収
+Günlük süzüntü	1日のろ液量
+Günlük idrar	1日の尿量
+Süzülme hızı düşük: sağlıklı yetişkinde yaklaşık 125 mL/dk'dır.	ろ過速度が低い値です。健康な成人では約125 mL/分です。
+glomerulus	糸球体
+yakın kıvrımlı kanal	近位尿細管
+uzak kıvrımlı kanal	遠位尿細管
+Henle kulpu	ヘンレループ
+toplama kanalı	集合管
+idrar	尿
+Refleks yayı	反射弓
+Uyartının yolu	興奮の経路
+reseptör (deri)	受容器（皮膚）
+reseptör	受容体
+efektör (kas)	効果器（筋肉）
+duyu nöronu	感覚ニューロン
+motor nöron	運動ニューロン
+ara nöron	介在ニューロン
+omurilik	脊髄
+Sinaps	シナプス
+İletim aşaması	伝達の段階
+Uyartı akson ucuna gelir	興奮が軸索末端に届く
+Kesecikler zarla kaynaşır	小胞が膜と融合する
+Nörotransmitter boşluğa salınır	神経伝達物質が間隙に放出される
+Reseptöre bağlanır: yeni uyartı başlar	受容体に結合し、新しい興奮が始まる
+sinaptik kesecik	シナプス小胞
+sinaptik boşluk	シナプス間隙
+Kasın kasılması (sarkomer)	筋収縮（サルコメア）
+Kasılma	収縮
+Kasılmış	収縮
+Gevşemiş	弛緩
+sarkomer	サルコメア
+aktin	アクチン
+miyozin	ミオシン
+H bölgesi	H帯
+Z çizgisi	Z線
+kulak kepçesi	耳介
+kulak yolu	外耳道
+kulak zarı	鼓膜
+çekiç	つち骨
+örs	きぬた骨
+üzengi	あぶみ骨
+salyangoz	うずまき管
+yarım daire kanalları	半規管
+östaki borusu	耳管
+işitme siniri	聴神経
+dermis	真皮
+kıl	毛
+yağ bezi	皮脂腺
+ter bezi	汗腺
+kan damarları	血管
+yağ dokusu	脂肪組織
+dokunma reseptörü	触点の受容器
+basınç reseptörü	圧点の受容器
+çanaksı papilla	有郭乳頭
+yapraksı papilla	葉状乳頭
+mantarsı papilla	茸状乳頭
+tatlı, ekşi, tuzlu, acı, umami	甘味・酸味・塩味・苦味・うま味
+her bölgede algılanır	どの部分でも感じる
+tat gözeneği	味孔
+tat hücresi	味細胞
+destek hücresi	支持細胞
+tat siniri	味神経
+burun boşluğu	鼻腔
+koku reseptörleri	嗅細胞
+koku soğancığı	嗅球
+koku tanecikleri	においの粒子
+antijen bağlanma yeri	抗原結合部位
+ağır zincir	H鎖
+hafif zincir	L鎖
+disülfit bağı	ジスルフィド結合
+Koroner damar	冠状血管
+Göz kası	外眼筋
+Kör nokta	盲点
+Ön oda	前眼房
+Fosfat	リン酸
+Düz endoplazmik retikulum	滑面小胞体
+Peroksizom	ペルオキシソーム
+ATP sentaz	ATP合成酵素
+Boyun halkası	襟
+İğne	針
+Eozinofil	好酸球
+Nötrofil	好中球
+Schwann hücresi	シュワン細胞
+Sinir ve damarlar	神経と血管
+Diş sementi	セメント質
+Diş bağı	歯根膜
+Böbrek damarları	腎臓内の血管
+Alt çene kemiği	下顎骨
+Kürek kemiği	肩甲骨
+El kemikleri	手の骨
+Ayak kemikleri	足の骨
+Göz bebeğinin açıklığı	瞳孔の開き
+Kının kasılması	尾鞘の収縮
+Çiçeğin açıklığı	花の開き
+DNA polimeraz	DNAポリメラーゼ

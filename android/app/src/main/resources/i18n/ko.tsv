@@ -4718,3 +4718,738 @@ Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çiz
 Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	넣은 양이 완충 용량을 넘어 pH가 유지되지 않습니다.
 İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	두 반쪽 전지가 같아 전압이 생기지 않습니다. 다른 금속이나 농도를 고르세요.
 Sıvının hacmi kabın hacminden büyük: taşar.	액체가 용기 용량보다 많아 넘칩니다.
+2n = 2	2n = 2
+2n = 4	2n = 4
+2n = 6	2n = 6
+A	A
+C	C
+G	G
+T	T
+AA	AA
+Aa	Aa
+aa	aa
+klx	klx
+log N	log N
+Türkçe	Türkçe
+English	English
+Русский	Русский
+Қазақша	Қазақша
+العربية	العربية
+हिन्दी	हिन्दी
+中文	中文
+日本語	日本語
+한국어	한국어
+A bandı (değişmez)	A대 (일정)
+ATP harcanmaz	ATP를 쓰지 않음
+ATP harcanır	ATP를 사용함
+ATP harcanır, zar kesecik oluşturur	ATP를 쓰고 막이 소낭을 만듦
+Akciğer atardamarı	폐동맥
+Akciğer toplardamarı	폐정맥
+Akciğer hacmi artar	폐의 부피 증가
+Akciğer hacmi azalır	폐의 부피 감소
+Akson	축삭돌기
+Akson ucu	축삭 말단
+akson ucu	축삭 말단
+Aktif taşıma	능동 수송
+Akyuvar	백혈구
+Alel	대립유전자
+alel	대립유전자
+Alt ana toplardamar	하대정맥
+Üst ana toplardamar	상대정맥
+Alveolde CO₂ basıncı	폐포의 CO₂ 분압
+Alveolde O₂ basıncı	폐포의 O₂ 분압
+Kirli kanda CO₂ basıncı	정맥혈의 CO₂ 분압
+Kirli kanda O₂ basıncı	정맥혈의 O₂ 분압
+Alveolde gaz değişimi	폐포의 기체 교환
+Alveoldeki O₂ basıncı kandakinden yüksek değil: oksijen kana geçmez.	폐포의 O₂ 분압이 혈액보다 높지 않아 산소가 혈액으로 들어가지 않습니다.
+Kandaki CO₂ basıncı alveoldekinden yüksek değil: karbondioksit dışarı verilemez.	혈액의 CO₂ 분압이 폐포보다 높지 않아 이산화 탄소를 내보낼 수 없습니다.
+Alın lobu (frontal)	전두엽
+Artkafa lobu (oksipital)	후두엽
+Yan lob (parietal)	두정엽
+Şakak lobu (temporal)	측두엽
+Amilaz	아밀레이스
+amilaz	아밀레이스
+Pepsin	펩신
+Tripsin	트립신
+Anafaz	후기
+Anafaz I	감수 1분열 후기
+Anafaz II	감수 2분열 후기
+Metafaz	중기
+Metafaz I	감수 1분열 중기
+Metafaz II	감수 2분열 중기
+Profaz	전기
+Profaz I	감수 1분열 전기
+Telofaz	말기
+Telofaz I	감수 1분열 말기
+İnterfaz	간기
+İki yavru hücre	딸세포 두 개
+Dört yavru hücre	딸세포 네 개
+Mitoz	체세포 분열
+Mayoz	감수 분열
+Mitoz ve mayoz	체세포 분열과 감수 분열
+Mitozun evresi	체세포 분열 단계
+Mayozun evresi	감수 분열 단계
+Bölünme	분열
+Kromozom sayısı	염색체 수
+Ayrılma	분리
+Anlamlı zincir	암호화 가닥
+Kalıp zincir	주형 가닥
+Yazılan zincir	입력한 가닥
+Anne	어머니
+Baba	아버지
+Anne genotipi	어머니의 유전자형
+Baba genotipi	아버지의 유전자형
+Anne ve babanın genotipi aynı karakterler için yazılmalı (aynı harfler, aynı sırada).	부모의 유전자형은 같은 형질에 대해 써야 합니다 (같은 글자, 같은 순서).
+Genotip okunamadı: her karakterin iki aleli olmalı ve aynı harfle yazılmalı. Örnek: Aa ya da AaBb.	유전자형을 읽을 수 없습니다. 형질마다 같은 글자로 대립유전자 두 개를 쓰세요. 예: Aa 또는 AaBb.
+X'e bağlı kalıtımda annenin iki, babanın bir aleli vardır. Örnek: anne Aa, baba A.	X 연관 유전에서 어머니는 대립유전자가 둘, 아버지는 하나입니다. 예: 어머니 Aa, 아버지 A.
+Genotip oranı	유전자형 비
+Fenotip oranı	표현형 비
+Kalıtım	유전
+Tam baskınlık	완전 우성
+Eksik baskınlık	불완전 우성
+Eş baskınlık	공동 우성
+X'e bağlı	X 연관
+X'e bağlı çekinik	X 연관 열성
+Çekinik	열성
+Baskın	우성
+Punnett karesi	퍼넷 사각형
+Soyağacı	가계도
+Taşıyıcılar	보인자
+Taşıyıcıları gizle	보인자 숨기기
+taşıyıcı	보인자
+hasta	환자
+Çocuklar (E erkek, K kız, + hasta)	자녀 (E 남, K 여, + 환자)
+Çocuk listesi okunamadı. Örnek yazım: E- K+ E-. E erkek, K kız; + hasta, - sağlıklı; en çok 7 çocuk.	자녀 목록을 읽을 수 없습니다. 예: E- K+ E-. E(또는 M) 남, K(또는 F) 여, + 환자, - 정상, 최대 7명.
+İşaretli birey seçilen kalıtım tipiyle çelişiyor: bu anne ve babadan böyle bir çocuk olamaz.	표시된 사람은 선택한 유전 방식과 모순됩니다. 이 부모에게서 그런 자녀가 나올 수 없습니다.
+Antijen	항원
+Antikor ve antijen	항체와 항원
+Antikor yalnız kendi antijenine bağlanır	항체는 자신의 항원에만 결합
+Biçimi uymayan antijene bağlanamaz	모양이 맞지 않는 항원에는 결합 못 함
+Antikorun yapısı	항체의 구조
+Uyan antijen	맞는 항원
+Uymayan antijen	맞지 않는 항원
+Bağlanma	결합
+Yaklaşma	접근
+Bağışıklık yanıtı ve aşı	면역 반응과 백신
+Aşı	백신
+aşı	백신
+Hastalık	질병
+ilk hastalık	첫 질병
+İlk karşılaşma	첫 노출
+İkinci karşılaşma	두 번째 노출
+Yalnız ilk karşılaşma	첫 노출만
+Karşılaştırma	비교
+birincil yanıt	1차 반응
+ikincil yanıt: hızlı ve güçlü	2차 반응: 빠르고 강함
+bellek hücreleri	기억 세포
+mikrop	병원체
+antikor	항체
+gün	일
+yıl	년
+Aort	대동맥
+Apandis	막창자꼬리
+Atım hacmi	1회 박출량
+Av–avcı ilişkisi	포식자–피식자 관계
+Av–avcı düzlemi	피식자–포식자 평면
+Zamana göre	시간에 따라
+Avcının ölüm hızı	포식자 사망률
+Avlanma hızı	포식률
+Avın avcıya katkısı	포식에 의한 증가율
+Avın çoğalma hızı	피식자 증가율
+Başlangıçta av	처음 피식자
+Başlangıçta avcı	처음 포식자
+avcı	포식자
+Azot döngüsünde vurgulanan	질소 순환에서 강조
+Karbon döngüsünde vurgulanan	탄소 순환에서 강조
+Su döngüsünde vurgulanan	물의 순환에서 강조
+Madde döngüleri	물질의 순환
+Döngü	순환
+Açılan bölüm	풀린 부분
+Ağ tabaka (retina)	망막
+Aşama	단계
+Bakteri büyüme eğrisi	세균 생장 곡선
+Bakteriyle bölünme	세균과 함께 분열
+Baldır kemiği	종아리뼈
+Kaval kemiği	정강뼈
+Uyluk kemiği	넙다리뼈
+Diz kapağı	무릎뼈
+Leğen kemiği	골반
+Pazı kemiği	위팔뼈
+Ön kol kemiği	노뼈
+Dirsek kemiği	자뼈
+Köprücük kemiği	빗장뼈
+Göğüs kemiği	복장뼈
+Kaburga	갈비뼈
+Omurga	척주
+Çene kemiği	턱뼈
+Basamak sayısı	단계 수
+Baz sayısı 3'ün katı değil: sondaki bazlar okunmaz.	염기 수가 3의 배수가 아니어서 끝의 염기는 읽히지 않습니다.
+Baz çifti	염기쌍
+Bazın yeri	염기 위치
+Bazın yeri dizinin uzunluğundan büyük.	염기 위치가 서열 길이보다 큽니다.
+Yeni baz	새 염기
+Başlangıç kodonu (AUG) yok: protein sentezi başlamaz.	개시 코돈(AUG)이 없어 단백질 합성이 시작되지 않습니다.
+Bitir kodonu (UAA, UAG, UGA) yok: zincir dizinin sonunda yarım kalır.	종결 코돈(UAA, UAG, UGA)이 없어 사슬이 끝에서 미완성으로 남습니다.
+Kodon üç harften oluşur ve yalnız A, U, G, C içerir. Örnek: AUG.	코돈은 세 글자이며 A, U, G, C만 포함합니다. 예: AUG.
+DNA dizisinde yalnız A, T, G, C harfleri olabilir (en çok 30 baz). Hatalı harfler kırmızı.	DNA 서열에는 A, T, G, C만 쓸 수 있습니다 (최대 30개). 잘못된 글자는 빨간색입니다.
+DNA dizisi	DNA 서열
+DNA eşlenmesi	DNA 복제
+DNA'dan ayrılma	DNA에서 분리
+DNA'nın girişi	DNA 주입
+Her DNA'da bir eski, bir yeni zincir	각 DNA에 옛 가닥과 새 가닥 하나씩
+Okazaki parçaları	오카자키 절편
+kesintisiz zincir	선도 가닥
+helikaz	헬리케이스
+RNA polimeraz	RNA 중합 효소
+Protein sentezi	단백질 합성
+Transkripsiyon	전사
+transkripsiyon	전사
+Translasyon	번역
+translasyon	번역
+İlerleme	진행
+Kodon tablosu	코돈 표
+Vurgulanan kodon	강조할 코돈
+dur	종결
+Mutasyon	돌연변이
+Mutasyon türleri	돌연변이의 종류
+Mutant	돌연변이형
+Normal	정상
+Ekleme	삽입
+Silinme	결실
+Sessiz: protein değişmez	침묵: 단백질이 변하지 않음
+Yanlış anlamlı: bir amino asit değişir	미스센스: 아미노산 하나가 바뀜
+Çerçeve kayması: sonraki bütün kodonlar değişir	틀이동: 이후 코돈이 모두 바뀜
+Başlangıçtaki bakteri	처음 세균 수
+En yüksek sayı	최대 수
+İkiye katlanma süresi	배가 시간
+Uyum süresi	적응 시간
+Durağan evrenin süresi	정지기의 길이
+uyum	적응기
+üreme	대수기
+durağan	정지기
+ölüm	사멸
+Başçık	꽃밥
+Sapçık	수술대
+Taç yaprak	꽃잎
+Çanak yaprak	꽃받침
+Dişicik tepesi	암술머리
+dişicik tepesi	암술머리
+Dişicik borusu	암술대
+dişicik borusu	암술대
+Tohum taslağı	밑씨
+Çiçek sapı	꽃자루
+Yumurtalık	씨방·난소
+Besin	영양소
+Emilen besin	흡수되는 영양소
+Besin zinciri ve besin ağı	먹이 사슬과 먹이 그물
+Canlılar (yenen > yiyen; zincirler ; ile ayrılır)	생물 (먹히는 쪽 > 먹는 쪽, 사슬은 ; 로 구분)
+Kırmızı çerçeveli canlının besin ağıyla bağı yok. Örnek yazım: çim > tavşan > tilki.	빨간 테두리의 생물이 먹이 그물과 연결되지 않았습니다. 예: 풀 > 토끼 > 여우.
+Zincir kendine dönüyor: bir canlı dolaylı olarak kendini yiyemez.	사슬이 자기 자신으로 돌아옵니다. 생물이 간접적으로 자신을 먹을 수 없습니다.
+En çok 14 canlı çizilebilir.	최대 14개의 생물을 그릴 수 있습니다.
+çim	풀
+çekirge	메뚜기
+yılan	뱀
+kartal	독수리
+Üretici	생산자
+üretici	생산자
+birincil tüketici	1차 소비자
+ikincil tüketici	2차 소비자
+üçüncül tüketici	3차 소비자
+dördüncül tüketici	4차 소비자
+Ekolojik piramitler	생태 피라미드
+Enerji	에너지
+Biyokütle	생물량
+Sayı	개체수
+Ters piramit	역피라미드
+Üreticilerdeki miktar	생산자의 양
+Üst basamağa geçen oran	다음 단계로 가는 비율
+Bir basamaktan ötekine enerjinin genelde yaklaşık %10'u geçer; bu oran ondan çok uzak.	보통 다음 단계로 약 10%의 에너지가 전달됩니다. 이 비율은 그와 많이 다릅니다.
+Beyin sapı	뇌줄기
+Beyincik	소뇌
+Birleşme	조립
+Çoğaltma	복제
+Tutunma	부착
+Hücrenin patlaması	세포 파열
+Konak DNA'sına katılma	숙주 DNA에 삽입
+Litik	용균성
+Lizojenik	용원성
+Litik döngünün evresi	용균성 생활사 단계
+Lizojenik döngünün evresi	용원성 생활사 단계
+Litik döngü başlar	용균성 생활사 시작
+profaj	프로파지
+Virüsün çoğalması (litik ve lizojenik)	바이러스의 증식 (용균성·용원성)
+Virüs DNA'sı	바이러스 DNA
+Kuyruk kını	꼬리집
+Kuyruk iplikleri	꼬리 섬유
+Taban plakası	바닥판
+Biseps gevşer, uzar	이두근이 이완되어 길어짐
+Biseps kasılır, kısalır	이두근이 수축하여 짧아짐
+Triseps gevşer, uzar	삼두근이 이완되어 길어짐
+Triseps kasılır, kısalır	삼두근이 수축하여 짧아짐
+Biseps kuvveti	이두근의 힘
+biseps	이두근
+triseps	삼두근
+dirsek	팔꿈치
+Dirsek açısı	팔꿈치 각도
+Bükülme açısı	굽힘 각도
+Eldeki kütle	손에 든 질량
+Kolun kasları ve kaldıraç	팔 근육과 지레
+Bitkide taşıma (kök, gövde)	식물의 물질 수송 (뿌리, 줄기)
+Bowman kapsülü	보먼주머니
+Bronş	기관지
+Bronşçuk	세기관지
+Lob	엽
+Sağ akciğer	오른쪽 폐
+Sol akciğer	왼쪽 폐
+Soluk borusu	기관
+Sağ karıncık	우심실
+Sol karıncık	좌심실
+Sağ kulakçık	우심방
+Sol kulakçık	좌심방
+Kapakçık	판막
+Kalp kası	심근
+Bu değerler ders kitabındaki düşük tansiyon aralığında (büyük 90'dan ya da küçük 60'tan az).	교과서의 저혈압 범위입니다 (수축기 90 미만 또는 이완기 60 미만).
+Bu değerler ders kitabındaki yüksek tansiyon aralığında (büyük en az 140 ya da küçük en az 90).	교과서의 고혈압 범위입니다 (수축기 140 이상 또는 이완기 90 이상).
+Büyük tansiyon	수축기 혈압
+Küçük tansiyon	이완기 혈압
+Büyük tansiyon küçük tansiyondan yüksek olmalı.	수축기 혈압은 이완기 혈압보다 높아야 합니다.
+Ortalama basınç	평균 혈압
+Nabız	맥박
+Kalbin dakikada pompaladığı kan	1분 동안 심장이 내보내는 혈액
+Büyük ve küçük dolaşım	온몸 순환과 폐순환
+büyük dolaşım	온몸 순환
+küçük dolaşım	폐순환
+oksijence zengin	산소가 많음
+oksijence fakir	산소가 적음
+K kulakçık, R karıncık	K 심방, R 심실
+kirli kan	정맥혈
+temiz kan	동맥혈
+kılcal damar	모세 혈관
+alveol	폐포
+Böbrek atardamarı	콩팥 동맥
+Böbrek toplardamarı	콩팥 정맥
+Kabuk bölgesi	겉질
+Öz bölgesi	속질
+Havuzcuk	콩팥 깔때기
+İdrar kanalı	요관
+Böbrek üstü bezi	부신
+Hipofiz	뇌하수체
+Tiroit	갑상샘
+Paratiroit	부갑상샘
+Timus	가슴샘
+Pankreas	이자
+Testis	정소
+Endokrin bezler ve hormonlar	내분비샘과 호르몬
+Vurgulanan bez	강조할 샘
+büyüme hormonu, TSH, ADH	생장 호르몬, TSH, ADH
+tiroksin, kalsitonin	티록신, 칼시토닌
+parathormon	부갑상샘 호르몬
+timosin	티모신
+adrenalin, kortizol	아드레날린, 코르티솔
+insülin, glukagon	인슐린, 글루카곤
+östrojen, progesteron	에스트로젠, 프로제스테론
+testosteron	테스토스테론
+büyümeyi ve öteki bezleri yönetir	생장과 다른 샘을 조절
+metabolizma hızını ayarlar	물질대사 속도 조절
+kandaki kalsiyumu artırır	혈액 속 칼슘 증가
+T lenfositleri olgunlaştırır	T 림프구 성숙
+strese ve tehlikeye hazırlar	스트레스와 위험에 대비
+kan şekerini düzenler	혈당 조절
+dişi üreme sistemini düzenler	여성 생식계 조절
+erkek üreme sistemini düzenler	남성 생식계 조절
+Büyük oluk	큰 홈
+Hidrojen bağları	수소 결합
+Şeker–fosfat omurgası	당–인산 골격
+CO₂ derişimi	CO₂ 농도
+Camsı cisim	유리체
+Damar tabaka	맥락막
+Sert tabaka	공막
+Göz bebeği	동공
+Göz merceği	수정체
+Görme siniri	시각 신경
+Kirpiksi cisim	섬모체
+Kornea	각막
+İris	홍채
+Sarı benek	황반
+Işınları göster	광선 표시
+Dakikadaki soluk	1분당 호흡수
+Dakikadaki soluk hacmi	1분당 환기량
+Soluk hacmi	1회 호흡량
+Soluk alma	들숨
+Soluk verme	날숨
+Soluk alıp verme	호흡 운동
+Diyafram gevşer, kubbeleşir	가로막이 이완되어 올라감
+Diyafram kasılır, düzleşir	가로막이 수축하여 내려감
+diyafram	가로막
+Kaburgalar alçalır	갈비뼈가 내려감
+Kaburgalar yükselir	갈비뼈가 올라감
+İç basınç artar, hava çıkar	내부 압력이 커져 공기가 나감
+İç basınç düşer, hava girer	내부 압력이 낮아져 공기가 들어옴
+Damarlar daralır, kıllar dikleşir	혈관이 좁아지고 털이 섬
+Damarlar genişler, terleme artar	혈관이 넓어지고 땀이 늘어남
+Dendrit	가지돌기
+dendrit	가지돌기
+Hücre gövdesi	신경 세포체
+Miyelin kılıf	말이집
+Ranvier boğumu	랑비에 결절
+Dentin	상아질
+Mine	법랑질
+Diş eti	잇몸
+Diş özü	치수
+Kök kanalı	근관
+Deri (kesit)	피부 (단면)
+Dil	혀
+Dil ve burun	혀와 코
+Tat tomurcuğu	맛봉오리
+Organ	기관
+Döner başlık	회전판
+Kaba ayar	조동 나사
+İnce ayar	미동 나사
+Kondansör	집광기
+Lam	받침유리
+Işık kaynağı	광원
+Objektif	대물렌즈
+Oküler	접안렌즈
+Objektif büyütmesi	대물렌즈 배율
+Oküler büyütmesi	접안렌즈 배율
+Oküler alan sayısı	접안렌즈 시야수
+Toplam büyütme	총배율
+Görüş alanının çapı	시야의 지름
+Hücrenin boyu	세포의 길이
+Çap boyunca sığan hücre	지름에 놓인 세포 수
+Mikroskopta büyütme ve ölçme	현미경의 배율과 측정
+Işık mikroskobunda yaklaşık 1500 kattan sonra görüntü büyür ama yeni ayrıntı görünmez.	광학 현미경은 약 1500배를 넘으면 상은 커져도 새로운 세부가 보이지 않습니다.
+Dış görünüm	겉모습
+Dış zar	외막
+İç zar	내막
+Krista	크리스타
+Matriks	기질
+Mitokondri DNA'sı	미토콘드리아 DNA
+mitokondri	미토콘드리아
+Dışarıdaki tanecik	바깥쪽 입자
+İçerideki tanecik	안쪽 입자
+Eklem türleri	관절의 종류
+Oynar eklem	움직이는 관절
+Yarı oynar eklem	조금 움직이는 관절
+Oynamaz eklem	움직이지 않는 관절
+az hareket eder	조금 움직임
+çok hareket eder	많이 움직임
+hareket etmez	움직이지 않음
+eklem kıkırdağı	관절 연골
+eklem sıvısı	윤활액
+kıkırdak disk	척추 원반
+omur	척추뼈
+kemik	뼈
+dikiş yeri	봉합
+Ekzositoz	세포 외 배출
+Endositoz	세포 내 섭취
+Kolaylaştırılmış difüzyon	촉진 확산
+Hücre zarından madde geçişi	세포막을 통한 물질 이동
+Geçiş	이동
+Geçiş aşaması	이동 단계
+İki yanda tanecik sayısı eşit: net geçiş olmaz.	양쪽 입자 수가 같아 알짜 이동이 없습니다.
+hücre dışı	세포 밖
+hücre içi	세포 안
+Hücre içi derişim	세포 안 농도
+Ortamın derişimi	주변 농도
+Osmoz (plazmoliz, turgor, hemoliz)	삼투 (원형질 분리, 팽압, 용혈)
+Hipertonik ortam	고장액
+Hipotonik ortam	저장액
+Plazmoliz: su çıkar, koful küçülür	원형질 분리: 물이 나가 액포가 작아짐
+Su girer: turgor basıncı artar	물이 들어와 팽압 증가
+Su çıkar: hücre büzülür	물이 나가 세포가 쭈그러듦
+Endoplazmik retikulum	소포체
+Golgi aygıtı	골지체
+Lizozom	리소좀
+Ribozom	리보솜
+ribozom	리보솜
+Koful	액포
+Kloroplast	엽록체
+kloroplast	엽록체
+Sentrozom	중심체
+Sentromer	동원체
+sentromer	동원체
+Sitoplazma	세포질
+Hücre duvarı	세포벽
+Halkasal DNA	고리형 DNA
+Kamçı	편모
+Pilus	선모
+Plazmit	플라스미드
+Kan pulcuğu	혈소판
+Lenfosit	림프구
+Kromozom	염색체
+Kromozom, gen ve alel	염색체, 유전자, 대립유전자
+Gen	유전자
+Gen çiftleri	유전자 쌍
+Eşlenmiş (iki kromatitli)	복제됨 (염색 분체 두 개)
+homolog kromozomlar	상동 염색체
+anneden	어머니에게서
+babadan	아버지에게서
+krossing over	교차
+Organeller ve görevleri	세포 소기관과 기능
+Görev tablosu	기능 표
+Eşleştirme	짝짓기
+Yanıtlar	답
+Yanıtları göster	답 보기
+yönetir, kalıtım bilgisini taşır	세포를 조절하고 유전 정보를 지님
+oksijenli solunumla ATP üretir	산소 호흡으로 ATP 생성
+protein sentezler	단백질 합성
+madde taşır, protein ve yağ üretir	물질 운반, 단백질과 지질 합성
+salgıları paketler	분비물 포장
+hücre içi sindirim yapar	세포 내 소화
+fotosentezle besin üretir	광합성으로 양분 생성
+su ve madde depolar	물과 물질 저장
+iğ ipliklerini oluşturur	방추사 형성
+bitki hücresini korur, destekler	식물 세포 보호와 지지
+Etiketler	이름표
+Etiketleri gizle	이름표 숨기기
+Etiket dili	이름표 언어
+Etiket yazı boyu	이름표 글자 크기
+Uygulama dili	앱 언어
+Vurgulanan bölüm	강조할 부분
+Vurgulanan olay	강조할 과정
+Seçilenler	선택한 것
+Hepsi	모두
+Hiçbiri	없음
+Kapalı	꺼짐
+Enzim	효소
+Enzim etkinliği (sıcaklık, pH)	효소 활성 (온도, pH)
+Yüksek sıcaklıkta enzimin yapısı bozulur; soğutulunca eski hâline dönmez.	높은 온도에서 효소가 변성되며 식혀도 돌아오지 않습니다.
+Sindirim enzimleri	소화 효소
+Karbonhidrat	탄수화물
+karbonhidrat	탄수화물
+Protein	단백질
+protein	단백질
+Yağ	지방
+mide	위
+Mide	위
+ince bağırsak	작은창자
+İnce bağırsak	작은창자
+Kalın bağırsak	큰창자
+Onikiparmak bağırsağı	샘창자
+Göden bağırsağı	곧창자
+Yemek borusu	식도
+Karaciğer	간
+Safra kesesi	쓸개
+pankreas özsuyu	이자액
+son ürün	최종 산물
+pepsin, HCl	펩신, HCl
+tripsin, kimotripsin	트립신, 키모트립신
+lipaz	라이페이스
+maltaz, laktaz, sükraz	말테이스, 락테이스, 수크레이스
+peptidaz	펩티데이스
+safra (lipaza yardımcı)	쓸개즙 (라이페이스를 도움)
+glikoz, fruktoz, galaktoz	포도당, 과당, 갈락토스
+amino asit	아미노산
+yağ asidi, gliserol	지방산, 글리세롤
+glikoz, amino asit	포도당, 아미노산
+kana geçer	혈액으로 감
+lenfe geçer	림프로 감
+Kana geçenler	혈액으로 가는 것
+Lenfe geçenler	림프로 가는 것
+Villus ve emilim	융털과 흡수
+epitel hücresi	상피 세포
+mikrovillus	미세 융털
+lenf kılcalı	림프 모세관
+kan kılcalı	모세 혈관
+Biyoloji: hücre ve kalıtım	생물: 세포와 유전
+Biyoloji: ekoloji, bitki ve mikrop	생물: 생태, 식물, 미생물
+Biyoloji: insan sistemleri	생물: 사람의 기관계
+Fotosentez daha hızlı: oksijen verilir	광합성이 더 빠름: 산소 방출
+Solunum daha hızlı: oksijen alınır	호흡이 더 빠름: 산소 흡수
+Fotosentez hızı	광합성 속도
+Fotosentez ve solunum	광합성과 호흡
+fotosentez	광합성
+solunum	호흡
+Işık şiddeti	빛의 세기
+Sınırlayan etken: karbondioksit	한정 요인: 이산화 탄소
+Sınırlayan etken: sıcaklık	한정 요인: 온도
+Sınırlayan etken: ışık	한정 요인: 빛
+Karbondioksit	이산화 탄소
+Yatay eksen	가로축
+Çimlenme	발아
+Çimlenme olmaz: su, oksijen ve uygun sıcaklık birlikte gerekir. Işık çoğu tohumda gerekmez.	발아하지 않습니다. 물, 산소, 알맞은 온도가 모두 필요합니다. 대부분의 씨앗에 빛은 필요 없습니다.
+Tohum ve çimlenme	씨앗과 발아
+Fasulye tohumu	강낭콩 씨
+Mısır tanesi	옥수수 낟알
+tohum kabuğu	씨껍질
+çenek (besin deposu)	떡잎 (양분 저장)
+tek çenek	떡잎 한 장
+besin doku (endosperm)	배젖
+embriyonik gövde	어린싹
+embriyonik kök	어린뿌리
+Su alıp şişer	물을 흡수해 부풂
+Kök çıkar	뿌리가 나옴
+Gövde uzar	줄기가 자람
+Yapraklar açılır: fotosentez başlar	잎이 펴지고 광합성 시작
+ışıksızda klorofil oluşmaz	빛이 없으면 엽록소가 생기지 않음
+Gelişme	발달
+Uygun	알맞음
+Susuz	물 없음
+Oksijensiz	산소 없음
+Çok soğuk	매우 추움
+Işıksız	빛 없음
+Soğuk	추움
+Sıcak	더움
+Ortam sıcaklığı	주변 온도
+Tozlaşma ve döllenme	꽃가루받이와 수정
+Tozlaşma: polen dişicik tepesine konar	꽃가루받이: 꽃가루가 암술머리에 붙음
+Polen tüpü yumurtalığa uzar	꽃가루관이 씨방으로 자람
+Çift döllenme	중복 수정
+polen tüpü	꽃가루관
+yumurta hücresi	난세포
+polar çekirdekler	극핵
+zigot	수정란
+endosperm	배젖
+Stoma	기공
+stoma	기공
+stoma açıklığı	기공 구멍
+Stomanın açıklığı	기공의 열림
+bekçi hücresi	공변세포
+turgor yüksek	팽압 높음
+turgor düşük	팽압 낮음
+Yaprak kesiti	잎의 단면
+Yaprağın yapısı ve stoma	잎의 구조와 기공
+kütikula	큐티클층
+epidermis	표피
+üst epidermis	위쪽 표피
+alt epidermis	아래쪽 표피
+palizat doku	울타리 조직
+sünger doku	해면 조직
+parankima	유조직
+ksilem	물관부
+floem	체관부
+ksilem: su ve mineral	물관부: 물과 무기 양분
+floem: besin	체관부: 양분
+su ve mineral	물과 무기 양분
+kambiyum	형성층
+korteks	피층
+endodermis	내피
+emici tüy	뿌리털
+dağınık iletim demetleri	흩어진 관다발
+Kök	뿌리
+Taşıma	수송
+Tek çenekli gövde	외떡잎식물 줄기
+Çift çenekli gövde	쌍떡잎식물 줄기
+terleme	증산
+buharlaşma	증발
+yoğuşma	응결
+yağış	강수
+yüzey akışı	지표 유출
+yer altına sızma	침투
+beslenme	섭식
+ayrıştırıcılar	분해자
+yanma	연소
+çözünme	용해
+azot bağlama	질소 고정
+nitrifikasyon	질산화
+denitrifikasyon	탈질화
+kökle alma	뿌리 흡수
+ayrışma	분해
+ölü maddeler	죽은 물질
+atmosferde CO₂	대기 중 CO₂
+atmosferde N₂	대기 중 N₂
+Nefron	네프론
+Süzülme	여과
+süzülme	여과
+Geri emilim	재흡수
+geri emilim	재흡수
+Salgılama	분비
+salgılama	분비
+Süzülme hızı	여과율
+Suyun geri emilimi	물의 재흡수
+Günlük süzüntü	하루 여과량
+Günlük idrar	하루 오줌량
+Süzülme hızı düşük: sağlıklı yetişkinde yaklaşık 125 mL/dk'dır.	여과율이 낮습니다. 건강한 성인은 약 125 mL/분입니다.
+glomerulus	토리
+yakın kıvrımlı kanal	근위 세뇨관
+uzak kıvrımlı kanal	원위 세뇨관
+Henle kulpu	헨레 고리
+toplama kanalı	집합관
+idrar	오줌
+Refleks yayı	반사궁
+Uyartının yolu	흥분의 경로
+reseptör (deri)	감각기 (피부)
+reseptör	수용체
+efektör (kas)	반응기 (근육)
+duyu nöronu	감각 뉴런
+motor nöron	운동 뉴런
+ara nöron	연합 뉴런
+omurilik	척수
+Sinaps	시냅스
+İletim aşaması	전달 단계
+Uyartı akson ucuna gelir	흥분이 축삭 말단에 도달
+Kesecikler zarla kaynaşır	소포가 막과 융합
+Nörotransmitter boşluğa salınır	신경 전달 물질이 틈으로 분비
+Reseptöre bağlanır: yeni uyartı başlar	수용체에 결합해 새 흥분 시작
+sinaptik kesecik	시냅스 소포
+sinaptik boşluk	시냅스 틈
+Kasın kasılması (sarkomer)	근수축 (근육 원섬유 마디)
+Kasılma	수축
+Kasılmış	수축됨
+Gevşemiş	이완됨
+sarkomer	근육 원섬유 마디
+aktin	액틴
+miyozin	마이오신
+H bölgesi	H대
+Z çizgisi	Z선
+kulak kepçesi	귓바퀴
+kulak yolu	귓구멍길
+kulak zarı	고막
+çekiç	망치뼈
+örs	모루뼈
+üzengi	등자뼈
+salyangoz	달팽이관
+yarım daire kanalları	반고리관
+östaki borusu	귀인두관
+işitme siniri	청각 신경
+dermis	진피
+kıl	털
+yağ bezi	기름샘
+ter bezi	땀샘
+kan damarları	혈관
+yağ dokusu	지방 조직
+dokunma reseptörü	촉각 수용기
+basınç reseptörü	압각 수용기
+çanaksı papilla	성곽유두
+yapraksı papilla	잎새유두
+mantarsı papilla	버섯유두
+tatlı, ekşi, tuzlu, acı, umami	단맛, 신맛, 짠맛, 쓴맛, 감칠맛
+her bölgede algılanır	모든 부위에서 느낌
+tat gözeneği	맛구멍
+tat hücresi	맛세포
+destek hücresi	지지 세포
+tat siniri	미각 신경
+burun boşluğu	콧속
+koku reseptörleri	후각 수용기
+koku soğancığı	후각 망울
+koku tanecikleri	냄새 입자
+antijen bağlanma yeri	항원 결합 부위
+ağır zincir	무거운 사슬
+hafif zincir	가벼운 사슬
+disülfit bağı	이황화 결합
+Koroner damar	관상 혈관
+Göz kası	눈 근육
+Kör nokta	맹점
+Ön oda	앞방
+Fosfat	인산
+Düz endoplazmik retikulum	매끈면 소포체
+Peroksizom	퍼옥시좀
+ATP sentaz	ATP 합성효소
+Boyun halkası	목 고리
+İğne	바늘
+Eozinofil	호산구
+Nötrofil	호중구
+Schwann hücresi	슈반 세포
+Sinir ve damarlar	신경과 혈관
+Diş sementi	시멘트질
+Diş bağı	치주 인대
+Böbrek damarları	콩팥 혈관
+Alt çene kemiği	아래턱뼈
+Kürek kemiği	어깨뼈
+El kemikleri	손뼈
+Ayak kemikleri	발뼈
+Göz bebeğinin açıklığı	동공의 열림
+Kının kasılması	꼬리집 수축
+Çiçeğin açıklığı	꽃의 열림
+DNA polimeraz	DNA 중합효소

@@ -39,6 +39,34 @@ func optP(_ key: String, _ title: String, _ ids: [String]) -> ParamDef { ParamDe
 func togP(_ key: String, _ title: String, _ id: String) -> ParamDef { ParamDef(key, "", title, kind: .TEXT, choices: [id]) }
 func txtP(_ key: String, _ title: String, _ def: String) -> ParamDef { ParamDef(key, "", title, kind: .TEXT, defaultText: def) }
 
+func chars(_ s: String) -> [String] { s.map { String($0) } }
+func parts(_ s: String, _ sep: String) -> [String] { s.components(separatedBy: sep).map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { $0 != "" } }
+func upr(_ s: String) -> String { s.uppercased() }
+func lwr(_ s: String) -> String { s.lowercased() }
+func has(_ s: String, _ x: String) -> Bool { s.contains(x) }
+func joined(_ l: [String], _ sep: String) -> String { l.joined(separator: sep) }
+
+private func hexOf(_ s: String) -> [Double] { let v = Int(s.dropFirst().prefix(6), radix: 16) ?? 0; return [Double(v >> 16), Double((v >> 8) & 255), Double(v & 255)] }
+private let mixLock = NSLock()
+nonisolated(unsafe) private var mixed: [String: String] = [:]
+/// İki rengin karışımı (`t` 0: `a`, 1: `b`).
+func mixC(_ a: String, _ b: String, _ t: Double) -> String {
+    let n = (t * 1000).toInt(), key = "\(a)\(b)\(n)"
+    mixLock.lock(); defer { mixLock.unlock() }
+    if let r = mixed[key] { return r }
+    let x = hexOf(a), y = hexOf(b), q = Double(n) / 1000, digits = Array("0123456789ABCDEF")
+    let r = "#" + (0..<3).map { i in let v = min(max(Int(floor(x[i] + (y[i] - x[i]) * q + 0.5)), 0), 255); return "\(digits[v / 16])\(digits[v % 16])" }.joined()
+    mixed[key] = r
+    return r
+}
+
+/// Etiket dili: uygulama `look`'u verir (dil kodu, boşsa uygulamanın dili). Yazıya eklenen `KEEP` yeniden çevrilmesini önler.
+enum SciLang {
+    nonisolated(unsafe) static var look: (String, String) -> String = { _, s in s }
+    static let KEEP = "\u{200B}"
+    static func name(_ lang: String, _ s: String) -> String { look(lang, s) }
+}
+
 struct Pen {
     typealias Part = VectorBuilder.Part
     let b: VectorBuilder
@@ -55,6 +83,7 @@ struct Pen {
     @discardableResult func dot(_ x: Double, _ y: Double, _ r: Double = 0.014, _ color: String = INK_COLOR) -> Part { circle(x, y, r).fill(color).noStroke() }
     func hatch(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double, _ side: Double = 1) { b.hatch(Float(x1), Float(y1), Float(x2), Float(y2), side: Float(side)) }
     func coil(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double, _ turns: Int, _ r: Double) { b.coil(Float(x1), Float(y1), Float(x2), Float(y2), turns: turns, r: Float(r)) }
+    func tw(_ s: String, _ size: Double) -> Double { Double(Lb.width(s, Float(size))) }
     func ray(_ xy: [Double], _ color: String = Sc.RAY) { b.ray(xy.map { Float($0) }, color: color) }
 
     @discardableResult func txt(_ x: Double, _ y: Double, _ s: String, _ size: Double = 0.055, _ color: String = INK_COLOR) -> Part { lb.c(Float(x), Float(y), s, Float(size), color == INK_COLOR ? nil : color) }
@@ -158,7 +187,8 @@ func gravP() -> ParamDef { ParamDef("g", "g", "Yer çekimi ivmesi", default: 9.8
 
 /// v64 K13'te eklenen parametreli şekiller (Android ile aynı sırada).
 let SCI_PHYSICS: [ParamModel] = SCI_MECHANICS + SCI_MATTER + SCI_ELECTRIC + SCI_WAVES
-let SCI_MODELS: [ParamModel] = SCI_PHYSICS + SCI_CHEMISTRY
+let SCI_BIOLOGY: [ParamModel] = SCI_CELL + SCI_ECOLOGY + SCI_BODY
+let SCI_MODELS: [ParamModel] = SCI_PHYSICS + SCI_CHEMISTRY + SCI_BIOLOGY + SCI_ORGANS
 extension Array { mutating func dropLast1() { removeLast() } }
 extension String { func toDoubleOrNull() -> Double? { Double(self) }; func replace(_ a: String, _ b: String) -> String { replacingOccurrences(of: a, with: b) } }
 extension String { func indexOf(_ s: String) -> Int { range(of: s).map { distance(from: startIndex, to: $0.lowerBound) } ?? -1 } }

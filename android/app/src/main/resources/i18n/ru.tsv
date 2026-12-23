@@ -4706,3 +4706,738 @@ Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çiz
 Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	Добавка превышает ёмкость буфера: pH больше не удерживается.
 İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	Полуэлементы одинаковы: напряжения нет. Выберите другой металл или концентрацию.
 Sıvının hacmi kabın hacminden büyük: taşar.	Жидкости больше вместимости сосуда: перельётся.
+2n = 2	2n = 2
+2n = 4	2n = 4
+2n = 6	2n = 6
+A	A
+C	C
+G	G
+T	T
+AA	AA
+Aa	Aa
+aa	aa
+klx	клк
+log N	log N
+Türkçe	Türkçe
+English	English
+Русский	Русский
+Қазақша	Қазақша
+العربية	العربية
+हिन्दी	हिन्दी
+中文	中文
+日本語	日本語
+한국어	한국어
+A bandı (değişmez)	A-диск (не меняется)
+ATP harcanmaz	АТФ не расходуется
+ATP harcanır	АТФ расходуется
+ATP harcanır, zar kesecik oluşturur	АТФ расходуется, мембрана образует пузырёк
+Akciğer atardamarı	Лёгочная артерия
+Akciğer toplardamarı	Лёгочная вена
+Akciğer hacmi artar	Объём лёгких растёт
+Akciğer hacmi azalır	Объём лёгких уменьшается
+Akson	Аксон
+Akson ucu	Окончание аксона
+akson ucu	окончание аксона
+Aktif taşıma	Активный транспорт
+Akyuvar	Лейкоцит
+Alel	Аллель
+alel	аллель
+Alt ana toplardamar	Нижняя полая вена
+Üst ana toplardamar	Верхняя полая вена
+Alveolde CO₂ basıncı	Давление CO₂ в альвеоле
+Alveolde O₂ basıncı	Давление O₂ в альвеоле
+Kirli kanda CO₂ basıncı	Давление CO₂ в венозной крови
+Kirli kanda O₂ basıncı	Давление O₂ в венозной крови
+Alveolde gaz değişimi	Газообмен в альвеоле
+Alveoldeki O₂ basıncı kandakinden yüksek değil: oksijen kana geçmez.	Давление O₂ в альвеоле не выше, чем в крови: кислород в кровь не переходит.
+Kandaki CO₂ basıncı alveoldekinden yüksek değil: karbondioksit dışarı verilemez.	Давление CO₂ в крови не выше, чем в альвеоле: углекислый газ не выводится.
+Alın lobu (frontal)	Лобная доля
+Artkafa lobu (oksipital)	Затылочная доля
+Yan lob (parietal)	Теменная доля
+Şakak lobu (temporal)	Височная доля
+Amilaz	Амилаза
+amilaz	амилаза
+Pepsin	Пепсин
+Tripsin	Трипсин
+Anafaz	Анафаза
+Anafaz I	Анафаза I
+Anafaz II	Анафаза II
+Metafaz	Метафаза
+Metafaz I	Метафаза I
+Metafaz II	Метафаза II
+Profaz	Профаза
+Profaz I	Профаза I
+Telofaz	Телофаза
+Telofaz I	Телофаза I
+İnterfaz	Интерфаза
+İki yavru hücre	Две дочерние клетки
+Dört yavru hücre	Четыре дочерние клетки
+Mitoz	Митоз
+Mayoz	Мейоз
+Mitoz ve mayoz	Митоз и мейоз
+Mitozun evresi	Стадия митоза
+Mayozun evresi	Стадия мейоза
+Bölünme	Деление
+Kromozom sayısı	Число хромосом
+Ayrılma	Расхождение
+Anlamlı zincir	Кодирующая цепь
+Kalıp zincir	Матричная цепь
+Yazılan zincir	Введённая цепь
+Anne	Мать
+Baba	Отец
+Anne genotipi	Генотип матери
+Baba genotipi	Генотип отца
+Anne ve babanın genotipi aynı karakterler için yazılmalı (aynı harfler, aynı sırada).	Генотипы родителей нужно писать для одних и тех же признаков (те же буквы, тот же порядок).
+Genotip okunamadı: her karakterin iki aleli olmalı ve aynı harfle yazılmalı. Örnek: Aa ya da AaBb.	Генотип не распознан: у каждого признака два аллеля, записанных одной буквой. Пример: Aa или AaBb.
+X'e bağlı kalıtımda annenin iki, babanın bir aleli vardır. Örnek: anne Aa, baba A.	При X-сцепленном наследовании у матери два аллеля, у отца один. Пример: мать Aa, отец A.
+Genotip oranı	Расщепление по генотипу
+Fenotip oranı	Расщепление по фенотипу
+Kalıtım	Наследование
+Tam baskınlık	Полное доминирование
+Eksik baskınlık	Неполное доминирование
+Eş baskınlık	Кодоминирование
+X'e bağlı	Сцепленное с X
+X'e bağlı çekinik	Рецессивное, сцепленное с X
+Çekinik	Рецессивное
+Baskın	Доминантное
+Punnett karesi	Решётка Пеннета
+Soyağacı	Родословная
+Taşıyıcılar	Носители
+Taşıyıcıları gizle	Скрыть носителей
+taşıyıcı	носитель
+hasta	больной
+Çocuklar (E erkek, K kız, + hasta)	Дети (E мальчик, K девочка, + болен)
+Çocuk listesi okunamadı. Örnek yazım: E- K+ E-. E erkek, K kız; + hasta, - sağlıklı; en çok 7 çocuk.	Список детей не распознан. Пример: E- K+ E-. E (или M) мальчик, K (или F) девочка; + болен, - здоров; не более 7 детей.
+İşaretli birey seçilen kalıtım tipiyle çelişiyor: bu anne ve babadan böyle bir çocuk olamaz.	Отмеченный человек противоречит выбранному типу наследования: у этих родителей такого ребёнка быть не может.
+Antijen	Антиген
+Antikor ve antijen	Антитело и антиген
+Antikor yalnız kendi antijenine bağlanır	Антитело связывает только свой антиген
+Biçimi uymayan antijene bağlanamaz	С антигеном другой формы не связывается
+Antikorun yapısı	Строение антитела
+Uyan antijen	Подходящий антиген
+Uymayan antijen	Неподходящий антиген
+Bağlanma	Связывание
+Yaklaşma	Сближение
+Bağışıklık yanıtı ve aşı	Иммунный ответ и вакцина
+Aşı	Вакцина
+aşı	вакцина
+Hastalık	Болезнь
+ilk hastalık	первая болезнь
+İlk karşılaşma	Первая встреча
+İkinci karşılaşma	Вторая встреча
+Yalnız ilk karşılaşma	Только первая встреча
+Karşılaştırma	Сравнение
+birincil yanıt	первичный ответ
+ikincil yanıt: hızlı ve güçlü	вторичный ответ: быстрый и сильный
+bellek hücreleri	клетки памяти
+mikrop	микроб
+antikor	антитело
+gün	дни
+yıl	годы
+Aort	Аорта
+Apandis	Аппендикс
+Atım hacmi	Ударный объём
+Av–avcı ilişkisi	Хищник и жертва
+Av–avcı düzlemi	Плоскость жертва–хищник
+Zamana göre	По времени
+Avcının ölüm hızı	Смертность хищника
+Avlanma hızı	Скорость охоты
+Avın avcıya katkısı	Вклад жертвы в рост хищника
+Avın çoğalma hızı	Скорость размножения жертвы
+Başlangıçta av	Жертв вначале
+Başlangıçta avcı	Хищников вначале
+avcı	хищник
+Azot döngüsünde vurgulanan	Выделено в круговороте азота
+Karbon döngüsünde vurgulanan	Выделено в круговороте углерода
+Su döngüsünde vurgulanan	Выделено в круговороте воды
+Madde döngüleri	Круговороты веществ
+Döngü	Цикл
+Açılan bölüm	Раскрытая часть
+Ağ tabaka (retina)	Сетчатка
+Aşama	Этап
+Bakteri büyüme eğrisi	Кривая роста бактерий
+Bakteriyle bölünme	Деление вместе с бактерией
+Baldır kemiği	Малоберцовая кость
+Kaval kemiği	Большеберцовая кость
+Uyluk kemiği	Бедренная кость
+Diz kapağı	Коленная чашечка
+Leğen kemiği	Таз
+Pazı kemiği	Плечевая кость
+Ön kol kemiği	Лучевая кость
+Dirsek kemiği	Локтевая кость
+Köprücük kemiği	Ключица
+Göğüs kemiği	Грудина
+Kaburga	Ребро
+Omurga	Позвоночник
+Çene kemiği	Челюстная кость
+Basamak sayısı	Число уровней
+Baz sayısı 3'ün katı değil: sondaki bazlar okunmaz.	Число оснований не кратно 3: последние основания не читаются.
+Baz çifti	Пара оснований
+Bazın yeri	Положение основания
+Bazın yeri dizinin uzunluğundan büyük.	Положение основания больше длины последовательности.
+Yeni baz	Новое основание
+Başlangıç kodonu (AUG) yok: protein sentezi başlamaz.	Нет старт-кодона (AUG): синтез белка не начинается.
+Bitir kodonu (UAA, UAG, UGA) yok: zincir dizinin sonunda yarım kalır.	Нет стоп-кодона (UAA, UAG, UGA): цепь в конце остаётся незавершённой.
+Kodon üç harften oluşur ve yalnız A, U, G, C içerir. Örnek: AUG.	Кодон состоит из трёх букв: только A, U, G, C. Пример: AUG.
+DNA dizisinde yalnız A, T, G, C harfleri olabilir (en çok 30 baz). Hatalı harfler kırmızı.	В последовательности ДНК допустимы только A, T, G, C (не более 30). Неверные буквы красные.
+DNA dizisi	Последовательность ДНК
+DNA eşlenmesi	Репликация ДНК
+DNA'dan ayrılma	Выход из ДНК
+DNA'nın girişi	Ввод ДНК
+Her DNA'da bir eski, bir yeni zincir	В каждой ДНК одна старая и одна новая цепь
+Okazaki parçaları	Фрагменты Оказаки
+kesintisiz zincir	ведущая цепь
+helikaz	хеликаза
+RNA polimeraz	РНК-полимераза
+Protein sentezi	Синтез белка
+Transkripsiyon	Транскрипция
+transkripsiyon	транскрипция
+Translasyon	Трансляция
+translasyon	трансляция
+İlerleme	Ход
+Kodon tablosu	Таблица кодонов
+Vurgulanan kodon	Выделенный кодон
+dur	стоп
+Mutasyon	Мутация
+Mutasyon türleri	Виды мутаций
+Mutant	Мутант
+Normal	Норма
+Ekleme	Вставка
+Silinme	Делеция
+Sessiz: protein değişmez	Молчащая: белок не меняется
+Yanlış anlamlı: bir amino asit değişir	Миссенс: меняется одна аминокислота
+Çerçeve kayması: sonraki bütün kodonlar değişir	Сдвиг рамки: меняются все следующие кодоны
+Başlangıçtaki bakteri	Бактерий вначале
+En yüksek sayı	Наибольшее число
+İkiye katlanma süresi	Время удвоения
+Uyum süresi	Время адаптации
+Durağan evrenin süresi	Длительность стационарной фазы
+uyum	адаптация
+üreme	рост
+durağan	стационарная
+ölüm	гибель
+Başçık	Пыльник
+Sapçık	Тычиночная нить
+Taç yaprak	Лепесток
+Çanak yaprak	Чашелистик
+Dişicik tepesi	Рыльце
+dişicik tepesi	рыльце
+Dişicik borusu	Столбик
+dişicik borusu	столбик
+Tohum taslağı	Семязачаток
+Çiçek sapı	Цветоножка
+Yumurtalık	Яичник (завязь)
+Besin	Питательное вещество
+Emilen besin	Всасываемое вещество
+Besin zinciri ve besin ağı	Пищевая цепь и сеть
+Canlılar (yenen > yiyen; zincirler ; ile ayrılır)	Организмы (пища > потребитель; цепи через ;)
+Kırmızı çerçeveli canlının besin ağıyla bağı yok. Örnek yazım: çim > tavşan > tilki.	Организм в красной рамке не связан с сетью. Пример: трава > заяц > лиса.
+Zincir kendine dönüyor: bir canlı dolaylı olarak kendini yiyemez.	Цепь замыкается: организм не может косвенно есть сам себя.
+En çok 14 canlı çizilebilir.	Можно нарисовать не более 14 организмов.
+çim	трава
+çekirge	кузнечик
+yılan	змея
+kartal	орёл
+Üretici	Продуцент
+üretici	продуцент
+birincil tüketici	консумент I порядка
+ikincil tüketici	консумент II порядка
+üçüncül tüketici	консумент III порядка
+dördüncül tüketici	консумент IV порядка
+Ekolojik piramitler	Экологические пирамиды
+Enerji	Энергия
+Biyokütle	Биомасса
+Sayı	Численность
+Ters piramit	Перевёрнутая пирамида
+Üreticilerdeki miktar	Количество у продуцентов
+Üst basamağa geçen oran	Доля, переходящая выше
+Bir basamaktan ötekine enerjinin genelde yaklaşık %10'u geçer; bu oran ondan çok uzak.	Обычно на следующий уровень переходит около 10% энергии; эта доля далека от этого.
+Beyin sapı	Ствол мозга
+Beyincik	Мозжечок
+Birleşme	Сборка
+Çoğaltma	Копирование
+Tutunma	Прикрепление
+Hücrenin patlaması	Лизис клетки
+Konak DNA'sına katılma	Встраивание в ДНК хозяина
+Litik	Литический
+Lizojenik	Лизогенный
+Litik döngünün evresi	Стадия литического цикла
+Lizojenik döngünün evresi	Стадия лизогенного цикла
+Litik döngü başlar	Начинается литический цикл
+profaj	профаг
+Virüsün çoğalması (litik ve lizojenik)	Размножение вируса (литический и лизогенный циклы)
+Virüs DNA'sı	ДНК вируса
+Kuyruk kını	Чехол хвоста
+Kuyruk iplikleri	Хвостовые нити
+Taban plakası	Базальная пластинка
+Biseps gevşer, uzar	Бицепс расслабляется и удлиняется
+Biseps kasılır, kısalır	Бицепс сокращается и укорачивается
+Triseps gevşer, uzar	Трицепс расслабляется и удлиняется
+Triseps kasılır, kısalır	Трицепс сокращается и укорачивается
+Biseps kuvveti	Сила бицепса
+biseps	бицепс
+triseps	трицепс
+dirsek	локоть
+Dirsek açısı	Угол в локте
+Bükülme açısı	Угол сгибания
+Eldeki kütle	Масса в руке
+Kolun kasları ve kaldıraç	Мышцы руки и рычаг
+Bitkide taşıma (kök, gövde)	Транспорт в растении (корень, стебель)
+Bowman kapsülü	Капсула Боумена
+Bronş	Бронх
+Bronşçuk	Бронхиола
+Lob	Доля
+Sağ akciğer	Правое лёгкое
+Sol akciğer	Левое лёгкое
+Soluk borusu	Трахея
+Sağ karıncık	Правый желудочек
+Sol karıncık	Левый желудочек
+Sağ kulakçık	Правое предсердие
+Sol kulakçık	Левое предсердие
+Kapakçık	Клапан
+Kalp kası	Сердечная мышца
+Bu değerler ders kitabındaki düşük tansiyon aralığında (büyük 90'dan ya da küçük 60'tan az).	Это диапазон пониженного давления по учебнику (верхнее ниже 90 или нижнее ниже 60).
+Bu değerler ders kitabındaki yüksek tansiyon aralığında (büyük en az 140 ya da küçük en az 90).	Это диапазон повышенного давления по учебнику (верхнее от 140 или нижнее от 90).
+Büyük tansiyon	Верхнее давление
+Küçük tansiyon	Нижнее давление
+Büyük tansiyon küçük tansiyondan yüksek olmalı.	Верхнее давление должно быть выше нижнего.
+Ortalama basınç	Среднее давление
+Nabız	Пульс
+Kalbin dakikada pompaladığı kan	Кровь, перекачиваемая сердцем за минуту
+Büyük ve küçük dolaşım	Большой и малый круги кровообращения
+büyük dolaşım	большой круг
+küçük dolaşım	малый круг
+oksijence zengin	богата кислородом
+oksijence fakir	бедна кислородом
+K kulakçık, R karıncık	K предсердие, R желудочек
+kirli kan	венозная кровь
+temiz kan	артериальная кровь
+kılcal damar	капилляр
+alveol	альвеола
+Böbrek atardamarı	Почечная артерия
+Böbrek toplardamarı	Почечная вена
+Kabuk bölgesi	Корковое вещество
+Öz bölgesi	Мозговое вещество
+Havuzcuk	Почечная лоханка
+İdrar kanalı	Мочеточник
+Böbrek üstü bezi	Надпочечник
+Hipofiz	Гипофиз
+Tiroit	Щитовидная железа
+Paratiroit	Паращитовидная железа
+Timus	Тимус
+Pankreas	Поджелудочная железа
+Testis	Семенник
+Endokrin bezler ve hormonlar	Эндокринные железы и гормоны
+Vurgulanan bez	Выделенная железа
+büyüme hormonu, TSH, ADH	гормон роста, ТТГ, АДГ
+tiroksin, kalsitonin	тироксин, кальцитонин
+parathormon	паратгормон
+timosin	тимозин
+adrenalin, kortizol	адреналин, кортизол
+insülin, glukagon	инсулин, глюкагон
+östrojen, progesteron	эстроген, прогестерон
+testosteron	тестостерон
+büyümeyi ve öteki bezleri yönetir	управляет ростом и другими железами
+metabolizma hızını ayarlar	регулирует скорость обмена веществ
+kandaki kalsiyumu artırır	повышает кальций в крови
+T lenfositleri olgunlaştırır	обеспечивает созревание Т-лимфоцитов
+strese ve tehlikeye hazırlar	готовит к стрессу и опасности
+kan şekerini düzenler	регулирует сахар в крови
+dişi üreme sistemini düzenler	регулирует женскую половую систему
+erkek üreme sistemini düzenler	регулирует мужскую половую систему
+Büyük oluk	Большая бороздка
+Hidrojen bağları	Водородные связи
+Şeker–fosfat omurgası	Сахарофосфатный остов
+CO₂ derişimi	Концентрация CO₂
+Camsı cisim	Стекловидное тело
+Damar tabaka	Сосудистая оболочка
+Sert tabaka	Склера
+Göz bebeği	Зрачок
+Göz merceği	Хрусталик
+Görme siniri	Зрительный нерв
+Kirpiksi cisim	Ресничное тело
+Kornea	Роговица
+İris	Радужка
+Sarı benek	Жёлтое пятно
+Işınları göster	Показать лучи
+Dakikadaki soluk	Вдохов в минуту
+Dakikadaki soluk hacmi	Минутный объём дыхания
+Soluk hacmi	Дыхательный объём
+Soluk alma	Вдох
+Soluk verme	Выдох
+Soluk alıp verme	Вдох и выдох
+Diyafram gevşer, kubbeleşir	Диафрагма расслабляется и поднимается куполом
+Diyafram kasılır, düzleşir	Диафрагма сокращается и уплощается
+diyafram	диафрагма
+Kaburgalar alçalır	Рёбра опускаются
+Kaburgalar yükselir	Рёбра поднимаются
+İç basınç artar, hava çıkar	Давление внутри растёт, воздух выходит
+İç basınç düşer, hava girer	Давление внутри падает, воздух входит
+Damarlar daralır, kıllar dikleşir	Сосуды сужаются, волоски поднимаются
+Damarlar genişler, terleme artar	Сосуды расширяются, потоотделение растёт
+Dendrit	Дендрит
+dendrit	дендрит
+Hücre gövdesi	Тело клетки
+Miyelin kılıf	Миелиновая оболочка
+Ranvier boğumu	Перехват Ранвье
+Dentin	Дентин
+Mine	Эмаль
+Diş eti	Десна
+Diş özü	Пульпа
+Kök kanalı	Корневой канал
+Deri (kesit)	Кожа (разрез)
+Dil	Язык
+Dil ve burun	Язык и нос
+Tat tomurcuğu	Вкусовая почка
+Organ	Орган
+Döner başlık	Револьвер
+Kaba ayar	Грубая настройка
+İnce ayar	Точная настройка
+Kondansör	Конденсор
+Lam	Предметное стекло
+Işık kaynağı	Источник света
+Objektif	Объектив
+Oküler	Окуляр
+Objektif büyütmesi	Увеличение объектива
+Oküler büyütmesi	Увеличение окуляра
+Oküler alan sayısı	Полевое число окуляра
+Toplam büyütme	Общее увеличение
+Görüş alanının çapı	Диаметр поля зрения
+Hücrenin boyu	Длина клетки
+Çap boyunca sığan hücre	Клеток по диаметру
+Mikroskopta büyütme ve ölçme	Увеличение и измерение в микроскопе
+Işık mikroskobunda yaklaşık 1500 kattan sonra görüntü büyür ama yeni ayrıntı görünmez.	В световом микроскопе после примерно 1500× изображение растёт, но новых деталей не видно.
+Dış görünüm	Вид снаружи
+Dış zar	Наружная мембрана
+İç zar	Внутренняя мембрана
+Krista	Криста
+Matriks	Матрикс
+Mitokondri DNA'sı	ДНК митохондрии
+mitokondri	митохондрия
+Dışarıdaki tanecik	Частиц снаружи
+İçerideki tanecik	Частиц внутри
+Eklem türleri	Виды суставов
+Oynar eklem	Подвижный сустав
+Yarı oynar eklem	Полуподвижное соединение
+Oynamaz eklem	Неподвижное соединение
+az hareket eder	движется мало
+çok hareket eder	движется свободно
+hareket etmez	не движется
+eklem kıkırdağı	суставной хрящ
+eklem sıvısı	суставная жидкость
+kıkırdak disk	хрящевой диск
+omur	позвонок
+kemik	кость
+dikiş yeri	шов
+Ekzositoz	Экзоцитоз
+Endositoz	Эндоцитоз
+Kolaylaştırılmış difüzyon	Облегчённая диффузия
+Hücre zarından madde geçişi	Транспорт через клеточную мембрану
+Geçiş	Транспорт
+Geçiş aşaması	Стадия транспорта
+İki yanda tanecik sayısı eşit: net geçiş olmaz.	Число частиц с двух сторон одинаково: суммарного переноса нет.
+hücre dışı	вне клетки
+hücre içi	внутри клетки
+Hücre içi derişim	Концентрация в клетке
+Ortamın derişimi	Концентрация среды
+Osmoz (plazmoliz, turgor, hemoliz)	Осмос (плазмолиз, тургор, гемолиз)
+Hipertonik ortam	Гипертоническая среда
+Hipotonik ortam	Гипотоническая среда
+Plazmoliz: su çıkar, koful küçülür	Плазмолиз: вода выходит, вакуоль сжимается
+Su girer: turgor basıncı artar	Вода входит: тургор растёт
+Su çıkar: hücre büzülür	Вода выходит: клетка сморщивается
+Endoplazmik retikulum	Эндоплазматическая сеть
+Golgi aygıtı	Аппарат Гольджи
+Lizozom	Лизосома
+Ribozom	Рибосома
+ribozom	рибосома
+Koful	Вакуоль
+Kloroplast	Хлоропласт
+kloroplast	хлоропласт
+Sentrozom	Центросома
+Sentromer	Центромера
+sentromer	центромера
+Sitoplazma	Цитоплазма
+Hücre duvarı	Клеточная стенка
+Halkasal DNA	Кольцевая ДНК
+Kamçı	Жгутик
+Pilus	Пилус
+Plazmit	Плазмида
+Kan pulcuğu	Тромбоцит
+Lenfosit	Лимфоцит
+Kromozom	Хромосома
+Kromozom, gen ve alel	Хромосома, ген и аллель
+Gen	Ген
+Gen çiftleri	Пары генов
+Eşlenmiş (iki kromatitli)	Удвоенная (две хроматиды)
+homolog kromozomlar	гомологичные хромосомы
+anneden	от матери
+babadan	от отца
+krossing over	кроссинговер
+Organeller ve görevleri	Органоиды и их функции
+Görev tablosu	Таблица функций
+Eşleştirme	Сопоставление
+Yanıtlar	Ответы
+Yanıtları göster	Показать ответы
+yönetir, kalıtım bilgisini taşır	управляет, несёт наследственную информацию
+oksijenli solunumla ATP üretir	образует АТФ при кислородном дыхании
+protein sentezler	синтезирует белок
+madde taşır, protein ve yağ üretir	переносит вещества, образует белки и жиры
+salgıları paketler	упаковывает секреты
+hücre içi sindirim yapar	переваривает внутри клетки
+fotosentezle besin üretir	образует пищу фотосинтезом
+su ve madde depolar	запасает воду и вещества
+iğ ipliklerini oluşturur	образует нити веретена
+bitki hücresini korur, destekler	защищает и поддерживает растительную клетку
+Etiketler	Подписи
+Etiketleri gizle	Скрыть подписи
+Etiket dili	Язык подписей
+Etiket yazı boyu	Размер подписей
+Uygulama dili	Язык приложения
+Vurgulanan bölüm	Выделенная часть
+Vurgulanan olay	Выделенный процесс
+Seçilenler	Выбранные
+Hepsi	Все
+Hiçbiri	Ничего
+Kapalı	Выкл.
+Enzim	Фермент
+Enzim etkinliği (sıcaklık, pH)	Активность фермента (температура, pH)
+Yüksek sıcaklıkta enzimin yapısı bozulur; soğutulunca eski hâline dönmez.	При высокой температуре фермент денатурирует и при охлаждении не восстанавливается.
+Sindirim enzimleri	Пищеварительные ферменты
+Karbonhidrat	Углеводы
+karbonhidrat	углеводы
+Protein	Белок
+protein	белок
+Yağ	Жир
+mide	желудок
+Mide	Желудок
+ince bağırsak	тонкая кишка
+İnce bağırsak	Тонкая кишка
+Kalın bağırsak	Толстая кишка
+Onikiparmak bağırsağı	Двенадцатиперстная кишка
+Göden bağırsağı	Прямая кишка
+Yemek borusu	Пищевод
+Karaciğer	Печень
+Safra kesesi	Желчный пузырь
+pankreas özsuyu	панкреатический сок
+son ürün	конечный продукт
+pepsin, HCl	пепсин, HCl
+tripsin, kimotripsin	трипсин, химотрипсин
+lipaz	липаза
+maltaz, laktaz, sükraz	мальтаза, лактаза, сахараза
+peptidaz	пептидаза
+safra (lipaza yardımcı)	желчь (помогает липазе)
+glikoz, fruktoz, galaktoz	глюкоза, фруктоза, галактоза
+amino asit	аминокислота
+yağ asidi, gliserol	жирная кислота, глицерин
+glikoz, amino asit	глюкоза, аминокислоты
+kana geçer	переходит в кровь
+lenfe geçer	переходит в лимфу
+Kana geçenler	Переходящие в кровь
+Lenfe geçenler	Переходящие в лимфу
+Villus ve emilim	Ворсинка и всасывание
+epitel hücresi	клетка эпителия
+mikrovillus	микроворсинка
+lenf kılcalı	лимфатический капилляр
+kan kılcalı	кровеносный капилляр
+Biyoloji: hücre ve kalıtım	Биология: клетка и наследственность
+Biyoloji: ekoloji, bitki ve mikrop	Биология: экология, растения и микробы
+Biyoloji: insan sistemleri	Биология: системы человека
+Fotosentez daha hızlı: oksijen verilir	Фотосинтез быстрее: кислород выделяется
+Solunum daha hızlı: oksijen alınır	Дыхание быстрее: кислород поглощается
+Fotosentez hızı	Скорость фотосинтеза
+Fotosentez ve solunum	Фотосинтез и дыхание
+fotosentez	фотосинтез
+solunum	дыхание
+Işık şiddeti	Интенсивность света
+Sınırlayan etken: karbondioksit	Ограничивающий фактор: углекислый газ
+Sınırlayan etken: sıcaklık	Ограничивающий фактор: температура
+Sınırlayan etken: ışık	Ограничивающий фактор: свет
+Karbondioksit	Углекислый газ
+Yatay eksen	Горизонтальная ось
+Çimlenme	Прорастание
+Çimlenme olmaz: su, oksijen ve uygun sıcaklık birlikte gerekir. Işık çoğu tohumda gerekmez.	Прорастания нет: нужны вода, кислород и подходящая температура вместе. Большинству семян свет не нужен.
+Tohum ve çimlenme	Семя и прорастание
+Fasulye tohumu	Семя фасоли
+Mısır tanesi	Зерновка кукурузы
+tohum kabuğu	семенная кожура
+çenek (besin deposu)	семядоля (запас пищи)
+tek çenek	одна семядоля
+besin doku (endosperm)	запасающая ткань (эндосперм)
+embriyonik gövde	зародышевый стебелёк
+embriyonik kök	зародышевый корешок
+Su alıp şişer	Впитывает воду и набухает
+Kök çıkar	Появляется корень
+Gövde uzar	Стебель растёт
+Yapraklar açılır: fotosentez başlar	Листья раскрываются: начинается фотосинтез
+ışıksızda klorofil oluşmaz	без света хлорофилл не образуется
+Gelişme	Развитие
+Uygun	Подходящие условия
+Susuz	Без воды
+Oksijensiz	Без кислорода
+Çok soğuk	Очень холодно
+Işıksız	Без света
+Soğuk	Холодно
+Sıcak	Жарко
+Ortam sıcaklığı	Температура среды
+Tozlaşma ve döllenme	Опыление и оплодотворение
+Tozlaşma: polen dişicik tepesine konar	Опыление: пыльца попадает на рыльце
+Polen tüpü yumurtalığa uzar	Пыльцевая трубка растёт к завязи
+Çift döllenme	Двойное оплодотворение
+polen tüpü	пыльцевая трубка
+yumurta hücresi	яйцеклетка
+polar çekirdekler	полярные ядра
+zigot	зигота
+endosperm	эндосперм
+Stoma	Устьице
+stoma	устьице
+stoma açıklığı	устьичная щель
+Stomanın açıklığı	Раскрытие устьица
+bekçi hücresi	замыкающая клетка
+turgor yüksek	тургор высокий
+turgor düşük	тургор низкий
+Yaprak kesiti	Разрез листа
+Yaprağın yapısı ve stoma	Строение листа и устьице
+kütikula	кутикула
+epidermis	эпидермис
+üst epidermis	верхний эпидермис
+alt epidermis	нижний эпидермис
+palizat doku	столбчатая ткань
+sünger doku	губчатая ткань
+parankima	паренхима
+ksilem	ксилема
+floem	флоэма
+ksilem: su ve mineral	ксилема: вода и минералы
+floem: besin	флоэма: питание
+su ve mineral	вода и минералы
+kambiyum	камбий
+korteks	кора
+endodermis	эндодерма
+emici tüy	корневой волосок
+dağınık iletim demetleri	разбросанные проводящие пучки
+Kök	Корень
+Taşıma	Транспорт
+Tek çenekli gövde	Стебель однодольного
+Çift çenekli gövde	Стебель двудольного
+terleme	испарение (транспирация)
+buharlaşma	испарение
+yoğuşma	конденсация
+yağış	осадки
+yüzey akışı	поверхностный сток
+yer altına sızma	просачивание
+beslenme	питание
+ayrıştırıcılar	редуценты
+yanma	горение
+çözünme	растворение
+azot bağlama	азотфиксация
+nitrifikasyon	нитрификация
+denitrifikasyon	денитрификация
+kökle alma	поглощение корнями
+ayrışma	разложение
+ölü maddeler	мёртвая органика
+atmosferde CO₂	CO₂ в атмосфере
+atmosferde N₂	N₂ в атмосфере
+Nefron	Нефрон
+Süzülme	Фильтрация
+süzülme	фильтрация
+Geri emilim	Реабсорбция
+geri emilim	реабсорбция
+Salgılama	Секреция
+salgılama	секреция
+Süzülme hızı	Скорость фильтрации
+Suyun geri emilimi	Реабсорбция воды
+Günlük süzüntü	Фильтрат за сутки
+Günlük idrar	Моча за сутки
+Süzülme hızı düşük: sağlıklı yetişkinde yaklaşık 125 mL/dk'dır.	Скорость фильтрации низкая: у здорового взрослого около 125 мл/мин.
+glomerulus	клубочек
+yakın kıvrımlı kanal	проксимальный каналец
+uzak kıvrımlı kanal	дистальный каналец
+Henle kulpu	петля Генле
+toplama kanalı	собирательная трубка
+idrar	моча
+Refleks yayı	Рефлекторная дуга
+Uyartının yolu	Путь импульса
+reseptör (deri)	рецептор (кожа)
+reseptör	рецептор
+efektör (kas)	эффектор (мышца)
+duyu nöronu	чувствительный нейрон
+motor nöron	двигательный нейрон
+ara nöron	вставочный нейрон
+omurilik	спинной мозг
+Sinaps	Синапс
+İletim aşaması	Стадия передачи
+Uyartı akson ucuna gelir	Импульс достигает окончания аксона
+Kesecikler zarla kaynaşır	Пузырьки сливаются с мембраной
+Nörotransmitter boşluğa salınır	Медиатор выделяется в щель
+Reseptöre bağlanır: yeni uyartı başlar	Связывается с рецептором: новый импульс
+sinaptik kesecik	синаптический пузырёк
+sinaptik boşluk	синаптическая щель
+Kasın kasılması (sarkomer)	Сокращение мышцы (саркомер)
+Kasılma	Сокращение
+Kasılmış	Сокращена
+Gevşemiş	Расслаблена
+sarkomer	саркомер
+aktin	актин
+miyozin	миозин
+H bölgesi	H-зона
+Z çizgisi	Z-линия
+kulak kepçesi	ушная раковина
+kulak yolu	слуховой проход
+kulak zarı	барабанная перепонка
+çekiç	молоточек
+örs	наковальня
+üzengi	стремечко
+salyangoz	улитка
+yarım daire kanalları	полукружные каналы
+östaki borusu	евстахиева труба
+işitme siniri	слуховой нерв
+dermis	дерма
+kıl	волос
+yağ bezi	сальная железа
+ter bezi	потовая железа
+kan damarları	кровеносные сосуды
+yağ dokusu	жировая ткань
+dokunma reseptörü	рецептор прикосновения
+basınç reseptörü	рецептор давления
+çanaksı papilla	желобовидный сосочек
+yapraksı papilla	листовидный сосочек
+mantarsı papilla	грибовидный сосочек
+tatlı, ekşi, tuzlu, acı, umami	сладкий, кислый, солёный, горький, умами
+her bölgede algılanır	ощущаются всеми участками
+tat gözeneği	вкусовая пора
+tat hücresi	вкусовая клетка
+destek hücresi	опорная клетка
+tat siniri	вкусовой нерв
+burun boşluğu	носовая полость
+koku reseptörleri	обонятельные рецепторы
+koku soğancığı	обонятельная луковица
+koku tanecikleri	частицы запаха
+antijen bağlanma yeri	участок связывания антигена
+ağır zincir	тяжёлая цепь
+hafif zincir	лёгкая цепь
+disülfit bağı	дисульфидная связь
+Koroner damar	Коронарный сосуд
+Göz kası	Глазная мышца
+Kör nokta	Слепое пятно
+Ön oda	Передняя камера
+Fosfat	Фосфат
+Düz endoplazmik retikulum	Гладкая эндоплазматическая сеть
+Peroksizom	Пероксисома
+ATP sentaz	АТФ-синтаза
+Boyun halkası	Воротничок
+İğne	Игла
+Eozinofil	Эозинофил
+Nötrofil	Нейтрофил
+Schwann hücresi	Шванновская клетка
+Sinir ve damarlar	Нерв и сосуды
+Diş sementi	Цемент зуба
+Diş bağı	Периодонтальная связка
+Böbrek damarları	Сосуды почки
+Alt çene kemiği	Нижняя челюсть
+Kürek kemiği	Лопатка
+El kemikleri	Кости кисти
+Ayak kemikleri	Кости стопы
+Göz bebeğinin açıklığı	Раскрытие зрачка
+Kının kasılması	Сокращение чехла
+Çiçeğin açıklığı	Раскрытие цветка
+DNA polimeraz	ДНК-полимераза

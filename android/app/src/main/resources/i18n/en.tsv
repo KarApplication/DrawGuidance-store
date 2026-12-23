@@ -4831,3 +4831,738 @@ Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çiz
 Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	The amount added exceeds the buffer capacity: the pH is no longer held.
 İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	Both half-cells are the same: no voltage. Choose a different metal or concentration.
 Sıvının hacmi kabın hacminden büyük: taşar.	The liquid is more than the vessel can hold: it overflows.
+2n = 2	2n = 2
+2n = 4	2n = 4
+2n = 6	2n = 6
+A	A
+C	C
+G	G
+T	T
+AA	AA
+Aa	Aa
+aa	aa
+klx	klx
+log N	log N
+Türkçe	Türkçe
+English	English
+Русский	Русский
+Қазақша	Қазақша
+العربية	العربية
+हिन्दी	हिन्दी
+中文	中文
+日本語	日本語
+한국어	한국어
+A bandı (değişmez)	A band (constant)
+ATP harcanmaz	No ATP is used
+ATP harcanır	ATP is used
+ATP harcanır, zar kesecik oluşturur	ATP is used, the membrane forms a vesicle
+Akciğer atardamarı	Pulmonary artery
+Akciğer toplardamarı	Pulmonary vein
+Akciğer hacmi artar	Lung volume increases
+Akciğer hacmi azalır	Lung volume decreases
+Akson	Axon
+Akson ucu	Axon terminal
+akson ucu	axon terminal
+Aktif taşıma	Active transport
+Akyuvar	White blood cell
+Alel	Allele
+alel	allele
+Alt ana toplardamar	Inferior vena cava
+Üst ana toplardamar	Superior vena cava
+Alveolde CO₂ basıncı	CO₂ pressure in the alveolus
+Alveolde O₂ basıncı	O₂ pressure in the alveolus
+Kirli kanda CO₂ basıncı	CO₂ pressure in deoxygenated blood
+Kirli kanda O₂ basıncı	O₂ pressure in deoxygenated blood
+Alveolde gaz değişimi	Gas exchange in the alveolus
+Alveoldeki O₂ basıncı kandakinden yüksek değil: oksijen kana geçmez.	The O₂ pressure in the alveolus is not higher than in the blood: oxygen does not enter the blood.
+Kandaki CO₂ basıncı alveoldekinden yüksek değil: karbondioksit dışarı verilemez.	The CO₂ pressure in the blood is not higher than in the alveolus: carbon dioxide cannot leave.
+Alın lobu (frontal)	Frontal lobe
+Artkafa lobu (oksipital)	Occipital lobe
+Yan lob (parietal)	Parietal lobe
+Şakak lobu (temporal)	Temporal lobe
+Amilaz	Amylase
+amilaz	amylase
+Pepsin	Pepsin
+Tripsin	Trypsin
+Anafaz	Anaphase
+Anafaz I	Anaphase I
+Anafaz II	Anaphase II
+Metafaz	Metaphase
+Metafaz I	Metaphase I
+Metafaz II	Metaphase II
+Profaz	Prophase
+Profaz I	Prophase I
+Telofaz	Telophase
+Telofaz I	Telophase I
+İnterfaz	Interphase
+İki yavru hücre	Two daughter cells
+Dört yavru hücre	Four daughter cells
+Mitoz	Mitosis
+Mayoz	Meiosis
+Mitoz ve mayoz	Mitosis and meiosis
+Mitozun evresi	Stage of mitosis
+Mayozun evresi	Stage of meiosis
+Bölünme	Division
+Kromozom sayısı	Chromosome number
+Ayrılma	Separation
+Anlamlı zincir	Coding strand
+Kalıp zincir	Template strand
+Yazılan zincir	Strand entered
+Anne	Mother
+Baba	Father
+Anne genotipi	Mother's genotype
+Baba genotipi	Father's genotype
+Anne ve babanın genotipi aynı karakterler için yazılmalı (aynı harfler, aynı sırada).	Both parents' genotypes must be written for the same traits (same letters, same order).
+Genotip okunamadı: her karakterin iki aleli olmalı ve aynı harfle yazılmalı. Örnek: Aa ya da AaBb.	The genotype could not be read: each trait needs two alleles written with the same letter. Example: Aa or AaBb.
+X'e bağlı kalıtımda annenin iki, babanın bir aleli vardır. Örnek: anne Aa, baba A.	In X-linked inheritance the mother has two alleles and the father one. Example: mother Aa, father A.
+Genotip oranı	Genotype ratio
+Fenotip oranı	Phenotype ratio
+Kalıtım	Inheritance
+Tam baskınlık	Complete dominance
+Eksik baskınlık	Incomplete dominance
+Eş baskınlık	Codominance
+X'e bağlı	X-linked
+X'e bağlı çekinik	X-linked recessive
+Çekinik	Recessive
+Baskın	Dominant
+Punnett karesi	Punnett square
+Soyağacı	Pedigree
+Taşıyıcılar	Carriers
+Taşıyıcıları gizle	Hide carriers
+taşıyıcı	carrier
+hasta	affected
+Çocuklar (E erkek, K kız, + hasta)	Children (E male, K female, + affected)
+Çocuk listesi okunamadı. Örnek yazım: E- K+ E-. E erkek, K kız; + hasta, - sağlıklı; en çok 7 çocuk.	The list of children could not be read. Example: E- K+ E-. E (or M) male, K (or F) female; + affected, - healthy; at most 7 children.
+İşaretli birey seçilen kalıtım tipiyle çelişiyor: bu anne ve babadan böyle bir çocuk olamaz.	The marked person contradicts the chosen type of inheritance: these parents cannot have such a child.
+Antijen	Antigen
+Antikor ve antijen	Antibody and antigen
+Antikor yalnız kendi antijenine bağlanır	An antibody binds only its own antigen
+Biçimi uymayan antijene bağlanamaz	It cannot bind an antigen of a different shape
+Antikorun yapısı	Structure of the antibody
+Uyan antijen	Matching antigen
+Uymayan antijen	Non-matching antigen
+Bağlanma	Binding
+Yaklaşma	Approach
+Bağışıklık yanıtı ve aşı	Immune response and vaccine
+Aşı	Vaccine
+aşı	vaccine
+Hastalık	Disease
+ilk hastalık	first illness
+İlk karşılaşma	First exposure
+İkinci karşılaşma	Second exposure
+Yalnız ilk karşılaşma	First exposure only
+Karşılaştırma	Comparison
+birincil yanıt	primary response
+ikincil yanıt: hızlı ve güçlü	secondary response: fast and strong
+bellek hücreleri	memory cells
+mikrop	microbe
+antikor	antibody
+gün	days
+yıl	years
+Aort	Aorta
+Apandis	Appendix
+Atım hacmi	Stroke volume
+Av–avcı ilişkisi	Predator–prey relationship
+Av–avcı düzlemi	Prey–predator plane
+Zamana göre	Over time
+Avcının ölüm hızı	Predator death rate
+Avlanma hızı	Hunting rate
+Avın avcıya katkısı	Benefit of prey to the predator
+Avın çoğalma hızı	Prey growth rate
+Başlangıçta av	Initial prey
+Başlangıçta avcı	Initial predators
+avcı	predator
+Azot döngüsünde vurgulanan	Highlighted in the nitrogen cycle
+Karbon döngüsünde vurgulanan	Highlighted in the carbon cycle
+Su döngüsünde vurgulanan	Highlighted in the water cycle
+Madde döngüleri	Matter cycles
+Döngü	Cycle
+Açılan bölüm	Opened part
+Ağ tabaka (retina)	Retina
+Aşama	Stage
+Bakteri büyüme eğrisi	Bacterial growth curve
+Bakteriyle bölünme	Dividing with the bacterium
+Baldır kemiği	Fibula
+Kaval kemiği	Tibia
+Uyluk kemiği	Femur
+Diz kapağı	Kneecap
+Leğen kemiği	Pelvis
+Pazı kemiği	Humerus
+Ön kol kemiği	Radius
+Dirsek kemiği	Ulna
+Köprücük kemiği	Collarbone
+Göğüs kemiği	Breastbone
+Kaburga	Rib
+Omurga	Spine
+Çene kemiği	Jawbone
+Basamak sayısı	Number of levels
+Baz sayısı 3'ün katı değil: sondaki bazlar okunmaz.	The number of bases is not a multiple of 3: the last bases are not read.
+Baz çifti	Base pair
+Bazın yeri	Position of the base
+Bazın yeri dizinin uzunluğundan büyük.	The base position is beyond the end of the sequence.
+Yeni baz	New base
+Başlangıç kodonu (AUG) yok: protein sentezi başlamaz.	There is no start codon (AUG): protein synthesis does not begin.
+Bitir kodonu (UAA, UAG, UGA) yok: zincir dizinin sonunda yarım kalır.	There is no stop codon (UAA, UAG, UGA): the chain is left unfinished at the end.
+Kodon üç harften oluşur ve yalnız A, U, G, C içerir. Örnek: AUG.	A codon has three letters and contains only A, U, G, C. Example: AUG.
+DNA dizisinde yalnız A, T, G, C harfleri olabilir (en çok 30 baz). Hatalı harfler kırmızı.	A DNA sequence may contain only A, T, G, C (at most 30 bases). Wrong letters are red.
+DNA dizisi	DNA sequence
+DNA eşlenmesi	DNA replication
+DNA'dan ayrılma	Leaving the DNA
+DNA'nın girişi	Entry of the DNA
+Her DNA'da bir eski, bir yeni zincir	Each DNA has one old and one new strand
+Okazaki parçaları	Okazaki fragments
+kesintisiz zincir	leading strand
+helikaz	helicase
+RNA polimeraz	RNA polymerase
+Protein sentezi	Protein synthesis
+Transkripsiyon	Transcription
+transkripsiyon	transcription
+Translasyon	Translation
+translasyon	translation
+İlerleme	Progress
+Kodon tablosu	Codon table
+Vurgulanan kodon	Highlighted codon
+dur	stop
+Mutasyon	Mutation
+Mutasyon türleri	Types of mutation
+Mutant	Mutant
+Normal	Normal
+Ekleme	Insertion
+Silinme	Deletion
+Sessiz: protein değişmez	Silent: the protein does not change
+Yanlış anlamlı: bir amino asit değişir	Missense: one amino acid changes
+Çerçeve kayması: sonraki bütün kodonlar değişir	Frameshift: all later codons change
+Başlangıçtaki bakteri	Initial bacteria
+En yüksek sayı	Maximum number
+İkiye katlanma süresi	Doubling time
+Uyum süresi	Lag time
+Durağan evrenin süresi	Length of the stationary phase
+uyum	lag
+üreme	growth
+durağan	stationary
+ölüm	death
+Başçık	Anther
+Sapçık	Filament
+Taç yaprak	Petal
+Çanak yaprak	Sepal
+Dişicik tepesi	Stigma
+dişicik tepesi	stigma
+Dişicik borusu	Style
+dişicik borusu	style
+Tohum taslağı	Ovule
+Çiçek sapı	Flower stalk
+Yumurtalık	Ovary
+Besin	Nutrient
+Emilen besin	Absorbed nutrient
+Besin zinciri ve besin ağı	Food chain and food web
+Canlılar (yenen > yiyen; zincirler ; ile ayrılır)	Organisms (eaten > eater; separate chains with ;)
+Kırmızı çerçeveli canlının besin ağıyla bağı yok. Örnek yazım: çim > tavşan > tilki.	The organism in the red frame is not connected to the food web. Example: grass > rabbit > fox.
+Zincir kendine dönüyor: bir canlı dolaylı olarak kendini yiyemez.	The chain returns to itself: an organism cannot indirectly eat itself.
+En çok 14 canlı çizilebilir.	At most 14 organisms can be drawn.
+çim	grass
+çekirge	grasshopper
+yılan	snake
+kartal	eagle
+Üretici	Producer
+üretici	producer
+birincil tüketici	primary consumer
+ikincil tüketici	secondary consumer
+üçüncül tüketici	tertiary consumer
+dördüncül tüketici	quaternary consumer
+Ekolojik piramitler	Ecological pyramids
+Enerji	Energy
+Biyokütle	Biomass
+Sayı	Numbers
+Ters piramit	Inverted pyramid
+Üreticilerdeki miktar	Amount in the producers
+Üst basamağa geçen oran	Share passed to the next level
+Bir basamaktan ötekine enerjinin genelde yaklaşık %10'u geçer; bu oran ondan çok uzak.	Usually about 10% of the energy passes from one level to the next; this share is far from that.
+Beyin sapı	Brainstem
+Beyincik	Cerebellum
+Birleşme	Assembly
+Çoğaltma	Copying
+Tutunma	Attachment
+Hücrenin patlaması	Bursting of the cell
+Konak DNA'sına katılma	Joining the host DNA
+Litik	Lytic
+Lizojenik	Lysogenic
+Litik döngünün evresi	Stage of the lytic cycle
+Lizojenik döngünün evresi	Stage of the lysogenic cycle
+Litik döngü başlar	The lytic cycle begins
+profaj	prophage
+Virüsün çoğalması (litik ve lizojenik)	Virus reproduction (lytic and lysogenic)
+Virüs DNA'sı	Viral DNA
+Kuyruk kını	Tail sheath
+Kuyruk iplikleri	Tail fibres
+Taban plakası	Base plate
+Biseps gevşer, uzar	The biceps relaxes and lengthens
+Biseps kasılır, kısalır	The biceps contracts and shortens
+Triseps gevşer, uzar	The triceps relaxes and lengthens
+Triseps kasılır, kısalır	The triceps contracts and shortens
+Biseps kuvveti	Biceps force
+biseps	biceps
+triseps	triceps
+dirsek	elbow
+Dirsek açısı	Elbow angle
+Bükülme açısı	Bending angle
+Eldeki kütle	Mass in the hand
+Kolun kasları ve kaldıraç	Arm muscles and lever
+Bitkide taşıma (kök, gövde)	Transport in plants (root, stem)
+Bowman kapsülü	Bowman's capsule
+Bronş	Bronchus
+Bronşçuk	Bronchiole
+Lob	Lobe
+Sağ akciğer	Right lung
+Sol akciğer	Left lung
+Soluk borusu	Windpipe
+Sağ karıncık	Right ventricle
+Sol karıncık	Left ventricle
+Sağ kulakçık	Right atrium
+Sol kulakçık	Left atrium
+Kapakçık	Valve
+Kalp kası	Heart muscle
+Bu değerler ders kitabındaki düşük tansiyon aralığında (büyük 90'dan ya da küçük 60'tan az).	These values are in the textbook low blood pressure range (systolic below 90 or diastolic below 60).
+Bu değerler ders kitabındaki yüksek tansiyon aralığında (büyük en az 140 ya da küçük en az 90).	These values are in the textbook high blood pressure range (systolic 140 or more, or diastolic 90 or more).
+Büyük tansiyon	Systolic pressure
+Küçük tansiyon	Diastolic pressure
+Büyük tansiyon küçük tansiyondan yüksek olmalı.	The systolic pressure must be higher than the diastolic pressure.
+Ortalama basınç	Mean pressure
+Nabız	Pulse
+Kalbin dakikada pompaladığı kan	Blood pumped by the heart per minute
+Büyük ve küçük dolaşım	Systemic and pulmonary circulation
+büyük dolaşım	systemic circulation
+küçük dolaşım	pulmonary circulation
+oksijence zengin	oxygen-rich
+oksijence fakir	oxygen-poor
+K kulakçık, R karıncık	K atrium, R ventricle
+kirli kan	deoxygenated blood
+temiz kan	oxygenated blood
+kılcal damar	capillary
+alveol	alveolus
+Böbrek atardamarı	Renal artery
+Böbrek toplardamarı	Renal vein
+Kabuk bölgesi	Cortex
+Öz bölgesi	Medulla
+Havuzcuk	Renal pelvis
+İdrar kanalı	Ureter
+Böbrek üstü bezi	Adrenal gland
+Hipofiz	Pituitary gland
+Tiroit	Thyroid
+Paratiroit	Parathyroid
+Timus	Thymus
+Pankreas	Pancreas
+Testis	Testis
+Endokrin bezler ve hormonlar	Endocrine glands and hormones
+Vurgulanan bez	Highlighted gland
+büyüme hormonu, TSH, ADH	growth hormone, TSH, ADH
+tiroksin, kalsitonin	thyroxine, calcitonin
+parathormon	parathyroid hormone
+timosin	thymosin
+adrenalin, kortizol	adrenaline, cortisol
+insülin, glukagon	insulin, glucagon
+östrojen, progesteron	oestrogen, progesterone
+testosteron	testosterone
+büyümeyi ve öteki bezleri yönetir	controls growth and the other glands
+metabolizma hızını ayarlar	sets the rate of metabolism
+kandaki kalsiyumu artırır	raises blood calcium
+T lenfositleri olgunlaştırır	matures T lymphocytes
+strese ve tehlikeye hazırlar	prepares for stress and danger
+kan şekerini düzenler	regulates blood sugar
+dişi üreme sistemini düzenler	regulates the female reproductive system
+erkek üreme sistemini düzenler	regulates the male reproductive system
+Büyük oluk	Major groove
+Hidrojen bağları	Hydrogen bonds
+Şeker–fosfat omurgası	Sugar–phosphate backbone
+CO₂ derişimi	CO₂ concentration
+Camsı cisim	Vitreous body
+Damar tabaka	Choroid
+Sert tabaka	Sclera
+Göz bebeği	Pupil
+Göz merceği	Lens
+Görme siniri	Optic nerve
+Kirpiksi cisim	Ciliary body
+Kornea	Cornea
+İris	Iris
+Sarı benek	Macula
+Işınları göster	Show rays
+Dakikadaki soluk	Breaths per minute
+Dakikadaki soluk hacmi	Air breathed per minute
+Soluk hacmi	Tidal volume
+Soluk alma	Breathing in
+Soluk verme	Breathing out
+Soluk alıp verme	Breathing
+Diyafram gevşer, kubbeleşir	The diaphragm relaxes and domes up
+Diyafram kasılır, düzleşir	The diaphragm contracts and flattens
+diyafram	diaphragm
+Kaburgalar alçalır	The ribs move down
+Kaburgalar yükselir	The ribs move up
+İç basınç artar, hava çıkar	Pressure inside rises, air leaves
+İç basınç düşer, hava girer	Pressure inside falls, air enters
+Damarlar daralır, kıllar dikleşir	Vessels narrow, hairs stand up
+Damarlar genişler, terleme artar	Vessels widen, sweating increases
+Dendrit	Dendrite
+dendrit	dendrite
+Hücre gövdesi	Cell body
+Miyelin kılıf	Myelin sheath
+Ranvier boğumu	Node of Ranvier
+Dentin	Dentine
+Mine	Enamel
+Diş eti	Gum
+Diş özü	Pulp
+Kök kanalı	Root canal
+Deri (kesit)	Skin (section)
+Dil	Tongue
+Dil ve burun	Tongue and nose
+Tat tomurcuğu	Taste bud
+Organ	Organ
+Döner başlık	Revolving nosepiece
+Kaba ayar	Coarse focus
+İnce ayar	Fine focus
+Kondansör	Condenser
+Lam	Slide
+Işık kaynağı	Light source
+Objektif	Objective
+Oküler	Eyepiece
+Objektif büyütmesi	Objective magnification
+Oküler büyütmesi	Eyepiece magnification
+Oküler alan sayısı	Eyepiece field number
+Toplam büyütme	Total magnification
+Görüş alanının çapı	Diameter of the field of view
+Hücrenin boyu	Length of the cell
+Çap boyunca sığan hücre	Cells across the diameter
+Mikroskopta büyütme ve ölçme	Microscope magnification and measuring
+Işık mikroskobunda yaklaşık 1500 kattan sonra görüntü büyür ama yeni ayrıntı görünmez.	In a light microscope, beyond about 1500× the image gets bigger but shows no new detail.
+Dış görünüm	Outside view
+Dış zar	Outer membrane
+İç zar	Inner membrane
+Krista	Crista
+Matriks	Matrix
+Mitokondri DNA'sı	Mitochondrial DNA
+mitokondri	mitochondrion
+Dışarıdaki tanecik	Particles outside
+İçerideki tanecik	Particles inside
+Eklem türleri	Types of joints
+Oynar eklem	Movable joint
+Yarı oynar eklem	Slightly movable joint
+Oynamaz eklem	Immovable joint
+az hareket eder	moves a little
+çok hareket eder	moves freely
+hareket etmez	does not move
+eklem kıkırdağı	joint cartilage
+eklem sıvısı	synovial fluid
+kıkırdak disk	cartilage disc
+omur	vertebra
+kemik	bone
+dikiş yeri	suture
+Ekzositoz	Exocytosis
+Endositoz	Endocytosis
+Kolaylaştırılmış difüzyon	Facilitated diffusion
+Hücre zarından madde geçişi	Transport across the cell membrane
+Geçiş	Transport
+Geçiş aşaması	Stage of transport
+İki yanda tanecik sayısı eşit: net geçiş olmaz.	The number of particles is equal on both sides: no net movement.
+hücre dışı	outside the cell
+hücre içi	inside the cell
+Hücre içi derişim	Concentration inside the cell
+Ortamın derişimi	Concentration of the surroundings
+Osmoz (plazmoliz, turgor, hemoliz)	Osmosis (plasmolysis, turgor, haemolysis)
+Hipertonik ortam	Hypertonic surroundings
+Hipotonik ortam	Hypotonic surroundings
+Plazmoliz: su çıkar, koful küçülür	Plasmolysis: water leaves, the vacuole shrinks
+Su girer: turgor basıncı artar	Water enters: turgor pressure rises
+Su çıkar: hücre büzülür	Water leaves: the cell shrivels
+Endoplazmik retikulum	Endoplasmic reticulum
+Golgi aygıtı	Golgi apparatus
+Lizozom	Lysosome
+Ribozom	Ribosome
+ribozom	ribosome
+Koful	Vacuole
+Kloroplast	Chloroplast
+kloroplast	chloroplast
+Sentrozom	Centrosome
+Sentromer	Centromere
+sentromer	centromere
+Sitoplazma	Cytoplasm
+Hücre duvarı	Cell wall
+Halkasal DNA	Circular DNA
+Kamçı	Flagellum
+Pilus	Pilus
+Plazmit	Plasmid
+Kan pulcuğu	Platelet
+Lenfosit	Lymphocyte
+Kromozom	Chromosome
+Kromozom, gen ve alel	Chromosome, gene and allele
+Gen	Gene
+Gen çiftleri	Gene pairs
+Eşlenmiş (iki kromatitli)	Replicated (two chromatids)
+homolog kromozomlar	homologous chromosomes
+anneden	from the mother
+babadan	from the father
+krossing over	crossing over
+Organeller ve görevleri	Organelles and their functions
+Görev tablosu	Table of functions
+Eşleştirme	Matching
+Yanıtlar	Answers
+Yanıtları göster	Show answers
+yönetir, kalıtım bilgisini taşır	controls the cell, carries hereditary information
+oksijenli solunumla ATP üretir	makes ATP by aerobic respiration
+protein sentezler	makes proteins
+madde taşır, protein ve yağ üretir	transports materials, makes proteins and lipids
+salgıları paketler	packages secretions
+hücre içi sindirim yapar	digests inside the cell
+fotosentezle besin üretir	makes food by photosynthesis
+su ve madde depolar	stores water and substances
+iğ ipliklerini oluşturur	forms the spindle fibres
+bitki hücresini korur, destekler	protects and supports the plant cell
+Etiketler	Labels
+Etiketleri gizle	Hide labels
+Etiket dili	Label language
+Etiket yazı boyu	Label text size
+Uygulama dili	App language
+Vurgulanan bölüm	Highlighted part
+Vurgulanan olay	Highlighted process
+Seçilenler	Selected
+Hepsi	All
+Hiçbiri	None
+Kapalı	Off
+Enzim	Enzyme
+Enzim etkinliği (sıcaklık, pH)	Enzyme activity (temperature, pH)
+Yüksek sıcaklıkta enzimin yapısı bozulur; soğutulunca eski hâline dönmez.	At high temperature the enzyme is denatured; it does not recover when cooled.
+Sindirim enzimleri	Digestive enzymes
+Karbonhidrat	Carbohydrate
+karbonhidrat	carbohydrate
+Protein	Protein
+protein	protein
+Yağ	Fat
+mide	stomach
+Mide	Stomach
+ince bağırsak	small intestine
+İnce bağırsak	Small intestine
+Kalın bağırsak	Large intestine
+Onikiparmak bağırsağı	Duodenum
+Göden bağırsağı	Rectum
+Yemek borusu	Oesophagus
+Karaciğer	Liver
+Safra kesesi	Gall bladder
+pankreas özsuyu	pancreatic juice
+son ürün	end product
+pepsin, HCl	pepsin, HCl
+tripsin, kimotripsin	trypsin, chymotrypsin
+lipaz	lipase
+maltaz, laktaz, sükraz	maltase, lactase, sucrase
+peptidaz	peptidase
+safra (lipaza yardımcı)	bile (helps lipase)
+glikoz, fruktoz, galaktoz	glucose, fructose, galactose
+amino asit	amino acid
+yağ asidi, gliserol	fatty acid, glycerol
+glikoz, amino asit	glucose, amino acid
+kana geçer	enters the blood
+lenfe geçer	enters the lymph
+Kana geçenler	Entering the blood
+Lenfe geçenler	Entering the lymph
+Villus ve emilim	Villus and absorption
+epitel hücresi	epithelial cell
+mikrovillus	microvillus
+lenf kılcalı	lymph capillary
+kan kılcalı	blood capillary
+Biyoloji: hücre ve kalıtım	Biology: cell and heredity
+Biyoloji: ekoloji, bitki ve mikrop	Biology: ecology, plants and microbes
+Biyoloji: insan sistemleri	Biology: human body systems
+Fotosentez daha hızlı: oksijen verilir	Photosynthesis is faster: oxygen is released
+Solunum daha hızlı: oksijen alınır	Respiration is faster: oxygen is taken in
+Fotosentez hızı	Rate of photosynthesis
+Fotosentez ve solunum	Photosynthesis and respiration
+fotosentez	photosynthesis
+solunum	respiration
+Işık şiddeti	Light intensity
+Sınırlayan etken: karbondioksit	Limiting factor: carbon dioxide
+Sınırlayan etken: sıcaklık	Limiting factor: temperature
+Sınırlayan etken: ışık	Limiting factor: light
+Karbondioksit	Carbon dioxide
+Yatay eksen	Horizontal axis
+Çimlenme	Germination
+Çimlenme olmaz: su, oksijen ve uygun sıcaklık birlikte gerekir. Işık çoğu tohumda gerekmez.	No germination: water, oxygen and a suitable temperature are all needed. Most seeds do not need light.
+Tohum ve çimlenme	Seed and germination
+Fasulye tohumu	Bean seed
+Mısır tanesi	Maize grain
+tohum kabuğu	seed coat
+çenek (besin deposu)	cotyledon (food store)
+tek çenek	single cotyledon
+besin doku (endosperm)	food tissue (endosperm)
+embriyonik gövde	embryonic shoot
+embriyonik kök	embryonic root
+Su alıp şişer	It takes in water and swells
+Kök çıkar	The root emerges
+Gövde uzar	The stem grows
+Yapraklar açılır: fotosentez başlar	The leaves open: photosynthesis begins
+ışıksızda klorofil oluşmaz	no chlorophyll forms without light
+Gelişme	Development
+Uygun	Suitable
+Susuz	No water
+Oksijensiz	No oxygen
+Çok soğuk	Very cold
+Işıksız	No light
+Soğuk	Cold
+Sıcak	Hot
+Ortam sıcaklığı	Surrounding temperature
+Tozlaşma ve döllenme	Pollination and fertilisation
+Tozlaşma: polen dişicik tepesine konar	Pollination: pollen lands on the stigma
+Polen tüpü yumurtalığa uzar	The pollen tube grows to the ovary
+Çift döllenme	Double fertilisation
+polen tüpü	pollen tube
+yumurta hücresi	egg cell
+polar çekirdekler	polar nuclei
+zigot	zygote
+endosperm	endosperm
+Stoma	Stoma
+stoma	stoma
+stoma açıklığı	stomatal opening
+Stomanın açıklığı	Opening of the stoma
+bekçi hücresi	guard cell
+turgor yüksek	high turgor
+turgor düşük	low turgor
+Yaprak kesiti	Leaf section
+Yaprağın yapısı ve stoma	Leaf structure and stoma
+kütikula	cuticle
+epidermis	epidermis
+üst epidermis	upper epidermis
+alt epidermis	lower epidermis
+palizat doku	palisade tissue
+sünger doku	spongy tissue
+parankima	parenchyma
+ksilem	xylem
+floem	phloem
+ksilem: su ve mineral	xylem: water and minerals
+floem: besin	phloem: food
+su ve mineral	water and minerals
+kambiyum	cambium
+korteks	cortex
+endodermis	endodermis
+emici tüy	root hair
+dağınık iletim demetleri	scattered vascular bundles
+Kök	Root
+Taşıma	Transport
+Tek çenekli gövde	Monocot stem
+Çift çenekli gövde	Dicot stem
+terleme	transpiration
+buharlaşma	evaporation
+yoğuşma	condensation
+yağış	precipitation
+yüzey akışı	surface runoff
+yer altına sızma	infiltration
+beslenme	feeding
+ayrıştırıcılar	decomposers
+yanma	combustion
+çözünme	dissolving
+azot bağlama	nitrogen fixation
+nitrifikasyon	nitrification
+denitrifikasyon	denitrification
+kökle alma	root uptake
+ayrışma	decomposition
+ölü maddeler	dead matter
+atmosferde CO₂	CO₂ in the atmosphere
+atmosferde N₂	N₂ in the atmosphere
+Nefron	Nephron
+Süzülme	Filtration
+süzülme	filtration
+Geri emilim	Reabsorption
+geri emilim	reabsorption
+Salgılama	Secretion
+salgılama	secretion
+Süzülme hızı	Filtration rate
+Suyun geri emilimi	Water reabsorption
+Günlük süzüntü	Filtrate per day
+Günlük idrar	Urine per day
+Süzülme hızı düşük: sağlıklı yetişkinde yaklaşık 125 mL/dk'dır.	The filtration rate is low: in a healthy adult it is about 125 mL/min.
+glomerulus	glomerulus
+yakın kıvrımlı kanal	proximal tubule
+uzak kıvrımlı kanal	distal tubule
+Henle kulpu	loop of Henle
+toplama kanalı	collecting duct
+idrar	urine
+Refleks yayı	Reflex arc
+Uyartının yolu	Path of the impulse
+reseptör (deri)	receptor (skin)
+reseptör	receptor
+efektör (kas)	effector (muscle)
+duyu nöronu	sensory neuron
+motor nöron	motor neuron
+ara nöron	interneuron
+omurilik	spinal cord
+Sinaps	Synapse
+İletim aşaması	Stage of transmission
+Uyartı akson ucuna gelir	The impulse reaches the axon terminal
+Kesecikler zarla kaynaşır	Vesicles fuse with the membrane
+Nörotransmitter boşluğa salınır	The neurotransmitter is released into the cleft
+Reseptöre bağlanır: yeni uyartı başlar	It binds to the receptor: a new impulse starts
+sinaptik kesecik	synaptic vesicle
+sinaptik boşluk	synaptic cleft
+Kasın kasılması (sarkomer)	Muscle contraction (sarcomere)
+Kasılma	Contraction
+Kasılmış	Contracted
+Gevşemiş	Relaxed
+sarkomer	sarcomere
+aktin	actin
+miyozin	myosin
+H bölgesi	H zone
+Z çizgisi	Z line
+kulak kepçesi	outer ear
+kulak yolu	ear canal
+kulak zarı	eardrum
+çekiç	hammer
+örs	anvil
+üzengi	stirrup
+salyangoz	cochlea
+yarım daire kanalları	semicircular canals
+östaki borusu	Eustachian tube
+işitme siniri	auditory nerve
+dermis	dermis
+kıl	hair
+yağ bezi	oil gland
+ter bezi	sweat gland
+kan damarları	blood vessels
+yağ dokusu	fat tissue
+dokunma reseptörü	touch receptor
+basınç reseptörü	pressure receptor
+çanaksı papilla	circumvallate papilla
+yapraksı papilla	foliate papilla
+mantarsı papilla	fungiform papilla
+tatlı, ekşi, tuzlu, acı, umami	sweet, sour, salty, bitter, umami
+her bölgede algılanır	sensed in every region
+tat gözeneği	taste pore
+tat hücresi	taste cell
+destek hücresi	supporting cell
+tat siniri	taste nerve
+burun boşluğu	nasal cavity
+koku reseptörleri	smell receptors
+koku soğancığı	olfactory bulb
+koku tanecikleri	odour particles
+antijen bağlanma yeri	antigen-binding site
+ağır zincir	heavy chain
+hafif zincir	light chain
+disülfit bağı	disulfide bond
+Koroner damar	Coronary vessel
+Göz kası	Eye muscle
+Kör nokta	Blind spot
+Ön oda	Anterior chamber
+Fosfat	Phosphate
+Düz endoplazmik retikulum	Smooth endoplasmic reticulum
+Peroksizom	Peroxisome
+ATP sentaz	ATP synthase
+Boyun halkası	Collar
+İğne	Needle
+Eozinofil	Eosinophil
+Nötrofil	Neutrophil
+Schwann hücresi	Schwann cell
+Sinir ve damarlar	Nerve and vessels
+Diş sementi	Cementum
+Diş bağı	Periodontal ligament
+Böbrek damarları	Kidney vessels
+Alt çene kemiği	Mandible
+Kürek kemiği	Scapula
+El kemikleri	Hand bones
+Ayak kemikleri	Foot bones
+Göz bebeğinin açıklığı	Pupil opening
+Kının kasılması	Sheath contraction
+Çiçeğin açıklığı	Flower opening
+DNA polimeraz	DNA polymerase
