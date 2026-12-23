@@ -7,7 +7,7 @@ enum ParamShapes {
         TriangleModel.shared, CircleModel.shared, PolygonModel.shared, ParabolaModel.shared, PopulationModel.shared,
         ProjectileModel.shared, WaveModel.shared, SpringModel.shared, PendulumModel.shared, LensModel.convex, LensModel.concave,
         InclineModel.shared, OhmModel.shared, FreeBodyModel.shared, FixedPulleyModel.shared, MovablePulleyModel.shared, LeverModel.shared,
-        PeriodicCellModel.shared, BohrAtomModel.shared, EquationModel.shared, PeriodicTableModel.shared,
+        PeriodicCellModel.shared, BohrAtomModel.shared, EquationModel.shared, PeriodicTableModel.shared, OrbitalDiagramModel.shared, LewisDotModel.shared,
         SnellModel.shared, CircularMotionModel.shared, VectorAddModel.shared,
     ] + Molecules.all
 

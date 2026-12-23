@@ -163,6 +163,32 @@ enum PeriodicTable {
         return g <= 12 ? "d" : "p"
     }
 
+    /// v64 K12 alt katman doluluğu, Aufbau sırasıyla (n, l, elektron); katyonda en dış katmandan alınır, anyonda eklenir.
+    static func occupancy(_ z: Int, _ charge: Int = 0) -> [(Int, Int, Int)] {
+        var keys: [[Int]] = []
+        var occ: [[Int]: Int] = [:]
+        var left = z
+        for (n, l) in order {
+            if left <= 0 { break }
+            let take = min(left, 2 * (2 * l + 1))
+            keys.append([n, l]); occ[[n, l]] = take
+            left -= take
+        }
+        if let sh = exceptions[z] {
+            let src = sh.from > sh.to ? [sh.from, 0] : [sh.from, 3]
+            occ[src, default: 0] -= sh.count
+            if !keys.contains([sh.to, 2]) { keys.append([sh.to, 2]) }
+            occ[[sh.to, 2], default: 0] += sh.count
+        }
+        var q = charge
+        while q > 0 {
+            guard let k = keys.filter({ (occ[$0] ?? 0) > 0 }).max(by: { $0[0] != $1[0] ? $0[0] < $1[0] : $0[1] < $1[1] }) else { break }
+            occ[k]! -= 1; q -= 1
+        }
+        if q < 0, let k = keys.last { occ[k] = min(2 * (2 * k[1] + 1), occ[k]! - q) }
+        return keys.compactMap { k in (occ[k] ?? 0) > 0 ? (k[0], k[1], occ[k]!) : nil }
+    }
+
     /// v64 K12 elektron dizilimi, soy gaz kısaltmasıyla: "[Ar] 3d⁶ 4s²".
     static func configuration(_ z: Int) -> String {
         func fill(_ total: Int) -> [[Int]: Int] {

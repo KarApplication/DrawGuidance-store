@@ -41,3 +41,17 @@ final class V64K12IonTests: XCTestCase {
         XCTAssertEqual(BohrAtomModel.shared.editText(ok("C-14")), "C-14")
     }
 }
+
+/// v64 K12 orbital kutu diyagramı ve Lewis nokta simgesi (Android `V64K12OrbitalTest`).
+final class V64K12OrbitalTests: XCTestCase {
+    func testOrbitalAndLewis() {
+        let p = OrbitalDiagramModel.shared.paths(nil)
+        XCTAssertEqual(p.filter { $0.tag == "box" }.count, 4)
+        XCTAssertEqual(p.filter { $0.tag == "up" }.count, 4)
+        XCTAssertEqual(p.filter { $0.tag == "down" }.count, 2)
+        XCTAssertEqual(LewisDotModel.shared.paths(nil).filter { $0.tag == "dot" }.count, 6)
+        if case .ok(let raw) = LewisDotModel.shared.apply(nil, "O2-") {
+            XCTAssertEqual(LewisDotModel.shared.paths(raw).filter { $0.tag == "dot" }.count, 8)
+        } else { XCTFail() }
+    }
+}

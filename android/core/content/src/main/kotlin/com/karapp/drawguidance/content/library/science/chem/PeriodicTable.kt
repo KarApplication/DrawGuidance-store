@@ -147,6 +147,33 @@ object PeriodicTable {
         }
     }
 
+    /**
+     * v64 K12 alt katman doluluğu, enerji (Aufbau) sırasıyla: (n, l, elektron). [charge] > 0 ise elektronlar en dış
+     * katmandan (aynı katmanda önce yüksek l) alınır; < 0 ise son alt katmana eklenir.
+     */
+    fun occupancy(z: Int, charge: Int = 0): List<Triple<Int, Int, Int>> {
+        val occ = LinkedHashMap<Pair<Int, Int>, Int>()
+        var left = z
+        for ((n, l) in order) {
+            if (left <= 0) break
+            val take = minOf(left, 2 * (2 * l + 1))
+            occ[n to l] = take
+            left -= take
+        }
+        exceptions[z]?.let { sh ->
+            val src = if (sh.from > sh.to) sh.from to 0 else sh.from to 3
+            occ[src] = (occ[src] ?: 0) - sh.count
+            occ[sh.to to 2] = (occ[sh.to to 2] ?: 0) + sh.count
+        }
+        var q = charge
+        while (q > 0) {
+            val k = occ.filter { it.value > 0 }.keys.maxWithOrNull(compareBy({ it.first }, { it.second })) ?: break
+            occ[k] = occ[k]!! - 1; q--
+        }
+        if (q < 0) occ.keys.lastOrNull()?.let { k -> occ[k] = minOf(2 * (2 * k.second + 1), occ[k]!! - q) }
+        return occ.filter { it.value > 0 }.map { Triple(it.key.first, it.key.second, it.value) }
+    }
+
     /** v64 K12 elektron dizilimi, soy gaz kısaltmasıyla: "[Ar] 3d⁶ 4s²". */
     fun configuration(z: Int): String {
         val occ = LinkedHashMap<Pair<Int, Int>, Int>()

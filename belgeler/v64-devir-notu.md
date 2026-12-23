@@ -221,7 +221,8 @@ menü), `@Ignore` edildi.
 - `PeriodicTable`: `electronegativity`, `position` (grup, periyot), `block`, `configuration` ("[Ar] 3d⁶ 4s²", Cr/Cu/Pd/La istisnaları). `PeriodicTableModel` (`sci.chem.periodic_table`): vurgu yazımı element / "grup 2" / "periyot 3" / "s"…"f"; renk "kind" ya da "en" ısı haritası; tek elementte köşede ad, Z, A, dizilim, EN.
 - `ElementModel` (hücre ve Bohr): `q` (yük) ve `A` (kütle numarası) ileri değerleri; "Na+", "O2-", "Fe3+", "Fe^3+", "C-14", "¹⁴C", "235U"; Bohr'da katyonda dış katmandan elektron alınır (Fe³⁺: 2, 8, 13), nötron A − Z.
 - F2 düğmeleri (Canlandır, Çözüm adımları, gezegen) değer satırının sonuna alındı; canlandırma denetimleri yalnız oynarken görünür.
-- Testler: `V64K12PhysicsTest`, `V64K12PeriodicTest`, `V64K12IonTest`; iOS `V64K12Tests`.
+- `PeriodicTable.occupancy(z, charge)`: alt katman doluluğu (katyonda en dış katmandan, anyonda son alt katmana). `OrbitalDiagramModel` (`sci.chem.orbital_diagram`): soy gaz çekirdeği + kutular, Hund (önce tek yukarı oklar) ve Pauli (en çok iki zıt ok). `LewisDotModel` (`sci.chem.lewis_dot`): değerlik elektronları dört yanda, iyonda köşeli parantez ve yük.
+- Testler: `V64K12PhysicsTest`, `V64K12PeriodicTest`, `V64K12IonTest`, `V64K12OrbitalTest`; iOS `V64K12Tests`.
 
 ## K13 (bekliyor): fen planının devamı (yeni oturumlarda)
 
