@@ -3,7 +3,12 @@ import CoreGraphics
 import Foundation
 
 /// v43 tuval üstü seçme araçları (Android `CanvasPick`).
-enum CanvasPick { case NONE, EYEDROPPER, RECT_SELECT, LASSO_SELECT, MAGIC_WAND, LASSO_FILL, /** v64 K4e */ BUCKET }
+enum CanvasPick {
+    case NONE, EYEDROPPER, RECT_SELECT, LASSO_SELECT, MAGIC_WAND, LASSO_FILL, /** v64 K4e */ BUCKET
+    /// v64 K4c Krita araçları
+    case ELLIPSE_SELECT, MAGNETIC_SELECT, CONTIGUOUS_SELECT, SIMILAR_SELECT, SMART_PATCH, MEASURE
+    var kritaSelect: Bool { [.ELLIPSE_SELECT, .MAGNETIC_SELECT, .CONTIGUOUS_SELECT, .SIMILAR_SELECT].contains(self) }
+}
 
 /// v51 notta açılan geçici resim tuvali (tam ekran pencere öğesi).
 struct TempEditDoc: Identifiable, Equatable { let id: String }
@@ -34,6 +39,13 @@ final class EditorViewModel: ObservableObject, EditorHost {
     @Published private(set) var canvasPick: CanvasPick = .NONE
     /// v64 K4e etkin boya kutusunun boyası (nil: kapalı).
     @Published private(set) var bucket: BucketPaint?
+    /// v64 K4c renklendirme maskesi açık, son ölçü; araç şekli boya katmanında fırçaya dönüşsün mü.
+    @Published var colorize = false
+    @Published var lastMeasure: (P, P)?
+    @Published var referencePick = 0
+    var kritaTool = false
+    var colorizeIds: [String] = []
+    var referencePending = false
     /// v56 hızlı fırça seçici (son kullanılanlar, favoriler, köşe; mod başına).
     let quickBrush = QuickBrushStore()
     /// v56 damlalığın canlı renk dairesi: tuvaldeki nokta, altındaki renk, önceki renk.
@@ -269,6 +281,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
             commit: { [unowned self] region, points, size, color in shapes.commitBrush(region, points, sizePx: size, colorHex: color) })
         deps.shapeDb.warmUp()
         brush = BrushController(store, self, palette: deps.palette, onDrawingWidth: { [unowned self] in shapes.setDrawingWidth($0) }, prefs: canvasPrefs)
+        // v64 K4c sanatsal çizimde boya katmanına çizilen araç şekilleri fırça izine dönüşür
+        store.newStrokeHook = { [unowned self] s in kritaNewStroke(s) }
         if tempSession != nil {
             // v51 geçici resim tuvalinde otomatik kayıt hep kapalı
             store.autosave = false
@@ -613,9 +627,11 @@ final class EditorViewModel: ObservableObject, EditorHost {
         // v64 K2 mod değişince tuvaldeki vektör aracı bırakılır
         if mode != from { vectorTools?.stopTool() }
         if mode != .SELECT && mode != .SCALE && mode != .DRAW { canvasPick = .NONE }
-        if mode == .DRAW && canvasPick != .EYEDROPPER && canvasPick != .BUCKET { canvasPick = .NONE }
+        if mode == .DRAW && ![.EYEDROPPER, .BUCKET, .SMART_PATCH, .MEASURE].contains(canvasPick) { canvasPick = .NONE }
         // v64 K4e boya kutusu yalnız Seç ve Çiz'de kalır
         if canvasPick != .BUCKET { bucket = nil }
+        if mode != .SHAPE && mode != .PEN { kritaTool = false }
+        lastMeasure = nil
         if mode != .EDIT_PICK && mode != .SHAPE_EDIT { pendingShapeTool = nil }
         if mode != .EDIT_PICK { pendingSceneTool = nil }
         if mode != from { scene.endAll() }
@@ -962,8 +978,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
 
     // MARK: v64 K4 sanatsal çizim araçları
 
-    func artisticShape(_ kind: ShapeKind) { vectorTools.stopTool(); selectShapeId(kind.rawValue) }
-    func artisticPen() { vectorTools.stopTool(); pen.start() }
+    func artisticShape(_ kind: ShapeKind) { vectorTools.stopTool(); selectShapeId(kind.rawValue); kritaTool = true }
+    func artisticPen() { vectorTools.stopTool(); pen.start(); kritaTool = true }
     func artisticFreehand() {
         if vectorTools.tool == .PENCIL { vectorTools.stopTool(); return }
         if mode != .DRAW { setMode(.DRAW) }
@@ -1479,6 +1495,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
         let next: CanvasPick = canvasPick == pick ? .NONE : pick
         canvasPick = next
         if next != .BUCKET { bucket = nil }
+        if next.kritaSelect && mode != .SELECT { setMode(.SELECT) }
+        if (next == .SMART_PATCH || next == .MEASURE) && mode != .SELECT && mode != .DRAW { setMode(.DRAW) }
         if [.RECT_SELECT, .LASSO_SELECT, .MAGIC_WAND, .LASSO_FILL].contains(next) && mode != .SELECT { setMode(.SELECT) }
     }
 
@@ -1782,6 +1800,7 @@ final class EditorViewModel: ObservableObject, EditorHost {
 
     func closeShapePicker() { addAnchor = nil; shapes.closePicker() }
     func selectShapeId(_ id: String) {
+        kritaTool = false
         shapes.selectShape(id)
         if let a = takeAddAnchor() { shapes.addShapeAt(UUID().uuidString.lowercased(), a) }
     }

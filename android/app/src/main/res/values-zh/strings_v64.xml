@@ -153,4 +153,21 @@
     <string name="v64_grad_linear">线性</string>
     <string name="v64_grad_radial">径向</string>
     <string name="v64_grad_angle">角度</string>
+    <!-- v64 K4c Krita gibi sanatsal çizim -->
+    <string name="v64_layer_add_paint">绘画图层</string>
+    <string name="v64_layer_add_vector">矢量图层</string>
+    <string name="v64_layer_kind_paint">绘画图层</string>
+    <string name="v64_layer_kind_vector">矢量图层</string>
+    <string name="v64_layer_to_vector">转为矢量图层</string>
+    <string name="v64_layer_to_paint">转为绘画图层</string>
+    <string name="v64_kr_select_ellipse">椭圆选择</string>
+    <string name="v64_kr_select_polygon">多边形选择</string>
+    <string name="v64_kr_select_magnetic">磁性选择</string>
+    <string name="v64_kr_select_contiguous">连续选择</string>
+    <string name="v64_kr_select_similar">相似颜色</string>
+    <string name="v64_kr_colorize">着色蒙版</string>
+    <string name="v64_kr_colorize_apply">应用颜色</string>
+    <string name="v64_kr_smart_patch">智能修补</string>
+    <string name="v64_kr_measure">测量</string>
+    <string name="v64_kr_reference">参考图像</string>
 </resources>

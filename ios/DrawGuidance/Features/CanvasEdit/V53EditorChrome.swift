@@ -385,6 +385,7 @@ struct AdvancedMenus: View {
         }
         // v64 K4b vektörel çizimde çokgen ve içine alan kement
         V64VectorSelectTools(vm: vm, vt: vm.vectorTools)
+        V64KritaSelectTools(vm: vm)
         if vm.v56(.LASSO_FILL) {
             ChromeButton(icon: "drop.fill", label: L("v56_element_lasso_fill"), selected: vm.canvasPick == .LASSO_FILL, id: "select_lasso_fill", anchor: TutorialV56.LASSO_FILL) {
                 vm.toggleCanvasPick(.LASSO_FILL)

@@ -197,6 +197,8 @@ class CanvasActions(
     val onMagicWand: (Offset, Float) -> Unit = { _, _ -> },
     /** v64 K4e boya kutusuyla dokunuş. */
     val onBucket: (Offset, Float) -> Unit = { _, _ -> },
+    /** v64 K4c Krita araçlarıyla sürükleme ya da dokunuş. */
+    val onKrita: (CanvasPick, List<Offset>) -> Unit = { _, _ -> },
     /** v56 kement dolgu: çizilen kapalı yol fırça rengiyle doldurulur. */
     val onLassoFill: (List<Offset>) -> Unit = {},
     val onPenEditDrag: (point: Offset, done: Boolean) -> Unit = { _, _ -> },

@@ -100,6 +100,8 @@ final class CanvasActions {
     var onMagicWand: (P, Float) -> Void = { _, _ in }
     /// v64 K4e boya kutusuyla dokunuş.
     var onBucket: (P, Float) -> Void = { _, _ in }
+    /// v64 K4c Krita araçlarıyla sürükleme ya da dokunuş.
+    var onKrita: (CanvasPick, [P]) -> Void = { _, _ in }
     var onLassoFill: ([P]) -> Void = { _ in }
     var eraserSize: () -> Float = { 24 }
     var draw3d: () -> Depth3D? = { nil }
@@ -183,6 +185,8 @@ enum CanvasTools {
         if pick == .LASSO_SELECT && mode == .SELECT { return LassoSelectTool() }
         if pick == .MAGIC_WAND && mode == .SELECT { return MagicWandTool() }
         if pick == .BUCKET && (mode == .SELECT || mode == .DRAW) { return BucketTool() }
+        if pick.kritaSelect && mode == .SELECT { return KritaTool(pick) }
+        if (pick == .SMART_PATCH || pick == .MEASURE) && (mode == .SELECT || mode == .DRAW) { return KritaTool(pick) }
         if pick == .LASSO_FILL && mode == .SELECT { return LassoSelectTool(fill: true) }
         return create(mode)
     }
@@ -577,6 +581,34 @@ final class RectSelectTool: CanvasTool {
     override func end(_ ctx: GestureContext) { ctx.show(nil); ctx.actions.onRectSelect(ctx.startCanvas, last) }
     override func tap(_ ctx: GestureContext, _ point: P, _ upTime: Int64) {
         if !ctx.actions.onSelectAt(point, ctx.hitTolerance) { ctx.actions.onClearSelection() }
+    }
+}
+
+/// v64 K4c Krita araçları (Android `KritaTool`): elips seçim ve ölçü sürüklenir, manyetik seçim ve akıllı yama çizilir,
+/// bitişik ve benzer renk seçimi dokunuşla.
+final class KritaTool: CanvasTool {
+    private let pick: CanvasPick
+    private var points: [P] = []
+    init(_ pick: CanvasPick) { self.pick = pick; super.init() }
+    private var tapOnly: Bool { pick == .CONTIGUOUS_SELECT || pick == .SIMILAR_SELECT }
+    override func begin(_ ctx: GestureContext) -> Bool {
+        if tapOnly { return false }
+        points = [ctx.startCanvas]; return true
+    }
+    override func move(_ ctx: GestureContext, _ position: P, _ point: P) {
+        switch pick {
+        case .ELLIPSE_SELECT: points.append(point); ctx.show(.box(ctx.startCanvas, point))
+        case .MEASURE: points.append(point); ctx.show(.guideline(ctx.startCanvas, point))
+        default:
+            if let l = points.last, dist(l, point) * ctx.viewport.scale >= 3 { points.append(point) }
+            ctx.show(.lasso(points))
+        }
+    }
+    override func end(_ ctx: GestureContext) { ctx.show(nil); ctx.actions.onKrita(pick, points); points = [] }
+    override func cancel(_ ctx: GestureContext) { points = []; ctx.show(nil) }
+    override func tap(_ ctx: GestureContext, _ point: P, _ upTime: Int64) {
+        if tapOnly { ctx.actions.onKrita(pick, [point]) }
+        else if pick != .MEASURE && pick != .SMART_PATCH && !ctx.actions.onSelectAt(point, ctx.hitTolerance) { ctx.actions.onClearSelection() }
     }
 }
 

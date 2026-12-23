@@ -96,6 +96,34 @@ data class SymmetrySpec(
 @Serializable
 data class DocExtras(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val symmetry: SymmetrySpec? = null,
+    /**
+     * v64 K4c katmanların sabit biçimde yazılmayan bilgileri (katman kimliğine göre): vektör katmanı, grup, üst grup,
+     * kapalı grup. Kodlayıcı yazarken katmanlardan doldurur, okurken katmanlara geri koyar ([LayerMeta.apply]).
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val layerMeta: Map<String, LayerMeta>? = null,
 ) {
-    val isEmpty: Boolean get() = symmetry == null
+    val isEmpty: Boolean get() = symmetry == null && layerMeta.isNullOrEmpty()
+}
+
+/** v64 K4c katman ek bilgisi (bkz. [DocExtras.layerMeta]). */
+@OptIn(ExperimentalSerializationApi::class)
+@Serializable
+data class LayerMeta(
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val vector: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val group: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val parentId: String? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val collapsed: Boolean = false,
+) {
+    companion object {
+        /** Katmanların ek bilgileri (hiçbiri yoksa null). */
+        fun of(layers: List<Layer>): Map<String, LayerMeta>? = layers
+            .filter { it.vector || it.group || it.parentId != null || it.collapsed }
+            .associate { it.id to LayerMeta(it.vector, it.group, it.parentId, it.collapsed) }
+            .takeIf { it.isNotEmpty() }
+
+        fun apply(layers: List<Layer>, meta: Map<String, LayerMeta>?): List<Layer> =
+            if (meta.isNullOrEmpty()) layers else layers.map { l ->
+                meta[l.id]?.let { m -> l.copy(vector = m.vector, group = m.group, parentId = m.parentId, collapsed = m.collapsed) } ?: l
+            }
+    }
 }

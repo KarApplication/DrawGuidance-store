@@ -137,7 +137,12 @@ internal abstract class CanvasTool {
 }
 
 /** v43 tuval üstü yardımcı araçlar: damlalık (Çiz ve Seç'te), dikdörtgenle ve kalemle alan seçimi (Seç'te). */
-enum class CanvasPick { NONE, EYEDROPPER, RECT_SELECT, LASSO_SELECT, /** v56 */ MAGIC_WAND, /** v56 */ LASSO_FILL, /** v64 K4e */ BUCKET }
+enum class CanvasPick { NONE, EYEDROPPER, RECT_SELECT, LASSO_SELECT, /** v56 */ MAGIC_WAND, /** v56 */ LASSO_FILL, /** v64 K4e */ BUCKET,
+    /** v64 K4c Krita araçları */ ELLIPSE_SELECT, MAGNETIC_SELECT, CONTIGUOUS_SELECT, SIMILAR_SELECT, SMART_PATCH, MEASURE;
+
+    /** v64 K4c Seç modunda çalışan seçim araçları. */
+    val kritaSelect: Boolean get() = this == ELLIPSE_SELECT || this == MAGNETIC_SELECT || this == CONTIGUOUS_SELECT || this == SIMILAR_SELECT
+}
 
 internal object CanvasTools {
     fun create(mode: EditMode, pick: CanvasPick): CanvasTool = when {
@@ -148,6 +153,8 @@ internal object CanvasTools {
         pick == CanvasPick.MAGIC_WAND && mode == EditMode.SELECT -> MagicWandTool()
         pick == CanvasPick.LASSO_FILL && mode == EditMode.SELECT -> LassoSelectTool(fill = true)
         pick == CanvasPick.BUCKET && (mode == EditMode.SELECT || mode == EditMode.DRAW) -> BucketTool()
+        pick.kritaSelect && mode == EditMode.SELECT -> KritaTool(pick)
+        (pick == CanvasPick.SMART_PATCH || pick == CanvasPick.MEASURE) && (mode == EditMode.SELECT || mode == EditMode.DRAW) -> KritaTool(pick)
         else -> create(mode)
     }
 
@@ -499,6 +506,39 @@ internal class RectSelectTool : CanvasTool() {
 /** v64 K4e boya kutusu: dokunulan eleman seçilip boyanır (boşsa arka plan); sürükleme görünümü kaydırır. */
 internal class BucketTool : CanvasTool() {
     override fun tap(ctx: GestureContext, point: Offset, upTime: Long) = ctx.actions.onBucket(point, ctx.hitTolerance)
+}
+
+/**
+ * v64 K4c Krita araçları: elips seçim ve ölçü (sürüklenen kutu/çizgi), manyetik seçim ve akıllı yama (çizilen alan),
+ * bitişik ve benzer renk seçimi (dokunuş). Sürükleme bitince ya da dokununca [CanvasActions.onKrita].
+ */
+internal class KritaTool(private val pick: CanvasPick) : CanvasTool() {
+    private val points = ArrayList<Offset>()
+    private val tapOnly get() = pick == CanvasPick.CONTIGUOUS_SELECT || pick == CanvasPick.SIMILAR_SELECT
+    override fun begin(ctx: GestureContext): Boolean {
+        if (tapOnly) return false
+        points.clear(); points += ctx.startCanvas; return true
+    }
+    override fun move(ctx: GestureContext, position: Offset, point: Offset) {
+        when (pick) {
+            CanvasPick.ELLIPSE_SELECT -> { points.add(point); ctx.setPreview(Preview.Box(ctx.startCanvas, point)) }
+            CanvasPick.MEASURE -> { points.add(point); ctx.setPreview(Preview.Guideline(ctx.startCanvas, point)) }
+            else -> {
+                if ((points.last() - point).getDistance() * ctx.viewport.scale >= 3f) points += point
+                ctx.setPreview(Preview.Lasso(points.toList()))
+            }
+        }
+    }
+    override fun end(ctx: GestureContext, preview: Preview?) {
+        ctx.setPreview(null)
+        ctx.actions.onKrita(pick, points.toList())
+        points.clear()
+    }
+    override fun cancel(ctx: GestureContext) { points.clear(); ctx.setPreview(null) }
+    override fun tap(ctx: GestureContext, point: Offset, upTime: Long) {
+        if (tapOnly) ctx.actions.onKrita(pick, listOf(point))
+        else if (pick != CanvasPick.MEASURE && pick != CanvasPick.SMART_PATCH && !ctx.actions.onSelectAt(point, ctx.hitTolerance)) ctx.actions.onClearSelection()
+    }
 }
 
 /** v56 sihirli değnek: dokunulan elemana (ölçüt ve toleransa göre) benzeyen elemanlar seçilir; sürükleme kaydırır. */

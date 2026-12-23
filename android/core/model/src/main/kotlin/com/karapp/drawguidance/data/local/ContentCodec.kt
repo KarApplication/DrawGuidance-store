@@ -216,6 +216,9 @@ object ContentCodec {
         extras: com.karapp.drawguidance.data.model.DocExtras = com.karapp.drawguidance.data.model.DocExtras(),
     ): ByteArray {
         val docLayers = layers.ifEmpty { listOf(Layer.Default) }
+        // v64 K4c katman ek bilgileri (vektör katmanı, grup ağacı) belge ek bilgisinde
+        @Suppress("NAME_SHADOWING")
+        val extras = extras.copy(layerMeta = com.karapp.drawguidance.data.model.LayerMeta.of(docLayers))
         val layerIndex = HashMap<String, Int>(docLayers.size * 2)
         docLayers.forEachIndexed { i, l -> layerIndex[l.id] = i }
         val v11 = !extras.isEmpty || docLayers.any { it.composited || it.maskOff } || pages.any { page -> page.any { s -> needsV11(s) } }
@@ -329,7 +332,7 @@ object ContentCodec {
             val count = reader.varint().toInt()
             List(count) { readStroke(reader, version.toInt(), layers) }
         }
-        return Document(pages, layers, extras)
+        return Document(pages, com.karapp.drawguidance.data.model.LayerMeta.apply(layers, extras.layerMeta), extras.copy(layerMeta = null))
     }
 
     /** v23: v8 biçimi gerektiren çizim (yazı kutusu ya da 3B şekil). */
@@ -341,7 +344,7 @@ object ContentCodec {
 
     /** v56 belge V11 biçimi gerektiriyor mu (V11 bilmeyen cihaza gönderilmeden önce [V11Flatten] uygulanır). */
     fun requiresV11(doc: Document): Boolean =
-        !doc.extras.isEmpty || doc.layers.any { it.composited || it.maskOff } || doc.pages.any { page -> page.any { needsV11(it) } }
+        !doc.extras.isEmpty || com.karapp.drawguidance.data.model.LayerMeta.of(doc.layers) != null || doc.layers.any { it.composited || it.maskOff } || doc.pages.any { page -> page.any { needsV11(it) } }
 
     /** v56 seçim maskesi, resim dönüşümü, gren, resimden fırça ya da kement dolgu. */
     internal fun needsV11(s: Stroke): Boolean =

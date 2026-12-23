@@ -153,4 +153,21 @@
     <string name="v64_grad_linear">Линейный</string>
     <string name="v64_grad_radial">Радиальный</string>
     <string name="v64_grad_angle">Угол</string>
+    <!-- v64 K4c Krita gibi sanatsal çizim -->
+    <string name="v64_layer_add_paint">Слой краски</string>
+    <string name="v64_layer_add_vector">Векторный слой</string>
+    <string name="v64_layer_kind_paint">Слой краски</string>
+    <string name="v64_layer_kind_vector">Векторный слой</string>
+    <string name="v64_layer_to_vector">Сделать векторным</string>
+    <string name="v64_layer_to_paint">Сделать слоем краски</string>
+    <string name="v64_kr_select_ellipse">Овальное выделение</string>
+    <string name="v64_kr_select_polygon">Многоугольное выделение</string>
+    <string name="v64_kr_select_magnetic">Магнитное выделение</string>
+    <string name="v64_kr_select_contiguous">Смежное выделение</string>
+    <string name="v64_kr_select_similar">Похожий цвет</string>
+    <string name="v64_kr_colorize">Маска раскраски</string>
+    <string name="v64_kr_colorize_apply">Применить цвета</string>
+    <string name="v64_kr_smart_patch">Умная заплатка</string>
+    <string name="v64_kr_measure">Измерение</string>
+    <string name="v64_kr_reference">Референс</string>
 </resources>

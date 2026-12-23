@@ -153,4 +153,21 @@
     <string name="v64_grad_linear">Сызықтық</string>
     <string name="v64_grad_radial">Шеңберлі</string>
     <string name="v64_grad_angle">Бұрыш</string>
+    <!-- v64 K4c Krita gibi sanatsal çizim -->
+    <string name="v64_layer_add_paint">Бояу қабаты</string>
+    <string name="v64_layer_add_vector">Векторлық қабат</string>
+    <string name="v64_layer_kind_paint">Бояу қабаты</string>
+    <string name="v64_layer_kind_vector">Векторлық қабат</string>
+    <string name="v64_layer_to_vector">Векторлық қабатқа айналдыру</string>
+    <string name="v64_layer_to_paint">Бояу қабатына айналдыру</string>
+    <string name="v64_kr_select_ellipse">Эллипспен таңдау</string>
+    <string name="v64_kr_select_polygon">Көпбұрышпен таңдау</string>
+    <string name="v64_kr_select_magnetic">Магниттік таңдау</string>
+    <string name="v64_kr_select_contiguous">Іргелес таңдау</string>
+    <string name="v64_kr_select_similar">Ұқсас түс</string>
+    <string name="v64_kr_colorize">Бояу маскасы</string>
+    <string name="v64_kr_colorize_apply">Түстерді қолдану</string>
+    <string name="v64_kr_smart_patch">Ақылды жамау</string>
+    <string name="v64_kr_measure">Өлшеу</string>
+    <string name="v64_kr_reference">Анықтамалық сурет</string>
 </resources>

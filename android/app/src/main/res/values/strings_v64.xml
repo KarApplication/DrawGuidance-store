@@ -153,4 +153,21 @@
     <string name="v64_grad_linear">Doğrusal</string>
     <string name="v64_grad_radial">Dairesel</string>
     <string name="v64_grad_angle">Açı</string>
+    <!-- v64 K4c Krita gibi sanatsal çizim -->
+    <string name="v64_layer_add_paint">Boya katmanı</string>
+    <string name="v64_layer_add_vector">Vektör katmanı</string>
+    <string name="v64_layer_kind_paint">Boya katmanı</string>
+    <string name="v64_layer_kind_vector">Vektör katmanı</string>
+    <string name="v64_layer_to_vector">Vektör katmanına çevir</string>
+    <string name="v64_layer_to_paint">Boya katmanına çevir</string>
+    <string name="v64_kr_select_ellipse">Elips seçim</string>
+    <string name="v64_kr_select_polygon">Çokgen seçim</string>
+    <string name="v64_kr_select_magnetic">Manyetik seçim</string>
+    <string name="v64_kr_select_contiguous">Bitişik seçim</string>
+    <string name="v64_kr_select_similar">Benzer renk</string>
+    <string name="v64_kr_colorize">Renklendirme</string>
+    <string name="v64_kr_colorize_apply">Renklendir</string>
+    <string name="v64_kr_smart_patch">Akıllı yama</string>
+    <string name="v64_kr_measure">Ölçü</string>
+    <string name="v64_kr_reference">Referans görsel</string>
 </resources>

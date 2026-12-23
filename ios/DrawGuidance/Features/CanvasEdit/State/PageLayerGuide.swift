@@ -168,6 +168,34 @@ final class LayerController {
     }
 
     @discardableResult
+    /// v64 K4c sanatsal çizimde yeni vektör katmanı ("Vektör n").
+    func addVector() -> String {
+        let current = layers()
+        let names = Set(current.map(\.name))
+        var n = current.filter(\.vector).count + 1
+        while names.contains(I18n.trf("Vektör {0}", n)) { n += 1 }
+        let layer = Layer(id: UUID().uuidString.lowercased(), name: I18n.trf("Vektör {0}", n), vector: true)
+        store.commitLayers(current + [layer])
+        store.activeLayer = layer.id
+        return layer.id
+    }
+
+    /// v64 K4c katman türünü değiştirir (boya ↔ vektör).
+    func setVector(_ id: String, _ vector: Bool) {
+        let current = layers()
+        guard current.contains(where: { $0.id == id && !$0.group }) else { return }
+        store.commitLayers(current.map { l in var n = l; if l.id == id { n.vector = vector }; return n })
+    }
+
+    /// v64 K4c referans katmanı: en üstte, yarı saydam ve kilitli.
+    func referenceLayer(_ name: String) -> String {
+        let current = layers()
+        if let l = current.first(where: { $0.name == name && $0.locked }) { return l.id }
+        let layer = Layer(id: UUID().uuidString.lowercased(), name: name, locked: true, opacity: 0.5)
+        store.commitLayers(current + [layer])
+        return layer.id
+    }
+
     func add() -> String {
         let current = layers()
         let names = Set(current.map(\.name))

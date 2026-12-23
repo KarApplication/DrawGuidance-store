@@ -79,6 +79,34 @@ class LayerController(private val store: EditorStore) {
         return layer.id
     }
 
+    /** v64 K4c sanatsal çizimde yeni vektör katmanı ("Vektör n"); etkin olur. */
+    fun addVector(): String {
+        val current = layers()
+        val names = current.map { it.name }.toSet()
+        var n = current.count { it.vector } + 1
+        while (com.karapp.drawguidance.i18n.I18n.trf("Vektör {0}", n) in names) n++
+        val layer = Layer(UUID.randomUUID().toString(), com.karapp.drawguidance.i18n.I18n.trf("Vektör {0}", n), vector = true)
+        store.commitLayers(current + layer)
+        store.activeLayer.value = layer.id
+        return layer.id
+    }
+
+    /** v64 K4c katman türünü değiştirir (boya ↔ vektör); var olan çizimler olduğu gibi kalır. */
+    fun setVector(id: String, vector: Boolean) {
+        val current = layers()
+        if (current.none { it.id == id && !it.group }) return
+        store.commitLayers(current.map { if (it.id == id) it.copy(vector = vector) else it })
+    }
+
+    /** v64 K4c referans katmanı: en üstte, yarı saydam ve kilitli ("Referans"); varsa onu döndürür. */
+    fun referenceLayer(name: String): String {
+        val current = layers()
+        current.firstOrNull { it.name == name && it.locked }?.let { return it.id }
+        val layer = Layer(UUID.randomUUID().toString(), name, locked = true, opacity = 0.5f)
+        store.commitLayers(current + layer)
+        return layer.id
+    }
+
     /** v59 K14d animasyon: etkin katmanın hemen üstüne boş kare katmanı ("Kare n"); yeni kare etkin olur. */
     fun addFrame(prefix: String): String {
         val current = layers()

@@ -851,6 +851,11 @@ data class Layer(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val group: Boolean = false,
     /** v64 K3 grup katmanlar panelinde kapalı (alt katmanlar listelenmez). */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val collapsed: Boolean = false,
+    /**
+     * v64 K4c sanatsal çizimde vektör katmanı (Krita'daki gibi): çizim araçları burada düzenlenebilir vektör şekil
+     * üretir; boya (raster) katmanında ise seçili fırçayla çizgiye dönüşür.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val vector: Boolean = false,
 ) {
     /** Ekran dışı tampon gerekir mi (opaklık, mod, alfa kilidi ya da kırpma). */
     val composited: Boolean get() = opacity < 1f || blend != LayerBlend.NORMAL || alphaLock || clipToBelow

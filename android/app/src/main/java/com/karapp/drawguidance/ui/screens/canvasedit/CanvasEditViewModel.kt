@@ -492,10 +492,162 @@ class CanvasEditViewModel(
     // ---------------------------------------------------------------- v64 K4 sanatsal çizim araçları
 
     /** Çizgi, elips, dikdörtgen, çokgen: şekil aracı. */
-    fun artisticShape(kind: ShapeKind) { vectorTools.stopTool(); selectShape(kind) }
+    fun artisticShape(kind: ShapeKind) { vectorTools.stopTool(); selectShape(kind); kritaTool = true }
 
     /** Çoklu çizgi ve Bezier eğrisi: kalem aracı. */
-    fun artisticPen() { vectorTools.stopTool(); startPen() }
+    fun artisticPen() { vectorTools.stopTool(); startPen(); kritaTool = true }
+
+    // ---------------------------------------------------------------- v64 K4c Krita gibi sanatsal çizim
+
+    /** Sanatsal çizim aracı (K4 araç satırı) etkin: yeni şekilleri boya katmanında fırça izine çevir. */
+    private var kritaTool = false
+
+    private fun isArtistic(): Boolean = store.canvas.value?.kind == com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_ART
+
+    /** Etkin katman vektör katmanı mı (yalnız sanatsal çizimde anlamlı). */
+    fun activeLayerIsVector(): Boolean =
+        com.karapp.drawguidance.ui.screens.canvasedit.state.V64Krita.isVectorLayer(store.canvas.value?.layers.orEmpty(), store.activeLayer.value)
+
+    fun addVectorLayer(): String = layerOps.addVector()
+    fun setLayerVector(id: String, vector: Boolean) = layerOps.setVector(id, vector)
+
+    private val _colorize = MutableStateFlow(false)
+    /** Renklendirme maskesi açık: çizilen karalamalar çizgilerin çevirdiği alanların renk ipuçlarıdır. */
+    val colorize: StateFlow<Boolean> = _colorize.asStateFlow()
+    private val colorizeIds = LinkedHashSet<String>()
+    private var referencePending = false
+
+    private fun kritaNewStroke(s: Stroke): List<Stroke>? {
+        if (!isArtistic()) return null
+        // Renklendirme ipuçları (fırça izi)
+        if (_colorize.value && s.shape == null && s.text == null && s.brushType != BrushType.ERASER && s.brushType != BrushType.IMAGE) colorizeIds += s.id
+        // Referans görsel: içe aktarılan resim referans katmanına
+        if (referencePending && s.brushType == BrushType.IMAGE) {
+            referencePending = false
+            val layer = layerOps.referenceLayer(com.karapp.drawguidance.i18n.I18n.tr("Referans"))
+            return listOf(s.copy(layerId = layer))
+        }
+        if (activeLayerIsVector() || s.layerId?.let { id -> com.karapp.drawguidance.ui.screens.canvasedit.state.V64Krita.isVectorLayer(store.canvas.value?.layers.orEmpty(), id) } == true) return null
+        val b = brush.settings.value
+        // Serbest yol (vektör kalem) boya katmanında seçili fırçayla
+        if (vectorTools.tool.value == com.karapp.drawguidance.ui.screens.canvasedit.state.VectorTool.PENCIL && s.shape == null && s.brushType != b.brushType &&
+            b.brushType != BrushType.ERASER) return listOf(s.copy(brushType = b.brushType, sizePx = b.sizePx, opacity = b.opacity))
+        val spec = s.shape ?: return null
+        if (!kritaTool || spec.kind !in com.karapp.drawguidance.ui.screens.canvasedit.state.V64Krita.TOOL_SHAPES) return null
+        return com.karapp.drawguidance.ui.screens.canvasedit.state.V64Krita.rasterize(s, b.brushType, b.sizePx, b.opacity)
+    }
+
+    /** Renklendirme maskesini açar/kapatır (açılınca Çiz'e geçilir). */
+    fun toggleColorize() {
+        _colorize.value = !_colorize.value
+        if (_colorize.value) { colorizeIds.clear(); if (_mode.value != EditMode.DRAW) setMode(EditMode.DRAW) }
+    }
+
+    /**
+     * Renklendirmeyi uygular: her karalama ilk noktasının bulunduğu kapalı alanı (çizgilerin çevirdiği) kendi rengiyle
+     * boyar ve karalama kalkar. Boyanan alan sayısı döner.
+     */
+    fun applyColorize(): Int {
+        val c = store.canvas.value ?: return 0
+        val hints = c.strokes.filter { it.id in colorizeIds && it.points.isNotEmpty() }
+        colorizeIds.clear()
+        _colorize.value = false
+        if (hints.isEmpty()) return 0
+        val hintIds = hints.mapTo(HashSet()) { it.id }
+        store.commit(c.strokes.filterNot { it.id in hintIds })
+        val locked = store.lockedIds()
+        var painted = 0
+        val before = shapes.regionColor.value
+        for (h in hints) {
+            shapes.setRegionColor(h.colorHex.uppercase())
+            if (shapes.paintAt(Offset(h.points.first().x, h.points.first().y), locked)) painted++
+        }
+        shapes.setRegionColor(before)
+        store.select(emptySet())
+        return painted
+    }
+
+    /** Referans görsel: seçili resim referans katmanına (yarı saydam, kilitli) taşınır; seçim yoksa sıradaki resim. */
+    fun makeReference(): Boolean {
+        val c = store.canvas.value ?: return false
+        val image = c.strokes.firstOrNull { it.id in store.selection && it.brushType == BrushType.IMAGE }
+        if (image == null) { referencePending = true; return false }
+        val layer = layerOps.referenceLayer(com.karapp.drawguidance.i18n.I18n.tr("Referans"))
+        val now = store.canvas.value ?: return false
+        store.commit(now.strokes.map { if (it.id == image.id) it.copy(layerId = layer) else it })
+        store.select(emptySet())
+        return true
+    }
+
+    private val _referencePick = MutableStateFlow(0)
+    /** Artınca ekran resim seçiciyi açar (referans görsel için). */
+    val referencePick: StateFlow<Int> = _referencePick.asStateFlow()
+
+    /** Referans görsel düğmesi: seçili resim referans olur; resim seçili değilse galeriden seçilen resim referans olur. */
+    fun requestReference() { if (!makeReference()) _referencePick.value++ }
+
+    private val _lastMeasure = MutableStateFlow<Pair<Offset, Offset>?>(null)
+    /** Son ölçü (tuvalde çizgisiyle gösterilir). */
+    val lastMeasure: StateFlow<Pair<Offset, Offset>?> = _lastMeasure.asStateFlow()
+
+    /** Krita'daki tuval araçları (elips seçim, manyetik seçim, akıllı yama, ölçü, bitişik ve benzer renk seçimi). */
+    fun kritaGesture(pick: com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick, points: List<Offset>, tolerance: Float = 8f) {
+        val K = com.karapp.drawguidance.ui.screens.canvasedit.state.V64Krita
+        val c = store.canvas.value ?: return
+        if (points.isEmpty()) return
+        when (pick) {
+            com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.ELLIPSE_SELECT -> {
+                val a = points.first(); val b = points.last()
+                if (kotlin.math.abs(b.x - a.x) < 2f || kotlin.math.abs(b.y - a.y) < 2f) return
+                store.lastArea = K.ellipse(a, b).map { com.karapp.drawguidance.data.model.StrokePoint(it.x, it.y) }
+                if (selection.selectInArea(add = false) { K.insideEllipse(a, b, it) } > 0) startAction(EditMode.SCALE)
+            }
+            com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.MAGNETIC_SELECT ->
+                lassoSelect(K.magnetic(points, store.visibleStrokes(), 18f))
+            com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.SMART_PATCH -> smartPatch(points)
+            com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.MEASURE -> {
+                val a = points.first(); val b = points.last()
+                _lastMeasure.value = a to b
+                val (len, ang) = K.measure(a, b)
+                emit(EditEvent.Message(com.karapp.drawguidance.i18n.I18n.trf("Uzunluk {0} px · Açı {1}°", len.toInt(), ang.toInt())))
+            }
+            com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.CONTIGUOUS_SELECT -> {
+                val hit = ElementOps.hitTest(store.currentIndex(), points.first(), tolerance, store.lockedIds())
+                if (hit == null) { store.select(emptySet()); return }
+                val ids = hit.strokeIds.flatMapTo(HashSet()) { K.contiguous(c.strokes, it, tolerance, _wandTolerance.value, store.lockedIds()) }
+                store.select(ids)
+            }
+            com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.SIMILAR_SELECT -> {
+                _wandCriterion.value = com.karapp.drawguidance.data.model.V56Selection.WandCriterion.COLOR
+                magicWand(points.first(), tolerance)
+            }
+            else -> Unit
+        }
+    }
+
+    /**
+     * Akıllı yama (Krita "akıllı yama"): çizilen alanın içinde bütünüyle kalan fırça izleri kalkar, alan kenarındaki renklerin
+     * ortalamasıyla doldurulur (çevresine uyan yama).
+     */
+    fun smartPatch(points: List<Offset>) {
+        val c = store.canvas.value ?: return
+        if (!com.karapp.drawguidance.ui.screens.canvasedit.editor.AreaSelect.usable(points, 4f)) return
+        val samples = (0 until 24).mapNotNull { i ->
+            val p = points[(i * points.size / 24).coerceIn(0, points.size - 1)]
+            runCatching { com.karapp.drawguidance.ui.drawing.ColorSampler.sample(c, p.x, p.y) }.getOrNull()
+        }
+        val avg = samples.mapNotNull { h -> h.removePrefix("#").takeLast(6).toLongOrNull(16) }.takeIf { it.isNotEmpty() }?.let { vs ->
+            val r = vs.sumOf { (it shr 16) and 0xFF } / vs.size; val g = vs.sumOf { (it shr 8) and 0xFF } / vs.size; val b = vs.sumOf { it and 0xFF } / vs.size
+            String.format("#%02X%02X%02X", r, g, b)
+        } ?: c.pagePaperHex
+        val locked = store.lockedIds()
+        val inside = c.strokes.filter { s ->
+            s.id !in locked && !s.hidden && s.shape == null && s.text == null && s.brushType != BrushType.IMAGE && s.points.isNotEmpty() &&
+                s.points.all { com.karapp.drawguidance.ui.screens.canvasedit.editor.AreaSelect.inside(points, Offset(it.x, it.y)) }
+        }.mapTo(HashSet()) { it.id }
+        if (inside.isNotEmpty()) store.commit(c.strokes.filterNot { it.id in inside }, coalesce = "v64-patch")
+        selection.lassoFill(points.map { com.karapp.drawguidance.data.model.StrokePoint(it.x, it.y) }, avg, 1f)
+    }
 
     /** Serbest yol: vektör kalem (yeniden dokununca kapanır). */
     fun artisticFreehand() {
@@ -659,6 +811,8 @@ class CanvasEditViewModel(
         // v21: şekil veritabanı arka planda hazırlanır (ilk açılışta şablonlar yazılır)
         shapeDb?.warmUp()
         brush = BrushController(store, this, paletteStore, shapes::setDrawingWidth, canvasPrefs)
+        // v64 K4c sanatsal çizimde boya katmanına çizilen araç şekilleri fırça izine dönüşür
+        store.newStrokeHook = ::kritaNewStroke
         if (tempSession != null) {
             // v51 geçici resim tuvalinde otomatik kayıt hep kapalı (Kaydet düzenlenen resmi nota aktarır)
             store.autosave = false
@@ -1041,12 +1195,16 @@ class CanvasEditViewModel(
         if (mode != from) handwriting.reset()
         // v64 K2 mod değişince tuvaldeki vektör aracı bırakılır
         if (mode != from) vectorTools.stopTool()
+        // v64 K4c çizim aracı şekli/kalemi bitince (başka moda geçince) dönüştürme kapanır; ölçü çizgisi kalkar
+        if (mode != EditMode.SHAPE && mode != EditMode.PEN) kritaTool = false
+        if (mode != from) _lastMeasure.value = null
         // v56 aşama 9C bıçak yalnız Çiz'de, şekil oluşturucu yalnız Seç'te
         if (mode != EditMode.DRAW && drawing.knife != null) stopKnife()
         if (mode != EditMode.SELECT && builderActive) cancelShapeBuilder()
         // v43 alanla seçim yalnız Seç'te (Ölçekle'ye geçişte de kalır: Bitti ile Seç'e dönülür)
         if (mode != EditMode.SELECT && mode != EditMode.SCALE && mode != EditMode.DRAW) _canvasPick.value = com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE
-        if (mode == EditMode.DRAW && _canvasPick.value != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.EYEDROPPER && _canvasPick.value != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.BUCKET) _canvasPick.value = com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE
+        if (mode == EditMode.DRAW && _canvasPick.value != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.EYEDROPPER && _canvasPick.value != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.BUCKET &&
+            _canvasPick.value != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.SMART_PATCH && _canvasPick.value != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.MEASURE) _canvasPick.value = com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE
         // v64 K4e boya kutusu yalnız Seç ve Çiz'de kalır
         if (_canvasPick.value != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.BUCKET) _bucket.value = null
         // v34 Düzenle'de bekleyen şekil aracı Düzenle'den çıkınca (şekil düzenlemeye geçiş dışında) unutulur
@@ -1440,6 +1598,10 @@ class CanvasEditViewModel(
         val next = if (_canvasPick.value == pick) com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.NONE else pick
         _canvasPick.value = next
         if (next != com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.BUCKET) _bucket.value = null
+        // v64 K4c Krita seçim araçları Seç'te, akıllı yama ve ölçü Seç ya da Çiz'de
+        if (next.kritaSelect && _mode.value != EditMode.SELECT) setMode(EditMode.SELECT)
+        if ((next == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.SMART_PATCH || next == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.MEASURE) &&
+            _mode.value != EditMode.SELECT && _mode.value != EditMode.DRAW) setMode(EditMode.DRAW)
         if ((next == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.RECT_SELECT ||
                 next == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.LASSO_SELECT ||
                 next == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.MAGIC_WAND ||
@@ -1912,6 +2074,7 @@ class CanvasEditViewModel(
     fun closeShapePicker() { addAnchor = null; shapes.closePicker() }
     fun selectShape(kind: ShapeKind) = selectShapeId(kind.name)
     fun selectShapeId(id: String) {
+        kritaTool = false
         shapes.selectShape(id)
         // "Buraya ekle" ile açıldıysa şekil dokunulan yere hemen eklenir
         takeAddAnchor()?.let { shapes.addShapeAt(java.util.UUID.randomUUID().toString(), it) }

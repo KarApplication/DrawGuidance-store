@@ -153,4 +153,21 @@
     <string name="v64_grad_linear">선형</string>
     <string name="v64_grad_radial">원형</string>
     <string name="v64_grad_angle">각도</string>
+    <!-- v64 K4c Krita gibi sanatsal çizim -->
+    <string name="v64_layer_add_paint">페인트 레이어</string>
+    <string name="v64_layer_add_vector">벡터 레이어</string>
+    <string name="v64_layer_kind_paint">페인트 레이어</string>
+    <string name="v64_layer_kind_vector">벡터 레이어</string>
+    <string name="v64_layer_to_vector">벡터 레이어로 변환</string>
+    <string name="v64_layer_to_paint">페인트 레이어로 변환</string>
+    <string name="v64_kr_select_ellipse">타원 선택</string>
+    <string name="v64_kr_select_polygon">다각형 선택</string>
+    <string name="v64_kr_select_magnetic">자석 선택</string>
+    <string name="v64_kr_select_contiguous">인접 선택</string>
+    <string name="v64_kr_select_similar">비슷한 색</string>
+    <string name="v64_kr_colorize">채색 마스크</string>
+    <string name="v64_kr_colorize_apply">색 적용</string>
+    <string name="v64_kr_smart_patch">스마트 패치</string>
+    <string name="v64_kr_measure">측정</string>
+    <string name="v64_kr_reference">참조 이미지</string>
 </resources>

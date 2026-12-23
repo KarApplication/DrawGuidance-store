@@ -548,6 +548,9 @@ fun CanvasEditScreen(
     }
 
     // v56 aşama 5: resimden fırça ve doku seçici ("area": seçim alanı, "page": etkin katmanın sayfası, "layer:<id>")
+    // v64 K4c referans görsel: resim seçili değilse galeriden seçilen resim referans katmanına
+    val referencePick by viewModel.referencePick.collectAsState()
+    LaunchedEffect(referencePick) { if (referencePick > 0) pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
     val pickImageBrush = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) viewModel.createImageBrush(uri)
     }
@@ -751,6 +754,7 @@ fun CanvasEditScreen(
             onLassoSelect = viewModel::lassoSelect,
             onMagicWand = viewModel::magicWand,
             onBucket = { p, t -> viewModel.bucketAt(p.x, p.y, t) },
+            onKrita = { pick, pts -> viewModel.kritaGesture(pick, pts) },
             onLassoFill = { viewModel.lassoFill(it) },
             onPenEditDrag = viewModel::penEditDrag,
             onPenEraserFinished = { points, id -> viewModel.onStrokeFinished(points, id, penEraser = true) },
@@ -972,7 +976,8 @@ fun CanvasEditScreen(
             // v56 sihirli değnek (2E, yalnız gelişmiş çizim) ve kement dolgu
             if (viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.ADV_SELECTION)) ToolItem(Icons.Filled.AutoFixNormal, stringResource(R.string.v56_magic_wand), { viewModel.toggleCanvasPick(com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.MAGIC_WAND) }, selected = canvasPick == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.MAGIC_WAND, tag = "select_magic_wand") else null,
             null,
-        ) + com.karapp.drawguidance.ui.screens.canvasedit.components.v64VectorSelectItems(viewModel) + listOfNotNull(
+        ) + com.karapp.drawguidance.ui.screens.canvasedit.components.v64VectorSelectItems(viewModel) +
+            com.karapp.drawguidance.ui.screens.canvasedit.components.v64KritaSelectItems(viewModel, canvasPick) + listOfNotNull(
             if (viewModel.v56(com.karapp.drawguidance.data.model.V56Flags.Feature.LASSO_FILL)) ToolItem(Icons.Filled.FormatColorFill, stringResource(R.string.v56_element_lasso_fill), { viewModel.toggleCanvasPick(com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.LASSO_FILL) }, selected = canvasPick == com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick.LASSO_FILL, tag = "select_lasso_fill") else null,
         ) + listOf(
             ToolItem(Icons.Filled.ContentCopy, duplicateText, viewModel::duplicateSelected, enabled = hasSelection),
@@ -2476,6 +2481,8 @@ fun CanvasEditScreen(
                                 onMoveSelection = viewModel::moveSelectionToLayer,
                                 onDelete = viewModel::removeLayer,
                                 tree = viewModel.layerTree(),
+                                kinds = if (kind == com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_ART)
+                                    com.karapp.drawguidance.ui.screens.canvasedit.components.LayerKindActions({ viewModel.addVectorLayer() }, viewModel::setLayerVector) else null,
                                 // v56 katman opaklığı/karışım modu ve alfa kilidi/kırpma (mod kuralı: V56Flags)
                                 look = com.karapp.drawguidance.data.model.V56Flags.let { f ->
                                     val blend = f.enabled(com.karapp.drawguidance.data.model.V56Flags.Feature.LAYER_BLEND, kind)

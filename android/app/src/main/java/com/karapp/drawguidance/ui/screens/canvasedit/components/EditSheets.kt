@@ -1,5 +1,7 @@
 package com.karapp.drawguidance.ui.screens.canvasedit.components
 
+import androidx.compose.material.icons.filled.Brush
+import androidx.compose.material.icons.filled.Polyline
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.CreateNewFolder
@@ -611,6 +613,8 @@ fun LayersPanelContent(
     animation: Pair<Boolean, () -> Unit>? = null,
     /** v64 K3 katman hiyerarşisi (gruplar); null: yok (yalnız vektörel çizim). */
     tree: LayerTreeActions? = null,
+    /** v64 K4c sanatsal çizimde boya/vektör katmanı: yeni vektör katmanı ve katman türünü değiştirme; null: yok. */
+    kinds: LayerKindActions? = null,
 ) {
     val colors = NeuTheme.colors
     var renaming by remember { mutableStateOf<Layer?>(null) }
@@ -642,7 +646,12 @@ fun LayersPanelContent(
                 androidx.compose.material3.Switch(checked = animation.first, onCheckedChange = { animation.second() })
             }
         }
-        NeuButton(stringResource(R.string.layer_add), onAdd, Modifier.fillMaxWidth(), icon = Icons.Filled.Add)
+        if (kinds == null) NeuButton(stringResource(R.string.layer_add), onAdd, Modifier.fillMaxWidth(), icon = Icons.Filled.Add)
+        else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // v64 K4c Krita gibi: boya (raster) katmanı ve vektör katmanı
+            NeuButton(stringResource(R.string.v64_layer_add_paint), onAdd, Modifier.weight(1f).testTag("v64_layer_add_paint"), icon = Icons.Filled.Brush)
+            NeuButton(stringResource(R.string.v64_layer_add_vector), kinds.onAddVector, Modifier.weight(1f).testTag("v64_layer_add_vector"), icon = Icons.Filled.Polyline)
+        }
         if (merge != null && layers.size > 1) {
             // v63 katman seçimi (çoklu), birleştir, kaynaştır (karışım moduyla) ve görüntüyü düzleştir
             androidx.compose.foundation.layout.FlowRow(
@@ -707,6 +716,11 @@ fun LayersPanelContent(
                             maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                         if (layer.group) Text(stringResource(R.string.v64_layer_group_badge), style = MaterialTheme.typography.bodySmall, color = colors.contentMuted, maxLines = 1)
+                        else if (kinds != null) Text(
+                            stringResource(if (layer.vector) R.string.v64_layer_kind_vector else R.string.v64_layer_kind_paint),
+                            style = MaterialTheme.typography.labelSmall, color = colors.accent, maxLines = 1,
+                            modifier = Modifier.testTag("v64_layer_kind_${layer.id}"),
+                        )
                         else Text(
                             stringResource(R.string.layer_count, counts[layer.id] ?: 0) + (if (isActive) " · " + stringResource(R.string.layer_active) else "") +
                                 // v59 K14b maskesi olan katman
@@ -743,6 +757,11 @@ fun LayersPanelContent(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.layer_rename)) }, leadingIcon = { Icon(Icons.Filled.Edit, null) },
                                 onClick = { menu = false; renaming = layer },
+                            )
+                            if (kinds != null && !layer.group) DropdownMenuItem(
+                                text = { Text(stringResource(if (layer.vector) R.string.v64_layer_to_paint else R.string.v64_layer_to_vector)) },
+                                leadingIcon = { Icon(if (layer.vector) Icons.Filled.Brush else Icons.Filled.Polyline, null) },
+                                onClick = { menu = false; kinds.onSetVector(layer.id, !layer.vector) }, modifier = Modifier.testTag("v64_layer_kind_toggle"),
                             )
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.layer_up)) }, leadingIcon = { Icon(Icons.Filled.KeyboardArrowUp, null) },
@@ -1408,3 +1427,7 @@ private fun LayerMaskRow(layer: Layer, m: LayerMaskActions) {
     }
     if (editing) Text(stringResource(R.string.v59_mask_hint), style = MaterialTheme.typography.bodySmall, color = colors.accent, modifier = Modifier.testTag("layer_mask_hint"))
 }
+
+
+/** v64 K4c sanatsal çizimde katman türleri (Krita gibi boya ve vektör katmanı). */
+class LayerKindActions(val onAddVector: () -> Unit, val onSetVector: (String, Boolean) -> Unit)

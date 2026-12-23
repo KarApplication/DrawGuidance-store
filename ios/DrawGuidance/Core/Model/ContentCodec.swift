@@ -133,6 +133,9 @@ enum ContentCodec {
 
     static func encodePages(_ pages: [[Stroke]], layers: [Layer] = [Layer.Default], extras: DocExtras = DocExtras()) -> Data {
         let docLayers = layers.isEmpty ? [Layer.Default] : layers
+        // v64 K4c katman ek bilgileri (vektör katmanı, grup ağacı) belge ek bilgisinde
+        var extras = extras
+        extras.layerMeta = LayerMeta.of(docLayers)
         var layerIndex: [String: Int] = [:]
         for (i, l) in docLayers.enumerated() { layerIndex[l.id] = i }
         let v11 = !extras.isEmpty || docLayers.contains { $0.composited || $0.maskOff } || pages.contains { $0.contains(where: needsV11) }
@@ -215,7 +218,9 @@ enum ContentCodec {
             for _ in 0..<count { page.append(try readStroke(&r, Int(version), layers)) }
             pages.append(page)
         }
-        return Document(pages: pages, layers: layers, extras: extras)
+        let meta = extras.layerMeta
+        extras.layerMeta = nil
+        return Document(pages: pages, layers: LayerMeta.apply(layers, meta), extras: extras)
     }
 
     // MARK: Çizim
@@ -230,7 +235,7 @@ enum ContentCodec {
 
     /// v56 belge V11 biçimi gerektiriyor mu (V11 bilmeyen cihaza gönderilmeden önce `V11Flatten` uygulanır).
     static func requiresV11(_ doc: Document) -> Bool {
-        !doc.extras.isEmpty || doc.layers.contains { $0.composited || $0.maskOff } || doc.pages.contains { $0.contains(where: needsV11) }
+        !doc.extras.isEmpty || LayerMeta.of(doc.layers) != nil || doc.layers.contains { $0.composited || $0.maskOff } || doc.pages.contains { $0.contains(where: needsV11) }
     }
 
     /// v56 seçim maskesi, resim dönüşümü, gren, resimden fırça ya da kement dolgu.

@@ -153,4 +153,21 @@
     <string name="v64_grad_linear">線形</string>
     <string name="v64_grad_radial">円形</string>
     <string name="v64_grad_angle">角度</string>
+    <!-- v64 K4c Krita gibi sanatsal çizim -->
+    <string name="v64_layer_add_paint">ペイントレイヤー</string>
+    <string name="v64_layer_add_vector">ベクターレイヤー</string>
+    <string name="v64_layer_kind_paint">ペイントレイヤー</string>
+    <string name="v64_layer_kind_vector">ベクターレイヤー</string>
+    <string name="v64_layer_to_vector">ベクターレイヤーに変換</string>
+    <string name="v64_layer_to_paint">ペイントレイヤーに変換</string>
+    <string name="v64_kr_select_ellipse">楕円選択</string>
+    <string name="v64_kr_select_polygon">多角形選択</string>
+    <string name="v64_kr_select_magnetic">マグネット選択</string>
+    <string name="v64_kr_select_contiguous">隣接選択</string>
+    <string name="v64_kr_select_similar">類似色</string>
+    <string name="v64_kr_colorize">着色マスク</string>
+    <string name="v64_kr_colorize_apply">色を適用</string>
+    <string name="v64_kr_smart_patch">スマートパッチ</string>
+    <string name="v64_kr_measure">計測</string>
+    <string name="v64_kr_reference">参照画像</string>
 </resources>

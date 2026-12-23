@@ -240,8 +240,16 @@ class EditorStore(
      * Açık sayfanın çizimlerini değiştirir (geri alınabilir). Yeni eklenen ve katmanı belirtilmemiş elemanlar etkin
      * katmana konur; çizimler katman sırasına dizilir (her denetleyici bunu ayrıca düşünmez).
      */
-    fun commit(updated: List<Stroke>, coalesce: String? = null, useArea: Boolean = true) {
+    /** v64 K4c yeni eklenen her çizim buradan geçer (ör. boya katmanında şekil aracını fırça izine çevirmek için). */
+    var newStrokeHook: ((Stroke) -> List<Stroke>?)? = null
+
+    fun commit(updated0: List<Stroke>, coalesce: String? = null, useArea: Boolean = true) {
         val current = canvas.value ?: return
+        val hook = newStrokeHook
+        val updated = if (hook == null) updated0 else {
+            val before = current.strokes.mapTo(HashSet()) { it.id }
+            updated0.flatMap { s -> if (s.id in before) listOf(s) else hook(s) ?: listOf(s) }
+        }
         val placedInLayer = markMask(current.strokes, markAlphaLocked(current.strokes, placeNewInActiveLayer(current.strokes, updated, current.layers), current.layers), current.layers)
         // v56 seçim alanı varken yeni fırça izleri alanla kırpılır (yapıştırılanlar hariç)
         val placed0 = area.value?.takeIf { useArea }?.let { a -> com.karapp.drawguidance.data.model.V56Selection.applyArea(current.strokes.mapTo(HashSet()) { it.id }, placedInLayer, a) } ?: placedInLayer

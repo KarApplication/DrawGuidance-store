@@ -153,4 +153,21 @@
     <string name="v64_grad_linear">रेखीय</string>
     <string name="v64_grad_radial">वृत्ताकार</string>
     <string name="v64_grad_angle">कोण</string>
+    <!-- v64 K4c Krita gibi sanatsal çizim -->
+    <string name="v64_layer_add_paint">पेंट लेयर</string>
+    <string name="v64_layer_add_vector">वेक्टर लेयर</string>
+    <string name="v64_layer_kind_paint">पेंट लेयर</string>
+    <string name="v64_layer_kind_vector">वेक्टर लेयर</string>
+    <string name="v64_layer_to_vector">वेक्टर लेयर में बदलें</string>
+    <string name="v64_layer_to_paint">पेंट लेयर में बदलें</string>
+    <string name="v64_kr_select_ellipse">दीर्घवृत्त चयन</string>
+    <string name="v64_kr_select_polygon">बहुभुज चयन</string>
+    <string name="v64_kr_select_magnetic">चुंबकीय चयन</string>
+    <string name="v64_kr_select_contiguous">सटा हुआ चयन</string>
+    <string name="v64_kr_select_similar">मिलता-जुलता रंग</string>
+    <string name="v64_kr_colorize">रंग मास्क</string>
+    <string name="v64_kr_colorize_apply">रंग लगाएँ</string>
+    <string name="v64_kr_smart_patch">स्मार्ट पैच</string>
+    <string name="v64_kr_measure">माप</string>
+    <string name="v64_kr_reference">संदर्भ छवि</string>
 </resources>

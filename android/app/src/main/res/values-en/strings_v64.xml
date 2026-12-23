@@ -153,4 +153,21 @@
     <string name="v64_grad_linear">Linear</string>
     <string name="v64_grad_radial">Radial</string>
     <string name="v64_grad_angle">Angle</string>
+    <!-- v64 K4c Krita gibi sanatsal çizim -->
+    <string name="v64_layer_add_paint">Paint layer</string>
+    <string name="v64_layer_add_vector">Vector layer</string>
+    <string name="v64_layer_kind_paint">Paint layer</string>
+    <string name="v64_layer_kind_vector">Vector layer</string>
+    <string name="v64_layer_to_vector">Convert to vector layer</string>
+    <string name="v64_layer_to_paint">Convert to paint layer</string>
+    <string name="v64_kr_select_ellipse">Ellipse select</string>
+    <string name="v64_kr_select_polygon">Polygon select</string>
+    <string name="v64_kr_select_magnetic">Magnetic select</string>
+    <string name="v64_kr_select_contiguous">Contiguous select</string>
+    <string name="v64_kr_select_similar">Similar color</string>
+    <string name="v64_kr_colorize">Colorize mask</string>
+    <string name="v64_kr_colorize_apply">Apply colors</string>
+    <string name="v64_kr_smart_patch">Smart patch</string>
+    <string name="v64_kr_measure">Measure</string>
+    <string name="v64_kr_reference">Reference image</string>
 </resources>

@@ -939,16 +939,18 @@ struct Layer: Codable, Equatable, Identifiable {
     var parentId: String? = nil
     var group = false
     var collapsed = false
+    /// v64 K4c sanatsal çizimde vektör katmanı (Krita'daki gibi).
+    var vector = false
 
     /// Katman ayrı bir ara yüzeyde birleştirilmeli mi (V11 içerik gerektirir).
     var composited: Bool { opacity < 1 || blend != .NORMAL || alphaLock || clipToBelow }
 
     init(id: String, name: String, visible: Bool = true, locked: Bool = false, opacity: Float = 1,
          blend: LayerBlend = .NORMAL, alphaLock: Bool = false, clipToBelow: Bool = false, maskOff: Bool = false,
-         parentId: String? = nil, group: Bool = false, collapsed: Bool = false) {
+         parentId: String? = nil, group: Bool = false, collapsed: Bool = false, vector: Bool = false) {
         self.id = id; self.name = name; self.visible = visible; self.locked = locked
         self.opacity = opacity; self.blend = blend; self.alphaLock = alphaLock; self.clipToBelow = clipToBelow
-        self.maskOff = maskOff; self.parentId = parentId; self.group = group; self.collapsed = collapsed
+        self.maskOff = maskOff; self.parentId = parentId; self.group = group; self.collapsed = collapsed; self.vector = vector
     }
 
     init(from decoder: Decoder) throws {
@@ -958,6 +960,7 @@ struct Layer: Codable, Equatable, Identifiable {
         clipToBelow = c.v("clipToBelow", false)
         maskOff = c.v("maskOff", false)
         parentId = c.o("parentId"); group = c.v("group", false); collapsed = c.v("collapsed", false)
+        vector = c.v("vector", false)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -968,6 +971,7 @@ struct Layer: Codable, Equatable, Identifiable {
         try c.e(maskOff, "maskOff", false)
         try c.o(parentId, "parentId")
         try c.e(group, "group", false); try c.e(collapsed, "collapsed", false)
+        try c.e(vector, "vector", false)
     }
 }
 

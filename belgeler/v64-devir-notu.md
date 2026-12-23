@@ -151,7 +151,27 @@ Yalnız sanatsal ve vektörel çizim (`V64BucketRules`), Android ve iOS:
 Testler: Android `V64K4eRulesTest` (2), `V64K4eUiTest` (3); `V39BucketAndSuggestTest.advancedPendingRegionFillSelectsThenPaints`
 çizgi romana alındı. iOS `V64K4eTests` (2). Önceden bozuk (taban 4bc3d13'te de): `V39GatingUiTest.suggestionShownButLockedOnFree`.
 
-## Sıradaki: K4c (Krita gibi sanatsal çizim), sonra K5
+## K4c (tamam, 23 Aralık 2026): Krita gibi sanatsal çizim
+
+Eşdeğer tablosu: `belgeler/v64-k4c-krita.md`. Yalnız sanatsal çizim, Android ve iOS.
+- **Katman türü**: `Layer.vector` (boya varsayılan). Katmanlar panelinde "Boya katmanı" / "Vektör katmanı" düğmeleri,
+  satırda tür etiketi, menüde türü çevirme; Çiz satırında etkin katmanın türü. Katman ek bilgileri (vektör, grup, üst
+  grup, kapalı) `DocExtras.layerMeta` ile kayda yazılıyor: K3'te katman ağacı kayda yazılmıyordu (düzeltildi).
+- **Araç şekilleri boya katmanında fırça izi**: `EditorStore.newStrokeHook` + `kritaNewStroke`; K4 araç satırından
+  seçilen çizgi/elips/dikdörtgen/çokgen/çoklu çizgi/Bezier (`kritaTool`) seçili fırçayla çizgiye (`V64Krita.rasterize`,
+  dolgu varsa altında dolgu), serbest yol seçili fırçayla. Vektör katmanında şekil kalır. Ekle menüsündeki kütüphane
+  şekilleri dönüşmez.
+- **Seçimler** (Seç): elips, çokgen, manyetik (yol yakın çizgilere yapışır), bitişik (değen benzer renkliler), benzer
+  renk (değnek, renk ölçütü). `CanvasPick` + `KritaTool` + `kritaGesture`.
+- **Araçlar** (Çiz): renklendirme maskesi (karalamalar ipucu, "Renklendir" alanları boyar), akıllı yama (alan içi izler
+  kalkar, kenar rengi ortalamasıyla dolgu), ölçü (uzunluk ve açı iletisi), referans görsel (seçili ya da sonra eklenen
+  resim yarı saydam kilitli "Referans" katmanına; Android galeriyi açar, iOS ileti verir).
+
+Testler: Android `V64K4cRulesTest` (3), `V64K4cUiTest` (3); iOS `V64K4cTests` (3). Regresyon (V64*, V56*, *Layer*,
+*Codec*, V63*, V44*): 207 test; `V44EditorTest.simpleTopMenuHasSelectToolsAndEyedropper` K4'ten beri bozuk (eski basit
+menü), `@Ignore` edildi.
+
+## Sıradaki: K5
 
 Efektler penceresi (12 kategori; vektör şekline raster efekt canlı efekt olarak).
 

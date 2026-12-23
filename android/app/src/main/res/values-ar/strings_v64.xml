@@ -153,4 +153,21 @@
     <string name="v64_grad_linear">خطي</string>
     <string name="v64_grad_radial">دائري</string>
     <string name="v64_grad_angle">الزاوية</string>
+    <!-- v64 K4c Krita gibi sanatsal çizim -->
+    <string name="v64_layer_add_paint">طبقة رسم</string>
+    <string name="v64_layer_add_vector">طبقة متجهة</string>
+    <string name="v64_layer_kind_paint">طبقة رسم</string>
+    <string name="v64_layer_kind_vector">طبقة متجهة</string>
+    <string name="v64_layer_to_vector">تحويل إلى طبقة متجهة</string>
+    <string name="v64_layer_to_paint">تحويل إلى طبقة رسم</string>
+    <string name="v64_kr_select_ellipse">تحديد بيضاوي</string>
+    <string name="v64_kr_select_polygon">تحديد مضلّع</string>
+    <string name="v64_kr_select_magnetic">تحديد مغناطيسي</string>
+    <string name="v64_kr_select_contiguous">تحديد متصل</string>
+    <string name="v64_kr_select_similar">لون مشابه</string>
+    <string name="v64_kr_colorize">قناع التلوين</string>
+    <string name="v64_kr_colorize_apply">تطبيق الألوان</string>
+    <string name="v64_kr_smart_patch">رقعة ذكية</string>
+    <string name="v64_kr_measure">قياس</string>
+    <string name="v64_kr_reference">صورة مرجعية</string>
 </resources>

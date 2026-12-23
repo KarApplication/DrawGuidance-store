@@ -3543,3 +3543,7 @@ Köşe süsü	Угловой орнамент
 Elmas madde imi	Маркер-ромб
 Yazı satır kılavuzu	Направляющие для надписей
 Harf ızgarası	Сетка для букв
+Referans	Референс
+Vektör {0}	Вектор {0}
+Uzunluk {0} px · Açı {1}°	Длина {0} px · Угол {1}°
+Bir resim ekleyin; referans katmanına konur.	Добавьте изображение — оно попадёт на слой референса.

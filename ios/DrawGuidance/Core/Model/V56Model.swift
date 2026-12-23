@@ -172,18 +172,61 @@ struct SymmetrySpec: Codable, Equatable {
 /// v56 belge düzeyindeki ek bilgiler (V11 içerikte JSON olarak).
 struct DocExtras: Codable, Equatable {
     var symmetry: SymmetrySpec? = nil
+    /// v64 K4c katmanların ek bilgileri (Android `DocExtras.layerMeta`): vektör katmanı ve grup ağacı.
+    var layerMeta: [String: LayerMeta]? = nil
 
-    var isEmpty: Bool { symmetry == nil }
+    var isEmpty: Bool { symmetry == nil && (layerMeta?.isEmpty ?? true) }
 
-    init(symmetry: SymmetrySpec? = nil) { self.symmetry = symmetry }
+    init(symmetry: SymmetrySpec? = nil, layerMeta: [String: LayerMeta]? = nil) { self.symmetry = symmetry; self.layerMeta = layerMeta }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: AnyKey.self)
         symmetry = c.o("symmetry")
+        layerMeta = c.o("layerMeta")
     }
 
     func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: AnyKey.self)
         try c.o(symmetry, "symmetry")
+        try c.o(layerMeta, "layerMeta")
+    }
+}
+
+/// v64 K4c katman ek bilgisi (Android `LayerMeta`).
+struct LayerMeta: Codable, Equatable {
+    var vector = false
+    var group = false
+    var parentId: String? = nil
+    var collapsed = false
+
+    init(vector: Bool = false, group: Bool = false, parentId: String? = nil, collapsed: Bool = false) {
+        self.vector = vector; self.group = group; self.parentId = parentId; self.collapsed = collapsed
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: AnyKey.self)
+        vector = c.v("vector", false); group = c.v("group", false); parentId = c.o("parentId"); collapsed = c.v("collapsed", false)
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: AnyKey.self)
+        try c.e(vector, "vector", false); try c.e(group, "group", false); try c.o(parentId, "parentId"); try c.e(collapsed, "collapsed", false)
+    }
+
+    static func of(_ layers: [Layer]) -> [String: LayerMeta]? {
+        var m: [String: LayerMeta] = [:]
+        for l in layers where l.vector || l.group || l.parentId != nil || l.collapsed {
+            m[l.id] = LayerMeta(vector: l.vector, group: l.group, parentId: l.parentId, collapsed: l.collapsed)
+        }
+        return m.isEmpty ? nil : m
+    }
+
+    static func apply(_ layers: [Layer], _ meta: [String: LayerMeta]?) -> [Layer] {
+        guard let meta = meta, !meta.isEmpty else { return layers }
+        return layers.map { l in
+            guard let m = meta[l.id] else { return l }
+            var n = l; n.vector = m.vector; n.group = m.group; n.parentId = m.parentId; n.collapsed = m.collapsed
+            return n
+        }
     }
 }

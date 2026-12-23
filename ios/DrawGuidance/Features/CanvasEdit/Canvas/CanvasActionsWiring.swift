@@ -102,6 +102,7 @@ extension EditorViewModel {
         a.onLassoSelect = { [unowned self] pts in lassoSelect(pts) }
         a.onMagicWand = { [unowned self] p, t in magicWand(p, tolerance: t) }
         a.onBucket = { [unowned self] p, t in bucketAt(p, tolerance: t) }
+        a.onKrita = { [unowned self] pick, pts in kritaGesture(pick, pts) }
         a.onLassoFill = { [unowned self] pts in lassoFill(pts) }
         a.eraserSize = { [unowned self] in brush.eraserSize() }
         return a

@@ -172,9 +172,13 @@ final class EditorStore: ObservableObject {
     }
 
     /// Açık sayfanın çizimlerini değiştirir (geri alınabilir).
-    func commit(_ updated: [Stroke], coalesce: String? = nil, useArea: Bool = true) {
+    /// v64 K4c yeni eklenen her çizim buradan geçer (Android `newStrokeHook`).
+    var newStrokeHook: ((Stroke) -> [Stroke]?)?
+
+    func commit(_ updated0: [Stroke], coalesce: String? = nil, useArea: Bool = true) {
         guard let current = canvas else { return }
         let known = Set(current.strokes.map(\.id))
+        let updated: [Stroke] = newStrokeHook.map { hook in updated0.flatMap { s in known.contains(s.id) ? [s] : (hook(s) ?? [s]) } } ?? updated0
         // v56 seçim alanı varken yeni fırça izleri alanla kırpılır (yapıştırılanlar hariç)
         let masked = useArea ? V56Selection.applyArea(known, updated, area) : updated
         let placed0 = Layers.markMask(current.strokes, markAlphaLocked(current.strokes, placeNewInActiveLayer(current.strokes, masked, current.layers), current.layers), maskEdit, current.layers)

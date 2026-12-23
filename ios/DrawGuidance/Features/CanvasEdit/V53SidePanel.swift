@@ -195,6 +195,16 @@ struct LayersList: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("layer_add")
+                // v64 K4c sanatsal çizimde vektör katmanı (Krita gibi)
+                if V64Krita.applies(store.canvas?.kind) {
+                    Button { _ = vm.addVectorLayer() } label: {
+                        Label(L("v64_layer_add_vector"), systemImage: "point.3.connected.trianglepath.dotted").font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity).padding(10)
+                            .background(RoundedRectangle(cornerRadius: 12).fill(Color.accentColor.opacity(0.08)))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("v64_layer_add_vector")
+                }
                 if vm.v56(.LAYER_DUPLICATE_MERGE) && (store.canvas?.layers.count ?? 1) > 1 {
                     let all = Set((store.canvas?.layers ?? []).map(\.id))
                     // v63 katman seçimi (çoklu), tümünü seç, birleştir, kaynaştır ve görüntüyü düzleştir
@@ -305,6 +315,9 @@ struct LayersList: View {
                     // v59 K14b maskesi olan katman
                     if vm.layers.withMask().contains(layer.id) {
                         Text(L("v59_mask_badge")).font(.caption2).foregroundStyle(.secondary).accessibilityIdentifier("layer_mask_badge")
+                    } else if V64Krita.applies(store.canvas?.kind) && !layer.group {
+                        Text(L(layer.vector ? "v64_layer_kind_vector" : "v64_layer_kind_paint")).font(.caption2).foregroundStyle(Color.accentColor)
+                            .accessibilityIdentifier("v64_layer_kind_\(layer.id)")
                     }
                 }
                 .contentShape(Rectangle())
@@ -313,6 +326,11 @@ struct LayersList: View {
             Button { vm.layers.toggleLocked(layer.id) } label: { Image(systemName: layer.locked ? "lock.fill" : "lock.open") }
             Menu {
                 Button { renaming = layer; newName = layer.name } label: { Label(L("layer_rename"), systemImage: "pencil") }
+                if V64Krita.applies(store.canvas?.kind) && !layer.group {
+                    Button { vm.setLayerVector(layer.id, !layer.vector) } label: {
+                        Label(L(layer.vector ? "v64_layer_to_paint" : "v64_layer_to_vector"), systemImage: layer.vector ? "paintbrush" : "point.3.connected.trianglepath.dotted")
+                    }
+                }
                 Button { vm.layers.move(layer.id, 1) } label: { Label(L("order_forward"), systemImage: "arrow.up") }
                 Button { vm.layers.move(layer.id, -1) } label: { Label(L("order_backward"), systemImage: "arrow.down") }
                 if tree {
