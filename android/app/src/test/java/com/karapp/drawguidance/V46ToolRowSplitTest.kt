@@ -131,7 +131,7 @@ class V46PortraitSplitTest : V46SplitBase() {
 
     @Test
     fun simpleMenuStacksKidsMenuUnchanged() {
-        openKind("Basit", CanvasKind.SIMPLE_ART)
+        openKind("Basit", CanvasKind.NOTES)
         waitFor { exists("simple_tool_row") }
         // v48 basit resimde dikeyde üç menü (alt alta)
         val menus = listOf("simple_menu_add", "simple_menu_draw", "simple_menu_edit").map { rectOf(node(it)) }

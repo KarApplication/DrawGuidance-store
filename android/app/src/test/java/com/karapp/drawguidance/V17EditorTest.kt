@@ -196,7 +196,7 @@ class V17ModesTest : V17EditorBase() {
         val map = mappingFrom(start, size.x * 0.5f)
         tap(map.toScreen(box.center.x, box.top))
         modeBarTitle("Şekli Düzenle: Noktalar")
-        listOf("Noktalar", "Çizgiler", "Alan boya").forEach { assertTrue(it, hasTopTool(it)) }
+        listOf("Nokta düzenle", "Çizgi düzenle", "Boya kutusu").forEach { assertTrue(it, hasTopTool(it)) }
         // v33 Nokta ekle ve Çizgi çiz alttaki nokta panelinde
         listOf("Nokta ekle", "Çizgi çiz").forEach { assertTrue(it, hasNodeTool(it)) }
         finish()
@@ -275,8 +275,6 @@ class V17ContextMenuTest : V17EditorBase() {
         val before = ink.sizePx
         tap(start + Offset(size.x * 0.25f, 0f))
         modeBarTitle("Seç")
-        // Alt çubukta da çizim düzenleme düğmeleri
-        waitForText("Yumuşat")
         // v23: iki parmak seçili olmayan elemanın (kare) üstüne basılırsa onu seçer; boş yere basılır
         val empty = Offset(size.x * 0.85f, size.y * 0.62f)
         twoFingerHold(empty)

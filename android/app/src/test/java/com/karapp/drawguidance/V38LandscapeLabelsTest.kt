@@ -91,7 +91,7 @@ class V38LandscapeLabelsTest : V38LabelsBase() {
 
     @Test
     fun simpleMenuShowsAllNames() {
-        openKind("Basit", CanvasKind.SIMPLE_ART)
+        openKind("Basit", CanvasKind.NOTES)
         waitFor { exists("simple_tool_row") }
         assertAllLabelled("simple_tool_row")
         // Seçili araç hap değil: adı altında, kendisi seçili
@@ -125,7 +125,7 @@ class V38PortraitLabelsTest : V38LabelsBase() {
 
     @Test
     fun simpleHasNoPermanentNames() {
-        openKind("Basit", CanvasKind.SIMPLE_ART)
+        openKind("Basit", CanvasKind.NOTES)
         waitFor { exists("simple_tool_row") }
         assertTrue(labelled().isEmpty())
     }

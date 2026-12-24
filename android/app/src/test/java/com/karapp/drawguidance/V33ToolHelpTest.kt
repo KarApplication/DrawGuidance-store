@@ -132,36 +132,33 @@ class V33ShapeEditMenuTest : V33EditorBase() {
             tap(Offset(size.x * 0.3f, size.y * 0.3f + size.x * 0.15f))
         } else topTool("Nokta düzenle").performClick()
         waitFor { vm().mode.value == EditMode.SHAPE_EDIT }
-        val rootWidth = compose.onRoot().fetchSemanticsNode().size.width
         // v47 Katmanlar düzenleme satırında değil, mod menüsünde
-        val labels = listOf("Geri al", "Yinele", "Noktalar", "Çizgiler", "Alan boya", "Döndür", "Ölçekle")
+        val labels = listOf("Geri al", "Yinele", "Nokta düzenle", "Çizgi düzenle", "Boya kutusu", "Döndür", "Ölçekle")
         labels.forEach { label ->
-            val node = compose.onNode(inRow(label, "tool_row_context")).fetchSemanticsNode()
-            val b = node.boundsInRoot
-            assertTrue("$label ekranda değil: $b", b.left >= 0f && b.right <= rootWidth.toFloat())
+            compose.onNode(inRow(label, "tool_row_context")).assertExists(label) // v45 satır kayar: ekran dışında kalabilir
         }
         // Eski üst menü düğmeleri satırda yok, nokta panelinde var
         listOf("Nokta ekle", "Çizgi çiz").forEach {
             assertFalse(it, hasTopTool(it))
             assertTrue(it, hasNodeTool(it))
         }
-        assertTrue(compose.onAllNodes(hasContentDescription("Noktalar") and hasAnyAncestor(hasTestTag("tool_row_context")) and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodes(hasContentDescription("Nokta düzenle") and hasAnyAncestor(hasTestTag("tool_row_context")) and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).fetchSemanticsNodes().isNotEmpty())
         shot("v33-shape-edit-row")
         // Nokta ekle → Noktalar seçili kalır; Noktalar'a dokunmak Nokta ekle'yi korur
         compose.onNode(inRow("Nokta ekle", "node_tool_controls")).performClick()
         waitFor { vm().shapeTool.value == ShapeTool.ADD_NODE }
         modeBarTitle("Şekli Düzenle: Nokta ekle")
-        topTool("Noktalar").performClick()
+        topTool("Nokta düzenle").performClick()
         compose.waitForIdle()
         assertEquals(ShapeTool.ADD_NODE, vm().shapeTool.value)
         // Alan boya: nokta paneli kalkar, renk satırı gelir; 2 sn basılı tutunca açıklama
-        topTool("Alan boya").performClick()
+        topTool("Boya kutusu").performClick()
         waitFor { vm().shapeTool.value == ShapeTool.FILL && exists("region_fill_controls") && !exists("node_tool_controls") }
-        hold("Alan boya", "tool_row_context")
+        hold("Boya kutusu", "tool_row_context")
         waitFor { helpBox()?.contains(description(R.string.tool_region_fill)) == true }
         shot("v33-shape-edit-fill-help")
         // Noktalar'a dönüş: Taşı / seç
-        topTool("Noktalar").performClick()
+        topTool("Nokta düzenle").performClick()
         waitFor { vm().shapeTool.value == ShapeTool.NODES && exists("node_tool_controls") }
     }
 }

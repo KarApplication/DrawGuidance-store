@@ -151,7 +151,7 @@ class V23BackgroundTest : V24EditorBase() {
         openBackground()
         shotAll("v23-01-background-sheet")
         compose.onNodeWithContentDescription("Puantiye").performClick()
-        compose.onNodeWithContentDescription("Suluboya kağıdı").performClick()
+        compose.onNodeWithContentDescription("Suluboya kağıdı").performScrollTo().performClick()
         settleFor(600)
         shotAll("v23-02-background-picked")
         // Desen rengi ve ölçeği

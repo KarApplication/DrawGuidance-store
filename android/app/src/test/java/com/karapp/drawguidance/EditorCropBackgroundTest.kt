@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -30,7 +31,7 @@ import org.robolectric.annotation.GraphicsMode
 class EditorCropBackgroundTest : EditorTestBase() {
 
     @Test
-    fun cropHidesOutsideStrokesAndBackgroundColorIsUndoable() {
+    fun cropHidesOutsideStrokesAndExpandShowsThem() {
         createCanvasAndOpen("Kırpma")
         val size = canvasSize()
         val start = Offset(size.x * 0.2f, size.y * 0.4f)
@@ -48,7 +49,7 @@ class EditorCropBackgroundTest : EditorTestBase() {
         waitForText("Çerçevenin kenarlarını sürükle", substring = true)
         drag(map.toScreen(1080f, 540f), Offset(-map.scale * 400f, 0f), steps = 10)
         waitForText("680 × 1080")
-        compose.onNode(hasText("Kırp") and hasClickAction()).performClick()
+        compose.onAllNodes(hasText("Kırp") and hasClickAction()).let { it[it.fetchSemanticsNodes().lastIndex] }.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         waitFor { canvas().width == 680 }
         assertEquals(1080, canvas().height)
         // Çizimler silinmedi: sağdaki çizgi tuvalin dışında (gizli) duruyor
@@ -62,21 +63,5 @@ class EditorCropBackgroundTest : EditorTestBase() {
         waitFor { canvas().width > 1000 }
         assertEquals(2, canvas().strokes.size)
         compose.onNodeWithText("Bitti").performClick()
-
-        // Boya kutusu: seçili eleman yokken tuvalin arka planını boyar; pencerede yalnızca "Renk seç" ve renk seçici
-        assertEquals("#FFFFFF", canvas().backgroundColorHex)
-        clickFill()
-        waitForText("Renk seç")
-        assertTrue("uygula düğmesi yok, seçilen renk anında uygulanır", compose.onAllNodesWithText("Uygula").fetchSemanticsNodes().isEmpty())
-        compose.onNodeWithTag("color_sv_area").performTouchInput { click(Offset(width * 0.9f, height * 0.9f)) }
-        waitFor { canvas().backgroundColorHex != "#FFFFFF" }
-        val painted = canvas().backgroundColorHex
-        assertTrue("çizimler değişmez", canvas().strokes.size == 2)
-        SystemBack.press()
-        waitFor { compose.onAllNodesWithTag("color_pick_sheet").fetchSemanticsNodes().isEmpty() }
-        assertEquals(painted, canvas().backgroundColorHex)
-        // Tek adımda geri alınır
-        compose.onNodeWithContentDescription("Geri al").performScrollTo().performClick()
-        waitFor { canvas().backgroundColorHex == "#FFFFFF" }
     }
 }

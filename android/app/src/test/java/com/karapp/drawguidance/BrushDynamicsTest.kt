@@ -87,10 +87,12 @@ class BrushDynamicsTest {
                 assertTrue("$type $kind içinde tek kategoride olmalı", BrushCategory.forKind(kind).count { type in it.brushes } <= 1)
             }
         }
-        assertEquals(drawable.toSet(), (PickerBrushTypes + com.karapp.drawguidance.ui.drawing.NoteBrushTypes).toSet())
+        // v64 K1 boya ve yardımcı (raster) fırçalar yalnız sanatsal çizimde ve çizgi romanda
+        assertEquals(drawable.toSet(), com.karapp.drawguidance.data.model.CanvasKind.entries.flatMap { k -> BrushCategory.forKind(k).flatMap { it.brushes } }.toSet())
         assertFalse(BrushType.ERASER in PickerBrushTypes)
         // v21: İzler, Canlı dokuları ve Malzeme dokuları kategorileri eklendi; v51: Boya ve Yardımcı fırçalar
-        assertEquals(14, BrushCategory.forKind(com.karapp.drawguidance.data.model.CanvasKind.ART).size)
+        assertEquals(14, BrushCategory.forKind(com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_ART).size)
+        assertEquals(12, BrushCategory.forKind(com.karapp.drawguidance.data.model.CanvasKind.ART).size)
         assertEquals(3, BrushCategory.forKind(com.karapp.drawguidance.data.model.CanvasKind.NOTES).size)
         assertEquals(9, com.karapp.drawguidance.ui.drawing.NoteBrushTypes.size)
         val shared = setOf(BrushType.DOT_PEN, BrushType.BRUSH_3D)

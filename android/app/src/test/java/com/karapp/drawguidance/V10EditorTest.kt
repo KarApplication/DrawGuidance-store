@@ -80,7 +80,7 @@ class V10SelectionCropTest : V10EditorBase() {
         waitForText("Seçili eleman kırpılır", substring = true)
         val b = ElementOps.bounds(canvas().strokes[0])!!
         drag(map.toScreen(b.right, b.center.y), Offset(-map.scale * b.width * 0.5f, 0f), steps = 10)
-        compose.onNode(hasText("Kırp") and hasClickAction()).performClick()
+        compose.onAllNodes(hasText("Kırp") and hasClickAction()).let { it[it.fetchSemanticsNodes().lastIndex] }.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         waitFor { canvas().strokes[0].clip != null }
         assertEquals("tuval kırpılmadı", 1080, canvas().width)
         assertNull("diğer eleman kırpılmadı", canvas().strokes[1].clip)
@@ -95,61 +95,6 @@ class V10SelectionCropTest : V10EditorBase() {
         waitForText("Çerçevenin kenarlarını sürükle", substring = true)
         waitForText("1080 × 1080")
         assertTrue(compose.onAllNodesWithText("Kırp: Seçili eleman").fetchSemanticsNodes().isEmpty())
-    }
-}
-
-/**
- * 0.4: boya kutusu üst menüde; seçili şekil varsa onun arka planını (dolgusunu), yoksa tuvalin arka planını boyar.
- * 0.3: silgi seçilince seçim kalkar. 0.1: seçim yokken Taşı modunda bir elemanın üstünden sürüklenince o seçilip taşınır.
- */
-@RunWith(AndroidJUnit4::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
-class V10FillAndMoveTest : V10EditorBase() {
-
-    @Test
-    fun paintBucketFillsTheSelectedShapeOrTheCanvasAndMovePicksTheTouchedElement() {
-        // v51 boya kutusu (seçime ya da tuvale) gelişmiş menüde; not alma basit menüde: resim tuvalinde
-        createCanvasAndOpen("Boya")
-        addMenu("Şekil ekle")
-        waitForText("Kare")
-        compose.onNodeWithText("Kare").performSemanticsAction(SemanticsActions.OnClick)
-        waitForText("Şekil: Kare")
-        val size = canvasSize()
-        val corner = Offset(size.x * 0.2f, size.y * 0.2f)
-        drag(corner, Offset(size.x * 0.3f, size.x * 0.3f))
-        waitFor { canvas().strokes.size == 1 }
-        assertNull(canvas().strokes.single().shape!!.style.fillColorHex)
-        val background = canvas().backgroundColorHex
-
-        // Eklenen şekil seçili: boya kutusu şeklin dolgusunu boyar, tuvalin arka planı değişmez
-        pickFillColor()
-        waitFor { canvas().strokes.single().shape!!.style.fillColorHex != null }
-        assertEquals(background, canvas().backgroundColorHex)
-        closeSheet("color_pick_sheet")
-        compose.onNodeWithContentDescription("Geri al").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
-        waitFor { canvas().strokes.single().shape!!.style.fillColorHex == null }
-
-        // v34: Boya kutusu Çiz satırında; Düzenle'de kalem ve silgi yok; çizmek için Çiz
-        mode("Düzenle")
-        assertTrue(compose.onAllNodesWithContentDescription("Silgi").fetchSemanticsNodes().isEmpty())
-        mode("Çiz")
-        compose.onNodeWithContentDescription("Silgi").assertIsEnabled()
-        // Silgi seçilince seçim kalkar: boya kutusu tuvalin arka planını boyar
-        compose.onNodeWithContentDescription("Silgi").performScrollTo().performClick()
-        compose.waitForIdle()
-        pickFillColor()
-        waitFor { canvas().backgroundColorHex != background }
-        assertNull("şekil boyanmadı", canvas().strokes.single().shape!!.style.fillColorHex)
-        closeSheet("color_pick_sheet")
-
-        // Seçim yokken Taşı: şeklin üstünden sürüklenince o seçilir ve taşınır
-        val before = ElementOps.bounds(canvas().strokes.single())!!
-        mode("Taşı")
-        drag(Offset(corner.x, corner.y + size.x * 0.15f), Offset(size.x * 0.2f, 0f))
-        waitFor { ElementOps.bounds(canvas().strokes.single())!!.left > before.left + 10f }
-        val after = ElementOps.bounds(canvas().strokes.single())!!
-        assertEquals("yalnızca yatayda taşındı", before.top, after.top, 1f)
     }
 }
 

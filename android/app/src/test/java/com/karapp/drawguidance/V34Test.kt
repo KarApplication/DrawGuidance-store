@@ -315,12 +315,12 @@ class V34EditRowTest : V33EditorBase() {
         val edge = Offset(size.x * 0.3f, size.y * 0.3f + size.x * 0.15f)
         mode("Düzenle")
         waitFor { vm().mode.value == EditMode.EDIT_PICK && hasTopTool("Nokta düzenle") }
-        assertTrue(hasTopTool("Çizgi düzenle") && hasTopTool("Alan boya"))
+        assertTrue(hasTopTool("Çizgi düzenle") && hasTopTool("Boya kutusu"))
         assertFalse("Vektör düzenle kalktı", hasTopTool("Vektör düzenle"))
         // Bütün düğmeler ekranda (kaydırmadan); v47 Katmanlar mod menüsünde
         val rootWidth = compose.onRoot().fetchSemanticsNode().size.width
         assertFalse(hasTopTool("Katmanlar"))
-        listOf("Geri al", "Yinele", "Nokta düzenle", "Çizgi düzenle", "Alan boya", "Döndür", "Ölçekle", "Kırp").forEach { label ->
+        listOf("Geri al", "Yinele", "Nokta düzenle", "Çizgi düzenle", "Boya kutusu", "Döndür", "Ölçekle", "Kırp").forEach { label ->
             val b = compose.onNode(inRow(label, "tool_row_context")).fetchSemanticsNode().boundsInRoot
             assertTrue("$label ekranda değil: $b", b.left >= 0f && b.right <= rootWidth.toFloat())
         }

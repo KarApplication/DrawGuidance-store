@@ -98,8 +98,7 @@ class V31FixAllTest : V31EditorBase() {
         val points = drawFive()
         val before = canvas().strokes
         selectAll(points)
-        waitFor { compose.onAllNodesWithText("Çoklu düzeltme öner").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Çoklu düzeltme öner").performClick()
+        suggestMulti()
         waitFor { exists("line_fix_option") }
         val label = compose.onAllNodes(hasTestTag("line_fix_option")).fetchSemanticsNodes().size
         assertEquals(1, label)
@@ -129,8 +128,7 @@ class V31FixAllTest : V31EditorBase() {
         prefs().setHandwriting(true)
         val before = canvas().strokes
         selectAll(pts)
-        waitFor { compose.onAllNodesWithText("Çoklu düzeltme öner").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Çoklu düzeltme öner").performClick()
+        suggestMulti()
         waitFor { compose.onAllNodesWithText("Çizgileri düzelt (4)").fetchSemanticsNodes().isNotEmpty() }
         touch("line_fix_option")
         waitFor { canvas().strokes.all { s -> before.first { it.id == s.id }.points != s.points } }
@@ -170,8 +168,7 @@ class V31BalloonPlacementTest : V31EditorBase() {
         waitForText("${at.size} eleman seçili", substring = true)
         // Seç'te boş yerde sürükleme tuvali kaydırır: seçim ekranın altına (mod çubuğunun hizasına) iner
         if (pan != 0f) { val size = canvasSize(); drag(Offset(size.x * 0.5f, size.y * if (pan > 0f) 0.08f else 0.6f), Offset(0f, pan)); advanceMain(300) }
-        waitFor { compose.onAllNodesWithText("Çoklu düzeltme öner").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Çoklu düzeltme öner").performClick()
+        suggestMulti()
         waitFor { exists("line_fix_option") }
         val chip = bounds("line_suggest_chip")
         val zoom = bounds("zoom_chip")

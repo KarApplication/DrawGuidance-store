@@ -49,8 +49,7 @@ class V22MultiFixTest : V21EditorBase() {
         tap(Offset(size.x * 0.3f + size.x * 0.12f, size.y * 0.3f))
         advanceMain(400)
         tap(Offset(size.x * 0.45f, size.y * 0.6f))
-        waitFor { compose.onAllNodesWithText("Çoklu düzeltme öner").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Çoklu düzeltme öner").performClick()
+        suggestMulti()
         waitFor { chipShown() }
         waitFor { compose.onAllNodesWithText("Çizgileri düzelt (2)").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithContentDescription("Düzeltmeyi uygula: 2 çizgi birden").performClick()

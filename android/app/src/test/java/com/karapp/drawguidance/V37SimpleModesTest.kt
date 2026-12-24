@@ -88,7 +88,7 @@ class V37SimpleModesTest : V33EditorBase() {
     @Test
     fun tappedButtonShowsItsNameForAWhile() {
         // v48 dikey ekranda bütün düğmelerin adı simgenin yanında sürekli yazar (dokununca açılıp kapanmaz)
-        openKind("Adlar", CanvasKind.SIMPLE_ART)
+        openKind("Adlar", CanvasKind.NOTES)
         val size = canvasSize()
         drag(Offset(size.x * 0.4f, size.y * 0.5f), Offset(size.x * 0.2f, 0f))
         waitFor { canvas().strokes.size == 1 }
@@ -106,7 +106,7 @@ class V37SimpleModesTest : V33EditorBase() {
 
     @Test
     fun holdingPaperEdgeOpensExpandAndDragGrowsCanvas() {
-        openKind("Kenar", CanvasKind.SIMPLE_ART)
+        openKind("Kenar", CanvasKind.NOTES)
         assertTrue(exists("simple_tool_expand"))
         assertEquals(EditMode.DRAW, vm().mode.value)
         // Sağ kenara basılı tut: genişletme modu, Genişlet düğmesi seçili; çizim yapılmaz

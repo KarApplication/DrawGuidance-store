@@ -117,7 +117,7 @@ class V40AccountRulesTest {
         assertEquals(SignInOutcome.NO_NETWORK, SignInOutcome.of(IOException("timeout"), online = false))
         assertEquals(SignInOutcome.UNKNOWN, SignInOutcome.of(IllegalStateException(), online = true))
         assertFalse(SignInOutcome.SUCCESS.canRetry)
-        assertTrue(SignInOutcome.entries.filter { it != SignInOutcome.SUCCESS }.all { it.canRetry })
+        assertTrue(SignInOutcome.entries.filter { it != SignInOutcome.SUCCESS && it != SignInOutcome.LINK_NEEDED }.all { it.canRetry })
     }
 
     @Test

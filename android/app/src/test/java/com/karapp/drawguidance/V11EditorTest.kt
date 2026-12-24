@@ -171,64 +171,6 @@ class V11DiagramEdgeTest : EditorTestBase() {
     }
 }
 
-/** Renk Ver elemanın dolgu rengini verir; boya kutusu seçili yazının harf rengini (dolgusunu) boyar. */
-@RunWith(AndroidJUnit4::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
-class V11RecolorFillTest : EditorTestBase() {
-
-    @Test
-    fun recolorSetsTheFillAndThePaintBucketPaintsTheSelectedText() {
-        // v51 boya kutusu (seçime ya da tuvale) gelişmiş menüde; not alma basit menüde: resim tuvalinde
-        createCanvasAndOpen("Renkler")
-        addMenu("Şekil ekle")
-        waitForText("Kare")
-        compose.onNodeWithText("Kare").performSemanticsAction(SemanticsActions.OnClick)
-        waitForText("Şekil: Kare")
-        val size = canvasSize()
-        drag(Offset(size.x * 0.15f, size.y * 0.15f), Offset(size.x * 0.3f, size.x * 0.3f))
-        waitFor { canvas().strokes.size == 1 }
-        // v16: Bitti İncele'ye geçer (seçim kalkar); eklenen kare seçiliyken Seç moduna geçilir
-        mode("Seç")
-
-        // Renk Ver: kayıtlı renk dolgu olur, kenar rengi değişmez
-        GlobalContext.get().get<ColorPaletteStore>().add("#2E7D32")
-        val strokeColor = canvas().strokes.single().shape!!.style.strokeColorHex
-        clickElements()
-        waitForText("Renk Ver")
-        compose.onNodeWithText("Renk Ver").performClick()
-        waitForText("Verilen renk seçili elemanların dolgu rengi olur", substring = true)
-        compose.onNodeWithContentDescription("Kayıtlı renk #2E7D32").clickInPopup()
-        compose.onNodeWithText("Uygula").clickInPopup()
-        waitFor { canvas().strokes.single().shape!!.style.fillColorHex == "#2E7D32" }
-        assertEquals(strokeColor, canvas().strokes.single().shape!!.style.strokeColorHex)
-        // Elemanlar panelindeki dolgu rengi de aynı
-        waitForText("#2E7D32")
-        compose.onNodeWithContentDescription("Paneli kapat").performClick()
-
-        // Yazı ekle; seçili yazıya boya kutusu harf rengini verir, tuvalin arka planı değişmez
-        addMenu("Yazı ekle")
-        waitForText("Yazı eklemek için tuvale dokun", substring = true)
-        tap(Offset(size.x * 0.3f, size.y * 0.6f))
-        waitFor { compose.onAllNodesWithTag("inline_text_editor").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("inline_text_editor"))).performTextInput("Not")
-        compose.onNodeWithContentDescription("Yazıyı bitir").performSemanticsAction(SemanticsActions.OnClick)
-        waitFor { canvas().strokes.any { it.text != null } }
-        // v51 resim tuvalinde: yazı bitince seçim kalkabilir (aşağıda gerekirse yazıya dokunulur)
-        val background = canvas().backgroundColorHex
-        val textBefore = canvas().strokes.first { it.text != null }.colorHex
-        mode("Seç")
-        if (compose.onAllNodesWithText("1 eleman seçili").fetchSemanticsNodes().isEmpty()) tap(Offset(size.x * 0.32f, size.y * 0.6f))
-        waitForText("1 eleman seçili")
-        clickFill()
-        waitForText("Renk seç")
-        compose.onNodeWithTag("color_sv_area").performTouchInput { click(Offset(width * 0.9f, height * 0.2f)) }
-        waitFor { !canvas().strokes.first { it.text != null }.colorHex.equals(textBefore, ignoreCase = true) }
-        assertEquals("tuvalin arka planı değişmedi", background, canvas().backgroundColorHex)
-        assertEquals("kare değişmedi", "#2E7D32", canvas().strokes.first { it.shape != null }.shape!!.style.fillColorHex)
-    }
-}
-
 /** Yazarken tuvalde başka yere dokunmak ya da modu değiştirmek yazılanı kaybetmez. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

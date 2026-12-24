@@ -98,7 +98,7 @@ class V21VectorEditButtonTest : V21EditorBase() {
             tap(Offset(size.x * 0.25f, size.y * 0.2f + size.x * 0.2f))
         }
         modeBarTitle("Şekli Düzenle: Noktalar")
-        assertTrue(hasTopTool("Noktalar"))
+        assertTrue(hasTopTool("Nokta düzenle"))
         // v33 Nokta ekle ve Çizgi çiz alttaki nokta panelinde
         listOf("Nokta ekle", "Çizgi çiz").forEach { assertTrue(it, hasNodeTool(it)) }
         finish()
@@ -124,22 +124,19 @@ class V21InkCorrectionButtonTest : V21EditorBase() {
         mode("Seç")
         tap(Offset(size.x * 0.45f, y))
         modeBarTitle("Seç")
-        waitForText("Yumuşat")
         // v38 tek çizgiye öneri yoktu; v40 v39 büyük tek çizgiye çizgi önerisi (SuggestRules.bigLine): tuval genişliğinin
-        // üçte ikisi uzunluğundaki tek iz seçiliyken "Düzeltme öner" görünür, öneriler kapanınca kaybolur
-        waitForText("Düzeltme öner")
+        // üçte ikisi uzunluğundaki tek iz seçiliyken "Düzeltme öner" görünür, öneriler kapanınca kaybolur (v56: Düzenle satırında)
+        mode("Düzenle")
+        waitForDescription("Düzeltme öner")
         prefs().setHandwriting(false)
-        waitFor { compose.onAllNodesWithText("Düzeltme öner", substring = true).fetchSemanticsNodes().isEmpty() }
+        waitFor { compose.onAllNodesWithContentDescription("Düzeltme öner").fetchSemanticsNodes().isEmpty() }
         prefs().setHandwriting(true)
-        waitForText("Düzeltme öner")
+        waitForDescription("Düzeltme öner")
         advanceMain(400)
+        mode("Seç")
         tap(Offset(size.x * 0.45f, y + size.y * 0.05f))
-        waitForText("Çoklu düzeltme öner")
-        prefs().setHandwriting(false)
-        waitFor { compose.onAllNodesWithText("Çoklu düzeltme öner").fetchSemanticsNodes().isEmpty() }
-        prefs().setHandwriting(true)
-        waitForText("Çoklu düzeltme öner")
-        compose.onNodeWithText("Çoklu düzeltme öner").performClick()
+        waitForText("2 eleman seçili", substring = true)
+        suggestMulti()
         waitFor { chipShown() }
     }
 }

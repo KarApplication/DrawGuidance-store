@@ -1,0 +1,30 @@
+# Örnek adımlarında kullanılan araçlar (video bandı, sesli anlatım, altyazı ve sayfadaki bağlantılar).
+# <bölüm> ya da <örnek>[.<adım>]|<çizim türü>=<araç>,…   türler: trace/pop/reveal şekil, grad gradyan, brush fırça, text yazı, lib ders şekli, layer katman, all bütün adım
+# araç: <grup>/<araç> (docs.json) ya da @N (bölümün "basics" örneğinin N. adımının adı)
+artistic|trace=lines/add-pen|pop=lines/ellipse|reveal=lines/freehand|grad=color/gradient-tool|brush=paint/brush-select|layer=workspace/tab-layers|text=insert/add-text
+art-lighthouse.light|layer=layers/light-layer
+art-sunflowers.wash|pop=lines/freehand
+vector|trace=pens/add-pen|pop=insert/add-shape|reveal=pens/pencil|grad=color/gradient-tool|text=insert/add-text
+vector-badge.ring|trace=pens/circle
+vector-badge.colors|pop=pens/circle
+vector-city.sun|pop=insert/add-shape,select/duplicate-selection
+vector-city.near|reveal=insert/add-shape,select/duplicate-selection
+vector-city.middle|reveal=insert/add-shape,select/duplicate-selection
+vector-city.far|reveal=insert/add-shape,select/duplicate-selection
+vector-isometric|reveal=pens/add-pen|pop=pens/ellipse|trace=pens/circle
+vector-isometric.traffic|pop=insert/add-shape,select/duplicate-selection
+kids|trace=@1|pop=@1|reveal=@1|grad=@3
+notes|trace=science/add-shape|pop=science/add-shape|reveal=science/add-shape|grad=write/color|brush=write/brush-select|text=write/add-text|lib=science/add-shape
+comic.panels|all=panels/add-templates
+comic.images|all=cast/add-location,cast/add-characters,cast/add-objects
+comic.drawings|all=tones/tones,tones/effects-tab-lines
+comic.texts|all=balloons/add-effects
+comic.balloons|all=balloons/add-balloon,balloons/add-text
+sketch3d.solids|all=add/cylinder,add/sphere,add/cone,add/slab
+sketch3d.lines|all=draw/library,draw/color,draw/size
+sketch3d.orbit|all=view/light-studio,view/shadow,file/video
+artistic.basics|1=paint/brush-select|2=workspace/brush-settings-toggle|3=paint/fill-color|4=paint/brush-eraser|5=lines/add-pen|6=paint/undo,workspace/redo|7=workspace/tab-layers,workspace/tab-elements|8=workspace/save-as-image
+vector.basics|1=workspace/mode-add|2=insert/add-shape|3=insert/add-text|4=workspace/mode-select|5=transform/mode-move|6=workspace/mode-edit-pick|7=workspace/save-as-image
+comic.basics|1=workspace/mode-add|2=panels/add-templates|3=paint/brush-select|4=tones/effects-tab-lines|5=balloons/add-balloon|6=balloons/add-effects|7=balloons/add-balloon
+notes.basics|1=write/add-text|2=write/brush-select|3=lesson/add-diagram|4=guides/ruler|5=workspace/mode-select|6=workspace/page-add|7=workspace/save-now
+kids.basics|1=@1|2=@2|3=@3|4=@4|5=@5|6=@6|7=@7|8=@8|9=@9|10=@10

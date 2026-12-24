@@ -73,7 +73,7 @@ class V33SimpleCatalogTest {
         assertTrue(ShapeRegistry.categories(CanvasKind.ART).flatMap { it.items }.none { it.startsWith("lib.kid_") })
         assertTrue(ShapeRegistry.categories(CanvasKind.ART).sumOf { it.items.size } > 10)
 
-        CanvasKind.Simple.forEach { assertEquals(3, BrushCategory.forKind(it).size) }
+        CanvasKind.Simple.filter { it != CanvasKind.SIMPLE_ART }.forEach { assertEquals(3, BrushCategory.forKind(it).size) }
         assertTrue(BrushCategory.forKind(CanvasKind.ART).size > 3)
 
         val formulas = FormulaCatalog.categories.flatMap { it.templates }.map { it.id }.toSet()

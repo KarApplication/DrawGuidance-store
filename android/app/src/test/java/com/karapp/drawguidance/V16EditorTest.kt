@@ -139,7 +139,7 @@ class V16VectorUiTest : V16EditorBase() {
         modeBarTitle("Şekli Düzenle: Noktalar")
         // Yeni araçlar; eski ayarlar yok
         // v17: araçlar üst menüde
-        listOf("Noktalar", "Çizgiler", "Alan boya").forEach {
+        listOf("Nokta düzenle", "Çizgi düzenle", "Boya kutusu").forEach {
             assertTrue(it, compose.onAllNodes(hasContentDescription(it) and hasAnyAncestor(hasTestTag("tool_row_context"))).fetchSemanticsNodes().isNotEmpty())
         }
         // v33 Nokta ekle ve Çizgi çiz alttaki nokta panelinde
@@ -175,7 +175,7 @@ class V16VectorUiTest : V16EditorBase() {
         val diagonal = VectorEdit.graph(shapeStroke()).edgeBetween(tl, corner)!!
 
         // Çizgiler: köşegen seçilir; eğim ayarı; Yatay ile eğimi 0 olur
-        compose.onNode(hasContentDescription("Çizgiler") and hasAnyAncestor(hasTestTag("tool_row_context"))).performClick()
+        compose.onNode(hasContentDescription("Çizgi düzenle") and hasAnyAncestor(hasTestTag("tool_row_context"))).performClick()
         val mid = diagonal.middle()
         tap(screen(mid.x, mid.y))
         waitFor { compose.onAllNodesWithTag("edge_controls").fetchSemanticsNodes().isNotEmpty() }
@@ -188,7 +188,7 @@ class V16VectorUiTest : V16EditorBase() {
         }
 
         // Noktalar: bir köşe seçilip Kes → kesilen parça ayrı eleman, seçili olarak Taşı
-        compose.onNode(hasContentDescription("Noktalar") and hasAnyAncestor(hasTestTag("tool_row_context"))).performClick()
+        compose.onNode(hasContentDescription("Nokta düzenle") and hasAnyAncestor(hasTestTag("tool_row_context"))).performClick()
         val g = VectorEdit.graph(shapeStroke())
         val pick = g.nodeNear(bl)!!.point
         tap(screen(pick.x, pick.y))

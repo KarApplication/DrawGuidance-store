@@ -131,7 +131,7 @@ class V36SimpleShapeEditTest : V33EditorBase() {
 
     @Test
     fun simpleArtEditsShapeWithFewPoints() {
-        openKind("Basit şekil", CanvasKind.SIMPLE_ART)
+        openKind("Basit şekil", CanvasKind.NOTES)
         assertTrue(exists("simple_tool_shape_edit"))
         compose.runOnIdle {
             vm().selectShapeId("CIRCLE")

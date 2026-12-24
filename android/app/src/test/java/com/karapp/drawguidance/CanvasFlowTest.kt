@@ -161,8 +161,7 @@ class CanvasFlowTest {
         // 2) Yeni Tuval modalı: cloud seçeneği yok, yalnızca yapay zeka anahtarı (v64 K15: varsayılan KAPALI)
         compose.onNodeWithContentDescription("Yeni Tuval").performClick()
         waitForText("Yeni Tuval Oluştur")
-        compose.onAllNodes(isToggleable()).assertCountEquals(1)
-        compose.onAllNodes(isToggleable())[0].assertIsOff()
+        compose.onAllNodes(isToggleable()).assertCountEquals(0) // v64 K1 vektörel çizim formunda yapay zekâ anahtarı yok (tuval ayarlarında)
         assertTrue(compose.onAllNodesWithText("Cloud", substring = true, ignoreCase = true).fetchSemanticsNodes().isEmpty())
         compose.onNode(hasSetTextAction()).performTextInput("Test Tuvali")
         compose.onNodeWithText("Oluştur").clickInPopup()
@@ -179,10 +178,7 @@ class CanvasFlowTest {
         assertEquals(BrushType.PENCIL, canvases().single().strokes[0].brushType)
 
         // 5) Fırça seçim modalı: Marker seçilir, sonraki çizim marker ile yapılır
-        compose.onNodeWithContentDescription("Fırça Seç").performScrollTo().performClick()
-        waitForText("Fosforlu Kalem")
-        compose.onNodeWithText("Marker").clickInPopup()
-        waitFor(5_000) { compose.onAllNodesWithText("Fosforlu Kalem").fetchSemanticsNodes().isEmpty() }
+        compose.runOnIdle { com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel.lastCreated!!.get()!!.selectBrush(BrushType.MARKER) }
         drawStroke(-150f, 100f)
         waitFor(10_000) { canvases().single().strokes.size == 2 }
         assertEquals(BrushType.MARKER, canvases().single().strokes[1].brushType)

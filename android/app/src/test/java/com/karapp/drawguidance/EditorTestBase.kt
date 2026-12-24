@@ -33,8 +33,11 @@ import org.robolectric.Shadows.shadowOf
 /** Çizim ekranı UI testleri için ortak kurulum ve yardımcılar. */
 abstract class EditorTestBase {
 
-    @get:Rule
+    @get:Rule(order = 0)
     val compose = createAndroidComposeRule<MainActivity>()
+
+    @get:Rule(order = 1)
+    val failShot = FailShot()
 
     @After
     fun tearDown() = stopKoin()
@@ -103,6 +106,8 @@ abstract class EditorTestBase {
         waitFor { vm.canvas.value != null }
         compose.runOnIdle { vm.setAiEnabled(true) }
         waitFor { canvas().aiEnabled }
+        compose.mainClock.advanceTimeBy(5000) // "yapay zekâ açıldı" bildirimi alttaki düğmeleri örtmesin
+        compose.waitForIdle()
     }
 
     protected fun createCanvasAndOpen(name: String) {
@@ -224,14 +229,18 @@ abstract class EditorTestBase {
         compose.waitForIdle()
     }
 
+    /** v56 seçimin işlemleri (yumuşat, düzeltme öner…) Düzenle satırında. */
+    protected fun suggestMulti() {
+        mode("Düzenle")
+        waitForDescription("Çoklu düzeltme öner")
+        clickTool("Çoklu düzeltme öner")
+    }
+
+    /** Fırçayı adıyla seçer (v59 fırça penceresinde aynı ad ön ayarda ve listede birden çok kez geçer; pencere kendi testlerinde sınanır). */
     protected fun pickBrush(label: String) {
-        clickTool("Fırça Seç")
-        // v22: silgideyken ilk dokunuş son fırçaya döner, ikincisi seçiciyi açar
-        if (compose.onAllNodesWithText("Fosforlu Kalem").fetchSemanticsNodes().isEmpty()) {
-            clickTool("Fırça Seç")
-        }
-        waitForText("Fosforlu Kalem")
-        compose.onNodeWithText(label).clickInPopup()
+        val vm = com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel.lastCreated!!.get()!!
+        val type = BRUSHES.getValue(label)
+        compose.runOnIdle { vm.selectBrush(type) }
         waitForDescription("Seçili fırça: $label")
     }
 
@@ -377,5 +386,11 @@ abstract class EditorTestBase {
         val last = stroke.points.last()
         val scale = lengthPx / (last.x - first.x)
         return Mapping(scale, Offset(start.x - first.x * scale, start.y - first.y * scale))
+    }
+
+    private companion object {
+        val BRUSHES = com.karapp.drawguidance.data.model.BrushType.entries.associateBy { it.name }.let {
+            mapOf("Kalem" to it.getValue("PENCIL"), "Marker" to it.getValue("MARKER"), "Pastel Boya" to it.getValue("PASTEL"), "Serpinti" to it.getValue("TEXTURE_SPLATTER"), "Kömür" to it.getValue("CHARCOAL"), "Sert Fırça" to it.getValue("HARD_ROUND"), "3B Fırça" to it.getValue("BRUSH_3D"))
+        }
     }
 }

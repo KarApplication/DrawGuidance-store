@@ -7,6 +7,7 @@ Kullanım: build.py <yakalama klasörü> <web klasörü>
   web:      src/content/docs/docs.json ve public/docs/<tr|en>/ yazılır.
 Uygulamanın araç menülerinde görünüp belgesi olmayan bir araç varsa hata verir.
 """
+import usage
 import glob, html, json, os, re, sys
 from PIL import Image
 
@@ -280,6 +281,7 @@ def main(cap, web):
         vid = example.get('video', {'name': '', 'seconds': 0})
         ex = {'id': 'basics', 'title': example['name'], 'intro': example['intro'], 'video': vid['name'], 'poster': example['shot'], 'seconds': vid['seconds'], 'size': list(size), 'captions': False, 'steps': example['guide']}
         examples = showcase(cid, cap, web, used) + [ex]
+        use_tools(cid, cap, examples, [g for g in groups if g is not example])
         link_examples(examples, [g for g in groups if g is not example])
         cover = examples[0]
         categories.append({'id': cid, 'name': WEB[cid]['name'], 'intro': WEB[cid]['intro'], 'shot': cover['poster'], 'size': cover['size'], 'examples': examples, 'groups': [g for g in groups if g is not example]})
@@ -305,6 +307,26 @@ EXTRA = {'add_image': ('insert',), 'v40_ruler': ('guides',), 'v40_template': ('g
          'add_text': ('insert', 'write'), 'add_shape': ('insert', 'science'), 'add_background': ('insert', 'pages'), 'add_image': ('insert',), 'add_model3d': ('insert',),
          'edit_nodes': ('nodes', 'lines', 'transform'), 'edit_lines': ('nodes', 'lines', 'transform'), 'v43_harmonize': ('cast', 'insert'), 'v43_place': ('cast', 'insert')}
 IGNORE_LABELS = {S['tr']['back'], 'Yakınlaştırma %100, ekrana sığdır'}
+
+
+def step_keys(cap, ex):
+    """Örneğin videosundaki adım adları (marks.tsv sırası)."""
+    for p in (os.path.join(cap, 'showcase/tr', ex['video'], 'marks.tsv'), os.path.join(cap, 'showcase/tr', 'template-' + ex['video'].replace('-', '_'), 'marks.tsv')):
+        if os.path.exists(p): return [r.split('\t')[0] for r in open(p).read().split('\n') if r]
+    return [str(n) for n in range(len(ex['steps']))]
+
+
+def use_tools(cid, cap, examples, groups):
+    """Adımda kullanılan araçlar: anlatım/altyazı cümlesi ([use]) ve araç sayfalarına bağlantılar."""
+    basics = next((e for e in examples if e['id'] == 'basics'), None)
+    for ex in examples:
+        for n, (step, u) in enumerate(zip(ex['steps'], usage.steps(cid, ex, groups, basics, S, step_keys(cap, ex)))):
+            say = usage.sentence(step, u)
+            if say: step['use'] = say
+            step['tools'] = list(dict.fromkeys(r for _, _, r in u['tools'] if r))
+            for g in groups:
+                for t in g['tools']:
+                    if f"{g['id']}/{t['id']}" in step['tools']: t['steps'].append({'example': ex['id'], 'step': n})
 
 
 def link_examples(examples, groups):
@@ -447,8 +469,9 @@ def sketch3d(cap, web, used, missing):
     related(groups)
     poster = 'EXAMPLE' if os.path.exists(os.path.join(cap, 'SKETCH3D/tr/EXAMPLE.png')) else 'SELECT'
     examples = showcase('3d', cap, web, used)
+    use_tools('3d', cap, examples, groups)
     link_examples(examples, groups)
     return {'id': '3d', 'name': WEB['3d']['name'], 'intro': WEB['3d']['intro'], 'shot': examples[0]['poster'] if examples else shot(poster), 'size': examples[0]['size'] if examples else [540, 1171], 'examples': examples, 'groups': groups}
 
 
-main(*sys.argv[1:3])
+if __name__ == "__main__": main(*sys.argv[1:3])

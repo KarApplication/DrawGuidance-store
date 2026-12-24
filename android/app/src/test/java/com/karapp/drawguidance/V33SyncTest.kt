@@ -186,7 +186,7 @@ class V33CatalogSyncTest {
         val newTemplate = bundled.first().copy(key = "srv.test.ucgen", templateKey = "srv.test.ucgen", name = "Sunucu üçgeni")
         val templates = (bundled.drop(1) + bundled.first().copy(name = "Sunucudaki ad") + newTemplate)
         val vectors = CatalogCodec.bundledVectors()
-        val target = vectors.first()
+        val target = vectors.first { ShapeLibrary.find(it.id)?.param == null } // parametreli yerleşik şekil sunucudakiyle değişmez
         val changedVector = target.copy(title = "Sunucudaki çizim")
         val addedVector = target.copy(id = "srv_yeni", title = "Yeni çizim", categoryId = "srv_kat", categoryTitle = "Sunucu")
         val netBytes = ShapeNet::class.java.getResourceAsStream("/shapenet/mode_art.bin")!!.readBytes()

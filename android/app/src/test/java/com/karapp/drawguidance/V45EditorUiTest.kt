@@ -404,7 +404,7 @@ class V45PortraitLabelsTest : V45EditorBase() {
         waitFor { exists("mode_selector") }
         val order = rowButtons("mode_selector").map(::name)
         // v47 dört mod (Seç, Çiz, Ekle, Düzenle) ve yeni grup: Elemanlar, Katmanlar, Özellikler
-        assertEquals(listOf("Seç", "Çiz", "Ekle", "Düzenle", "Elemanlar", "Katmanlar", "Özellikler"), order)
+        assertEquals(listOf("Çiz", "Seç", "Düzenle", "Ekle", "Elemanlar", "Katmanlar", "Özellikler"), order)
         // Ekle eklenecekleri, Seç seçim araçlarını göstermeye devam eder
         compose.onNode(hasContentDescription("Ekle") and hasAnyAncestor(hasTestTag("mode_selector"))).performClick()
         waitFor { vm().mode.value == EditMode.ADD }

@@ -111,7 +111,7 @@ class V13DiagramDropTest : EditorTestBase() {
         // 2) Yeni adım odakta: Renk → dolgu kırmızı, yazı beyaz
         tap(toScreen(center))
         waitFor { compose.onAllNodesWithTag("diagram_focus_panel").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithContentDescription("Renk").performClick()
+        compose.onNode(androidx.compose.ui.test.hasContentDescription("Renk") and androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasTestTag("diagram_focus_panel"))).performClick()
         waitFor { compose.onAllNodesWithTag("part_color_sheet").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithContentDescription("Renk #E53935").performClick()
         waitFor { spec().nodes.last().fillColorHex == "#E53935" }

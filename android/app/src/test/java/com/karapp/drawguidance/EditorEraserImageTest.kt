@@ -62,8 +62,8 @@ class EditorEraserImageTest : EditorTestBase() {
         compose.onNodeWithContentDescription("Fırça Seç").performScrollTo().performClick()
         waitForText("Fosforlu Kalem")
         assertTrue(compose.onAllNodesWithText("Silgi").fetchSemanticsNodes().isEmpty())
-        compose.onNodeWithText("Marker").clickInPopup()
-        waitForDescription("Seçili fırça: Marker")
+        compose.runOnIdle { com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel.lastCreated!!.get()!!.closeBrushPicker() }
+        pickBrush("Marker")
 
         // Fırçaya özgü varsayılan boyutlar; değiştirilen boyut o fırça için hatırlanır
         waitFor { indicatorSize() == "14px" }

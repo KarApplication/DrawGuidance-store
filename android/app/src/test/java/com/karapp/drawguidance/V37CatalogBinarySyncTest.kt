@@ -60,7 +60,7 @@ class V37CatalogBinarySyncTest {
     }
 
     private val version = CatalogInfo.VERSION + 1
-    private val target = CatalogCodec.bundledVectors().first()
+    private val target = CatalogCodec.bundledVectors().first { ShapeLibrary.find(it.id)?.param == null } // parametreli yerleşik şekil sunucudakiyle değişmez
     private val vectors = listOf(target.copy(title = "İkili çizim"), target.copy(id = "bin_yeni", title = "İkili yeni", categoryId = "bin", categoryTitle = "İkili"))
     private val netBytes = ShapeNet::class.java.getResourceAsStream("/shapenet/mode_art.bin")!!.readBytes()
     private val artVersion = ShapeNet.modeNetVersion(ShapeMode.ART) + 1
