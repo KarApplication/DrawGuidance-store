@@ -3,6 +3,7 @@ package com.karapp.drawguidance
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
+import androidx.activity.compose.setContent
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -78,11 +79,11 @@ abstract class V64DocsBase : V33EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = DocsApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
 class V64DocsCapture : V64DocsBase() {
     private fun inventory(kind: CanvasKind) {
         assumeTrue(System.getenv("DG_DOCS") != null)
-        open(kind, "Belge", 1080, 1440)
+        open(kind, if (lang == "en") "My drawing" else "Çizimim", 1080, 1440)
         val lines = ArrayList<String>()
         for (mode in modeToolbar(kind)) {
             compose.runOnIdle { vm().chooseMode(mode) }; settle(6)
@@ -104,4 +105,48 @@ class V64DocsCapture : V64DocsBase() {
     @Test fun vector() = inventory(CanvasKind.ART)
     @Test fun comic() = inventory(CanvasKind.COMIC)
     @Test fun notes() = inventory(CanvasKind.NOTES)
+}
+
+/** 3B çizim ekranının araç listesi ve görüntüleri: her mod, yüzeye boyama ve üst menü. */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], application = DocsApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+class V64Docs3DCapture : V64DocsBase() {
+    private val lines = ArrayList<String>()
+
+    private fun collect(mode: String) {
+        save("SKETCH3D/$lang/$mode")
+        val nodes = ArrayList<SemanticsNode>()
+        compose.onAllNodes(androidx.compose.ui.test.isRoot()).fetchSemanticsNodes().forEach { clickable(it, nodes) }
+        nodes.forEach { n ->
+            // Ekran dışındaki düğme de listelenir; yeri kaydırmadan bağımsız konumundan alınır
+            val p = n.positionInRoot
+            lines += listOf(mode, label(n), p.x.toInt(), p.y.toInt(), p.x.toInt() + n.size.width, p.y.toInt() + n.size.height, n.config.getOrNull(SemanticsProperties.TestTag) ?: "").joinToString("\t")
+        }
+    }
+
+    @Test
+    fun sketch3d() {
+        assumeTrue(System.getenv("DG_DOCS") != null)
+        waitFor { compose.onAllNodes(androidx.compose.ui.test.isRoot()).fetchSemanticsNodes().isNotEmpty() }
+        val k = GlobalContext.get()
+        val vm = com.karapp.drawguidance.ui.screens.sketch3d.Sketch3DViewModel(k.get(), k.get(), null, k.get(), images = k.get())
+        compose.runOnUiThread {
+            compose.activity.setContent {
+                com.karapp.drawguidance.ui.theme.DrawGuidanceTheme(darkTheme = false) { com.karapp.drawguidance.ui.screens.sketch3d.Sketch3DScreen(null, onBack = {}, showIntro = false, vm = vm) }
+            }
+        }
+        waitFor { exists("sketch3d_screen") && vm.currentView() != null }
+        compose.runOnIdle { vm.addPrimitive(com.karapp.drawguidance.content.model3d.PrimitiveKind.CYLINDER) }; settle(6)
+        compose.runOnIdle { vm.addPrimitive(com.karapp.drawguidance.content.model3d.PrimitiveKind.SPHERE) }; settle(6)
+        for (m in com.karapp.drawguidance.ui.screens.sketch3d.SketchMode.entries) {
+            compose.runOnIdle { if (m.name == "SELECT") vm.selectAll(); vm.setMode(m) }; settle(10)
+            collect(m.name)
+        }
+        compose.runOnIdle { vm.setTool(com.karapp.drawguidance.ui.screens.sketch3d.SketchTool.PAINT) }; settle(10)
+        collect("PAINT")
+        compose.onAllNodes(hasTestTag("sketch3d_more"))[0].performClick(); settle(10)
+        collect("MENU")
+        File(out, "SKETCH3D/$lang/tools.tsv").writeText(lines.joinToString("\n"))
+    }
 }

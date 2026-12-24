@@ -22,6 +22,11 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
+/** Belge görüntülerinin dili `DG_DOCS_LANG` ile seçilir (varsayılan Türkçe). */
+class DocsApp : TestDrawGuidanceApp() {
+    override val initialLanguage: String? get() = System.getenv("DG_DOCS_LANG")?.takeIf { it.isNotBlank() } ?: "tr"
+}
+
 /**
  * v64 amaçlarına göre ayrılmış eğitimler: her türün bütün grupları baştan sona oynar, tanıtılan her araç ekranda
  * bulunur, eğitim tuvali değiştirmez. `DG_DOCS=<klasör>` verilirse aynı oynatma web belgelerinin kaynağı olur: grup
@@ -29,13 +34,13 @@ import java.io.File
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xhdpi")
+@Config(sdk = [34], application = DocsApp::class, qualifiers = "w411dp-h891dp-xhdpi")
 class V64TutorialCatalogTest : V32EditorBase() {
     private val docs: File? get() = System.getenv("DG_DOCS")?.let(::File)
     private val lang: String get() = System.getenv("DG_DOCS_LANG") ?: "tr"
 
     private fun open(kind: CanvasKind) {
-        val name = "Eğitim ${kind.name}"
+        val name = if (lang == "en") "My drawing" else "Çizimim"
         waitFor { compose.onAllNodes(androidx.compose.ui.test.isRoot()).fetchSemanticsNodes().isNotEmpty() }
         runBlocking { GlobalContext.get().get<CanvasRepository>().createCanvas(name, 1080, 1440, "#FFFFFF", aiEnabled = false, kind = kind) }
         waitFor { compose.onAllNodes(hasText(name)).fetchSemanticsNodes().isNotEmpty() }
@@ -71,8 +76,8 @@ class V64TutorialCatalogTest : V32EditorBase() {
             for ((i, step) in group.steps.withIndex()) {
                 runUntil(60_000) { vm().tutorial.ui.value?.index == i }
                 // Hedef adım başında (gösterim başlamadan) ya da sonunda görünür: bazı gösterimler modu değiştirir
-                advanceMain(250)
-                var found = target() == step.anchor
+                var found = false
+                repeat(6) { if (!found) { advanceMain(60); found = target() == step.anchor } }
                 if (record) {
                     marks += "$i\t$frame"
                     val deadline = System.currentTimeMillis() + 120_000
@@ -89,15 +94,21 @@ class V64TutorialCatalogTest : V32EditorBase() {
                 advanceMain(250)
                 assertEquals("${i + 1} / ${group.steps.size}", stepText())
                 found = found || target() == step.anchor
-                if (step.anchor != TutorialAnchor.CANVAS && !found) problems += "${group.id} ${i + 1}: ${compose.activity.getString(step.title)} (${step.anchor}) ekranda yok"
+                // Vektörleştirme türleri yalnız gösterim sırasında ekranda (resim adımın sonunda kalkar): hızlı oynatmada yakalanmaz
+                if (step.anchor != TutorialAnchor.CANVAS && !step.anchor.startsWith("vectorize_") && !found) problems += "${group.id} ${i + 1}: ${compose.activity.getString(step.title)} (${step.anchor}) ekranda yok"
                 if (out != null) {
                     // Tuval görüntüsü arka planda hazırlanır: son hali çizilene dek beklenir
+                    val capture = com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialCapture
+                    compose.runOnIdle { capture.cardHidden = true }
                     repeat(4) { Thread.sleep(70); advanceMain(120) }
                     write(File(out, "step-${i + 1}.jpg"), grab())
+                    compose.runOnIdle { capture.cardHidden = false }
                 }
                 next()
             }
             waitFor { !calloutShown() }
+            // "Eğitim tamamlandı" bildirimi sonraki grubun görüntüsüne girmesin
+            if (out != null) advanceMain(6_000)
             assertEquals("${group.id}: eğitim bitince tuval eski haline döner", before, live().strokes.size)
             assertTrue(group.id in vm().tutorial.completed.value)
             if (record) File(out, "marks.tsv").writeText(marks.joinToString("\n"))
@@ -109,6 +120,7 @@ class V64TutorialCatalogTest : V32EditorBase() {
     @Test fun vector() = play(CanvasKind.ART)
     @Test fun comic() = play(CanvasKind.COMIC)
     @Test fun notes() = play(CanvasKind.NOTES)
+    @Test fun kids() = play(CanvasKind.KIDS)
 
     /** Gruplar amaca göre: tekrar eden kimlik yok, adında sürüm ya da "yenilik" yok, her aracın açıklaması var. */
     @Test

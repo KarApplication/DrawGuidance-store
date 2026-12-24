@@ -441,11 +441,14 @@ enum TutorialTools {
                 abs(y.x - x.x) < u * 0.1 ? [] : [TutorialArt.diagram(.CYCLE, FRect(x.x, x.y, y.x, y.y), tutShapeStyle(INK, u * 0.003), DiagramThemes.EDITORIAL)]
             }
         case "v53_tones", "v53_patterns":
-            for (i, k) in (name == "v53_tones" ? ["soft_shadow", "sky", "hatch"] : ["sparkle", "hearts", "stars"]).enumerated() {
+            let keys: [String] = name == "v53_tones" ? ["soft_shadow", "sky", "hatch"] : ["sparkle", "hearts", "stars"]
+            for i in keys.indices {
+                let k = keys[i]
                 guard let pre = ComicTones.ALL.first(where: { $0.key == k }),
                       let s = TutorialArt.shape("RECTANGLE", d.p(0.1, 0.12 + Float(i) * 0.27), d.p(0.9, 0.36 + Float(i) * 0.27), tutShapeStyle("#111111", u * 0.006, fill: "#FFFFFF")) else { continue }
                 await d.place(nil, [s]); await d.pause(200)
-                update(d, [s.id]) { var x = $0; x.shape?.style.tone = ToneFill(id: pre.id, density: pre.density, scale: pre.scale, angle: pre.angle); return x }
+                let tone = ToneFill(id: pre.id, density: pre.density, scale: pre.scale, angle: pre.angle)
+                update(d, [s.id]) { (old: Stroke) -> Stroke in var x = old; x.shape?.style.tone = tone; return x }
                 await d.pause(300)
             }
         case "effects_tab_lines": await d.place(nil, d.host.comicLines(.FOCUS, density: 0.7, area: FRect(w * 0.06, h * 0.1, w * 0.94, h * 0.8), ink: "#111111"))

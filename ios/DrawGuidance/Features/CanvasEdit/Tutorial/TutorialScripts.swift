@@ -59,7 +59,7 @@ enum TutorialScripts {
     private static func artistic() -> [TutorialGroup] {
         let k = CanvasKind.SIMPLE_ART
         var g: [TutorialGroup] = []
-        g.append(group(k, "example", "v64_tg_example_art", "v64_tg_example_art_s", "photo", artBasics.steps, saveStep()))
+        g.append(group(k, "example", "v64_tg_example_art", "v64_tg_example_art_s", "photo", artBasics.steps + saveStep()))
         g.append(group(k, "paint", "v64_tg_paint", "v64_tg_paint_s", "paintbrush", tools(.DRAW, "brush_select"), quickStep(k), tools(.DRAW, "v64_brush_color", "brush_eraser", "fill_color", "v64_at_dynamic", "v56_glitter_brush", "undo")))
         g.append(group(k, "lines", "v64_tg_lines", "v64_tg_lines_s", "line.diagonal", tools(.DRAW, "v64_at_line", "v64_at_ellipse", "v64_at_rect", "v64_at_polygon", "v64_at_polyline", "v64_at_bezier", "v64_at_freehand", "add_pen")))
         g.append(group(k, "layers", "v64_tg_layers", "v64_tg_layers_s", "square.3.layers.3d", tools(.DRAW, "v64_layer_add_paint", "v56_shadow_layer", "v56_light_layer"), blendStep(k), tools(.DRAW, "v56_add_texture", "v64_kr_colorize", "v64_kr_smart_patch")))
@@ -76,7 +76,7 @@ enum TutorialScripts {
     private static func vector() -> [TutorialGroup] {
         let k = CanvasKind.ART
         var g: [TutorialGroup] = []
-        g.append(group(k, "example", "v64_tg_example_vec", "v64_tg_example_vec_s", "photo", artAdd.steps, saveStep()))
+        g.append(group(k, "example", "v64_tg_example_vec", "v64_tg_example_vec_s", "photo", artAdd.steps + saveStep()))
         g.append(group(k, "pens", "v64_tg_vector", "v64_tg_vector_s", "scribble.variable", tools(.DRAW, "v64_vt_pencil", "add_pen", "v64_at_ellipse", "v64_vt_circle", "v64_vt_curvature_circle", "brush_select", "brush_eraser"), quickStep(k), tools(.DRAW, "undo")))
         g.append(group(k, "nodes", "v64_tg_nodes", "v64_tg_nodes_s", "point.topleft.down.to.point.bottomright.curvepath", tools(.EDIT_PICK, "v64_vt_grp_reshape", "v64_vt_grp_path", "edit_nodes", "edit_lines"), only(TutorialV46.art.steps, "v46_tut_addmenu", "v46_tut_selmenu", "v46_tut_scale", "v46_tut_edit")))
         g.append(group(k, "color", "v64_tg_color", "v64_tg_color_s", "paintpalette", tools(.DRAW, "v64_brush_color", "fill_color"), tools(.EDIT_PICK, "v64_gradient_tool", "v64_fx_open", "v56_color_adjust", "v56_pattern", "v56_object_menu", "v56_clone", "v56_opacity_mask")))

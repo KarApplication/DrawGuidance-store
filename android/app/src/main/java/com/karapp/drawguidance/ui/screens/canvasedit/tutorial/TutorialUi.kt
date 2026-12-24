@@ -52,6 +52,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke as DrawStroke
 import androidx.compose.ui.graphics.drawscope.withTransform
@@ -131,6 +132,9 @@ fun Modifier.tutorialAnchor(id: String?): Modifier = if (id == null) this else c
     }
 }
 
+
+/** Web belgelerinin ekran görüntüleri için: açıklama kutusu çizilmez (metni sayfada zaten var), vurgu halkası kalır. */
+internal object TutorialCapture { var cardHidden by mutableStateOf(false) }
 
 /** Eğitimde çizilmekte olan (henüz eklenmemiş) çizgiler; tuvalin üstünde, görünümle birlikte. */
 @Composable
@@ -212,7 +216,7 @@ fun TutorialOverlay(
             // Kutudan araca uzanan nöromorfik ok
             val box = callout?.translate(-origin)
             val target = stepTarget
-            if (box != null && target != null && !onCanvas) {
+            if (box != null && target != null && !onCanvas && !TutorialCapture.cardHidden) {
                 val below = box.top >= target.bottom
                 val x = target.center.x.coerceIn(box.left + 22.dp.toPx(), box.right - 22.dp.toPx())
                 val baseY = if (below) box.top + 1f else box.bottom - 1f
@@ -268,6 +272,7 @@ fun TutorialOverlay(
             )
         } else Box(
             Modifier
+                .graphicsLayer { alpha = if (TutorialCapture.cardHidden) 0f else 1f }
                 .layout { m, c ->
                     val maxW = (c.maxWidth - 2 * margin).coerceAtLeast(0)
                     val p = m.measure(c.copy(minWidth = 0, minHeight = 0, maxWidth = minOf(maxW, with(density) { 400.dp.roundToPx() })))

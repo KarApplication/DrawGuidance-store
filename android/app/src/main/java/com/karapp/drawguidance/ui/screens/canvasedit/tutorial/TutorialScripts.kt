@@ -93,7 +93,7 @@ object TutorialScripts {
     private val artistic: List<TutorialGroup> by lazy {
         val k = CanvasKind.SIMPLE_ART
         listOf(
-            group(k, "example", R.string.v64_tg_example_art, R.string.v64_tg_example_art_s, Icons.Filled.Landscape, artBasics().steps, saveStep()),
+            group(k, "example", R.string.v64_tg_example_art, R.string.v64_tg_example_art_s, Icons.Filled.Landscape, artBasics().steps + saveStep()),
             group(k, "paint", R.string.v64_tg_paint, R.string.v64_tg_paint_s, Icons.Filled.Brush,
                 tools(DRAW, R.string.brush_select), quickStep(k),
                 tools(DRAW, R.string.v64_brush_color, R.string.brush_eraser, R.string.fill_color, R.string.v64_at_dynamic, R.string.v56_glitter_brush, R.string.undo)),
@@ -124,7 +124,7 @@ object TutorialScripts {
     private val vector: List<TutorialGroup> by lazy {
         val k = CanvasKind.ART
         listOf(
-            group(k, "example", R.string.v64_tg_example_vec, R.string.v64_tg_example_vec_s, Icons.Filled.Landscape, artAdd().steps, saveStep()),
+            group(k, "example", R.string.v64_tg_example_vec, R.string.v64_tg_example_vec_s, Icons.Filled.Landscape, artAdd().steps + saveStep()),
             group(k, "pens", R.string.v64_tg_vector, R.string.v64_tg_vector_s, Icons.Filled.Gesture,
                 tools(DRAW, R.string.v64_vt_pencil, R.string.add_pen, R.string.v64_at_ellipse, R.string.v64_vt_circle, R.string.v64_vt_curvature_circle, R.string.brush_select, R.string.brush_eraser), quickStep(k), tools(DRAW, R.string.undo)),
             group(k, "nodes", R.string.v64_tg_nodes, R.string.v64_tg_nodes_s, Icons.Filled.Polyline,

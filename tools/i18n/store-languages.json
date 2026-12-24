@@ -1,0 +1,661 @@
+{
+ "_doc": "v59 K22 (C17) Google Play ve App Store dillerinin birleşimi. phase 0: uygulamada var; 1: ilk ~20 dil (pazar büyüklüğü); 2: kalanlar. play/appStore: mağazanın yerel ayar kodu (null: o mağazada yok).",
+ "languages": [
+  {
+   "code": "tr",
+   "name": "Türkçe",
+   "rtl": false,
+   "play": "tr-TR",
+   "appStore": "tr",
+   "phase": 0
+  },
+  {
+   "code": "en",
+   "name": "English",
+   "rtl": false,
+   "play": "en-US",
+   "appStore": "en-US",
+   "phase": 0
+  },
+  {
+   "code": "ar",
+   "name": "العربية",
+   "rtl": true,
+   "play": "ar",
+   "appStore": "ar-SA",
+   "phase": 0
+  },
+  {
+   "code": "hi",
+   "name": "हिन्दी",
+   "rtl": false,
+   "play": "hi-IN",
+   "appStore": "hi",
+   "phase": 0
+  },
+  {
+   "code": "ja",
+   "name": "日本語",
+   "rtl": false,
+   "play": "ja-JP",
+   "appStore": "ja",
+   "phase": 0
+  },
+  {
+   "code": "kk",
+   "name": "Қазақша",
+   "rtl": false,
+   "play": "kk",
+   "appStore": null,
+   "phase": 0
+  },
+  {
+   "code": "ko",
+   "name": "한국어",
+   "rtl": false,
+   "play": "ko-KR",
+   "appStore": "ko",
+   "phase": 0
+  },
+  {
+   "code": "ru",
+   "name": "Русский",
+   "rtl": false,
+   "play": "ru-RU",
+   "appStore": "ru",
+   "phase": 0
+  },
+  {
+   "code": "zh",
+   "name": "中文（简体）",
+   "rtl": false,
+   "play": "zh-CN",
+   "appStore": "zh-Hans",
+   "phase": 0
+  },
+  {
+   "code": "es",
+   "name": "Español",
+   "rtl": false,
+   "play": "es-ES",
+   "appStore": "es-ES",
+   "phase": 1
+  },
+  {
+   "code": "es-419",
+   "name": "Español (Latinoamérica)",
+   "rtl": false,
+   "play": "es-419",
+   "appStore": "es-MX",
+   "phase": 1
+  },
+  {
+   "code": "pt-BR",
+   "name": "Português (Brasil)",
+   "rtl": false,
+   "play": "pt-BR",
+   "appStore": "pt-BR",
+   "phase": 1
+  },
+  {
+   "code": "pt",
+   "name": "Português (Portugal)",
+   "rtl": false,
+   "play": "pt-PT",
+   "appStore": "pt-PT",
+   "phase": 1
+  },
+  {
+   "code": "fr",
+   "name": "Français",
+   "rtl": false,
+   "play": "fr-FR",
+   "appStore": "fr-FR",
+   "phase": 1
+  },
+  {
+   "code": "de",
+   "name": "Deutsch",
+   "rtl": false,
+   "play": "de-DE",
+   "appStore": "de-DE",
+   "phase": 1
+  },
+  {
+   "code": "it",
+   "name": "Italiano",
+   "rtl": false,
+   "play": "it-IT",
+   "appStore": "it",
+   "phase": 1
+  },
+  {
+   "code": "id",
+   "name": "Bahasa Indonesia",
+   "rtl": false,
+   "play": "id",
+   "appStore": "id",
+   "phase": 1
+  },
+  {
+   "code": "vi",
+   "name": "Tiếng Việt",
+   "rtl": false,
+   "play": "vi",
+   "appStore": "vi",
+   "phase": 1
+  },
+  {
+   "code": "th",
+   "name": "ไทย",
+   "rtl": false,
+   "play": "th",
+   "appStore": "th",
+   "phase": 1
+  },
+  {
+   "code": "pl",
+   "name": "Polski",
+   "rtl": false,
+   "play": "pl-PL",
+   "appStore": "pl",
+   "phase": 1
+  },
+  {
+   "code": "uk",
+   "name": "Українська",
+   "rtl": false,
+   "play": "uk",
+   "appStore": "uk",
+   "phase": 1
+  },
+  {
+   "code": "nl",
+   "name": "Nederlands",
+   "rtl": false,
+   "play": "nl-NL",
+   "appStore": "nl-NL",
+   "phase": 1
+  },
+  {
+   "code": "zh-TW",
+   "name": "中文（繁體）",
+   "rtl": false,
+   "play": "zh-TW",
+   "appStore": "zh-Hant",
+   "phase": 1
+  },
+  {
+   "code": "fa",
+   "name": "فارسی",
+   "rtl": true,
+   "play": "fa",
+   "appStore": null,
+   "phase": 1
+  },
+  {
+   "code": "he",
+   "name": "עברית",
+   "rtl": true,
+   "play": "iw-IL",
+   "appStore": "he",
+   "phase": 1
+  },
+  {
+   "code": "ur",
+   "name": "اردو",
+   "rtl": true,
+   "play": "ur",
+   "appStore": null,
+   "phase": 1
+  },
+  {
+   "code": "bn",
+   "name": "বাংলা",
+   "rtl": false,
+   "play": "bn-BD",
+   "appStore": "bn",
+   "phase": 1
+  },
+  {
+   "code": "ms",
+   "name": "Bahasa Melayu",
+   "rtl": false,
+   "play": "ms",
+   "appStore": "ms",
+   "phase": 1
+  },
+  {
+   "code": "fil",
+   "name": "Filipino",
+   "rtl": false,
+   "play": "fil",
+   "appStore": null,
+   "phase": 1
+  },
+  {
+   "code": "sv",
+   "name": "Svenska",
+   "rtl": false,
+   "play": "sv-SE",
+   "appStore": "sv",
+   "phase": 1
+  },
+  {
+   "code": "ro",
+   "name": "Română",
+   "rtl": false,
+   "play": "ro",
+   "appStore": "ro",
+   "phase": 1
+  },
+  {
+   "code": "cs",
+   "name": "Čeština",
+   "rtl": false,
+   "play": "cs-CZ",
+   "appStore": "cs",
+   "phase": 1
+  },
+  {
+   "code": "el",
+   "name": "Ελληνικά",
+   "rtl": false,
+   "play": "el-GR",
+   "appStore": "el",
+   "phase": 2
+  },
+  {
+   "code": "hu",
+   "name": "Magyar",
+   "rtl": false,
+   "play": "hu-HU",
+   "appStore": "hu",
+   "phase": 2
+  },
+  {
+   "code": "da",
+   "name": "Dansk",
+   "rtl": false,
+   "play": "da-DK",
+   "appStore": "da",
+   "phase": 2
+  },
+  {
+   "code": "fi",
+   "name": "Suomi",
+   "rtl": false,
+   "play": "fi-FI",
+   "appStore": "fi",
+   "phase": 2
+  },
+  {
+   "code": "no",
+   "name": "Norsk",
+   "rtl": false,
+   "play": "no-NO",
+   "appStore": "no",
+   "phase": 2
+  },
+  {
+   "code": "sk",
+   "name": "Slovenčina",
+   "rtl": false,
+   "play": "sk",
+   "appStore": "sk",
+   "phase": 2
+  },
+  {
+   "code": "bg",
+   "name": "Български",
+   "rtl": false,
+   "play": "bg",
+   "appStore": "bg",
+   "phase": 2
+  },
+  {
+   "code": "hr",
+   "name": "Hrvatski",
+   "rtl": false,
+   "play": "hr",
+   "appStore": "hr",
+   "phase": 2
+  },
+  {
+   "code": "sr",
+   "name": "Српски",
+   "rtl": false,
+   "play": "sr",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "sl",
+   "name": "Slovenščina",
+   "rtl": false,
+   "play": "sl",
+   "appStore": "sl",
+   "phase": 2
+  },
+  {
+   "code": "lt",
+   "name": "Lietuvių",
+   "rtl": false,
+   "play": "lt",
+   "appStore": "lt",
+   "phase": 2
+  },
+  {
+   "code": "lv",
+   "name": "Latviešu",
+   "rtl": false,
+   "play": "lv",
+   "appStore": "lv",
+   "phase": 2
+  },
+  {
+   "code": "et",
+   "name": "Eesti",
+   "rtl": false,
+   "play": "et",
+   "appStore": "et",
+   "phase": 2
+  },
+  {
+   "code": "ca",
+   "name": "Català",
+   "rtl": false,
+   "play": "ca",
+   "appStore": "ca",
+   "phase": 2
+  },
+  {
+   "code": "eu",
+   "name": "Euskara",
+   "rtl": false,
+   "play": "eu-ES",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "gl",
+   "name": "Galego",
+   "rtl": false,
+   "play": "gl-ES",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "az",
+   "name": "Azərbaycanca",
+   "rtl": false,
+   "play": "az-AZ",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "uz",
+   "name": "Oʻzbekcha",
+   "rtl": false,
+   "play": "uz",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "ky",
+   "name": "Кыргызча",
+   "rtl": false,
+   "play": "ky-KG",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "mn",
+   "name": "Монгол",
+   "rtl": false,
+   "play": "mn-MN",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "ka",
+   "name": "ქართული",
+   "rtl": false,
+   "play": "ka-GE",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "hy",
+   "name": "Հայերեն",
+   "rtl": false,
+   "play": "hy-AM",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "be",
+   "name": "Беларуская",
+   "rtl": false,
+   "play": "be",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "sq",
+   "name": "Shqip",
+   "rtl": false,
+   "play": "sq",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "mk",
+   "name": "Македонски",
+   "rtl": false,
+   "play": "mk-MK",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "is",
+   "name": "Íslenska",
+   "rtl": false,
+   "play": "is-IS",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "af",
+   "name": "Afrikaans",
+   "rtl": false,
+   "play": "af",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "sw",
+   "name": "Kiswahili",
+   "rtl": false,
+   "play": "sw",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "am",
+   "name": "አማርኛ",
+   "rtl": false,
+   "play": "am",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "zu",
+   "name": "isiZulu",
+   "rtl": false,
+   "play": "zu",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "ta",
+   "name": "தமிழ்",
+   "rtl": false,
+   "play": "ta-IN",
+   "appStore": "ta",
+   "phase": 2
+  },
+  {
+   "code": "te",
+   "name": "తెలుగు",
+   "rtl": false,
+   "play": "te-IN",
+   "appStore": "te",
+   "phase": 2
+  },
+  {
+   "code": "mr",
+   "name": "मराठी",
+   "rtl": false,
+   "play": "mr-IN",
+   "appStore": "mr",
+   "phase": 2
+  },
+  {
+   "code": "gu",
+   "name": "ગુજરાતી",
+   "rtl": false,
+   "play": "gu",
+   "appStore": "gu",
+   "phase": 2
+  },
+  {
+   "code": "kn",
+   "name": "ಕನ್ನಡ",
+   "rtl": false,
+   "play": "kn-IN",
+   "appStore": "kn",
+   "phase": 2
+  },
+  {
+   "code": "ml",
+   "name": "മലയാളം",
+   "rtl": false,
+   "play": "ml-IN",
+   "appStore": "ml",
+   "phase": 2
+  },
+  {
+   "code": "pa",
+   "name": "ਪੰਜਾਬੀ",
+   "rtl": false,
+   "play": "pa",
+   "appStore": "pa",
+   "phase": 2
+  },
+  {
+   "code": "or",
+   "name": "ଓଡ଼ିଆ",
+   "rtl": false,
+   "play": null,
+   "appStore": "or",
+   "phase": 2
+  },
+  {
+   "code": "si",
+   "name": "සිංහල",
+   "rtl": false,
+   "play": "si-LK",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "ne",
+   "name": "नेपाली",
+   "rtl": false,
+   "play": "ne-NP",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "km",
+   "name": "ខ្មែរ",
+   "rtl": false,
+   "play": "km-KH",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "lo",
+   "name": "ລາວ",
+   "rtl": false,
+   "play": "lo-LA",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "my",
+   "name": "မြန်မာ",
+   "rtl": false,
+   "play": "my-MM",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "rm",
+   "name": "Rumantsch",
+   "rtl": false,
+   "play": "rm",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "zh-HK",
+   "name": "中文（香港）",
+   "rtl": false,
+   "play": "zh-HK",
+   "appStore": null,
+   "phase": 2
+  },
+  {
+   "code": "en-GB",
+   "name": "English (UK)",
+   "rtl": false,
+   "play": "en-GB",
+   "appStore": "en-GB",
+   "phase": 2
+  },
+  {
+   "code": "fr-CA",
+   "name": "Français (Canada)",
+   "rtl": false,
+   "play": "fr-CA",
+   "appStore": "fr-CA",
+   "phase": 2
+  },
+  {
+   "code": "en-AU",
+   "name": "English (Australia)",
+   "rtl": false,
+   "play": "en-AU",
+   "appStore": "en-AU",
+   "phase": 2
+  },
+  {
+   "code": "en-CA",
+   "name": "English (Canada)",
+   "rtl": false,
+   "play": "en-CA",
+   "appStore": "en-CA",
+   "phase": 2
+  },
+  {
+   "code": "es-US",
+   "name": "Español (EE. UU.)",
+   "rtl": false,
+   "play": "es-US",
+   "appStore": null,
+   "phase": 2
+  }
+ ]
+}
