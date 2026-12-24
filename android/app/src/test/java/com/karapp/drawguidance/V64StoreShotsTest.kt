@@ -14,7 +14,6 @@ import com.karapp.drawguidance.data.share.SharePackage
 import com.karapp.drawguidance.data.share.ShareWire
 import com.karapp.drawguidance.data.templates.CanvasTemplates
 import com.karapp.drawguidance.ui.screens.canvasedit.EditMode
-import com.karapp.drawguidance.ui.screens.canvasedit.PanelTab
 import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -70,7 +69,7 @@ abstract class V64StoreShotsBase(private val device: String) : V32EditorBase() {
     @Test
     fun vector2() {
         wanted("vektor-2"); openPackage("vector-isometric")
-        compose.runOnIdle { vm().togglePanel(PanelTab.ELEMENTS) }
+        compose.runOnIdle { vm().chooseMode(EditMode.SELECT); vm().selectAt(900f, 600f, 4f) }
         take("vektor-2")
     }
 
@@ -79,7 +78,7 @@ abstract class V64StoreShotsBase(private val device: String) : V32EditorBase() {
     @Test
     fun art2() {
         wanted("sanat-2"); openPackage("art-sunflowers")
-        compose.runOnIdle { vm().chooseMode(EditMode.DRAW); vm().togglePanel(PanelTab.LAYERS) }
+        compose.runOnIdle { vm().chooseMode(EditMode.DRAW); vm().quickBrush.setOpen(true) }
         take("sanat-2")
     }
 
