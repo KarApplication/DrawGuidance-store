@@ -48,11 +48,11 @@ object OrbitMp4 {
      * [frame] i. karenin ARGB pikselleri (boyu w·h). [hevc] true ise H.265. v59 madde 5: kareler [workers] iş parçacığında
      * aynı anda çizilir, kodlayıcıya sırayla verilir.
      */
-    fun encode(out: File, w: Int, h: Int, fps: Int, frames: Int, hevc: Boolean = false, workers: Int = 1, cancelled: () -> Boolean = { false }, frame: (Int) -> IntArray) {
+    fun encode(out: File, w: Int, h: Int, fps: Int, frames: Int, hevc: Boolean = false, workers: Int = 1, cancelled: () -> Boolean = { false }, bitrate: Int = w * h * 4, frame: (Int) -> IntArray) {
         val mime = if (hevc) MediaFormat.MIMETYPE_VIDEO_HEVC else MIME
         val format = MediaFormat.createVideoFormat(mime, w, h).apply {
             setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
-            setInteger(MediaFormat.KEY_BIT_RATE, w * h * 4)
+            setInteger(MediaFormat.KEY_BIT_RATE, bitrate)
             setInteger(MediaFormat.KEY_FRAME_RATE, fps)
             setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
         }

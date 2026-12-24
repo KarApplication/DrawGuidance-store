@@ -62,7 +62,7 @@ class CanvasTransfer(
         is TransferTarget.Existing -> repository.getCanvas(target.canvasId)
         is TransferTarget.New -> {
             val t = target.kind.defaultSize
-            repository.createCanvas(name, t.width, t.height, "#FFFFFF", aiEnabled = true, kind = target.kind)
+            repository.createCanvas(name, t.width, t.height, "#FFFFFF", aiEnabled = true, kind = target.kind, basicLessons = true)
         }
     }
 

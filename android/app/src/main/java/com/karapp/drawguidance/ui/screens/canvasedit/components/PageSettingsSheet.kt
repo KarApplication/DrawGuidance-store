@@ -43,6 +43,8 @@ fun PageSettingsSheet(
     pageCount: Int,
     onChange: (PageSettings) -> Unit,
     onDismiss: () -> Unit,
+    /** v64 K23 ders kapsamı anahtarı (yalnız not almada). */
+    lessons: Boolean = false,
 ) {
     val colors = NeuTheme.colors
     NeuSheet(onDismiss) {
@@ -85,6 +87,13 @@ fun PageSettingsSheet(
                 onText = { onChange(settings.copy(footer = it)) }, onAlign = { onChange(settings.copy(footerAlign = it)) },
                 onSize = { onChange(settings.copy(footerSize = it)) },
             )
+            if (lessons) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.v64_lessons_switch), style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.v64_lessons_hint), style = MaterialTheme.typography.bodySmall, color = colors.contentMuted)
+                }
+                NeuSwitch(!settings.basicLessons, { onChange(settings.copy(basicLessons = !it)) }, Modifier.testTag("page_lessons_switch"))
+            }
             NeuButton(stringResource(R.string.v40_done), onDismiss, Modifier.fillMaxWidth().testTag("page_settings_done"), primary = true, icon = Icons.Filled.Check)
         }
     }

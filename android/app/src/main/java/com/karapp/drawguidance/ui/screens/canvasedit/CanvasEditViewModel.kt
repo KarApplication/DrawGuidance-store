@@ -771,6 +771,8 @@ class CanvasEditViewModel(
     }
 
     val animation = com.karapp.drawguidance.ui.screens.canvasedit.state.AnimationController(store, this, imagesRepository, layerOps)
+    /** v64 F7 bütün sayfayı canlandırmalarıyla GIF/MP4 kaydetme. */
+    val pageAnim = com.karapp.drawguidance.ui.screens.canvasedit.state.PageAnimController(store, this, imagesRepository, prefs) { paramShapes.stopAnim(); paramShapes.lastAnim }
     private val imageEdit = ImageEditController(store, this)
     private val models3d = com.karapp.drawguidance.ui.screens.canvasedit.state.Model3DController(store, this, assetStore, model3dRepository)
     // v17: çizim düzeltme önerisi ayarsız, Çiz modunda hep açık
@@ -2533,6 +2535,7 @@ class CanvasEditViewModel(
             val created = runCatching {
                 repository.createCanvas(
                     name, c.width, c.height, c.backgroundColorHex, c.aiEnabled, c.kind, 1, folderId = c.folderId, background = c.background,
+                    basicLessons = c.pageSettings.basicLessons,
                 )
             }.getOrNull() ?: return@launch
             com.karapp.drawguidance.ui.screens.canvasedit.challenge.PracticeHandoff.put(created.localId, index)
@@ -2795,11 +2798,14 @@ class CanvasEditViewModel(
     fun closeSaveDialog() { images.closeSaveDialog(); _saveTab.value = null }
 
     /** v42 birleşik Kaydet penceresinin sekmeleri: resim, PDF ve (çizgi romanda) CBZ. */
-    enum class SaveTab { IMAGE, PDF, CBZ, SVG, PSD, DXF, TIMELAPSE }
+    enum class SaveTab { IMAGE, PDF, CBZ, SVG, PSD, DXF, PAGE_ANIM, TIMELAPSE }
 
     private val _saveTab = MutableStateFlow<SaveTab?>(null)
     /** v42 açık birleşik Kaydet penceresinin sekmesi (null: kapalı). */
     val saveTab: StateFlow<SaveTab?> = _saveTab.asStateFlow()
+
+    /** v64 K23 not tuvali Temel mi (ders şekilleri ve formülleri yalnız lise düzeyi). */
+    fun basicLessons(): Boolean = canvas.value?.let { it.kind.isNotes && it.pageSettings.basicLessons } == true
 
     /** v42 bu tuval türünde pencerede bulunan sekmeler (çocuk tuvalinde yalnız resim). */
     fun saveTabs(): List<SaveTab> = when (canvas.value?.kind) {
@@ -2807,6 +2813,8 @@ class CanvasEditViewModel(
         com.karapp.drawguidance.data.model.CanvasKind.NOTES, com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_NOTES -> listOf(SaveTab.PDF, SaveTab.IMAGE)
         else -> listOf(SaveTab.IMAGE)
     } + (if (docTabsOn()) listOf(SaveTab.SVG, SaveTab.PSD, SaveTab.DXF) else emptyList()) +
+        // v64 F7 canlandırılabilir ders şekli olan tuvalde sayfa GIF/MP4
+        (if (pageAnim.available()) listOf(SaveTab.PAGE_ANIM) else emptyList()) +
         // v59 K14c zaman atlamalı kayıt (çocuk tuvalinde yok)
         (if (canvas.value?.kind != com.karapp.drawguidance.data.model.CanvasKind.KIDS) listOf(SaveTab.TIMELAPSE) else emptyList())
 

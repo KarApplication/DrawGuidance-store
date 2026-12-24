@@ -50,7 +50,8 @@ final class CanvasStore: ObservableObject {
     /// Yeni tuval (Android `CanvasRepository.createCanvas`). v45 çizgi roman kapakla başlar: ilk sayfa kapak, ardından
     /// [pageCount] boş sayfa; tuval kapaktan sonraki ilk sayfada açılır.
     func create(kind: CanvasKind, name: String, width: Int, height: Int, paperHex: String = "#FFFFFF", aiEnabled: Bool = true,
-                pageCount: Int = 1, background: BackgroundSpec = BackgroundSpec(), cover: [Stroke]? = nil, folderId: String? = nil) -> CanvasUi {
+                pageCount: Int = 1, background: BackgroundSpec = BackgroundSpec(), cover: [Stroke]? = nil, folderId: String? = nil,
+                basicLessons: Bool = false) -> CanvasUi {
         let now = Self.nowMs()
         let n = min(max(pageCount, 1), max(kind.maxPages - (cover != nil ? 1 : 0), 1))
         var pages: [[Stroke]] = Array(repeating: [], count: n)
@@ -63,13 +64,14 @@ final class CanvasStore: ObservableObject {
             c.currentPage = 1
         }
         c.background = background
+        c.pageSettings.basicLessons = basicLessons && kind.isNotes // v64 K23
         c.folderId = folderId
         save(c)
         return canvases.first { $0.localId == c.localId } ?? c
     }
 
     /// v46 hazır şablondan tuval (Android `createFromTemplate`): boyut, kâğıt, arka plan, sayfalar ve resimler şablondan.
-    func createFromTemplate(_ t: PreparedTemplate, kind: CanvasKind, name: String, aiEnabled: Bool, folderId: String? = nil,
+    func createFromTemplate(_ t: PreparedTemplate, kind: CanvasKind, name: String, aiEnabled: Bool, folderId: String? = nil, basicLessons: Bool = false,
                             saveAsset: (String, String, Data, TemplateAsset) -> Void = { _, _, _, _ in }) -> CanvasUi {
         let now = Self.nowMs()
         let localId = UUID().uuidString.lowercased()
@@ -82,6 +84,7 @@ final class CanvasStore: ObservableObject {
         c.guide = t.guide
         c.currentPage = min(max(t.meta.currentPage, 0), c.pages.count - 1)
         if !t.pageBackgrounds.isEmpty { c.pageBackgrounds = t.pageBackgrounds }
+        c.pageSettings.basicLessons = basicLessons && kind.isNotes // v64 K23
         c.folderId = folderId
         save(c)
         return canvases.first { $0.localId == c.localId } ?? c

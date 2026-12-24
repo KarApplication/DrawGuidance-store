@@ -31,7 +31,16 @@ class V40ExportController(
     fun setPageSettings(settings: PageSettings) {
         val current = store.canvas.value ?: return
         if (current.pageSettings == settings) return
+        // v64 K23 ders kapsamı geri alınabilir (tek adım); öteki sayfa ayarları görünüm ayarıdır
+        if (current.pageSettings.basicLessons != settings.basicLessons) store.commitLessonScope(settings.basicLessons)
+        if (store.canvas.value?.pageSettings == settings) return
         store.updateCanvas { it.copy(pageSettings = settings) }
+        save(settings)
+    }
+
+    init { store.onPageSettings = ::save }
+
+    private fun save(settings: PageSettings) {
         host.scope.launch {
             runCatching { savePageSettings(store.canvasLocalId, settings) }
                 .onFailure { com.karapp.drawguidance.diagnostics.AppLog.e("PageSettings", "Sayfa ayarları kaydedilemedi", it) }

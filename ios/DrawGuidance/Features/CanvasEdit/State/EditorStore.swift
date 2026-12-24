@@ -72,6 +72,8 @@ final class EditorStore: ObservableObject {
 
     /// v24 sayfaların kendi arka planları değişince (kaydetmek için).
     var onPageBackgrounds: ((CanvasUi) -> Void)?
+    /// v64 K23 ders kapsamı değişince ya da geri alınınca (kaydetmek için).
+    var onPageSettings: ((PageSettings) -> Void)?
 
     init(saveQueue: CanvasSaveQueue?, canvasLocalId: String, clock: @escaping () -> Int64 = { Int64(ProcessInfo.processInfo.systemUptime * 1000) }) {
         self.saveQueue = saveQueue
@@ -273,6 +275,18 @@ final class EditorStore: ObservableObject {
         refreshHistoryFlags()
     }
 
+    /// v64 K23 not tuvalinin ders kapsamı (`basic`: Temel); tek geri alma adımı, çizimlere dokunmaz.
+    func commitLessonScope(_ basic: Bool) {
+        guard let current = canvas, current.pageSettings.basicLessons != basic else { return }
+        var c = current; c.pageSettings.basicLessons = basic
+        canvas = c
+        if sandbox == nil { onPageSettings?(c.pageSettings) }
+        var before = stateOf(current), after = stateOf(c)
+        before.basicLessons = !basic; after.basicLessons = basic
+        history.record(before: before, after: after, key: nil, now: clock())
+        refreshHistoryFlags()
+    }
+
     // MARK: v43 geçici önizleme
 
     private var previewBase: CanvasUi?
@@ -452,7 +466,9 @@ final class EditorStore: ObservableObject {
         c.pages = state.pages; c.width = state.width; c.height = state.height
         c.backgroundColorHex = state.background; c.currentPage = pageIndex; c.layers = state.layers
         c.pageBackgrounds = state.pageBackgrounds; c.background = shared
+        if let basic = state.basicLessons { c.pageSettings.basicLessons = basic }
         canvas = c
+        if state.basicLessons != nil && sandbox == nil { onPageSettings?(c.pageSettings) }
         if (pageBackgroundsChanged || sharedChanged) && sandbox == nil { onPageBackgrounds?(c) }
         if visual { visualVersion += 1 }
         if !selectedIds.isEmpty {

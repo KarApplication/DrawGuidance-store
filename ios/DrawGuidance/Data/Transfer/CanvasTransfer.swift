@@ -26,7 +26,7 @@ final class CanvasTransfer {
     private func resolve(_ target: TransferTarget, _ name: String) -> CanvasUi? {
         switch target {
         case let .existing(id): return repository.getCanvas(id)
-        case let .new(kind): return repository.create(kind: kind, name: name)
+        case let .new(kind): return repository.create(kind: kind, name: name, width: kind.defaultSize.width, height: kind.defaultSize.height, basicLessons: true)
         }
     }
 

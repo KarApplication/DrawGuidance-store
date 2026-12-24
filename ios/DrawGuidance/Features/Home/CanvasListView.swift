@@ -6,7 +6,7 @@ import SwiftUI
 enum CanvasCreator {
     static func create(_ r: CanvasFormResult, store: CanvasStore, assets: CanvasAssetStore = .shared, folderId: String? = nil) -> CanvasUi {
         if let tid = r.templateId, let t = CanvasTemplates.prepare(tid, canvasName: r.name) {
-            return store.createFromTemplate(t, kind: r.kind, name: r.name, aiEnabled: r.aiEnabled, folderId: folderId) { canvasId, id, bytes, a in
+            return store.createFromTemplate(t, kind: r.kind, name: r.name, aiEnabled: r.aiEnabled, folderId: folderId, basicLessons: !r.advancedLessons) { canvasId, id, bytes, a in
                 assets.saveData(canvasId, bytes, a.mime, id: id, width: a.w, height: a.h)
             }
         }
@@ -14,7 +14,7 @@ enum CanvasCreator {
         if bg.imageId == BackgroundPickerView.GALLERY_PENDING { bg.imageId = nil }
         let cover = r.kind == .COMIC ? ComicCover.build(r.width, r.height, r.name, ComicCover.subtitlePlaceholder()) : nil
         let made = store.create(kind: r.kind, name: r.name, width: r.width, height: r.height, paperHex: r.paperHex, aiEnabled: r.aiEnabled,
-                                pageCount: r.pageCount, background: bg, cover: cover, folderId: folderId)
+                                pageCount: r.pageCount, background: bg, cover: cover, folderId: folderId, basicLessons: !r.advancedLessons)
         if let data = r.galleryData { applyGallery(made.localId, bg, data, store: store, assets: assets) }
         return made
     }
@@ -144,9 +144,10 @@ struct CanvasListView: View {
         }
         .sheet(item: $editing) { c in
             CanvasFormSheet(isEditMode: true, kind: c.kind, kindChoices: [c.kind], name: c.name, width: c.width, height: c.height,
-                            paperHex: c.backgroundColorHex, aiEnabled: c.aiEnabled, background: c.background) { r in
+                            paperHex: c.backgroundColorHex, aiEnabled: c.aiEnabled, background: c.background, advancedLessons: !c.pageSettings.basicLessons) { r in
                 store.updateSettings(c.localId, name: r.name, width: r.width, height: r.height, background: r.paperHex)
                 store.setAiEnabled(c.localId, r.aiEnabled)
+                if c.kind.isNotes && c.pageSettings.basicLessons == r.advancedLessons { var s = c.pageSettings; s.basicLessons = !r.advancedLessons; store.savePageSettings(c.localId, s) }
                 var bg = r.background
                 if bg.imageId == BackgroundPickerView.GALLERY_PENDING { bg.imageId = nil }
                 store.saveBackgroundSpec(c.localId, bg, c.pageBackgrounds)

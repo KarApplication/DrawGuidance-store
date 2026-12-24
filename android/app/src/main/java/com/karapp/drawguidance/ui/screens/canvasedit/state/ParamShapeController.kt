@@ -114,6 +114,8 @@ class ParamShapeController(
 
     private val _anim = MutableStateFlow<Anim?>(null)
     val anim: StateFlow<Anim?> = _anim.asStateFlow()
+    /** v64 F7 şekillerin bu oturumdaki son canlandırma ayarı (sayfa GIF/MP4 olarak kaydedilirken kullanılır). */
+    val lastAnim = HashMap<String, Anim>()
     private var animJob: kotlinx.coroutines.Job? = null
     private val animScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main.immediate + kotlinx.coroutines.SupervisorJob())
 
@@ -162,6 +164,7 @@ class ParamShapeController(
     /** Canlandırmayı durdurur; şekil eski haline döner. */
     fun stopAnim() {
         animJob?.cancel(); animJob = null
+        _anim.value?.let { lastAnim[it.strokeId] = it }
         if (_anim.value != null) { _anim.value = null; store.endPreview() }
     }
 

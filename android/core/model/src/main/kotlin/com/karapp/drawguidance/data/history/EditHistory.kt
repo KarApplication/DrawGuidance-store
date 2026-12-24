@@ -27,6 +27,8 @@ data class DocumentState(
      * ve gradyan da bu adımın haline döner; false iken yalnız resmin yeri ve boyu.
      */
     val sharedBackgroundFull: Boolean = false,
+    /** v64 K23 ders kapsamı (yalnız bu ayarın değiştiği adımda; null: bu adımda değişmedi). */
+    val basicLessons: Boolean? = null,
 )
 
 /**

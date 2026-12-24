@@ -53,6 +53,16 @@ enum ShapePicker {
         return featured + builtins + graphs + libraryCategories(kind)
     }
 
+    /// v64 K23 Temel not tuvalinde görünen kategoriler: ileri ders şekilleri çıkar, boş kalan kategori gizlenir.
+    static func categories(_ kind: CanvasKind, basicLessons: Bool) -> [PickerCategory] {
+        let all = categories(kind)
+        if !basicLessons || !kind.isNotes { return all }
+        return all.compactMap { c in
+            let items = c.items.filter(LessonLevel.basic)
+            return items.isEmpty ? nil : PickerCategory(id: c.id, title: c.title, section: c.section, items: items)
+        }
+    }
+
     static let ART_NATURE = "art_nature"
     static let ART_OBJECTS = "art_objects"
     static let LOGO = "gen_logo"
@@ -149,6 +159,8 @@ struct ShapePickerView: View {
     var graphs: Bool? = nil
     /// v52 başlık (nil: Şekiller).
     var title: String? = nil
+    /// v64 K23 Temel not tuvali: yalnız lise düzeyi ders şekilleri.
+    var basicLessons = false
     let onPick: (String) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var selected: String?
@@ -157,7 +169,7 @@ struct ShapePickerView: View {
     static let GRAPH_CATEGORIES: Set<String> = ["graphs", "curves"]
 
     private var cats: [PickerCategory] {
-        let all = ShapePicker.categories(kind)
+        let all = ShapePicker.categories(kind, basicLessons: basicLessons)
         switch graphs {
         case nil: return all
         case true?: return all.filter { Self.GRAPH_CATEGORIES.contains($0.id) }

@@ -101,11 +101,13 @@ fun ShapePickerModal(
     onNewModel3d: () -> Unit = {},
     /** v52 not almada grafikler ayrı pencerede: true yalnız grafikler, false grafikler hariç, null hepsi. */
     graphs: Boolean? = null,
+    /** v64 K23 Temel not tuvali: yalnız lise düzeyi ders şekilleri. */
+    basicLessons: Boolean = false,
 ) {
     val colors = NeuTheme.colors
     val context = androidx.compose.ui.platform.LocalContext.current
-    val categories = remember(kind, convertOnly, graphs) {
-        val all = if (convertOnly) ShapeRegistry.convertible(kind) else ShapeRegistry.categories(kind)
+    val categories = remember(kind, convertOnly, graphs, basicLessons) {
+        val all = if (convertOnly) ShapeRegistry.convertible(kind) else ShapeRegistry.categories(kind, basicLessons)
         when (graphs) { null -> all; true -> all.filter { it.id in ShapeRegistry.GRAPH_CATEGORIES }; false -> all.filterNot { it.id in ShapeRegistry.GRAPH_CATEGORIES } }
     }
     val models3dSection = stringResource(R.string.model3d_my_models)

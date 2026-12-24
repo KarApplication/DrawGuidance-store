@@ -336,7 +336,7 @@ fun HomeScreen(
                     backgroundColorHex = result.backgroundColorHex, aiEnabled = result.aiEnabled,
                     onCreated = onOpenCanvas, kind = result.kind, pageCount = result.pageCount,
                     background = result.background, galleryUri = result.galleryUri,
-                    templateId = result.templateId,
+                    templateId = result.templateId, advancedLessons = result.advancedLessons,
                 )
             },
         )

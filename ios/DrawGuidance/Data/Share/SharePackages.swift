@@ -242,7 +242,7 @@ final class SharePackages {
                 return o
             }
         }
-        if !settings.isEmpty, let d = try? JSONEncoder().encode(settings), let o = try? JSONSerialization.jsonObject(with: d) { obj["pageSettings"] = o }
+        if !settings.isDefault, let d = try? JSONEncoder().encode(settings), let o = try? JSONSerialization.jsonObject(with: d) { obj["pageSettings"] = o }
         if obj.isEmpty { return "" }
         guard let d = try? JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys]) else { return "" }
         return String(data: d, encoding: .utf8) ?? ""

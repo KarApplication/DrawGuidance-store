@@ -2721,6 +2721,7 @@ fun CanvasEditScreen(
                 // v25 3B şekiller artık Ekle menüsünde ayrı "3B şekil ekle" seçeneğinde
                 // v52 not almada grafikler ayrı "Grafik ekle" penceresinde
                 graphs = if (kind.isNotes) shapePickerGraphsOnly else null,
+                basicLessons = viewModel.basicLessons(),
                 title = if (kind.isNotes && shapePickerGraphsOnly) stringResource(R.string.v52_add_graph) else null,
             )
         }
@@ -2997,6 +2998,7 @@ fun CanvasEditScreen(
                 onSelect = viewModel::selectFormula,
                 // v33 basit not almada 10 temel formül
                 only = com.karapp.drawguidance.ui.drawing.SimpleCatalog.formulas(kind),
+                basicLessons = viewModel.basicLessons(),
             )
         }
         if ((inkColorOpen || colorSheet != null) && selectedIds.isNotEmpty()) {

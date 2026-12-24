@@ -285,6 +285,13 @@ menü), `@Ignore` edildi.
 - Etiketler `SciLang.look` ile çevrilir (uygulama açılışta verir); yazının sonundaki `SciLang.KEEP` yeniden çevrilmesini önler.
 - Testler: Android bütün `:core:content` paketi geçti; iOS `SciModelsTests`, `SciBioTests`. Kotlin ve Swift çizimleri uç değerlerle 830.101 satırlık dökümde aynı.
 
+### K13k (tamam, 24 Aralık 2026): fizik F7, hareketli not sayfasının GIF ve MP4 dışa aktarımı
+
+- Kaydet penceresinde **Canlandırma** sekmesi (`SaveTab.PAGE_ANIM`, yalnız canlandırılabilen şekil olan not sayfasında): GIF / MP4, süre (bir tur ya da saniye), hız, kare sayısı, boyut, saydam arka plan (GIF), döngü; tahmini dosya boyutu.
+- `PageAnim` (kare hesabı, ortak tur süresi), `SmartGif` (sayfa paleti, kare farkı, aynı kareleri birleştirme, saydamlık): iki platformda aynı baytlar. MP4 `OrbitMp4` / `OrbitVideo` ile (bit hızı parametresi eklendi).
+- Seçim hatırlanır (`EditorPrefsStore.pageAnimChoice`). Metinler `v64_pa_*` (38, 9 dil).
+- Testler: çekirdek ve uygulama `V64K13PageAnimTest`, iOS `V64K13PageAnimTests` (GIF baytları Android ile karşılaştırılır).
+
 ### K13j (tamam, 24 Aralık 2026): fizik F2 kalanı (birim, görünürlük) ve F6 (canlandırmanın geometri, kimya ve uzaya yayılması)
 
 **F2 kalanı:** `Units.kt`/`Units.swift` (`__u:<taban birim>` = seçilen birim; formül satırı, yazılan değer, köşe yazısı, çözüm adımı ve sürgü adı seçilen birimde; hesap hep taban birimde), `ParamValues.HIDE` (`__hide`: "a" oklar, "n" adlar, "v" değerler). Arayüz: satırda cetvel düğmesi (`param_show_toggle`) → `param_show_row` (`param_show_a|n|v`, `param_unit_<taban>_<birim>`). Oklar `VectorBuilder.arrowGroup` ile işaretlenir.
@@ -331,13 +338,22 @@ Android testleri 8 GB ortamda: `--max-workers=1`, `-Pkotlin.compiler.execution.s
 - **K20:** not almada alttaki Seç panelinin düğmeleri tek satır, yatay kaydırmalı (`ModeBar(scrollTiles)`); iOS alt panel satırları zaten yatay kaydırmalı.
 - Testler: Android `V64K15K20Test` (Rules 2, UI 5), güncellenen `V58ModeNamesTest`, `V30AiTest`, `CanvasFlowTest`, `V45EditorUiTest`, `V47MenuTest`, `V64K3Test`; iOS `V64K15K20Tests`, `V58Tests`. Regresyon (V64*, V63*, V39*, V52Table*, V45EditorUi, V47Menu, V17Logic, V30Ai): önceden bozuk `V39GatingUiTest` dışında geçti. Önceden bozuk: `V58ModeNamesTest.iosStringsAreRegenerated` (v59 K22'den beri `.lproj/Android.strings` yok), `CanvasFlowTest` (yeni tuval formu K1'de değişti).
 
+## K23 (tamam, 24 Aralık 2026): not almada ders kapsamı (Temel / Gelişmiş)
+
+- Ayar tuvalin sayfa ayarındadır: `PageSettings.basicLessons`. Kayıtta yoksa `false` = **Gelişmiş** (eski not tuvalleri); yeni not tuvalinde form **Temel** yazar. `isDefault` = yazılacak ayar yok (`isEmpty` yalnız sayfa yazısını anlatır).
+- Düzeyler: `LessonLevel` (Kotlin ve Swift elle eş). `ADVANCED` 20 şekil, `ADVANCED_FORMULAS`, `ADVANCED_CHOICES` (Newman, Fischer, Haworth, stereo). **Yeni `sci.*` şekli eklenince** `REVIEWED` artırılır, gerekiyorsa listeye yazılır; yoksa `V64K23LevelTest` kalır.
+- Süzülen yerler: şekil kütüphanesi ve arama, formül seçici, molekül görünümü/bilgi katmanı seçenekleri (seçili olan hep görünür). Tuvaldeki ileri şekle dokunulmaz.
+- Anahtar: yeni tuval formu (`form_lessons_switch`), tuval ayarları, düzenleyicide Diğer › Sayfa ayarları (`page_lessons_switch`). Düzenleyicideki değişiklik tek geri alma adımı (`EditorStore.commitLessonScope`, `DocumentState.basicLessons`).
+- iOS'ta eksik olan **Sayfa ayarları** penceresi eklendi (`PageSettingsSheet.swift`: sayfa numarası, üst/alt bilgi, ders kapsamı).
+- Testler: `V64K23LevelTest`, `V64K23Test`; iOS `V64K23LevelTests`. Eskiyen iki test (`V59K14aTest`, `V58ModeNamesTest` içindeki iOS `.lproj` denetimi) yeni `Lang/*.lzfse` düzenine göre düzeltildi.
+
 ## Sıradaki
 
 **Proje klasörü kuralı (Ahmet, 24 Aralık 03:12): kontrol noktalarında klasöre yazılmaz. Klasör `540e35b` kaydında; Ahmet söylediğinde o kayıttan o ana kadar değişen dosyalar tek seferde (eskiler `_eski_v64\` altına yedeklenerek) yazılır. GitHub'a göndermeye devam edilir.**
 
 Ahmet'in seçimi (23 Aralık 18:00): önce fen planına devam, derlemeler sonra.
 
-1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Biyoloji (K13h), kimya (K13i), F2 kalanı ve F6 (K13j) bitti. Sıra: F7 (not sayfasının GIF/MP4 dışa aktarımı). Her madde Android + iOS, 9 dil, testler.
+1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Hepsi bitti (K13a–K13k).
 2. Yeni kütüphane şekli eklenince iOS içerik dosyaları: `cd ios/tools/content-export && ../../../android/gradlew -p . -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs=-Xmx4500m run --args=<çıkış>` (in-process olmadan Kotlin süreci bellek yetmeyip yeniden başlıyor, saatlerce sürüyor; böyle ~2 dk); `catalog-vectors.bin`, `catalog-nets.bin`, `catalog-categories.json` → `ios/DrawGuidance/Resources/Content/`. repo1 429 verirse: `-I` ile ayna deposu ekleyen bir init betiği ve `--project-cache-dir` kullan. `ios/tools/content-export/.gradle` izlenen dosyalar: commit'e katma.
-3. **K23** (Ahmet, 23 Aralık 21:38): not alma tuvali oluştururken Temel (varsayılan, lise düzeyi) / Gelişmiş (bütün ders şekilleri ve formülleri) anahtarı; ayrı mod değil. Eski not tuvalleri Gelişmiş sayılır, ayar tuval ayarlarından da değişir. Ayrıntı planda; fen işlerinden sonra, derlemelerden önce. Yeni eklenen her ders şekline düzeyi (lise / ileri) yazılır.
+3. K23 bitti (yukarıda).
 4. K14 kalanı, açılış optimizasyonu dahil (plandaki K14 satırı: ölçüm, Baseline Profile, ertelenen işler, istendiğinde yükleme, R8 (yalnız hiçbir özelliği bozmuyorsa; imzalı sürümde denenir, sorun çıkaran ayar geri alınır); Android ve iOS; fen işlerinden sonra, derlemelerden önce); sonra derlemeler (Android ve iOS) (imzalı test APK, Device Farm IPA; iOS derlemesi GitHub Actions ödemesi düzelince); K21 (araç grubu sayfaları, altında araç sayfaları) ve K22.

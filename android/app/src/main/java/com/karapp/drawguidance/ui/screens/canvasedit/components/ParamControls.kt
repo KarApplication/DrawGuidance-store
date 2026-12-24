@@ -211,7 +211,7 @@ fun ParamControls(viewModel: CanvasEditViewModel, selected: Stroke?, modifier: M
                     d.kind == ParamKind.TEXT && d.choices.isNotEmpty() -> {
                         val cur = values.text(d.key)
                         // v64 K13 tek seçenekli metin aç/kapa düğmesidir (bilgi katmanları)
-                        for (c in model.choicesFor(d, values)) NeuChip(molViewLabel(c), cur == c, { ctl.setText(d.key, if (d.choices.size == 1 && cur == c) "" else c) }, Modifier.testTag("param_choice_$c"))
+                        for (c in model.choicesFor(d, values)) if (com.karapp.drawguidance.content.library.science.LessonLevel.choice(c, cur, viewModel.basicLessons())) NeuChip(molViewLabel(c), cur == c, { ctl.setText(d.key, if (d.choices.size == 1 && cur == c) "" else c) }, Modifier.testTag("param_choice_$c"))
                     }
                     d.kind == ParamKind.TEXT || d.advanced -> Unit
                     else -> {

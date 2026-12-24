@@ -219,7 +219,7 @@ fun RulerLayer(viewModel: CanvasEditViewModel, viewport: ViewportState, actions:
     }
     if (libraryOpen) {
         com.karapp.drawguidance.ui.screens.canvasedit.components.ShapePickerModal(
-            kind = kind, selected = null,
+            kind = kind, selected = null, basicLessons = viewModel.basicLessons(),
             onDismiss = { controller.libraryOpen.value = false },
             onSelect = { id ->
                 controller.libraryOpen.value = false

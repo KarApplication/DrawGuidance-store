@@ -113,6 +113,8 @@ class CanvasListViewModel(
         galleryUri: android.net.Uri? = null,
         /** v46 hazır şablon (çizgi roman ve not alma): boyut, kâğıt, sayfalar ve resimler şablondan gelir. */
         templateId: String? = null,
+        /** v64 K23 not tuvalinde bütün ders şekilleri mi (kapalı: Temel). */
+        advancedLessons: Boolean = false,
     ) {
         viewModelScope.launch {
             if (templateId != null) {
@@ -120,7 +122,7 @@ class CanvasListViewModel(
                     com.karapp.drawguidance.data.templates.CanvasTemplates.prepare(templateId, name)
                 }
                 if (prepared != null) {
-                    val made = repository.createFromTemplate(name, kind, aiEnabled, prepared, folderId = _currentFolder.value)
+                    val made = repository.createFromTemplate(name, kind, aiEnabled, prepared, folderId = _currentFolder.value, basicLessons = !advancedLessons)
                     onCreated(made.localId)
                     return@launch
                 }
@@ -140,6 +142,7 @@ class CanvasListViewModel(
                 cover = if (kind == com.karapp.drawguidance.data.model.CanvasKind.COMIC) {
                     com.karapp.drawguidance.ui.screens.canvasedit.state.ComicCover.build(width, height, name, com.karapp.drawguidance.ui.screens.canvasedit.state.ComicCover.subtitlePlaceholder())
                 } else null,
+                basicLessons = !advancedLessons,
             )
             if (galleryUri != null) applyGallery(created.localId, background, galleryUri)
             onCreated(created.localId)
@@ -166,9 +169,10 @@ class CanvasListViewModel(
         aiEnabled: Boolean,
         background: com.karapp.drawguidance.data.model.BackgroundSpec? = null,
         galleryUri: android.net.Uri? = null,
+        advancedLessons: Boolean? = null,
     ) {
         viewModelScope.launch {
-            repository.updateSettings(localId, name, width, height, backgroundColorHex, aiEnabled, background?.withoutPending())
+            repository.updateSettings(localId, name, width, height, backgroundColorHex, aiEnabled, background?.withoutPending(), advancedLessons?.let { !it })
             if (galleryUri != null && background != null) applyGallery(localId, background, galleryUri)
         }
     }

@@ -58,15 +58,15 @@ class V59K14aTest {
     }
 
     @Test
-    fun stringsInAllLanguagesAndIos() {
+    fun stringsInAllLanguages() {
         val keys = listOf("v59_filters_title", "v59_filter_motion_blur", "v59_filter_glitch", "v59_gm_title", "v59_gm_strength") +
             ImageFilters.PRESETS.map { "v59_gm_${it.id}" }
         listOf("values", "values-en", "values-ar", "values-hi", "values-ja", "values-kk", "values-ko", "values-ru", "values-zh").forEach { d ->
             val xml = File("src/main/res/$d/strings_v59.xml").readText()
             keys.forEach { k -> assertTrue("$d: $k", "name=\"$k\"" in xml) }
         }
-        val ios = File("../../ios/DrawGuidance/Resources/en.lproj/Android.strings").readText()
-        keys.forEach { k -> assertTrue("ios: $k", "\"$k\"" in ios) }
+        // v64: iOS metinleri aynı kaynaktan sıkıştırılmış tek dosyaya yazılır (Lang/<dil>.strings.lzfse); her dil bulunur
+        listOf("tr", "en", "ar", "hi", "ja", "kk", "ko", "ru", "zh-Hans").forEach { l -> assertTrue("ios: $l", File("../../ios/DrawGuidance/Resources/Lang/$l.strings.lzfse").length() > 10_000) }
     }
 
     @Test

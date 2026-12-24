@@ -208,6 +208,7 @@ struct CanvasEditScreen: View {
         .sheet(item: $sheet) { s in
             switch s {
             case .save: SaveSheet(vm: vm, images: vm.images, v40: vm.v40)
+            case .pageSettings: PageSettingsSheet(vm: vm, store: vm.store)
             case .guide: GuideSheet(vm: vm, store: vm.store)
             case .background: BackgroundSheet(vm: vm, store: vm.store)
             case .color: V63ColorSheet(vm: vm, store: vm.store, brush: vm.brush)
@@ -234,7 +235,7 @@ struct CanvasEditScreen: View {
         .sheet(isPresented: Binding(get: { vm.loaded && vm.shapes.isPickerOpen }, set: { if !$0 { vm.closeShapePicker() } })) {
             let notes = vm.store.canvas?.kind.isNotes == true
             ShapePickerView(kind: vm.store.canvas?.kind ?? .ART, graphs: notes ? vm.shapes.graphsOnly : nil,
-                            title: notes && vm.shapes.graphsOnly ? L("v52_add_graph") : nil) { id in
+                            title: notes && vm.shapes.graphsOnly ? L("v52_add_graph") : nil, basicLessons: vm.basicLessons) { id in
                 vm.selectShapeId(id)
                 vm.closeShapePicker()
                 if vm.mode != .SHAPE { vm.startAction(.SHAPE, target: []) }
@@ -387,6 +388,8 @@ private struct TutorialOfferHost: View {
 
 enum EditorSheet: String, Identifiable {
     case save, guide, background, share, live, helpers, sketch3d
+    /// v40 sayfa numarası, üst ve alt bilgi; v64 K23 not almada ders kapsamı
+    case pageSettings
     /// v63 Renk: çizim rengi (fırça ve şekil) / arka plan rengi
     case color
     /// v64 K4e Boya kutusu ve Gradyan pencereleri

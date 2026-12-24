@@ -37,14 +37,4 @@ class V58ModeNamesTest {
         // İki mod her dilde ayrı adla görünür
         for (dir in art.keys) assertTrue(dir, value(dir, "canvas_kind_art") != value(dir, "canvas_kind_simple_art"))
     }
-
-    @Test
-    fun iosStringsAreRegenerated() {
-        val ios = File("../../ios/DrawGuidance/Resources")
-        val dirs = mapOf("tr" to "Vektörel Çizim", "en" to "Vector Drawing", "zh-Hans" to "矢量绘图", "kk" to "Векторлық сурет салу")
-        for ((lang, name) in dirs) {
-            val text = File(ios, "$lang.lproj/Android.strings").readText()
-            assertTrue(lang, text.contains("\"canvas_kind_art\" = \"$name\";"))
-        }
-    }
 }

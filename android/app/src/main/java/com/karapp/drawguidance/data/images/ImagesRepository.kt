@@ -196,6 +196,22 @@ class ImagesRepository(
         file to uri
     }
 
+    /** v64 F7 sayfanın canlandırmalı kaydının tahmini boyutu. */
+    suspend fun estimatePageAnim(canvas: CanvasUi, options: PageAnimExport.Options): PageAnimExport.Estimate = withContext(Dispatchers.Default) {
+        assetStore.ensureLoaded(canvas, options.pages.mapNotNull { canvas.pages.getOrNull(it) }.ifEmpty { listOf(canvas.strokes) })
+        PageAnimExport.estimate(exporter, canvas, options)
+    }
+
+    /** v64 F7 sayfa(lar)ı canlandırmalarıyla GIF ya da MP4 olarak yazar ve galeriye kopyalar (iptalde null). */
+    suspend fun exportPageAnim(
+        canvas: CanvasUi, options: PageAnimExport.Options, progress: (Float) -> Unit, cancelled: () -> Boolean,
+    ): Pair<PageAnimExport.Result, List<String?>>? = withContext(Dispatchers.Default) {
+        assetStore.ensureLoaded(canvas, options.pages.mapNotNull { canvas.pages.getOrNull(it) }.ifEmpty { listOf(canvas.strokes) })
+        val r = PageAnimExport.encode(exporter.context, exporter, canvas, options, progress, cancelled) ?: return@withContext null
+        val uris = withContext(Dispatchers.IO) { r.files.map { com.karapp.drawguidance.ui.screens.sketch3d.OrbitMp4.publish(exporter.context, it, options.format.mime) } }
+        r to uris
+    }
+
     /** v59 K14d animasyonu GIF ya da MP4 olarak yazar ve galeriye kopyalar (iptalde null). */
     suspend fun exportAnimation(
         canvas: CanvasUi, settings: com.karapp.drawguidance.data.model.AnimationAssist.Settings,

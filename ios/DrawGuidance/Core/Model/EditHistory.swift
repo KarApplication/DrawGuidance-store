@@ -11,6 +11,8 @@ struct DocumentState: Equatable {
     var pageBackgrounds: [PageBackground?] = []
     var sharedBackground: BackgroundSpec? = nil
     var sharedBackgroundFull = false
+    /// v64 K23 ders kapsamı (yalnız bu ayarın değiştiği adımda; nil: bu adımda değişmedi).
+    var basicLessons: Bool? = nil
 }
 
 /// Geri al / yinele geçmişi; aynı anahtarla kısa aralıklarla gelen değişiklikler birleşir.

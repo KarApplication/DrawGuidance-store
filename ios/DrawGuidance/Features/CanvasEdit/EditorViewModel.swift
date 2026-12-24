@@ -14,7 +14,7 @@ enum CanvasPick {
 struct TempEditDoc: Identifiable, Equatable { let id: String }
 
 /// Birleşik kaydetme penceresinin sekmeleri.
-enum SaveTab { case IMAGE, PDF, CBZ, SVG, PSD, DXF, TIMELAPSE }
+enum SaveTab { case IMAGE, PDF, CBZ, SVG, PSD, DXF, PAGE_ANIM, TIMELAPSE }
 
 /// Kağıdı kenardan genişletme yönü.
 enum ExpandSide { case LEFT, TOP, RIGHT, BOTTOM }
@@ -124,6 +124,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
     private(set) var v40: V40ExportController!
     /// v59 K14d animasyon yardımcısı (kareler katmanlar).
     private(set) var animation: AnimationController!
+    /// v64 F7 bütün sayfayı canlandırmalarıyla GIF/MP4 kaydetme.
+    private(set) lazy var pageAnim = PageAnimController(store, images: deps.images, prefs: deps.prefs, params: shapes.paramShapes)
     private(set) var v45: V45NotesComicController!
     private(set) var formulas: FormulaController!
     /// v52 not almada tablo ekleme ve düzenleme.
@@ -212,6 +214,7 @@ final class EditorViewModel: ObservableObject, EditorHost {
     private func build() {
         let repo = deps.canvases
         let id = canvasLocalId
+        store.onPageSettings = { s in repo.savePageSettings(id, s) }
         store.onPageBackgrounds = { c in repo.saveBackgroundSpec(id, c.background, c.pageBackgrounds) }
         frame = FrameController(store, self)
         backgroundTransform = BackgroundTransformController(store, frame) { [unowned self] in backgroundPerPage() }
@@ -474,7 +477,7 @@ final class EditorViewModel: ObservableObject, EditorHost {
         deps.canvases.saveQueue.flushNow()
         let name = I18n.tr(list[index].title) + " · \(index + 1)"
         let created = deps.canvases.create(kind: c.kind, name: name, width: c.width, height: c.height, paperHex: c.backgroundColorHex,
-                                           aiEnabled: c.aiEnabled, background: c.background, folderId: c.folderId)
+                                           aiEnabled: c.aiEnabled, background: c.background, folderId: c.folderId, basicLessons: c.pageSettings.basicLessons)
         PracticeHandoff.put(created.localId, index)
         switchToCanvas = created.localId
     }
@@ -1921,6 +1924,9 @@ final class EditorViewModel: ObservableObject, EditorHost {
 
     // MARK: Kaydetme penceresi
 
+    /// v64 K23 not tuvali Temel mi (ders şekilleri ve formülleri yalnız lise düzeyi).
+    var basicLessons: Bool { store.canvas.map { $0.kind.isNotes && $0.pageSettings.basicLessons } ?? false }
+
     func saveTabs() -> [SaveTab] {
         let base: [SaveTab]
         switch store.canvas?.kind {
@@ -1931,7 +1937,7 @@ final class EditorViewModel: ObservableObject, EditorHost {
         // v56 aşama 9 SVG, PSD ve DXF (çocuk tuvalinde yok)
         let docs = v56(.EXPORT_SVG_PSD_DXF) && store.canvas?.kind != .KIDS
         // v59 K14c zaman atlamalı kayıt (çocuk tuvalinde yok)
-        return base + (docs ? [.SVG, .PSD, .DXF] : []) + (store.canvas?.kind != .KIDS ? [.TIMELAPSE] : [])
+        return base + (docs ? [.SVG, .PSD, .DXF] : []) + (pageAnim.available() ? [.PAGE_ANIM] : []) + (store.canvas?.kind != .KIDS ? [.TIMELAPSE] : [])
     }
 
     func openUnifiedSave() {

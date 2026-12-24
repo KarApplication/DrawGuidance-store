@@ -370,5 +370,12 @@ object ShapeRegistry {
         id.removePrefix(ShapeLibrary.PREFIX) in com.karapp.drawguidance.content.library.general.GeneralShapes.NEW_IDS
 
     /** Dönüştürmede sunulan (aynı yerleşimle çizilebilen) şekiller: yerleşik temel şekiller. */
+    /** v64 K23 Temel not tuvalinde görünen kategoriler: ileri ders şekilleri çıkar, boş kalan kategori gizlenir. */
+    fun categories(kind: CanvasKind, basicLessons: Boolean): List<PickerCategory> {
+        val all = categories(kind)
+        if (!basicLessons || !kind.isNotes) return all
+        return all.mapNotNull { c -> val items = c.items.filter { com.karapp.drawguidance.content.library.science.LessonLevel.basic(it) }; if (items.isEmpty()) null else if (items.size == c.items.size) c else PickerCategory(c.id, c.builtin, c.title, c.section, items) }
+    }
+
     fun convertible(kind: CanvasKind): List<PickerCategory> = categories(kind).filter { it.builtin != null }
 }

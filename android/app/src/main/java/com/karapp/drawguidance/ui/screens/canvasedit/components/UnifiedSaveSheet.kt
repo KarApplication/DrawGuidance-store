@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Animation
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Layers
@@ -62,6 +63,7 @@ fun UnifiedSaveSheet(viewModel: CanvasEditViewModel, canvas: CanvasUi) {
                                 SaveTab.SVG -> R.string.v56_save_tab_svg
                                 SaveTab.PSD -> R.string.v56_save_tab_psd
                                 SaveTab.DXF -> R.string.v56_save_tab_dxf
+                                SaveTab.PAGE_ANIM -> R.string.v64_pa_tab
                                 SaveTab.TIMELAPSE -> R.string.v59_tl_tab
                             },
                         ),
@@ -72,6 +74,7 @@ fun UnifiedSaveSheet(viewModel: CanvasEditViewModel, canvas: CanvasUi) {
                             SaveTab.CBZ -> Icons.Filled.Archive
                             SaveTab.SVG, SaveTab.DXF -> Icons.Filled.Polyline
                             SaveTab.PSD -> Icons.Filled.Layers
+                            SaveTab.PAGE_ANIM -> Icons.Filled.Animation
                             SaveTab.TIMELAPSE -> Icons.Filled.Movie
                         },
                         modifier = Modifier.testTag("save_tab_${t.name.lowercase()}"),
@@ -122,6 +125,7 @@ fun UnifiedSaveSheet(viewModel: CanvasEditViewModel, canvas: CanvasUi) {
                 )
             }
             SaveTab.SVG, SaveTab.PSD, SaveTab.DXF -> V56DocSavePanel(viewModel, current, header, close)
+            SaveTab.PAGE_ANIM -> PageAnimPanel(viewModel, canvas, header, close)
             SaveTab.TIMELAPSE -> TimeLapsePanel(viewModel, canvas, header, close)
         }
     }
@@ -162,7 +166,7 @@ private fun V56DocSavePanel(viewModel: CanvasEditViewModel, tab: SaveTab, header
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun v56ImageSaveHeader(viewModel: CanvasEditViewModel): (@Composable () -> Unit)? {
-    val docs = viewModel.saveTabs().filter { it == SaveTab.SVG || it == SaveTab.PSD || it == SaveTab.DXF || it == SaveTab.TIMELAPSE }
+    val docs = viewModel.saveTabs().filter { it == SaveTab.SVG || it == SaveTab.PSD || it == SaveTab.DXF || it == SaveTab.PAGE_ANIM || it == SaveTab.TIMELAPSE }
     if (docs.isEmpty()) return null
     return {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -171,7 +175,7 @@ fun v56ImageSaveHeader(viewModel: CanvasEditViewModel): (@Composable () -> Unit)
                 Text(stringResource(R.string.v56_save_other_formats), style = MaterialTheme.typography.labelMedium, color = NeuTheme.colors.contentMuted)
                 docs.forEach { t ->
                     NeuChip(
-                        stringResource(when (t) { SaveTab.SVG -> R.string.v56_save_tab_svg; SaveTab.PSD -> R.string.v56_save_tab_psd; SaveTab.TIMELAPSE -> R.string.v59_tl_tab; else -> R.string.v56_save_tab_dxf }),
+                        stringResource(when (t) { SaveTab.SVG -> R.string.v56_save_tab_svg; SaveTab.PSD -> R.string.v56_save_tab_psd; SaveTab.PAGE_ANIM -> R.string.v64_pa_tab; SaveTab.TIMELAPSE -> R.string.v59_tl_tab; else -> R.string.v56_save_tab_dxf }),
                         false, { viewModel.openDocTab(t) }, modifier = Modifier.testTag("save_doc_${t.name.lowercase()}"),
                     )
                 }

@@ -140,9 +140,14 @@ fun FormulaPickerModal(
     selected: String?, onDismiss: () -> Unit, onSelect: (FormulaTemplate) -> Unit,
     /** v33 basit not almada yalnız bu formüller (tek kategori). */
     only: List<String>? = null,
+    /** v64 K23 Temel not tuvali: yalnız lise düzeyi formüller. */
+    basicLessons: Boolean = false,
 ) {
     val colors = NeuTheme.colors
-    val categories = if (only == null) FormulaCatalog.categories else {
+    val categories = if (only == null) {
+        if (!basicLessons) FormulaCatalog.categories
+        else FormulaCatalog.categories.map { c -> c.copy(templates = c.templates.filter { com.karapp.drawguidance.content.library.science.LessonLevel.basicFormula(it.id) }) }.filter { it.templates.isNotEmpty() }
+    } else {
         val all = FormulaCatalog.categories.flatMap { it.templates }.associateBy { it.id }
         listOf(FormulaCatalog.categories.first().copy(id = "simple", title = stringResource(R.string.formula_cat_simple), templates = only.mapNotNull { all[it] }))
     }

@@ -105,7 +105,7 @@ fun withPageSettings(encoded: String, settings: com.karapp.drawguidance.data.mod
     val base = if (encoded.isBlank()) kotlinx.serialization.json.JsonObject(emptyMap())
     else runCatching { backgroundJson.parseToJsonElement(encoded) as kotlinx.serialization.json.JsonObject }.getOrNull() ?: return encoded
     val rest = base - PAGE_SETTINGS_KEY
-    if (settings == null || settings.isEmpty) return if (rest.isEmpty()) "" else kotlinx.serialization.json.JsonObject(rest).toString()
+    if (settings == null || settings.isDefault) return if (rest.isEmpty()) "" else kotlinx.serialization.json.JsonObject(rest).toString()
     val json = backgroundJson.encodeToJsonElement(com.karapp.drawguidance.data.model.PageSettings.serializer(), settings)
     return kotlinx.serialization.json.JsonObject(rest + (PAGE_SETTINGS_KEY to json)).toString()
 }

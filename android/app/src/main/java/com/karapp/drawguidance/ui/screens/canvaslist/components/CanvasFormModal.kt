@@ -72,6 +72,8 @@ data class CanvasFormResult(
     val galleryUri: android.net.Uri? = null,
     /** v46 seçilen hazır şablon (null: boş tuval). Şablonun boyutu, kâğıdı ve sayfaları kullanılır. */
     val templateId: String? = null,
+    /** v64 K23 not tuvalinde bütün ders şekilleri ve formülleri mi (kapalı: Temel, yalnız lise düzeyi). */
+    val advancedLessons: Boolean = false,
 )
 
 data class CanvasFormInitial(
@@ -83,6 +85,8 @@ data class CanvasFormInitial(
     val aiEnabled: Boolean = false,
     val kind: CanvasKind = CanvasKind.ART,
     val background: com.karapp.drawguidance.data.model.BackgroundSpec = com.karapp.drawguidance.data.model.BackgroundSpec(),
+    /** v64 K23 yeni not tuvali öntanımlı Temel. */
+    val advancedLessons: Boolean = false,
 )
 
 /**
@@ -111,6 +115,7 @@ fun CanvasFormModal(
     var backgroundColorHex by rememberSaveable(initial) { mutableStateOf(initial.backgroundColorHex) }
     var aiEnabled by rememberSaveable(initial) { mutableStateOf(initial.aiEnabled) }
     var kind by rememberSaveable(initial) { mutableStateOf(initial.kind) }
+    var advancedLessons by rememberSaveable(initial) { mutableStateOf(initial.advancedLessons) }
     var pageCount by rememberSaveable(initial) { mutableIntStateOf(1) }
     var background by remember(initial) { mutableStateOf(initial.background) }
     var galleryUri by remember(initial) { mutableStateOf<android.net.Uri?>(null) }
@@ -268,6 +273,15 @@ fun CanvasFormModal(
                 }
             }
 
+            // v64 K23 not almada ders kapsamı (ayrı mod değil, tuvalin ayarı)
+            if (kind.isNotes) SwitchRow(
+                label = stringResource(R.string.v64_lessons_switch),
+                supportingText = stringResource(R.string.v64_lessons_hint),
+                checked = advancedLessons,
+                onCheckedChange = { advancedLessons = it },
+                modifier = Modifier.testTag("form_lessons_switch"),
+            )
+
             if (!vectorNew) SwitchRow(
                 label = stringResource(R.string.ai_switch_label),
                 supportingText = stringResource(R.string.ai_switch_hint),
@@ -295,6 +309,7 @@ fun CanvasFormModal(
                                 background = background,
                                 galleryUri = if (fromTemplate) null else galleryUri,
                                 templateId = templateId,
+                                advancedLessons = advancedLessons,
                             ),
                         )
                     },
@@ -337,6 +352,7 @@ private fun SwitchRow(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     supportingText: String? = null,
+    modifier: Modifier = Modifier,
 ) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(modifier = Modifier.weight(1f)) {
@@ -345,6 +361,6 @@ private fun SwitchRow(
                 Text(supportingText, style = MaterialTheme.typography.bodySmall, color = NeuTheme.colors.contentMuted)
             }
         }
-        NeuSwitch(checked = checked, onCheckedChange = onCheckedChange)
+        NeuSwitch(checked = checked, onCheckedChange = onCheckedChange, modifier = modifier)
     }
 }

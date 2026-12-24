@@ -34,6 +34,7 @@ struct SaveSheet: View {
                 case .SVG: docSection(.SVG)
                 case .PSD: docSection(.PSD)
                 case .DXF: docSection(.DXF)
+                case .PAGE_ANIM: PageAnimSection(ctl: vm.pageAnim, pageCount: vm.store.canvas?.pageCount ?? 1, hasPdf: vm.saveTabs().contains(.PDF), name: $docName) { tab = $0 }
                 case .TIMELAPSE: timeLapseSection
                 }
             }
@@ -99,6 +100,7 @@ struct SaveSheet: View {
         case .SVG: return "SVG"
         case .PSD: return "PSD"
         case .DXF: return "DXF"
+        case .PAGE_ANIM: return L("v64_pa_tab")
         case .TIMELAPSE: return L("v59_tl_tab")
         }
     }
@@ -363,10 +365,10 @@ struct FormulaPickerSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    ForEach(FormulaCatalog.categories, id: \.id) { cat in
+                    ForEach(FormulaCatalog.categories.filter { c in !vm.basicLessons || c.templates.contains { LessonLevel.basicFormula($0.id) } }, id: \.id) { cat in
                         Text(cat.title).font(.subheadline.weight(.semibold))
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 10)], spacing: 10) {
-                            ForEach(cat.templates, id: \.id) { t in
+                            ForEach(cat.templates.filter { !vm.basicLessons || LessonLevel.basicFormula($0.id) }, id: \.id) { t in
                                 Button {
                                     vm.selectFormula(t)
                                     vm.closeFormulaPicker()

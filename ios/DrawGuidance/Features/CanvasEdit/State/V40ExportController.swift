@@ -22,6 +22,9 @@ final class V40ExportController: ObservableObject {
     /// Ayarları tuvale uygular (hemen görünür) ve kaydeder.
     func setPageSettings(_ settings: PageSettings) {
         guard let current = store.canvas, current.pageSettings != settings else { return }
+        // v64 K23 ders kapsamı geri alınabilir (tek adım); öteki sayfa ayarları görünüm ayarıdır
+        if current.pageSettings.basicLessons != settings.basicLessons { store.commitLessonScope(settings.basicLessons) }
+        if store.canvas?.pageSettings == settings { return }
         store.updateCanvas { c in var n = c; n.pageSettings = settings; return n }
         repository?.savePageSettings(store.canvasLocalId, settings)
     }

@@ -34,9 +34,14 @@ struct PageSettings: Codable, Equatable {
     var footer = ""
     var footerAlign: PageAlign = .CENTER
     var footerSize: PageTextSize = .MEDIUM
+    /// v64 K23 not tuvalinde yalnız lise düzeyindeki ders şekilleri ve formülleri mi (Temel). Kayıtta yoksa false: eski not
+    /// tuvalleri Gelişmiş sayılır.
+    var basicLessons = false
 
     init() {}
 
+    /// Kayda yazılacak bir ayar yok.
+    var isDefault: Bool { isEmpty && !basicLessons }
     var isEmpty: Bool { !pageNumbers && header.isBlank && footer.isBlank }
 
     func numberText(page: Int, count: Int, cover: Bool = false) -> String {
@@ -81,7 +86,7 @@ struct PageSettings: Codable, Equatable {
         pageNumbers = c.v("pageNumbers", false); numberAlign = c.v("numberAlign", .CENTER); numberAtTop = c.v("numberAtTop", false)
         numberFormat = c.v("numberFormat", .NUMBER); header = c.v("header", ""); headerAlign = c.v("headerAlign", .CENTER)
         headerSize = c.v("headerSize", .MEDIUM); footer = c.v("footer", ""); footerAlign = c.v("footerAlign", .CENTER)
-        footerSize = c.v("footerSize", .MEDIUM)
+        footerSize = c.v("footerSize", .MEDIUM); basicLessons = c.v("basicLessons", false)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -90,6 +95,7 @@ struct PageSettings: Codable, Equatable {
         try c.e(numberAtTop, "numberAtTop", false); try c.e(numberFormat, "numberFormat", .NUMBER); try c.e(header, "header", "")
         try c.e(headerAlign, "headerAlign", .CENTER); try c.e(headerSize, "headerSize", .MEDIUM); try c.e(footer, "footer", "")
         try c.e(footerAlign, "footerAlign", .CENTER); try c.e(footerSize, "footerSize", .MEDIUM)
+        try c.e(basicLessons, "basicLessons", false)
     }
 }
 

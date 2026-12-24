@@ -151,6 +151,8 @@ struct CanvasFormResult {
     /// Galeriden seçilen arka plan resmi (tuval oluşturulunca eklenir).
     var galleryData: Data?
     var templateId: String?
+    /// v64 K23 not tuvalinde bütün ders şekilleri ve formülleri mi (kapalı: Temel, yalnız lise düzeyi).
+    var advancedLessons = false
 }
 
 /// Yeni Tuval Oluştur / Tuval Ayarları formu (Android `CanvasFormModal`): tür, ad, v46 şablon, v40 boyut, kâğıt rengi,
@@ -166,6 +168,7 @@ struct CanvasFormSheet: View {
     @State private var paperHex: String
     @State private var aiEnabled: Bool
     @State private var pageCount = 1
+    @State private var advancedLessons: Bool
     @State private var background: BackgroundSpec
     @State private var templateId: String?
     @State private var galleryData: Data?
@@ -182,7 +185,7 @@ struct CanvasFormSheet: View {
     static let paperSwatches = ["#FFFFFF", "#F6F1E7", "#E8EEF6", "#1E1E24", "#FDE7C8", "#D9F0E3"]
 
     init(isEditMode: Bool = false, kind: CanvasKind, kindChoices: [CanvasKind], name: String = "", width: Int? = nil, height: Int? = nil,
-         paperHex: String = "#FFFFFF", aiEnabled: Bool = false, background: BackgroundSpec = BackgroundSpec(),
+         paperHex: String = "#FFFFFF", aiEnabled: Bool = false, background: BackgroundSpec = BackgroundSpec(), advancedLessons: Bool = false,
          onSubmit: @escaping (CanvasFormResult) -> Void) {
         self.isEditMode = isEditMode
         self.kindChoices = kindChoices
@@ -193,6 +196,7 @@ struct CanvasFormSheet: View {
         _paperHex = State(initialValue: paperHex)
         _aiEnabled = State(initialValue: aiEnabled)
         _background = State(initialValue: background)
+        _advancedLessons = State(initialValue: advancedLessons)
         _sizeKey = State(initialValue: CanvasSizing.match(kind, w, h))
         _wText = State(initialValue: String(w))
         _hText = State(initialValue: String(h))
@@ -284,6 +288,16 @@ struct CanvasFormSheet: View {
                         }
                     }
                 }
+                // v64 K23 not almada ders kapsamı (ayrı mod değil, tuvalin ayarı)
+                if kind.isNotes { Section {
+                    Toggle(isOn: $advancedLessons) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("v64_lessons_switch"))
+                            Text(L("v64_lessons_hint")).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                    .accessibilityIdentifier("form_lessons_switch")
+                } }
                 if !vectorNew { Section {
                     Toggle(isOn: $aiEnabled) {
                         VStack(alignment: .leading, spacing: 2) {
@@ -326,7 +340,7 @@ struct CanvasFormSheet: View {
             height: min(max(height, CanvasSizing.MIN_SIDE), CanvasSizing.MAX_SIDE),
             paperHex: paperHex, aiEnabled: aiEnabled, kind: kind,
             pageCount: kind.paged ? min(max(pageCount, 1), kind.maxPages) : 1,
-            background: bg, galleryData: fromTemplate ? nil : galleryData, templateId: templateId))
+            background: bg, galleryData: fromTemplate ? nil : galleryData, templateId: templateId, advancedLessons: advancedLessons))
         dismiss()
     }
 

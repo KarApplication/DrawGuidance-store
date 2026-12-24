@@ -42,6 +42,10 @@ class EditorPrefsStore(private val context: Context) {
     val lineSuggest: StateFlow<Boolean> get() = _lineSuggest.asStateFlow()
     fun setLineSuggest(value: Boolean) { _lineSuggest.value = value; prefs.edit().putBoolean(KEY_LINE_SUGGEST, value).apply() }
 
+    /** v64 F7 sayfayı GIF/MP4 kaydederken canlandırma seçimi ("ALL", "NONE", "PICK") ve sorunun gösterilip gösterilmeyeceği. */
+    var pageAnimChoice: String get() = prefs.getString(KEY_PAGE_ANIM, null) ?: "ALL"; set(value) = prefs.edit().putString(KEY_PAGE_ANIM, value).apply()
+    var pageAnimAsk: Boolean get() = prefs.getBoolean(KEY_PAGE_ANIM_ASK, true); set(value) = prefs.edit().putBoolean(KEY_PAGE_ANIM_ASK, value).apply()
+
     fun setAutosave(value: Boolean) { _autosave.value = value; prefs.edit().putBoolean(KEY_AUTOSAVE, value).apply() }
     fun setHandwriting(value: Boolean) { _handwriting.value = value; prefs.edit().putBoolean(KEY_HANDWRITING, value).apply() }
 
@@ -103,6 +107,8 @@ class EditorPrefsStore(private val context: Context) {
 
     private companion object {
         const val KEY_AUTOSAVE = "autosave"
+        const val KEY_PAGE_ANIM = "page_anim_choice"
+        const val KEY_PAGE_ANIM_ASK = "page_anim_ask"
         const val KEY_HANDWRITING = "handwriting_suggest"
         const val KEY_TEXT_SUGGEST = "text_suggest"
         const val KEY_SHAPE_SUGGEST = "shape_suggest"

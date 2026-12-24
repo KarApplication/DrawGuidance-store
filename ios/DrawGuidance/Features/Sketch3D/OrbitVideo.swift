@@ -19,13 +19,13 @@ enum OrbitVideo {
     }
 
     /// [frame] i. karenin ARGB pikselleri (boyu w·h). Başarılıysa true. v59 C4 `hevc` true ise H.265.
-    static func writeMp4(_ url: URL, _ w: Int, _ h: Int, _ fps: Int, _ frames: Int, hevc: Bool = false, cancelled: () -> Bool = { false },
+    static func writeMp4(_ url: URL, _ w: Int, _ h: Int, _ fps: Int, _ frames: Int, hevc: Bool = false, cancelled: () -> Bool = { false }, bitrate: Int? = nil,
                          _ frame: (Int) -> [UInt32]) -> Bool {
         try? FileManager.default.removeItem(at: url)
         guard let writer = try? AVAssetWriter(outputURL: url, fileType: .mp4) else { return false }
         let settings: [String: Any] = [
             AVVideoCodecKey: hevc ? AVVideoCodecType.hevc : AVVideoCodecType.h264, AVVideoWidthKey: w, AVVideoHeightKey: h,
-            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: w * h * 4],
+            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: bitrate ?? w * h * 4],
         ]
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
         input.expectsMediaDataInRealTime = false

@@ -31,7 +31,14 @@ data class PageSettings(
     val footer: String = "",
     val footerAlign: PageAlign = PageAlign.CENTER,
     val footerSize: PageTextSize = PageTextSize.MEDIUM,
+    /**
+     * v64 K23 not tuvalinde yalnız lise düzeyindeki ders şekilleri ve formülleri mi (Temel). Kayıtta yoksa false: eski not
+     * tuvalleri Gelişmiş sayılır; yeni not tuvalinde açıkça yazılır.
+     */
+    val basicLessons: Boolean = false,
 ) {
+    /** Kayda yazılacak bir ayar yok (sayfa yazısı da ders kapsamı da varsayılan). */
+    val isDefault: Boolean get() = isEmpty && !basicLessons
     val isEmpty: Boolean get() = !pageNumbers && header.isBlank() && footer.isBlank()
 
     /**

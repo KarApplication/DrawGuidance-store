@@ -47,6 +47,16 @@ final class EditorPrefsStore: ObservableObject {
         shapeSuggest = b("shape_suggest"); selectionSuggest = b("selection_suggest"); lineSuggest = b("line_suggest")
     }
 
+    /// v64 F7 sayfayı GIF/MP4 kaydederken canlandırma seçimi ("ALL", "NONE", "PICK") ve sorunun gösterilip gösterilmeyeceği.
+    var pageAnimChoice: String {
+        get { d.string(forKey: "page_anim_choice") ?? "ALL" }
+        set { d.set(newValue, forKey: "page_anim_choice") }
+    }
+    var pageAnimAsk: Bool {
+        get { d.object(forKey: "page_anim_ask") as? Bool ?? true }
+        set { d.set(newValue, forKey: "page_anim_ask") }
+    }
+
     func setAutosave(_ v: Bool) { autosave = v; d.set(v, forKey: "autosave") }
     func setHandwriting(_ v: Bool) { handwriting = v; d.set(v, forKey: "handwriting_suggest") }
     func setTextSuggest(_ v: Bool) { textSuggest = v; d.set(v, forKey: "text_suggest") }

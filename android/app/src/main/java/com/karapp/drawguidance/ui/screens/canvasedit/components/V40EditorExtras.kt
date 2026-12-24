@@ -67,7 +67,7 @@ fun V40EditorSheets(viewModel: CanvasEditViewModel, snackbar: SnackbarHostState,
         // v45 kapaklı çizgi romanda toplam sayfa kapaksız sayılır ("1 / n")
         PageSettingsSheet(
             current.pageSettings, com.karapp.drawguidance.data.model.PageNumbering.count(current.pageCount, current.hasCover),
-            viewModel.v40::setPageSettings, viewModel.v40::closePageSettings,
+            viewModel.v40::setPageSettings, viewModel.v40::closePageSettings, lessons = current.kind.isNotes,
         )
     }
     // v45 not alma panelleri penceresi
@@ -134,6 +134,7 @@ fun V40EditorSheets(viewModel: CanvasEditViewModel, snackbar: SnackbarHostState,
             }
         }
     }
+    PageAnimMessages(viewModel, snackbar, scope)
     // v59 K14d animasyon kaydedildi (Paylaş), durduruldu ya da yazılamadı
     val anim by viewModel.animation.export.collectAsState()
     val animSaved = stringResource(R.string.v59_anim_saved)

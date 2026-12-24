@@ -137,10 +137,13 @@ final class ParamShapeController: ObservableObject {
     }
     func setSweep(_ key: String?) { startAnim(sweep: key) }
 
+    /// v64 F7 şekillerin bu oturumdaki son canlandırma ayarı (sayfa GIF/MP4 olarak kaydedilirken kullanılır).
+    private(set) var lastAnim: [String: Anim] = [:]
+
     /// Canlandırmayı durdurur; şekil eski haline döner.
     func stopAnim() {
         timer?.invalidate(); timer = nil
-        if anim != nil { anim = nil; _ = store.endPreview() }
+        if let a = anim { lastAnim[a.strokeId] = a; anim = nil; _ = store.endPreview() }
     }
 
     /// "Bu kareyi sabitle": o anki görünüm şekle yazılır (geri alınabilir).

@@ -488,6 +488,7 @@ fun CanvasListScreen(
                     background = result.background,
                     galleryUri = result.galleryUri,
                     templateId = result.templateId,
+                    advancedLessons = result.advancedLessons,
                 )
             },
         )
@@ -504,6 +505,7 @@ fun CanvasListScreen(
                 aiEnabled = canvas.aiEnabled,
                 kind = canvas.kind,
                 background = canvas.background,
+                advancedLessons = !canvas.pageSettings.basicLessons,
             ),
             onDismiss = { canvasPendingSettings = null },
             onSubmit = { result ->
@@ -516,6 +518,7 @@ fun CanvasListScreen(
                     aiEnabled = result.aiEnabled,
                     background = result.background,
                     galleryUri = result.galleryUri,
+                    advancedLessons = if (canvas.kind.isNotes) result.advancedLessons else null,
                 )
                 canvasPendingSettings = null
             },

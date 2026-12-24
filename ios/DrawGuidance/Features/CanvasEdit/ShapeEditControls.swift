@@ -141,7 +141,7 @@ struct ParamControlsBar: View {
             EmptyView() // v64 K13 bu görünümde gerekmeyen alan
         } else if d.kind == .TEXT && !d.choices.isEmpty {
             let cur = values.text(d.key)
-            ForEach(params.model(shapes.selectedShape)?.choicesFor(d, values) ?? d.choices, id: \.self) { c in
+            ForEach((params.model(shapes.selectedShape)?.choicesFor(d, values) ?? d.choices).filter { LessonLevel.choice($0, cur, vm.basicLessons) }, id: \.self) { c in
                 // v64 K13 tek seçenekli metin aç/kapa düğmesidir (bilgi katmanları)
                 Button { params.setText(d.key, d.choices.count == 1 && cur == c ? "" : c) } label: { Text(Self.molViewLabel(c)) }
                     .buttonStyle(.bordered)

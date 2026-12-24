@@ -57,6 +57,8 @@ class CanvasRepository(
         cover: List<Stroke>? = null,
         /** v51 verilirse tuvalin kimliği (geçici resim düzenleme tuvali önce kaydedilip sonra oluşturulur). */
         localId: String? = null,
+        /** v64 K23 not tuvali Temel mi (yalnız lise düzeyi ders şekilleri); öteki türlerde yok sayılır. */
+        basicLessons: Boolean = false,
     ): CanvasUi {
         val now = System.currentTimeMillis()
         // v33 başlangıç sayfa sayısı tuval türünün sınırını aşmaz (v45 kapak da sayfa sayılır)
@@ -79,12 +81,16 @@ class CanvasRepository(
             kind = kind.name,
             folderId = folderId,
             background = if (cover != null) encodeBackground(background, listOf(com.karapp.drawguidance.data.model.PageBackground(cover = true)))
-            else encodeBackground(background),
+            else lessonScope(encodeBackground(background), kind, basicLessons),
             currentPage = if (cover != null) 1 else 0,
         )
         dao.upsert(entity)
         return entity.toUi()
     }
+
+    /** v64 K23 arka plan kaydına ders kapsamını yazar (yalnız not tuvali ve Temel). */
+    private fun lessonScope(encoded: String, kind: com.karapp.drawguidance.data.model.CanvasKind, basic: Boolean): String =
+        if (basic && kind.isNotes) withPageSettings(encoded, decodePageSettings(encoded).copy(basicLessons = true)) else encoded
 
     /**
      * v46 hazır şablondan tuval: şablonun boyutu, kâğıdı, arka planı, sayfaları ve resimleri (yeni kimliklerle) yeni
@@ -96,6 +102,7 @@ class CanvasRepository(
         aiEnabled: Boolean,
         template: com.karapp.drawguidance.data.templates.PreparedTemplate,
         folderId: String? = null,
+        basicLessons: Boolean = false,
     ): CanvasUi {
         val now = System.currentTimeMillis()
         val localId = UUID.randomUUID().toString()
@@ -116,7 +123,7 @@ class CanvasRepository(
             updatedAt = now,
             kind = kind.name,
             folderId = folderId,
-            background = template.background,
+            background = lessonScope(template.background, kind, basicLessons),
             guide = template.guide,
             currentPage = m.currentPage,
         )
@@ -132,6 +139,8 @@ class CanvasRepository(
         backgroundColorHex: String,
         aiEnabled: Boolean,
         background: com.karapp.drawguidance.data.model.BackgroundSpec? = null,
+        /** v64 K23 not tuvalinin ders kapsamı (null: değişmez). */
+        basicLessons: Boolean? = null,
     ) {
         val now = System.currentTimeMillis()
         val write: suspend () -> Unit = {
@@ -151,6 +160,7 @@ class CanvasRepository(
                 // v40 sayfa ayarları (numara, üst/alt bilgi) korunur
                 dao.updateBackgroundSpec(localId, withPageSettings(encodeBackground(spec, pages), row?.let { decodePageSettings(it.background) }), now)
             }
+            if (basicLessons != null) dao.getByLocalId(localId)?.let { row -> dao.updateBackgroundSpec(localId, withPageSettings(row.background, decodePageSettings(row.background).copy(basicLessons = basicLessons)), now) }
         }
         val db = database
         if (db != null) db.withTransaction { write() } else write()

@@ -364,6 +364,17 @@ class EditorStore(
         refreshHistoryFlags()
     }
 
+    /** v64 K23 not tuvalinin ders kapsamı ([basic]: Temel); tek geri alma adımı, çizimlere dokunmaz. */
+    fun commitLessonScope(basic: Boolean) {
+        val current = canvas.value ?: return
+        if (current.pageSettings.basicLessons == basic) return
+        val next = current.copy(pageSettings = current.pageSettings.copy(basicLessons = basic))
+        canvas.value = next
+        if (sandbox == null) onPageSettings?.invoke(next.pageSettings)
+        history.record(stateOf(current).copy(basicLessons = !basic), stateOf(next).copy(basicLessons = basic), null, clock())
+        refreshHistoryFlags()
+    }
+
     /**
      * v43 geçici önizleme (Arka planla uyumla, Mekâna yerleştir): açık sayfanın çizimleri geçmişe ve kayda girmeden
      * gösterilir. [endPreview] özgün hâle döndürür (sonra istenirse [commit] edilir).
@@ -461,6 +472,8 @@ class EditorStore(
 
     /** v24 sayfaların kendi arka planları değişince (kaydetmek için). */
     var onPageBackgrounds: ((CanvasUi) -> Unit)? = null
+    /** v64 K23 ders kapsamı değişince ya da geri alınınca (kaydetmek için). */
+    var onPageSettings: ((com.karapp.drawguidance.data.model.PageSettings) -> Unit)? = null
 
     /** Kılavuz gibi geçmişe girmeyen görünüm ayarları. */
     fun updateCanvas(block: (CanvasUi) -> CanvasUi) {
@@ -542,7 +555,9 @@ class EditorStore(
             pages = state.pages, width = state.width, height = state.height,
             backgroundColorHex = state.background, currentPage = pageIndex, layers = state.layers,
             pageBackgrounds = state.pageBackgrounds, background = shared,
+            pageSettings = state.basicLessons?.let { current.pageSettings.copy(basicLessons = it) } ?: current.pageSettings,
         )
+        if (state.basicLessons != null && sandbox == null) canvas.value?.let { c -> onPageSettings?.invoke(c.pageSettings) }
         // v24 sayfa arka planları ayrı kolonda (ortak arka planla) hemen yazılır
         if ((pageBackgroundsChanged || sharedChanged) && sandbox == null) canvas.value?.let { c -> onPageBackgrounds?.invoke(c) }
         if (visual) visualVersion.value++
