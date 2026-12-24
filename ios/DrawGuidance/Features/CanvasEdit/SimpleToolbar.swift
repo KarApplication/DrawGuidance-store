@@ -165,7 +165,7 @@ struct SimpleToolbar: View {
         }
     }
 
-    private func menu<Content: View>(_ tag: String, fixed: [Tool], @ViewBuilder _ content: () -> Content) -> some View {
+    private func menu<Content: View>(_ tag: String, fixed: [Tool], @ViewBuilder _ content: @escaping () -> Content) -> some View {
         HStack(spacing: 6) {
             ForEach(fixed) { pill($0) }
             TutorialScrollRow { HStack(spacing: 6) { content() } }

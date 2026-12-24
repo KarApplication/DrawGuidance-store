@@ -257,6 +257,7 @@ fun TutorialOverlay(
             KidsTutorialMascot(
                 ui, onNext = onNext, onCancel = onCancel,
                 modifier = Modifier
+                    .graphicsLayer { alpha = if (TutorialCapture.cardHidden) 0f else 1f }
                     .layout { m, c ->
                         val p = m.measure(c.copy(minWidth = 0, minHeight = 0, maxWidth = (c.maxWidth - 2 * margin).coerceAtLeast(0)))
                         layout(c.maxWidth, c.maxHeight) {

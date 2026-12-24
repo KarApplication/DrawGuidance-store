@@ -60,6 +60,9 @@ class V64TutorialCatalogTest : V32EditorBase() {
     private fun target(): String? = compose.onAllNodes(androidx.compose.ui.test.hasTestTag("tutorial_target"), useUnmergedTree = true)
         .fetchSemanticsNodes().firstOrNull()?.config?.getOrElseNullable(TutorialTargetKey) { null }
 
+    /** Açıklama kutusu; çocuk tuvalinde maskotun balonu. */
+    private fun cardShown() = calloutShown() || exists("kids_tutorial")
+
     private fun play(kind: CanvasKind) {
         val problems = ArrayList<String>()
         open(kind)
@@ -70,7 +73,7 @@ class V64TutorialCatalogTest : V32EditorBase() {
             val out = docs?.let { File(it, "tutorials/$lang/${group.id}") }
             val record = out != null && System.getenv("DG_DOCS_VIDEO") != null
             compose.runOnIdle { vm().tutorial.fast = !record; vm().tutorial.start(group) }
-            waitFor { calloutShown() }
+            waitFor { cardShown() }
             var frame = 0
             val marks = ArrayList<String>()
             for ((i, step) in group.steps.withIndex()) {
@@ -92,7 +95,7 @@ class V64TutorialCatalogTest : V32EditorBase() {
                     awaitDemo(60_000)
                 }
                 advanceMain(250)
-                assertEquals("${i + 1} / ${group.steps.size}", stepText())
+                if (kind != CanvasKind.KIDS) assertEquals("${i + 1} / ${group.steps.size}", stepText())
                 found = found || target() == step.anchor
                 // Vektörleştirme türleri yalnız gösterim sırasında ekranda (resim adımın sonunda kalkar): hızlı oynatmada yakalanmaz
                 if (step.anchor != TutorialAnchor.CANVAS && !step.anchor.startsWith("vectorize_") && !found) problems += "${group.id} ${i + 1}: ${compose.activity.getString(step.title)} (${step.anchor}) ekranda yok"
@@ -104,11 +107,13 @@ class V64TutorialCatalogTest : V32EditorBase() {
                     write(File(out, "step-${i + 1}.jpg"), grab())
                     compose.runOnIdle { capture.cardHidden = false }
                 }
-                next()
+                if (kind != CanvasKind.KIDS) next() else { compose.runOnIdle { vm().tutorial.next() }; advanceMain(200) }
             }
-            waitFor { !calloutShown() }
+            waitFor { !cardShown() }
             // "Eğitim tamamlandı" bildirimi sonraki grubun görüntüsüne girmesin
-            if (out != null) advanceMain(6_000)
+            if (out != null) runUntil(20_000) {
+                compose.mainClock.advanceTimeBy(5_000)
+                compose.onAllNodes(hasText(compose.activity.getString(group.title), substring = true)).fetchSemanticsNodes().isEmpty() }
             assertEquals("${group.id}: eğitim bitince tuval eski haline döner", before, live().strokes.size)
             assertTrue(group.id in vm().tutorial.completed.value)
             if (record) File(out, "marks.tsv").writeText(marks.joinToString("\n"))

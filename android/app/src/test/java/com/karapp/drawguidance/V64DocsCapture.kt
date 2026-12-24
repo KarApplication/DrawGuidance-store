@@ -147,6 +147,12 @@ class V64Docs3DCapture : V64DocsBase() {
         collect("PAINT")
         compose.onAllNodes(hasTestTag("sketch3d_more"))[0].performClick(); settle(10)
         collect("MENU")
+        // Bölümün kapağı: hazır örnek çizim
+        compose.onAllNodes(hasTestTag("sketch3d_open_example"))[0].performClick(); settle(10)
+        compose.onAllNodes(hasText(compose.activity.getString(R.string.v59_example_discard_open))).let { if (it.fetchSemanticsNodes().isNotEmpty()) it[0].performClick() }
+        compose.runOnIdle { vm.setMode(com.karapp.drawguidance.ui.screens.sketch3d.SketchMode.VIEW) }
+        settle(40)
+        save("SKETCH3D/$lang/EXAMPLE")
         File(out, "SKETCH3D/$lang/tools.tsv").writeText(lines.joinToString("\n"))
     }
 }

@@ -280,8 +280,8 @@ def main(cap, web):
         link_example(example, groups)
         vid = example.get('video', {'name': '', 'seconds': 0})
         ex = {'title': example['name'], 'intro': example['intro'], 'steps': example['guide'], 'video': vid['name'], 'poster': example['shot'], 'result': example['shot'], 'seconds': vid['seconds']}
-        categories.append({'id': cid, 'name': WEB[cid]['name'], 'intro': WEB[cid]['intro'], 'example': ex, 'groups': [g for g in groups if g is not example]})
-    categories.append(sketch3d(cap, web, used))
+        categories.append({'id': cid, 'name': WEB[cid]['name'], 'intro': WEB[cid]['intro'], 'shot': example['shot'], 'example': ex, 'groups': [g for g in groups if g is not example]})
+    categories.append(sketch3d(cap, web, used, missing))
     if missing: sys.exit('Belgesi eksik araçlar:\n  ' + '\n  '.join(missing))
     for c in categories:
         for g in c['groups']:
@@ -337,24 +337,74 @@ def video_info(cap, web, used, gid):
     return round(secs)
 
 
-def sketch3d(cap, web, used):
-    rows = [l.rstrip('\n').split('|') for l in open(os.path.join(HERE, 'tools3d.txt'), encoding='utf8') if l[0] != '#']
-    groups = []
-    for gid in dict.fromkeys(r[0] for r in rows):
+# 3B çizim: aracın açıldığı düğme (yoksa grubun modu) ve alt seçenekleri
+PANEL3 = {'v59_sk_library': 'v58_sk_brush_settings', 'v58_sk_symmetry': 'v58_sk_guides', 'v58_sk_assist': 'v58_sk_guides', 'v58_sk_surface_draw': 'v58_sk_guides',
+          'v58_sk_paint_model': 'sk3_mode_draw', 'v58_sk_light_presets': 'v58_sk_light_studio', 'v58_sk_exposure': 'v58_sk_light_studio', 'sk3_light_dir': 'v58_sk_light_studio', 'sk3_light_height': 'v58_sk_light_studio',
+          'model3d_save': '', 'undo': '', 'redo': '', 'sk3_props': '', 'v59_sk_pack_models': 'sk3_mode_add'}
+OPTIONS3 = {
+    'v59_sk_library': fam('v59b_sk_cat_', 'pencil', 'ink', 'paint', 'dry', 'effect', 'personal'), 'v58_sk_brush_settings': fam('v59_sk_sec_', 'tip', 'grain', 'path', 'wet', 'color', 'material') + [('v59_sk_dual', None), ('v59_sk_save_personal', None)],
+    'v58_sk_assist': [('v58_sk_assist_grid', None), ('v58_sk_assist_iso', None), ('sk3_perspective', None)], 'v58_sk_symmetry': fam('v58_sk_sym_', 'mirrored', 'quad', 'radial', 'count') + fam('v59_sk_sym_', 'axis', 'center_pick', 'center_reset'),
+    'v58_sk_guides': fam('v59_sk_grid_', 'show', 'spacing', 'width', 'opacity') + [('v59_sk_horizon', None)], 'v58_sk_light_presets': fam('v58_sk_preset_', 'daylight', 'indoor', 'night', 'overcast', 'studio', 'sunset') + fam('v59_sk_preset_', 'candle', 'golden', 'moonlight', 'neon', 'rim'),
+    'v58_sk_light_studio': fam('v58_sk_light_', 'add', 'hue', 'sat', 'intensity', 'remove'), 'v59_sk_paint_channel': fam('v59_sk_channel_', 'color', 'rough', 'metal'), 'v56_sk_grp_style': fam('sk3_style_', 'soft', 'toon', 'lines'),
+    'v59_sk_texture_adjust': fam('v59_sk_adj_', 'hue', 'saturation', 'lightness', 'balance', 'curve', 'black', 'mid', 'white'), 'v59_sk_project_photo': fam('v59_sk_project_', 'x', 'y', 'scale', 'rotation', 'skew'),
+    'sk3_video': fam('v58_sk_video_', 'motion', 'size', 'zoom', 'ease', 'transparent') + [('v56_video_degrees', None), ('sk3_video_format', None)],
+}
+INSTANT3 = {'sk3_delete', 'sk3_flip', 'sk3_duplicate', 'sk3_ground', 'sk3_select_all', 'sk3_snap', 'sk3_glow'}
+
+
+def sketch3d(cap, web, used, missing):
+    rows = [l.rstrip('\n').split('|') for l in open(os.path.join(HERE, 'tools3d.txt'), encoding='utf8') if l.strip() and l[0] != '#']
+    tsv = {l: [r.rstrip('\n').split('\t') for r in open(os.path.join(cap, 'SKETCH3D', l if os.path.exists(os.path.join(cap, 'SKETCH3D', l, 'tools.tsv')) else 'tr', 'tools.tsv'), encoding='utf8')] for l in ('tr', 'en')}
+
+    def shot(mode):
+        name = 'sketch3d-' + mode.lower()
+        for l in ('tr', 'en'):
+            src = os.path.join(cap, 'SKETCH3D', l, mode + '.png')
+            if not os.path.exists(src): src = os.path.join(cap, 'SKETCH3D', 'tr', mode + '.png')
+            if name + '.webp' not in used[l]:
+                im = Image.open(src).convert('RGB')
+                im.resize((540, round(im.height * 540 / im.width)), Image.LANCZOS).save(os.path.join(web, 'public/docs', l, name + '.webp'), quality=78, method=5); used[l].add(name + '.webp')
+        return name
+
+    order = ['draw', 'plane', 'select', 'add', 'paint', 'view', 'layers', 'file']
+    GROUP = {'select': ('sk3_mode_select', 'SELECT', 'sk3_intro_shape'), 'draw': ('sk3_mode_draw', 'DRAW', 'sk3_intro_draw'), 'plane': ('sk3_mode_plane', 'PLANE', 'sk3_intro_plane'), 'add': ('sk3_mode_add', 'ADD', None),
+             'view': ('sk3_mode_view', 'VIEW', 'sk3_intro_view'), 'layers': ('sk3_layers', 'SELECT', None), 'paint': ('v58_sk_paint_settings', 'PAINT', None), 'file': ('more_options', 'MENU', None)}
+    HOW3 = {'draw': ['open', 'draw_free'], 'plane': ['open', 'instant'], 'add': ['open', 'then_edit'], 'view': ['open', 'adjust'], 'layers': ['open', 'adjust'], 'paint': ['open', 'rub'], 'file': ['open']}
+    groups, labels = [], set()
+    W, H = Image.open(os.path.join(cap, 'SKETCH3D/tr/DRAW.png')).size
+    for gid in order:
+        menu, screen, intro = GROUP[gid]
+        title = text('v58_sk_paint_model') if gid == 'paint' else text('v56_sk_menu_file') if gid == 'file' else text(menu)
         tools = []
-        name = {'select': 'sk3_mode_select', 'draw': 'sk3_mode_draw', 'plane': 'sk3_mode_plane', 'add': 'sk3_mode_add', 'view': 'sk3_mode_view', 'layers': 'sk3_layers'}[gid]
-        how = {'draw': ['open', 'draw_free'], 'plane': ['open', 'instant'], 'select': ['select_first', 'open', 'handles'], 'add': ['open', 'then_edit'], 'view': ['open', 'adjust'], 'layers': ['open', 'panel']}[gid]
         for r in rows:
             if r[0] != gid: continue
-            nm = text(r[1])
-            h = [phrase(x, name, nm) for x in how] if gid != 'select' else [phrase('tap_item', None, nm), phrase('open', name, nm), phrase('instant' if r[1] in ('sk3_delete', 'sk3_flip', 'sk3_duplicate', 'sk3_ground', 'sk3_select_all') else 'handles', None, nm)]
-            t = {'id': slug(r[1]).replace('sk3-', ''), 'name': nm, 'text': dict(zip(LANGS, r[2:])), 'steps': [], 'mode': text(name), 'how': h, 'tips': [phrase('tip_undo', None, nm)]}
+            key = r[1]; nm = clean(text(key)); labels.add(nm['tr'])
+            m = PANEL3.get(key, menu)
+            if gid == 'select': how = [phrase('tap_item', None, nm), phrase('open', m, nm), phrase('instant' if key in INSTANT3 else 'handles', None, nm)]
+            elif m == '': how = [phrase('open_bar', None, nm)]
+            else: how = [phrase(x, m, nm) for x in (HOW3[gid] if key not in ('v58_sk_symmetry', 'v58_sk_assist', 'v58_sk_guides', 'v58_sk_brush_settings') else ['open', 'adjust', 'draw_free'])]
+            t = {'id': slug(key).replace('sk3-', '').replace('sk-', '').replace('model3d-', ''), 'name': nm, 'text': dict(zip(LANGS, r[2:])), 'steps': [], 'how': how, 'tips': [phrase('tip_undo' if gid != 'file' else 'tip_zoom', None, nm)], 'shot': shot(screen)}
+            if gid == 'file': t.pop('tips')
+            if m: t['mode'] = text(m)
+            at = next((x for x in tsv['tr'] if x[0] == screen and x[1] == nm['tr']), None)
+            if at:
+                x0, y0, x1, y1 = (int(v) for v in at[2:6])
+                if x0 >= 0 and x1 <= W and y1 <= H and x1 > x0: t['spot'] = [round(x0 / W, 4), round(y0 / H, 4), round((x1 - x0) / W, 4), round((y1 - y0) / H, 4)]
+            if key in OPTIONS3:
+                for n, _ in OPTIONS3[key]:
+                    assert n in S['tr'], n
+                    labels.add(clean(text(n))['tr'])
+                t['options'] = [dict(name=clean(text(n)), **({'text': OPTION_TEXT[n]} if n in OPTION_TEXT else {})) for n, _ in OPTIONS3[key]]
             tools.append(t)
-        intro = {'draw': 'sk3_intro_draw', 'plane': 'sk3_intro_plane', 'select': 'sk3_intro_shape', 'add': 'sk3_intro_shape', 'view': 'sk3_intro_view', 'layers': None}[gid]
-        it = {l: (S[l][intro].split(':', 1)[-1].split('：', 1)[-1].strip() if intro else WEB['layers3d'][l]) for l in LANGS}
-        groups.append({'id': gid, 'name': text(name), 'intro': it, 'tools': tools, 'guide': []})
+        it = {l: S[l][intro].split(':', 1)[-1].split('：', 1)[-1].strip() for l in LANGS} if intro else WEB[gid + '3d']
+        groups.append({'id': gid, 'name': title, 'intro': it, 'shot': shot(screen), 'tools': tools, 'guide': []})
+    # Ekrandaki her düğmenin belgesi olmalı (fırça adları ve renk kutuları dışında)
+    skip = {S['tr'][k] for k in ('back', 'more_options', 'sk3_layers', 'v58_sk_paint_settings', 'sk3_mode_draw', 'sk3_mode_plane', 'sk3_mode_select', 'sk3_mode_add', 'sk3_mode_view', 'model3d_more_colors')} | {'bg'}
+    for r in tsv['tr']:
+        if r[1] not in labels and r[1] not in skip and not (len(r) > 6 and r[6].startswith('sketch3d_brush_')): missing.append(f'3B {r[0]}: {r[1]}')
     related(groups)
-    return {'id': '3d', 'name': WEB['3d']['name'], 'intro': WEB['3d']['intro'], 'example': None, 'groups': groups}
+    poster = 'EXAMPLE' if os.path.exists(os.path.join(cap, 'SKETCH3D/tr/EXAMPLE.png')) else 'SELECT'
+    return {'id': '3d', 'name': WEB['3d']['name'], 'intro': WEB['3d']['intro'], 'shot': shot(poster), 'example': None, 'groups': groups}
 
 
 main(*sys.argv[1:3])
