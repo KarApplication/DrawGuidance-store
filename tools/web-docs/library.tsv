@@ -1,0 +1,140 @@
+# Şekil kitaplığı dökümü (ShapeLibrary, FormulaCatalog, Catalog3D): tür, kimlik, ad, bölüm, hedef, listede, içindekiler
+shape	sci_physics	Fizik	Fen	NOTES	true	Düz aynada yansıma	Yakınsak mercek	Iraksak mercek	Prizmada ışığın ayrışması	Eğik düzlem	Serbest cisim diyagramı	Basit sarkaç	Yay–kütle sistemi	Sabit makara	Hareketli makara (palanga)	Kaldıraç	Çubuk mıknatıs ve alan çizgileri	Basit elektrik devresi	Pil (devre sembolü)	Direnç (devre sembolü)	Reosta (devre sembolü)	Ampul (devre sembolü)	Anahtar (devre sembolü)	Ampermetre (devre sembolü)	Voltmetre (devre sembolü)	Kondansatör (devre sembolü)	Enine dalga	Boyuna dalga	Eğik atış	Ohm yasası grafiği (V = I·R)	Termometre	U borulu manometre	Kırılma (Snell yasası)	Dairesel hareket	Vektör toplama
+shape	sci_phys_mech	Fizik: mekanik	Fen	NOTES	true	Yükseklikten atış	Serbest düşme	Nehir ve kayık	Hareket grafikleri	Çarpışma ve momentum	Sürtünme kuvveti	Atwood makinesi	Eğik düzlem ve makara	Bileşke kuvvet	Palanga	Kaldıraç türleri	Seri ve paralel yaylar	Basit harmonik hareketin enerjisi
+shape	sci_phys_matter	Fizik: enerji, akışkan ve ısı	Fen	NOTES	true	Asansörde görünür ağırlık	Enerji korunumu rampası	Kuvvet–yol grafiği ve iş	Tahterevalli ve tork	Dişli çarklar ve kasnak	Çıkrık	Açısal momentumun korunması	Kütle çekim yasası	Kepler yasaları	Uydu yörüngesi ve kaçış hızı	Yüzme, batma ve kaldırma kuvveti	Katı basıncı	Sıvı basıncı	Hidrolik kaldıraç (Pascal ilkesi)	Torricelli deneyi	Bernoulli ilkesi (daralan boru)	Kaptan fışkıran su	Bileşik kaplar	Isıl genleşme	Isının yayılması	Isı alışverişi ve denge sıcaklığı	Isı ve hâl değişimi grafiği	İdeal gaz ve piston	Basınç–hacim diyagramı	Carnot çevrimi
+shape	sci_phys_elec	Fizik: elektrik ve manyetizma	Fen	NOTES	true	Dirençlerin akım–gerilim grafiği	Direnç devresi kurucu	Kirchhoff kuralları (iki halkalı devre)	İç dirençli piller	Gerilim bölücü ve Wheatstone köprüsü	Kondansatörlerin bağlanması	Paralel levhalar ve elektrik alan	RC devresi: dolma ve boşalma	RLC devresi ve rezonans	Alternatif akım ve fazör	Transformatör	Diyotla doğrultma	Transistör: anahtar ve yükselteç	Mantık kapıları	Akımın manyetik alanı	Manyetik kuvvet	Elektromanyetik indüksiyon	Elektrik motoru ve jeneratör	Coulomb kuvveti ve elektrik alan çizgileri	Elektroskop ve topraklama	Faraday kafesi	Ev tesisatı ve enerji tüketimi
+shape	sci_phys_wave	Fizik: dalga, optik ve modern	Fen	NOTES	true	İki dalganın girişimi	Duran dalga ve harmonikler	Ses dalgası	Doppler olayı	Dalga leğeninde yansıma ve kırılma	Kırınım ve çift yarıkta girişim	Polarizasyon	Gölge ve yarı gölge	Çukur ve tümsek ayna	Teleskop (iki mercekli sistem)	Mikroskobun ışın yolu	Göz kusurları ve düzeltici mercek	Fiber optik	Renk karışımı	Fotoelektrik olay	Hidrojenin enerji seviyeleri	Yarı ömür ve radyoaktif bozunma	Alfa, beta ve gama ışınlarının girginliği	Zaman genişlemesi ve boy kısalması	Kumpas (verniye) okuma	Mikrometre okuma	Dinamometre	Eşit kollu terazi	Ampermetre ve voltmetre okuma
+shape	sci_chemistry	Kimya	Fen	NOTES	true	Beherglas	Erlenmeyer	Deney tüpü ve tüplük	Balon joje	Dereceli silindir	Büret ve titrasyon düzeneği	Bunsen beki	İspirto ocağı	Süzme (huni ve süzgeç kâğıdı)	Ayırma hunisi	Damıtma düzeneği	Bohr atom modeli	Su molekülü (H₂O)	Metan molekülü (CH₄)	Benzen halkası (C₆H₆)	NaCl kristal örgüsü	Periyodik tablo hücresi	pH çizelgesi	Molekül (formülden)	Molekül modeli (3B)	Kimyasal denklem	Periyodik tablo	Orbital kutu diyagramı	Lewis nokta simgesi	Propan (alkan)	Eten (alken)	Etanol (alkol)	Asetik asit (karboksilli asit)	Fenol (benzen türevi)	Toluen (benzen türevi)	Glisin (amino asit)	Alanin (amino asit)	Glikoz (C₆H₁₂O₆)
+shape	sci_chem_topics	Kimya: konular	Fen	NOTES	true	Maddenin hâlleri (tanecik modeli)	Suyun faz diyagramı	Çözünürlük ve sıcaklık	Derişim ve seyreltme	Karışımları ayırma	Alt kabuk enerji diyagramı	Kimyasal bağlar ve etkileşimler	Mol hesabı	Sınırlayıcı bileşen ve verim	Tepkime türleri	Tepkime enerji diyagramı	Tepkime hızı	Çarpışma teorisi	Maxwell–Boltzmann dağılımı	Denge ve Le Chatelier ilkesi	Titrasyon eğrisi	pH ölçeği ve indikatörler	Tampon çözelti	Galvanik pil	Elektroliz	Aktiflik sırası	Demirin paslanması	Gaz yasaları (Boyle, Charles, Gay-Lussac)	Kısmi basınç ve difüzyon	Polimerleşme	Fonksiyonel gruplar	Laboratuvar kabı ve hacim okuma
+shape	sci_biology	Biyoloji & Tıp	Fen	NOTES	true	Hayvan hücresi	Bitki hücresi	Mitokondri	Bakteri	Virüs (bakteriyofaj)	Kan hücreleri	Nöron (sinir hücresi)	DNA çift sarmalı	Kalp (kesit)	Akciğerler ve soluk borusu	Göz (kesit)	Diş (kesit)	Böbrek (kesit)	Beyin (loblar)	Sindirim sistemi	İnsan iskeleti	Işık mikroskobu	Çiçeğin yapısı	Nüfus büyümesi (lojistik)
+shape	sci_bio_cell	Biyoloji: hücre ve kalıtım	Fen	NOTES	true	Hücre zarından madde geçişi	Osmoz (plazmoliz, turgor, hemoliz)	Mitoz ve mayoz	Organeller ve görevleri	Punnett karesi	Soyağacı	Kromozom, gen ve alel	DNA eşlenmesi	Protein sentezi	Kodon tablosu	Mutasyon türleri
+shape	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	Fen	NOTES	true	Besin zinciri ve besin ağı	Ekolojik piramitler	Madde döngüleri	Av–avcı ilişkisi	Fotosentez ve solunum	Fotosentez hızı	Yaprağın yapısı ve stoma	Bitkide taşıma (kök, gövde)	Tohum ve çimlenme	Tozlaşma ve döllenme	Antikor ve antijen	Bağışıklık yanıtı ve aşı	Bakteri büyüme eğrisi	Virüsün çoğalması (litik ve lizojenik)	Mikroskopta büyütme ve ölçme
+shape	sci_bio_body	Biyoloji: insan sistemleri	Fen	NOTES	true	Büyük ve küçük dolaşım	Soluk alıp verme	Alveolde gaz değişimi	Sindirim enzimleri	Enzim etkinliği (sıcaklık, pH)	Villus ve emilim	Nefron	Refleks yayı	Sinaps	Endokrin bezler ve hormonlar	Eklem türleri	Kolun kasları ve kaldıraç	Kasın kasılması (sarkomer)	Kulak	Deri (kesit)	Dil ve burun
+shape	sci_space	Uzay	Fen	NOTES	true	Güneş sistemi	Halkalı gezegen (Satürn)	Güneş'in katmanları	Dünya'nın katmanları	Paralel ve meridyenler	Gece ve gündüz	Mevsimlerin oluşumu	Ay'ın evreleri	Güneş tutulması	Ay tutulması	Kuyruklu yıldız	Sarmal gökada	Büyükayı takımyıldızı	Roket	Yapay uydu	Teleskop
+shape	sci_geometry	Geometri	Geometri	NOTES	true	Üçgen (açılar ve kenarlar)	Çember (yarıçap)	Düzgün çokgen	Parabol (y = ax² + bx + c)	Çemberin elemanları	Merkez açı ve çevre açı	Üçgenin iç teğet çemberi	Üçgenin çevrel çemberi	Pisagor bağıntısı	Benzer üçgenler	Temel orantı teoremi (Tales)	Üçgende yükseklik, kenarortay, açıortay	Yamuk ve orta taban	Koni açınımı	Silindir açınımı	Kare piramit açınımı	Küp açınımı	Küre	Dikdörtgenler prizması	Kesik piramit	Düzgün sekizyüzlü	Düzgün onikiyüzlü
+shape	sketch_portraits	Portreler	Yardımcı şekiller	ART	true	Yüz (önden)	Yüz (3/4 açı)	Yüz (profil)	Çocuk yüzü	Kafa kurgusu	Göz	Burun	Dudaklar	Kulak	Saç çizgileri
+shape	sketch_people	İnsan	Yardımcı şekiller	ART	true	Vücut oranları (ayakta)	Yürüyen insan	Koşan insan	Oturan insan	Çocuk oranları	El (açık)
+shape	sketch_vehicles	Taşıtlar	Yardımcı şekiller	ART	true	Araba (yandan)	Araba (önden)	Spor araba	Otobüs	Kamyon	Bisiklet	Motosiklet	Uçak	Yelkenli	Tren
+shape	sketch_buildings	Yapılar	Yardımcı şekiller	ART	true	Ev	İki katlı ev	Ev (perspektif)	Apartman	Gökdelen	Dükkan	Ambar	Kale kulesi	Deniz feneri	Köprü
+shape	sketch_nature	Doğa	Yardımcı şekiller	ART	true	Bulut	Bulutlar	Güneş	Ay ve yıldızlar	Ağaç	Çam ağacı	Palmiye	Çalı	Çimen	Çiçek	Dağlar	Yaprak
+shape	sketch_animals	Hayvanlar	Yardımcı şekiller	ART	true	Kedi	Köpek	Kuş	Balık	At	Tavşan	Kelebek	Baykuş	Kaplumbağa	Fil
+shape	sketch_fruits	Meyveler	Yardımcı şekiller	ART	true	Elma	Armut	Muz	Çilek	Üzüm	Portakal	Kiraz	Karpuz dilimi	Limon	Ananas
+shape	sketch_vegetables	Sebzeler	Yardımcı şekiller	ART	true	Havuç	Domates	Patlıcan	Biber	Mısır	Brokoli	Soğan	Patates	Salatalık	Mantar
+shape	sketch_household	Ev eşyaları	Yardımcı şekiller	ART	true	Sandalye	Masa	Abajur	Kupa	Çaydanlık	Kitaplar	Duvar saati	Kanepe	Vazo ve çiçekler	Yatak	Şişe ve bardak	Saksı bitkisi
+shape	practice_basics	Temel alıştırmalar	Alıştırmalar	ART	true	Düz çizgiler	Işınsal çizgiler	Elips tüneli	Spiral	Dalga ritmi	Tarama ve ton skalası
+shape	practice_patterns	Desenler ve motifler	Alıştırmalar	ART	true	Mandala	Petek deseni	Balık pulu deseni	Sekiz kollu yıldız	On iki kollu yıldız	Lale motifi	Rumi motifi
+shape	practice_subjects	Hacim ve konular	Alıştırmalar	ART	true	Tek kaçış noktalı küp	İki kaçış noktalı kutu	Küre ve gölgesi	Silindir	Göz	Yüz oranları	Damarlı yaprak	Gül	Kubbe silueti	Fincan
+shape	draw_city	Ev ve şehir	Hazır çizimler	ART	false	Kır evi	Apartman	Kale	Deniz feneri	Dükkan	Taş köprü	Kamp çadırı	Yel değirmeni	Şehir manzarası
+shape	draw_nature	Doğa	Hazır çizimler	ART	false	Meşe ağacı	Çam ağacı	Saksıda çiçekler	Ayçiçeği	Mantarlar	Kaktüs	Dağ manzarası	Gökkuşağı	Göl kıyısı
+shape	draw_animals	Hayvanlar	Hazır çizimler	ART	false	Kedi	Köpek	Balık	Dalda kuş	Kelebek	Tavşan	Baykuş	Arı	Kaplumbağa
+shape	draw_vehicles	Taşıtlar	Hazır çizimler	ART	false	Araba	Otobüs	Bisiklet	Uçak	Yelkenli	Buharlı tren	Helikopter	Roket
+shape	draw_objects	Eşyalar	Hazır çizimler	ART	false	Sandalye	Masa lambası	Kupa ve kurabiye	Kitap yığını	Çalar saat	Şemsiye	Gitar	Dizüstü bilgisayar	Çaydanlık ve çay
+shape	draw_food	Yiyecek	Hazır çizimler	ART	false	Elma	Armut	Pasta dilimi	Dondurma külahı	Pizza dilimi	Kiraz	Çilek	Karpuz dilimi	Ekmek	Havuç
+shape	fx_action	Aksiyon	Efektler	ART	false	Hız çizgileri	Darbe	Çarpışma	Patlama	Parçalanma	Toz bulutu	Yumruk hareket izi
+shape	fx_magic	Büyü ve enerji	Efektler	ART	false	Şimşek	Alev	Buz	Enerji aurası	Büyü çemberi	Işık huzmesi	Portal parıltısı
+shape	fx_emotion	Duygu	Efektler	ART	false	Kalpler	Gözyaşları	Ter damlaları	Öfke işareti	Şaşkınlık çizgileri	Titreme çizgileri
+shape	fx_atmosphere	Atmosfer	Efektler	ART	false	Yağmur	Kar	Sis	Duman	Kıvılcımlar	Parlama	Noktacık dokusu
+shape	gen_lines	Çizgiler ve oklar	Temel	ART	false	Kesik çizgi	Noktalı çizgi	Çift çizgi	Dalgalı çizgi	Zikzak çizgi	Uçları noktalı çizgi	Ölçü çizgisi	Kesik ok	Noktalı ok	Kalın ok	Üçgen uçlu ok	Çift üçgen uçlu ok	Yuvarlak kuyruklu ok	Kavisli ok	Dalgalı ok	Dirsekli bağlayıcı ok
+shape	gen_block_arrows	Blok oklar	Temel	ART	false	Sağ blok ok	Sol blok ok	Yukarı blok ok	Aşağı blok ok	Sağ-sol blok ok	Yukarı-aşağı blok ok	Dört yönlü ok	Çentikli ok	Çizgili ok	Köşeli şerit ok	Beşgen ok	Bükülmüş ok	U dönüşlü ok	Kavisli blok ok	Dairesel ok	Çift dairesel ok
+shape	gen_stars	Yıldızlar ve patlamalar	Temel	ART	false	4 köşeli yıldız	5 köşeli yıldız	6 köşeli yıldız	7 köşeli yıldız	8 köşeli yıldız	10 köşeli yıldız	12 köşeli yıldız	16 köşeli yıldız	24 köşeli yıldız	32 köşeli yıldız	Patlama 1	Patlama 2	Mühür	Rozet	Parıltı	Yıldızlı rozet	Işın patlaması
+shape	gen_banners	Afişler ve kurdeleler	Temel	ART	false	Kurdele afiş	Aşağı kavisli kurdele	Yukarı kavisli kurdele	Düz şerit	Dalgalı afiş	Çift dalgalı afiş	Kemerli afiş	Yatay parşömen	Dikey parşömen	Flama	Dalgalanan bayrak	Ödül kurdelesi	Yer imi	Etiket	Bilet	Levha
+shape	gen_flowchart	Akış şeması	Temel	ART	false	İşlem	Alternatif işlem	Karar	Veri	Önceden tanımlı işlem	İç depolama	Belge	Çoklu belge	Sonlandırıcı	Hazırlık	Elle giriş	Elle işlem	Bağlayıcı	Sayfa dışı bağlayıcı	Kart	Delikli şerit	Toplama birleşimi	Veya	Harmanla	Sırala	Ayıkla	Birleştir	Depolanmış veri	Gecikme	Sıralı erişimli depolama	Manyetik disk	Doğrudan erişimli depolama	Ekran
+shape	gen_callouts	Konuşma ve açıklama kutuları	Temel	ART	false	Dikdörtgen konuşma kutusu	Yuvarlak köşeli konuşma kutusu	Oval konuşma balonu	Fısıltı balonu	Düşünce balonu	Bağırma balonu	İki kuyruklu kutu	Yandan kuyruklu kutu	Çizgili açıklama	Kırık çizgili açıklama	Vurgu çizgili açıklama	Sağ oklu açıklama	Sol oklu açıklama	Aşağı oklu açıklama	Yukarı oklu açıklama	Dört oklu açıklama	Not kâğıdı
+shape	gen_symbols	Semboller ve çerçeveler	Temel	ART	false	Artı	Eksi	Çarpı	Bölü	Eşittir	Eşit değil	Onay işareti	Yasak işareti	Şimşek	Hilal	Güneş	Gülen yüz	Bulut	Kalp çerçeve	Dişli	Çerçeve	Eğimli çerçeve	Halka	Yay bloğu	Gözyaşı damlası	Küp	Silindir
+shape	gen_drawing_aids	Çizim yardımcıları	Temel	ART	false	Üçler kuralı ızgarası	Altın spiral	Tek kaçış noktalı perspektif	İki kaçış noktalı kutu	Figür iskeleti	Baş oranları	El iskeleti	Işık ve gölge küresi	Perspektifte daire	Silindir taslağı	Çiçek taslağı	Ağaç taslağı	Yağmur çizgileri
+shape	gen_logo	Logo ve amblem	Temel	ART	false	Yuvarlak rozet	Kalkan amblem	Altıgen amblem	Mühür	Uygulama simgesi	Defne dallı amblem	Monogram çerçevesi	Kurdeleli rozet	Kanatlı amblem	Yıldızlı daire	Halka	Etiket
+shape	gen_typography	Tipografi	Temel	ART	false	Açılış tırnağı	Kapanış tırnağı	Elmaslı ayraç	Noktalı ayraç	Kıvrımlı süsleme	Yay parantez çerçevesi	Köşeli parantez çerçevesi	Kuyruklu alt çizgi	Çift çizgili yazı çerçevesi	Köşe süsü	Elmas madde imi	Yazı satır kılavuzu	Harf ızgarası
+shape	kids_animals	Hayvanlar	Çocuklar	KIDS	true	Kedi	Köpek	Tavşan	Aslan	Fil	İnek	Civciv	Baykuş	Dinozor
+shape	kids_sea	Deniz	Çocuklar	KIDS	true	Balık	Ahtapot	Balina	Yengeç	Deniz yıldızı	Denizanası	Kaplumbağa
+shape	kids_vehicles	Taşıtlar	Çocuklar	KIDS	true	Araba	Otobüs	Tren	Uçak	Yelkenli	Helikopter	Traktör
+shape	kids_food	Meyve ve yiyecek	Çocuklar	KIDS	true	Elma	Muz	Çilek	Karpuz	Üzüm	Dondurma	Kek
+shape	kids_nature	Doğa ve gökyüzü	Çocuklar	KIDS	true	Güneş	Gökkuşağı	Çiçek	Ağaç	Mantar	Kelebek	Uğur böceği
+shape	kids_space	Uzay	Çocuklar	KIDS	true	Roket	Gezegen	Ay	Uçan daire	Astronot	Dünya
+shape	kids_toys	Oyuncak ve eşyalar	Çocuklar	KIDS	true	Oyuncak ayı	Top	Uçurtma	Balonlar	Robot	Ev	Şemsiye
+shape	kids_characters	Çizgi film karakterleri	Çocuklar	KIDS	true	Yavru ejderha	Prenses	Şövalye	Korsan	Sevimli uzaylı	Süper kahraman çocuk	Peri	Büyücü	Deniz kızı	Tek boynuzlu at	Sevimli canavar	Sevimli hayalet	Yumurtadan çıkan dinozor	Kurbağa prens
+shape	kids_places	Masal ve macera yerleri	Çocuklar	KIDS	true	Şato	Korsan gemisi	Ağaç ev	Şeker ev	Ahır	İglo	Sirk çadırı	Deniz feneri	Orman kulübesi	Ejderha mağarası	Uzay istasyonu
+shape	kids_magic	Sihirli nesneler	Çocuklar	KIDS	true	Sihirli değnek	Taç	Hazine sandığı	Kalkan ve kılıç	Uçan halı	Teleskop	İksir şişesi	Sihirli lamba	Hazine haritası	Büyü kitabı	Pusula
+formula	algebra	Cebir				Üslü ifade	Üs kuralı: çarpım	Üs kuralı: bölüm	Üssün üssü	Negatif üs	Karekök	Kareköklerin çarpımı	n. dereceden kök	İkinci dereceden denklem	Kök formülü	Kök formülü (Δ ile)	Diskriminant	Kökler toplamı ve çarpımı	Toplamın karesi	Farkın karesi	İki kare farkı	Toplamın küpü	Mutlak değer	Mutlak değerli eşitsizlik	Birinci dereceden eşitsizlik	Çift taraflı eşitsizlik	İki bilinmeyenli denklem sistemi	Logaritma tanımı	Logaritma: çarpım kuralı	Logaritma: bölüm kuralı	Logaritma: üs kuralı	Taban değiştirme	Oran-orantı	Ters orantı
+formula	functions	Fonksiyonlar				Doğrusal fonksiyon	İkinci dereceden fonksiyon	Parabolün tepe noktası	Üçüncü dereceden fonksiyon	Bileşke fonksiyon	Ters fonksiyon	Parçalı fonksiyon	Üstel fonksiyon	Logaritmik fonksiyon	Polinom	Rasyonel fonksiyon	Mutlak değer fonksiyonu
+formula	trig	Trigonometri				Temel özdeşlik	Tanjant	Kotanjant	Toplam formülü (sinüs)	Toplam formülü (kosinüs)	Toplam formülü (tanjant)	İki kat açı (sinüs)	İki kat açı (kosinüs)	Sinüs teoremi	Kosinüs teoremi	Radyan–derece dönüşümü	Üçgen alanı (sinüslü)
+formula	matrix	Matris ve vektör				2×2 matris	3×3 matris	2×2 determinant	3×3 determinant	Matris çarpımı	Birim matris	Ters matris (2×2)	Devrik matris	Vektör	Vektörün uzunluğu	Vektörün uzunluğu (3B)	İç çarpım	İç çarpım ve açı	Vektör toplamı	Vektör eşitliği	Vektörün skalerle çarpımı	Doğrusal denklem sistemi (Ax = b)
+formula	calculus	Türev ve integral				Limit	Türev tanımı	Kuvvet kuralı	Çarpım kuralı	Bölüm kuralı	Zincir kuralı	Belirsiz integral	1/x integrali	Belirli integral	Kısmi integrasyon	Eğri altındaki alan	İki eğri arasındaki alan	Analizin temel teoremi	Birinci mertebe diferansiyel denklem	İkinci mertebe diferansiyel denklem	Kısmi türev	Seri toplamı	İlk n doğal sayının toplamı	Geometrik seri	Taylor serisi	e sayısı (limit tanımı)
+formula	probability	Olasılık ve istatistik				Faktöriyel	Permütasyon	Kombinasyon	Binom açılımı	Olasılık	Tümleyen olay	Koşullu olasılık	Birleşim olasılığı	Bağımsız olaylar	Aritmetik ortalama	Standart sapma	Varyans	Normal dağılım	Standart puan (z)	Binom dağılımı	Beklenen değer
+formula	physics	Fizik				Newton'un 2. yasası	Hız (sabit ivme)	Yol (sabit ivme)	Zamansız hız denklemi	Ortalama sürat	Kütle-enerji eşdeğerliği	Kinetik enerji	Potansiyel enerji	Ohm yasası	Elektriksel güç	Momentum	İş	İş (açılı kuvvet)	Güç	Newton'un evrensel çekim yasası	İdeal gaz yasası	Dalga denklemi	Coulomb yasası	Özkütle	Basınç	Hooke yasası	Basit sarkacın periyodu	Snell yasası
+formula	geometry	Geometri				Pisagor teoremi	Daire alanı	Çemberin çevresi	Üçgen alanı	Dikdörtgen alanı	Yamuk alanı	Heron formülü	Küre hacmi	Küre yüzey alanı	Silindir hacmi	Koni hacmi	Küp hacmi	İki nokta arası uzaklık	Doğru denklemi	Eğim	Çember denklemi	Orta nokta	Çokgenin iç açıları toplamı
+m3d	Geometri	Küp ve köşegenleri
+m3d	Geometri	Dikdörtgenler prizması
+m3d	Geometri	Kare piramit
+m3d	Geometri	Düzgün dörtyüzlü
+m3d	Geometri	Düzgün sekizyüzlü
+m3d	Geometri	Düzgün onikiyüzlü
+m3d	Geometri	Düzgün yirmiyüzlü
+m3d	Geometri	Kesik koni
+m3d	Geometri	Kesik piramit
+m3d	Geometri	Silindir (r ve h)
+m3d	Geometri	Koni (h ve ana doğru)
+m3d	Geometri	Küre (r ve büyük çember)
+m3d	Geometri	Yarım küre
+m3d	Geometri	Beşgen prizma
+m3d	Geometri	Düzgün altıgen prizma
+m3d	Geometri	Düzgün üçgen prizma
+m3d	Geometri	Simit (torus)
+m3d	Geometri	Koordinat sistemi
+m3d	Geometri	Koni kesitleri
+m3d	Geometri	Paraboloid
+m3d	Geometri	Eyer yüzeyi
+m3d	Geometri	Tek yapraklı hiperboloid
+m3d	Geometri	Möbius şeridi
+m3d	Geometri	Helis (sarmal)
+m3d	Geometri	Simit düğümü
+m3d	Geometri	Dalga yüzeyi
+m3d	Fizik	Eğik düzlem
+m3d	Fizik	Makara
+m3d	Fizik	Basit sarkaç
+m3d	Fizik	Yay ve kütle
+m3d	Fizik	İnce kenarlı mercek
+m3d	Fizik	Işık prizması
+m3d	Fizik	U mıknatıs
+m3d	Fizik	Atom modeli
+m3d	Fizik	Vektör toplama
+m3d	Fizik	Basit elektrik devresi
+m3d	Kimya	Su (H₂O)
+m3d	Kimya	Karbondioksit (CO₂)
+m3d	Kimya	Metan (CH₄)
+m3d	Kimya	Amonyak (NH₃)
+m3d	Kimya	Benzen (C₆H₆)
+m3d	Kimya	Etanol (C₂H₅OH)
+m3d	Kimya	Sikloheksan (sandalye)
+m3d	Kimya	Sikloheksan (kayık)
+m3d	Kimya	NaCl kristal örgüsü
+m3d	Kimya	CsCl kristal örgüsü
+m3d	Kimya	Elmas örgüsü
+m3d	Kimya	Grafit örgüsü
+m3d	Kimya	Hacim merkezli kübik (bcc)
+m3d	Kimya	Yüzey merkezli kübik (fcc)
+m3d	Kimya	Sıkı istifli altıgen (hcp)
+m3d	Kimya	Beher
+m3d	Kimya	Erlenmeyer
+m3d	Kimya	Deney tüpü
+m3d	Biyoloji	DNA çift sarmalı
+m3d	Biyoloji	Hayvan hücresi
+m3d	Biyoloji	Virüs
+m3d	Biyoloji	Alyuvar
+m3d	Astronomi	Güneş sistemi
+m3d	Astronomi	Dünya ve Ay
+m3d	Astronomi	Satürn
+m3d	Astronomi	Ay'ın evreleri
+m3d	Çizim	Işık-gölge çalışması
+m3d	Çizim	Çizim mankeni
+m3d	Çizim	Sandalye
+m3d	Çizim	Kitap yığını
+m3d	Çizim	Vazo
+m3d	Çizim	Şişe
+m3d	Çizim	Su bardağı
+m3d	Çizim	Elma
+m3d	Çizim	Armut
+m3d	Çizim	Merdiven
+m3d	Çizim	Araba
+m3d	Çizim	Masa lambası
+m3d	Çizim	Çatılı ev
+m3d	Çizim	Yuvarlak ağaç

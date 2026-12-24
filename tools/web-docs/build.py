@@ -286,6 +286,7 @@ def main(cap, web):
         cover = examples[0]
         categories.append({'id': cid, 'name': WEB[cid]['name'], 'intro': WEB[cid]['intro'], 'shot': cover['poster'], 'size': cover['size'], 'examples': examples, 'groups': [g for g in groups if g is not example]})
     categories.append(sketch3d(cap, web, used, missing))
+    import more; more.extend(categories, sys.modules[__name__])
     if missing: sys.exit('Belgesi eksik araçlar:\n  ' + '\n  '.join(missing))
     for c in categories:
         for g in c['groups']:
