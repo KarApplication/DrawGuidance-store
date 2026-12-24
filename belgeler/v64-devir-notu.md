@@ -387,7 +387,7 @@ Android testleri 8 GB ortamda: `--max-workers=1`, `-Pkotlin.compiler.execution.s
 
 ## Sıradaki
 
-**Proje klasörü kuralı (Ahmet, 24 Aralık 03:12): kontrol noktalarında klasöre yazılmaz. Klasör `28ac9b6` kaydında; Ahmet söylediğinde o kayıttan o ana kadar değişen dosyalar tek seferde (eskiler `_eski_v64\` altına yedeklenerek) yazılır. GitHub'a göndermeye devam edilir.**
+**Proje klasörü kuralı (Ahmet, 24 Aralık 03:12): kontrol noktalarında klasöre yazılmaz. Klasör `ae6d680` kaydında (24 Aralık 22:57; bu not da güncel); Ahmet söylediğinde o kayıttan o ana kadar değişen dosyalar tek seferde (eskiler `_eski_v64\` altına yedeklenerek) yazılır. GitHub'a göndermeye devam edilir.**
 
 1. Yeni kütüphane şekli eklenince iOS içerik dosyaları: `cd ios/tools/content-export && ../../../android/gradlew -p . -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs=-Xmx4500m run --args=<çıkış>` (in-process olmadan Kotlin süreci bellek yetmeyip yeniden başlıyor, saatlerce sürüyor; böyle ~2 dk); `catalog-vectors.bin`, `catalog-nets.bin`, `catalog-categories.json` → `ios/DrawGuidance/Resources/Content/`. repo1 429 verirse: `-I` ile ayna deposu ekleyen bir init betiği ve `--project-cache-dir` kullan. `ios/tools/content-export/.gradle` izlenen dosyalar: commit'e katma.
 2. Mağaza: TestFlight ve Play Console yüklemesi yalnız Ahmet isteyince.
