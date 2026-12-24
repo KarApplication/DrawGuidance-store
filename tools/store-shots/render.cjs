@@ -20,7 +20,7 @@ const TARGETS = [
   ["app-store/ipad-13", "ipad13", 2064, 2752, "ipad"],
 ];
 // Sahnenin zemin gradyanı, çizimin kendi renklerinden
-const PALETTE = { "vektor-1": ["#2A1B5E", "#B4488A"], "vektor-2": ["#14507E", "#5FB4DE"], "sanat-1": ["#111A4A", "#8A4B95"], "sanat-2": ["#7A4A06", "#EDB33C"] };
+const PALETTE = { "vektor-1": ["#2A1B5E", "#B4488A"], "vektor-2": ["#14507E", "#5FB4DE"], "sanat-1": ["#111A4A", "#8A4B95"], "sanat-2": ["#17503A", "#79B35F"] };
 const FONT = { hi: "Noto Sans Devanagari", zh: "Noto Sans SC", ja: "Noto Sans JP", ko: "Noto Sans KR", pa: "Noto Nastaliq Urdu" };
 // Uygulamada Pencapça arayüz yok: ekranlar İngilizce
 const shotLang = (l, dev) => (l === "pa" ? "en" : l === "zh" && (dev === "iphone" || dev === "ipad") ? "zh-Hans" : l);
@@ -58,9 +58,9 @@ function shot(l, scene, W, H, dev) {
 h1{font-size:${u * (n ? 0.078 : 0.086)}px;font-weight:700;line-height:${n ? 1.75 : 1.2};text-wrap:balance}
 p{font-size:${u * (n ? 0.04 : 0.043)}px;line-height:${n ? 1.9 : 1.4};margin-top:${u * (n ? 0 : 0.014)}px;opacity:.94;text-wrap:balance}</style>
 <div class="t cjk"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div id="d">${device(url(l, dev, scene), dev, 1000, RATIO[dev])}</div>
-<script>const top=document.querySelector(".t").getBoundingClientRect().bottom+${H * 0.03},d=document.querySelector(".dev"),W=${W},H=${H};
+<script>const y0=document.querySelector(".t").getBoundingClientRect().bottom+${H * 0.03},d=document.querySelector(".dev"),W=${W},H=${H};
 // Cihaz genişliğe sığar; alt kenardan en çok %7 taşar
-const k=Math.min(W*0.88/d.offsetWidth,(H*1.07-top)/d.offsetHeight);d.style.transformOrigin="0 0";d.style.transform="scale("+k+")";d.style.left=(W-d.offsetWidth*k)/2+"px";d.style.top=top+"px"</script>`;
+const k=Math.min(W*0.88/d.offsetWidth,(H*1.07-y0)/d.offsetHeight);d.style.transformOrigin="0 0";d.style.transform="scale("+k+")";d.style.left=(W-d.offsetWidth*k)/2+"px";d.style.top=y0+"px"</script>`;
 }
 
 /** Geniş görseller: çizimin gece göğü zemininde uygulamanın modları (üst görsel, arama sonucu, özellik grafiği). */
@@ -75,9 +75,9 @@ function wide(l, kind, W, H, dev) {
   const P = (scene, w, x, y, rot, z) => device(url(l, dev, scene), dev, w, RATIO[dev], `${rtl ? "right" : "left"}:${x}px;top:${y}px;transform:rotate(${rtl ? -rot : rot}deg);z-index:${z};`);
   let phones, text;
   if (kind === "header") {
-    const w = H * 0.335;
-    phones = P("cocuk", w, W * 0.838, H * 0.27, 7, 1) + P("not", w, W * 0.722, H * 0.2, 4, 2) + P("sanat-1", w, W * 0.6, H * 0.145, 0, 5) + P("cizgi-roman", w, W * 0.482, H * 0.2, -4, 2) + "";
-    text = `inset-inline-start:${W * 0.055}px;width:${W * 0.41}px;top:0;height:100%;justify-content:center`;
+    const w = H * 0.405;
+    phones = P("cocuk", w, W * 0.803, H * 0.29, 7, 1) + P("not", w, W * 0.684, H * 0.205, 3.5, 2) + P("sanat-1", w, W * 0.545, H * 0.13, 0, 5) + P("cizgi-roman", w, W * 0.404, H * 0.205, -3.5, 2);
+    text = `inset-inline-start:${W * 0.055}px;width:${W * 0.35}px;top:0;height:100%;justify-content:center`;
   } else if (kind === "search") {
     const w = W * 0.205;
     phones = P("cocuk", w, W * 0.782, H * 0.46, 7, 1) + P("not", w, W * 0.592, H * 0.395, 3.5, 2) + P("sanat-1", w, W * 0.3925, H * 0.35, 0, 5) + P("cizgi-roman", w, W * 0.193, H * 0.395, -3.5, 2) + P("vektor-1", w, W * 0.003, H * 0.46, -7, 1);
@@ -91,9 +91,9 @@ function wide(l, kind, W, H, dev) {
 .x{position:absolute;display:flex;flex-direction:column;${text};z-index:9}
 h1{font-size:${H * S.t * (n ? 0.8 : 1)}px;font-weight:800;line-height:${n ? 1.85 : 1.16};letter-spacing:${["tr", "en", "ru", "kk"].includes(l) ? "-.018em" : "0"}}
 p{font-size:${H * S.m * (n ? 0.95 : 1)}px;line-height:${n ? 2 : 1.45};margin-top:${H * (n ? 0.01 : 0.03)}px;color:#E8DDF6;text-wrap:balance}
-h1 span{display:block;white-space:nowrap}</style>
+h1 span{display:block}span{white-space:nowrap}</style>
 <svg width="${W}" height="${H}" fill="#fff">${stars}</svg>${phones}
-<div class="x cjk"><h1>${lines.map((s) => `<span>${esc(s)}</span>`).join("")}</h1><p>${esc(T.modes[l])}</p></div>
+<div class="x cjk"><h1>${lines.map((s) => `<span>${esc(s)}</span>`).join("")}</h1><p>${T.modes[l].split(" · ").map((m) => `<span>${esc(m)}</span>`).join(" · ")}</p></div>
 <script>const h=document.querySelector("h1"),max=document.querySelector(".x").clientWidth;let s=parseFloat(getComputedStyle(h).fontSize);
 const wide=()=>Math.max(...[...h.children].map((e)=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width}));
 while(wide()>max&&s>10)h.style.fontSize=(s*=.97)+"px"</script>`;

@@ -69,7 +69,7 @@ abstract class V64StoreShotsBase(private val device: String) : V32EditorBase() {
     @Test
     fun vector2() {
         wanted("vektor-2"); openPackage("vector-isometric")
-        compose.runOnIdle { vm().chooseMode(EditMode.SELECT); vm().selectAt(900f, 600f, 4f) }
+        compose.runOnIdle { vm().chooseMode(EditMode.EDIT_PICK) }
         take("vektor-2")
     }
 

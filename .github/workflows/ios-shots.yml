@@ -85,7 +85,7 @@ jobs:
           shot en isinma; rm -f "$OUT"/*isinma*
           for l in $LANGS; do
             pack "$l" vektor-1 vector-city -dgMode ADD
-            pack "$l" vektor-2 vector-isometric -dgMode SELECT -dgSelect 900,600
+            pack "$l" vektor-2 vector-isometric -dgMode EDIT_PICK
             pack "$l" sanat-1 art-lighthouse
             pack "$l" sanat-2 art-sunflowers -dgMode DRAW -dgQuick
             [ "$DEVICE" = iphone ] || continue

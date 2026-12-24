@@ -162,17 +162,12 @@ struct CanvasEditScreen: View {
             try? await Task.sleep(nanoseconds: 4_000_000_000)
             if vm.panel != t { vm.togglePanel(t) }
         }
-        // Mağaza görüntüsü: `-dgMode ADD [-dgSelect X,Y] [-dgQuick]` ile düzenleyici o modda, o eleman seçili ya da hızlı
-        // fırça şeridi açık başlar
+        // Mağaza görüntüsü: `-dgMode ADD [-dgQuick]` ile düzenleyici o modda (hızlı fırça şeridi açık) başlar
         .task {
             let a = ProcessInfo.processInfo.arguments
             guard let i = a.firstIndex(of: "-dgMode"), i + 1 < a.count, let m = EditMode(rawValue: a[i + 1]) else { return }
             try? await Task.sleep(nanoseconds: 3_000_000_000)
             vm.chooseMode(m)
-            if let j = a.firstIndex(of: "-dgSelect"), j + 1 < a.count {
-                let p = a[j + 1].split(separator: ",").compactMap { Float($0) }
-                if p.count == 2 { _ = vm.selectAt(p[0], p[1], tolerance: 4) }
-            }
             if a.contains("-dgQuick") { vm.quickBrush.open = true }
         }
         // Mağaza görüntüsü: `-dgTutorial GRUP [-dgSteps N]` eğitimi hızlı oynatır; `-dgChallenge` çocuk görevini başlatır
