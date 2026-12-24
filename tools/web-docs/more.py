@@ -147,8 +147,8 @@ def extend(categories, b):
     print('eklenen araçlar:', count)
 
 
-# Uygulamada Türkçesiyle aynı yazıldığı için çeviri dosyasında olmayan adlar
-SAME = {('hi', '2×2 determinant'): '2×2 सारणिक', ('hi', '3×3 determinant'): '3×3 सारणिक', ('hi', 'Limit'): 'सीमा', ('hi', 'Momentum'): 'संवेग', ('hi', 'Paraboloid'): 'परवलयज'}
+# Uygulama tablosunda eksik kalan adlar için ek çeviriler
+SAME = {}
 ASCII = {'=Kimyasal denklem': 'chemical-equation'}
 
 if __name__ == '__main__':
