@@ -327,4 +327,17 @@
     <string name="v64_pa_cancelled">已停止保存</string>
     <string name="v64_lessons_switch">高级课程图形与公式</string>
     <string name="v64_lessons_hint">关闭时只显示高中阶段需要的图形和公式。画布上的图形不会被删除，您可以随时更改。</string>
+    <string name="v64_help_brush_color">选择画笔颜色；预设颜色、色轮和已保存的颜色都在同一个窗口里。</string>
+    <string name="v64_help_vt_circle">拖动即可绘制正圆。</string>
+    <string name="v64_help_vt_reshape">像画笔一样变形矢量线条的工具：宽度、变形、旋转扭曲、收缩、膨胀、平滑。</string>
+    <string name="v64_help_vt_path">将所选开放线条的相近端点连接成一条路径。</string>
+    <string name="v64_help_gradient">准备渐变色；开始后，您点按的图形或背景会用它填充。</string>
+    <string name="v64_help_fx_open">打开效果窗口：预览并调整效果，然后应用到所选元素或图层。</string>
+    <string name="v64_help_at_line">拖动即可用当前画笔画直线。</string>
+    <string name="v64_help_at_ellipse">用当前画笔绘制适合拖动框的椭圆。</string>
+    <string name="v64_help_at_rect">拖动即可用当前画笔画矩形。</string>
+    <string name="v64_help_at_polygon">拖动即可用当前画笔画六边形。</string>
+    <string name="v64_help_at_polyline">用直线段连接点按的点；两端保持开放。</string>
+    <string name="v64_help_at_bezier">点按放置角点，拖动放置曲线点；完成的路径会用画笔绘制。</string>
+    <string name="v64_help_at_freehand">平滑您徒手画的路径，并用当前画笔绘制。</string>
 </resources>

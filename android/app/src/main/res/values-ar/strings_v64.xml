@@ -327,4 +327,17 @@
     <string name="v64_pa_cancelled">توقف الحفظ</string>
     <string name="v64_lessons_switch">أشكال وصيغ دراسية متقدمة</string>
     <string name="v64_lessons_hint">عند الإيقاف تظهر فقط الأشكال والصيغ اللازمة للمرحلة الثانوية. تبقى الأشكال الموجودة على اللوحة، ويمكنك تغيير ذلك في أي وقت.</string>
+    <string name="v64_help_brush_color">يختار لون الفرشاة؛ الألوان الجاهزة وعجلة الألوان وألوانك المحفوظة في نافذة واحدة.</string>
+    <string name="v64_help_vt_circle">اسحب لرسم دائرة كاملة.</string>
+    <string name="v64_help_vt_reshape">أدوات تعيد تشكيل الخطوط المتجهة كالفرشاة: العرض والثني والدوامة والتقليص والنفخ والتنعيم.</string>
+    <string name="v64_help_vt_path">يصل الأطراف المتقاربة للخطوط المفتوحة المحددة في مسار واحد.</string>
+    <string name="v64_help_gradient">يجهز تدرجًا لونيًا؛ وعند البدء يمتلئ الشكل أو الخلفية التي تنقرها به.</string>
+    <string name="v64_help_fx_open">يفتح نافذة التأثيرات: عاين التأثير واضبطه وطبقه على العنصر أو الطبقة المحددة.</string>
+    <string name="v64_help_at_line">اسحب لرسم خط مستقيم بالفرشاة النشطة.</string>
+    <string name="v64_help_at_ellipse">يرسم قطعًا ناقصًا يناسب المربع الذي تسحبه بالفرشاة النشطة.</string>
+    <string name="v64_help_at_rect">اسحب لرسم مستطيل بالفرشاة النشطة.</string>
+    <string name="v64_help_at_polygon">اسحب لرسم شكل سداسي بالفرشاة النشطة.</string>
+    <string name="v64_help_at_polyline">يصل النقاط التي تنقرها بقطع مستقيمة ويبقى الطرفان مفتوحين.</string>
+    <string name="v64_help_at_bezier">انقر لوضع زاوية واسحب لوضع نقطة منحنى؛ ويُرسم المسار بالفرشاة عند الانتهاء.</string>
+    <string name="v64_help_at_freehand">ينعّم المسار الذي ترسمه بحرية ويرسمه بالفرشاة النشطة.</string>
 </resources>

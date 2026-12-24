@@ -327,4 +327,17 @@
     <string name="v64_pa_cancelled">저장이 중지됨</string>
     <string name="v64_lessons_switch">고급 학습 도형과 공식</string>
     <string name="v64_lessons_hint">끄면 고등학교 수준에 필요한 도형과 공식만 표시됩니다. 캔버스의 도형은 지워지지 않으며 언제든지 바꿀 수 있습니다.</string>
+    <string name="v64_help_brush_color">브러시 색을 고릅니다. 기본 색, 색상환, 저장한 색이 한 창에 있습니다.</string>
+    <string name="v64_help_vt_circle">드래그해서 정원을 그립니다.</string>
+    <string name="v64_help_vt_reshape">벡터 선을 브러시처럼 변형하는 도구: 너비, 휘기, 소용돌이, 오므리기, 부풀리기, 매끄럽게.</string>
+    <string name="v64_help_vt_path">선택한 열린 선의 가까운 끝을 이어 하나의 경로로 만듭니다.</string>
+    <string name="v64_help_gradient">그라데이션을 준비합니다. 시작한 뒤 탭한 도형이나 배경이 그 색으로 채워집니다.</string>
+    <string name="v64_help_fx_open">효과 창을 엽니다. 미리 보면서 조절하고 선택한 요소나 레이어에 적용합니다.</string>
+    <string name="v64_help_at_line">드래그하면 현재 브러시로 직선을 그립니다.</string>
+    <string name="v64_help_at_ellipse">드래그한 상자에 맞는 타원을 현재 브러시로 그립니다.</string>
+    <string name="v64_help_at_rect">드래그하면 현재 브러시로 직사각형을 그립니다.</string>
+    <string name="v64_help_at_polygon">드래그하면 현재 브러시로 육각형을 그립니다.</string>
+    <string name="v64_help_at_polyline">탭한 점을 직선으로 잇습니다. 양 끝은 열려 있습니다.</string>
+    <string name="v64_help_at_bezier">탭하면 모서리, 드래그하면 곡선 점이 놓이고 완성된 경로가 브러시로 그려집니다.</string>
+    <string name="v64_help_at_freehand">자유롭게 그린 경로를 매끄럽게 다듬어 현재 브러시로 그립니다.</string>
 </resources>

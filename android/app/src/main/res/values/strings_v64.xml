@@ -327,4 +327,17 @@
     <string name="v64_pa_cancelled">Kaydetme durduruldu</string>
     <string name="v64_lessons_switch">Gelişmiş ders şekilleri ve formülleri</string>
     <string name="v64_lessons_hint">Kapalıyken yalnız lise düzeyinde gereken şekiller ve formüller görünür. Tuvaldeki şekiller silinmez, istediğiniz zaman değiştirebilirsiniz.</string>
+    <string name="v64_help_brush_color">Fırçanın rengini seçer; hazır renkler, renk çarkı ve kayıtlı renkler aynı pencerededir.</string>
+    <string name="v64_help_vt_circle">Sürükleyerek tam daire çizer.</string>
+    <string name="v64_help_vt_reshape">Vektör çizgileri fırça gibi şekillendiren araçlar: genişlik, bük, girdap, büzüştür, şişir, yumuşat.</string>
+    <string name="v64_help_vt_path">Seçili açık çizgilerin yakın uçlarını birleştirip tek bir yol yapar.</string>
+    <string name="v64_help_gradient">Renk geçişi hazırlar; boyamaya başlayınca dokunduğunuz şekil ya da arka plan bu geçişle dolar.</string>
+    <string name="v64_help_fx_open">Efektler penceresini açar: önizleyerek efekt seçer, ayarlar ve seçili elemana ya da katmana uygularsınız.</string>
+    <string name="v64_help_at_line">Sürükleyerek düz çizgi çeker; etkin fırçayla çizilir.</string>
+    <string name="v64_help_at_ellipse">Sürüklediğiniz kutuya sığan elips çizer; etkin fırçayla çizilir.</string>
+    <string name="v64_help_at_rect">Sürükleyerek dikdörtgen çizer; etkin fırçayla çizilir.</string>
+    <string name="v64_help_at_polygon">Sürükleyerek altıgen çizer; etkin fırçayla çizilir.</string>
+    <string name="v64_help_at_polyline">Dokunduğunuz noktaları düz parçalarla birleştirir; uçları açık kalır.</string>
+    <string name="v64_help_at_bezier">Dokunarak köşe, sürükleyerek eğri noktası koyar; yol bitince fırçayla çizilir.</string>
+    <string name="v64_help_at_freehand">Serbest çizdiğiniz yolu yumuşatır ve etkin fırçayla uygular.</string>
 </resources>

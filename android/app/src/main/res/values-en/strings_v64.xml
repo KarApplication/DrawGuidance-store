@@ -327,4 +327,17 @@
     <string name="v64_pa_cancelled">Saving stopped</string>
     <string name="v64_lessons_switch">Advanced lesson shapes and formulas</string>
     <string name="v64_lessons_hint">When off, only shapes and formulas needed at high-school level are shown. Shapes on the canvas are kept, and you can change this at any time.</string>
+    <string name="v64_help_brush_color">Picks the brush color; ready colors, the color wheel and your saved colors are in one window.</string>
+    <string name="v64_help_vt_circle">Drag to draw a perfect circle.</string>
+    <string name="v64_help_vt_reshape">Tools that reshape vector lines like a brush: width, warp, twirl, pucker, bloat, smooth.</string>
+    <string name="v64_help_vt_path">Joins the nearby ends of the selected open lines into a single path.</string>
+    <string name="v64_help_gradient">Prepares a color gradient; once you start, the shape or background you tap is filled with it.</string>
+    <string name="v64_help_fx_open">Opens the effects window: preview an effect, adjust it and apply it to the selected element or layer.</string>
+    <string name="v64_help_at_line">Drag to draw a straight line with the active brush.</string>
+    <string name="v64_help_at_ellipse">Draws an ellipse that fits the box you drag, using the active brush.</string>
+    <string name="v64_help_at_rect">Drag to draw a rectangle with the active brush.</string>
+    <string name="v64_help_at_polygon">Drag to draw a hexagon with the active brush.</string>
+    <string name="v64_help_at_polyline">Joins the points you tap with straight segments; the ends stay open.</string>
+    <string name="v64_help_at_bezier">Tap for a corner, drag for a curve point; the finished path is painted with the brush.</string>
+    <string name="v64_help_at_freehand">Smooths the path you draw freehand and paints it with the active brush.</string>
 </resources>

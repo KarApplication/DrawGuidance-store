@@ -327,4 +327,17 @@
     <string name="v64_pa_cancelled">सहेजना रोका गया</string>
     <string name="v64_lessons_switch">उन्नत पाठ आकृतियाँ और सूत्र</string>
     <string name="v64_lessons_hint">बंद होने पर केवल हाई स्कूल स्तर की आवश्यक आकृतियाँ और सूत्र दिखते हैं। कैनवास की आकृतियाँ बनी रहती हैं और आप इसे कभी भी बदल सकते हैं।</string>
+    <string name="v64_help_brush_color">ब्रश का रंग चुनता है; तैयार रंग, कलर व्हील और आपके सहेजे रंग एक ही विंडो में हैं।</string>
+    <string name="v64_help_vt_circle">पूर्ण वृत्त बनाने के लिए खींचें।</string>
+    <string name="v64_help_vt_reshape">वेक्टर रेखाओं को ब्रश की तरह बदलने वाले टूल: चौड़ाई, मोड़, भँवर, सिकोड़, फुलाव, चिकना।</string>
+    <string name="v64_help_vt_path">चुनी हुई खुली रेखाओं के पास के सिरों को जोड़कर एक पथ बनाता है।</string>
+    <string name="v64_help_gradient">रंगों का ग्रेडिएंट तैयार करता है; शुरू करने पर जिस आकृति या पृष्ठभूमि पर टैप करें वह उससे भर जाती है।</string>
+    <string name="v64_help_fx_open">इफ़ेक्ट विंडो खोलता है: पूर्वावलोकन देखें, समायोजित करें और चुने तत्व या लेयर पर लगाएँ।</string>
+    <string name="v64_help_at_line">सक्रिय ब्रश से सीधी रेखा खींचने के लिए खींचें।</string>
+    <string name="v64_help_at_ellipse">आपके खींचे बॉक्स में बैठने वाला दीर्घवृत्त सक्रिय ब्रश से बनाता है।</string>
+    <string name="v64_help_at_rect">सक्रिय ब्रश से आयत बनाने के लिए खींचें।</string>
+    <string name="v64_help_at_polygon">सक्रिय ब्रश से षट्भुज बनाने के लिए खींचें।</string>
+    <string name="v64_help_at_polyline">टैप किए बिंदुओं को सीधे खंडों से जोड़ता है; सिरे खुले रहते हैं।</string>
+    <string name="v64_help_at_bezier">कोने के लिए टैप करें, वक्र बिंदु के लिए खींचें; पूरा पथ ब्रश से बनता है।</string>
+    <string name="v64_help_at_freehand">मुक्त हाथ से खींचे पथ को चिकना करके सक्रिय ब्रश से बनाता है।</string>
 </resources>

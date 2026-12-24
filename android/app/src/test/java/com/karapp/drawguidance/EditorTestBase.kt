@@ -97,6 +97,14 @@ abstract class EditorTestBase {
         compose.waitForIdle()
     }
 
+    /** v64 K15 yeni tuvalde yapay zekâ önerisi kapalı başlar; öneri sınayan testler açık bekler. */
+    protected fun aiOn() {
+        val vm = com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel.lastCreated?.get() ?: return
+        waitFor { vm.canvas.value != null }
+        compose.runOnIdle { vm.setAiEnabled(true) }
+        waitFor { canvas().aiEnabled }
+    }
+
     protected fun createCanvasAndOpen(name: String) {
         waitForText("Henüz bir tuvaliniz yok", substring = true)
         compose.onNodeWithContentDescription("Yeni Tuval").performClick()
@@ -104,6 +112,7 @@ abstract class EditorTestBase {
         compose.onNode(hasSetTextAction()).performTextInput(name)
         compose.onNodeWithText("Oluştur").clickInPopup()
         waitFor { compose.onAllNodesWithTag("drawing_canvas").fetchSemanticsNodes().isNotEmpty() }
+        aiOn()
     }
 
     /** Çalışma/Not türünde tuval oluşturup açar. */
@@ -115,6 +124,7 @@ abstract class EditorTestBase {
         compose.onNode(hasSetTextAction()).performTextInput(name)
         compose.onNodeWithText("Oluştur").clickInPopup()
         waitFor { compose.onAllNodesWithTag("drawing_canvas").fetchSemanticsNodes().isNotEmpty() }
+        aiOn()
     }
 
     /**

@@ -327,4 +327,17 @@
     <string name="v64_pa_cancelled">保存を中止しました</string>
     <string name="v64_lessons_switch">発展的な学習図形と公式</string>
     <string name="v64_lessons_hint">オフのときは高校レベルで必要な図形と公式だけが表示されます。キャンバス上の図形は残り、いつでも変更できます。</string>
+    <string name="v64_help_brush_color">ブラシの色を選びます。用意された色、カラーホイール、保存した色が一つの画面にあります。</string>
+    <string name="v64_help_vt_circle">ドラッグして真円を描きます。</string>
+    <string name="v64_help_vt_reshape">ベクター線をブラシのように変形するツール：幅、ワープ、うずまき、収縮、膨張、なめらか。</string>
+    <string name="v64_help_vt_path">選択した開いた線の近い端どうしをつなぎ、一つのパスにします。</string>
+    <string name="v64_help_gradient">グラデーションを用意します。開始後にタップした図形や背景がその色で塗られます。</string>
+    <string name="v64_help_fx_open">効果の画面を開きます。プレビューしながら調整し、選択した要素やレイヤーに適用します。</string>
+    <string name="v64_help_at_line">ドラッグすると、使用中のブラシで直線を引きます。</string>
+    <string name="v64_help_at_ellipse">ドラッグした枠に収まる楕円を、使用中のブラシで描きます。</string>
+    <string name="v64_help_at_rect">ドラッグすると、使用中のブラシで長方形を描きます。</string>
+    <string name="v64_help_at_polygon">ドラッグすると、使用中のブラシで六角形を描きます。</string>
+    <string name="v64_help_at_polyline">タップした点を直線でつなぎます。両端は開いたままです。</string>
+    <string name="v64_help_at_bezier">タップで角、ドラッグで曲線の点を置きます。完成したパスはブラシで描かれます。</string>
+    <string name="v64_help_at_freehand">フリーハンドのパスをなめらかにして、使用中のブラシで描きます。</string>
 </resources>
