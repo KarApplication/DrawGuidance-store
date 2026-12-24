@@ -424,7 +424,7 @@ struct ToneWindow: View {
             if let tone {
                 PropSection(title: L("v53_tone_settings")) {
                     TonePreview(tone: tone).frame(height: 90)
-                    PropSlider(label: L("v53_tone_density"), value: $density, range: 0.03...0.9, format: { "\(Int($0 * 100))%" }, id: "tone_density")
+                    PropSlider(label: L("v53_tone_density"), value: $density, range: 0.03...0.9, format: { I18n.pct(Int($0 * 100)) }, id: "tone_density")
                     PropSlider(label: L("v53_tone_scale"), value: $scale, range: 0.4...3, format: { String(format: "%.1f×", $0) }, id: "tone_scale")
                     PropSlider(label: L("v53_tone_angle"), value: $angle, range: 0...180, format: { "\(Int($0))°" }, id: "tone_angle")
                     ColorRow(hex: color, id: "tone_color") { color = $0 }

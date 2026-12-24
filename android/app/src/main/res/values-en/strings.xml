@@ -101,7 +101,7 @@
     <string name="mode_hint_expand">Drag the edges or corners of the paper to resize it</string>
     <string name="mode_hint_need_selection">Tap an element to select it (or use Select mode)</string>
     <string name="zoom_fit">Fit</string>
-    <string name="zoom_fit_cd">Zoom %%%1$d, fit to screen</string>
+    <string name="zoom_fit_cd">Zoom %1$d%%, fit to screen</string>
     <string name="stroke_count">Strokes: %1$d</string>
     <string name="recolor_title">Recolor</string>
     <string name="apply_button">Apply</string>
@@ -115,8 +115,8 @@
     <string name="image_err_format">Unsupported format. Only PNG, JPEG, or WEBP images can be added.</string>
     <string name="image_err_unreadable">Couldn\'t read the image; the file may be corrupted.</string>
     <string name="image_err_too_small">Image is too small (%1$d×%2$d). Each side must be at least 16 px.</string>
-    <string name="image_err_detail">Image is too detailed (detail %%%1$d, limit %%30). Choose a simpler drawing, logo, or sketch.</string>
-    <string name="image_warn_detail">Image is quite detailed (detail %%%1$d). The canvas may slow down and it will take up more space.</string>
+    <string name="image_err_detail">Image is too detailed (detail %1$d%%, limit %%30). Choose a simpler drawing, logo, or sketch.</string>
+    <string name="image_warn_detail">Image is quite detailed (detail %1$d%%). The canvas may slow down and it will take up more space.</string>
     <string name="image_warn_downscale">Image is %1$d×%2$d; it will be downscaled to %3$d×%4$d to save space.</string>
     <string name="erased_removed">Fully erased elements removed from the list and the saved file: %1$d</string>
     <string name="brush_ink_pen">Ink pen</string>
@@ -517,8 +517,8 @@
     <string name="part_style_stroke">Line color</string>
     <string name="part_style_fill">Fill</string>
     <string name="part_style_line">Line style</string>
-    <string name="part_style_width">Width %%%1$d</string>
-    <string name="part_style_alpha">Opacity %%%1$d</string>
+    <string name="part_style_width">Width %1$d%%</string>
+    <string name="part_style_alpha">Opacity %1$d%%</string>
     <string name="line_solid">Solid</string>
     <string name="line_dashed">Dashed</string>
     <string name="line_dotted">Dotted</string>
@@ -547,8 +547,8 @@
     <string name="mode_hint_image_edit">Crop the image, convert it to a vector shape, or draw a path over it with the pen.</string>
     <string name="vectorize_title">Vectorize</string>
     <string name="vectorize_hint">The image\'s edges are detected and turned into editable lines (no fill). You can move their points with Edit shape, change the curvature of the lines, and color the areas with Fill area.</string>
-    <string name="vectorize_detail">Detail %%%1$d</string>
-    <string name="vectorize_smooth">Smoothing %%%1$d</string>
+    <string name="vectorize_detail">Detail %1$d%%</string>
+    <string name="vectorize_smooth">Smoothing %1$d%%</string>
     <string name="vectorize_keep">Keep the image too</string>
     <string name="vectorize_apply">Vectorize</string>
     <string name="vectorize_running">Vectorizing…</string>
@@ -627,7 +627,7 @@
     <string name="edge_handles_hint">Handles: middle = curve, end = slope</string>
     <string name="formula_next_slot">Next part</string>
     <string name="formula_done">Finish formula</string>
-    <string name="vectorize_min_length">Discard short lines %%%1$d</string>
+    <string name="vectorize_min_length">Discard short lines %1$d%%</string>
     <string name="vectorize_width">Line width %1$s</string>
     <string name="vectorize_colored">Take line color from the image</string>
     <string name="vectorize_mode">Line detection</string>

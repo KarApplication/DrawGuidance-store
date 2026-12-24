@@ -440,7 +440,7 @@ internal object TutorialV40 {
                 TutorialStep(TutorialAnchor.simple("brush"), R.string.tut40_sn_pen, R.string.tut40_sn_pen_text) {
                     tapAnchor(TutorialAnchor.simple("brush"))
                     val top = h * 0.05f + u * 0.2f
-                    TutorialArt.handwriting("ödev", 4, Rect(w * 0.08f, top, w * 0.5f, top + u * 0.075f))
+                    TutorialArt.handwriting(if (com.karapp.drawguidance.i18n.I18n.language == "tr") "ödev" else "note", 4, Rect(w * 0.08f, top, w * 0.5f, top + u * 0.075f))
                         .forEach { stroke(it, BrushType.NOTE_BALLPOINT, BALLPOINT, u * 0.0045f, speed = 1.6f) }
                 },
                 TutorialStep(TutorialAnchor.simple("diagram"), R.string.tut40_sn_diagram, R.string.tut40_sn_diagram_text) {

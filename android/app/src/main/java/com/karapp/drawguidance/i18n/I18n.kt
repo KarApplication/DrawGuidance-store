@@ -68,6 +68,9 @@ object I18n {
         return lookup(t, s) ?: s
     }
 
+    /** Yüzde: Türkçede işaret önde (%50), öteki dillerde sonda (50%). */
+    fun pct(value: Any): String = if (language == DEFAULT) "%$value" else "$value%"
+
     /** Kalıbı çevirip `{0}`, `{1}` … yerlerine [args] yazılır. */
     fun trf(pattern: String, vararg args: Any?): String {
         var out = tr(pattern)

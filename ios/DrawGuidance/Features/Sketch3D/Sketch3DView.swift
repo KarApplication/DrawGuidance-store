@@ -748,7 +748,7 @@ struct LayerSettings3: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            ValueSlider3(L("v58_sk_layer_opacity"), "\(Int((layer.opacity * 100).rounded()))%", layer.opacity, 0...1) { vm.setLayerOpacity(layer.id, $0) }
+            ValueSlider3(L("v58_sk_layer_opacity"), I18n.pct(Int((layer.opacity * 100).rounded())), layer.opacity, 0...1) { vm.setLayerOpacity(layer.id, $0) }
                 .accessibilityIdentifier("sketch3d_layer_opacity")
             Text(L("v58_sk_blend")).font(.caption).foregroundStyle(.secondary)
             // v59 C4 2B'deki bütün karışım modları
@@ -857,17 +857,17 @@ struct LightPanel3: View {
                         }
                     }
                     Text(L("v58_sk_light_pad_hint")).font(.caption).foregroundStyle(.secondary)
-                    ValueSlider3(L("v58_sk_light_intensity"), "\(Int((light.intensity * 100).rounded()))%", light.intensity, 0...2) { v in vm.updateLight(index) { $0.intensity = v } }
+                    ValueSlider3(L("v58_sk_light_intensity"), I18n.pct(Int((light.intensity * 100).rounded())), light.intensity, 0...2) { v in vm.updateLight(index) { $0.intensity = v } }
                         .accessibilityIdentifier("sketch3d_light_intensity")
                     ValueSlider3(L("v58_sk_light_hue"), "\(Int(hs.0))°", hs.0, 0...359) { v in vm.updateLight(index) { $0.color = Lighting3.color(v, hs.1) } }
-                    ValueSlider3(L("v58_sk_light_sat"), "\(Int((hs.1 * 100).rounded()))%", hs.1, 0...1) { v in vm.updateLight(index) { $0.color = Lighting3.color(hs.0, v) } }
+                    ValueSlider3(L("v58_sk_light_sat"), I18n.pct(Int((hs.1 * 100).rounded())), hs.1, 0...1) { v in vm.updateLight(index) { $0.color = Lighting3.color(hs.0, v) } }
                     if index == 0 {
-                        ValueSlider3(L("sk3_ambient"), "\(Int((light.ambient * 100).rounded()))%", light.ambient, 0...0.9) { v in vm.updateLight(0) { $0.ambient = v } }
+                        ValueSlider3(L("sk3_ambient"), I18n.pct(Int((light.ambient * 100).rounded())), light.ambient, 0...0.9) { v in vm.updateLight(0) { $0.ambient = v } }
                     } else {
                         Button(L("v58_sk_light_remove"), role: .destructive) { vm.removeLight(index); sel = 0 }
                             .accessibilityIdentifier("sketch3d_light_remove")
                     }
-                    ValueSlider3(L("v58_sk_exposure"), "\(Int((scene.exposure * 100).rounded()))%", scene.exposure, 0.3...2) { vm.setExposure($0) }
+                    ValueSlider3(L("v58_sk_exposure"), I18n.pct(Int((scene.exposure * 100).rounded())), scene.exposure, 0.3...2) { vm.setExposure($0) }
                         .accessibilityIdentifier("sketch3d_exposure")
                     // v59 C4 model ızgaralı zeminde
                     Toggle(L("v59_sk_floor_grid"), isOn: Binding(get: { scene.floorGrid }, set: { vm.setFloorGrid($0) }))
@@ -932,7 +932,7 @@ struct BrushPanel3: View {
     @ObservedObject var vm: Sketch3DModel
     @State private var more = false
 
-    private func pct(_ v: Float) -> String { "\(Int((v * 100).rounded()))%" }
+    private func pct(_ v: Float) -> String { I18n.pct(Int((v * 100).rounded())) }
 
     var body: some View {
         let st = vm.brushStyle
@@ -1055,7 +1055,7 @@ struct BrushLookPanel3: View {
     /// v59 C1.4 ikinci renk seçenekleri (Android ile aynı).
     static let SECOND_COLORS: [UInt32] = [0xFF00_0000, 0xFFFF_FFFF, 0xFFE5_3935, 0xFFFB_8C00, 0xFFFD_D835, 0xFF43_A047, 0xFF1E_88E5, 0xFF8E_24AA, 0xFF6D_4C41]
 
-    private func pct(_ v: Float) -> String { "\(Int((v * 100).rounded()))%" }
+    private func pct(_ v: Float) -> String { I18n.pct(Int((v * 100).rounded())) }
 
     private func choices(_ title: String, _ items: [(Int, String)], _ selected: Int, _ tag: String, _ pick: @escaping (Int) -> Void) -> some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -1225,7 +1225,7 @@ struct GuidePanel3: View {
                         let st = vm.guideStyle
                         ValueSlider3(L("v59_sk_grid_spacing"), String(format: "%.2f", st.spacing), st.spacing, 0.05...1) { v in var g = st; g.spacing = v; vm.setGuideStyle(g) }
                             .accessibilityIdentifier("sketch3d_grid_spacing")
-                        ValueSlider3(L("v59_sk_grid_opacity"), "\(Int((st.opacity * 100).rounded()))%", st.opacity, 0.05...1) { v in var g = st; g.opacity = v; vm.setGuideStyle(g) }
+                        ValueSlider3(L("v59_sk_grid_opacity"), I18n.pct(Int((st.opacity * 100).rounded())), st.opacity, 0.05...1) { v in var g = st; g.opacity = v; vm.setGuideStyle(g) }
                             .accessibilityIdentifier("sketch3d_grid_opacity")
                         ValueSlider3(L("v59_sk_grid_width"), String(format: "%.1f", st.width), st.width, 0.5...4) { v in var g = st; g.width = v; vm.setGuideStyle(g) }
                             .accessibilityIdentifier("sketch3d_grid_width")
@@ -1277,7 +1277,7 @@ struct PropsPanel3: View {
             }
             Section3(title: L("sk3_mode_draw")) {
                 ValueSlider3(L("sk3_size"), "\(Int(vm.size))", vm.size, 1...40) { vm.setSize($0) }
-                ValueSlider3(L("sk3_opacity"), "\(Int((vm.opacity * 100).rounded()))%", vm.opacity, 0.05...1) { vm.setOpacity($0) }
+                ValueSlider3(L("sk3_opacity"), I18n.pct(Int((vm.opacity * 100).rounded())), vm.opacity, 0.05...1) { vm.setOpacity($0) }
                 ValueSlider3(L("sk3_eraser_size"), "\(Int(vm.eraserSize))", vm.eraserSize, 6...60) { vm.setEraserSize($0) }
                 Toggle(L("sk3_finger"), isOn: Binding(get: { vm.fingerDraw }, set: { vm.setFingerDraw($0) }))
                     .accessibilityIdentifier("sketch3d_finger")
@@ -1289,9 +1289,9 @@ struct PropsPanel3: View {
                 Section3(title: L("sk3_light_dir")) {
                     ValueSlider3(L("sk3_light_dir"), "\(Int(scene.light.yaw))°", scene.light.yaw, 0...360) { v in var s = scene; s.light.yaw = v; vm.setScene(s) }
                     ValueSlider3(L("sk3_light_height"), "\(Int(scene.light.pitch))°", scene.light.pitch, 5...90) { v in var s = scene; s.light.pitch = v; vm.setScene(s) }
-                    ValueSlider3(L("sk3_ambient"), "\(Int((scene.light.ambient * 100).rounded()))%", scene.light.ambient, 0...1) { v in var s = scene; s.light.ambient = v; vm.setScene(s) }
+                    ValueSlider3(L("sk3_ambient"), I18n.pct(Int((scene.light.ambient * 100).rounded())), scene.light.ambient, 0...1) { v in var s = scene; s.light.ambient = v; vm.setScene(s) }
                     // v58 B6.1 ek ışıklar, hazır ortamlar ve pozlama ışık stüdyosunda (Görünüm modu)
-                    ValueSlider3(L("v58_sk_exposure"), "\(Int((scene.exposure * 100).rounded()))%", scene.exposure, 0.3...2) { vm.setExposure($0) }
+                    ValueSlider3(L("v58_sk_exposure"), I18n.pct(Int((scene.exposure * 100).rounded())), scene.exposure, 0.3...2) { vm.setExposure($0) }
                     Toggle(L("sk3_shadow"), isOn: Binding(get: { scene.shadow }, set: { var s = scene; s.shadow = $0; vm.setScene(s) }))
                     Toggle(L("sk3_grid"), isOn: Binding(get: { scene.ground }, set: { var s = scene; s.ground = $0; vm.setScene(s) }))
                 }
@@ -1397,7 +1397,7 @@ struct VideoSheet3: View {
                         Text(L("v58_sk_motion_swing")).tag(VideoSpec.SWING)
                     }.pickerStyle(.segmented).accessibilityIdentifier("sketch3d_video_motion")
                     Toggle(L("v58_sk_video_ease"), isOn: $ease).accessibilityIdentifier("sketch3d_video_ease")
-                    ValueSlider3(L("v58_sk_video_zoom"), "\(Int((zoom * 100).rounded()))%", zoom, 0...0.5) { zoom = $0 }
+                    ValueSlider3(L("v58_sk_video_zoom"), I18n.pct(Int((zoom * 100).rounded())), zoom, 0...0.5) { zoom = $0 }
                         .accessibilityIdentifier("sketch3d_video_zoom")
                 }
                 // v56 K9 madde 6: kameranın dönüş açısı ve süre (en çok 10 sn)

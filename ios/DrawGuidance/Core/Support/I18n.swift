@@ -62,6 +62,9 @@ enum I18n {
         return map
     }
 
+    /// Yüzde: Türkçede işaret önde (%50), öteki dillerde sonda (50%).
+    static func pct(_ value: CustomStringConvertible) -> String { language == "tr" ? "%\(value)" : "\(value)%" }
+
     static func tr(_ s: String) -> String {
         lock.lock(); let t = table; lock.unlock()
         if t.isEmpty || s.isEmpty { return s }

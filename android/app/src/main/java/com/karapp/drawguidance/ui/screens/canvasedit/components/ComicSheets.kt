@@ -84,6 +84,7 @@ import com.karapp.drawguidance.ui.theme.NeuCardShape
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import com.karapp.drawguidance.ui.theme.neumorphic
 import com.karapp.drawguidance.ui.components.NeuSheet
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** v27 balon biçimlerinin adları. */
 @Composable
@@ -420,7 +421,7 @@ fun BalloonSheet(
                     }
                     Tagged("balloon_tail_length") {
                         com.karapp.drawguidance.ui.components.LabeledValueSlider(
-                            stringResource(R.string.balloon_tail_length), "%${(tailLength * 100).roundToInt()}", tailLength,
+                            stringResource(R.string.balloon_tail_length), pct((tailLength * 100).roundToInt()), tailLength,
                             BalloonRenderer.MIN_TAIL..BalloonRenderer.MAX_TAIL,
                         ) {
                             val v = (it * 20f).roundToInt() / 20f

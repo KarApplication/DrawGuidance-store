@@ -170,7 +170,7 @@ private struct V56EffectSheet: View {
         let label = L(effect == .TWIRL ? "v56_fx_twirl" : effect == .PUCKER ? "v56_fx_pucker" : "v56_fx_bloat")
         NavigationStack {
             Form {
-                Section(L("v56_fx_amount") + " · " + (effect == .TWIRL ? "\(Int(amount.rounded()))°" : "\(Int((amount * 100).rounded()))%")) {
+                Section(L("v56_fx_amount") + " · " + (effect == .TWIRL ? "\(Int(amount.rounded()))°" : I18n.pct(Int((amount * 100).rounded())))) {
                     Slider(value: Binding(get: { Double(amount) }, set: { amount = Float($0); vm.previewEffect(effect, amount) }),
                            in: Double(V56Arrange.range(effect).lowerBound)...Double(V56Arrange.range(effect).upperBound))
                         .accessibilityIdentifier("v56_fx_amount")

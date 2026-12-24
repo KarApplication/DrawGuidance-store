@@ -59,6 +59,7 @@ import com.karapp.drawguidance.ui.i18n.Text
 import com.karapp.drawguidance.ui.screens.canvasedit.state.PanelSets
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import kotlin.math.roundToInt
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** v36 Şablonlar penceresinin sekmeleri: şablon seçme ve sayfadaki panelleri düzenleme. */
 enum class TemplatesTab { PICK, EDIT }
@@ -201,14 +202,14 @@ private fun PanelEditor(
     Section(stringResource(R.string.templates_panel, number), "tpl_selected") {
         page.widthOf(leaf)?.let { part ->
             Tagged("tpl_width") {
-                LabeledValueSlider(stringResource(R.string.templates_width), "%${(part * 100).roundToInt()}", part, PanelPage.MIN_PART..PanelPage.MAX_PART) { v ->
+                LabeledValueSlider(stringResource(R.string.templates_width), pct((part * 100).roundToInt()), part, PanelPage.MIN_PART..PanelPage.MAX_PART) { v ->
                     onEdit("panel-width-${panels.set}-$leaf") { it.setWidth(leaf, (v * 100f).roundToInt() / 100f) }
                 }
             }
         }
         page.heightOf(leaf)?.let { part ->
             Tagged("tpl_height") {
-                LabeledValueSlider(stringResource(R.string.templates_height), "%${(part * 100).roundToInt()}", part, PanelPage.MIN_PART..PanelPage.MAX_PART) { v ->
+                LabeledValueSlider(stringResource(R.string.templates_height), pct((part * 100).roundToInt()), part, PanelPage.MIN_PART..PanelPage.MAX_PART) { v ->
                     onEdit("panel-height-${panels.set}-$leaf") { it.setHeight(leaf, (v * 100f).roundToInt() / 100f) }
                 }
             }
@@ -246,12 +247,12 @@ private fun PanelEditor(
     }
     Section(stringResource(R.string.templates_page), "tpl_page") {
         Tagged("tpl_gutter") {
-            LabeledValueSlider(stringResource(R.string.templates_gutter), "%${(page.gutter * 1000).roundToInt() / 10f}", page.gutter, PanelPage.MIN_GUTTER..PanelPage.MAX_GUTTER) { v ->
+            LabeledValueSlider(stringResource(R.string.templates_gutter), pct((page.gutter * 1000).roundToInt() / 10f), page.gutter, PanelPage.MIN_GUTTER..PanelPage.MAX_GUTTER) { v ->
                 onEdit("panel-gutter-${panels.set}") { it.withGutter((v * 1000f).roundToInt() / 1000f) }
             }
         }
         Tagged("tpl_margin") {
-            LabeledValueSlider(stringResource(R.string.templates_margin), "%${(page.margin * 1000).roundToInt() / 10f}", page.margin, PanelPage.MIN_MARGIN..PanelPage.MAX_MARGIN) { v ->
+            LabeledValueSlider(stringResource(R.string.templates_margin), pct((page.margin * 1000).roundToInt() / 10f), page.margin, PanelPage.MIN_MARGIN..PanelPage.MAX_MARGIN) { v ->
                 onEdit("panel-margin-${panels.set}") { it.withMargin((v * 1000f).roundToInt() / 1000f) }
             }
         }

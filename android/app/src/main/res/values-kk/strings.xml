@@ -101,7 +101,7 @@
     <string name="mode_hint_expand">Өлшемін өзгерту үшін қағаздың жиектерін не бұрыштарын сүйреңіз</string>
     <string name="mode_hint_need_selection">Элементті таңдау үшін оны түртіңіз (немесе Таңдау режимін қолданыңыз)</string>
     <string name="zoom_fit">Сыйдыру</string>
-    <string name="zoom_fit_cd">Масштаб %%%1$d, экранға сыйдыру</string>
+    <string name="zoom_fit_cd">Масштаб %1$d%%, экранға сыйдыру</string>
     <string name="stroke_count">Сызықтар: %1$d</string>
     <string name="recolor_title">Түсін өзгерту</string>
     <string name="apply_button">Қолдану</string>
@@ -115,8 +115,8 @@
     <string name="image_err_format">Қолдау көрсетілмейтін пішім. Тек PNG, JPEG немесе WEBP суреттерін қосуға болады.</string>
     <string name="image_err_unreadable">Суретті оқу мүмкін болмады; файл зақымдалған болуы мүмкін.</string>
     <string name="image_err_too_small">Сурет тым кішкентай (%1$d×%2$d). Әр жағы кемінде 16 px болуы керек.</string>
-    <string name="image_err_detail">Сурет тым егжей-тегжейлі (егжей %%%1$d, шек %%30). Қарапайым сурет, логотип немесе эскиз таңдаңыз.</string>
-    <string name="image_warn_detail">Сурет едәуір егжей-тегжейлі (егжей %%%1$d). Кенеп баяулап, көбірек орын алуы мүмкін.</string>
+    <string name="image_err_detail">Сурет тым егжей-тегжейлі (егжей %1$d%%, шек %%30). Қарапайым сурет, логотип немесе эскиз таңдаңыз.</string>
+    <string name="image_warn_detail">Сурет едәуір егжей-тегжейлі (егжей %1$d%%). Кенеп баяулап, көбірек орын алуы мүмкін.</string>
     <string name="image_warn_downscale">Сурет %1$d×%2$d; орын үнемдеу үшін %3$d×%4$d өлшеміне кішірейтіледі.</string>
     <string name="erased_removed">Толық өшірілген элементтер тізімнен және сақталған файлдан алынды: %1$d</string>
     <string name="brush_ink_pen">Сия қаламы</string>
@@ -517,8 +517,8 @@
     <string name="part_style_stroke">Сызық түсі</string>
     <string name="part_style_fill">Толтыру</string>
     <string name="part_style_line">Сызық стилі</string>
-    <string name="part_style_width">Қалыңдық %%%1$d</string>
-    <string name="part_style_alpha">Мөлдірлік %%%1$d</string>
+    <string name="part_style_width">Қалыңдық %1$d%%</string>
+    <string name="part_style_alpha">Мөлдірлік %1$d%%</string>
     <string name="line_solid">Тұтас</string>
     <string name="line_dashed">Үзік</string>
     <string name="line_dotted">Нүктелі</string>
@@ -547,8 +547,8 @@
     <string name="mode_hint_image_edit">Суретті қиыңыз, оны векторлық пішінге айналдырыңыз немесе үстінен қаламмен жол сызыңыз.</string>
     <string name="vectorize_title">Векторлау</string>
     <string name="vectorize_hint">Суреттің жиектері анықталып, өңделетін сызықтарға айналады (толтырусыз). Олардың нүктелерін Пішінді өңдеу арқылы жылжытып, сызықтардың қисықтығын өзгертіп, аймақтарды Аймақты бояу арқылы бояуға болады.</string>
-    <string name="vectorize_detail">Егжей %%%1$d</string>
-    <string name="vectorize_smooth">Тегістеу %%%1$d</string>
+    <string name="vectorize_detail">Егжей %1$d%%</string>
+    <string name="vectorize_smooth">Тегістеу %1$d%%</string>
     <string name="vectorize_keep">Суретті де сақтау</string>
     <string name="vectorize_apply">Векторлау</string>
     <string name="vectorize_running">Векторлануда…</string>
@@ -627,7 +627,7 @@
     <string name="edge_handles_hint">Тұтқалар: ортасы = қисық, шеті = еңіс</string>
     <string name="formula_next_slot">Келесі бөлік</string>
     <string name="formula_done">Формуланы аяқтау</string>
-    <string name="vectorize_min_length">Қысқа сызықтарды тастау %%%1$d</string>
+    <string name="vectorize_min_length">Қысқа сызықтарды тастау %1$d%%</string>
     <string name="vectorize_width">Сызық қалыңдығы %1$s</string>
     <string name="vectorize_colored">Сызық түсін суреттен алу</string>
     <string name="vectorize_mode">Сызықты анықтау</string>

@@ -44,7 +44,7 @@ struct GrainSectionView: View {
 
     private var type: BrushType { brush.settings.brushType }
     private var tuning: BrushTuning { brush.settings.tuning }
-    private func pct(_ v: Float) -> String { "%\(Int((v * 100).rounded()))" }
+    private func pct(_ v: Float) -> String { I18n.pct(Int((v * 100).rounded())) }
 
     var body: some View {
         if vm.v56(.GRAIN) && BrushTuning.supportsGrain(type) {
@@ -67,9 +67,9 @@ struct GrainSectionView: View {
                 }
                 if let g = tuning.grain {
                     PropSlider(label: L("v56_grain_scale"), value: Binding(get: { Double(g.scale) }, set: { v in vm.setGrain { var n = $0; n.scale = Float((v * 100).rounded() / 100); return n } }),
-                               range: Double(V56Textures.MIN_SCALE)...Double(V56Textures.MAX_SCALE), format: { "%\(Int(($0 * 100).rounded()))" }, id: "v56_grain_scale")
+                               range: Double(V56Textures.MIN_SCALE)...Double(V56Textures.MAX_SCALE), format: { I18n.pct(Int(($0 * 100).rounded())) }, id: "v56_grain_scale")
                     PropSlider(label: L("v56_grain_strength"), value: Binding(get: { Double(g.strength) }, set: { v in vm.setGrain { var n = $0; n.strength = Float((v * 100).rounded() / 100); return n } }),
-                               range: 0...1, format: { "%\(Int(($0 * 100).rounded()))" }, id: "v56_grain_strength")
+                               range: 0...1, format: { I18n.pct(Int(($0 * 100).rounded())) }, id: "v56_grain_strength")
                     Toggle(isOn: Binding(get: { g.moving }, set: { on in vm.setGrain { var n = $0; n.moving = on; return n } })) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(L("v56_grain_moving"))

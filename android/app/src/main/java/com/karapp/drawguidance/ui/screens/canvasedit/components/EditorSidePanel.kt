@@ -83,6 +83,7 @@ import com.karapp.drawguidance.ui.theme.NeuFieldShape
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import com.karapp.drawguidance.ui.theme.neumorphic
 import com.karapp.drawguidance.ui.components.NeuSheet
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** Sağdan açılan panel: Elemanlar, Katmanlar ve v47 Özellikler (seçili aracın ayarları; eski "Fırça"). */
 @Composable
@@ -224,7 +225,7 @@ fun BrushPanelContent(
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.brush_opacity_label), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-                Text("%${(settings.opacity * 100).toInt()}", style = MaterialTheme.typography.labelMedium, color = colors.contentMuted)
+                Text(pct((settings.opacity * 100).toInt()), style = MaterialTheme.typography.labelMedium, color = colors.contentMuted)
             }
             NeuSlider(value = settings.opacity, onValueChange = onOpacityChange, valueRange = 0.05f..1f)
         }
@@ -232,7 +233,7 @@ fun BrushPanelContent(
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.brush_flow_label), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-                Text("%${(settings.flow * 100).toInt()}", style = MaterialTheme.typography.labelMedium, color = colors.contentMuted)
+                Text(pct((settings.flow * 100).toInt()), style = MaterialTheme.typography.labelMedium, color = colors.contentMuted)
             }
             Text(stringResource(R.string.brush_flow_hint), style = MaterialTheme.typography.bodySmall, color = colors.contentMuted)
             NeuSlider(value = settings.flow, onValueChange = onFlowChange, valueRange = 0.05f..1f)
@@ -241,7 +242,7 @@ fun BrushPanelContent(
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.brush_strength_label), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-                Text("%${(settings.strength * 100).toInt()}", style = MaterialTheme.typography.labelMedium, color = colors.contentMuted)
+                Text(pct((settings.strength * 100).toInt()), style = MaterialTheme.typography.labelMedium, color = colors.contentMuted)
             }
             Text(stringResource(R.string.brush_strength_hint), style = MaterialTheme.typography.bodySmall, color = colors.contentMuted)
             NeuSlider(value = settings.strength, onValueChange = onStrengthChange, valueRange = 0.1f..1f)

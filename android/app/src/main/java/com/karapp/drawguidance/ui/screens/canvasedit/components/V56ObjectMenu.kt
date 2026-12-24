@@ -32,6 +32,7 @@ import com.karapp.drawguidance.ui.i18n.Text
 import com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import kotlin.math.roundToInt
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** v56 K9 Nesne kategorileri: her biri kendi düğmesiyle ayrı alt panel sekmesinde açılır. */
 enum class V56ObjectCategory(val id: String, val icon: ImageVector, val title: Int) {
@@ -146,7 +147,7 @@ private fun V56EffectDialog(viewModel: CanvasEditViewModel, effect: V56Arrange.E
         title = { Text(label) },
         text = {
             Column(Modifier.testTag("v56_fx_dialog"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.v56_fx_amount) + " · " + if (effect == V56Arrange.Effect.TWIRL) "${amount.roundToInt()}°" else "${(amount * 100).roundToInt()}%")
+                Text(stringResource(R.string.v56_fx_amount) + " · " + if (effect == V56Arrange.Effect.TWIRL) "${amount.roundToInt()}°" else pct((amount * 100).roundToInt()))
                 NeuSlider(amount, { amount = it }, V56Arrange.range(effect), Modifier.widthIn(min = 220.dp).testTag("v56_fx_amount"))
             }
         },

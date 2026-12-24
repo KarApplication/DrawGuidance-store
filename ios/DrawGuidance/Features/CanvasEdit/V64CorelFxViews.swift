@@ -123,7 +123,7 @@ struct V64CorelFxPanel: View {
     }
 
     private var opacity: some View {
-        slider("v64_fx_opacity", p.opacity, 0.05...1, id: "v64_fx_opacity", shown: "\(Int((p.opacity * 100).rounded()))%") { p.opacity = $0 }
+        slider("v64_fx_opacity", p.opacity, 0.05...1, id: "v64_fx_opacity", shown: I18n.pct(Int((p.opacity * 100).rounded()))) { p.opacity = $0 }
     }
 
     private var light: some View {
@@ -141,7 +141,7 @@ struct V64CorelFxPanel: View {
                 Toggle(L("v64_fx_inward"), isOn: $p.inward).font(.caption).accessibilityIdentifier("v64_fx_inward")
                 colors
             case .PUSH_PULL, .ZIPPER, .TWISTER:
-                slider("v64_fx_amount", p.amount, k == .ZIPPER ? 0...1 : -1...1, id: "v64_fx_amount", shown: "\(Int((p.amount * 100).rounded()))%") { p.amount = $0 }
+                slider("v64_fx_amount", p.amount, k == .ZIPPER ? 0...1 : -1...1, id: "v64_fx_amount", shown: I18n.pct(Int((p.amount * 100).rounded()))) { p.amount = $0 }
                 if k != .TWISTER { slider("v64_fx_detail", p.detail, 2...30, id: "v64_fx_detail") { p.detail = $0.rounded() } }
                 Text(L("v64_fx_live_hint")).font(.caption).foregroundStyle(.secondary)
             case .DROP_SHADOW:

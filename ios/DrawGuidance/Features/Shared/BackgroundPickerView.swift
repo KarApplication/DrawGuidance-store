@@ -130,7 +130,7 @@ struct BackgroundPickerView: View {
             HStack {
                 Text(label).font(.subheadline)
                 Spacer()
-                Text("\(Int((value.wrappedValue * 100).rounded()))%").font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
+                Text(I18n.pct(Int((value.wrappedValue * 100).rounded()))).font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
             }
             Slider(value: Binding(get: { Double(value.wrappedValue) }, set: { value.wrappedValue = Float($0) }),
                    in: Double(range.lowerBound)...Double(range.upperBound))

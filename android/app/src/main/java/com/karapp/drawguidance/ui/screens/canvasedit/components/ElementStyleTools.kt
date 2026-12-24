@@ -41,6 +41,7 @@ import com.karapp.drawguidance.ui.components.NeuTextField
 import com.karapp.drawguidance.ui.drawing.Formula
 import com.karapp.drawguidance.ui.theme.NeuFieldShape
 import com.karapp.drawguidance.ui.theme.NeuTheme
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /**
  * Elemanlar panelindeki biçim bölümü: hizalama, dolgu ve kenar rengi, kenar kalınlığı,
@@ -112,7 +113,7 @@ fun ElementStyleSection(
                             onColorChange = { onStyleChange(style.copy(fillColorHex = it.uppercase())) },
                         )
                         SliderRow(
-                            stringResource(R.string.style_fill_opacity), "%${(style.fillOpacity * 100).toInt()}",
+                            stringResource(R.string.style_fill_opacity), pct((style.fillOpacity * 100).toInt()),
                             style.fillOpacity, 0.05f..1f,
                         ) { onStyleChange(style.copy(fillOpacity = it)) }
                     }

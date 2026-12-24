@@ -230,7 +230,7 @@ enum TutorialV40 {
             TutorialStep(TutorialAnchor.simple("brush"), "tut40_sn_pen", "tut40_sn_pen_text") { d in
                 await d.tapAnchor(TutorialAnchor.simple("brush"))
                 let top = d.h * 0.05 + d.u * 0.2
-                for s in TutorialArt.handwriting("ödev", seed: 4, box: FRect(d.w * 0.08, top, d.w * 0.5, top + d.u * 0.075)) {
+                for s in TutorialArt.handwriting(I18n.language == "tr" ? "ödev" : "note", seed: 4, box: FRect(d.w * 0.08, top, d.w * 0.5, top + d.u * 0.075)) {
                     await d.stroke(s, .NOTE_BALLPOINT, BALLPOINT, d.u * 0.0045, speed: 1.6)
                 }
             },

@@ -99,6 +99,7 @@ import kotlin.math.atan2
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** Çizim alanında yapılan hareketlerin ViewModel'e iletildiği geri çağrılar. */
 class CanvasActions(
@@ -1411,8 +1412,8 @@ private fun DrawScope.drawTransformFrame(
     }
     val label = when (preview) {
         is Preview.Rotate -> "${preview.degrees.roundToInt()}°"
-        is Preview.Scale -> if (preview.sx == preview.sy) "%${(preview.sx * 100).roundToInt()}"
-        else "%${(preview.sx * 100).roundToInt()} × %${(preview.sy * 100).roundToInt()}"
+        is Preview.Scale -> if (preview.sx == preview.sy) pct((preview.sx * 100).roundToInt())
+        else "${pct((preview.sx * 100).roundToInt())} × ${pct((preview.sy * 100).roundToInt())}"
         else -> null
     }
     if (label != null) drawChip(textMeasurer, label, box.bottomCenter + Offset(0f, 10.dp.toPx()), colors.content, colors.background, above = false, centered = true)

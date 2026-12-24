@@ -11,7 +11,7 @@
     <string name="v56_live_elsewhere">Yayıncı başka bir ekranda</string>
     <string name="v56_element_lasso_fill">Kement dolgu</string>
     <string name="v56_share_flattened">%1$s eski sürüm kullanıyor: katman modları, maske ve gren gibi yeni özellikler sadeleştirilerek gönderildi</string>
-    <string name="v56_layer_opacity">Opaklık %1$d%%</string>
+    <string name="v56_layer_opacity">Opaklık %%%1$d</string>
     <string name="v56_layer_blend">Karışım modu</string>
     <string name="v56_layer_alpha_lock">Alfa kilidi</string>
     <string name="v56_layer_clip">Alttakine kırp</string>
@@ -42,7 +42,7 @@
     <string name="v56_wand_color">Renk</string>
     <string name="v56_wand_stroke">Kontur</string>
     <string name="v56_wand_appearance">Görünüm</string>
-    <string name="v56_wand_tolerance">Tolerans %1$d%%</string>
+    <string name="v56_wand_tolerance">Tolerans %%%1$d</string>
     <string name="v56_area_title">Seçim alanı</string>
     <string name="v56_area_invert">Ters çevir</string>
     <string name="v56_area_feather">Yumuşat %1$d px</string>

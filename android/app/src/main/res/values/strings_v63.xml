@@ -8,7 +8,7 @@
     <string name="v63_layer_fuse_hint">Birleştir: katmanlar tek katmanda toplanır. Kaynaştır: karışım modları ve opaklıklar uygulanıp tek resim katmanı olur.</string>
     <string name="v63_layer_fuse_title">Katmanları kaynaştır</string>
     <string name="v63_layer_fuse_text">Seçili katmanlar karışım modları ve opaklıklarıyla tek bir resim katmanına dönüşür. Vektör düzenleme kalkar; geri alabilirsin.</string>
-    <string name="v63_layer_opacity_short">Opaklık %1$d%%</string>
+    <string name="v63_layer_opacity_short">Opaklık %%%1$d</string>
     <string name="v63_color">Renk</string>
     <string name="v63_color_title">Renk seç</string>
     <string name="v63_color_draw">Çizim rengi</string>

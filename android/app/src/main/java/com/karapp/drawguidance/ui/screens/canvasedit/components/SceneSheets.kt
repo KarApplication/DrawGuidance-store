@@ -25,6 +25,7 @@ import com.karapp.drawguidance.ui.i18n.Text
 import com.karapp.drawguidance.ui.screens.canvasedit.state.ObjectSceneController
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import kotlin.math.roundToInt
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /**
  * v43 "Arkaplan ile Nesneyi Uyumla" ayar/onay penceresi: gölge, renk/ışık, kenar yumuşatma, konum/ölçek ve yoğunluk.
@@ -58,7 +59,7 @@ fun HarmonizeSheet(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.v43_intensity), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(96.dp))
                 NeuSlider(o.intensity, { onOptions(o.copy(intensity = it)) }, 0f..1f, Modifier.weight(1f).testTag("harmonize_intensity"))
-                Text("%${(o.intensity * 100).roundToInt()}", style = MaterialTheme.typography.labelMedium, color = colors.contentMuted, modifier = Modifier.width(44.dp))
+                Text(pct((o.intensity * 100).roundToInt()), style = MaterialTheme.typography.labelMedium, color = colors.contentMuted, modifier = Modifier.width(44.dp))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 NeuButton(stringResource(R.string.v43_cancel), onCancel, Modifier.weight(1f).testTag("harmonize_cancel"))
@@ -109,11 +110,11 @@ fun PlaceSheet(
                 Text(stringResource(R.string.v43_place_refs, draft.references), style = MaterialTheme.typography.bodySmall, color = colors.contentMuted)
             }
             Text(stringResource(R.string.v43_place_hint), style = MaterialTheme.typography.bodySmall, color = colors.contentMuted)
-            Labeled(R.string.v43_horizon, "%${(draft.horizonY / h * 100).roundToInt()}") {
+            Labeled(R.string.v43_horizon, pct((draft.horizonY / h * 100).roundToInt())) {
                 NeuSlider(draft.horizonY / h, { onManual(it * h, draft.footY, null) }, 0f..1f, Modifier.fillMaxWidth().testTag("place_horizon"))
             }
             val foot = draft.footY ?: draft.result?.footY ?: (h * 0.8f)
-            Labeled(R.string.v43_ground, "%${(foot / h * 100).roundToInt()}") {
+            Labeled(R.string.v43_ground, pct((foot / h * 100).roundToInt())) {
                 NeuSlider(foot / h, { onManual(null, it * h, null) }, 0f..1f, Modifier.fillMaxWidth().testTag("place_foot"))
             }
             Labeled(R.string.v43_scale, "×${"%.2f".format(draft.scaleMul)}") {

@@ -56,6 +56,7 @@ import com.karapp.drawguidance.ui.screens.canvasedit.state.LinesOptions
 import com.karapp.drawguidance.ui.theme.NeuPillShape
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import kotlin.math.roundToInt
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** v36 Efektler penceresinin sekmeleri: efektler (ses yazıları dahil) ve odak çizgileri. */
 enum class EffectsTab { EFFECTS, LINES, IMAGES }
@@ -194,10 +195,10 @@ private fun LinesControls(o: LinesOptions, kind: ComicLinesKind?, prefix: String
     }
     if (kind == null || ComicLines.usesFocus(kind)) {
         Tagged("${prefix}_focus_x") {
-            LabeledValueSlider(stringResource(R.string.lines_focus_x), "%${(o.focusX * 100).roundToInt()}", o.focusX, 0f..1f) { onChange(o.copy(focusX = r(it, 0.02f))) }
+            LabeledValueSlider(stringResource(R.string.lines_focus_x), pct((o.focusX * 100).roundToInt()), o.focusX, 0f..1f) { onChange(o.copy(focusX = r(it, 0.02f))) }
         }
         Tagged("${prefix}_focus_y") {
-            LabeledValueSlider(stringResource(R.string.lines_focus_y), "%${(o.focusY * 100).roundToInt()}", o.focusY, 0f..1f) { onChange(o.copy(focusY = r(it, 0.02f))) }
+            LabeledValueSlider(stringResource(R.string.lines_focus_y), pct((o.focusY * 100).roundToInt()), o.focusY, 0f..1f) { onChange(o.copy(focusY = r(it, 0.02f))) }
         }
     }
     if (kind == null || ComicLines.usesAngle(kind)) {
@@ -206,7 +207,7 @@ private fun LinesControls(o: LinesOptions, kind: ComicLinesKind?, prefix: String
         }
     }
     Tagged("${prefix}_length") {
-        LabeledValueSlider(stringResource(R.string.lines_length), "%${(o.length * 100).roundToInt()}", o.length, ComicLines.MIN_LENGTH..ComicLines.MAX_LENGTH) { onChange(o.copy(length = r(it, 0.05f))) }
+        LabeledValueSlider(stringResource(R.string.lines_length), pct((o.length * 100).roundToInt()), o.length, ComicLines.MIN_LENGTH..ComicLines.MAX_LENGTH) { onChange(o.copy(length = r(it, 0.05f))) }
     }
     Tagged("${prefix}_thickness") {
         LabeledValueSlider(stringResource(R.string.lines_thickness), "×" + "%.1f".format(o.thickness), o.thickness, ComicController.MIN_THICKNESS..ComicController.MAX_THICKNESS) {
@@ -215,7 +216,7 @@ private fun LinesControls(o: LinesOptions, kind: ComicLinesKind?, prefix: String
     }
     ColorSwatches(o.colorHex, stringResource(R.string.lines_color_ink), null, "${prefix}_color") { onChange(o.copy(colorHex = it)) }
     Tagged("${prefix}_opacity") {
-        LabeledValueSlider(stringResource(R.string.effects_opacity), "%${(o.opacity * 100).roundToInt()}", o.opacity, 0.1f..1f) { onChange(o.copy(opacity = r(it, 0.05f))) }
+        LabeledValueSlider(stringResource(R.string.effects_opacity), pct((o.opacity * 100).roundToInt()), o.opacity, 0.1f..1f) { onChange(o.copy(opacity = r(it, 0.05f))) }
     }
 }
 

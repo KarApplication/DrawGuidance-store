@@ -56,6 +56,7 @@ import com.karapp.drawguidance.ui.i18n.Text
 import com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import kotlin.math.roundToInt
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** v56 aşama 8A seçim satırı araçları: bağlı kopya, bağı kopar, opaklık maskesi, maskeyi kaldır. */
 @Composable
@@ -304,7 +305,7 @@ private fun PaintLayerList(title: String, list: List<PaintLayer>, stroke: Boolea
         presetColors.forEach { c -> swatch(c, c.equals(l.colorHex, true), "${tag}_color_${c.drop(1)}") { set(l.copy(colorHex = c)) } }
     }
     if (stroke) SliderRow(stringResource(R.string.style_stroke_width), "${l.width.roundToInt()} px", l.width, 1f..60f) { set(l.copy(width = it.roundToInt().toFloat())) }
-    SliderRow(stringResource(R.string.style_fill_opacity), "%${(l.opacity * 100).roundToInt()}", l.opacity, 0.05f..1f) { set(l.copy(opacity = it)) }
+    SliderRow(stringResource(R.string.style_fill_opacity), pct((l.opacity * 100).roundToInt()), l.opacity, 0.05f..1f) { set(l.copy(opacity = it)) }
     chipRow {
         if (i > 0) NeuChip("↑", false, { onChange(list.toMutableList().also { it.add(i - 1, it.removeAt(i)) }); picked = i - 1 }, Modifier.testTag("${tag}_up"))
         if (i < list.size - 1) NeuChip("↓", false, { onChange(list.toMutableList().also { it.add(i + 1, it.removeAt(i)) }); picked = i + 1 }, Modifier.testTag("${tag}_down"))

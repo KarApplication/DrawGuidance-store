@@ -62,6 +62,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.draw.clip
 import com.karapp.drawguidance.ui.components.NeuSheet
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** Ekranda yazı tipinin kendisiyle gösterilmesi için Compose karşılığı. */
 fun composeFamily(font: TextFont): FontFamily = com.karapp.drawguidance.ui.drawing.FontRegistry.family(font)
@@ -464,7 +465,7 @@ fun TextBoxControls(
         }
         if (tab >= 2) {
             com.karapp.drawguidance.ui.components.LabeledValueSlider(
-                stringResource(if (tab == 3) R.string.text_box_image_scale else R.string.bg_scale), "${(b.patternScale * 100).roundToInt()}%",
+                stringResource(if (tab == 3) R.string.text_box_image_scale else R.string.bg_scale), pct((b.patternScale * 100).roundToInt()),
                 b.patternScale, 0.3f..3f,
             ) { style(b.copy(patternScale = (it * 20f).roundToInt() / 20f)) }
         }

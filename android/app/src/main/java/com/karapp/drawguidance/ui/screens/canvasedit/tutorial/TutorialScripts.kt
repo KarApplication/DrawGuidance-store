@@ -443,7 +443,7 @@ object TutorialScripts {
             TutorialStep(TutorialAnchor.add("text"), R.string.tut_art_a3, R.string.tut_art_a3_text, mode = EditMode.ADD) {
                 tapAnchor(TutorialAnchor.add("text"))
                 val size = u * 0.075f
-                place(p(.08f, .05f), listOf(TutorialArt.text("Gün Batımı", w * 0.06f, h * 0.035f, size, "#FFFFFF", TextFont.PLAYFAIR, bold = true)))
+                place(p(.08f, .05f), listOf(TutorialArt.text(com.karapp.drawguidance.i18n.I18n.tr("Gün Batımı"), w * 0.06f, h * 0.035f, size, "#FFFFFF", TextFont.PLAYFAIR, bold = true)))
                 pause(300)
             },
             TutorialStep(TutorialAnchor.mode(EditMode.SELECT), R.string.tut_art_a4, R.string.tut_art_a4_text, mode = EditMode.SELECT) {
@@ -596,7 +596,7 @@ object TutorialScripts {
                 tapAnchor(TutorialAnchor.add("balloon"))
                 val top = panelRects("big_top").firstOrNull() ?: Rect(0f, 0f, w, h * 0.5f)
                 val at = Offset(top.left + top.width * 0.74f, top.top + top.height * 0.24f)
-                place(at, host.balloon(BalloonStyle.SPEECH, 1, at, "Bu şehir güvende!").list())
+                place(at, host.balloon(BalloonStyle.SPEECH, 1, at, com.karapp.drawguidance.i18n.I18n.tr("Bu şehir güvende!")).list())
                 pause(300)
             },
             TutorialStep(TutorialAnchor.add("effects"), R.string.tut_comic_t2, R.string.tut_comic_t2_text, mode = EditMode.ADD) {
@@ -612,7 +612,7 @@ object TutorialScripts {
                 val rects = panelRects("big_top")
                 val second = rects.getOrNull(1) ?: Rect(0f, h * 0.6f, w * 0.5f, h)
                 val at = Offset(second.center.x, second.top + second.height * 0.2f)
-                place(at, host.balloon(BalloonStyle.NARRATION, 0, at, "Bir gece, şehrin üstünde…").list())
+                place(at, host.balloon(BalloonStyle.NARRATION, 0, at, com.karapp.drawguidance.i18n.I18n.tr("Bir gece, şehrin üstünde…")).list())
                 pause(300)
             },
         ),

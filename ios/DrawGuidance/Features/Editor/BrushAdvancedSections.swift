@@ -26,9 +26,9 @@ struct BrushAdvancedSections: View {
     // MARK: Yardımcılar
 
     private func r2(_ v: Double) -> Float { Float((v * 100).rounded()) / 100 }
-    private func pct(_ v: Float) -> String { "%\(Int((v * 100).rounded()))" }
+    private func pct(_ v: Float) -> String { I18n.pct(Int((v * 100).rounded())) }
     private func signedPct(_ v: Float) -> String {
-        v > 0 ? "+%\(Int((v * 100).rounded()))" : v < 0 ? "−%\(Int((-v * 100).rounded()))" : "%0"
+        v > 0 ? "+\(I18n.pct(Int((v * 100).rounded())))" : v < 0 ? "−\(I18n.pct(Int((-v * 100).rounded())))" : "%0"
     }
 
     private func setTip(_ f: @escaping (inout TipParams) -> Void) { brush.updateTuning { t in var n = t; f(&n.tip); return n } }

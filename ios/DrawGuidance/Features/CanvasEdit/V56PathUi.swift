@@ -139,7 +139,7 @@ struct V56EffectsSheet: View {
                             Text(L("v56_fx_distance", Int(e.amount.rounded()))).font(.caption).foregroundStyle(.secondary)
                             slider(e.amount, -60...60, round: true) { v in update(i) { $0.amount = v } }
                         case .BEND, .PUSH_PULL, .TWISTER:
-                            Text(L("v56_fx_amount") + " · \(Int((e.amount * 100).rounded()))%").font(.caption).foregroundStyle(.secondary)
+                            Text(L("v56_fx_amount") + " · \(I18n.pct(Int((e.amount * 100).rounded())))").font(.caption).foregroundStyle(.secondary)
                             slider(e.amount, -1...1, round: false) { v in update(i) { $0.amount = v } }
                         default:
                             Text(L("v56_fx_size", Int(e.size.rounded()))).font(.caption).foregroundStyle(.secondary)

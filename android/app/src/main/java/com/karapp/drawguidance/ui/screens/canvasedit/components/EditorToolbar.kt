@@ -102,6 +102,7 @@ import com.karapp.drawguidance.ui.screens.canvasedit.PanelTab
 import com.karapp.drawguidance.ui.theme.NeuPillShape
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import com.karapp.drawguidance.ui.theme.neumorphic
+import com.karapp.drawguidance.i18n.I18n.pct
 
 @Composable
 fun modeLabel(mode: EditMode): String = stringResource(
@@ -557,7 +558,7 @@ fun ZoomChip(zoomPercent: Int, onFit: () -> Unit, modifier: Modifier = Modifier)
         Row(Modifier.padding(horizontal = 10.dp).height(34.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.ZoomIn, null, tint = colors.contentMuted, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(3.dp))
-            Text("%$zoomPercent", style = MaterialTheme.typography.labelMedium, color = colors.content, maxLines = 1, softWrap = false)
+            Text(pct(zoomPercent), style = MaterialTheme.typography.labelMedium, color = colors.content, maxLines = 1, softWrap = false)
         }
     }
 }

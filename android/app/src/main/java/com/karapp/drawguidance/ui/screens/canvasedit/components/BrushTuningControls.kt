@@ -185,7 +185,7 @@ private fun SectionTitle(text: String, hint: String? = null) {
     }
 }
 
-private fun pct(v: Float) = "%${(v * 100).roundToInt()}"
+private fun pct(v: Float) = com.karapp.drawguidance.i18n.I18n.pct((v * 100).roundToInt())
 
 /**
  * v20 fırça başına ayarlar: damga aralığı (aralıklı fırçalarda), çizim hızı, sabitleme, kalem eğimi (kalınlaşma,
@@ -351,7 +351,7 @@ private fun ExpandableSection(title: String, tag: String, content: @Composable (
 }
 
 private fun r2(v: Float) = (v * 100).roundToInt() / 100f
-private fun signedPct(v: Float) = if (v > 0f) "+%${(v * 100).roundToInt()}" else if (v < 0f) "−%${(-v * 100).roundToInt()}" else "%0"
+private fun signedPct(v: Float) = if (v > 0f) "+${com.karapp.drawguidance.i18n.I18n.pct((v * 100).roundToInt())}" else if (v < 0f) "−${com.karapp.drawguidance.i18n.I18n.pct((-v * 100).roundToInt())}" else "%0"
 
 /** v51 piksel motorlu ya da tüm fırçalar için gelişmiş ayarlar. */
 @OptIn(ExperimentalLayoutApi::class)

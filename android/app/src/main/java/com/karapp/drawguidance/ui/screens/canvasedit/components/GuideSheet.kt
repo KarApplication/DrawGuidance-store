@@ -29,6 +29,7 @@ import com.karapp.drawguidance.ui.components.NeuSlider
 import com.karapp.drawguidance.ui.components.NeuSurface
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import com.karapp.drawguidance.ui.components.NeuSheet
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** Kılavuz çizgisi türü seçimi (ayrıntılı ayar yok: genel ayarlar çizim alanının altında). */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -131,17 +132,17 @@ fun GuideSettingsBar(
                 NeuButton(stringResource(R.string.move_done), onDone, primary = true, icon = Icons.Filled.Check)
             }
             if (perspective) {
-                BarSlider(stringResource(R.string.guide_horizon), "%${(spec.horizon * 100).toInt()}", spec.horizon, 0f..1f) {
+                BarSlider(stringResource(R.string.guide_horizon), pct((spec.horizon * 100).toInt()), spec.horizon, 0f..1f) {
                     onChange(spec.copy(horizon = it))
                 }
-                BarSlider(stringResource(R.string.guide_opacity), "%${(spec.perspectiveOpacity * 100).toInt()}", spec.perspectiveOpacity, 0.05f..1f) {
+                BarSlider(stringResource(R.string.guide_opacity), pct((spec.perspectiveOpacity * 100).toInt()), spec.perspectiveOpacity, 0.05f..1f) {
                     onChange(spec.copy(perspectiveOpacity = it))
                 }
             } else {
                 BarSlider(stringResource(R.string.guide_spacing), "${spec.spacing.toInt()} px", spec.spacing, 20f..200f) {
                     onChange(spec.copy(spacing = it))
                 }
-                BarSlider(stringResource(R.string.guide_opacity), "%${(spec.opacity * 100).toInt()}", spec.opacity, 0.05f..1f) {
+                BarSlider(stringResource(R.string.guide_opacity), pct((spec.opacity * 100).toInt()), spec.opacity, 0.05f..1f) {
                     onChange(spec.copy(opacity = it))
                 }
             }

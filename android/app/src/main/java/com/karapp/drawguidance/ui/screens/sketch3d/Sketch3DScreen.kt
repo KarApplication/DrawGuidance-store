@@ -141,6 +141,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** Açık yan panel. */
 enum class SketchPanel { LAYERS, PROPS }
@@ -502,7 +503,7 @@ private fun blend3To2(b: Int): com.karapp.drawguidance.data.model.LayerBlend =
 @Composable
 private fun LayerSettings(vm: Sketch3DViewModel, l: com.karapp.drawguidance.content.model3d.Layer3, solo: Boolean) {
     Column(Modifier.fillMaxWidth().padding(start = 8.dp, end = 4.dp, bottom = 6.dp).testTag("sketch3d_layer_settings")) {
-        Text(stringResource(R.string.v58_sk_layer_opacity) + " · ${(l.opacity * 100).toInt()}%", style = MaterialTheme.typography.labelMedium)
+        Text(stringResource(R.string.v58_sk_layer_opacity) + " · ${pct((l.opacity * 100).toInt())}", style = MaterialTheme.typography.labelMedium)
         NeuSlider(l.opacity, { vm.setLayerOpacity(l.id, it) }, 0f..1f, modifier = Modifier.testTag("sketch3d_layer_opacity"))
         Text(stringResource(R.string.v58_sk_blend), style = MaterialTheme.typography.labelMedium)
         // v59 C4 2B'deki bütün karışım modları
@@ -550,7 +551,7 @@ private fun PropsPanel(vm: Sketch3DViewModel) {
     ColorRow(color) { c -> vm.setColor(c); if (selection.isNotEmpty()) vm.colorSelected(c) }
     Label(stringResource(R.string.sk3_size) + " · ${size.toInt()}")
     NeuSlider(size, vm::setSize, 1f..80f)
-    Label(stringResource(R.string.sk3_opacity) + " · ${(opacity * 100).toInt()}%")
+    Label(stringResource(R.string.sk3_opacity) + " · ${pct((opacity * 100).toInt())}")
     NeuSlider(opacity, vm::setOpacity, 0.05f..1f)
     Label(stringResource(R.string.sk3_eraser_size) + " · ${eraser.toInt()}")
     NeuSlider(eraser, vm::setEraserSize, 6f..60f)
@@ -831,7 +832,7 @@ private fun BrushLibrary(vm: Sketch3DViewModel) {
 /** Fırça ayarının kaydırıcı satırı (ad, değer ve kaydırıcı). */
 @Composable
 private fun BrushRow(label: Int, value: Float, range: ClosedFloatingPointRange<Float>, tag: String, percent: Boolean, set: (Float) -> Unit) {
-    Text(stringResource(label) + " · " + (if (percent) "${(value * 100).toInt()}%" else "${value.toInt()}"), style = MaterialTheme.typography.labelMedium)
+    Text(stringResource(label) + " · " + (if (percent) pct((value * 100).toInt()) else "${value.toInt()}"), style = MaterialTheme.typography.labelMedium)
     NeuSlider(value, set, range, modifier = Modifier.testTag("sketch3d_brush_$tag"))
 }
 
@@ -988,7 +989,7 @@ private fun PaintLayerSettings(vm: Sketch3DViewModel) {
         }
         val cur = layers.firstOrNull { it.id == active }
         if (cur != null) {
-            Text(stringResource(R.string.v58_sk_layer_opacity) + " · ${(cur.opacity * 100).toInt()}%", style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(R.string.v58_sk_layer_opacity) + " · ${pct((cur.opacity * 100).toInt())}", style = MaterialTheme.typography.labelMedium)
             NeuSlider(cur.opacity, { vm.setPaintLayerOpacity(cur.id, it) }, 0f..1f, modifier = Modifier.testTag("sketch3d_paint_layer_opacity"))
             VideoChip(stringResource(R.string.v59_sk_paint_merge), { vm.mergePaintLayer(cur.id) }, tag = "sketch3d_paint_layer_merge")
         }
@@ -1001,7 +1002,7 @@ private fun PaintLayerSettings(vm: Sketch3DViewModel) {
         }
     }
     if (channel != PL.CHANNEL_COLOR) {
-        Text(stringResource(R.string.v59_sk_channel_value) + " · ${(value * 100).toInt()}%", style = MaterialTheme.typography.labelMedium)
+        Text(stringResource(R.string.v59_sk_channel_value) + " · ${pct((value * 100).toInt())}", style = MaterialTheme.typography.labelMedium)
         NeuSlider(value, vm::setPaintValue, 0f..1f, modifier = Modifier.testTag("sketch3d_paint_value"))
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1032,13 +1033,13 @@ internal fun ProjectPhotoDialog(vm: Sketch3DViewModel, photo: com.karapp.drawgui
                 NeuSlider(place.cx, { place = place.copy(cx = it) }, 0f..1f)
                 Label(stringResource(R.string.v59_sk_project_y))
                 NeuSlider(place.cy, { place = place.copy(cy = it) }, 0f..1f)
-                Label(stringResource(R.string.v59_sk_project_scale) + " · ${(place.scale * 100).toInt()}%")
+                Label(stringResource(R.string.v59_sk_project_scale) + " · ${pct((place.scale * 100).toInt())}")
                 NeuSlider(place.scale, { place = place.copy(scale = it) }, 0.1f..2f, modifier = Modifier.testTag("sketch3d_project_scale"))
                 Label(stringResource(R.string.v59_sk_project_rotation) + " · ${place.rotation.toInt()}°")
                 NeuSlider(place.rotation, { place = place.copy(rotation = it) }, -180f..180f)
-                Label(stringResource(R.string.v59_sk_project_skew) + " · ${(place.skew * 100).toInt()}%")
+                Label(stringResource(R.string.v59_sk_project_skew) + " · ${pct((place.skew * 100).toInt())}")
                 NeuSlider(place.skew, { place = place.copy(skew = it) }, -1f..1f)
-                Label(stringResource(R.string.v58_sk_layer_opacity) + " · ${(place.opacity * 100).toInt()}%")
+                Label(stringResource(R.string.v58_sk_layer_opacity) + " · ${pct((place.opacity * 100).toInt())}")
                 NeuSlider(place.opacity, { place = place.copy(opacity = it) }, 0.05f..1f)
             }
         },
@@ -1059,21 +1060,21 @@ internal fun TextureAdjustDialog(vm: Sketch3DViewModel, onDismiss: () -> Unit) {
             Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()).testTag("sketch3d_adjust_sheet")) {
                 Label(stringResource(R.string.v59_sk_adj_hue) + " · ${a.hue.toInt()}°")
                 NeuSlider(a.hue, { a = a.copy(hue = it) }, -180f..180f, modifier = Modifier.testTag("sketch3d_adj_hue"))
-                Label(stringResource(R.string.v59_sk_adj_saturation) + " · ${(a.saturation * 100).toInt()}%")
+                Label(stringResource(R.string.v59_sk_adj_saturation) + " · ${pct((a.saturation * 100).toInt())}")
                 NeuSlider(a.saturation, { a = a.copy(saturation = it) }, -1f..1f)
-                Label(stringResource(R.string.v59_sk_adj_lightness) + " · ${(a.lightness * 100).toInt()}%")
+                Label(stringResource(R.string.v59_sk_adj_lightness) + " · ${pct((a.lightness * 100).toInt())}")
                 NeuSlider(a.lightness, { a = a.copy(lightness = it) }, -1f..1f)
                 Label(stringResource(R.string.v59_sk_adj_balance))
                 listOf(0 to "R", 1 to "G", 2 to "B").forEach { (ch, name) ->
-                    Label("$name · ${(a.midtones[ch] * 100).toInt()}%")
+                    Label("$name · ${pct((a.midtones[ch] * 100).toInt())}")
                     NeuSlider(a.midtones[ch], { v -> a = a.copy(midtones = a.midtones.copyOf().also { it[ch] = v }) }, -1f..1f)
                 }
                 Label(stringResource(R.string.v59_sk_adj_curve))
-                Label(stringResource(R.string.v59_sk_adj_black) + " · ${(a.curveBlack * 100).toInt()}%")
+                Label(stringResource(R.string.v59_sk_adj_black) + " · ${pct((a.curveBlack * 100).toInt())}")
                 NeuSlider(a.curveBlack, { a = a.copy(curveBlack = it) }, 0f..0.9f)
-                Label(stringResource(R.string.v59_sk_adj_mid) + " · ${(a.curveMid * 100).toInt()}%")
+                Label(stringResource(R.string.v59_sk_adj_mid) + " · ${pct((a.curveMid * 100).toInt())}")
                 NeuSlider(a.curveMid, { a = a.copy(curveMid = it) }, 0.1f..0.9f)
-                Label(stringResource(R.string.v59_sk_adj_white) + " · ${(a.curveWhite * 100).toInt()}%")
+                Label(stringResource(R.string.v59_sk_adj_white) + " · ${pct((a.curveWhite * 100).toInt())}")
                 NeuSlider(a.curveWhite, { a = a.copy(curveWhite = it) }, 0.1f..1f)
             }
         },
@@ -1252,7 +1253,7 @@ private fun GridLookSettings(vm: Sketch3DViewModel) {
     if (!visible) return
     Text(stringResource(R.string.v59_sk_grid_spacing) + " · " + "%.2f".format(st.spacing), style = MaterialTheme.typography.labelMedium)
     NeuSlider(st.spacing, { vm.setGuideStyle(st.copy(spacing = it)) }, 0.05f..1f, modifier = Modifier.testTag("sketch3d_grid_spacing"))
-    Text(stringResource(R.string.v59_sk_grid_opacity) + " · ${(st.opacity * 100).toInt()}%", style = MaterialTheme.typography.labelMedium)
+    Text(stringResource(R.string.v59_sk_grid_opacity) + " · ${pct((st.opacity * 100).toInt())}", style = MaterialTheme.typography.labelMedium)
     NeuSlider(st.opacity, { vm.setGuideStyle(st.copy(opacity = it)) }, 0.05f..1f, modifier = Modifier.testTag("sketch3d_grid_opacity"))
     Text(stringResource(R.string.v59_sk_grid_width) + " · " + "%.1f".format(st.width), style = MaterialTheme.typography.labelMedium)
     NeuSlider(st.width, { vm.setGuideStyle(st.copy(width = it)) }, 0.5f..4f, modifier = Modifier.testTag("sketch3d_grid_width"))
@@ -1289,7 +1290,7 @@ private fun DrawOptions(vm: Sketch3DViewModel, option: String, onClose: () -> Un
             } else {
                 Text(stringResource(R.string.sk3_size) + " · ${size.toInt()}", style = MaterialTheme.typography.labelMedium)
                 NeuSlider(size, vm::setSize, 1f..80f)
-                Text(stringResource(R.string.sk3_opacity) + " · ${(opacity * 100).toInt()}%", style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.sk3_opacity) + " · ${pct((opacity * 100).toInt())}", style = MaterialTheme.typography.labelMedium)
                 NeuSlider(opacity, vm::setOpacity, 0.05f..1f)
             }
         }
@@ -1490,19 +1491,19 @@ private fun LightStudio(vm: Sketch3DViewModel) {
             }
         }
         Text(stringResource(R.string.v58_sk_light_pad_hint), style = MaterialTheme.typography.bodySmall, color = NeuTheme.colors.contentMuted)
-        Text(stringResource(R.string.v58_sk_light_intensity) + " · ${(light.intensity * 100).toInt()}%", style = MaterialTheme.typography.labelMedium)
+        Text(stringResource(R.string.v58_sk_light_intensity) + " · ${pct((light.intensity * 100).toInt())}", style = MaterialTheme.typography.labelMedium)
         NeuSlider(light.intensity, { v -> vm.updateLight(sel) { it.copy(intensity = v) } }, 0f..2f, modifier = Modifier.testTag("sketch3d_light_intensity"))
         Text(stringResource(R.string.v58_sk_light_hue) + " · ${hue.toInt()}°", style = MaterialTheme.typography.labelMedium)
         NeuSlider(hue, { v -> vm.updateLight(sel) { it.copy(color = com.karapp.drawguidance.content.model3d.Lighting3.color(v, sat)) } }, 0f..359f)
-        Text(stringResource(R.string.v58_sk_light_sat) + " · ${(sat * 100).toInt()}%", style = MaterialTheme.typography.labelMedium)
+        Text(stringResource(R.string.v58_sk_light_sat) + " · ${pct((sat * 100).toInt())}", style = MaterialTheme.typography.labelMedium)
         NeuSlider(sat, { v -> vm.updateLight(sel) { it.copy(color = com.karapp.drawguidance.content.model3d.Lighting3.color(hue, v)) } }, 0f..1f, modifier = Modifier.testTag("sketch3d_light_sat"))
         if (sel == 0) {
-            Text(stringResource(R.string.sk3_ambient) + " · ${(light.ambient * 100).toInt()}%", style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(R.string.sk3_ambient) + " · ${pct((light.ambient * 100).toInt())}", style = MaterialTheme.typography.labelMedium)
             NeuSlider(light.ambient, { v -> vm.updateLight(0) { it.copy(ambient = v) } }, 0f..0.9f)
         } else {
             VideoChip(stringResource(R.string.v58_sk_light_remove), { vm.removeLight(sel); sel = 0 }, tag = "sketch3d_light_remove")
         }
-        Text(stringResource(R.string.v58_sk_exposure) + " · ${(scene.exposure * 100).toInt()}%", style = MaterialTheme.typography.labelMedium)
+        Text(stringResource(R.string.v58_sk_exposure) + " · ${pct((scene.exposure * 100).toInt())}", style = MaterialTheme.typography.labelMedium)
         NeuSlider(scene.exposure, vm::setExposure, 0.3f..2f, modifier = Modifier.testTag("sketch3d_exposure"))
         // v59 C4 model ızgaralı zeminde
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1684,7 +1685,7 @@ private fun VideoDialog(
                     Text(stringResource(R.string.v58_sk_video_ease), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                     NeuSwitch(ease, { ease = it }, Modifier.testTag("sketch3d_video_ease"))
                 }
-                Label(stringResource(R.string.v58_sk_video_zoom) + " · ${(zoom * 100).toInt()}%")
+                Label(stringResource(R.string.v58_sk_video_zoom) + " · ${pct((zoom * 100).toInt())}")
                 NeuSlider(zoom, { zoom = it }, 0f..0.5f, modifier = Modifier.testTag("sketch3d_video_zoom"))
                 if (gif || vformat == VS.FORMAT_PNGS) Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.v58_sk_video_transparent), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)

@@ -39,6 +39,7 @@ import com.karapp.drawguidance.ui.screens.canvasedit.ShapeTool
 import com.karapp.drawguidance.ui.screens.canvasedit.VectorSelection
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import kotlin.math.roundToInt
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /*
  * v56 aşama 9C (2E, yalnız Resim): Nesne menüsünün Yol işlemleri / Efektler / Yol düzenle bölümleri, şekil oluşturucu
@@ -142,7 +143,7 @@ fun V56EffectsDialog(viewModel: CanvasEditViewModel, onClose: () -> Unit) {
                             NeuSlider(e.amount, { set(e.copy(amount = it.roundToInt().toFloat())) }, -60f..60f, Modifier.widthIn(min = 220.dp))
                         }
                         EffectKind.BEND, EffectKind.PUSH_PULL, EffectKind.TWISTER -> {
-                            Text(stringResource(R.string.v56_fx_amount) + " · ${(e.amount * 100).roundToInt()}%", style = MaterialTheme.typography.labelSmall, color = muted)
+                            Text(stringResource(R.string.v56_fx_amount) + " · ${pct((e.amount * 100).roundToInt())}", style = MaterialTheme.typography.labelSmall, color = muted)
                             NeuSlider(e.amount, { set(e.copy(amount = it)) }, -1f..1f, Modifier.widthIn(min = 220.dp))
                         }
                         else -> {

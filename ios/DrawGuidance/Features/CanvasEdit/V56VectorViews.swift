@@ -230,7 +230,7 @@ struct V56AppearanceView: View {
             if stroke {
                 PropSlider(label: L("v53_line_width"), value: Binding(get: { Double(l.width) }, set: { v in var n = list; n[i].width = Float(v).rounded(); onChange(n) }), range: 1...60, id: "\(tag)_width")
             }
-            PropSlider(label: L("brush_opacity_label"), value: Binding(get: { Double(l.opacity) }, set: { v in var n = list; n[i].opacity = Float(v); onChange(n) }), range: 0.05...1, format: { "\(Int($0 * 100))%" }, id: "\(tag)_opacity")
+            PropSlider(label: L("brush_opacity_label"), value: Binding(get: { Double(l.opacity) }, set: { v in var n = list; n[i].opacity = Float(v); onChange(n) }), range: 0.05...1, format: { I18n.pct(Int($0 * 100)) }, id: "\(tag)_opacity")
             v56Row {
                 if i > 0 { v56Chip("↑", false, "\(tag)_up") { var n = list; n.swapAt(i, i - 1); onChange(n); picked.wrappedValue = i - 1 } }
                 if i < list.count - 1 { v56Chip("↓", false, "\(tag)_down") { var n = list; n.swapAt(i, i + 1); onChange(n); picked.wrappedValue = i + 1 } }

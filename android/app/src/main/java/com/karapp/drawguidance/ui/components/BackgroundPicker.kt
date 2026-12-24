@@ -62,6 +62,7 @@ import com.karapp.drawguidance.ui.common.hexToColor
 import com.karapp.drawguidance.ui.drawing.BackgroundRenderer
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import kotlin.math.roundToInt
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** Desen renkleri (ana renk; açık ve koyu tonları desende ondan türer). */
 val PatternColorSwatches = listOf("#7C89A6", "#7C9CC9", "#6FA287", "#D9935B", "#E57373", "#9C7CC9", "#8C95A3", "#3D4A5C", "#C9A227", "#FFFFFF")
@@ -137,10 +138,10 @@ fun BackgroundPicker(
                     )
                 }
             }
-            LabeledValueSlider(stringResource(R.string.bg_scale), "${(spec.patternScale * 100).roundToInt()}%", spec.patternScale, 0.4f..3f) {
+            LabeledValueSlider(stringResource(R.string.bg_scale), pct((spec.patternScale * 100).roundToInt()), spec.patternScale, 0.4f..3f) {
                 onChange(spec.copy(patternScale = it))
             }
-            LabeledValueSlider(stringResource(R.string.bg_opacity), "${(spec.patternOpacity * 100).roundToInt()}%", spec.patternOpacity, 0.1f..1f) {
+            LabeledValueSlider(stringResource(R.string.bg_opacity), pct((spec.patternOpacity * 100).roundToInt()), spec.patternOpacity, 0.1f..1f) {
                 onChange(spec.copy(patternOpacity = it))
             }
         }
@@ -174,7 +175,7 @@ fun BackgroundPicker(
                     NeuChip(stringResource(label), spec.imageFit == fit, onClick = { onChange(spec.copy(imageFit = fit)) })
                 }
             }
-            LabeledValueSlider(stringResource(R.string.bg_image_opacity), "${(spec.imageOpacity * 100).roundToInt()}%", spec.imageOpacity, 0.1f..1f) {
+            LabeledValueSlider(stringResource(R.string.bg_image_opacity), pct((spec.imageOpacity * 100).roundToInt()), spec.imageOpacity, 0.1f..1f) {
                 onChange(spec.copy(imageOpacity = it))
             }
         }

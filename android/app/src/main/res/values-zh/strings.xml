@@ -101,7 +101,7 @@
     <string name="mode_hint_expand">拖动纸张的边或角来改变大小</string>
     <string name="mode_hint_need_selection">点按一个元素以选中（或使用“选择”模式）</string>
     <string name="zoom_fit">适应屏幕</string>
-    <string name="zoom_fit_cd">缩放比例 %%%1$d，适应屏幕</string>
+    <string name="zoom_fit_cd">缩放比例 %1$d%%，适应屏幕</string>
     <string name="stroke_count">%1$d条笔画</string>
     <string name="recolor_title">上色</string>
     <string name="apply_button">应用</string>
@@ -115,8 +115,8 @@
     <string name="image_err_format">不支持的格式。只能添加 PNG、JPEG 或 WEBP 图片。</string>
     <string name="image_err_unreadable">无法读取图片，文件可能已损坏。</string>
     <string name="image_err_too_small">图片太小（%1$d×%2$d）。边长至少为 16 px。</string>
-    <string name="image_err_detail">图片细节过多（细节 %%%1$d，上限 %%30）。请选择更简洁的绘图、徽标或草图。</string>
-    <string name="image_warn_detail">图片细节较多（细节 %%%1$d）。画布可能变慢，并占用更多空间。</string>
+    <string name="image_err_detail">图片细节过多（细节 %1$d%%，上限 %%30）。请选择更简洁的绘图、徽标或草图。</string>
+    <string name="image_warn_detail">图片细节较多（细节 %1$d%%）。画布可能变慢，并占用更多空间。</string>
     <string name="image_warn_downscale">图片为 %1$d×%2$d；为节省空间，将缩小到 %3$d×%4$d。</string>
     <string name="erased_removed">已从列表和存档中移除 %1$d 个被完全擦除的元素</string>
     <string name="brush_ink_pen">墨水笔</string>
@@ -517,8 +517,8 @@
     <string name="part_style_stroke">线条颜色</string>
     <string name="part_style_fill">填充</string>
     <string name="part_style_line">线型</string>
-    <string name="part_style_width">粗细 %%%1$d</string>
-    <string name="part_style_alpha">不透明度 %%%1$d</string>
+    <string name="part_style_width">粗细 %1$d%%</string>
+    <string name="part_style_alpha">不透明度 %1$d%%</string>
     <string name="line_solid">实线</string>
     <string name="line_dashed">虚线</string>
     <string name="line_dotted">点线</string>
@@ -547,8 +547,8 @@
     <string name="mode_hint_image_edit">裁剪图片、转换为矢量形状，或用钢笔在其上描出路径。</string>
     <string name="vectorize_title">矢量化</string>
     <string name="vectorize_hint">找出图片的边缘并转换为可编辑的线条（无填充）。你可以用“编辑形状”移动其中的点、调整线条弧度，并用“区域填充”为区域上色。</string>
-    <string name="vectorize_detail">细节 %%%1$d</string>
-    <string name="vectorize_smooth">平滑 %%%1$d</string>
+    <string name="vectorize_detail">细节 %1$d%%</string>
+    <string name="vectorize_smooth">平滑 %1$d%%</string>
     <string name="vectorize_keep">同时保留图片</string>
     <string name="vectorize_apply">矢量化</string>
     <string name="vectorize_running">正在矢量化…</string>
@@ -627,7 +627,7 @@
     <string name="edge_handles_hint">手柄：中间 = 弧度，端部 = 倾角</string>
     <string name="formula_next_slot">下一处</string>
     <string name="formula_done">完成公式</string>
-    <string name="vectorize_min_length">舍弃短线 %%%1$d</string>
+    <string name="vectorize_min_length">舍弃短线 %1$d%%</string>
     <string name="vectorize_width">线条粗细 %1$s</string>
     <string name="vectorize_colored">从图片中提取线条颜色</string>
     <string name="vectorize_mode">线条检测</string>
@@ -1131,7 +1131,7 @@
     <string name="bg_remove">移除背景</string>
     <string name="bg_remove_title">移除背景</string>
     <string name="bg_remove_hint">根据边缘的颜色识别背景。点按预览可移除或恢复某个区域。</string>
-    <string name="bg_remove_ratio">将移除图片的 %%%1$d</string>
+    <string name="bg_remove_ratio">将移除图片的 %1$d%%</string>
     <string name="bg_tap_remove">点按：移除</string>
     <string name="bg_tap_keep">点按：恢复</string>
     <string name="bg_auto">自动识别</string>
@@ -1141,7 +1141,7 @@
     <string name="bg_tolerance">容差</string>
     <string name="bg_feather">边缘柔化</string>
     <string name="bg_undo_tap">撤销上一次点按</string>
-    <string name="bg_removed_done">背景已移除（%%%1$d）。可用“撤销”恢复原图。</string>
+    <string name="bg_removed_done">背景已移除（%1$d%%）。可用“撤销”恢复原图。</string>
     <string name="loading_generic">加载中…</string>
     <string name="loading_canvas">正在打开画布…</string>
     <string name="loading_image">正在处理图片…</string>

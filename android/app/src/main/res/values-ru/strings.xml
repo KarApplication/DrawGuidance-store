@@ -101,7 +101,7 @@
     <string name="mode_hint_expand">Перетаскивайте края или углы листа, чтобы изменить его размер</string>
     <string name="mode_hint_need_selection">Коснитесь объекта, чтобы выбрать его (или используйте режим «Выбрать»)</string>
     <string name="zoom_fit">Вписать</string>
-    <string name="zoom_fit_cd">Масштаб %%%1$d, вписать в экран</string>
+    <string name="zoom_fit_cd">Масштаб %1$d%%, вписать в экран</string>
     <string name="stroke_count">Штрихов: %1$d</string>
     <string name="recolor_title">Задать цвет</string>
     <string name="apply_button">Применить</string>
@@ -115,8 +115,8 @@
     <string name="image_err_format">Неподдерживаемый формат. Можно добавлять только изображения PNG, JPEG или WEBP.</string>
     <string name="image_err_unreadable">Не удалось прочитать изображение; файл, возможно, повреждён.</string>
     <string name="image_err_too_small">Изображение слишком маленькое (%1$d×%2$d). Стороны должны быть не менее 16 px.</string>
-    <string name="image_err_detail">Изображение слишком детализированное (детализация %%%1$d, предел %%30). Выберите более простой рисунок, логотип или набросок.</string>
-    <string name="image_warn_detail">Изображение довольно детализированное (детализация %%%1$d). Холст может замедлиться, а файл займёт больше места.</string>
+    <string name="image_err_detail">Изображение слишком детализированное (детализация %1$d%%, предел %%30). Выберите более простой рисунок, логотип или набросок.</string>
+    <string name="image_warn_detail">Изображение довольно детализированное (детализация %1$d%%). Холст может замедлиться, а файл займёт больше места.</string>
     <string name="image_warn_downscale">Размер изображения %1$d×%2$d; чтобы сэкономить место, оно будет уменьшено до %3$d×%4$d.</string>
     <string name="erased_removed">Полностью стёртые объекты (%1$d) удалены из списка и из сохранения</string>
     <string name="brush_ink_pen">Перо с тушью</string>
@@ -517,8 +517,8 @@
     <string name="part_style_stroke">Цвет линии</string>
     <string name="part_style_fill">Заливка</string>
     <string name="part_style_line">Тип линии</string>
-    <string name="part_style_width">Толщина %%%1$d</string>
-    <string name="part_style_alpha">Непрозрачность %%%1$d</string>
+    <string name="part_style_width">Толщина %1$d%%</string>
+    <string name="part_style_alpha">Непрозрачность %1$d%%</string>
     <string name="line_solid">Сплошная</string>
     <string name="line_dashed">Штриховая</string>
     <string name="line_dotted">Пунктирная</string>
@@ -547,8 +547,8 @@
     <string name="mode_hint_image_edit">Обрежьте изображение, преобразуйте его в векторную фигуру или обведите его пером.</string>
     <string name="vectorize_title">Векторизовать</string>
     <string name="vectorize_hint">Контуры изображения находятся и превращаются в редактируемые линии (без заливки). Точки можно перемещать в режиме «Изменить фигуру», менять изгиб линий, а области раскрашивать инструментом «Заливка области».</string>
-    <string name="vectorize_detail">Детализация %%%1$d</string>
-    <string name="vectorize_smooth">Сглаживание %%%1$d</string>
+    <string name="vectorize_detail">Детализация %1$d%%</string>
+    <string name="vectorize_smooth">Сглаживание %1$d%%</string>
     <string name="vectorize_keep">Сохранить и изображение</string>
     <string name="vectorize_apply">Векторизовать</string>
     <string name="vectorize_running">Векторизация…</string>
@@ -627,7 +627,7 @@
     <string name="edge_handles_hint">Маркеры: середина = изгиб, конец = наклон</string>
     <string name="formula_next_slot">Следующее поле</string>
     <string name="formula_done">Завершить формулу</string>
-    <string name="vectorize_min_length">Отбросить короткие линии %%%1$d</string>
+    <string name="vectorize_min_length">Отбросить короткие линии %1$d%%</string>
     <string name="vectorize_width">Толщина линии %1$s</string>
     <string name="vectorize_colored">Брать цвет линий из изображения</string>
     <string name="vectorize_mode">Поиск линий</string>
@@ -1131,7 +1131,7 @@
     <string name="bg_remove">Удалить фон</string>
     <string name="bg_remove_title">Удалить фон</string>
     <string name="bg_remove_hint">Фон определяется по цветам у краёв. Коснитесь предпросмотра, чтобы убрать область или вернуть её.</string>
-    <string name="bg_remove_ratio">Будет удалено %%%1$d изображения</string>
+    <string name="bg_remove_ratio">Будет удалено %1$d%% изображения</string>
     <string name="bg_tap_remove">Касание: удалить</string>
     <string name="bg_tap_keep">Касание: вернуть</string>
     <string name="bg_auto">Найти автоматически</string>
@@ -1141,7 +1141,7 @@
     <string name="bg_tolerance">Допуск</string>
     <string name="bg_feather">Мягкость краёв</string>
     <string name="bg_undo_tap">Отменить последнее касание</string>
-    <string name="bg_removed_done">Фон удалён (%%%1$d). Кнопкой «Отменить» можно вернуться к оригиналу.</string>
+    <string name="bg_removed_done">Фон удалён (%1$d%%). Кнопкой «Отменить» можно вернуться к оригиналу.</string>
     <string name="loading_generic">Загрузка…</string>
     <string name="loading_canvas">Открытие холста…</string>
     <string name="loading_image">Обработка изображения…</string>

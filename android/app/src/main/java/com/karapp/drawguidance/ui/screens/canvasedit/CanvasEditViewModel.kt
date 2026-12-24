@@ -404,6 +404,8 @@ class CanvasEditViewModel(
     private val _events = MutableSharedFlow<EditEvent>(extraBufferCapacity = 4)
     val events: SharedFlow<EditEvent> = _events
     override fun emit(event: EditEvent) {
+        // Eğitim kendi çizimini siler: kullanıcıya "eleman kaldırıldı" denmez
+        if (event is EditEvent.ErasedRemoved && inTutorial()) return
         _events.tryEmit(event)
     }
 

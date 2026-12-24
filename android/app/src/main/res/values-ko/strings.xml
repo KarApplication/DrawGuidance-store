@@ -101,7 +101,7 @@
     <string name="mode_hint_expand">용지의 변이나 모서리를 드래그해 크기를 바꾸세요</string>
     <string name="mode_hint_need_selection">요소를 탭해 선택하세요(또는 선택 모드 사용)</string>
     <string name="zoom_fit">화면 맞춤</string>
-    <string name="zoom_fit_cd">확대 %%%1$d, 화면에 맞추기</string>
+    <string name="zoom_fit_cd">확대 %1$d%%, 화면에 맞추기</string>
     <string name="stroke_count">획 %1$d개</string>
     <string name="recolor_title">색 지정</string>
     <string name="apply_button">적용</string>
@@ -115,8 +115,8 @@
     <string name="image_err_format">지원하지 않는 형식이에요. PNG, JPEG, WEBP 이미지만 추가할 수 있어요.</string>
     <string name="image_err_unreadable">이미지를 읽을 수 없어요. 파일이 손상되었을 수 있어요.</string>
     <string name="image_err_too_small">이미지가 너무 작아요(%1$d×%2$d). 각 변은 16 px 이상이어야 해요.</string>
-    <string name="image_err_detail">이미지가 너무 세밀해요(세밀도 %%%1$d, 제한 %%30). 더 단순한 그림, 로고 또는 스케치를 선택하세요.</string>
-    <string name="image_warn_detail">이미지가 꽤 세밀해요(세밀도 %%%1$d). 캔버스가 느려지고 공간도 더 차지할 수 있어요.</string>
+    <string name="image_err_detail">이미지가 너무 세밀해요(세밀도 %1$d%%, 제한 %%30). 더 단순한 그림, 로고 또는 스케치를 선택하세요.</string>
+    <string name="image_warn_detail">이미지가 꽤 세밀해요(세밀도 %1$d%%). 캔버스가 느려지고 공간도 더 차지할 수 있어요.</string>
     <string name="image_warn_downscale">이미지는 %1$d×%2$d예요. 공간을 아끼려고 %3$d×%4$d 크기로 축소돼요.</string>
     <string name="erased_removed">완전히 지워진 요소 %1$d개를 목록과 저장 데이터에서 제거했어요</string>
     <string name="brush_ink_pen">잉크 펜</string>
@@ -517,8 +517,8 @@
     <string name="part_style_stroke">선 색</string>
     <string name="part_style_fill">채우기</string>
     <string name="part_style_line">선 스타일</string>
-    <string name="part_style_width">굵기 %%%1$d</string>
-    <string name="part_style_alpha">불투명도 %%%1$d</string>
+    <string name="part_style_width">굵기 %1$d%%</string>
+    <string name="part_style_alpha">불투명도 %1$d%%</string>
     <string name="line_solid">실선</string>
     <string name="line_dashed">파선</string>
     <string name="line_dotted">점선</string>
@@ -547,8 +547,8 @@
     <string name="mode_hint_image_edit">이미지를 자르거나, 벡터 도형으로 바꾸거나, 그 위에 펜으로 패스를 그리세요.</string>
     <string name="vectorize_title">벡터화</string>
     <string name="vectorize_hint">이미지의 윤곽을 찾아 편집 가능한 선으로 바꿔요(채우기 없음). 도형 편집으로 점을 옮기고 선의 곡률을 바꾸거나, 영역 채우기로 영역에 색을 칠할 수 있어요.</string>
-    <string name="vectorize_detail">디테일 %%%1$d</string>
-    <string name="vectorize_smooth">부드럽게 %%%1$d</string>
+    <string name="vectorize_detail">디테일 %1$d%%</string>
+    <string name="vectorize_smooth">부드럽게 %1$d%%</string>
     <string name="vectorize_keep">이미지도 유지</string>
     <string name="vectorize_apply">벡터화</string>
     <string name="vectorize_running">벡터화하는 중…</string>
@@ -627,7 +627,7 @@
     <string name="edge_handles_hint">핸들: 가운데 = 곡률, 끝 = 기울기</string>
     <string name="formula_next_slot">다음 부분</string>
     <string name="formula_done">수식 완료</string>
-    <string name="vectorize_min_length">짧은 선 제외 %%%1$d</string>
+    <string name="vectorize_min_length">짧은 선 제외 %1$d%%</string>
     <string name="vectorize_width">선 굵기 %1$s</string>
     <string name="vectorize_colored">선 색을 이미지에서 가져오기</string>
     <string name="vectorize_mode">선 찾기</string>
@@ -1131,7 +1131,7 @@
     <string name="bg_remove">배경 제거</string>
     <string name="bg_remove_title">배경 제거</string>
     <string name="bg_remove_hint">가장자리 색을 기준으로 배경을 찾아요. 미리보기를 탭해서 영역을 제거하거나 되돌릴 수 있어요.</string>
-    <string name="bg_remove_ratio">제거 비율: 이미지의 %%%1$d</string>
+    <string name="bg_remove_ratio">제거 비율: 이미지의 %1$d%%</string>
     <string name="bg_tap_remove">탭: 제거</string>
     <string name="bg_tap_keep">탭: 되돌리기</string>
     <string name="bg_auto">자동 찾기</string>
@@ -1141,7 +1141,7 @@
     <string name="bg_tolerance">허용 오차</string>
     <string name="bg_feather">가장자리 부드러움</string>
     <string name="bg_undo_tap">마지막 탭 취소</string>
-    <string name="bg_removed_done">배경을 제거했어요(%%%1$d). 실행 취소로 원본 이미지로 돌아갈 수 있어요.</string>
+    <string name="bg_removed_done">배경을 제거했어요(%1$d%%). 실행 취소로 원본 이미지로 돌아갈 수 있어요.</string>
     <string name="loading_generic">불러오는 중…</string>
     <string name="loading_canvas">캔버스를 여는 중…</string>
     <string name="loading_image">이미지를 처리하는 중…</string>

@@ -715,7 +715,7 @@ struct ToolOptionsStrip: View {
                            icon: "circle.fill", text: "\(Int(brush.settings.sizePx))")
                 if !eraser {
                     miniSlider("brush_opacity_quick", Binding(get: { Double(brush.settings.opacity) }, set: { brush.updateOpacity(Float($0)) }), 0.05...1,
-                               icon: "circle.lefthalf.filled", text: "\(Int(brush.settings.opacity * 100))%")
+                               icon: "circle.lefthalf.filled", text: I18n.pct(Int(brush.settings.opacity * 100)))
                 }
             })
         case .PEN:

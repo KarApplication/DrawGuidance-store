@@ -101,7 +101,7 @@
     <string name="mode_hint_expand">اسحب حواف الورقة أو زواياها لتغيير حجمها</string>
     <string name="mode_hint_need_selection">المس عنصرًا لتحديده (أو استخدم وضع التحديد)</string>
     <string name="zoom_fit">ملاءمة</string>
-    <string name="zoom_fit_cd">التكبير %%%1$d، ملاءمة الشاشة</string>
+    <string name="zoom_fit_cd">التكبير %1$d%%، ملاءمة الشاشة</string>
     <string name="stroke_count">%1$d رسمة</string>
     <string name="recolor_title">تلوين</string>
     <string name="apply_button">تطبيق</string>
@@ -115,8 +115,8 @@
     <string name="image_err_format">صيغة غير مدعومة. يمكن إضافة صور PNG أو JPEG أو WEBP فقط.</string>
     <string name="image_err_unreadable">تعذّرت قراءة الصورة؛ ربما الملف تالف.</string>
     <string name="image_err_too_small">الصورة صغيرة جدًا (%1$d×%2$d). يجب ألا يقل طول الحواف عن 16 px.</string>
-    <string name="image_err_detail">الصورة شديدة التفاصيل (التفاصيل %%%1$d، الحد %%30). اختر رسمًا أبسط أو شعارًا أو مخططًا أوليًا.</string>
-    <string name="image_warn_detail">الصورة كثيرة التفاصيل (التفاصيل %%%1$d). قد تتباطأ اللوحة وتشغل مساحة أكبر.</string>
+    <string name="image_err_detail">الصورة شديدة التفاصيل (التفاصيل %1$d%%، الحد %%30). اختر رسمًا أبسط أو شعارًا أو مخططًا أوليًا.</string>
+    <string name="image_warn_detail">الصورة كثيرة التفاصيل (التفاصيل %1$d%%). قد تتباطأ اللوحة وتشغل مساحة أكبر.</string>
     <string name="image_warn_downscale">حجم الصورة %1$d×%2$d؛ ستُصغَّر إلى %3$d×%4$d لتوفير المساحة.</string>
     <string name="erased_removed">تمت إزالة %1$d عنصر ممحو بالكامل من القائمة والسجل</string>
     <string name="brush_ink_pen">قلم حبر</string>
@@ -517,8 +517,8 @@
     <string name="part_style_stroke">لون الخط</string>
     <string name="part_style_fill">التعبئة</string>
     <string name="part_style_line">نمط الخط</string>
-    <string name="part_style_width">السُّمك %%%1$d</string>
-    <string name="part_style_alpha">العتامة %%%1$d</string>
+    <string name="part_style_width">السُّمك %1$d%%</string>
+    <string name="part_style_alpha">العتامة %1$d%%</string>
     <string name="line_solid">متصل</string>
     <string name="line_dashed">متقطع</string>
     <string name="line_dotted">منقّط</string>
@@ -547,8 +547,8 @@
     <string name="mode_hint_image_edit">اقتصّ الصورة أو حوّلها إلى شكل متجه أو ارسم مسارًا فوقها بالقلم.</string>
     <string name="vectorize_title">تحويل إلى متجه</string>
     <string name="vectorize_hint">يتم العثور على حواف الصورة وتحويلها إلى خطوط قابلة للتعديل (بلا تعبئة). يمكنك نقل نقاطها بأداة تعديل الشكل، وتغيير انحناء الخطوط، وتلوين المناطق بأداة تعبئة المنطقة.</string>
-    <string name="vectorize_detail">التفاصيل %%%1$d</string>
-    <string name="vectorize_smooth">التنعيم %%%1$d</string>
+    <string name="vectorize_detail">التفاصيل %1$d%%</string>
+    <string name="vectorize_smooth">التنعيم %1$d%%</string>
     <string name="vectorize_keep">الاحتفاظ بالصورة أيضًا</string>
     <string name="vectorize_apply">تحويل إلى متجه</string>
     <string name="vectorize_running">جارٍ التحويل إلى متجه…</string>
@@ -627,7 +627,7 @@
     <string name="edge_handles_hint">المقابض: الوسط = الانحناء، الطرف = الميل</string>
     <string name="formula_next_slot">الجزء التالي</string>
     <string name="formula_done">إنهاء الصيغة</string>
-    <string name="vectorize_min_length">تجاهل الخطوط القصيرة %%%1$d</string>
+    <string name="vectorize_min_length">تجاهل الخطوط القصيرة %1$d%%</string>
     <string name="vectorize_width">سُمك الخط %1$s</string>
     <string name="vectorize_colored">أخذ لون الخط من الصورة</string>
     <string name="vectorize_mode">اكتشاف الخطوط</string>
@@ -1131,7 +1131,7 @@
     <string name="bg_remove">إزالة الخلفية</string>
     <string name="bg_remove_title">إزالة الخلفية</string>
     <string name="bg_remove_hint">تُحدَّد الخلفية من ألوان الحواف. يمكنك إزالة منطقة أو استعادتها بلمس المعاينة.</string>
-    <string name="bg_remove_ratio">ستتم إزالة %%%1$d من الصورة</string>
+    <string name="bg_remove_ratio">ستتم إزالة %1$d%% من الصورة</string>
     <string name="bg_tap_remove">المس: لإزالة</string>
     <string name="bg_tap_keep">المس: لاستعادة</string>
     <string name="bg_auto">اكتشاف تلقائي</string>
@@ -1141,7 +1141,7 @@
     <string name="bg_tolerance">التسامح</string>
     <string name="bg_feather">نعومة الحواف</string>
     <string name="bg_undo_tap">تراجع عن آخر لمسة</string>
-    <string name="bg_removed_done">تمت إزالة الخلفية (%%%1$d). يمكنك العودة إلى الصورة الأصلية بالتراجع.</string>
+    <string name="bg_removed_done">تمت إزالة الخلفية (%1$d%%). يمكنك العودة إلى الصورة الأصلية بالتراجع.</string>
     <string name="loading_generic">جارٍ التحميل…</string>
     <string name="loading_canvas">جارٍ فتح اللوحة…</string>
     <string name="loading_image">جارٍ معالجة الصورة…</string>

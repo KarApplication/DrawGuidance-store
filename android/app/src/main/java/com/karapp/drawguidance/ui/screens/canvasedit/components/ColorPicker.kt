@@ -34,6 +34,7 @@ import com.karapp.drawguidance.ui.theme.NeuFieldShape
 import com.karapp.drawguidance.ui.theme.NeuPillShape
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import com.karapp.drawguidance.ui.theme.neumorphic
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /**
  * HSV renk paleti: üstte doygunluk (yatay) × parlaklık (dikey) alanı, altında ton çubuğu.
@@ -213,8 +214,8 @@ private fun ColorChannels(hue: Float, saturation: Float, brightness: Float, onHs
             }
         } else {
             Channel("H", hue, 0f..360f, "${hue.toInt()}°", "color_hsv_0") { onHsv(it, saturation, brightness) }
-            Channel("S", saturation * 100f, 0f..100f, "%${(saturation * 100).toInt()}", "color_hsv_1") { onHsv(hue, it / 100f, brightness) }
-            Channel("V", brightness * 100f, 0f..100f, "%${(brightness * 100).toInt()}", "color_hsv_2") { onHsv(hue, saturation, it / 100f) }
+            Channel("S", saturation * 100f, 0f..100f, pct((saturation * 100).toInt()), "color_hsv_1") { onHsv(hue, it / 100f, brightness) }
+            Channel("V", brightness * 100f, 0f..100f, pct((brightness * 100).toInt()), "color_hsv_2") { onHsv(hue, saturation, it / 100f) }
         }
     }
 }

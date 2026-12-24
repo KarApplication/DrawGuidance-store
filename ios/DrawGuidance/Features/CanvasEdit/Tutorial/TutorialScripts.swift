@@ -305,7 +305,7 @@ enum TutorialScripts {
             TutorialStep(TutorialAnchor.add("text"), "tut_art_a3", "tut_art_a3_text", mode: .ADD) { d in
                 await d.tapAnchor(TutorialAnchor.add("text"))
                 let size = d.u * 0.075
-                await d.place(d.p(0.08, 0.05), [TutorialArt.text("Gün Batımı", d.w * 0.06, d.h * 0.035, size, "#FFFFFF", font: .PLAYFAIR, bold: true)])
+                await d.place(d.p(0.08, 0.05), [TutorialArt.text(I18n.tr("Gün Batımı"), d.w * 0.06, d.h * 0.035, size, "#FFFFFF", font: .PLAYFAIR, bold: true)])
                 await d.pause(300)
             },
             TutorialStep(TutorialAnchor.mode(.SELECT), "tut_art_a4", "tut_art_a4_text", mode: .SELECT) { d in
@@ -404,7 +404,7 @@ enum TutorialScripts {
                 await d.tapAnchor(TutorialAnchor.add("balloon"))
                 let top = d.panelRects("big_top").first ?? FRect(0, 0, d.w, d.h * 0.5)
                 let at = P(top.left + top.width * 0.74, top.top + top.height * 0.24)
-                await d.place(at, tutList(d.host.balloon(.SPEECH, speakers: 1, center: at, text: "Bu şehir güvende!")))
+                await d.place(at, tutList(d.host.balloon(.SPEECH, speakers: 1, center: at, text: I18n.tr("Bu şehir güvende!"))))
                 await d.pause(300)
             },
             TutorialStep(TutorialAnchor.add("effects"), "tut_comic_t2", "tut_comic_t2_text", mode: .ADD) { d in
@@ -420,7 +420,7 @@ enum TutorialScripts {
                 let rects = d.panelRects("big_top")
                 let second = rects.count > 1 ? rects[1] : FRect(0, d.h * 0.6, d.w * 0.5, d.h)
                 let at = P(second.center.x, second.top + second.height * 0.2)
-                await d.place(at, tutList(d.host.balloon(.NARRATION, speakers: 0, center: at, text: "Bir gece, şehrin üstünde…")))
+                await d.place(at, tutList(d.host.balloon(.NARRATION, speakers: 0, center: at, text: I18n.tr("Bir gece, şehrin üstünde…"))))
                 await d.pause(300)
             },
         ])

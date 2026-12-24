@@ -519,7 +519,11 @@ final class EditorViewModel: ObservableObject, EditorHost {
     /// v64 tuval neden açılamadı (nil: sorun yok).
     @Published private(set) var openProblem: DocHealth?
 
-    func emit(_ event: EditEvent) { events.send(event) }
+    func emit(_ event: EditEvent) {
+        // Eğitim kendi çizimini siler: kullanıcıya "eleman kaldırıldı" denmez
+        if case .erasedRemoved = event, inTutorial() { return }
+        events.send(event)
+    }
 
     // MARK: v59 K23 ortak canlı yayın
 

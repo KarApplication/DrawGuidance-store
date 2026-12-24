@@ -138,7 +138,7 @@ struct SuggestionsHost: View {
             let icon = fix.vector ? "seal" : fix.solid != nil ? "cube" : "square.on.circle"
             let pct = min(max(Int((fix.confidence * 100).rounded()), 0), 100)
             return SuggestOption(
-                id: "template_option_\(i)", text: label, icon: icon, cd: L("template_apply_cd", label), badge: "%\(pct)",
+                id: "template_option_\(i)", text: label, icon: icon, cd: L("template_apply_cd", label), badge: I18n.pct(pct),
                 premium: SuggestPremium.isAdvanced(vector: fix.vector, solid: fix.solid, parts: fix.strokes.count) ? .SHAPE_SUGGEST_ADVANCED : nil
             ) { vm.handwriting.acceptTemplate(i) }
         }

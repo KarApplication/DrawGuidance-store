@@ -38,6 +38,7 @@ import com.karapp.drawguidance.ui.i18n.Text
 import com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import kotlin.math.roundToInt
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** v64 K3 vektör efektinin adı. */
 fun corelFxLabel(k: Kind): Int = when (k) {
@@ -150,7 +151,7 @@ private fun V64CorelFxParams(k: Kind, p: V64CorelFx.Params, set: (V64CorelFx.Par
         slider(R.string.v64_fx_dx, p.dx, -80f..80f, "v64_fx_dx") { set(p.copy(dx = it.roundToInt().toFloat())) }
         slider(R.string.v64_fx_dy, p.dy, -80f..80f, "v64_fx_dy") { set(p.copy(dy = it.roundToInt().toFloat())) }
     }
-    @Composable fun opacity() = slider(R.string.v64_fx_opacity, p.opacity, 0.05f..1f, "v64_fx_opacity", "${(p.opacity * 100).roundToInt()}%") { set(p.copy(opacity = it)) }
+    @Composable fun opacity() = slider(R.string.v64_fx_opacity, p.opacity, 0.05f..1f, "v64_fx_opacity", pct((p.opacity * 100).roundToInt())) { set(p.copy(opacity = it)) }
     @Composable fun light() = slider(R.string.v64_fx_light, p.light, -180f..180f, "v64_fx_light", "${p.light.roundToInt()}°") { set(p.copy(light = it.roundToInt().toFloat())) }
     Column(Modifier.testTag("v64_fx_params"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         when (k) {
@@ -162,7 +163,7 @@ private fun V64CorelFxParams(k: Kind, p: V64CorelFx.Params, set: (V64CorelFx.Par
                 colors()
             }
             Kind.PUSH_PULL, Kind.ZIPPER, Kind.TWISTER -> {
-                slider(R.string.v64_fx_amount, p.amount, if (k == Kind.ZIPPER) 0f..1f else -1f..1f, "v64_fx_amount", "${(p.amount * 100).roundToInt()}%") { set(p.copy(amount = it)) }
+                slider(R.string.v64_fx_amount, p.amount, if (k == Kind.ZIPPER) 0f..1f else -1f..1f, "v64_fx_amount", pct((p.amount * 100).roundToInt())) { set(p.copy(amount = it)) }
                 if (k != Kind.TWISTER) slider(R.string.v64_fx_detail, p.detail, 2f..30f, "v64_fx_detail") { set(p.copy(detail = it.roundToInt().toFloat())) }
                 Text(stringResource(R.string.v64_fx_live_hint), style = MaterialTheme.typography.bodySmall, color = muted)
             }

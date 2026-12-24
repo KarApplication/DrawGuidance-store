@@ -78,6 +78,7 @@ import com.karapp.drawguidance.ui.i18n.Text
 import com.karapp.drawguidance.ui.screens.canvasedit.editor.ViewportState
 import com.karapp.drawguidance.ui.theme.NeuTheme
 import kotlin.math.roundToInt
+import com.karapp.drawguidance.i18n.I18n.pct
 
 /** Adı çalışma anında çözülen metin (ton/kılavuz anahtarları veriden gelir; res/raw/v53_keep.xml korur). */
 @Composable
@@ -136,7 +137,7 @@ fun V53ToneSheet(
         if (current != null) {
             Text(stringResource(R.string.v53_tone_settings), style = MaterialTheme.typography.titleSmall)
             TonePreview(current, Modifier.fillMaxWidth().height(90.dp))
-            LabeledSlider(stringResource(R.string.v53_tone_density), density, 0.03f..0.9f, "${(density * 100).roundToInt()}%", "tone_density") { density = it }
+            LabeledSlider(stringResource(R.string.v53_tone_density), density, 0.03f..0.9f, pct((density * 100).roundToInt()), "tone_density") { density = it }
             LabeledSlider(stringResource(R.string.v53_tone_scale), scale, 0.4f..3f, String.format("%.1f×", scale), "tone_scale") { scale = it }
             LabeledSlider(stringResource(R.string.v53_tone_angle), angle, 0f..180f, "${angle.roundToInt()}°", "tone_angle") { angle = it }
             SwatchPicker(color) { color = it }
@@ -355,7 +356,7 @@ fun StructureGuideSheet(
         }
         if (state.active && onPick == null) {
             Text(stringResource(R.string.v53_struct_settings), style = MaterialTheme.typography.titleSmall)
-            LabeledSlider(stringResource(R.string.v53_struct_opacity), state.opacity, 0.15f..1f, "${(state.opacity * 100).roundToInt()}%", "structure_opacity") { state.opacity = it }
+            LabeledSlider(stringResource(R.string.v53_struct_opacity), state.opacity, 0.15f..1f, pct((state.opacity * 100).roundToInt()), "structure_opacity") { state.opacity = it }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.v53_struct_flip), Modifier.weight(1f))
                 Switch(state.flipped, { state.flipped = it }, Modifier.testTag("structure_flip"))

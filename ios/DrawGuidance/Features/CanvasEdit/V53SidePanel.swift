@@ -571,9 +571,9 @@ struct BrushSettingsEditor: View {
                        range: 1...200, id: "brush_size")
             if !eraser {
                 PropSlider(label: L("brush_flow_label"), value: Binding(get: { Double(brush.settings.flow) }, set: { brush.updateFlow(Float($0)) }),
-                           range: 0.02...1, format: { "\(Int($0 * 100))%" }, id: "brush_flow")
+                           range: 0.02...1, format: { I18n.pct(Int($0 * 100)) }, id: "brush_flow")
                 PropSlider(label: L("brush_opacity_label"), value: Binding(get: { Double(brush.settings.opacity) }, set: { brush.updateOpacity(Float($0)) }),
-                           range: 0.05...1, format: { "\(Int($0 * 100))%" }, id: "brush_opacity")
+                           range: 0.05...1, format: { I18n.pct(Int($0 * 100)) }, id: "brush_opacity")
             }
         }
         if !eraser {
@@ -718,7 +718,7 @@ struct SelectionProperties: View {
                 ColorRow(hex: fill, id: "prop_fill_color") { h in var s = style; s.fillColorHex = h; vm.style.applyStyleToSelection(s) }
                 PropSlider(label: L("brush_opacity_label"), value: Binding(get: { Double(style.fillOpacity) }, set: { v in
                     var s = style; s.fillOpacity = Float(v); vm.style.applyStyleToSelection(s)
-                }), range: 0...1, format: { "\(Int($0 * 100))%" }, id: "prop_fill_opacity")
+                }), range: 0...1, format: { I18n.pct(Int($0 * 100)) }, id: "prop_fill_opacity")
             }
             PropSlider(label: L("v53_corner"), value: Binding(get: { Double(style.cornerRadius) }, set: { v in
                 var s = style; s.cornerRadius = Float(v); vm.style.applyStyleToSelection(s)

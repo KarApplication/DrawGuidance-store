@@ -1083,7 +1083,7 @@ final class EditorCanvasView: UIView {
         switch ap {
         case let .rotate(d, _)?: label = "\(Int(d.rounded()))°"
         case let .scale(sx, sy, _)?:
-            label = sx == sy ? "%\(Int((sx * 100).rounded()))" : "%\(Int((sx * 100).rounded())) × %\(Int((sy * 100).rounded()))"
+            label = sx == sy ? I18n.pct(Int((sx * 100).rounded())) : "\(I18n.pct(Int((sx * 100).rounded()))) × \(I18n.pct(Int((sy * 100).rounded())))"
         default: break
         }
         if let label { drawChip(g, label, P(box.center.x, box.bottom + 10), CanvasColors.content, bg, above: false, centered: true) }

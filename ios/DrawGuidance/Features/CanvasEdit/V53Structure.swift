@@ -203,7 +203,7 @@ struct StructureGuideSheet: View {
                     }
                     if state.active && onPick == nil {
                         PropSection(title: L("v53_struct_settings")) {
-                            PropSlider(label: L("v53_struct_opacity"), value: $state.opacity, range: 0.15...1, format: { "\(Int($0 * 100))%" }, id: "structure_opacity")
+                            PropSlider(label: L("v53_struct_opacity"), value: $state.opacity, range: 0.15...1, format: { I18n.pct(Int($0 * 100)) }, id: "structure_opacity")
                             Toggle(L("v53_struct_flip"), isOn: $state.flipped).accessibilityIdentifier("structure_flip")
                             Button(role: .destructive) { state.clear(); dismiss() } label: {
                                 Label(L("v53_struct_remove"), systemImage: "trash")
