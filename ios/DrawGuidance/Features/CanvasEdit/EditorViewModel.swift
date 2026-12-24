@@ -2009,7 +2009,7 @@ final class EditorViewModel: ObservableObject, EditorHost {
     }
 
     /// v64 Düzeltme öner düğmesi görünsün mü (öneriler açık ve seçimde düzeltilebilecek çizim var).
-    func offersCorrection() -> Bool { prefs.handwriting && canSuggestForSelection() }
+    func offersCorrection() -> Bool { deps.prefs.handwriting && canSuggestForSelection() }
 
     func suggestInkCorrection() {
         if !aiOn() { emit(.aiOff); return }
