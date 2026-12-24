@@ -148,7 +148,7 @@ enum CanvasTemplates {
 
     /// v50 yazı elemanının içeriği etkin dile çevrilir; döndürülmemiş düz yazının kutusu aynı sol üst köşede yeniden ölçülür.
     private static func translate(_ s: Stroke) -> Stroke {
-        guard let spec = s.text else { return s }
+        guard let spec = s.text else { return translateLabels(s) }
         let tr = I18n.tr(spec.content)
         if tr == spec.content { return s }
         var next = spec
@@ -167,6 +167,26 @@ enum CanvasTemplates {
         let axisAligned = s.points.allSatisfy { ($0.x == left || $0.x == right) && ($0.y == top || $0.y == bottom) }
         if !axisAligned { return out }
         out.points = TextRenderer.quadAt(next, s.sizePx, left, top).map { StrokePoint(ContentCodec.quantize($0.x), ContentCodec.quantize($0.y)) }
+        return out
+    }
+
+    /// v64 şablondaki ders şekillerinin ve diyagramların etiketleri de etkin dile çevrilir; ondalık ayracı dile uyar.
+    private static func translateLabels(_ s: Stroke) -> Stroke {
+        if I18n.language == "tr" { return s }
+        var out = s
+        if var d = s.diagram {
+            for i in d.nodes.indices { d.nodes[i].text = I18n.tr(d.nodes[i].text) }
+            for i in d.edges.indices { d.edges[i].label = I18n.tr(d.edges[i].label) }
+            out.diagram = d
+            return out
+        }
+        guard var shape = s.shape else { return s }
+        for i in shape.subpaths.indices {
+            guard let l = shape.subpaths[i].label else { continue }
+            let t = I18n.tr(l)
+            shape.subpaths[i].label = SciLang.decimal == "." ? t.replacingOccurrences(of: "([0-9]),([0-9])", with: "$1.$2", options: .regularExpression) : t
+        }
+        out.shape = shape
         return out
     }
 }

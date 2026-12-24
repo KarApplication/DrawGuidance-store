@@ -170,7 +170,7 @@ object CanvasTemplates {
      * ölçülür (balonlar aynı köşe ve yönde yeniden ölçülür; döndürülmüş düz yazılar yalnız içerikle güncellenir).
      */
     private fun translate(s: Stroke): Stroke {
-        val spec = s.text ?: return s
+        val spec = s.text ?: return translateLabels(s)
         val tr = com.karapp.drawguidance.i18n.I18n.tr(spec.content)
         if (tr == spec.content) return s
         val next = spec.copy(content = tr)
@@ -190,6 +190,21 @@ object CanvasTemplates {
             ?: return s.copy(text = next)
         return s.copy(text = next, points = points.map { com.karapp.drawguidance.data.model.StrokePoint(q(it.x), q(it.y)) })
     }
+
+    /** v64 şablondaki ders şekillerinin ve diyagramların etiketleri de etkin dile çevrilir; ondalık ayracı dile uyar. */
+    private fun translateLabels(s: Stroke): Stroke {
+        if (com.karapp.drawguidance.i18n.I18n.language == com.karapp.drawguidance.i18n.I18n.DEFAULT) return s
+        val tr = com.karapp.drawguidance.i18n.I18n::tr
+        val dot = com.karapp.drawguidance.content.library.science.SciLang.decimal == '.'
+        s.diagram?.let { d -> return s.copy(diagram = d.copy(nodes = d.nodes.map { it.copy(text = tr(it.text)) }, edges = d.edges.map { it.copy(label = tr(it.label)) })) }
+        val shape = s.shape ?: return s
+        if (shape.subpaths.none { it.label != null }) return s
+        return s.copy(shape = shape.copy(subpaths = shape.subpaths.map { p ->
+            p.label?.let { l -> tr(l).let { if (dot) DECIMAL.replace(it, "$1.$2") else it } }.let { if (it == p.label) p else p.copy(label = it) }
+        }))
+    }
+
+    private val DECIMAL = Regex("(\\d),(\\d)")
 
     private fun remap(s: Stroke, ids: Map<String, String>): Stroke {
         val a = s.assetId ?: return s

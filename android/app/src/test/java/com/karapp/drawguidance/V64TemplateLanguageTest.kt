@@ -21,13 +21,35 @@ class V64TemplateLanguageTest {
     fun everyTemplateTextIsTranslated() {
         val dir = listOf(File("src/main/assets/templates"), File("app/src/main/assets/templates")).first { it.isDirectory }
         val texts = dir.listFiles()!!.filter { it.isDirectory }.flatMap { d ->
-            ContentCodec.decodeDocument(File(d, "content.bin").readBytes()).pages.flatten().mapNotNull { it.text?.content }
+            ContentCodec.decodeDocument(File(d, "content.bin").readBytes()).pages.flatten().flatMap { s ->
+                listOfNotNull(s.text?.content) + s.diagram?.nodes.orEmpty().map { it.text } +
+                    s.shape?.subpaths.orEmpty().mapNotNull { it.label }.filter { l -> Regex("[a-zçğıöşü]{4}").containsMatchIn(l) }
+            }
         }.toSet()
         assertTrue("şablon yazıları okunamadı", texts.size > 150)
-        val open = texts.filter { t -> t !in same && t.any { it.isLetter() } && !t.startsWith("1. x²") }
+        val open = texts.filter { t -> t !in same && t.any { it.isLetter() } && !t.contains("tanθ") && !t.startsWith("1. x²") }
         for (lang in listOf("en", "ar", "hi", "ja", "kk", "ko", "ru", "zh")) {
             val table = I18n.load(lang)
             assertEquals("$lang: çevrilmemiş şablon yazıları", emptyList<String>(), open.filter { it !in table })
+        }
+    }
+
+    /** Şekil ve diyagram etiketleri de çevrilir; ondalık ayracı dile uyar. */
+    @Test
+    fun shapeAndDiagramLabelsFollowTheLanguage() {
+        val dir = listOf(File("src/main/assets"), File("app/src/main/assets")).first { it.isDirectory }
+        val opener = com.karapp.drawguidance.data.templates.CanvasTemplates.opener
+        val lang = I18n.language
+        try {
+            com.karapp.drawguidance.data.templates.CanvasTemplates.opener = { File(dir, it).inputStream() }
+            I18n.setLanguage("en")
+            fun page(id: String) = ContentCodec.decodeDocument(com.karapp.drawguidance.data.templates.CanvasTemplates.prepare(id, "x")!!.content).pages.flatten()
+            val chem = page("notes_chemistry").flatMap { it.shape?.subpaths.orEmpty() }.mapNotNull { it.label }
+            assertTrue(chem.toString(), "acidic" in chem && "glucose · M = 180.16 g/mol" in chem && chem.none { it == "asidik" })
+            assertTrue(page("notes_mindmap").flatMap { it.diagram?.nodes.orEmpty() }.any { it.text == "Photosynthesis" })
+            assertTrue(page("notes_physics").flatMap { it.shape?.subpaths.orEmpty() }.any { it.label == "R = 40.8 m; h = 10.2 m" })
+        } finally {
+            com.karapp.drawguidance.data.templates.CanvasTemplates.opener = opener; I18n.setLanguage(lang)
         }
     }
 }
