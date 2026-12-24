@@ -10,14 +10,10 @@ final class V59K18Tests: XCTestCase {
         XCTAssertEqual(ShapePicker.newIds.count, 13)
     }
 
-    func testFeaturedFirstOnArtCanvases() {
-        for k in [CanvasKind.ART, .SIMPLE_ART] {
-            let cats = ShapePicker.categories(k)
-            XCTAssertEqual(cats.first?.id, ShapePicker.FEATURED_ID)
-            XCTAssertEqual(cats.first?.items, ShapePicker.FEATURED.map { ShapeLibrary.PREFIX + $0 })
-            XCTAssertTrue(cats.contains { $0.id == ShapePicker.DRAWING_AIDS })
-        }
-        for k in [CanvasKind.NOTES, .KIDS, .COMIC] {
+    /// v64 K4: resim tuvalleri kendi kategorilerini gösterir (sanatsalda çizim yardımcıları önce); "Öne çıkanlar" yok.
+    func testArtCanvasesUseTheirOwnCategories() {
+        XCTAssertEqual(ShapePicker.categories(.SIMPLE_ART).first?.id, ShapePicker.DRAWING_AIDS)
+        for k in [CanvasKind.ART, .SIMPLE_ART, .NOTES, .KIDS, .COMIC] {
             XCTAssertFalse(ShapePicker.categories(k).contains { $0.id == ShapePicker.FEATURED_ID })
         }
         for id in ShapePicker.FEATURED { XCTAssertNotNil(ShapeLibrary.shared.find(ShapeLibrary.PREFIX + id), id) }

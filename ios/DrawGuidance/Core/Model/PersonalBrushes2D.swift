@@ -19,13 +19,13 @@ enum PersonalBrushes2D {
 
         init(from decoder: Decoder) throws {
             let c = try decoder.container(keyedBy: AnyKey.self)
-            id = try c.req("id"); name = try c.req("name"); base = try c.req("base"); size = try c.req("size")
+            id = try c.req("id"); name = c.v("name", ""); base = c.v("base", .fallback); size = try c.req("size")
             opacity = c.v("opacity", 1); flow = c.v("flow", 1); strength = c.v("strength", 1); params = c.o("params")
         }
 
         func encode(to encoder: Encoder) throws {
             var c = encoder.container(keyedBy: AnyKey.self)
-            try c.e(id, "id", ""); try c.e(name, "name", ""); try c.e(base, "base", BrushType.fallback); try c.e(size, "size", -1)
+            try c.r(id, "id"); try c.r(name, "name"); try c.r(base, "base"); try c.r(size, "size")
             try c.e(opacity, "opacity", 1); try c.e(flow, "flow", 1); try c.e(strength, "strength", 1); try c.o(params, "params")
         }
     }
@@ -48,8 +48,11 @@ enum PersonalBrushes2D {
     }
 
     static func add(_ list: [Brush], _ brush: Brush) -> [Brush] {
-        Array(([brush] + list.filter { $0.id != brush.id && $0.name.lowercased() != brush.name.lowercased() }).prefix(MAX))
+        Array(([brush] + list.filter { $0.id != brush.id && key($0.name) != key(brush.name) }).prefix(MAX))
     }
+
+    /// Büyük/küçük harf ayrımı olmadan aynı ad (Kotlin `equals(ignoreCase = true)`: İ, I, ı ve i bir sayılır).
+    private static func key(_ s: String) -> String { s.lowercased().replacingOccurrences(of: "i\u{307}", with: "i").replacingOccurrences(of: "ı", with: "i") }
 
     static func remove(_ list: [Brush], _ id: String) -> [Brush] { list.filter { $0.id != id } }
 

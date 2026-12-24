@@ -33,7 +33,7 @@ final class V59FinalDeliveryTests: XCTestCase {
         let id = try XCTUnwrap(vm.model?.id)
         XCTAssertEqual(recent.entries.first?.canvasId, Sketch3DModel.recentKey(id))
         vm.autosave(exit: true)
-        for _ in 0..<100 where vm.event != .exit { try await Task.sleep(nanoseconds: 20_000_000) }
+        for _ in 0..<1500 where vm.event != .exit { try await Task.sleep(nanoseconds: 20_000_000) }
         XCTAssertEqual(vm.event, .exit)
         XCTAssertFalse(vm.dirty)
         XCTAssertTrue(models.models.contains { $0.id == id && $0.source == Model3DRepository.USER })

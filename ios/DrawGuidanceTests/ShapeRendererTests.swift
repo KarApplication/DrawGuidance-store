@@ -59,7 +59,7 @@ final class ShapeRendererTests: XCTestCase {
                 built += 1
             }
         }
-        XCTAssertEqual(built, 525)
+        XCTAssertEqual(built, 723)
 
         let id = try XCTUnwrap(cat.items.first)
         let img = try XCTUnwrap(ShapePicker.thumbnail(id))

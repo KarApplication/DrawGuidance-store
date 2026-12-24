@@ -99,6 +99,8 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_TESTABILITY: YES
+        # Mediation adaptörleri yalnız adla (NSClassFromString) aranır; -ObjC olmadan bağlayıcı onları atar
+        OTHER_LDFLAGS: "$(inherited) -ObjC"
         # freeRASP: kapatma politikası yalnız App Store imzalı derlemede açılır (bkz. RaspGuard)
         DG_RASP_ENFORCE: "NO"
       configs:

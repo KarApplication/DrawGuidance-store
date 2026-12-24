@@ -110,11 +110,9 @@ final class LaunchUITests: XCTestCase {
         let menu = app.descendants(matching: .any)["brush_button"].firstMatch
         XCTAssertTrue(menu.waitForExistence(timeout: 10))
         menu.tap()
-        let marker = app.descendants(matching: .any)["brush_MARKER"].firstMatch
-        // v53 fırça penceresi yalnız fırça seçimidir (ayarlar Özellikler'de); kart aşağıdaysa kaydırılır
-        XCTAssertTrue(app.descendants(matching: .any)["brush_PENCIL"].firstMatch.waitForExistence(timeout: 10))
-        for _ in 0..<8 where !(marker.exists && marker.isHittable) { app.swipeUp() }
-        XCTAssertTrue(marker.waitForExistence(timeout: 5))
+        // v64 K4: resim tuvalinde fırçalar hazır ayar kartlarıdır
+        let marker = app.descendants(matching: .any)["brush_preset_pencil_6b"].firstMatch
+        XCTAssertTrue(marker.waitForExistence(timeout: 10))
         marker.tap()
 
         let canvas = app.descendants(matching: .any)["drawing_canvas"].firstMatch
@@ -221,7 +219,7 @@ final class LaunchUITests: XCTestCase {
         // Tuval yüklenirken düğme dokunuşu düşebilir: önce tuval beklenir, pencere açılmazsa bir kez daha dokunulur
         XCTAssertTrue(app.descendants(matching: .any)["drawing_canvas"].firstMatch.waitForExistence(timeout: 10))
         menu.tap()
-        let group = app.buttons["tutorial_group_art_basics"]
+        let group = app.buttons["tutorial_group_art_pens"]
         if !group.waitForExistence(timeout: 5) { menu.tap() }
         XCTAssertTrue(group.waitForExistence(timeout: 10))
         group.tap()

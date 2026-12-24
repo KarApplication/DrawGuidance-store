@@ -19,7 +19,8 @@ final class ContentCodecTests: XCTestCase {
         XCTAssertEqual(doc.layers, [Layer.Default, Layer(id: "l2", name: "Üst katman", visible: false, locked: true)])
         XCTAssertEqual(doc.pages.count, 2)
         // Basınç/eğim/yön kayıtta 1/255 adımla saklanır (Android'de de öyle): beklenen değerler aynı adıma yuvarlanır.
-        let expected = try strokesFromJson("plain.json").map { s -> Stroke in
+        // Kullanılamaz koordinat (1e8) v64'te önceki geçerli noktaya çekilir (`Compat.clean`, Android ile aynı).
+        let expected = try strokesFromJson("plain.json").map(Compat.clean).map { s -> Stroke in
             guard s.points.contains(where: { $0.hasDynamics }) else { return s }
             var s = s
             s.points = s.points.map {
@@ -68,7 +69,14 @@ final class ContentCodecTests: XCTestCase {
     func testPlainBodyIsByteIdenticalToAndroid() throws {
         let android = try fixture("plain.bin")
         let doc = try ContentCodec.decodeDocument(android)
-        let ios = ContentCodec.encodePages(doc.pages, layers: doc.layers)
+        // Bozuk koordinat çözerken onarıldığından bayt karşılaştırması onarılmamış noktalarla yapılır
+        var pages = doc.pages
+        for (i, s) in try strokesFromJson("plain.json").enumerated() where Compat.clean(s) != s {
+            var k = i, p = 0
+            while k >= pages[p].count { k -= pages[p].count; p += 1 }
+            pages[p][k].points = s.points
+        }
+        let ios = ContentCodec.encodePages(pages, layers: doc.layers)
         XCTAssertEqual(android.prefix(3), ios.prefix(3))
         XCTAssertEqual(try ContentCodec.inflate(android.dropFirst(3)), try ContentCodec.inflate(ios.dropFirst(3)))
     }

@@ -199,7 +199,7 @@ jobs:
         run: |
           mkdir -p build
           xcodebuild test -project DrawGuidance.xcodeproj -scheme DrawGuidance -clonedSourcePackagesDirPath build/spm \
-            -IDEBuildingContinueBuildingAfterErrors=YES \
+            -IDEBuildingContinueBuildingAfterErrors=YES -testLanguage tr -testRegion TR \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath build/TestResults.xcresult \
             ${{ inputs.ui_only && '-only-testing:DrawGuidanceUITests' || '' }} \

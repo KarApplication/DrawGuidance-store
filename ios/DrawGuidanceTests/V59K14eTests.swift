@@ -54,6 +54,10 @@ final class V59K14eTests: XCTestCase {
         list = PersonalBrushes2D.add(list, c)
         XCTAssertEqual(list.map(\.id), ["c", "b"])
         XCTAssertEqual(PersonalBrushes2D.decode(PersonalBrushes2D.encode(list)), list)
+        // Varsayılan fırçadan türeyen kayıt da okunur (önceden bütün kütüphane boş geliyordu)
+        let f = [PersonalBrushes2D.Brush(id: "f", name: "Düz", base: .fallback, size: 3)]
+        XCTAssertEqual(PersonalBrushes2D.decode(PersonalBrushes2D.encode(f)), f)
+        XCTAssertEqual(PersonalBrushes2D.decode(#"[{"id":"f","name":"Düz","size":3}]"#), f)
         XCTAssertEqual(PersonalBrushes2D.remove(list, "c").map(\.id), ["b"])
         XCTAssertEqual(PersonalBrushes2D.rename(list, "b", "  Yeni ")[1].name, "Yeni")
         XCTAssertEqual(PersonalBrushes2D.cleanName("   ", "Fırça"), "Fırça")
