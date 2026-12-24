@@ -93,7 +93,7 @@ final class V64K4eTests: XCTestCase {
                                                     style: ShapeStyle(strokeColorHex: "#000000", strokeWidth: 4, fillColorHex: "#FFFFFF"), id: "rect", order: 0))
         let pts = (0...60).map { i -> StrokePoint in
             let a = Double(i) / 60 * 2 * .pi
-            return StrokePoint(x: 700 + 120 * Float(cos(a)), y: 700 + 120 * Float(sin(a)))
+            return StrokePoint(700 + 120 * Float(cos(a)), 700 + 120 * Float(sin(a)))
         }
         let ring = Stroke(id: "ring", points: pts, colorHex: "#000000", brushType: .PENCIL, sizePx: 6, opacity: 1, order: 1)
         XCTAssertTrue(InkFill.isClosed(ring))

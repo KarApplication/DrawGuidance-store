@@ -194,8 +194,8 @@ jobs:
           xcrun simctl terminate "$UDID" com.karapp.drawguidance || true
 
       - name: Birim ve arayüz testleri (simülatör)
+        # Test hatası iş akışını kırmızı bitirir (önceden yutuluyordu; .ipa zaten bundan önce yüklenir)
         if: success() && !inputs.quick
-        continue-on-error: true
         run: |
           mkdir -p build
           xcodebuild test -project DrawGuidance.xcodeproj -scheme DrawGuidance -clonedSourcePackagesDirPath build/spm \
