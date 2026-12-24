@@ -42,13 +42,13 @@ case "${1:-}" in
   hazirlik)
     y true && echo "Yeni sunucuya bağlanıldı."
     C=$(kap api)
-    if y "docker image inspect $IMAJ" >/dev/null 2>&1; then echo "imaj zaten var"; else echo "İmaj gönderiliyor (birkaç dakika)..."
+    if y "docker image inspect $IMAJ" </dev/null >/dev/null 2>&1; then echo "imaj zaten var"; else echo "İmaj gönderiliyor (birkaç dakika)..."
       ID=$($D inspect --format '{{.Image}}' "$C"); $D tag "$ID" "$IMAJ"; $D save "$IMAJ" | gzip -1 | y 'gunzip | docker load'; fi
-    while read -r dosya ad; do
-      if y "docker secret inspect $ad" >/dev/null 2>&1; then echo "var    $ad"; continue; fi
+    while read -r -u 3 dosya ad; do
+      if y "docker secret inspect $ad" </dev/null >/dev/null 2>&1; then echo "var    $ad"; continue; fi
       $D exec "$C" test -s "/run/secrets/$dosya" || { echo "EKSİK  $ad (eski sunucuda da yok)"; continue; }
       $D exec "$C" cat "/run/secrets/$dosya" | y "docker secret create $ad -" >/dev/null && echo "tamam  $ad"
-    done <<'L'
+    done 3<<'L'
 device_data_key device_data_key
 ip_hash_salt ip_hash_salt
 play.json play_service_account
