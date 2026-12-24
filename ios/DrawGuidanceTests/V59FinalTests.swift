@@ -98,7 +98,10 @@ final class V59FinalTests: XCTestCase {
         var diff = 0.0
         for i in 0..<full.count {
             let a = full[i], b = half[i]
-            diff += Double(abs(Int(a >> 16 & 0xFF) - Int(b >> 16 & 0xFF)) + abs(Int(a >> 8 & 0xFF) - Int(b >> 8 & 0xFF)) + abs(Int(a & 0xFF) - Int(b & 0xFF)))
+            for shift: UInt32 in [16, 8, 0] {
+                let x = Int(a >> shift & 0xFF), y = Int(b >> shift & 0xFF)
+                diff += Double(abs(x - y))
+            }
         }
         XCTAssertLessThan(diff / Double(full.count * 3), 2.0)
     }

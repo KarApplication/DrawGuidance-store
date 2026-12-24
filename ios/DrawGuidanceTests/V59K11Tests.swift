@@ -34,7 +34,8 @@ final class V59K11Tests: XCTestCase {
         XCTAssertGreaterThan(UInt32(bitPattern: carried) & 0xFF, 0)
         XCTAssertEqual(Smudge3.stroke(s, [0, 0, 0, 0, 0], red, 1).0, s)
         var px = (0..<256).map { $0 % 32 < 16 ? UInt32(0xFFFF_0000) : UInt32(0xFF00_00FF) }
-        Smudge3.texture(&px, 32, 8, [(8 / 32, 0.5, 3), (18 / 32, 0.5, 3), (22 / 32, 0.5, 3)], 0.8)
+        let dabs: [(Float, Float, Float)] = [(0.25, 0.5, 3), (0.5625, 0.5, 3), (0.6875, 0.5, 3)]
+        Smudge3.texture(&px, 32, 8, dabs, 0.8)
         XCTAssertGreaterThan(px[4 * 32 + 20] >> 16 & 0xFF, 60)
     }
 

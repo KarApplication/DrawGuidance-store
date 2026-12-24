@@ -93,7 +93,10 @@ final class V59BrushLookTests: XCTestCase {
         return Renderer3D.render(m, v ?? view, RenderOptions(supersample: 1, ground: false, shadow: false, background: 0xFFFF_FFFF)).color
     }
 
-    private func lum(_ c: UInt32) -> Int { Int((c >> 16 & 0xFF) + (c >> 8 & 0xFF) + (c & 0xFF)) / 3 }
+    private func lum(_ c: UInt32) -> Int {
+        let r = c >> 16 & 0xFF, g = c >> 8 & 0xFF, b = c & 0xFF
+        return Int(r + g + b) / 3
+    }
 
     private func stroke(_ style: BrushStyle3, _ pts: [Float] = [-2, 0, 0, 0, 0, 0, 2, 0, 0], width: Float = 1,
                         color: Int32 = Int32(bitPattern: 0xFF00_0000), facing: Int = Stroke3.FACING_CAMERA, plane: String? = nil) -> Stroke3 {
