@@ -196,8 +196,8 @@ sudo docker service update --env-add BACKUP_ON_START=1 --force drawguidance_mong
 
 Adres değişmediği için Pub/Sub, Play Console, App Store Connect, Firebase ve Vercel'de ayar değiştirmek gerekmez.
 
-> **Kontrol edin: `WEB_ALLOWED_ORIGINS`.** `stack.yml`'de `https://drawguidance.store` yazıyor. Sitenin gerçek adresi
-> `https://drawguidance.karapplication.store` ise o adres listeye eklenmeli (virgülle); yoksa sitedeki formlar CORS hatası verir.
+> **`WEB_ALLOWED_ORIGINS`** güncel `stack.yml`'de `https://drawguidance.karapplication.store`. Eski `stack.yml` ile dağıtılmış sunucuda
+> `https://drawguidance.store` yazılıdır; o durumda sitedeki formlar CORS hatası verir. YENİ sunucuya güncel dosyayı koyun.
 
 ## 10. Geri dönüş
 

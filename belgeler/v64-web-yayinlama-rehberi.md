@@ -68,8 +68,8 @@ Alan adı değişirse hepsi güncellenmeli:
 | Search Console / Bing | Yeni mülk, `sitemap.xml`; eski adresten 301 yönlendirme |
 | Uygulama | Uygulamadaki site bağlantıları yeni sürümle değişir; eski alan adı yönlendirme olarak açık kalsın |
 
-> **Şu an uyuşmayan adresler:** site kodu `drawguidance.karapplication.store`, sunucu ayarı `drawguidance.store`, eski belgeler
-> `drawguidance.ahmetkar.com` diyor. Kullandığınız adres hangisiyse Vercel, sunucu ve mağaza kayıtları ona göre eşitlenmeli.
+> Sitenin adresi her yerde **`https://drawguidance.karapplication.store`** (24 Aralık 2026'da sunucu ayarı, belgeler ve testler de buna göre
+> düzeltildi). Çalışan sunucuya yansıması için `stack.yml` ile yığının bir kez yeniden dağıtılması gerekir.
 
 ### 7. Eski veriyi taşımak (başka Neon/Vercel hesabına geçiyorsanız)
 ```bash
