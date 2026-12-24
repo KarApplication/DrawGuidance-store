@@ -3267,7 +3267,9 @@ fun CanvasEditScreen(
     val calloutReady = tutorialCallout != null
     val tutorialGapPx = with(androidx.compose.ui.platform.LocalDensity.current) { 10.dp.toPx() }
     // v37 çocuk eğitiminde maskot mod çubuğu açılınca yukarı kalkar: kâğıt yeni yerine göre yeniden sığar
-    LaunchedEffect(tutorialStepKey, calloutReady, tutorialCallout?.top.takeIf { kids }) {
+    // Belge görüntülerinde açıklama kutusu yok: kâğıt bütün alana sığar
+    val cardHidden = com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialCapture.cardHidden
+    LaunchedEffect(tutorialStepKey, calloutReady, tutorialCallout?.top.takeIf { kids }, cardHidden) {
         if (tutorialStepKey == null) {
             tutorialCallout = null
             return@LaunchedEffect
@@ -3279,7 +3281,8 @@ fun CanvasEditScreen(
         val top = box.top - area0.top; val bottom = box.bottom - area0.top
         val limit = area0.height - modeBarHeightPx
         // v37 çocuklarda maskot hep altta: kâğıt balonun üstüne sığar (mod çubuğu açıkken alan daha dar olabilir)
-        val area = if (top > area0.height * 0.4f || kids) androidx.compose.ui.geometry.Rect(0f, 0f, area0.width, top - gap)
+        val area = if (cardHidden) androidx.compose.ui.geometry.Rect(0f, 0f, area0.width, limit)
+        else if (top > area0.height * 0.4f || kids) androidx.compose.ui.geometry.Rect(0f, 0f, area0.width, top - gap)
         else androidx.compose.ui.geometry.Rect(0f, (bottom + gap).coerceAtLeast(0f), area0.width, limit)
         if (area.height < area0.height * (if (kids) 0.2f else 0.3f) || area.width <= 0f) return@LaunchedEffect
         val (s1, o1) = viewport.fitTarget(area)

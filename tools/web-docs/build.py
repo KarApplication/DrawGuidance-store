@@ -3,7 +3,7 @@
 
 Kullanım: build.py <yakalama klasörü> <web klasörü>
   yakalama: V64TutorialCatalogTest ve V64DocsCapture çıktısı (catalog.json, tutorials/<dil>/<grup>/step-N.jpg,
-            <TÜR>/<dil>/tools.tsv, video/<dil>/<grup>.mp4)
+            <TÜR>/<dil>/tools.tsv, video/<dil>/<grup>.mp4, showcase/<dil>/<örnek>.mp4 — videos.sh üretir)
   web:      src/content/docs/docs.json ve public/docs/<tr|en>/ yazılır.
 Uygulamanın araç menülerinde görünüp belgesi olmayan bir araç varsa hata verir.
 """
@@ -277,10 +277,12 @@ def main(cap, web):
                 target['tools'].append(tool(key, HELP[key], mode if mode in MODE else '', kind, *sh)); have.add(lab)
         related(groups)
         example = next((g for g in groups if g['id'] in ('example', 'intro')), groups[0])
-        link_example(example, groups)
         vid = example.get('video', {'name': '', 'seconds': 0})
-        ex = {'title': example['name'], 'intro': example['intro'], 'steps': example['guide'], 'video': vid['name'], 'poster': example['shot'], 'result': example['shot'], 'seconds': vid['seconds']}
-        categories.append({'id': cid, 'name': WEB[cid]['name'], 'intro': WEB[cid]['intro'], 'shot': example['shot'], 'example': ex, 'groups': [g for g in groups if g is not example]})
+        ex = {'id': 'basics', 'title': example['name'], 'intro': example['intro'], 'video': vid['name'], 'poster': example['shot'], 'seconds': vid['seconds'], 'size': list(size), 'captions': False, 'steps': example['guide']}
+        examples = showcase(cid, cap, web, used) + [ex]
+        link_examples(examples, [g for g in groups if g is not example])
+        cover = examples[0]
+        categories.append({'id': cid, 'name': WEB[cid]['name'], 'intro': WEB[cid]['intro'], 'shot': cover['poster'], 'size': cover['size'], 'examples': examples, 'groups': [g for g in groups if g is not example]})
     categories.append(sketch3d(cap, web, used, missing))
     if missing: sys.exit('Belgesi eksik araçlar:\n  ' + '\n  '.join(missing))
     for c in categories:
@@ -293,7 +295,7 @@ def main(cap, web):
     out = os.path.join(web, 'src/content/docs'); os.makedirs(out, exist_ok=True)
     data = {'version': '1.17.0', 'size': list(size), 'categories': categories}
     json.dump(data, open(os.path.join(out, 'docs.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-    print({c['id']: (len(c['groups']), sum(len(g['tools']) for g in c['groups']), sum(len(g['guide']) for g in c['groups'])) for c in categories}, 'boyut', size)
+    print({c['id']: (len(c['examples']), len(c['groups']), sum(len(g['tools']) for g in c['groups']), sum(len(g['guide']) for g in c['groups'])) for c in categories}, 'boyut', size)
 
 
 # Eğitimde tek başına anlatılmayan araçlar hangi gruba girer (ilk bulunan)
@@ -305,15 +307,15 @@ EXTRA = {'add_image': ('insert',), 'v40_ruler': ('guides',), 'v40_template': ('g
 IGNORE_LABELS = {S['tr']['back'], 'Yakınlaştırma %100, ekrana sığdır'}
 
 
-def link_example(example, groups):
-    """Örnek adımının metninde adı geçen araçlar bağlanır; araç sayfası da örnekteki yerini gösterir."""
-    for n, step in enumerate(example['guide']):
-        for g in groups:
-            if g is example: continue
-            for t in g['tools']:
-                name = t['name']['tr']
-                if len(name) > 3 and re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', step['text']['tr']) and not any(r.endswith('/' + t['id']) for r in step['tools']) and len(step['tools']) < 5:
-                    step['tools'].append(f"{g['id']}/{t['id']}"); t['steps'].append(n)
+def link_examples(examples, groups):
+    """Örnek adımının metninde adı geçen araçlar bağlanır; araç sayfası da örneklerdeki yerini gösterir."""
+    for ex in examples:
+        for n, step in enumerate(ex['steps']):
+            for g in groups:
+                for t in g['tools']:
+                    name = t['name']['tr']
+                    if len(name) > 3 and re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', step['text']['tr'], re.I) and not any(r.endswith('/' + t['id']) for r in step['tools']) and len(step['tools']) < 5:
+                        step['tools'].append(f"{g['id']}/{t['id']}"); t['steps'].append({'example': ex['id'], 'step': n})
 
 
 def related(groups):
@@ -322,6 +324,46 @@ def related(groups):
         for i, t in enumerate(g['tools']):
             near = [ids[j] for j in (i - 2, i - 1, i + 1, i + 2, i + 3) if 0 <= j < len(ids)]
             t['related'] = near[:4]
+
+
+# --- ayrıntılı örnekler (V64ShowcaseTest) ----------------------------------------------------------------------------
+SHOWCASE = {
+    'artistic': ['art-lighthouse', 'art-sunflowers'], 'vector': ['vector-city', 'vector-isometric', 'vector-badge'], 'comic': ['template-comic_story_chase', 'template-comic_story_manga', 'template-comic_story_strip'],
+    'notes': ['notes-cell', 'notes-lab', 'notes-physics'], 'kids': ['kids-ocean'], '3d': ['sketch3d'],
+}
+STORY = {}
+for line in open(os.path.join(HERE, 'showcase/texts.txt'), encoding='utf8'):
+    if line.strip() and line[0] != '#':
+        k, *v = line.rstrip('\n').split('|')
+        if len(v) == len(LANGS): STORY[k] = dict(zip(LANGS, v))
+
+
+def showcase(cid, cap, web, used):
+    """Bölümün ayrıntılı örnekleri: video, adım görüntüleri ve adımların videodaki yeri (altyazıyı site bunlardan üretir)."""
+    templates = {t['id']: t for t in json.load(open(os.path.join(HERE, '../../android/app/src/main/assets/templates/catalog.json'), encoding='utf8'))['templates']}
+    out = []
+    for sid in SHOWCASE[cid]:
+        have = [l for l in ('tr', 'en') if os.path.exists(os.path.join(cap, 'showcase', l, sid + '.mp4'))]
+        if not have: print('örnek videosu yok:', sid); continue
+        eid = sid.replace('template-', '').replace('_', '-')
+        size = None
+        for l in ('tr', 'en'):
+            src = os.path.join(cap, 'showcase', l if l in have else have[0])
+            d = os.path.join(web, 'public/docs', l); os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, eid + '.mp4'), 'wb').write(open(os.path.join(src, sid + '.mp4'), 'rb').read()); used[l].add(eid + '.mp4')
+            for f in sorted(glob.glob(os.path.join(src, sid, 'step-*.jpg'))):
+                name = f"{eid}-{re.search(r'step-(.+)[.]jpg', f)[1]}.webp"
+                im = Image.open(f).convert('RGB'); im = im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS); size = im.size
+                im.save(os.path.join(d, name), quality=82, method=5); used[l].add(name)
+        base = os.path.join(cap, 'showcase', have[0])
+        secs = float(open(os.path.join(base, sid + '.txt')).read())
+        marks = [l.split('\t') for l in open(os.path.join(base, sid, 'marks.tsv')).read().split('\n') if l]
+        if sid.startswith('template-'):
+            t = templates[sid[9:]]; title = {l: t['names'].get(l) or t['names']['en'] for l in LANGS}; intro = {l: t['hints'].get(l) or t['hints']['en'] for l in LANGS}; prefix = 'comic' if cid == 'comic' else 'notes'
+        else: title, intro, prefix = STORY[sid], STORY[sid + '.intro'], sid
+        steps = [{'title': STORY[f'{prefix}.{k}'], 'text': STORY[f'{prefix}.{k}.text'], 'shot': f'{eid}-{i + 1}', 'at': round(int(f) / 20, 1), 'tools': []} for i, (k, f) in enumerate(marks)]
+        out.append({'id': eid, 'title': title, 'intro': intro, 'video': eid, 'poster': f'{eid}-{len(steps)}', 'seconds': round(secs), 'size': list(size), 'captions': True, 'steps': steps})
+    return out
 
 
 def video_info(cap, web, used, gid):
@@ -404,7 +446,9 @@ def sketch3d(cap, web, used, missing):
         if r[1] not in labels and r[1] not in skip and not (len(r) > 6 and r[6].startswith('sketch3d_brush_')): missing.append(f'3B {r[0]}: {r[1]}')
     related(groups)
     poster = 'EXAMPLE' if os.path.exists(os.path.join(cap, 'SKETCH3D/tr/EXAMPLE.png')) else 'SELECT'
-    return {'id': '3d', 'name': WEB['3d']['name'], 'intro': WEB['3d']['intro'], 'shot': shot(poster), 'example': None, 'groups': groups}
+    examples = showcase('3d', cap, web, used)
+    link_examples(examples, groups)
+    return {'id': '3d', 'name': WEB['3d']['name'], 'intro': WEB['3d']['intro'], 'shot': examples[0]['poster'] if examples else shot(poster), 'size': examples[0]['size'] if examples else [540, 1171], 'examples': examples, 'groups': groups}
 
 
 main(*sys.argv[1:3])

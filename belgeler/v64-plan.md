@@ -392,3 +392,5 @@ Ortak kurallar:
 - **Eski tuval uyumu:** bu sürümde olmayan şekil, diyagram, resim ya da yazı tipi tuvali bozmaz; yerine yer tutucu ya da varsayılan gelir, özgün bilgi kayıtta kalır. Bozuk kaydın okunan kısmı açılır, aslı yedeklenir. Android ve iOS.
 - **Eğitimler:** sürüm adı yok, her tuval türünde amaca göre gruplar (`TutorialScripts`, `TutorialTools`). Araç adımlarının metni düğmenin kendi adı ve açıklamasıdır.
 - **Web belgeleri (K21):** eğitimlerdeki bütün gruplar ve adımlar aynı metinle yer alır; ayrıca her araçta menüdeki yeri, adım adım kullanımı, alt seçenekleri ve ilgili araçlar anlatılır. Üretici, uygulamanın ekranından okunan araç listesiyle karşılaştırır: belgesi olmayan araç varsa derleme durur.
+- Web belgeleri admin panelinden düzenlenir: araç/grup metinleri 8 dilde, gizleme, ekran görüntüsü değiştirme, özgün haline döndürme; üretici yeniden çalışınca düzenlemeler korunur.
+- Web örnek videoları: her bölümde birden çok, baştan sona yapılan ayrıntılı çalışma (karmaşık şekil ve çizimler), daha yüksek çözünürlük ve akıcılık, 8 dilde adım adım anlatım.

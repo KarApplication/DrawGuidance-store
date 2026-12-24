@@ -30,3 +30,4 @@ backend/.gradle/
 backend/build/
 backend/docker/secrets/
 android/local.properties
+__pycache__/
