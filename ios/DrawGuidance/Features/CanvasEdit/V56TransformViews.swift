@@ -18,7 +18,7 @@ struct V56TransformLayer: View {
     }
 }
 
-private enum Grip: Equatable { case corner(Int), edge(Int), rotate, mesh(Int), move, meshInside, pivot }
+private enum TransformGrip: Equatable { case corner(Int), edge(Int), rotate, mesh(Int), move, meshInside, pivot }
 
 private func pt(_ p: P) -> CGPoint { CGPoint(x: CGFloat(p.x), y: CGFloat(p.y)) }
 private func dist(_ a: CGPoint, _ b: CGPoint) -> CGFloat { hypot(a.x - b.x, a.y - b.y) }
@@ -47,7 +47,7 @@ private struct TransformOverlay: View {
     @ObservedObject var transform: TransformController
     @ObservedObject var viewport: ViewportState
     var advanced = false
-    @State private var grip: Grip?
+    @State private var grip: TransformGrip?
     @State private var last: CGPoint = .zero
     @State private var lastTime = Date()
     @State private var total = CGSize.zero
@@ -128,7 +128,7 @@ private struct TransformOverlay: View {
         return CGPoint(x: q.reduce(0) { $0 + $1.x } / 4, y: q.reduce(0) { $0 + $1.y } / 4)
     }
 
-    private func pick(_ p: CGPoint, _ s: TransformState) -> Grip? {
+    private func pick(_ p: CGPoint, _ s: TransformState) -> TransformGrip? {
         if advanced && s.mesh == nil && dist(pivotScreen(s), p) < hit * 0.8 { return .pivot }
         if s.kind == .WARP, let mesh = s.mesh {
             if let i = mesh.firstIndex(where: { dist(screen($0), p) < hit }) { return .mesh(i) }
