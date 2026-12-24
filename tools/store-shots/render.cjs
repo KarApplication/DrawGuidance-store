@@ -31,7 +31,7 @@ const url = (l, dev, scene) => {
 };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-const base = (l) => `*{box-sizing:border-box;margin:0;padding:0}html{direction:${l === "pa" ? "rtl" : "ltr"}}
+const base = (l) => `*{box-sizing:border-box;margin:0;padding:0}html{overflow:hidden;direction:${l === "pa" ? "rtl" : "ltr"}}
 body{font-family:"${FONT[l] || "Noto Sans"}","Noto Sans",sans-serif;color:#fff;overflow:hidden;width:100vw;height:100vh;position:relative}
 .cjk{word-break:keep-all;line-break:strict}
 .dev{position:absolute;background:#14151B;direction:ltr}.dev .s{position:absolute;overflow:hidden;background:#E3E7F1}.dev img{display:block;width:100%}
@@ -77,7 +77,7 @@ function wide(l, kind, W, H, dev) {
   if (kind === "header") {
     const w = H * 0.405;
     phones = P("cocuk", w, W * 0.803, H * 0.29, 7, 1) + P("not", w, W * 0.684, H * 0.205, 3.5, 2) + P("sanat-1", w, W * 0.545, H * 0.13, 0, 5) + P("cizgi-roman", w, W * 0.404, H * 0.205, -3.5, 2);
-    text = `inset-inline-start:${W * 0.055}px;width:${W * 0.35}px;top:0;height:100%;justify-content:center`;
+    text = `inset-inline-start:${W * 0.055}px;width:${W * 0.325}px;top:0;height:100%;justify-content:center`;
   } else if (kind === "search") {
     const w = W * 0.205;
     phones = P("cocuk", w, W * 0.782, H * 0.46, 7, 1) + P("not", w, W * 0.592, H * 0.395, 3.5, 2) + P("sanat-1", w, W * 0.3925, H * 0.35, 0, 5) + P("cizgi-roman", w, W * 0.193, H * 0.395, -3.5, 2) + P("vektor-1", w, W * 0.003, H * 0.46, -7, 1);
@@ -85,7 +85,7 @@ function wide(l, kind, W, H, dev) {
   } else {
     const w = H * 0.4;
     phones = P("not", w, W * 0.775, H * 0.24, 6, 1) + P("cizgi-roman", w, W * 0.515, H * 0.24, -6, 1) + P("sanat-1", w, W * 0.643, H * 0.14, 0, 5);
-    text = `inset-inline-start:${W * 0.05}px;width:${W * 0.45}px;top:0;height:100%;justify-content:center`;
+    text = `inset-inline-start:${W * 0.05}px;width:${W * 0.43}px;top:0;height:100%;justify-content:center`;
   }
   return `<style>${base(l)}body{background:${sky}}svg{position:absolute;inset:0}
 .x{position:absolute;display:flex;flex-direction:column;${text};z-index:9}
