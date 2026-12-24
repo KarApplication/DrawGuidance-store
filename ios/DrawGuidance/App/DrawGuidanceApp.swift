@@ -14,14 +14,21 @@ struct DrawGuidanceApp: App {
         CanvasAssetStore.shared.install()
         // v53 bellek düzeni: bellek uyarısında ve tuval kapanınca çizim önbellekleri boşalır
         MemoryHygiene.install()
-        // v51 not almadan açılıp yarıda kalmış (12 saatten eski) geçici resim tuvalleri silinir
-        TempImageEditor.cleanup(olderThanMs: 12 * 3_600_000, deps: .shared)
         // Google ve Apple ile giriş (GoogleService-Info.plist pakette varsa Firebase açılır)
         FirebaseAuthService.configure()
         // Abonelik: hesap bağlanır (girişliyse sunucudaki abonelik de okunur)
         SubscriptionStore.shared.connect(AccountStore.shared)
         // Koddaki Türkçe metinlerin (3B şekil adları, iletiler) çevirisi
         I18n.setLanguage(I18n.systemLanguage())
+        Startup.mark("uygulama")
+    }
+
+    /// v64 K14 ekran oturduktan sonraki işler (Android `idleWork`): el yazısı ağı ve yarıda kalmış geçici tuvaller.
+    @MainActor private static func idleWork() async {
+        try? await Task.sleep(nanoseconds: Startup.IDLE_DELAY_NS)
+        await Task.detached(priority: .utility) { Handwriting.warmUp() }.value
+        // v51 not almadan açılıp yarıda kalmış (12 saatten eski) geçici resim tuvalleri silinir
+        TempImageEditor.cleanup(olderThanMs: 12 * 3_600_000, deps: .shared)
     }
 
     var body: some Scene {
@@ -37,7 +44,11 @@ struct DrawGuidanceApp: App {
                 .onChange(of: phase) { p in
                     if p == .active { InboxCenter.foreground() } else if p == .background { InboxCenter.background() }
                 }
-                .onAppear { InboxCenter.foreground() }
+                .onAppear {
+                    DispatchQueue.main.async { Startup.firstFrame() }
+                    InboxCenter.foreground()
+                }
+                .task { await Self.idleWork() }
                 // v59 C9 zorunlu güncelleme penceresi (testlerde gelen kutusu çalışmaz)
                 .modifier(ForceUpdateGate())
         }

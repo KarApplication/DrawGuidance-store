@@ -63,6 +63,7 @@ open class DrawGuidanceApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        com.karapp.drawguidance.platform.Startup.begin()
         com.karapp.drawguidance.diagnostics.Diagnostics.install(this)
         // v49 freeRASP çalışma zamanı koruması: açılışta başlat (hook/kurcalamada uygulamayı kapatır)
         com.karapp.drawguidance.security.TalsecGuard.start(this)
@@ -84,111 +85,138 @@ open class DrawGuidanceApp : Application() {
             androidContext(this@DrawGuidanceApp)
             modules(appModule(apiBaseUrl))
         }.koin
-        // Ayar dosyaları ve yazı tipleri arka planda hazırlanır: ilk ekranlar ana iş parçacığında diske gitmez
         // v52 donma bekçisi (ana iş parçacığı 2,5 sn yanıt vermezse yığın izi rapora)
         com.karapp.drawguidance.diagnostics.MainThreadWatchdog.start()
+        // v64 K14 açılış işleri üç aşamada: (1) ilk ekranın kullandıkları hemen, (2) hesap/eşitleme/bildirim ilk kareden
+        // sonra, (3) ağır hazırlıklar (yazı tipleri, kütüphaneler, temizlik) ekran oturduktan sonra
+        com.karapp.drawguidance.platform.Startup.mark("uygulama")
         Thread({
-            // v37 merkezi hata yönetimi: raporlar olay tablosuyla gönderilir; önceki çalışmada çökme olduysa sorulur
-            // v42 önceki çalışma ön plandayken kapandıysa (istisnasız) günlüklerle rapor hazırlanır
-            runCatching { com.karapp.drawguidance.diagnostics.SessionWatch.checkPrevious(this) }
-            runCatching {
-                com.karapp.drawguidance.diagnostics.AppErrors.sink = koin.get<com.karapp.drawguidance.data.reports.ErrorReporter>()
-                com.karapp.drawguidance.diagnostics.AppErrors.checkPendingCrash(this)
-            }
-            // v40 geri bildirim işleyicisi; bildirim kanalları, günlük bildirim işi ve açılışta sürüm denetimi
-            runCatching { koin.get<com.karapp.drawguidance.data.feedback.FeedbackRepository>() }
-            runCatching { com.karapp.drawguidance.notify.AppNotifications.ensureChannels(this) }
-            if (autoSync) runCatching {
-                com.karapp.drawguidance.notify.EngagementScheduler.schedule(this)
-                kotlinx.coroutines.runBlocking {
+            runCatching { firstScreenWork(koin) }.onFailure { com.karapp.drawguidance.diagnostics.AppLog.e("DrawGuidanceApp", "açılış hazırlığı", it) }
+            if (deferStartupWork) com.karapp.drawguidance.platform.Startup.awaitFirstFrame(5_000)
+            Thread.currentThread().priority = Thread.MIN_PRIORITY
+            afterFirstFrame(koin)
+            if (deferStartupWork) Thread.sleep(IDLE_DELAY_MS)
+            idleWork(koin)
+        }, "dg-warmup").apply { priority = Thread.NORM_PRIORITY - 1; isDaemon = true }.start()
+    }
+
+    /** v64 K14 ikincil işler ilk kareyi beklesin mi (Robolectric'te hayır: testler aynı sırayla hemen çalıştırır). */
+    protected open val deferStartupWork: Boolean get() = android.os.Build.FINGERPRINT != "robolectric"
+
+    /** Aşama 1: ilk ekranın okuduğu ayarlar (ana iş parçacığı diske gitmesin) ve ekrandan önce bilinmesi gerekenler. */
+    private fun firstScreenWork(koin: org.koin.core.Koin) {
+        runCatching {
+            koin.get<com.karapp.drawguidance.data.settings.ServerConfig>()
+            koin.get<com.karapp.drawguidance.data.settings.ColorPaletteStore>()
+            koin.get<com.karapp.drawguidance.data.settings.ExportSettingsStore>()
+            koin.get<com.karapp.drawguidance.data.settings.DeveloperSettingsStore>()
+            koin.get<com.karapp.drawguidance.data.settings.EditorPrefsStore>().warmUp()
+        }
+        // v37 merkezi hata yönetimi: raporlar olay tablosuyla gönderilir; önceki çalışmada çökme olduysa sorulur
+        // v42 önceki çalışma ön plandayken kapandıysa (istisnasız) günlüklerle rapor hazırlanır
+        runCatching { com.karapp.drawguidance.diagnostics.SessionWatch.checkPrevious(this) }
+        runCatching {
+            com.karapp.drawguidance.diagnostics.AppErrors.sink = koin.get<com.karapp.drawguidance.data.reports.ErrorReporter>()
+            com.karapp.drawguidance.diagnostics.AppErrors.checkPendingCrash(this)
+        }
+        // Önceki oturumdan kalan yarım paket indirmeleri: arka plan işleri yeni indirmeye başlamadan silinir
+        runCatching { koin.get<com.karapp.drawguidance.data.inbox.PackStore>().discardAll() }
+    }
+
+    /** Aşama 2: ilk kare çizildikten sonra hesap, eşitleme, abonelik, bildirim ve paylaşım. */
+    private fun afterFirstFrame(koin: org.koin.core.Koin) {
+        // v40 geri bildirim işleyicisi; bildirim kanalları, günlük bildirim işi ve açılışta sürüm denetimi
+        runCatching { koin.get<com.karapp.drawguidance.data.feedback.FeedbackRepository>() }
+        runCatching { com.karapp.drawguidance.notify.AppNotifications.ensureChannels(this) }
+        if (autoSync) runCatching {
+            com.karapp.drawguidance.notify.EngagementScheduler.schedule(this)
+            // v64 K14 ağ beklemesi sıradaki işleri tutmaz (çevrimdışı ya da yavaş ağda hesap ve kilit gecikirdi)
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO).launch {
+                runCatching {
                     com.karapp.drawguidance.notify.EngagementChecks(
                         this@DrawGuidanceApp, koin.get(), koin.getOrNull(), postReminder = { false },
                     ).checkUpdate()
                 }
             }
-            // v37 önbellek sınırı aşıldıysa en eski önbellek dosyaları silinir
-            runCatching { koin.get<com.karapp.drawguidance.data.settings.StorageManager>().trimCache() }
-            // v51 not almadan açılıp yarıda kalmış (12 saatten eski) geçici resim tuvalleri silinir
-            runCatching { koin.get<com.karapp.drawguidance.data.notes.TempImageEditor>().cleanup(olderThanMs = 12L * 3600_000L) }
-            // v33 sunucudan daha önce inen (yerleşikten yeni) katalog; olay tablosu ve günlük katalog eşitlemesi
+        }
+        // v33 sunucudan daha önce inen (yerleşikten yeni) katalog; olay tablosu ve günlük katalog eşitlemesi
+        runCatching {
+            val syncer = koin.get<com.karapp.drawguidance.data.catalog.CatalogSyncer>()
+            syncer.installSaved()
+            val account = koin.get<com.karapp.drawguidance.data.account.AccountRepository>()
+            account.startup()
+            // v39 abonelik (ilk girişte Free satırı, sunucuyla eşitleme) ve çizim görevi ilerlemesi
+            runCatching { koin.get<com.karapp.drawguidance.data.billing.SubscriptionRepository>().start(network = autoSync) }
+            runCatching { koin.get<com.karapp.drawguidance.data.challenge.ChallengeProgressRepository>().start(network = autoSync) }
+            if (autoSync) {
+                val engine = koin.get<com.karapp.drawguidance.data.sync.SyncEngine>()
+                engine.start(this)
+                if (syncer.due()) kotlinx.coroutines.runBlocking { engine.enqueue(com.karapp.drawguidance.data.sync.SyncTypes.CATALOG_SYNC) }
+            }
+            // v43 gelen kutusu (paket, bildirim, duyuru, güncelleme; Firebase yok): önceki oturumdan kalan yarım
+            // indirmeler aşama 1'de silinir; uygulama ön plandayken uzun yoklama, arka planda WorkManager
             runCatching {
-                val syncer = koin.get<com.karapp.drawguidance.data.catalog.CatalogSyncer>()
-                syncer.installSaved()
-                val account = koin.get<com.karapp.drawguidance.data.account.AccountRepository>()
-                account.startup()
-                // v39 abonelik (ilk girişte Free satırı, sunucuyla eşitleme) ve çizim görevi ilerlemesi
-                runCatching { koin.get<com.karapp.drawguidance.data.billing.SubscriptionRepository>().start(network = autoSync) }
-                runCatching { koin.get<com.karapp.drawguidance.data.challenge.ChallengeProgressRepository>().start(network = autoSync) }
-                if (autoSync) {
-                    val engine = koin.get<com.karapp.drawguidance.data.sync.SyncEngine>()
-                    engine.start(this)
-                    if (syncer.due()) kotlinx.coroutines.runBlocking { engine.enqueue(com.karapp.drawguidance.data.sync.SyncTypes.CATALOG_SYNC) }
-                }
-                // v43 gelen kutusu (paket, bildirim, duyuru, güncelleme; Firebase yok): önceki oturumdan kalan yarım
-                // indirmeler silinir; uygulama ön plandayken uzun yoklama, arka planda WorkManager
-                runCatching {
-                    val packStore = koin.get<com.karapp.drawguidance.data.inbox.PackStore>()
-                    packStore.discardAll()
-                    // İnmiş çizgi roman paketleri hazır pencerelere (nesneler, efektler, mekânlar, karakterler) eklenir
-                    kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default).launch {
-                        packStore.packs.collect { list ->
-                            // Taban paketin yeni sürümü inmişse yalnız uygulamada olmayan öğeleri eklenir
-                            val comicKnown = if (list.any { com.karapp.drawguidance.data.inbox.BasePacks.isBase(it.id) })
-                                com.karapp.drawguidance.data.inbox.BasePacks.comicKnown(com.karapp.drawguidance.data.comicassets.ComicAssets.bundled) else emptySet()
-                            com.karapp.drawguidance.data.comicassets.ComicAssets.extras = com.karapp.drawguidance.data.comicassets.ComicPacks.extras(list, comicKnown)
-                        }
+                val packStore = koin.get<com.karapp.drawguidance.data.inbox.PackStore>()
+                // İnmiş çizgi roman paketleri hazır pencerelere (nesneler, efektler, mekânlar, karakterler) eklenir
+                kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default).launch {
+                    packStore.packs.collect { list ->
+                        // Taban paketin yeni sürümü inmişse yalnız uygulamada olmayan öğeleri eklenir
+                        val comicKnown = if (list.any { com.karapp.drawguidance.data.inbox.BasePacks.isBase(it.id) })
+                            com.karapp.drawguidance.data.inbox.BasePacks.comicKnown(com.karapp.drawguidance.data.comicassets.ComicAssets.bundled) else emptySet()
+                        com.karapp.drawguidance.data.comicassets.ComicAssets.extras = com.karapp.drawguidance.data.comicassets.ComicPacks.extras(list, comicKnown)
                     }
                 }
-                // v43 izin tablosu sistemin güncel durumuyla eşitlenir (kullanıcı ayarlardan değiştirmiş olabilir)
-                runCatching { kotlinx.coroutines.runBlocking { koin.get<com.karapp.drawguidance.data.permissions.PermissionRepository>().refresh() } }
-                // v44 çocuk kilidi: 12 yaşından küçük girişli kullanıcıda kendiliğinden açılır
-                runCatching { koin.get<com.karapp.drawguidance.data.kids.KidsLockRepository>().start() }
-                if (autoSync) runCatching {
-                    val foreground = koin.get<com.karapp.drawguidance.data.inbox.InboxForeground>()
-                    android.os.Handler(android.os.Looper.getMainLooper()).post {
-                        androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle.addObserver(foreground)
-                    }
+            }
+            // v43 izin tablosu sistemin güncel durumuyla eşitlenir (kullanıcı ayarlardan değiştirmiş olabilir)
+            runCatching { kotlinx.coroutines.runBlocking { koin.get<com.karapp.drawguidance.data.permissions.PermissionRepository>().refresh() } }
+            // v44 çocuk kilidi: 12 yaşından küçük girişli kullanıcıda kendiliğinden açılır
+            runCatching { koin.get<com.karapp.drawguidance.data.kids.KidsLockRepository>().start() }
+            if (autoSync) runCatching {
+                val foreground = koin.get<com.karapp.drawguidance.data.inbox.InboxForeground>()
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                    androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle.addObserver(foreground)
                 }
-                // v51 cihazlar arası paylaşım: uygulama açıkken aynı Wi-Fi'deki cihazlar kendiliğinden bulunur
-                if (autoSync) runCatching {
-                    val share = koin.get<com.karapp.drawguidance.data.share.ShareManager>()
-                    android.os.Handler(android.os.Looper.getMainLooper()).post { share.attachToProcess() }
-                }
-            }.onFailure { com.karapp.drawguidance.diagnostics.AppLog.e("DrawGuidanceApp", "eşitleme başlatılamadı", it) }
-            // v34 dil ayarı veritabanına yazılır (ilk açılışta algılanan dil)
-            runCatching { kotlinx.coroutines.runBlocking { koin.get<com.karapp.drawguidance.data.settings.LanguageRepository>().ensureStored() } }
+            }
+            // v51 cihazlar arası paylaşım: uygulama açıkken aynı Wi-Fi'deki cihazlar kendiliğinden bulunur
+            if (autoSync) runCatching {
+                val share = koin.get<com.karapp.drawguidance.data.share.ShareManager>()
+                android.os.Handler(android.os.Looper.getMainLooper()).post { share.attachToProcess() }
+            }
+        }.onFailure { com.karapp.drawguidance.diagnostics.AppLog.e("DrawGuidanceApp", "eşitleme başlatılamadı", it) }
+        // v34 dil ayarı veritabanına yazılır (ilk açılışta algılanan dil)
+        runCatching { kotlinx.coroutines.runBlocking { koin.get<com.karapp.drawguidance.data.settings.LanguageRepository>().ensureStored() } }
+    }
+
+    /** Aşama 3: ekran oturduktan sonra ağır hazırlıklar (gerekince istenen öge zaten anında üretilir). */
+    private fun idleWork(koin: org.koin.core.Koin) {
+        runCatching { com.karapp.drawguidance.ui.drawing.FontRegistry.preload() }
+        // El yazısı şablonları bir kez hazırlanır (ilk öneride gecikme olmasın)
+        runCatching { com.karapp.drawguidance.content.ink.Handwriting.warmUp() }
+        // v23 arka plan desenleri/resimleri, 3B dokuları ve örnek 3B modeller veritabanına bir kez yazılır
+        // (birim testlerinde arka planda ağır üretim yapılmaz; gerekince istenen öge anında üretilir)
+        if (seedLibraries) {
+            runCatching { koin.get<com.karapp.drawguidance.data.library.PaperRepository>().warmUp() }
+            runCatching { koin.get<com.karapp.drawguidance.data.library.TextureRepository>().warmUp() }
+            runCatching { koin.get<com.karapp.drawguidance.data.library.Model3DRepository>().warmUp() }
+            // v36 yerleşik kütüphane şekilleri (hazır çizimler, nesneler, efektler…) veritabanına; sürüm değişince bir kez
+            runCatching { kotlinx.coroutines.runBlocking { koin.get<com.karapp.drawguidance.data.catalog.CatalogVectorRepository>().seedBundled() } }
+            // v37 yerleşik sinir ağları (şekil ve yazı düzeltme) veritabanına; eski not alma ağı silinir
+            runCatching { kotlinx.coroutines.runBlocking { koin.get<com.karapp.drawguidance.data.catalog.CatalogNetRepository>().seedBundled() } }
+            // v42 çizgi roman tema paketleri (paket ↔ karakter/nesne/efekt/mekân) katalogdan veritabanına
             runCatching {
-                koin.get<com.karapp.drawguidance.data.settings.ServerConfig>()
-                koin.get<com.karapp.drawguidance.data.settings.ColorPaletteStore>()
-                koin.get<com.karapp.drawguidance.data.settings.ExportSettingsStore>()
-                koin.get<com.karapp.drawguidance.data.settings.DeveloperSettingsStore>()
-                koin.get<com.karapp.drawguidance.data.settings.EditorPrefsStore>().warmUp()
+                val packs = koin.get<com.karapp.drawguidance.data.comicassets.ThemePackRepository>()
+                kotlinx.coroutines.runBlocking { packs.seedIfChanged() }
+                packs.start()
             }
-            runCatching { com.karapp.drawguidance.ui.drawing.FontRegistry.preload() }
-            // El yazısı şablonları bir kez hazırlanır (ilk öneride gecikme olmasın)
-            runCatching { com.karapp.drawguidance.content.ink.Handwriting.warmUp() }
-            // v23 arka plan desenleri/resimleri, 3B dokuları ve örnek 3B modeller veritabanına bir kez yazılır
-            // (birim testlerinde arka planda ağır üretim yapılmaz; gerekince istenen öge anında üretilir)
-            if (seedLibraries) {
-                runCatching { koin.get<com.karapp.drawguidance.data.library.PaperRepository>().warmUp() }
-                runCatching { koin.get<com.karapp.drawguidance.data.library.TextureRepository>().warmUp() }
-                runCatching { koin.get<com.karapp.drawguidance.data.library.Model3DRepository>().warmUp() }
-                // v36 yerleşik kütüphane şekilleri (hazır çizimler, nesneler, efektler…) veritabanına; sürüm değişince bir kez
-                runCatching { kotlinx.coroutines.runBlocking { koin.get<com.karapp.drawguidance.data.catalog.CatalogVectorRepository>().seedBundled() } }
-                // v37 yerleşik sinir ağları (şekil ve yazı düzeltme) veritabanına; eski not alma ağı silinir
-                runCatching { kotlinx.coroutines.runBlocking { koin.get<com.karapp.drawguidance.data.catalog.CatalogNetRepository>().seedBundled() } }
-                // v42 çizgi roman tema paketleri (paket ↔ karakter/nesne/efekt/mekân) katalogdan veritabanına
-                runCatching {
-                    val packs = koin.get<com.karapp.drawguidance.data.comicassets.ThemePackRepository>()
-                    kotlinx.coroutines.runBlocking { packs.seedIfChanged() }
-                    packs.start()
-                }
-            } else {
-                // Kayıtlı desenler ve 3B Şekillerim yine de okunur (yazma yok)
-                runCatching { koin.get<com.karapp.drawguidance.data.library.PaperRepository>() }
-                runCatching { koin.get<com.karapp.drawguidance.data.library.TextureRepository>() }
-            }
-        }, "dg-warmup").apply { priority = Thread.MIN_PRIORITY; isDaemon = true }.start()
+        } else {
+            // Kayıtlı desenler ve 3B Şekillerim yine de okunur (yazma yok)
+            runCatching { koin.get<com.karapp.drawguidance.data.library.PaperRepository>() }
+            runCatching { koin.get<com.karapp.drawguidance.data.library.TextureRepository>() }
+        }
+        // v37 önbellek sınırı aşıldıysa en eski önbellek dosyaları silinir
+        runCatching { koin.get<com.karapp.drawguidance.data.settings.StorageManager>().trimCache() }
+        // v51 not almadan açılıp yarıda kalmış (12 saatten eski) geçici resim tuvalleri silinir
+        runCatching { koin.get<com.karapp.drawguidance.data.notes.TempImageEditor>().cleanup(olderThanMs = 12L * 3600_000L) }
     }
 
     @Suppress("DEPRECATION")
@@ -210,5 +238,10 @@ open class DrawGuidanceApp : Application() {
             level == android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_MODERATE || level == android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL) {
             com.karapp.drawguidance.platform.DeviceCaps.trimMemory()
         }
+    }
+
+    private companion object {
+        /** İlk kareden ağır hazırlıklara kadar beklenen süre (karşılama canlandırması ve ilk dokunuşlar akıcı kalsın). */
+        const val IDLE_DELAY_MS = 2_500L
     }
 }

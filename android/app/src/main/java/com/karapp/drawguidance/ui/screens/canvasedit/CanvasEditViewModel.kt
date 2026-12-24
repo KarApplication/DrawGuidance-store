@@ -922,6 +922,12 @@ class CanvasEditViewModel(
             if (handoff == com.karapp.drawguidance.ui.screens.canvasedit.challenge.PracticeHandoff.LIST) openPracticeList.value = true
             else if (handoff != null) practice.open(handoff) else fitted?.let { tutorialOrNull?.maybeOffer(it.kind) }
             if (fitted != null) drawing.cleanOnOpen(fitted)
+            // v64 K14 şekil kütüphanesi ve formül listesi tuval açılıp oturunca arka planda kurulur (seçici beklemeden açılır)
+            if (fitted != null) viewModelScope.launch(Dispatchers.Default) {
+                kotlinx.coroutines.delay(LIBRARY_WARMUP_MS)
+                runCatching { com.karapp.drawguidance.ui.drawing.ShapeRegistry.categories(fitted.kind, basicLessons()) }
+                if (fitted.kind.isNotes) runCatching { com.karapp.drawguidance.content.formula.FormulaCatalog.categories.size }
+            }
             // v51 notta: geçici tuvalde düzenlenen resimler nota aktarılır, açık kalmamış geçici tuvaller silinir
             // v64 K1 vektörel çizimde de (resimler sanatsal çizimde düzenlenir)
             if (fitted != null && (fitted.kind.isNotes || fitted.kind == com.karapp.drawguidance.data.model.CanvasKind.COMIC ||
@@ -3881,6 +3887,9 @@ class CanvasEditViewModel(
         const val LINE_SUGGEST_OFF = "Çizgi önerileri kapatıldı (⋮ menüsünden açılabilir)"
 
         private val EDITABLE_KINDS = setOf(SelectionKind.SHAPE, SelectionKind.DIAGRAM, SelectionKind.IMAGE, SelectionKind.TEXT, SelectionKind.FORMULA)
+
+        /** v64 K14 tuval açıldıktan sonra şekil kütüphanesinin arka planda kurulmasına kadar geçen süre. */
+        private const val LIBRARY_WARMUP_MS = 800L
 
         /**
          * v58 A1.1 tuval yüklemesinin çalıştığı dağıtıcı: her zaman kuyruğa atan Main (Main.immediate değil), böylece

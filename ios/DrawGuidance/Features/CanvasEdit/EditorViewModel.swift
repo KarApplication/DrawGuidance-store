@@ -352,6 +352,13 @@ final class EditorViewModel: ObservableObject, EditorHost {
             TempCanvases.pending(for: canvasLocalId).forEach { applyTempResult($0) }
             TempImageEditor.cleanup(sourceId: canvasLocalId, deps: deps)
         }
+        // v64 K14 şekil kütüphanesi ve formül listesi tuval açılıp oturunca arka planda kurulur (seçici beklemeden açılır)
+        let notes = c.kind.isNotes
+        Task.detached(priority: .utility) {
+            try? await Task.sleep(nanoseconds: Startup.LIBRARY_WARMUP_NS)
+            _ = ShapeLibrary.shared.categories.count
+            if notes { _ = FormulaCatalog.categories.count }
+        }
         await drawing.cleanOnOpen(c)
     }
 

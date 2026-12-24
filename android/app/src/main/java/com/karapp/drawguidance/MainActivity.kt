@@ -35,6 +35,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        com.karapp.drawguidance.platform.Startup.mark("etkinlik")
+        com.karapp.drawguidance.platform.Startup.watch(this)
         saveQueue = get()
         applyServerUrlExtra(intent)
         updateRequested = intent?.getBooleanExtra(com.karapp.drawguidance.notify.AppNotifications.EXTRA_SHOW_UPDATE, false) == true
