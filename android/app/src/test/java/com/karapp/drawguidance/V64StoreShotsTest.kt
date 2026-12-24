@@ -62,7 +62,7 @@ abstract class V64StoreShotsBase(private val device: String) : V32EditorBase() {
     }
 
     private fun take(scene: String) { settleFor(1500); shot("$lang-$device-$scene") }
-    private fun wanted(scene: String) = assumeTrue(System.getenv("DG_SHOTS") != null && (System.getenv("DG_ONLY") ?: scene).split(',').contains(scene))
+    private fun wanted(scene: String) = assumeTrue(System.getenv("DG_SHOTS") != null && (System.getenv("DG_ONLY") ?: "vektor-1,vektor-2,sanat-1,sanat-2,cizgi-roman,not,cocuk,3b").split(',').contains(scene))
 
     @Test fun vector1() { wanted("vektor-1"); openPackage("vector-city"); compose.runOnIdle { vm().chooseMode(EditMode.ADD) }; take("vektor-1") }
 
@@ -84,6 +84,10 @@ abstract class V64StoreShotsBase(private val device: String) : V32EditorBase() {
 
     @Test fun comic() { wanted("cizgi-roman"); openTemplate("comic_story_chase"); take("cizgi-roman") }
     @Test fun notes() { wanted("not"); openTemplate("notes_physics"); take("not") }
+    // Çevrilen öteki şablonların yerleşim denetimi (mağazada kullanılmaz)
+    @Test fun chemistry() { wanted("kimya"); openTemplate("notes_chemistry"); take("kimya") }
+    @Test fun shopping() { wanted("alisveris"); openTemplate("simple_shopping"); take("alisveris") }
+    @Test fun exam() { wanted("sinav"); openTemplate("simple_exam"); take("sinav") }
     @Test fun kids() { wanted("cocuk"); openPackage("kids-ocean"); take("cocuk") }
 
     @Test
