@@ -372,6 +372,14 @@ Android testleri 8 GB ortamda: `--max-workers=1`, `-Pkotlin.compiler.execution.s
 - **Site:** videolar Google Drive'dan (bağlantılar yönetim panelinde **Videolar**), yazılara yorum (tablo `blog_comments`, yayında `npm run db:migrate`), ana sayfada yana kayan yazılar, Yenilikler'de kart düzeni. Altyazılı videolar PC'de `drive-videolari\<dil>\`.
 - **Mağaza görselleri:** `tools/store-shots/` (`texts.json`, `render.cjs`), ham ekranlar Android'de `V64StoreShotsTest`, iOS'ta `ios-shots.yml`. Kazakça dahil 8 uygulama dili; Pencapça (Şahmuki) metin, ekranlar İngilizce.
 
+## Canlandır sekmesi (24 Aralık 2026 gecesi)
+
+- Ahmet'in isteğiyle Canlandır artık şekil düzenlemeyi açmaz; alt panelde kendi sekmesi vardır (`v56_tab_anim`, içerik `ParamAnimPanel`, iki platformda `V64AnimUi.kt` / `V64AnimViews.swift`). Seçim menüsündeki ve Değerler satırındaki düğme aynı işi yapar (`animateSelected`); düzenleme açıksa kapanır.
+- Durum `ParamShapeController.panel`: `openPanel`, `closePanel` (sekme çarpısı, seçim ya da mod değişimi, kaydetme penceresi), `resetAnim` (Durdur: şekil ve zaman başa döner, sekme kalır).
+- Önizleme kareleri belgeye sızmaz: `EditorStore.previewGuard` her kayıttan, geri almadan ve sayfa geçişinden önce önizlemeyi bitirir, kare değerlerini özgün değerlere çevirir. Belgeyi değiştiren yeni bir işlev eklenirse başında `settled()` çağrılmalı.
+- Sekme açıkken seçim çerçevesi, saydam menü ve iptal çarpısı gizlenir.
+- GitHub iOS derlemesi: ironSource paketleri raw.githubusercontent.com'dan 429 alınca `ios/tools/spm-hazirla.sh` dosyaları GitHub API'sinden SwiftPM önbelleğine koyar; paketler `build/spm` altında.
+
 ## Bilinen eksikler
 
 - iOS'ta arayüzü olmayan özellikler: Arka planla uyumla, Mekâna yerleştir.
