@@ -125,7 +125,7 @@ struct V56LayerColorSection: View {
         let layers = store.canvas?.layers ?? [Layer.Default]
         let layer = layers.first { $0.id == store.activeLayer } ?? layers.last ?? Layer.Default
         VStack(alignment: .leading, spacing: 10) {
-            Text(L("v56_layer_colors", layer.name)).font(.subheadline.weight(.semibold))
+            Text(L("v56_layer_colors", I18n.tr(layer.name))).font(.subheadline.weight(.semibold))
             if layer.locked {
                 Text(L("v56_layer_colors_locked")).font(.caption).foregroundStyle(.secondary)
             } else {

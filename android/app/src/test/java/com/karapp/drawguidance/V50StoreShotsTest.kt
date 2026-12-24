@@ -29,6 +29,12 @@ import org.robolectric.annotation.GraphicsMode
 /** v50 mağaza görselleri: uygulama dili DG_LANG ortam değişkeninden (tr, en, ar, ja, ko, ru, zh). */
 class StoreShotsApp : TestDrawGuidanceApp() {
     override val initialLanguage: String? get() = System.getenv("DG_LANG")?.takeIf { it.isNotBlank() } ?: "tr"
+
+    // Arapçada etkinlik açılmadan ekran yönü sağdan sola olmalı (cihazda sistem yapar)
+    override fun onCreate() {
+        if (initialLanguage == "ar") org.robolectric.RuntimeEnvironment.setQualifiers("+ar-ldrtl")
+        super.onCreate()
+    }
 }
 
 /**

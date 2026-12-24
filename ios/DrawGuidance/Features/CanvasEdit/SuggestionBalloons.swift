@@ -99,7 +99,7 @@ struct SuggestionsHost: View {
                     SuggestBalloon(
                         title: L("text_suggest_title"),
                         options: ([s.text] + s.alternatives).enumerated().map { i, t in
-                            SuggestOption(id: "text_option_\(i)", text: t, icon: "textformat", cd: "Öneri \(t)") { vm.handwriting.accept(t) }
+                            SuggestOption(id: "text_option_\(i)", text: t, icon: "textformat", cd: t) { vm.handwriting.accept(t) }
                         },
                         kind: kind, onDismiss: { vm.handwriting.dismissText() }, onTurnOff: { vm.turnOffTextSuggestions() },
                         turnOffLabel: L("text_suggest_turn_off"), id: "text_suggest_chip")
@@ -133,8 +133,8 @@ struct SuggestionsHost: View {
         s.templates.enumerated().map { i, fix in
             let label: String
             if fix.vector { label = L("template_vector", ShapeFactory.title(fix.solid ?? "")) }
-            else if let _ = fix.solid { label = L("template_solid", fix.name) }
-            else { label = fix.name }
+            else if let _ = fix.solid { label = L("template_solid", I18n.tr(fix.name)) }
+            else { label = I18n.tr(fix.name) }
             let icon = fix.vector ? "seal" : fix.solid != nil ? "cube" : "square.on.circle"
             let pct = min(max(Int((fix.confidence * 100).rounded()), 0), 100)
             return SuggestOption(

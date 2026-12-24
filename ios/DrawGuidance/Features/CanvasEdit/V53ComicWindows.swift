@@ -67,7 +67,7 @@ struct ThumbCard<Thumb: View>: View {
     var body: some View {
         VStack(spacing: 6) {
             thumb().frame(height: 74).frame(maxWidth: .infinity)
-            Text(title).font(.caption.weight(.semibold)).lineLimit(2).multilineTextAlignment(.center).foregroundStyle(.primary)
+            Text(I18n.tr(title)).font(.caption.weight(.semibold)).lineLimit(2).multilineTextAlignment(.center).foregroundStyle(.primary)
             if let subtitle { Text(subtitle).font(.caption2).foregroundStyle(.secondary).lineLimit(3).multilineTextAlignment(.center) }
         }
         .padding(8)
@@ -260,7 +260,7 @@ struct ComicTemplatesWindow: View {
             ForEach(TemplateGroup.allCases, id: \.self) { g in
                 let items = ComicTemplates.all.filter { $0.group == g }
                 if !items.isEmpty {
-                    Text(g.title).font(.subheadline.weight(.semibold))
+                    Text(I18n.tr(g.title)).font(.subheadline.weight(.semibold))
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 10)], spacing: 10) {
                         ForEach(items) { t in
                             Button { let ids = vm.comic.insertTemplate(t.id); vm.inserted(ids); dismiss() } label: {

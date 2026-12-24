@@ -310,7 +310,7 @@ struct LayersList: View {
                     Image(systemName: active ? "largecircle.fill.circle" : "circle").foregroundStyle(active ? Color.accentColor : .secondary)
                 }
             }
-            Text(layer.name).font(.subheadline.weight(active ? .semibold : .regular)).lineLimit(1)
+            Text(I18n.tr(layer.name)).font(.subheadline.weight(active ? .semibold : .regular)).lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .overlay(alignment: .trailing) {
                     // v59 K14b maskesi olan katman
@@ -326,7 +326,7 @@ struct LayersList: View {
             Button { vm.layers.toggleVisible(layer.id) } label: { Image(systemName: layer.visible ? "eye" : "eye.slash") }
             Button { vm.layers.toggleLocked(layer.id) } label: { Image(systemName: layer.locked ? "lock.fill" : "lock.open") }
             Menu {
-                Button { renaming = layer; newName = layer.name } label: { Label(L("layer_rename"), systemImage: "pencil") }
+                Button { renaming = layer; newName = I18n.tr(layer.name) } label: { Label(L("layer_rename"), systemImage: "pencil") }
                 if V64Krita.applies(store.canvas?.kind) && !layer.group {
                     Button { vm.setLayerVector(layer.id, !layer.vector) } label: {
                         Label(L(layer.vector ? "v64_layer_to_paint" : "v64_layer_to_vector"), systemImage: layer.vector ? "paintbrush" : "point.3.connected.trianglepath.dotted")
@@ -753,7 +753,7 @@ struct TextSettingsEditor: View {
                     Section(L("v53_font_group_" + g.rawValue.lowercased())) {
                         ForEach(TextFont.allCases.filter { $0.group == g }, id: \.self) { f in
                             Button { apply { $0.spec.font = f } } label: {
-                                if f == s.spec.font { Label(f.title, systemImage: "checkmark") } else { Text(f.title) }
+                                if f == s.spec.font { Label(I18n.tr(f.title), systemImage: "checkmark") } else { Text(I18n.tr(f.title)) }
                             }
                         }
                     }
@@ -762,7 +762,7 @@ struct TextSettingsEditor: View {
                 HStack {
                     Text(L("v53_font")).foregroundStyle(.primary)
                     Spacer()
-                    Text(s.spec.font.title).foregroundStyle(Color.accentColor)
+                    Text(I18n.tr(s.spec.font.title)).foregroundStyle(Color.accentColor)
                     Image(systemName: "chevron.up.chevron.down").font(.caption).foregroundStyle(.secondary)
                 }
             }

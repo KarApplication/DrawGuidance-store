@@ -751,7 +751,7 @@ fun LayersPanelContent(
                     )
                     Spacer(Modifier.width(2.dp))
                     Box {
-                        NeuIconButton(Icons.Filled.MoreVert, stringResource(R.string.layer_menu, layer.name), { menu = true }, size = 34.dp)
+                        NeuIconButton(Icons.Filled.MoreVert, stringResource(R.string.layer_menu, com.karapp.drawguidance.i18n.I18n.tr(layer.name)), { menu = true }, size = 34.dp)
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.background(colors.background)) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.layer_rename)) }, leadingIcon = { Icon(Icons.Filled.Edit, null) },
@@ -852,7 +852,7 @@ fun LayersPanelContent(
     }
     renaming?.let { layer ->
         com.karapp.drawguidance.ui.components.TextInputSheet(
-            title = stringResource(R.string.layer_rename), initial = layer.name, label = stringResource(R.string.layer_name),
+            title = stringResource(R.string.layer_rename), initial = com.karapp.drawguidance.i18n.I18n.tr(layer.name), label = stringResource(R.string.layer_name),
             onConfirm = { onRename(layer.id, it); renaming = null }, onDismiss = { renaming = null },
         )
     }
@@ -860,7 +860,7 @@ fun LayersPanelContent(
         AlertDialog(
             onDismissRequest = { deleting = null },
             containerColor = colors.background,
-            title = { Text(stringResource(R.string.layer_delete_title, layer.name)) },
+            title = { Text(stringResource(R.string.layer_delete_title, com.karapp.drawguidance.i18n.I18n.tr(layer.name))) },
             text = { Text(stringResource(R.string.layer_delete_text, counts[layer.id] ?: 0)) },
             confirmButton = { TextButton(onClick = { onDelete(layer.id); deleting = null }) { Text(stringResource(R.string.delete_button), color = colors.danger) } },
             dismissButton = { TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.cancel_button)) } },

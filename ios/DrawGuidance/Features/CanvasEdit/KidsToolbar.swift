@@ -34,14 +34,14 @@ struct KidsToolbar: View {
                  selected: vm.mode == .DRAW && brush.settings.brushType != .ERASER, enabled: true) {
                 vm.chooseMode(.DRAW); if brush.settings.brushType == .ERASER { brush.toggleEraser() }
             },
-            Tile(id: "eraser", icon: "eraser", label: "Silgi", color: 0xFFFF_B3C7,
+            Tile(id: "eraser", icon: "eraser", label: L("v45_kids_eraser"), color: 0xFFFF_B3C7,
                  selected: vm.mode == .DRAW && brush.settings.brushType == .ERASER, enabled: true) {
                 vm.chooseMode(.DRAW); if brush.settings.brushType != .ERASER { brush.toggleEraser() }
             },
             Tile(id: "paint", icon: "drop.fill", label: L("mode_paint"), color: 0xFFFF_E066, selected: painting && !vm.paintBrush, enabled: true) {
                 vm.chooseMode(.PAINT)
             },
-            Tile(id: "paint_brush", icon: "paintbrush.fill", label: "Boya fırçası", color: 0xFFFF_B870, selected: painting && vm.paintBrush, enabled: true) {
+            Tile(id: "paint_brush", icon: "paintbrush.fill", label: L("v46_tut_kids_brush"), color: 0xFFFF_B870, selected: painting && vm.paintBrush, enabled: true) {
                 vm.choosePaintBrush()
             },
             Tile(id: "select", icon: "hand.tap", label: L("mode_select"), color: 0xFFE2_D1FF, selected: vm.mode == .SELECT, enabled: true) {
@@ -86,7 +86,7 @@ struct KidsToolbar: View {
             }
             if vm.mode == .PAINT && vm.paintBrush {
                 HStack(spacing: 14) {
-                    Text("Fırça boyu").font(.subheadline.bold())
+                    Text(L("v45_kids_brush_size")).font(.subheadline.bold())
                     Spacer()
                     ForEach(Array(KidsBrushSizes.sizes.enumerated()), id: \.offset) { i, s in
                         let on = KidsBrushSizes.nearest(brush.settings.sizePx) == s
@@ -111,7 +111,7 @@ struct KidsToolbar: View {
                         Circle().fill(Color(hex: hex) ?? .gray).frame(width: 40, height: 40)
                             .overlay(Circle().stroke(on ? Color.accentColor : Color.secondary.opacity(0.45), lineWidth: on ? 4 : 1))
                     }
-                    .accessibilityLabel(name)
+                    .accessibilityLabel(I18n.tr(name))
                     .accessibilityIdentifier("kids_color_\(hex)")
                 }
             }

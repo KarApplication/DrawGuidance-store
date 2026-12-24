@@ -162,7 +162,7 @@ fun V56LayerColorSection(viewModel: CanvasEditViewModel, modifier: Modifier = Mo
     var adj by remember(layer.id) { mutableStateOf(ColorAdjust()) }
     DisposableEffect(layer.id) { onDispose { viewModel.cancelColorAdjust() } }
     Column(modifier.verticalScroll(rememberScrollState()).testTag("v56_layer_colors"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.v56_layer_colors, layer.name), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.v56_layer_colors, com.karapp.drawguidance.i18n.I18n.tr(layer.name)), style = MaterialTheme.typography.titleSmall)
         if (layer.locked) {
             Text(stringResource(R.string.v56_layer_colors_locked), style = MaterialTheme.typography.bodySmall, color = NeuTheme.colors.contentMuted)
             return@Column

@@ -43,8 +43,8 @@ enum ShapePicker {
         }
         var graphs: [PickerCategory] = []
         if kind == .NOTES {
-            graphs.append(PickerCategory(id: "graphs", title: "Grafikler", section: "Grafik", items: GraphShapes.graphItems))
-            graphs.append(PickerCategory(id: "curves", title: "Grafik eğrileri", section: "Grafik", items: GraphShapes.curveItems))
+            graphs.append(PickerCategory(id: "graphs", title: I18n.tr("Grafikler"), section: "Grafik", items: GraphShapes.graphItems))
+            graphs.append(PickerCategory(id: "curves", title: I18n.tr("Grafik eğrileri"), section: "Grafik", items: GraphShapes.curveItems))
         }
         // v59 C13 resim tuvallerinde en üstte öne çıkanlar
         let featured: [PickerCategory] = (kind == .ART || kind == .SIMPLE_ART)

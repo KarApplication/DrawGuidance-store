@@ -3,6 +3,33 @@ import XCTest
 
 /// Hazır şablonların yazıları, şekil ve diyagram etiketleri etkin dilde açılır (Android `V64TemplateLanguageTest`).
 final class V64TemplateLanguageTests: XCTestCase {
+    /// Belgede Türkçe saklanan ilk katmanın adı her dilde çevrilerek gösterilir.
+    func testDefaultLayerNameFollowsTheLanguage() {
+        let old = I18n.language
+        defer { I18n.setLanguage(old) }
+        for lang in ["en", "ar", "hi", "ja", "kk", "ko", "ru", "zh"] {
+            I18n.setLanguage(lang)
+            let shown = I18n.tr(Layer.Default.name)
+            XCTAssertTrue(!shown.contains("Katman") && shown.contains("1"), "\(lang): \(shown)")
+        }
+    }
+
+    /// Pencerelerde Türkçe saklanan liste adları (şablon, efekt, formül, yazı tipi, renk) her dilde çevrilir.
+    func testCatalogTitlesFollowTheLanguage() {
+        let old = I18n.language
+        defer { I18n.setLanguage(old) }
+        var titles = TemplateGroup.allCases.map(\.title) + ComicTemplates.all.map(\.title) + ComicEffects.all.map(\.title)
+        titles += FormulaCatalog.categories.flatMap { [$0.title] + $0.templates.map(\.title) }
+        titles += TextFont.allCases.map(\.title) + KidsColors.all.map(\.1) + ["Grafikler", "Grafik eğrileri"]
+        let turkish = CharacterSet(charactersIn: "çğışöüÇĞİŞÖÜ")
+        for lang in ["en", "ar", "hi", "ja", "kk", "ko", "ru", "zh"] {
+            I18n.setLanguage(lang)
+            let open = titles.filter { $0.rangeOfCharacter(from: turkish) != nil && I18n.tr($0) == $0 }
+            XCTAssertEqual(open, [], lang)
+        }
+        for key in ["v45_kids_eraser", "v46_tut_kids_brush", "v45_kids_brush_size"] { XCTAssertNotEqual(L(key), key) }
+    }
+
     func testTemplatesFollowTheLanguage() throws {
         let old = I18n.language
         defer { I18n.setLanguage(old) }

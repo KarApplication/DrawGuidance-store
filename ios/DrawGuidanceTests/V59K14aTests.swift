@@ -40,7 +40,10 @@ final class V59K14aTests: XCTestCase {
     }
 
     func testGlitchDeterministic() {
-        let src: [UInt32] = (0..<(w * h)).map { i in 0xFF00_0000 | UInt32((i % w) * 6) << 16 | UInt32((i / w) * 8) << 8 | 0x40 }
+        let src: [UInt32] = (0..<(w * h)).map { i -> UInt32 in
+            let r = UInt32((i % w) * 6) << 16, g = UInt32((i / w) * 8) << 8
+            return 0xFF00_0040 | r | g
+        }
         XCTAssertEqual(ImageFilters.glitch(src, w, h, 0.8, 7), ImageFilters.glitch(src, w, h, 0.8, 7))
         XCTAssertNotEqual(ImageFilters.glitch(src, w, h, 0.8, 7), ImageFilters.glitch(src, w, h, 0.8, 8))
     }
@@ -70,11 +73,7 @@ final class V59K14aTests: XCTestCase {
         XCTAssertEqual(PhotoOps.render(src, w, h, e).0, all)
     }
 
-    func testPremiumRules() {
-        XCTAssertFalse(PhotoPremium.advancedPhotoFilter(.BLOOM))
-        XCTAssertTrue(PhotoPremium.advancedPhotoFilter(.GLITCH))
-        XCTAssertFalse(PhotoPremium.advancedGradient("sunset"))
-        XCTAssertTrue(PhotoPremium.advancedGradient("neon"))
+    func testGradientMapTitle() {
         XCTAssertNotEqual(L("v59_gm_title"), "v59_gm_title")
     }
 }

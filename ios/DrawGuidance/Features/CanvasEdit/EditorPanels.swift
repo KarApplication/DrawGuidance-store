@@ -366,7 +366,7 @@ struct FormulaPickerSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     ForEach(FormulaCatalog.categories.filter { c in !vm.basicLessons || c.templates.contains { LessonLevel.basicFormula($0.id) } }, id: \.id) { cat in
-                        Text(cat.title).font(.subheadline.weight(.semibold))
+                        Text(I18n.tr(cat.title)).font(.subheadline.weight(.semibold))
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 10)], spacing: 10) {
                             ForEach(cat.templates.filter { !vm.basicLessons || LessonLevel.basicFormula($0.id) }, id: \.id) { t in
                                 Button {

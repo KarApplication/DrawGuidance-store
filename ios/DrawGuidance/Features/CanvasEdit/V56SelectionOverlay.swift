@@ -37,7 +37,7 @@ struct V56SelectionOverlay: View {
         if let m = store.maskEdit {
             VStack {
                 Spacer(minLength: 0).allowsHitTesting(false)
-                chip(L("v59_mask_badge") + ": " + (store.canvas?.layers.first(where: { $0.id == m })?.name ?? "") + " · " + L("v59_mask_done"),
+                chip(L("v59_mask_badge") + ": " + I18n.tr(store.canvas?.layers.first(where: { $0.id == m })?.name ?? "") + " · " + L("v59_mask_done"),
                      on: true, id: "mask_edit_chip") { vm.layers.endMaskEdit() }
                     .padding(.bottom, 96)
             }

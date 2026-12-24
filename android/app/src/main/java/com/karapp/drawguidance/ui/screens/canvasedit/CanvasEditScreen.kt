@@ -534,7 +534,7 @@ fun CanvasEditScreen(
             com.karapp.drawguidance.ui.screens.canvasedit.components.EditorStyleLine(
                 width = it.width, height = it.height,
                 colorHex = brush.colorHex, text = textSettings,
-                activeLayer = layers.takeIf { l -> l.size > 1 }?.firstOrNull { l -> l.id == activeLayer }?.name,
+                activeLayer = layers.takeIf { l -> l.size > 1 }?.firstOrNull { l -> l.id == activeLayer }?.name?.let(com.karapp.drawguidance.i18n.I18n::tr),
                 onClick = { if (panel != PanelTab.BRUSH) viewModel.togglePanel(PanelTab.BRUSH) },
             )
         }
@@ -1977,7 +1977,7 @@ fun CanvasEditScreen(
                     val maskNow by viewModel.maskEdit.collectAsState()
                     if (maskNow != null) {
                         com.karapp.drawguidance.ui.screens.canvasedit.components.ToolInfoChip(
-                            text = stringResource(R.string.v59_mask_badge) + ": " + (layers.firstOrNull { it.id == maskNow }?.name ?: ""),
+                            text = stringResource(R.string.v59_mask_badge) + ": " + (layers.firstOrNull { it.id == maskNow }?.name?.let(com.karapp.drawguidance.i18n.I18n::tr) ?: ""),
                             description = stringResource(R.string.v59_mask_done),
                             onClick = viewModel::endLayerMaskEdit,
                             icon = Icons.Filled.Draw,

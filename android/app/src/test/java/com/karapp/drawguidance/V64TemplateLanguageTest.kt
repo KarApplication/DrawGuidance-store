@@ -34,6 +34,18 @@ class V64TemplateLanguageTest {
         }
     }
 
+    /** Belgede Türkçe saklanan ilk katmanın adı ("Katman 1") her dilde çevrilerek gösterilir. */
+    @Test
+    fun defaultLayerNameFollowsTheLanguage() {
+        val lang = I18n.language
+        try {
+            val name = com.karapp.drawguidance.data.model.Layer.Default.name
+            val shown = listOf("en", "ar", "hi", "ja", "kk", "ko", "ru", "zh").associateWith { I18n.setLanguage(it); I18n.tr(name) }
+            assertEquals("Layer 1", shown["en"])
+            assertTrue(shown.toString(), shown.values.none { it.contains("Katman") } && shown.values.all { it.contains("1") })
+        } finally { I18n.setLanguage(lang) }
+    }
+
     /** Şekil ve diyagram etiketleri de çevrilir; ondalık ayracı dile uyar. */
     @Test
     fun shapeAndDiagramLabelsFollowTheLanguage() {
