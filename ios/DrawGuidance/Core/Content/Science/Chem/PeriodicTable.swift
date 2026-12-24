@@ -108,12 +108,12 @@ enum PeriodicTable {
 
     static subscript(_ z: Int) -> PtElement? { z >= 1 && z <= all.count ? all[z - 1] : nil }
 
-    /// Sembol, Türkçe ad ya da atom numarası → element.
+    /// Sembol, 9 dilden birindeki ad ya da atom numarası → element.
     static func find(_ text: String) -> PtElement? {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         if t.isEmpty { return nil }
         if let z = Int(t) { return self[z] }
-        return bySymbol[t.lowercased()] ?? byName[trLower(t)]
+        return bySymbol[t.lowercased()] ?? byName[trLower(t)] ?? ElementNames.symbolOf(t).flatMap { bySymbol[$0.lowercased()] }
     }
 
     private static let order: [(Int, Int)] = [

@@ -58,7 +58,7 @@ class ElementModel: ParamModel {
             if let i = sup.firstIndex(of: c) { return Character(String(i)) }
             return c == "⁺" ? "+" : c == "⁻" ? "-" : c
         })
-        guard let re = try? NSRegularExpression(pattern: "^(\\d+)?\\s*([A-Za-zÇĞİÖŞÜçğıöşü]+)\\s*(?:-\\s*(\\d+))?\\s*(\\^?\\d*[+-])?$"),
+        guard let re = try? NSRegularExpression(pattern: "^(\\d+)?\\s*([\\p{L}\\p{M}]+)\\s*(?:-\\s*(\\d+))?\\s*(\\^?\\d*[+-])?$"),
               let m = re.firstMatch(in: t, range: NSRange(t.startIndex..., in: t)) else { return nil }
         func g(_ i: Int) -> String { Range(m.range(at: i), in: t).map { String(t[$0]) } ?? "" }
         guard let el = PeriodicTable.find(g(2)) else { return nil }

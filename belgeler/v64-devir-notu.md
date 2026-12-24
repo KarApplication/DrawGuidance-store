@@ -285,6 +285,15 @@ menü), `@Ignore` edildi.
 - Etiketler `SciLang.look` ile çevrilir (uygulama açılışta verir); yazının sonundaki `SciLang.KEEP` yeniden çevrilmesini önler.
 - Testler: Android bütün `:core:content` paketi geçti; iOS `SciModelsTests`, `SciBioTests`. Kotlin ve Swift çizimleri uç değerlerle 830.101 satırlık dökümde aynı.
 
+### K13i (tamam, 24 Aralık 2026): kimya Madde 4 (formülden 3B model, kristal örgüleri) ve Madde 5 kalanı (element adları)
+
+- **Formülden 3B model** (`content/model3d/Chem3D.kt|swift`): molekül `mol:<ball|fill|wire>:<formül, ad ya da SMILES>`, örgü `lat:<nacl|cscl|diamond|graphite|bcc|fcc|hcp>:<ball|fill>:<1–3 hücre>` kimliğiyle kurulur; `Catalog3D.byId` bunları da çözer. Bu yüzden tuvale ekleme ve 3B Çizim'e aktarma (`importCatalogModel`) aynı yoldan çalışır. En çok 200 atom. Aynı elementin küreleri tek parçadır (adı element adı).
+- `Embed3D.embedFull(m, boat)`: doymuş halkalar basit kuvvet alanıyla kıvrılır (sikloheksan sandalye, burulma 55°; kayık). `embed` (2B şekillerin yerleşimi) değişmedi. Kıvrılan moleküllerde "yaklaşıktır" notu gösterilir.
+- Katalog: eski altı molekül ve NaCl artık bu üreticiden gelir; sandalye/kayık ve altı örgü eklendi (76 model). Yeni molekül tek satır: `mol("chem.x", ad, açıklama, formül)`.
+- Arayüz: `Chem3DPanel` (iki platform), 3B şekil penceresinin Kimya kategorisinde ve 3B Çizim › Örnek modeller › Kimya'da. Hata kutusu 2B molekülle aynı (`SciErrorBox`).
+- **Element adları** (`chem/ElementNames`): 118 element 8 dilde aranır (Türkçesi `PeriodicTable`'da); ekrandaki adlar `i18n/*.tsv`'den. İyon yazımında da ad geçer ("натрий+").
+- Testler: `Chem3DTest`, `ElementNamesTest`, `V64K13Chem3DUiTest`; iOS `Chem3DTests`. 36 modelin dökümü iki platformda aynı (benzende bir çift bağın iki silindirinin sırası farklı, görüntü aynı). iOS ekranı bulutta derlenemez, derleme adımında denenecek.
+
 ### iOS çekirdeğini bulutta derleme (yeni)
 
 Swift 6.0.3 bu ortama kurulabiliyor: `https://download.swift.org/swift-6.0.3-release/ubuntu2404/swift-6.0.3-RELEASE/swift-6.0.3-RELEASE-ubuntu24.04.tar.gz`. UIKit/SwiftUI istemeyen dosyalar (`Core/Content/{Science,Math,Fx,Formula,Graph}`, `Vector*.swift`, `Core/Support/{KotlinCompat,KotlinRandom,JavaRandom,I18n}.swift`, `AndroidStrings` için küçük bir yer tutucu) bir SwiftPM paketine kopyalanıp `swift test` ile fen testleri çalıştırılır. SwiftUI ekranları için GitHub Actions gerekir.
@@ -308,9 +317,11 @@ Android testleri 8 GB ortamda: `--max-workers=1`, `-Pkotlin.compiler.execution.s
 
 ## Sıradaki
 
+**Proje klasörü kuralı (Ahmet, 24 Aralık 03:12): kontrol noktalarında klasöre yazılmaz. Klasör `540e35b` kaydında; Ahmet söylediğinde o kayıttan o ana kadar değişen dosyalar tek seferde (eskiler `_eski_v64\` altına yedeklenerek) yazılır. GitHub'a göndermeye devam edilir.**
+
 Ahmet'in seçimi (23 Aralık 18:00): önce fen planına devam, derlemeler sonra.
 
-1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Biyoloji bitti (K13h). Sıra: kimya Madde 4 (formülden gerçek 3B, kristal örgüler) ve Madde 5 kalanı (118 elementin adı 9 dilde) → F2 kalanı (birim, etiket ve ok görünürlüğü) → F6 (kalan sabit şekillerde canlandırma) → F7 GIF/MP4. Her madde Android + iOS, 9 dil, testler.
+1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Biyoloji (K13h) ve kimya (K13i) bitti. Sıra: F2 kalanı (birim, etiket ve ok görünürlüğü) → F6 (kalan sabit şekillerde canlandırma) → F7 GIF/MP4. Her madde Android + iOS, 9 dil, testler.
 2. Yeni kütüphane şekli eklenince iOS içerik dosyaları: `cd ios/tools/content-export && ../../../android/gradlew -p . -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs=-Xmx4500m run --args=<çıkış>` (in-process olmadan Kotlin süreci bellek yetmeyip yeniden başlıyor, saatlerce sürüyor; böyle ~2 dk); `catalog-vectors.bin`, `catalog-nets.bin`, `catalog-categories.json` → `ios/DrawGuidance/Resources/Content/`. repo1 429 verirse: `-I` ile ayna deposu ekleyen bir init betiği ve `--project-cache-dir` kullan. `ios/tools/content-export/.gradle` izlenen dosyalar: commit'e katma.
 3. **K23** (Ahmet, 23 Aralık 21:38): not alma tuvali oluştururken Temel (varsayılan, lise düzeyi) / Gelişmiş (bütün ders şekilleri ve formülleri) anahtarı; ayrı mod değil. Eski not tuvalleri Gelişmiş sayılır, ayar tuval ayarlarından da değişir. Ayrıntı planda; fen işlerinden sonra, derlemelerden önce. Yeni eklenen her ders şekline düzeyi (lise / ileri) yazılır.
 4. K14 kalanı, açılış optimizasyonu dahil (plandaki K14 satırı: ölçüm, Baseline Profile, ertelenen işler, istendiğinde yükleme, R8 (yalnız hiçbir özelliği bozmuyorsa; imzalı sürümde denenir, sorun çıkaran ayar geri alınır); Android ve iOS; fen işlerinden sonra, derlemelerden önce); sonra derlemeler (Android ve iOS) (imzalı test APK, Device Farm IPA; iOS derlemesi GitHub Actions ödemesi düzelince); K21 (araç grubu sayfaları, altında araç sayfaları) ve K22.

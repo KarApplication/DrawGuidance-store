@@ -91,7 +91,7 @@ fun Model3DPickerSheet(
     var model by remember { mutableStateOf<Model3D?>(null) }
     var loading by remember { mutableStateOf(false) }
     val chosenName = when (tab) {
-        TAB_LIBRARY -> chosen?.let { id -> Catalog3D.all.firstOrNull { it.id == id }?.name }
+        TAB_LIBRARY -> chosen?.let { id -> remember(id) { Catalog3D.byId(id) }?.name }
         else -> glb?.name
     }
     val next: () -> Unit = {

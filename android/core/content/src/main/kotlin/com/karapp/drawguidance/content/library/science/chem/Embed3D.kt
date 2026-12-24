@@ -111,7 +111,19 @@ object Embed3D {
     }
 
     /** [m] açık H'li olmalı. */
-    fun embed(m: Molecule): List<V> {
+    fun embed(m: Molecule): List<V> = build(m, false, false)
+
+    /**
+     * v64 K13 (Madde 4) gerçek 3B model için yerleşim: doymuş halkalar düzlemden çıkar (sikloheksan sandalye; [boat] kayık).
+     * Halkasız ve aromatik moleküllerde [embed] ile aynıdır.
+     */
+    fun embedFull(m: Molecule, boat: Boolean = false): List<V> = build(m, true, boat)
+
+    /** Halkasında en az üç sp³ atom olan (beş ve daha büyük) halkalar kıvrılır. */
+    fun puckers(m: Molecule): Boolean = m.rings().any { r -> r.size >= 5 && r.count { sp3(m, it) } >= 3 }
+    private fun sp3(m: Molecule, i: Int) = m.bondsOf(i).all { it.order == 1 }
+
+    private fun build(m: Molecule, full: Boolean, boat: Boolean): List<V> {
         val n = m.atoms.size
         val pos = arrayOfNulls<V>(n)
         val rings = m.rings()
@@ -157,7 +169,10 @@ object Embed3D {
             val maxX = comp.maxOf { pos[it]!!.x }
             shift = maxX + 3.0
         }
-        return orient(m, stereo(m, relax(m, pos.map { it!! })))
+        val flat = relax(m, pos.map { it!! })
+        if (!full || !puckers(m)) return orient(m, stereo(m, flat))
+        // yapılandırma kıvrılmadan önce ve sonra uygulanır (dallar yer değiştirince yeniden gevşetilir)
+        return orient(m, stereo(m, pucker(m, stereo(m, pucker(m, flat, true, boat)), false, boat)))
     }
 
     /** v64 K13 yapılandırmayı uygular: ters merkezde iki dal yer değiştirir (açıortay çevresinde 180°), ters çift bağda bir uç döner. */
@@ -215,6 +230,66 @@ object Embed3D {
                 val target = keep[key(i, j)] ?: rmin(i, j).takeIf { len < it } ?: continue
                 val corr = d * ((len - target) / len * 0.5)
                 p[i] = p[i] - corr; p[j] = p[j] + corr
+            }
+        }
+        return p
+    }
+
+    /**
+     * Basit kuvvet alanı (konum izdüşümü): bağ boyları, melezleşmenin bağ açıları (1-3 uzaklıkları), çift bağ çevresinin
+     * düzlemselliği ve bağlı olmayan atomların en yakın uzaklığı. Halka atomları başta sırayla yukarı ve aşağı itilir.
+     */
+    private fun pucker(m: Molecule, p0: List<V>, start: Boolean, boat: Boolean): List<V> {
+        val n = p0.size; val rings = m.rings(); val inRing = HashSet<Int>(); for (r in rings) if (r.size >= 5 && r.count { sp3(m, it) } >= 3) inRing.addAll(r)
+        val p = p0.toMutableList()
+        if (start) {
+            // başlangıç: halka boyunca +, −, + (sandalye) ya da karşılıklı iki atom + (kayık)
+            val sign = HashMap<Int, Double>()
+            if (boat) { val r = rings.first { it.size == 6 }; for ((k, i) in r.withIndex()) sign[i] = if (k == 0 || k == 3) 1.0 else -0.5 }
+            else for (s in inRing.sorted()) {
+                if (s in sign) continue
+                sign[s] = 1.0; val q = ArrayDeque<Int>(); q.add(s)
+                while (q.isNotEmpty()) { val i = q.removeFirst(); for (j in m.neighbors(i).sorted()) if (j in inRing && j !in sign) { sign[j] = -sign[i]!!; q.add(j) } }
+            }
+            for ((i, s) in sign) {
+                val d = V(0.0, 0.0, 0.25 * s * (if (sp3(m, i)) 1.0 else 0.2)); p[i] = p[i] + d
+                for (j in m.neighbors(i)) if (j !in inRing && m.degree(j) == 1) p[j] = p[j] + d
+            }
+        }
+        val keep = LinkedHashMap<Long, Double>()
+        fun key(i: Int, j: Int) = if (i < j) i.toLong() * n + j else j.toLong() * n + i
+        for (b in m.bonds) keep[key(b.a, b.b)] = bondLength(m, b.a, b.b, b.order)
+        val flat = rings.filter { r -> r.none { sp3(m, it) } }
+        for (i in 0 until n) {
+            val nb = m.neighbors(i); val planar = !sp3(m, i)
+            for (a in nb.indices) for (b in a + 1 until nb.size) {
+                val k = key(nb[a], nb[b]); if (k in keep) continue
+                val ring = rings.filter { i in it && nb[a] in it && nb[b] in it }.minOfOrNull { it.size }
+                val ang = if (ring != null && ring < 6) (if (ring == 5) 104.5 else 180.0 - 360.0 / ring) else if (nb.size == 2 && planar && m.bondsOf(i).any { it.order == 3 }) 180.0 else if (planar) 120.0 else if (m.atoms[i].el == "O") 112.0 else 109.5
+                val x = keep[key(i, nb[a])]!!; val y = keep[key(i, nb[b])]!!
+                keep[k] = sqrt(x * x + y * y - 2 * x * y * cos(ang * PI / 180))
+            }
+        }
+        for (r in flat) for (a in r.indices) for (b in a + 1 until r.size) { val k = key(r[a], r[b]); if (k !in keep) keep[k] = (p0[r[a]] - p0[r[b]]).len() }
+        val hard = keep.entries.map { (k, d) -> Triple((k / n).toInt(), (k % n).toInt(), d) }
+        val isH = m.atoms.map { it.el == "H" }; val isSp3 = List(n) { sp3(m, it) }; val nbs = List(n) { m.neighbors(it) }
+        val free = ArrayList<Triple<Int, Int, Double>>()
+        for (i in 0 until n) for (j in i + 1 until n) if (key(i, j) !in keep) { val h = (if (isH[i]) 1 else 0) + (if (isH[j]) 1 else 0); free += Triple(i, j, if (h == 2) 2.2 else if (h == 1) 2.5 else 2.8) }
+        repeat(1500) { step ->
+            if (step < 1200) for ((i, j, lim) in free) {
+                val d = p[i] - p[j]; val l = d.len().coerceAtLeast(1e-6); if (l >= lim) continue
+                val c = d * ((l - lim) / l * 0.04); p[i] = p[i] - c; p[j] = p[j] + c
+            }
+            for (i in 0 until n) {
+                // sp² merkez komşularının düzleminde kalır
+                if (isSp3[i] || nbs[i].size != 3) continue
+                val nb = nbs[i]
+                val u = ((p[nb[1]] - p[nb[0]]) cross (p[nb[2]] - p[nb[0]])).norm(); val h = (p[i] - p[nb[0]]) dot u
+                p[i] = p[i] - u * (h * 0.6); for (j in nb) p[j] = p[j] + u * (h * 0.4 / 3)
+            }
+            for ((i, j, d0) in hard) {
+                val d = p[i] - p[j]; val l = d.len().coerceAtLeast(1e-6); val c = d * ((l - d0) / l * 0.5)
+                p[i] = p[i] - c; p[j] = p[j] + c
             }
         }
         return p

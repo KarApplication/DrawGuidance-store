@@ -27,7 +27,7 @@ struct Model3DPickerSheet: View {
 
     private var chosenName: String? {
         if glbTab { return glb?.name }
-        return chosen.flatMap { id in Catalog3D.all.first { $0.id == id }?.name.tr }
+        return chosen.flatMap { id in Catalog3D.byId(id)?.name.tr }
     }
 
     var body: some View {

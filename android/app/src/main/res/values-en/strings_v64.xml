@@ -275,4 +275,11 @@
     <string name="v64_mag_flip">Swap the poles</string>
     <string name="v64_circuit_closed">Switch closed</string>
     <string name="v64_note_out_of_scale">The temperature is outside the chosen scale; pick another scale.</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_m3_formula">Molecule (from formula)</string>
+    <string name="v64_m3_formula_hint">Formula or name: H2O, ethanol, C6H12O6</string>
+    <string name="v64_m3_lattice">Crystal lattice</string>
+    <string name="v64_m3_cells">Number of cells</string>
+    <string name="v64_m3_large">This molecule is too large for a 3D model (at most %1$d atoms).</string>
+    <string name="v64_m3_ring_note">Saturated rings were puckered with a simple force field; angles and distances are approximate.</string>
 </resources>

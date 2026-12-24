@@ -97,7 +97,16 @@ enum Embed3D {
     }
 
     /// m açık H'li olmalı.
-    static func embed(_ m: Molecule) -> [V] {
+    static func embed(_ m: Molecule) -> [V] { build(m, false, false) }
+
+    /// v64 K13 (Madde 4) gerçek 3B model için yerleşim: doymuş halkalar düzlemden çıkar (sikloheksan sandalye; `boat` kayık).
+    static func embedFull(_ m: Molecule, boat: Bool = false) -> [V] { build(m, true, boat) }
+
+    /// Halkasında en az üç sp³ atom olan (beş ve daha büyük) halkalar kıvrılır.
+    static func puckers(_ m: Molecule) -> Bool { m.rings().contains { r in r.count >= 5 && r.filter { sp3(m, $0) }.count >= 3 } }
+    private static func sp3(_ m: Molecule, _ i: Int) -> Bool { m.bondsOf(i).allSatisfy { $0.order == 1 } }
+
+    private static func build(_ m: Molecule, _ full: Bool, _ boat: Bool) -> [V] {
         let n = m.atoms.count
         var pos = [V?](repeating: nil, count: n)
         let rings = m.rings()
@@ -142,7 +151,9 @@ enum Embed3D {
             for i in comp where pos[i] == nil { pos[i] = V(shift, 0, 0) }
             shift = comp.map { pos[$0]!.x }.max()! + 3
         }
-        return orient(m, stereo(m, relax(m, pos.map { $0! })))
+        let flat = relax(m, pos.map { $0! })
+        if !full || !puckers(m) { return orient(m, stereo(m, flat)) }
+        return orient(m, stereo(m, pucker(m, stereo(m, pucker(m, flat, true, boat)), false, boat)))
     }
 
     /// v64 K13 yapılandırmayı uygular (Android `Embed3D.stereo`): ters merkezde iki dal yer değiştirir, ters çift bağda bir uç döner.
@@ -215,6 +226,65 @@ enum Embed3D {
     }
 
     /// Ana eksenlere döndürme (Jacobi özdeğer); kök atom yukarıda kalır.
+    /// Basit kuvvet alanı (konum izdüşümü; Android ile aynı): bağ boyları, bağ açıları, düzlemsellik ve en yakın uzaklık.
+    private static func pucker(_ m: Molecule, _ p0: [V], _ start: Bool, _ boat: Bool) -> [V] {
+        let n = p0.count, rings = m.rings(), PI = Double.pi
+        var inRing = Set<Int>()
+        for r in rings where r.count >= 5 && r.filter({ sp3(m, $0) }).count >= 3 { inRing.formUnion(r) }
+        var p = p0
+        if start {
+            var sign: [Int: Double] = [:]
+            if boat { let r = rings.first { $0.count == 6 }!; for (k, i) in r.enumerated() { sign[i] = k == 0 || k == 3 ? 1 : -0.5 } } else {
+                for s in inRing.sorted() where sign[s] == nil {
+                    sign[s] = 1; var q = [s], head = 0
+                    while head < q.count { let i = q[head]; head += 1; for j in m.neighbors(i).sorted() where inRing.contains(j) && sign[j] == nil { sign[j] = -sign[i]!; q.append(j) } }
+                }
+            }
+            for i in sign.keys.sorted() {
+                let d = V(0, 0, 0.25 * sign[i]! * (sp3(m, i) ? 1 : 0.2)); p[i] = p[i] + d
+                for j in m.neighbors(i) where !inRing.contains(j) && m.degree(j) == 1 { p[j] = p[j] + d }
+            }
+        }
+        var keep: [Int: Double] = [:], order: [Int] = []
+        func key(_ i: Int, _ j: Int) -> Int { i < j ? i * n + j : j * n + i }
+        func put(_ k: Int, _ d: Double) { if keep[k] == nil { order.append(k) }; keep[k] = d }
+        for b in m.bonds { put(key(b.a, b.b), bondLength(m, b.a, b.b, b.order)) }
+        for i in 0..<n {
+            let nb = m.neighbors(i), planar = !sp3(m, i)
+            for a in nb.indices { for b in nb.indices where b > a {
+                let k = key(nb[a], nb[b]); if keep[k] != nil { continue }
+                let ring = rings.filter { $0.contains(i) && $0.contains(nb[a]) && $0.contains(nb[b]) }.map(\.count).min()
+                let ang: Double
+                if let r = ring, r < 6 { ang = r == 5 ? 104.5 : 180 - 360 / Double(r) }
+                else if nb.count == 2 && planar && m.bondsOf(i).contains(where: { $0.order == 3 }) { ang = 180 }
+                else if planar { ang = 120 } else { ang = m.atoms[i].el == "O" ? 112 : 109.5 }
+                let x = keep[key(i, nb[a])]!, y = keep[key(i, nb[b])]!
+                put(k, (x * x + y * y - 2 * x * y * cos(ang * PI / 180)).squareRoot())
+            } }
+        }
+        for r in rings where !r.contains(where: { sp3(m, $0) }) { for a in r.indices { for b in r.indices where b > a { let k = key(r[a], r[b]); if keep[k] == nil { put(k, (p0[r[a]] - p0[r[b]]).len()) } } } }
+        let hard = order.map { ($0 / n, $0 % n, keep[$0]!) }
+        let isH = m.atoms.map { $0.el == "H" }, isSp3 = (0..<n).map { sp3(m, $0) }, nbs = (0..<n).map { m.neighbors($0) }
+        var free = [(Int, Int, Double)]()
+        for i in 0..<n { for j in (i + 1)..<max(n, i + 1) where keep[key(i, j)] == nil { let h = (isH[i] ? 1 : 0) + (isH[j] ? 1 : 0); free.append((i, j, h == 2 ? 2.2 : h == 1 ? 2.5 : 2.8)) } }
+        for step in 0..<1500 {
+            if step < 1200 { for (i, j, lim) in free {
+                let d = p[i] - p[j], l = max(d.len(), 1e-6); if l >= lim { continue }
+                let c = d * ((l - lim) / l * 0.04); p[i] = p[i] - c; p[j] = p[j] + c
+            } }
+            for i in 0..<n where !isSp3[i] && nbs[i].count == 3 {
+                let nb = nbs[i]
+                let u = (p[nb[1]] - p[nb[0]]).cross(p[nb[2]] - p[nb[0]]).norm(), h = (p[i] - p[nb[0]]).dot(u)
+                p[i] = p[i] - u * (h * 0.6); for j in nb { p[j] = p[j] + u * (h * 0.4 / 3) }
+            }
+            for (i, j, d0) in hard {
+                let d = p[i] - p[j], l = max(d.len(), 1e-6), c = d * ((l - d0) / l * 0.5)
+                p[i] = p[i] - c; p[j] = p[j] + c
+            }
+        }
+        return p
+    }
+
     private static func orient(_ m: Molecule, _ p: [V]) -> [V] {
         if p.count < 2 { return p }
         let c = p.reduce(V(0, 0, 0), +) * (1.0 / Double(p.count))

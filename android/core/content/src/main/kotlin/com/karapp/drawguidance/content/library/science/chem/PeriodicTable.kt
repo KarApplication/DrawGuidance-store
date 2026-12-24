@@ -85,12 +85,13 @@ object PeriodicTable {
 
     operator fun get(z: Int): PtElement? = all.getOrNull(z - 1)
 
-    /** Sembol ("na", "Na"), Türkçe ad ("sodyum") ya da atom numarası ("11") → element. */
+    /** Sembol ("na", "Na"), 9 dilden birindeki ad ("sodyum", "sodium", "натрий", "钠") ya da atom numarası ("11") → element. */
     fun find(text: String): PtElement? {
         val t = text.trim()
         if (t.isEmpty()) return null
         t.toIntOrNull()?.let { return get(it) }
         return bySymbol[t.lowercase()] ?: byName[t.lowercase(java.util.Locale("tr"))]
+            ?: ElementNames.symbolOf(t)?.let { bySymbol[it.lowercase()] }
     }
 
     /** Madelung (Aufbau) sırası: (n, l). */

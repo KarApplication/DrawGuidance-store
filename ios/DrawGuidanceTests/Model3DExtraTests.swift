@@ -41,7 +41,7 @@ final class Model3DExtraTests: XCTestCase {
     }
 
     func testCatalogAndSamples() {
-        XCTAssertEqual(Catalog3D.all.count, 68)
+        XCTAssertEqual(Catalog3D.all.count, 76)
         for it in Catalog3D.all {
             let m = it.build()
             XCTAssertFalse(m.isEmpty, it.id)

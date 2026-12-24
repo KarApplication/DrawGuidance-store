@@ -1102,6 +1102,8 @@ internal fun SampleModelsDialog(vm: Sketch3DViewModel, onDismiss: () -> Unit) {
                     }
                 }
                 Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
+                    // v64 K13 formülden molekül ve kristal örgüsü
+                    if (cat == com.karapp.drawguidance.content.model3d.Catalog3D.CHEMISTRY) com.karapp.drawguidance.ui.screens.model3d.Chem3DPanel(null, { vm.importCatalogModel(it.id); onDismiss() })
                     groups.firstOrNull { it.first == cat }?.second.orEmpty().forEach { item ->
                         TextButton(
                             onClick = { vm.importCatalogModel(item.id); onDismiss() },

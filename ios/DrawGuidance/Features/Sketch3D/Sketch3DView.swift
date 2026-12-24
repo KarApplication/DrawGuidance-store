@@ -1519,7 +1519,10 @@ struct SampleModelsSheet3: View {
                     }
                     .padding(.horizontal, 16)
                 }
-                List(groups.first { $0.0 == cat }?.1 ?? [], id: \.id) { item in
+                List {
+                    // v64 K13 formülden molekül ve kristal örgüsü
+                    if cat == Catalog3D.CHEMISTRY { Chem3DPanel { vm.importCatalogModel($0.id); dismiss() }.buttonStyle(.borderless).listRowSeparator(.hidden) }
+                    ForEach(groups.first { $0.0 == cat }?.1 ?? [], id: \.id) { item in
                     Button {
                         vm.importCatalogModel(item.id)
                         dismiss()
@@ -1530,6 +1533,7 @@ struct SampleModelsSheet3: View {
                         }
                     }
                     .accessibilityIdentifier("sketch3d_sample_\(item.id)")
+                    }
                 }
                 .listStyle(.plain)
             }

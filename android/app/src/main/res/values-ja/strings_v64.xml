@@ -275,4 +275,11 @@
     <string name="v64_mag_flip">極を入れ替える</string>
     <string name="v64_circuit_closed">スイッチを閉じる</string>
     <string name="v64_note_out_of_scale">温度が選んだ目盛りの範囲外です。別の目盛りを選んでください。</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_m3_formula">分子（式から）</string>
+    <string name="v64_m3_formula_hint">式または名前：H2O、エタノール、C6H12O6</string>
+    <string name="v64_m3_lattice">結晶格子</string>
+    <string name="v64_m3_cells">格子の数</string>
+    <string name="v64_m3_large">この分子は3Dモデルには大きすぎます（最大%1$d原子）。</string>
+    <string name="v64_m3_ring_note">飽和環は簡単な力場で折り曲げています。角度と距離はおおよその値です。</string>
 </resources>

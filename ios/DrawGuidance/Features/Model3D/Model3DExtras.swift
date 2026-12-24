@@ -8,7 +8,7 @@ enum CatalogThumbs {
     private static let lock = NSLock()
     private static var cache: [String: CGImage] = [:]
     private static let SIZE = 144
-    private static let DISK_VERSION = 1
+    private static let DISK_VERSION = 2 // v64 K13: moleküller formülden kurulur
     private static let gate = DispatchSemaphore(value: Budget3D.tier == .LOW ? 1 : 2)
 
     private static var dir: URL {
@@ -18,7 +18,9 @@ enum CatalogThumbs {
     static func get(_ item: CatalogItem) -> CGImage? {
         lock.lock(); if let c = cache[item.id] { lock.unlock(); return c }; lock.unlock()
         let file = dir.appendingPathComponent("\(item.id.replacingOccurrences(of: "[^A-Za-z0-9_.-]", with: "_", options: .regularExpression))-\(SIZE)-v\(DISK_VERSION).png")
-        if let d = try? Data(contentsOf: file), let t = PixelCodec.decode([UInt8](d)) {
+        // Yazılan formüllerin resmi yalnız bellekte tutulur
+        let disk = !Chem3D.dynamic(item.id)
+        if disk, let d = try? Data(contentsOf: file), let t = PixelCodec.decode([UInt8](d)) {
             let img = Bitmaps.image(argb: t.px, t.w, t.h)
             lock.lock(); cache[item.id] = img; lock.unlock()
             return img
@@ -29,7 +31,7 @@ enum CatalogThumbs {
                                   RenderOptions(textures: { id in TextureCatalog.byId(id)?.generate(64) }, supersample: 2, ground: false, background: 0))
         let img = Bitmaps.image(argb: f.color, SIZE, SIZE)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        if let png = PixelCodec.encode(img) { try? png.write(to: file, options: .atomic) }
+        if disk, let png = PixelCodec.encode(img) { try? png.write(to: file, options: .atomic) }
         lock.lock(); cache[item.id] = img; lock.unlock()
         return img
     }
@@ -63,6 +65,8 @@ struct CatalogGrid3: View {
             } else if items.isEmpty {
                 Text(L("search_no_result", q)).foregroundStyle(.secondary).padding(8).accessibilityIdentifier("model3d_catalog_empty")
             }
+            // v64 K13 (Madde 4) formülden molekül ve ayarlı kristal örgüsü
+            if only == nil && q.isEmpty && category == Catalog3D.CHEMISTRY { Chem3DPanel(selected: selected, tile: tile, onPick: onPick) }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: columns), spacing: 8) {
                 ForEach(items, id: \.id) { item in
                     let chosen = item.id == selected

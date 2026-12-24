@@ -67,11 +67,12 @@ object CatalogThumbs {
     @Volatile var dir: java.io.File? = null
 
     /** Küçük resim çizimi değişirse artırılır (eski dosyalar kullanılmaz). */
-    private const val DISK_VERSION = 1
+    private const val DISK_VERSION = 2 // v64 K13: moleküller formülden kurulur
 
     fun cached(id: String): ImageBitmap? = synchronized(cache) { cache[id] }
 
-    private fun file(id: String): java.io.File? = dir?.let { java.io.File(it, "${id.replace(Regex("[^A-Za-z0-9_.-]"), "_")}-$SIZE-v$DISK_VERSION.png") }
+    // Yazılan formüllerin resmi yalnız bellekte tutulur
+    private fun file(id: String): java.io.File? = dir?.takeIf { !com.karapp.drawguidance.content.model3d.Chem3D.dynamic(id) }?.let { java.io.File(it, "${id.replace(Regex("[^A-Za-z0-9_.-]"), "_")}-$SIZE-v$DISK_VERSION.png") }
 
     suspend fun get(item: CatalogItem): ImageBitmap {
         cached(item.id)?.let { return it }
@@ -125,6 +126,8 @@ fun CatalogGrid(
         if (!searching && only == null) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Catalog3D.categories.forEach { c -> NeuChip(c, c == category, onClick = { category = c }) }
         }
+        // v64 K13 (Madde 4) formülden molekül ve ayarlı kristal örgüsü
+        if (!searching && only == null && category == Catalog3D.CHEMISTRY) Chem3DPanel(selected, onPick, tile)
         if (searching && items.isEmpty()) {
             Text(
                 androidx.compose.ui.res.stringResource(com.karapp.drawguidance.R.string.search_no_result, query.trim()),
@@ -135,29 +138,35 @@ fun CatalogGrid(
         items.chunked(columns).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { item ->
-                    // v27 pencere açılırken (kayma animasyonu) çizim başlamaz: birkaç kare sonra
-                    val thumb = com.karapp.drawguidance.ui.components.rememberKeyedThumb(
-                        item.id, CatalogThumbs::cached, settleFrames = SETTLE_FRAMES, dispatcher = kotlinx.coroutines.Dispatchers.Main.immediate,
-                    ) { CatalogThumbs.get(item) }
-                    val chosen = item.id == selected
-                    Column(
-                        Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
-                            // v25 seçili şekil vurgulanır (tuvalde "3B şekil ekle" penceresi)
-                            .then(if (chosen) Modifier.background(colors.accent.copy(alpha = 0.16f)).border(2.dp, colors.accent, RoundedCornerShape(12.dp)) else Modifier)
-                            .clickable { onPick(item) }
-                            .semantics { contentDescription = item.name; if (chosen) this.selected = true }.padding(4.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Box(Modifier.size(tile).aspectRatio(1f).clip(RoundedCornerShape(10.dp)).background(colors.background), contentAlignment = Alignment.Center) {
-                            val t = thumb
-                            if (t != null) Image(t, null, Modifier.fillMaxSize()) else Icon(Icons.Filled.ViewInAr, null, tint = colors.contentMuted.copy(alpha = 0.4f))
-                        }
-                        Text(item.name, style = MaterialTheme.typography.labelSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    }
+                    CatalogTile(item, tile, item.id == selected, onPick, Modifier.weight(1f))
                 }
                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
+    }
+}
+
+/** Izgara kutusu: küçük resim ve ad. */
+@Composable
+internal fun CatalogTile(item: CatalogItem, tile: Dp, chosen: Boolean, onPick: (CatalogItem) -> Unit, modifier: Modifier = Modifier) {
+    val colors = NeuTheme.colors
+    // v27 pencere açılırken (kayma animasyonu) çizim başlamaz: birkaç kare sonra
+    val thumb = com.karapp.drawguidance.ui.components.rememberKeyedThumb(
+        item.id, CatalogThumbs::cached, settleFrames = SETTLE_FRAMES, dispatcher = kotlinx.coroutines.Dispatchers.Main.immediate,
+    ) { CatalogThumbs.get(item) }
+    Column(
+        modifier.clip(RoundedCornerShape(12.dp))
+            // v25 seçili şekil vurgulanır (tuvalde "3B şekil ekle" penceresi)
+            .then(if (chosen) Modifier.background(colors.accent.copy(alpha = 0.16f)).border(2.dp, colors.accent, RoundedCornerShape(12.dp)) else Modifier)
+            .clickable { onPick(item) }
+            .semantics { contentDescription = item.name; if (chosen) this.selected = true }.padding(4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.size(tile).aspectRatio(1f).clip(RoundedCornerShape(10.dp)).background(colors.background), contentAlignment = Alignment.Center) {
+            val t = thumb
+            if (t != null) Image(t, null, Modifier.fillMaxSize()) else Icon(Icons.Filled.ViewInAr, null, tint = colors.contentMuted.copy(alpha = 0.4f))
+        }
+        Text(item.name, style = MaterialTheme.typography.labelSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 

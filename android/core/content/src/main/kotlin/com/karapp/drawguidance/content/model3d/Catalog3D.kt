@@ -29,7 +29,8 @@ object Catalog3D {
     /** Katalog kimliği öneki (düzenleyiciye "catalog:<kimlik>" ile açılır). */
     const val PREFIX = "catalog:"
 
-    fun byId(id: String): CatalogItem? = all.firstOrNull { it.id == id.removePrefix(PREFIX) }
+    /** Hazır şekil ya da formülden/örgüden kurulan model ([Chem3D]: "mol:…", "lat:…"). */
+    fun byId(id: String): CatalogItem? = id.removePrefix(PREFIX).let { key -> all.firstOrNull { it.id == key } ?: Chem3D.item(key) }
 
     // ------------------------------------------------------------------------------------------ renkler
     private const val WHITE = 0xFFFFFFFF.toInt()
@@ -49,7 +50,7 @@ object Catalog3D {
 
     // ------------------------------------------------------------------------------------------ kurucu
 
-    private class B(val id: String) {
+    internal class B(val id: String) {
         val parts = ArrayList<Part>()
         val strokes = ArrayList<Stroke3>()
 
@@ -95,7 +96,7 @@ object Catalog3D {
         }
     }
 
-    private fun model(id: String, name: String, yaw: Float = 35f, pitch: Float = 22f, persp: Float = 0.35f, build: B.() -> Unit): Model3D {
+    internal fun model(id: String, name: String, yaw: Float = 35f, pitch: Float = 22f, persp: Float = 0.35f, build: B.() -> Unit): Model3D {
         val b = B(id).apply(build)
         val tmp = Model3D(id, name, b.parts, b.strokes)
         val box = ModelEdit.modelBounds(tmp) ?: Box3(V3.ZERO, V3.ONE)
@@ -336,84 +337,24 @@ object Catalog3D {
 
     // ------------------------------------------------------------------------------------------ kimya
 
-    private class Mol(val b: B) {
-        val atoms = LinkedHashMap<String, Pair<Int, MutableList<Mesh>>>()
-        val bonds = ArrayList<Mesh>()
-        fun atom(element: String, color: Int, p: V3, r: Float) { atoms.getOrPut(element) { color to ArrayList() }.second += G.sphere(p, r, 14, 7) }
-        fun bond(a: V3, c: V3, r: Float = 0.035f) { bonds += G.cylinder(a, c, r, 8) }
-        fun double(a: V3, c: V3, side: V3, r: Float = 0.026f) { val s = side.normalized() * 0.045f; bond(a + s, c + s, r); bond(a - s, c - s, r) }
-        fun done() {
-            atoms.forEach { (el, v) -> b.mesh(el, Mesh.concat(v.second), v.first, smooth = true, shine = 0.6f) }
-            if (bonds.isNotEmpty()) b.mesh("Bağlar", Mesh.concat(bonds), 0xFFCFD8DC.toInt(), smooth = true)
-        }
+    /** Kimya modelleri v64 K13'ten beri [Chem3D] ile formülden kurulur; yeni molekül tek satırdır. */
+    private fun mol(id: String, name: String, description: String, formula: String, boat: Boolean = false) =
+        CatalogItem(id, name, CHEMISTRY, description) { Chem3D.moleculeModel(id, name, formula, Chem3D.BALL, boat)!! }
+
+    private fun lattice(kind: String, view: String = Chem3D.BALL, cells: Int = 1) = Chem3D.lattices.first { it.kind == kind }.let { l ->
+        CatalogItem("chem.$kind", l.title, CHEMISTRY, l.description) { Chem3D.latticeModel("chem.$kind", l.title, l, view, cells) }
     }
 
-    private fun molecule(id: String, name: String, description: String, build: Mol.() -> Unit) =
-        item(id, name, CHEMISTRY, description) { Mol(this).apply(build).done() }
-
-    private const val C_COLOR = 0xFF424242.toInt()
-    private const val H_COLOR = 0xFFF5F5F5.toInt()
-    private const val O_COLOR = 0xFFE53935.toInt()
-    private const val N_COLOR = 0xFF3949AB.toInt()
-
     private fun chemistry(): List<CatalogItem> = listOf(
-        molecule("chem.h2o", "Su (H₂O)", "Açısal molekül (104,5°)") {
-            val o = V3(0f, 0.5f, 0f)
-            val a = Math.toRadians(104.5 / 2)
-            val h1 = o + V3((sin(a) * 0.45).toFloat(), (-cos(a) * 0.45).toFloat(), 0f)
-            val h2 = o + V3((-sin(a) * 0.45).toFloat(), (-cos(a) * 0.45).toFloat(), 0f)
-            atom("Oksijen", O_COLOR, o, 0.2f); atom("Hidrojen", H_COLOR, h1, 0.13f); atom("Hidrojen", H_COLOR, h2, 0.13f)
-            bond(o, h1); bond(o, h2)
-        },
-        molecule("chem.co2", "Karbondioksit (CO₂)", "Doğrusal molekül, iki çift bağ") {
-            val c = V3(0f, 0.3f, 0f); val o1 = c + V3(-0.55f, 0f, 0f); val o2 = c + V3(0.55f, 0f, 0f)
-            atom("Karbon", C_COLOR, c, 0.18f); atom("Oksijen", O_COLOR, o1, 0.2f); atom("Oksijen", O_COLOR, o2, 0.2f)
-            double(c, o1, V3(0f, 1f, 0f)); double(c, o2, V3(0f, 1f, 0f))
-        },
-        molecule("chem.ch4", "Metan (CH₄)", "Düzgün dörtyüzlü (109,5°)") {
-            val c = V3(0f, 0.55f, 0f)
-            atom("Karbon", C_COLOR, c, 0.18f)
-            listOf(V3(1f, 1f, 1f), V3(1f, -1f, -1f), V3(-1f, 1f, -1f), V3(-1f, -1f, 1f)).forEach { d ->
-                val h = c + d.normalized() * 0.5f
-                atom("Hidrojen", H_COLOR, h, 0.12f); bond(c, h)
-            }
-        },
-        molecule("chem.nh3", "Amonyak (NH₃)", "Üçgen piramit (107°)") {
-            val n = V3(0f, 0.6f, 0f)
-            atom("Azot", N_COLOR, n, 0.19f)
-            for (k in 0 until 3) {
-                val a = 2.0 * PI * k / 3
-                val h = n + V3((0.45 * cos(a)).toFloat(), -0.2f, (0.45 * sin(a)).toFloat())
-                atom("Hidrojen", H_COLOR, h, 0.12f); bond(n, h)
-            }
-        },
-        molecule("chem.benzene", "Benzen (C₆H₆)", "Altıgen halka, ardışık çift bağlar") {
-            val cs = List(6) { k -> val a = 2.0 * PI * k / 6; V3((0.5 * cos(a)).toFloat(), 0.15f, (0.5 * sin(a)).toFloat()) }
-            cs.forEachIndexed { k, c ->
-                atom("Karbon", C_COLOR, c, 0.13f)
-                val h = c + V3(c.x, 0f, c.z).normalized() * 0.38f
-                atom("Hidrojen", H_COLOR, h, 0.09f); bond(c, h, 0.03f)
-                val next = cs[(k + 1) % 6]
-                if (k % 2 == 0) double(c, next, V3(0f, 1f, 0f)) else bond(c, next)
-            }
-        },
-        molecule("chem.ethanol", "Etanol (C₂H₅OH)", "İki karbonlu alkol") {
-            val c1 = V3(-0.3f, 0.5f, 0f); val c2 = V3(0.3f, 0.6f, 0f); val o = V3(0.75f, 0.35f, 0f); val ho = o + V3(0.3f, 0.15f, 0.1f)
-            atom("Karbon", C_COLOR, c1, 0.16f); atom("Karbon", C_COLOR, c2, 0.16f); atom("Oksijen", O_COLOR, o, 0.17f); atom("Hidrojen", H_COLOR, ho, 0.1f)
-            bond(c1, c2); bond(c2, o); bond(o, ho)
-            listOf(V3(-0.55f, 0.85f, 0.1f), V3(-0.55f, 0.35f, 0.3f), V3(-0.45f, 0.35f, -0.35f)).forEach { atom("Hidrojen", H_COLOR, it, 0.1f); bond(c1, it) }
-            listOf(V3(0.35f, 0.95f, 0.15f), V3(0.35f, 0.7f, -0.35f)).forEach { atom("Hidrojen", H_COLOR, it, 0.1f); bond(c2, it) }
-        },
-        molecule("chem.nacl", "NaCl kristal örgüsü", "Yüzey merkezli kübik örgü: Na⁺ (mor), Cl⁻ (yeşil)") {
-            val s = 0.42f
-            for (i in 0..2) for (j in 0..2) for (k in 0..2) {
-                val p = V3((i - 1) * s, 0.15f + j * s, (k - 1) * s)
-                if ((i + j + k) % 2 == 0) atom("Klor (Cl⁻)", 0xFF66BB6A.toInt(), p, 0.15f) else atom("Sodyum (Na⁺)", 0xFF9575CD.toInt(), p, 0.1f)
-                if (i < 2) bond(p, p + V3(s, 0f, 0f), 0.015f)
-                if (j < 2) bond(p, p + V3(0f, s, 0f), 0.015f)
-                if (k < 2) bond(p, p + V3(0f, 0f, s), 0.015f)
-            }
-        },
+        mol("chem.h2o", "Su (H₂O)", "Açısal molekül (104,5°)", "H2O"),
+        mol("chem.co2", "Karbondioksit (CO₂)", "Doğrusal molekül, iki çift bağ", "CO2"),
+        mol("chem.ch4", "Metan (CH₄)", "Düzgün dörtyüzlü (109,5°)", "CH4"),
+        mol("chem.nh3", "Amonyak (NH₃)", "Üçgen piramit (107°)", "NH3"),
+        mol("chem.benzene", "Benzen (C₆H₆)", "Altıgen halka, ardışık çift bağlar", "c1ccccc1"),
+        mol("chem.ethanol", "Etanol (C₂H₅OH)", "İki karbonlu alkol", "CCO"),
+        mol("chem.chair", "Sikloheksan (sandalye)", "En kararlı biçim: bağ açıları 109,5°", "C1CCCCC1"),
+        mol("chem.boat", "Sikloheksan (kayık)", "Az kararlı biçim: karşılıklı iki uç yukarıda", "C1CCCCC1", boat = true),
+        lattice("nacl"), lattice("cscl"), lattice("diamond"), lattice("graphite"), lattice("bcc"), lattice("fcc"), lattice("hcp"),
         item("chem.beaker", "Beher", CHEMISTRY, "Ölçekli cam kap ve sıvı") {
             prim(PrimitiveKind.TUBE, "Beher", V3(0f, 0.45f, 0f), V3(0.7f, 0.9f, 0.7f), GLASS, kindM = MaterialKind.GLASS, opacity = 0.45f, spec = PrimitiveSpec(PrimitiveKind.TUBE, 24, 1, thickness = 0.05f))
             prim(PrimitiveKind.CYLINDER, "Taban", V3(0f, 0.01f, 0f), V3(0.7f, 0.02f, 0.7f), GLASS, kindM = MaterialKind.GLASS, opacity = 0.45f)

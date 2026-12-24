@@ -275,4 +275,11 @@
     <string name="v64_mag_flip">ध्रुव बदलें</string>
     <string name="v64_circuit_closed">स्विच बंद (परिपथ पूरा)</string>
     <string name="v64_note_out_of_scale">तापमान चुने हुए पैमाने से बाहर है; दूसरा पैमाना चुनें।</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_m3_formula">अणु (सूत्र से)</string>
+    <string name="v64_m3_formula_hint">सूत्र या नाम: H2O, एथेनॉल, C6H12O6</string>
+    <string name="v64_m3_lattice">क्रिस्टल जालक</string>
+    <string name="v64_m3_cells">कोष्ठिकाओं की संख्या</string>
+    <string name="v64_m3_large">यह अणु 3D मॉडल के लिए बहुत बड़ा है (अधिकतम %1$d परमाणु)।</string>
+    <string name="v64_m3_ring_note">संतृप्त वलय सरल बल क्षेत्र से मोड़े गए हैं; कोण और दूरियाँ लगभग हैं।</string>
 </resources>

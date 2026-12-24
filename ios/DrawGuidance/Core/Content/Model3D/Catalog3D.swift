@@ -24,7 +24,7 @@ enum Catalog3D {
 
     static func byId(_ id: String) -> CatalogItem? {
         let key = id.hasPrefix(PREFIX) ? String(id.dropFirst(PREFIX.count)) : id
-        return all.first { $0.id == key }
+        return all.first { $0.id == key } ?? Chem3D.item(key)
     }
 
     // MARK: renkler
@@ -49,7 +49,7 @@ enum Catalog3D {
 
     // MARK: kurucu
 
-    fileprivate final class B {
+    final class B {
         let id: String
         var parts: [Part] = []
         var strokes: [Stroke3] = []
@@ -92,7 +92,7 @@ enum Catalog3D {
         }
     }
 
-    private static func model(_ id: String, _ name: String, _ yaw: Float, _ pitch: Float, _ persp: Float = 0.35, _ build: (B) -> Void) -> Model3D {
+    static func model(_ id: String, _ name: String, _ yaw: Float, _ pitch: Float, _ persp: Float = 0.35, _ build: (B) -> Void) -> Model3D {
         let b = B(id)
         build(b)
         var tmp = Model3D(id, name, b.parts, strokes: b.strokes)
@@ -356,91 +356,26 @@ enum Catalog3D {
 
     // MARK: kimya
 
-    fileprivate final class Mol {
-        let b: B
-        var order: [String] = []
-        var atoms: [String: (UInt32, [Mesh])] = [:]
-        var bonds: [Mesh] = []
-        init(_ b: B) { self.b = b }
-        func atom(_ element: String, _ color: UInt32, _ p: V3, _ r: Float) {
-            if atoms[element] == nil { order.append(element); atoms[element] = (color, []) }
-            atoms[element]!.1.append(G.sphere(p, r, 14, 7))
-        }
-        func bond(_ a: V3, _ c: V3, _ r: Float = 0.035) { bonds.append(G.cylinder(a, c, r, 8)) }
-        func double(_ a: V3, _ c: V3, _ side: V3, _ r: Float = 0.026) { let s = side.normalized() * 0.045; bond(a + s, c + s, r); bond(a - s, c - s, r) }
-        func done() {
-            for el in order { let v = atoms[el]!; b.mesh(el, Mesh.concat(v.1), v.0, smooth: true, shine: 0.6) }
-            if !bonds.isEmpty { b.mesh("Bağlar", Mesh.concat(bonds), 0xFFCF_D8DC, smooth: true) }
-        }
+    /// Kimya modelleri v64 K13'ten beri `Chem3D` ile formülden kurulur; yeni molekül tek satırdır.
+    private static func mol(_ id: String, _ name: String, _ description: String, _ formula: String, boat: Bool = false) -> CatalogItem {
+        CatalogItem(id: id, name: name, category: CHEMISTRY, description: description) { Chem3D.moleculeModel(id, name, formula, Chem3D.BALL, boat: boat)! }
     }
 
-    private static func molecule(_ id: String, _ name: String, _ description: String, _ build: @escaping (Mol) -> Void) -> CatalogItem {
-        item(id, name, CHEMISTRY, description) { b in let m = Mol(b); build(m); m.done() }
+    private static func lattice(_ kind: String) -> CatalogItem {
+        let l = Chem3D.lattices.first { $0.kind == kind }!
+        return CatalogItem(id: "chem.\(kind)", name: l.title, category: CHEMISTRY, description: l.description) { Chem3D.latticeModel("chem.\(kind)", l.title, l, Chem3D.BALL, 1) }
     }
-
-    private static let C_COLOR: UInt32 = 0xFF42_4242
-    private static let H_COLOR: UInt32 = 0xFFF5_F5F5
-    private static let O_COLOR: UInt32 = 0xFFE5_3935
-    private static let N_COLOR: UInt32 = 0xFF39_49AB
 
     private static func chemistry() -> [CatalogItem] { [
-        molecule("chem.h2o", "Su (H₂O)", "Açısal molekül (104,5°)") { m in
-            let o = V3(0, 0.5, 0)
-            let a = toRadians(104.5 / 2)
-            let h1 = o + V3(Float(sin(a) * 0.45), Float(-cos(a) * 0.45), 0)
-            let h2 = o + V3(Float(-sin(a) * 0.45), Float(-cos(a) * 0.45), 0)
-            m.atom("Oksijen", O_COLOR, o, 0.2); m.atom("Hidrojen", H_COLOR, h1, 0.13); m.atom("Hidrojen", H_COLOR, h2, 0.13)
-            m.bond(o, h1); m.bond(o, h2)
-        },
-        molecule("chem.co2", "Karbondioksit (CO₂)", "Doğrusal molekül, iki çift bağ") { m in
-            let c = V3(0, 0.3, 0), o1 = c + V3(-0.55, 0, 0), o2 = c + V3(0.55, 0, 0)
-            m.atom("Karbon", C_COLOR, c, 0.18); m.atom("Oksijen", O_COLOR, o1, 0.2); m.atom("Oksijen", O_COLOR, o2, 0.2)
-            m.double(c, o1, V3(0, 1, 0)); m.double(c, o2, V3(0, 1, 0))
-        },
-        molecule("chem.ch4", "Metan (CH₄)", "Düzgün dörtyüzlü (109,5°)") { m in
-            let c = V3(0, 0.55, 0)
-            m.atom("Karbon", C_COLOR, c, 0.18)
-            for d in [V3(1, 1, 1), V3(1, -1, -1), V3(-1, 1, -1), V3(-1, -1, 1)] {
-                let h = c + d.normalized() * 0.5
-                m.atom("Hidrojen", H_COLOR, h, 0.12); m.bond(c, h)
-            }
-        },
-        molecule("chem.nh3", "Amonyak (NH₃)", "Üçgen piramit (107°)") { m in
-            let n = V3(0, 0.6, 0)
-            m.atom("Azot", N_COLOR, n, 0.19)
-            for k in 0..<3 {
-                let a = 2.0 * Double.pi * Double(k) / 3
-                let h = n + V3(Float(0.45 * cos(a)), -0.2, Float(0.45 * sin(a)))
-                m.atom("Hidrojen", H_COLOR, h, 0.12); m.bond(n, h)
-            }
-        },
-        molecule("chem.benzene", "Benzen (C₆H₆)", "Altıgen halka, ardışık çift bağlar") { m in
-            let cs: [V3] = (0..<6).map { (k: Int) -> V3 in let a = 2.0 * Double.pi * Double(k) / 6; return V3(Float(0.5 * cos(a)), 0.15, Float(0.5 * sin(a))) }
-            for (k, c) in cs.enumerated() {
-                m.atom("Karbon", C_COLOR, c, 0.13)
-                let h = c + V3(c.x, 0, c.z).normalized() * 0.38
-                m.atom("Hidrojen", H_COLOR, h, 0.09); m.bond(c, h, 0.03)
-                let next = cs[(k + 1) % 6]
-                if k % 2 == 0 { m.double(c, next, V3(0, 1, 0)) } else { m.bond(c, next) }
-            }
-        },
-        molecule("chem.ethanol", "Etanol (C₂H₅OH)", "İki karbonlu alkol") { m in
-            let c1 = V3(-0.3, 0.5, 0), c2 = V3(0.3, 0.6, 0), o = V3(0.75, 0.35, 0), ho = o + V3(0.3, 0.15, 0.1)
-            m.atom("Karbon", C_COLOR, c1, 0.16); m.atom("Karbon", C_COLOR, c2, 0.16); m.atom("Oksijen", O_COLOR, o, 0.17); m.atom("Hidrojen", H_COLOR, ho, 0.1)
-            m.bond(c1, c2); m.bond(c2, o); m.bond(o, ho)
-            for p in [V3(-0.55, 0.85, 0.1), V3(-0.55, 0.35, 0.3), V3(-0.45, 0.35, -0.35)] { m.atom("Hidrojen", H_COLOR, p, 0.1); m.bond(c1, p) }
-            for p in [V3(0.35, 0.95, 0.15), V3(0.35, 0.7, -0.35)] { m.atom("Hidrojen", H_COLOR, p, 0.1); m.bond(c2, p) }
-        },
-        molecule("chem.nacl", "NaCl kristal örgüsü", "Yüzey merkezli kübik örgü: Na⁺ (mor), Cl⁻ (yeşil)") { m in
-            let s: Float = 0.42
-            for i in 0...2 { for j in 0...2 { for k in 0...2 {
-                let p = V3(Float(i - 1) * s, 0.15 + Float(j) * s, Float(k - 1) * s)
-                if (i + j + k) % 2 == 0 { m.atom("Klor (Cl⁻)", 0xFF66_BB6A, p, 0.15) } else { m.atom("Sodyum (Na⁺)", 0xFF95_75CD, p, 0.1) }
-                if i < 2 { m.bond(p, p + V3(s, 0, 0), 0.015) }
-                if j < 2 { m.bond(p, p + V3(0, s, 0), 0.015) }
-                if k < 2 { m.bond(p, p + V3(0, 0, s), 0.015) }
-            } } }
-        },
+        mol("chem.h2o", "Su (H₂O)", "Açısal molekül (104,5°)", "H2O"),
+        mol("chem.co2", "Karbondioksit (CO₂)", "Doğrusal molekül, iki çift bağ", "CO2"),
+        mol("chem.ch4", "Metan (CH₄)", "Düzgün dörtyüzlü (109,5°)", "CH4"),
+        mol("chem.nh3", "Amonyak (NH₃)", "Üçgen piramit (107°)", "NH3"),
+        mol("chem.benzene", "Benzen (C₆H₆)", "Altıgen halka, ardışık çift bağlar", "c1ccccc1"),
+        mol("chem.ethanol", "Etanol (C₂H₅OH)", "İki karbonlu alkol", "CCO"),
+        mol("chem.chair", "Sikloheksan (sandalye)", "En kararlı biçim: bağ açıları 109,5°", "C1CCCCC1"),
+        mol("chem.boat", "Sikloheksan (kayık)", "Az kararlı biçim: karşılıklı iki uç yukarıda", "C1CCCCC1", boat: true),
+        lattice("nacl"), lattice("cscl"), lattice("diamond"), lattice("graphite"), lattice("bcc"), lattice("fcc"), lattice("hcp"),
         item("chem.beaker", "Beher", CHEMISTRY, "Ölçekli cam kap ve sıvı") { b in
             b.prim(.TUBE, "Beher", V3(0, 0.45, 0), V3(0.7, 0.9, 0.7), GLASS, kindM: .GLASS, opacity: 0.45, spec: PrimitiveSpec(.TUBE, 24, 1, thickness: 0.05))
             b.prim(.CYLINDER, "Taban", V3(0, 0.01, 0), V3(0.7, 0.02, 0.7), GLASS, kindM: .GLASS, opacity: 0.45)

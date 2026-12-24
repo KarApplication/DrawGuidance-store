@@ -275,4 +275,11 @@
     <string name="v64_mag_flip">Kutupları değiştir</string>
     <string name="v64_circuit_closed">Anahtar kapalı</string>
     <string name="v64_note_out_of_scale">Sıcaklık seçilen ölçeğin dışında; başka bir ölçek seçin.</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_m3_formula">Molekül (formülden)</string>
+    <string name="v64_m3_formula_hint">Formül ya da ad: H2O, etanol, C6H12O6</string>
+    <string name="v64_m3_lattice">Kristal örgüsü</string>
+    <string name="v64_m3_cells">Hücre sayısı</string>
+    <string name="v64_m3_large">Bu molekül 3B model için çok büyük (en çok %1$d atom).</string>
+    <string name="v64_m3_ring_note">Doymuş halkalar basit bir kuvvet alanıyla kıvrıldı; açılar ve uzaklıklar yaklaşıktır.</string>
 </resources>

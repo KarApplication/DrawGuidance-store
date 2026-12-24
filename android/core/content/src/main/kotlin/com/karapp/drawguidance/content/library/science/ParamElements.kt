@@ -81,7 +81,7 @@ internal abstract class ElementModel(id: String, title: String, w: Float, h: Flo
 internal fun parseIon(text: String): Triple<PtElement, Int, Int>? {
     val sup = "⁰¹²³⁴⁵⁶⁷⁸⁹"
     val t = text.trim().map { c -> sup.indexOf(c).takeIf { it >= 0 }?.let { '0' + it } ?: when (c) { '⁺' -> '+'; '⁻' -> '-'; else -> c } }.joinToString("")
-    val m = Regex("^(\\d+)?\\s*([A-Za-zÇĞİÖŞÜçğıöşü]+)\\s*(?:-\\s*(\\d+))?\\s*(\\^?\\d*[+-])?$").find(t) ?: return null
+    val m = Regex("^(\\d+)?\\s*([\\p{L}\\p{M}]+)\\s*(?:-\\s*(\\d+))?\\s*(\\^?\\d*[+-])?$").find(t) ?: return null
     val el = PeriodicTable.find(m.groupValues[2]) ?: return null
     val a = (m.groupValues[1].ifEmpty { m.groupValues[3] }).toIntOrNull() ?: 0
     val ch = m.groupValues[4].removePrefix("^")
