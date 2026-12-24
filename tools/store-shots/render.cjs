@@ -8,7 +8,7 @@ const { chromium } = require("playwright");
 
 const [raw, out, langArg, kindArg] = process.argv.slice(2);
 const T = JSON.parse(fs.readFileSync(path.join(__dirname, "texts.json"), "utf8"));
-const LANGS = (langArg || "tr,en,hi,ru,zh,ja,ko,kk,pa").split(",");
+const LANGS = (langArg || "tr,en,ar,hi,ru,zh,ja,ko,kk,pa").split(",");
 const KINDS = (kindArg || "shots,header,search,feature").split(",");
 
 // [klasör, ön ek, genişlik, yükseklik, cihaz]
@@ -21,9 +21,10 @@ const TARGETS = [
 ];
 // Sahnenin zemin gradyanı, çizimin kendi renklerinden
 const PALETTE = { "vektor-1": ["#2A1B5E", "#B4488A"], "vektor-2": ["#14507E", "#5FB4DE"], "sanat-1": ["#111A4A", "#8A4B95"], "sanat-2": ["#17503A", "#79B35F"] };
-const FONT = { hi: "Noto Sans Devanagari", zh: "Noto Sans SC", ja: "Noto Sans JP", ko: "Noto Sans KR", pa: "Noto Nastaliq Urdu" };
+const FONT = { ar: "Noto Sans Arabic", hi: "Noto Sans Devanagari", zh: "Noto Sans SC", ja: "Noto Sans JP", ko: "Noto Sans KR", pa: "Noto Nastaliq Urdu" };
 // Uygulamada Pencapça arayüz yok: ekranlar İngilizce
 const shotLang = (l, dev) => (l === "pa" ? "en" : l === "zh" && (dev === "iphone" || dev === "ipad") ? "zh-Hans" : l);
+const RTL = new Set(["ar", "pa"]); // sağdan sola: geniş görsellerde yazı sağda, cihazlar solda
 const url = (l, dev, scene) => {
   const f = path.join(raw, `${shotLang(l, dev)}-${dev}-${scene}.png`);
   if (!fs.existsSync(f)) throw new Error("eksik: " + f);
@@ -31,7 +32,7 @@ const url = (l, dev, scene) => {
 };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-const base = (l) => `*{box-sizing:border-box;margin:0;padding:0}html{overflow:hidden;direction:${l === "pa" ? "rtl" : "ltr"}}
+const base = (l) => `*{box-sizing:border-box;margin:0;padding:0}html{overflow:hidden;direction:${RTL.has(l) ? "rtl" : "ltr"}}
 body{font-family:"${FONT[l] || "Noto Sans"}","Noto Sans",sans-serif;color:#fff;overflow:hidden;width:100vw;height:100vh;position:relative}
 .cjk{word-break:keep-all;line-break:strict}
 .dev{position:absolute;background:#14151B;direction:ltr}.dev .s{position:absolute;overflow:hidden;background:#E3E7F1}.dev img{display:block;width:100%}
@@ -55,8 +56,8 @@ function shot(l, scene, W, H, dev) {
   const n = l === "pa";
   return `<style>${base(l)}body{background:linear-gradient(180deg,${a},${b})}
 .t{position:absolute;inset:${H * 0.05}px ${W * 0.06}px auto;text-align:center}
-h1{font-size:${u * (n ? 0.078 : 0.086)}px;font-weight:700;line-height:${n ? 1.75 : 1.2};text-wrap:balance}
-p{font-size:${u * (n ? 0.04 : 0.043)}px;line-height:${n ? 1.9 : 1.4};margin-top:${u * (n ? 0 : 0.014)}px;opacity:.94;text-wrap:balance}</style>
+h1{font-size:${u * (n ? 0.078 : 0.086)}px;font-weight:700;line-height:${n ? 1.75 : l === "ar" ? 1.4 : 1.2};text-wrap:balance}
+p{font-size:${u * (n ? 0.04 : 0.043)}px;line-height:${n ? 1.9 : l === "ar" ? 1.6 : 1.4};margin-top:${u * (n ? 0 : 0.014)}px;opacity:.94;text-wrap:balance}</style>
 <div class="t cjk"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div id="d">${device(url(l, dev, scene), dev, 1000, RATIO[dev])}</div>
 <script>const y0=document.querySelector(".t").getBoundingClientRect().bottom+${H * 0.03},d=document.querySelector(".dev"),W=${W},H=${H};
 // Cihaz genişliğe sığar; alt kenardan en çok %7 taşar
@@ -65,7 +66,7 @@ const k=Math.min(W*0.88/d.offsetWidth,(H*1.07-y0)/d.offsetHeight);d.style.transf
 
 /** Geniş görseller: çizimin gece göğü zemininde uygulamanın modları (üst görsel, arama sonucu, özellik grafiği). */
 function wide(l, kind, W, H, dev) {
-  const n = l === "pa", rtl = n;
+  const n = l === "pa", a = l === "ar", rtl = RTL.has(l);
   const lines = T.headline[l].split("\n");
   const S = { header: { t: 0.098, m: 0.034 }, search: { t: 0.072, m: 0.026 }, feature: { t: 0.106, m: 0.044 } }[kind];
   const sky = `linear-gradient(180deg,#0B1238 0%,#2A2464 34%,#5D367F 66%,#A44F7F 100%)`;
@@ -89,8 +90,8 @@ function wide(l, kind, W, H, dev) {
   }
   return `<style>${base(l)}body{background:${sky}}svg{position:absolute;inset:0}
 .x{position:absolute;display:flex;flex-direction:column;${text};z-index:9}
-h1{font-size:${H * S.t * (n ? 0.8 : 1)}px;font-weight:800;line-height:${n ? 1.85 : 1.16};letter-spacing:${["tr", "en", "ru", "kk"].includes(l) ? "-.018em" : "0"}}
-p{font-size:${H * S.m * (n ? 0.95 : 1)}px;line-height:${n ? 2 : 1.45};margin-top:${H * (n ? 0.01 : 0.03)}px;color:#E8DDF6;text-wrap:balance}
+h1{font-size:${H * S.t * (n ? 0.8 : 1)}px;font-weight:800;line-height:${n ? 1.85 : a ? 1.45 : 1.16};letter-spacing:${["tr", "en", "ru", "kk"].includes(l) ? "-.018em" : "0"}}
+p{font-size:${H * S.m * (n ? 0.95 : 1)}px;line-height:${n ? 2 : a ? 1.65 : 1.45};margin-top:${H * (n ? 0.01 : 0.03)}px;color:#E8DDF6;text-wrap:balance}
 h1 span{display:block}span{white-space:nowrap}</style>
 <svg width="${W}" height="${H}" fill="#fff">${stars}</svg>${phones}
 <div class="x cjk"><h1>${lines.map((s) => `<span>${esc(s)}</span>`).join("")}</h1><p>${T.modes[l].split(" · ").map((m) => `<span>${esc(m)}</span>`).join(" · ")}</p></div>
