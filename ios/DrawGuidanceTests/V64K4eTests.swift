@@ -37,7 +37,7 @@ final class V64K4eTests: XCTestCase {
         XCTAssertFalse(V64BucketRules.applies(.NOTES) || V64BucketRules.applies(.COMIC) || V64BucketRules.applies(.KIDS))
     }
 
-    /// Seçili şeklin saydam menüsündeki Canlandır: değerleri açar ve oynatır; canlandırılamayan şekilde yok.
+    /// Seçili şeklin saydam menüsündeki Canlandır: alt panelde kendi sekmesini açar ve oynatır; canlandırılamayan şekilde yok.
     func testAnimateFromSelectionMenu() async throws {
         let vm = try await makeEditor(kind: .NOTES)
         let style = ShapeStyle(strokeColorHex: "#000000", strokeWidth: 3)
@@ -49,9 +49,42 @@ final class V64K4eTests: XCTestCase {
         vm.store.select(["sarkac"])
         XCTAssertTrue(vm.canAnimateSelected())
         vm.animateSelected()
-        XCTAssertEqual(vm.shapes.paramShapes.anim?.strokeId, "sarkac")
-        vm.shapes.paramShapes.stopAnim()
-        XCTAssertNil(vm.shapes.paramShapes.anim)
+        let ctl = vm.shapes.paramShapes
+        XCTAssertEqual(ctl.anim?.strokeId, "sarkac")
+        // Şekil düzenleme açılmaz; alt panelde kendi sekmesi var
+        XCTAssertNotEqual(vm.mode, .SHAPE_EDIT)
+        XCTAssertEqual(vm.animPanel, "sarkac")
+        func params() -> [String: String] { vm.store.canvas?.strokes.first { $0.id == "sarkac" }?.shape?.params ?? [:] }
+        let before = pendulum.shape?.params ?? [:]
+        ctl.seek(0.5)
+        XCTAssertNotNil(params()[ParamValues.TIME])
+        // Durdur: şekil eski haline döner, sekme açık kalır ve ayarlar yine değişir
+        ctl.resetAnim()
+        XCTAssertEqual(params(), before)
+        XCTAssertEqual(vm.animPanel, "sarkac")
+        ctl.setSpeed(2)
+        XCTAssertEqual(ctl.anim?.speed, 2)
+        // Önizleme sürerken belge değişirse kare değerleri belgeye yazılmaz
+        ctl.seek(0.4)
+        vm.store.commit((vm.store.canvas?.strokes ?? []).filter { $0.id != "kutu" })
+        XCTAssertFalse(vm.store.inPreview)
+        XCTAssertEqual(params(), before)
+        ctl.seek(0.4)
+        vm.store.undo()
+        XCTAssertEqual(vm.store.canvas?.strokes.count, 2)
+        XCTAssertEqual(params(), before)
+        ctl.closePanel()
+        XCTAssertNil(ctl.anim)
+        XCTAssertNil(vm.animPanel)
+        // Düzenlerken Canlandır: düzenleme kapanır
+        vm.store.select(["sarkac"])
+        vm.shapes.editSelected()
+        XCTAssertEqual(vm.mode, .SHAPE_EDIT)
+        vm.animateSelected()
+        XCTAssertEqual(vm.mode, .SELECT)
+        XCTAssertEqual(vm.store.selection, ["sarkac"])
+        XCTAssertEqual(vm.animPanel, "sarkac")
+        ctl.closePanel()
     }
 
     func testBucketSelectsThenPaints() async throws {

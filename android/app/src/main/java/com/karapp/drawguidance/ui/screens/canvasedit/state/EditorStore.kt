@@ -137,6 +137,7 @@ class EditorStore(
 
     /** Eğitim başlar: tuvalin o anki hali saklanır; eğitim boş bir sayfada (aynı kağıt ve katmanlarla) gösterilir. */
     fun beginSandbox() {
+        settled()
         val current = canvas.value ?: return
         if (sandbox != null) return
         sandbox = Sandbox(current, history, selectedIds.value, dirty.value)
@@ -243,7 +244,15 @@ class EditorStore(
     /** v64 K4c yeni eklenen her çizim buradan geçer (ör. boya katmanında şekil aracını fırça izine çevirmek için). */
     var newStrokeHook: ((Stroke) -> List<Stroke>?)? = null
 
-    fun commit(updated0: List<Stroke>, coalesce: String? = null, useArea: Boolean = true) {
+    /**
+     * v64 canlandırma önizlemesi sürerken belge değişirse (sil, kopyala, geri al, sayfa…) önce önizleme biter; o anki
+     * karenin değerleri belgeye yazılmaz. Verilen sayfaları temizlenmiş olarak döndürür.
+     */
+    var previewGuard: ((List<List<Stroke>>) -> List<List<Stroke>>)? = null
+    private fun settled(pages: List<List<Stroke>> = emptyList()): List<List<Stroke>> = previewGuard?.invoke(pages) ?: pages
+
+    fun commit(strokes: List<Stroke>, coalesce: String? = null, useArea: Boolean = true) {
+        val updated0 = settled(listOf(strokes))[0]
         val current = canvas.value ?: return
         val hook = newStrokeHook
         val updated = if (hook == null) updated0 else {
@@ -302,7 +311,8 @@ class EditorStore(
     }
 
     /** Katmanları değiştirir (ekleme, silme, sıra, ad, görünürlük, kilit); geri alınabilir. */
-    fun commitLayers(layers: List<Layer>, pages: List<List<Stroke>>? = null, coalesce: String? = null) {
+    fun commitLayers(layers: List<Layer>, pages0: List<List<Stroke>>? = null, coalesce: String? = null) {
+        val pages = settled(pages0.orEmpty()).takeIf { pages0 != null }
         val current = canvas.value ?: return
         val normalized = Layers.normalize(layers)
         val first = normalized.first().id
@@ -321,7 +331,7 @@ class EditorStore(
 
     /** Belgeyi değiştirir (sayfalar, boyut, arka plan); [page] verilirse o sayfa açılır. Geri alınabilir. */
     fun commit(
-        pages: List<List<Stroke>>,
+        allPages: List<List<Stroke>>,
         width: Int,
         height: Int,
         background: String,
@@ -332,6 +342,7 @@ class EditorStore(
         /** v41 ortak arka plan da bu adımda değişir (null: değişmez); geri alınınca bütünüyle döner. */
         shared: com.karapp.drawguidance.data.model.BackgroundSpec? = null,
     ) {
+        val pages = settled(allPages)
         val current = canvas.value ?: return
         val withShared: (DocumentState, CanvasUi) -> DocumentState = { st, c ->
             if (shared != null) st.copy(sharedBackground = c.background, sharedBackgroundFull = true) else st
@@ -351,6 +362,7 @@ class EditorStore(
      * yeni ortak arka planı.
      */
     fun commitSharedBackground(spec: com.karapp.drawguidance.data.model.BackgroundSpec, coalesce: String? = null) {
+        settled()
         val current = canvas.value ?: return
         if (current.background == spec) return
         // v41 resim, desen ya da gradyan da değiştiyse adım geri alınınca arka plan bütünüyle döner
@@ -366,6 +378,7 @@ class EditorStore(
 
     /** v64 K23 not tuvalinin ders kapsamı ([basic]: Temel); tek geri alma adımı, çizimlere dokunmaz. */
     fun commitLessonScope(basic: Boolean) {
+        settled()
         val current = canvas.value ?: return
         if (current.pageSettings.basicLessons == basic) return
         val next = current.copy(pageSettings = current.pageSettings.copy(basicLessons = basic))
@@ -403,7 +416,8 @@ class EditorStore(
     }
 
     /** Görüntüyü değiştirmeyen, geri alma geçmişine girmeyen veri güncellemesi (silinmiş çizimlerin temizliği). */
-    fun applySilently(strokes: List<Stroke>) {
+    fun applySilently(updated: List<Stroke>) {
+        val strokes = settled(listOf(updated))[0]
         val current = canvas.value ?: return
         val pages = current.pages.toMutableList()
         if (current.currentPage in pages.indices) pages[current.currentPage] = strokes
@@ -415,6 +429,7 @@ class EditorStore(
      * farkı geçmişteki her duruma da uygulanır, böylece geri al yalnız bu kişinin kendi değişikliklerini geri alır.
      */
     fun applyRemote(page: Int, shown: List<Stroke>, forHistory: com.karapp.drawguidance.data.model.LiveDiff.Diff) {
+        settled()
         val current = canvas.value ?: return
         if (page !in current.pages.indices || current.pages[page] == shown) {
             history.transform { st -> st.copy(pages = com.karapp.drawguidance.data.model.CollabSync.transformPages(st.pages, page, forHistory)) }
@@ -430,6 +445,7 @@ class EditorStore(
 
     /** Son değişikliği geri alır (değişikliğin yapıldığı sayfa açılır). */
     fun undo(): Boolean {
+        settled()
         val current = canvas.value ?: return false
         val state = history.undo() ?: return false
         apply(current, state)
@@ -439,6 +455,7 @@ class EditorStore(
 
     /** Geri alınan değişikliği yineler. */
     fun redo(): Boolean {
+        settled()
         val current = canvas.value ?: return false
         val state = history.redo() ?: return false
         apply(current, state)
@@ -451,6 +468,7 @@ class EditorStore(
 
     /** Açık sayfayı değiştirir (geçmişe girmez; sayfa numarası kayıt kuyruğuyla yazılır). */
     fun showPage(index: Int) {
+        settled()
         val current = canvas.value ?: return
         if (index !in current.pages.indices || index == current.currentPage) return
         selectedIds.value = emptySet()
@@ -462,6 +480,7 @@ class EditorStore(
 
     /** Belgeyi hemen kaydeder (otomatik kayıt kapalıyken Kaydet düğmesi). */
     fun saveNow() {
+        settled()
         // v32 eğitimde kaydedilmez (eğitimden önceki belge zaten kayıtlı)
         if (sandbox != null) return
         val c = canvas.value ?: return
@@ -477,6 +496,7 @@ class EditorStore(
 
     /** Kılavuz gibi geçmişe girmeyen görünüm ayarları. */
     fun updateCanvas(block: (CanvasUi) -> CanvasUi) {
+        settled()
         val current = canvas.value ?: return
         canvas.value = block(current)
         visualVersion.value++

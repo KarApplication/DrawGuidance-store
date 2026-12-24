@@ -71,6 +71,10 @@ class V64K10UiTest : V33EditorBase() {
         assertTrue(has("param_anim_open"))
         click("param_anim_open")
         waitFor { has("param_anim_play") && has("param_anim_scrub") }
+        // şekil düzenleme kapanır; canlandırma alt panelde kendi sekmesinde, seçim sekmesiyle yan yana
+        assertEquals(EditMode.SELECT, vm().mode.value)
+        assertTrue(!has("param_controls") && has("v56_tab_anim") && has("v56_tab_mode"))
+        assertTrue("saydam menü şeklin üstünü örtmez", !has("selection_menu"))
         val ctl = vm().paramShapes
         assertNotNull(ctl.anim.value)
         // oynarken geri alma geçmişine girmez, kayıt değişmez
@@ -89,11 +93,23 @@ class V64K10UiTest : V33EditorBase() {
         shot("v64-k10-anim")
         // Durdur: şekil aynen geri gelir
         click("param_anim_stop")
-        waitFor { ctl.anim.value == null }
+        waitFor { ctl.anim.value?.playing == false && ctl.anim.value?.t == 0.0 }
         assertEquals(before, shape().shape!!.params)
+        assertTrue("sekme açık kalır", has("param_anim_play"))
+        // Oynarken kopyalama: canlandırma karesi belgeye yazılmaz, geri al özgün hali getirir
+        click("param_anim_play")
+        compose.runOnIdle { ctl.seek(0.4f); vm().duplicateSelected() }
+        waitFor { canvas().strokes.size == 2 }
+        assertTrue(canvas().strokes.all { it.shape!!.params?.get(ParamValues.TIME) == null })
+        compose.runOnIdle { vm().undo() }
+        waitFor { canvas().strokes.size == 1 }
+        assertEquals(before, shape().shape!!.params)
+        waitFor { ctl.panel.value == null }
         // Sabitle: o anki kare (zaman) şekle yazılır
-        click("param_anim_open")
-        waitFor { ctl.anim.value != null }
+        compose.runOnIdle { vm().chooseMode(EditMode.SELECT); vm().selectAt(shape().points[0].x, shape().points[0].y, 20f) }
+        waitFor { has("selection_menu_animate") }
+        click("selection_menu_animate")
+        waitFor { ctl.anim.value != null && has("param_anim_freeze") }
         compose.runOnIdle { ctl.seek(0.5f) }
         click("param_anim_freeze")
         waitFor { ctl.anim.value == null }
@@ -101,7 +117,7 @@ class V64K10UiTest : V33EditorBase() {
         assertTrue(shape().shape!!.subpaths.any { it.tag == "bob" })
     }
 
-    /** Seçili şeklin saydam menüsündeki Canlandır: değerleri açar ve oynatır; canlandırılamayan şekilde görünmez. */
+    /** Seçili şeklin saydam menüsündeki Canlandır: alt panelde Canlandır sekmesini açar, şekil düzenlemeye girmez; canlandırılamayan şekilde görünmez. */
     @Test
     fun animateFromSelectionMenu() {
         open(sci("sci.phys.pendulum"))
@@ -113,8 +129,11 @@ class V64K10UiTest : V33EditorBase() {
         assertTrue("iptal çarpısı menünün üstüne binmez: $cancel $menu", !cancel.overlaps(menu))
         click("selection_menu_animate")
         waitFor { vm().paramShapes.anim.value?.strokeId == id && has("param_anim_play") }
-        assertEquals(EditMode.SHAPE_EDIT, vm().mode.value)
-        click("param_anim_stop")
+        assertEquals(EditMode.SELECT, vm().mode.value)
+        assertTrue(!has("param_controls"))
+        // Sekmenin çarpısı canlandırmayı bitirir
+        click("v56_tab_close")
+        waitFor { vm().paramShapes.anim.value == null && !has("param_anim") }
         compose.runOnIdle { vm().selectShapeId("STAR"); vm().addShapeAt("STAR", Offset(200f, 200f)) }
         compose.runOnIdle { vm().chooseMode(EditMode.SELECT) }
         waitFor { has("selection_menu_edit") }
@@ -129,8 +148,8 @@ class V64K10UiTest : V33EditorBase() {
         assertNotNull("hareket yok, bir değer taranır", vm().paramShapes.anim.value!!.sweep)
         assertFalse(has("param_anim_motion"))
         assertFalse(has("param_anim_trace"))
-        click("param_anim_stop")
-        waitFor { vm().paramShapes.anim.value == null }
+        compose.runOnIdle { vm().clearSelection() }
+        waitFor { vm().paramShapes.anim.value == null && !has("param_anim") }
         assertNull(shape().shape!!.params?.get(ParamValues.TIME))
     }
 }

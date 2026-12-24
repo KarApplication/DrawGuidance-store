@@ -253,7 +253,7 @@ final class EditorCanvasView: UIView {
         let fingerPans = mode == .DRAW && Self.pencilUsed && StylusPrefs.fingerPans && first.type != .pencil
         let t: CanvasTool = fingerPans ? PanTool() : CanvasTools.create(mode, actions.canvasPick(), actions.paintBrush())
         let c = GestureContext(
-            viewport: viewport, base: canvas, selected: vm.store.selectedIds, actions: actions, brush: vm.brush.settings,
+            viewport: viewport, base: canvas, selected: vm.animPanel == nil ? vm.store.selectedIds : [], actions: actions, brush: vm.brush.settings,
             crop: overlay.cropRect, shapeTool: vm.shapes.tool, live: live, start: start, handleTolerance: 30, edgeTolerance: 36,
             hitTolerancePx: 14, taps: taps,
             setPreview: { [weak self] p in
@@ -589,7 +589,8 @@ final class EditorCanvasView: UIView {
         let accent = CanvasColors.accent, bg = CanvasColors.background
         let scale = viewport.scale, offset = viewport.offset
         let ap = activePreview(c)
-        let selected = vm.store.selectedIds
+        // v64 canlandırma oynarken seçim çerçevesi ve tutamaklar şeklin üstünü örtmez
+        let selected: Set<String> = vm.animPanel == nil ? vm.store.selectedIds : []
         let visible = Layers.visible(c.strokes, c.layers)
         let excluded = excludedIds(c, selected, ap)
         let target = excluded.isEmpty ? visible : visible.filter { !excluded.contains($0.id) }

@@ -20,67 +20,81 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.karapp.drawguidance.R
 import com.karapp.drawguidance.content.library.science.ParamModel
 import com.karapp.drawguidance.data.model.Stroke
 import com.karapp.drawguidance.ui.components.NeuChip
+import com.karapp.drawguidance.ui.components.NeuIconButton
+import com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel
 import com.karapp.drawguidance.ui.screens.canvasedit.state.ParamShapeController
+import com.karapp.drawguidance.ui.theme.NeuTheme
 
 /** v64 K10 (F1) hız seçenekleri. */
 private val SPEEDS = listOf(0.25f, 0.5f, 1f, 2f)
 
 /**
- * v64 K10 (F1) canlandırma çubuğu: hareketi olan şekilde (atış, sarkaç, yay, dalga) zaman; her şekilde
- * bir parametreyi en küçükten en büyüğe tarama. Oynat/duraklat, hız, zaman çubuğu, döngü, iz, "Bu kareyi sabitle".
+ * v64 Canlandır sekmesinin içeriği (alt panel): yalnız canlandırma denetimleri, şekil düzenleme yok. Üstte oynat, durdur ve
+ * zaman çubuğu; altta hız, döngü, iz ve "Bu kareyi sabitle"; birden çok seçenek varsa neyin canlandırılacağı (hareket ya da
+ * taranan değer). Satırlar yana kayar, panel uzamaz.
  */
 @Composable
-fun ParamAnimBar(ctl: ParamShapeController, selected: Stroke?, model: ParamModel) {
-    val anim by ctl.anim.collectAsState()
-    // seçim değişince ya da panel kapanınca canlandırma biter, şekil eski haline döner
-    DisposableEffect(selected?.id) { onDispose { ctl.stopAnim() } }
-    if (selected == null || !ctl.canAnimate(selected)) return
-    val a = anim?.takeIf { it.strokeId == selected.id } ?: return
-    val values = model.values(selected.shape?.params)
+fun ParamAnimPanel(viewModel: CanvasEditViewModel, strokeId: String) {
+    val ctl = viewModel.paramShapes
+    val live by ctl.anim.collectAsState()
+    val canvas by viewModel.canvas.collectAsState()
+    val stroke = canvas?.strokes?.firstOrNull { it.id == strokeId } ?: return
+    val model = ctl.model(stroke) ?: return
+    val a = live?.takeIf { it.strokeId == strokeId } ?: ctl.shown(stroke) ?: return
+    val values = model.values(stroke.shape?.params)
     val hasMotion = model.motionPeriod(values) != null
-    Column(Modifier.fillMaxWidth().testTag("param_anim"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (a == null) return@Row
-            NeuChip(
-                stringResource(if (a.playing) R.string.v64_anim_pause else R.string.v64_anim_play), a.playing, { ctl.togglePlay() },
-                Modifier.testTag("param_anim_play"), icon = if (a.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+    val sweeps = model.sweepable(values)
+    Column(Modifier.fillMaxWidth().testTag("param_anim"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            NeuIconButton(
+                if (a.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, stringResource(if (a.playing) R.string.v64_anim_pause else R.string.v64_anim_play),
+                { ctl.togglePlay() }, Modifier.testTag("param_anim_play"), size = 44.dp, tint = NeuTheme.colors.accent,
             )
-            NeuChip(stringResource(R.string.v64_anim_stop), false, { ctl.stopAnim() }, Modifier.testTag("param_anim_stop"), icon = Icons.Filled.Stop)
-            NeuChip(stringResource(R.string.v64_anim_freeze), false, { ctl.freezeFrame() }, Modifier.testTag("param_anim_freeze"), icon = Icons.Filled.PushPin)
-            // hız: tek seçim
+            NeuIconButton(Icons.Filled.Stop, stringResource(R.string.v64_anim_stop), { ctl.resetAnim() }, Modifier.testTag("param_anim_stop"), size = 44.dp)
+            val timeText = stringResource(R.string.v64_anim_time)
+            Slider(
+                value = ((a.t % a.period) / a.period).toFloat().coerceIn(0f, 1f), onValueChange = { ctl.seek(it) },
+                modifier = Modifier.weight(1f).semantics { contentDescription = timeText }.testTag("param_anim_scrub"),
+            )
+            Text("${ParamModel.num(a.t % a.period, 1)} s", style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(44.dp))
+        }
+        AnimRow(stringResource(R.string.v64_anim_speed), Modifier.testTag("param_anim_settings")) {
             for (s in SPEEDS) NeuChip("${if (s < 1f) s.toString().removePrefix("0") else s.toInt().toString()}×", a.speed == s, { ctl.setSpeed(s) }, Modifier.testTag("param_anim_speed_$s"))
             NeuChip(stringResource(R.string.v64_anim_loop), a.loop, { ctl.toggleLoop() }, Modifier.testTag("param_anim_loop"), icon = Icons.Filled.Repeat)
             if (hasMotion && a.sweep == null) NeuChip(stringResource(R.string.v64_anim_trace), a.trace, { ctl.toggleTrace() }, Modifier.testTag("param_anim_trace"), icon = Icons.Filled.Timeline)
-            // ne canlandırılıyor: hareket ya da taranan parametre (tek seçim)
+            NeuChip(stringResource(R.string.v64_anim_freeze), false, { ctl.freezeFrame() }, Modifier.testTag("param_anim_freeze"), icon = Icons.Filled.PushPin)
+        }
+        // ne canlandırılıyor: hareket ya da taranan değer (tek seçim)
+        if (sweeps.size + (if (hasMotion) 1 else 0) > 1) AnimRow(null) {
             if (hasMotion) NeuChip(stringResource(R.string.v64_anim_motion), a.sweep == null, { ctl.setSweep(null) }, Modifier.testTag("param_anim_motion"))
-            for (d in model.sweepable(model.values(selected?.shape?.params))) NeuChip(
+            for (d in sweeps) NeuChip(
                 stringResource(R.string.v64_anim_sweep, d.symbol), a.sweep == d.key, { ctl.setSweep(d.key) }, Modifier.testTag("param_anim_sweep_${d.key}"),
             )
         }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.v64_anim_time), style = MaterialTheme.typography.labelMedium)
-            Slider(
-                value = ((a.t % a.period) / a.period).toFloat().coerceIn(0f, 1f), onValueChange = { ctl.seek(it) },
-                modifier = Modifier.weight(1f).testTag("param_anim_scrub"),
-            )
-            Text("${ParamModel.num(a.t % a.period, 1)} s", style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(48.dp))
-        }
+    }
+}
+
+@Composable
+private fun AnimRow(label: String?, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Row(
+        modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        label?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = NeuTheme.colors.contentMuted) }
+        content()
     }
 }
 
@@ -89,10 +103,10 @@ fun ParamAnimBar(ctl: ParamShapeController, selected: Stroke?, model: ParamModel
  * g değeri olan şekillerde gezegen seçimi (tek seçim).
  */
 @Composable
-fun ParamExtraChips(ctl: ParamShapeController, selected: Stroke?, model: ParamModel, g: Double, hasSteps: Boolean, stepsOpen: Boolean, onSteps: () -> Unit) {
-    val anim by ctl.anim.collectAsState()
-    if (selected != null && anim?.strokeId != selected.id && ctl.canAnimate(selected)) {
-        NeuChip(stringResource(R.string.v64_anim_open), false, { ctl.startAnim() }, Modifier.testTag("param_anim_open"), icon = Icons.Filled.Animation)
+fun ParamExtraChips(ctl: ParamShapeController, selected: Stroke?, model: ParamModel, g: Double, hasSteps: Boolean, stepsOpen: Boolean, onAnimate: (() -> Unit)?, onSteps: () -> Unit) {
+    // Canlandır: şekil düzenlemeden çıkılır, alt panelde kendi sekmesi açılır
+    if (onAnimate != null) {
+        NeuChip(stringResource(R.string.v64_anim_open), false, onAnimate, Modifier.testTag("param_anim_open"), icon = Icons.Filled.Animation)
     }
     if (hasSteps) NeuChip(stringResource(R.string.v64_steps), stepsOpen, onSteps, Modifier.testTag("param_steps_toggle"), icon = Icons.Filled.Timeline)
     if (model.def("g") != null) for ((key, value) in ParamModel.PLANETS) {

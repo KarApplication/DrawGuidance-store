@@ -38,10 +38,10 @@ struct CanvasEditScreen: View {
                 if vm.loaded, vm.store.canvas != nil, let actions {
                     EditorCanvasHost(vm: vm, store: vm.store, pen: vm.pen, shapes: vm.shapes, diagrams: vm.diagrams,
                                      frame: vm.frame, hw: vm.handwriting, actions: actions)
-                    if vm.store.canvas?.kind != .KIDS && vm.mode == .SELECT && vm.texts.draft == nil {
+                    if vm.store.canvas?.kind != .KIDS && vm.mode == .SELECT && vm.texts.draft == nil && vm.animPanel == nil {
                         SelectionMenu(vm: vm, store: vm.store, viewport: vm.viewport)
                     }
-                    if vm.store.canvas?.kind != .KIDS && vm.texts.draft == nil {
+                    if vm.store.canvas?.kind != .KIDS && vm.texts.draft == nil && vm.animPanel == nil {
                         // v56 K10 madde 3: seçimin köşesinde iptal çarpısı
                         V56SelectionCancel(vm: vm, store: vm.store, viewport: vm.viewport, transform: vm.transform)
                     }
@@ -135,6 +135,8 @@ struct CanvasEditScreen: View {
         }
         .background(Color(uiColor: CanvasColors.background))
         .overlay { EditorToastHost(events: vm.events) }
+        // v64 kaydetme ve paylaşma canlandırma karesini değil belgeyi görür
+        .onChangeCompat(of: sheet) { _, s in if s != nil { vm.shapes.paramShapes.closePanel() } }
         .modifier(TutorialFocusProvider(ctl: vm.tutorial))
         .overlayPreferenceValue(TutorialAnchorKey.self) { anchors in
             GeometryReader { geo in

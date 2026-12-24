@@ -51,7 +51,7 @@ final class PageAnimController: ObservableObject {
 
     /// Sekme açılınca: şekiller yeniden okunur, daha önceki ayarlar korunur.
     func refresh() {
-        params.stopAnim()
+        params.closePanel()
         guard let c = store.canvas else { return }
         let old = Dictionary(items.values.flatMap { $0 }.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         var next: [Int: [PageAnim.Item]] = [:]

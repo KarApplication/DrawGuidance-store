@@ -2427,10 +2427,16 @@ class CanvasEditViewModel(
     fun setRegionColor(hex: String?) = shapes.setRegionColor(hex)
     fun regionInk(): String = shapes.regionInk()
     fun editSelectedShape() = shapes.editSelected()
-    /** v64 saydam seçim menüsündeki Canlandır: tek seçili canlandırılabilir şekilde değerleri açar ve oynatır (değilse null). */
+    /**
+     * v64 Canlandır (saydam seçim menüsü ve Değerler): tek seçili canlandırılabilir şekil için alt panelde kendi sekmesi
+     * açılır ve oynar; şekil düzenleme açıksa kapanır. Uygun şekil seçili değilse null.
+     */
     fun animateSelected(): (() -> Unit)? {
         val one = selectedShape.value?.takeIf { it.id in selectedIds.value && paramShapes.canAnimate(it) } ?: return null
-        return { editSelectedShape(); if (selectedShape.value?.id == one.id) paramShapes.startAnim() }
+        return {
+            if (_mode.value != EditMode.SELECT && _mode.value != EditMode.EDIT_PICK) { setMode(EditMode.SELECT); store.select(setOf(one.id)) }
+            paramShapes.openPanel(one)
+        }
     }
 
     /** v51 not almada düz şekillerde "Şekli düzenle" gösterilmez (vektör düzenleme yok). */
@@ -2808,7 +2814,7 @@ class CanvasEditViewModel(
     val saveOptions: StateFlow<ExportOptions?> get() = images.saveOptions
     val imageSaveLocation: String get() = images.saveLocation
     val imageImport: StateFlow<ImageImportState?> get() = images.import
-    fun openSaveDialog() = images.openSaveDialog()
+    fun openSaveDialog() { paramShapes.closePanel(); images.openSaveDialog() }
     fun closeSaveDialog() { images.closeSaveDialog(); _saveTab.value = null }
 
     /** v42 birleşik Kaydet penceresinin sekmeleri: resim, PDF ve (çizgi romanda) CBZ. */
@@ -2842,6 +2848,7 @@ class CanvasEditViewModel(
      * pencerede seçilir.
      */
     fun openUnifiedSave() {
+        paramShapes.closePanel() // canlandırma karesi dosyaya girmesin
         val c = canvas.value ?: return
         images.openSaveDialog()
         // Resim modlarında (tek biçim) eski resim kaydetme penceresi açılır; v56 SVG/PSD/DXF varsa birleşik pencere
@@ -2862,7 +2869,7 @@ class CanvasEditViewModel(
     fun selectSaveTab(tab: SaveTab) { if (_saveTab.value != null) _saveTab.value = tab }
 
     /** v56 aşama 9 resim kaydetme penceresinden SVG / PSD / DXF'e geçiş (birleşik pencere o sekmeyle açılır). */
-    fun openDocTab(tab: SaveTab) { if (tab in saveTabs()) { if (images.saveOptions.value == null) images.openSaveDialog(); _saveTab.value = tab } }
+    fun openDocTab(tab: SaveTab) { paramShapes.closePanel(); if (tab in saveTabs()) { if (images.saveOptions.value == null) images.openSaveDialog(); _saveTab.value = tab } }
 
     /** v42 birleşik Kaydet penceresi kapandı (ya da kaydedildi). */
     fun closeUnifiedSave() {

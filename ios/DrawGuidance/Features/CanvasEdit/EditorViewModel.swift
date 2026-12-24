@@ -125,6 +125,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
     /// v59 K14d animasyon yardımcısı (kareler katmanlar).
     private(set) var animation: AnimationController!
     /// v64 F7 bütün sayfayı canlandırmalarıyla GIF/MP4 kaydetme.
+    /// v64 alt paneldeki Canlandır sekmesinin şekli (kapalıysa nil).
+    @Published private(set) var animPanel: String?
     private(set) lazy var pageAnim = PageAnimController(store, images: deps.images, prefs: deps.prefs, params: shapes.paramShapes)
     private(set) var v45: V45NotesComicController!
     private(set) var formulas: FormulaController!
@@ -303,6 +305,7 @@ final class EditorViewModel: ObservableObject, EditorHost {
         if let fill = canvasPrefs.shapeFill { shapes.setNewShapeFill(fill.isEmpty ? nil : fill) }
         // Alt denetleyicilerin değişimleri ekranı yenilesin
         store.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &bag)
+        shapes.paramShapes.onPanel = { [weak self] id in self?.animPanel = id }
         shapes.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &bag)
         texts.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &bag)
         diagrams.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &bag)
@@ -2099,10 +2102,14 @@ final class EditorViewModel: ObservableObject, EditorHost {
         return shapes.paramShapes.canAnimate(s)
     }
 
+    /// Alt panelde Canlandır sekmesini açar ve oynatır; şekil düzenleme açıksa kapanır (Android `animateSelected`).
     func animateSelected() {
-        guard canAnimateSelected() else { return }
-        shapes.editSelected()
-        shapes.paramShapes.startAnim()
+        guard canAnimateSelected(), let s = store.selectedStroke({ $0.shape != nil }) else { return }
+        if mode != .SELECT && mode != .EDIT_PICK {
+            setMode(.SELECT)
+            store.select([s.id])
+        }
+        shapes.paramShapes.openPanel(s)
     }
 
     @discardableResult

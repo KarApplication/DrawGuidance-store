@@ -230,16 +230,15 @@ fun ParamControls(viewModel: CanvasEditViewModel, selected: Stroke?, modifier: M
             }
             // v64 K10 canlandır, çözüm adımları, gezegen (satır sonunda, yana kayar)
             if (canShow) NeuChip(stringResource(R.string.v64_show_units), showOpen, { showOpen = !showOpen }, Modifier.testTag("param_show_toggle"), icon = Icons.Filled.Straighten)
-            ParamExtraChips(ctl, selected, model, values["g"], steps.isNotEmpty() && error == null, stepsOpen) { stepsOpen = !stepsOpen }
+            ParamExtraChips(ctl, selected, model, values["g"], steps.isNotEmpty() && error == null, stepsOpen, onAnimate = viewModel.animateSelected()) { stepsOpen = !stepsOpen }
             // v51 not almada vektör (nokta/çizgi) düzenleme yok
             if (viewModel.canvas.collectAsState().value?.kind?.isNotes != true) NeuButton(
                 stringResource(R.string.v45_vector_edit), { ctl.clearError(); viewModel.selectShapeTool(ShapeTool.NODES) },
                 Modifier.testTag("param_vector_edit"), icon = Icons.Filled.ScatterPlot,
             )
         }
-        // v64 K10 canlandırma denetimleri (yalnız oynarken) ve açıksa çözüm adımları
+        // v64 K10 açıksa çözüm adımları (canlandırmanın kendi alt panel sekmesi var: [ParamAnimPanel])
         if (showOpen && canShow) ParamShowRow(ctl, model, raw)
-        ParamAnimBar(ctl, selected, model)
         if (stepsOpen && error == null && steps.isNotEmpty()) ParamStepsBox(steps)
         // v64 K9 hata kutusu (neden, nerede, öneri) ve uyarılar; kimyada "Neler destekleniyor?"
         val lastInput by ctl.lastInput.collectAsState()

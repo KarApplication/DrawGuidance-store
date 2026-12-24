@@ -14,7 +14,9 @@ final class ParamShapeController: ObservableObject {
     private var dragBox: FRect?
     private var dragRaw: [String: String] = [:]
 
-    init(_ store: EditorStore, selected: @escaping () -> Stroke?) { self.store = store; self.selected = selected }
+    init(_ store: EditorStore, selected: @escaping () -> Stroke?) { self.store = store; self.selected = selected
+        store.previewGuard = { [weak self] pages in self?.settle(pages) ?? pages }
+    }
 
     func clearError() { error = nil; lastInput = "" }
 
@@ -90,6 +92,9 @@ final class ParamShapeController: ObservableObject {
     }
 
     @Published private(set) var anim: Anim?
+    /// Alt paneldeki Canlandır sekmesinin açık olduğu şekil (kapalıysa nil).
+    @Published private(set) var panel: String? { didSet { if panel != oldValue { onPanel?(panel) } } }
+    var onPanel: ((String?) -> Void)?
     private var timer: Timer?
     private var lastTick = Date()
     private var origin: (String, [String: String])?
@@ -100,14 +105,65 @@ final class ParamShapeController: ObservableObject {
     }
 
     func startAnim(sweep: String? = nil) {
-        guard let stroke = selected(), let m = model(stroke) else { return }
+        guard let stroke = target(), let m = model(stroke) else { return }
         let v = m.values(raw(stroke))
         let motion = m.motionPeriod(v)
         let key = sweep ?? (motion == nil ? m.sweepable(v).first?.key : nil)
         if motion == nil && key == nil { return }
-        let period = key != nil ? 4 : min(max(motion ?? 2, 0.3), 30)
-        anim = Anim(strokeId: stroke.id, speed: anim?.speed ?? 1, trace: anim?.trace ?? false, sweep: key, period: period)
+        let prev = anim ?? lastAnim[stroke.id]
+        anim = Anim(strokeId: stroke.id, speed: prev?.speed ?? 1, loop: prev?.loop ?? true, trace: prev?.trace ?? false,
+                    sweep: key, period: Self.period(key, motion))
         frame()
+        runClock()
+    }
+
+    private static func period(_ sweep: String?, _ motion: Double?) -> Double {
+        guard sweep == nil, let motion else { return 4 }
+        return min(max(motion, 0.3), 30)
+    }
+
+    /// Panelin şekli; panel kapalıysa seçili şekil.
+    private func target() -> Stroke? { panel.flatMap { id in store.canvas?.strokes.first { $0.id == id } } ?? selected() }
+
+    /// v64 Canlandır sekmesini açar ve oynatır (şekil düzenlemeye girilmez).
+    func openPanel(_ stroke: Stroke) {
+        guard canAnimate(stroke) else { return }
+        if panel != stroke.id { stopAnim() }
+        panel = stroke.id
+        startAnim()
+    }
+
+    /// Sekme kapanır; şekil eski haline döner.
+    func closePanel() {
+        stopAnim()
+        if panel != nil { panel = nil }
+    }
+
+    /// Sekmede gösterilen ayarlar: süren canlandırma ya da (oynamıyorken) son ayarlarla bekleyen hali.
+    func shown(_ stroke: Stroke) -> Anim? {
+        if let a = anim, a.strokeId == stroke.id { return a }
+        guard let m = model(stroke) else { return nil }
+        let v = m.values(raw(stroke))
+        let motion = m.motionPeriod(v), sweeps = m.sweepable(v)
+        let last = lastAnim[stroke.id]
+        var sweep: String? = last?.sweep.flatMap { k in sweeps.contains { $0.key == k } ? k : nil }
+        if sweep == nil && motion == nil {
+            guard let first = sweeps.first else { return nil }
+            sweep = first.key
+        }
+        return Anim(strokeId: stroke.id, playing: false, speed: last?.speed ?? 1, loop: last?.loop ?? true, trace: last?.trace ?? false,
+                    sweep: sweep, period: Self.period(sweep, motion))
+    }
+
+    /// Ayar değişikliği: canlandırma yoksa bekleyen halinden başlatılır (oynatmadan).
+    private func change(_ f: (inout Anim) -> Void) {
+        guard var a = anim ?? target().flatMap({ shown($0) }) else { return }
+        f(&a)
+        anim = a
+        if timer == nil { runClock() }
+    }
+
+    private func runClock() {
         timer?.invalidate()
         lastTick = Date()
         timer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
@@ -125,22 +181,55 @@ final class ParamShapeController: ObservableObject {
         frame()
     }
 
-    func togglePlay() { anim?.playing.toggle() }
-    func setSpeed(_ s: Float) { anim?.speed = s }
-    func toggleLoop() { anim?.loop.toggle() }
-    func toggleTrace() { anim?.trace.toggle(); frame() }
+    /// Döngüsüz bitmiş canlandırma yeniden baştan oynar.
+    func togglePlay() {
+        change { a in
+            if !a.playing && !a.loop && a.t >= a.period { a.t = 0 }
+            a.playing.toggle()
+        }
+    }
+    func setSpeed(_ s: Float) { change { $0.speed = s } }
+    func toggleLoop() { change { $0.loop.toggle() } }
+    func toggleTrace() {
+        change { $0.trace.toggle() }
+        if store.inPreview { frame() }
+    }
     /// Zaman çubuğu: [fraction] 0…1 (bir tur içinde).
     func seek(_ fraction: Double) {
-        guard var a = anim else { return }
-        a.t = a.period * min(max(fraction, 0), 1); a.playing = false
-        anim = a; frame()
+        change { a in a.t = a.period * min(max(fraction, 0), 1); a.playing = false }
+        frame()
     }
     func setSweep(_ key: String?) { startAnim(sweep: key) }
 
     /// v64 F7 şekillerin bu oturumdaki son canlandırma ayarı (sayfa GIF/MP4 olarak kaydedilirken kullanılır).
     private(set) var lastAnim: [String: Anim] = [:]
 
-    /// Canlandırmayı durdurur; şekil eski haline döner.
+    /// Durdur: şekil eski haline ve zaman başa döner, sekme ve ayarlar kalır.
+    func resetAnim() {
+        guard var a = anim else { return }
+        a.t = 0; a.playing = false
+        anim = a
+        store.endPreview()
+    }
+
+    private var lastFrame: [String: String]?
+
+    /// Belge değişmeden önce (`EditorStore.previewGuard`): önizleme biter, kare değerleri özgün değerlere çevrilir.
+    private func settle(_ pages: [[Stroke]]) -> [[Stroke]] {
+        guard anim != nil, store.inPreview else { return pages }
+        let shownParams = lastFrame, base = origin?.1 ?? [:]
+        resetAnim()
+        guard let shownParams else { return pages }
+        return pages.map { page in
+            page.map { s in
+                guard s.shape?.params == shownParams, var c = rebuilt(s, base) else { return s }
+                c.order = s.order
+                return c
+            }
+        }
+    }
+
+    /// Canlandırmayı bitirir; şekil eski haline döner.
     func stopAnim() {
         timer?.invalidate(); timer = nil
         if let a = anim { lastAnim[a.strokeId] = a; anim = nil; _ = store.endPreview() }
@@ -176,6 +265,7 @@ final class ParamShapeController: ObservableObject {
         if !store.inPreview, let c = store.canvas { origin = (a.strokeId, c.strokes.first { $0.id == a.strokeId }?.shape?.params ?? [:]) }
         guard let all = store.canvas?.strokes, let stroke = all.first(where: { $0.id == a.strokeId }),
               let params = frameParams(a), let next = rebuilt(stroke, params) else { return }
+        lastFrame = next.shape?.params
         store.previewStrokes(all.map { s in
             guard s.id == a.strokeId else { return s }
             var c = next; c.order = s.order; return c

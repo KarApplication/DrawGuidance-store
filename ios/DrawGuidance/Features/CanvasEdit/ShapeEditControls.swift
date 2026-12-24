@@ -91,7 +91,7 @@ struct ParamControlsBar: View {
                                 .accessibilityIdentifier("param_show_toggle")
                         }
                         // v64 K10 canlandır, çözüm adımları, gezegen (satır sonunda)
-                        ParamExtraChips(params: params, stroke: stroke, model: model, g: values["g"],
+                        ParamExtraChips(vm: vm, params: params, stroke: stroke, model: model, g: values["g"],
                                         hasSteps: params.error == nil && !model.steps(values).isEmpty, stepsOpen: $stepsOpen)
                         // v51 not almada vektör düzenleme yok
                         if store.canvas?.kind.isNotes != true {
@@ -105,8 +105,6 @@ struct ParamControlsBar: View {
                     .padding(.horizontal, 12)
                 }
                 if showOpen { ParamShowRow(params: params, model: model, raw: raw) }
-                // v64 K10 canlandırma (hareket ya da parametre tarama)
-                ParamAnimBar(params: params, stroke: stroke, model: model)
                 if stepsOpen && params.error == nil { ParamStepsBox(steps: model.steps(values)) }
                 // v64 K9 hata kutusu, uyarılar ve "Neler destekleniyor?"
                 if let e = params.error {

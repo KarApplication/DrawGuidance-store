@@ -53,7 +53,7 @@ struct SelectionMenu: View {
             Action(id: SelectionMenuIds.DELETE, label: L("delete_selection"), icon: "trash", danger: true) { vm.selection.delete() },
             Action(id: SelectionMenuIds.EDIT, label: L("mode_edit_pick"), icon: "pencil", selected: listOpen) { listOpen.toggle() },
         ]
-        // v64 canlandırılabilen şekilde Kopyala'dan sonra Canlandır (değerleri açar ve oynatır)
+        // v64 canlandırılabilen şekilde Kopyala'dan sonra Canlandır (alt panelde kendi sekmesini açar)
         if vm.canAnimateSelected() {
             list.insert(Action(id: SelectionMenuIds.ANIMATE, label: L("v64_anim_open"), icon: "play.circle") { vm.animateSelected() }, at: 3)
         }

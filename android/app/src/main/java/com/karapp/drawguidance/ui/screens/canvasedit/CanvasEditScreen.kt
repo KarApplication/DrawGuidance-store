@@ -232,6 +232,7 @@ fun CanvasEditScreen(
     val panel by viewModel.panel.collectAsState()
     val mode by viewModel.mode.collectAsState()
     val selectedIds by viewModel.selectedIds.collectAsState()
+    val animPanel by viewModel.paramShapes.panel.collectAsState()
     // v36 seçili şablon paneli (bağlam menüsünden Şablonlar penceresinde düzenlenir)
     val selectedPanelLeaf = remember(canvas, selectedIds) {
         if (selectedIds.size != 1) null else canvas?.strokes?.firstOrNull { it.id in selectedIds }?.shape?.panel?.leaf
@@ -1610,7 +1611,7 @@ fun CanvasEditScreen(
                 brushSettings = brush,
                 mode = mode,
                 elements = elements,
-                selectedIds = selectedIds,
+                selectedIds = if (animPanel != null) emptySet() else selectedIds,
                 viewport = viewport,
                 actions = actions,
                 visualVersion = visualVersion,
@@ -1778,7 +1779,8 @@ fun CanvasEditScreen(
                     if (id != null && id in ADD_ANCHORED) addAt(id, at)
                 }
             }
-            if (!kids && mode == EditMode.SELECT && selectedIds.isNotEmpty() && textDraft == null && formulaEditing == null) {
+            // v64 canlandırma oynarken seçim çerçevesi ve saydam menü şeklin üstünü örtmez
+            if (!kids && mode == EditMode.SELECT && selectedIds.isNotEmpty() && textDraft == null && formulaEditing == null && animPanel == null) {
                 val orderItems = (if (clipboardOn) listOf(
                     action(R.string.v56_clip_cut, Icons.Filled.ContentCut) { viewModel.cutSelected() },
                     action(R.string.v56_clip_copy, Icons.Filled.CopyAll) { viewModel.copySelected() },

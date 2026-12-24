@@ -267,6 +267,10 @@ struct V56PanelTabsHost: View {
         V56BottomPanelHost(tabs: tabs)
             .onChangeCompat(of: store.selectedIds.isEmpty) { _, empty in if empty { vm.closeObjectPanels() } }
             .onChangeCompat(of: vm.mode) { _, m in if m != .SELECT && m != .EDIT_PICK { vm.closeObjectPanels() } }
+            // v64 Canlandır sekmesi: şekil seçiliyken ve Seç/Düzenle'de açık kalır, başka yere geçince kapanır
+            .onChangeCompat(of: store.selectedIds) { _, ids in if let id = vm.animPanel, !ids.contains(id) { vm.shapes.paramShapes.closePanel() } }
+            .onChangeCompat(of: vm.mode) { _, m in if vm.animPanel != nil && m != .SELECT && m != .EDIT_PICK { vm.shapes.paramShapes.closePanel() } }
+            .onDisappear { vm.shapes.paramShapes.closePanel() }
     }
 
     private var tabs: [BottomTab] {
@@ -306,6 +310,10 @@ struct V56PanelTabsHost: View {
             }
             t.append(BottomTab(id: "vector_tools", icon: "scribble.variable", title: L(groupTitle), onClose: { vectorTools.closePanel() },
                                content: AnyView(V64VectorToolsPanel(vm: vm, vt: vectorTools))))
+        }
+        if let id = vm.animPanel {
+            t.append(BottomTab(id: "anim", icon: "play.circle", title: L("v64_anim_open"), onClose: { vm.shapes.paramShapes.closePanel() },
+                               content: AnyView(ParamAnimPanel(params: vm.shapes.paramShapes, store: store, strokeId: id))))
         }
         if liquify.target != nil {
             t.append(BottomTab(id: "liquify", icon: "water.waves", title: L("v56_liquify"), onClose: { liquify.cancel() },

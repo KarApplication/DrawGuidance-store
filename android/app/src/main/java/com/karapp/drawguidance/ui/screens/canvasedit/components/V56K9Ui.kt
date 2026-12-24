@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.shadow
+import androidx.compose.material.icons.filled.Animation
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Crop
 import androidx.compose.material.icons.filled.Image
@@ -116,6 +117,14 @@ fun rememberV56PanelTabs(
         com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolGroup.SELECT -> R.string.v64_vt_grp_select
         com.karapp.drawguidance.ui.screens.canvasedit.state.VectorToolGroup.PATH -> R.string.v64_vt_grp_path
     })
+    // v64 Canlandır: kendi sekmesi; şekil seçiliyken ve Seç/Düzenle'de açık kalır, başka yere geçince kapanır
+    val animId = viewModel.paramShapes.panel.collectAsState().value
+    val selectedNow = viewModel.selectedIds.collectAsState().value
+    val animTitle = stringResource(R.string.v64_anim_open)
+    LaunchedEffect(animId, selectedNow, mode) {
+        if (animId != null && (animId !in selectedNow || (mode != EditMode.SELECT && mode != EditMode.EDIT_PICK))) viewModel.paramShapes.closePanel()
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { viewModel.paramShapes.closePanel() } }
     val catTitles = objectTabs.associateWith { stringResource(it.title) }
     return buildList {
         if (objectMenuOpen) add(BottomTab("object", Icons.Filled.Category, objectTitle, { setObjectMenu(false) }) {
@@ -139,6 +148,7 @@ fun rememberV56PanelTabs(
         if (vectorOn) add(BottomTab("vector_tools", Icons.Filled.Gesture, vectorTitle, { viewModel.vectorTools.closePanel() }) {
             V64VectorToolsPanel(viewModel)
         })
+        if (animId != null) add(BottomTab("anim", Icons.Filled.Animation, animTitle, { viewModel.paramShapes.closePanel() }) { ParamAnimPanel(viewModel, animId) })
         if (liquifyOn) add(BottomTab("liquify", Icons.Filled.Waves, liquifyTitle, { viewModel.liquify.cancel() }) {
             V56LiquifyBar(viewModel.liquify)
         })

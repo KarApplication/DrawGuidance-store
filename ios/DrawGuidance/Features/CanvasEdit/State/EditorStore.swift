@@ -88,6 +88,7 @@ final class EditorStore: ObservableObject {
     var inSandbox: Bool { sandbox != nil }
 
     func beginSandbox() {
+        settled()
         guard let current = canvas, sandbox == nil else { return }
         sandbox = Sandbox(canvas: current, history: history, selection: selectedIds, dirty: dirty)
         history = EditHistory(maxSize: Budget3D.historyLimit(Self.MAX_HISTORY), coalesceWindowMs: Self.COALESCE_WINDOW_MS)
@@ -177,7 +178,14 @@ final class EditorStore: ObservableObject {
     /// v64 K4c yeni eklenen her çizim buradan geçer (Android `newStrokeHook`).
     var newStrokeHook: ((Stroke) -> [Stroke]?)?
 
-    func commit(_ updated0: [Stroke], coalesce: String? = nil, useArea: Bool = true) {
+    /// v64 canlandırma önizlemesi sürerken belge değişirse (sil, kopyala, geri al, sayfa…) önce önizleme biter; o anki
+    /// karenin değerleri belgeye yazılmaz. Verilen sayfaları temizlenmiş olarak döndürür (Android `previewGuard`).
+    var previewGuard: (([[Stroke]]) -> [[Stroke]])?
+    @discardableResult
+    private func settled(_ pages: [[Stroke]] = []) -> [[Stroke]] { previewGuard?(pages) ?? pages }
+
+    func commit(_ strokes: [Stroke], coalesce: String? = nil, useArea: Bool = true) {
+        let updated0 = settled([strokes])[0]
         guard let current = canvas else { return }
         let known = Set(current.strokes.map(\.id))
         let updated: [Stroke] = newStrokeHook.map { hook in updated0.flatMap { s in known.contains(s.id) ? [s] : (hook(s) ?? [s]) } } ?? updated0
@@ -223,7 +231,9 @@ final class EditorStore: ObservableObject {
     }
 
     /// Katmanları değiştirir; geri alınabilir.
-    func commitLayers(_ layers: [Layer], pages: [[Stroke]]? = nil, coalesce: String? = nil) {
+    func commitLayers(_ layers: [Layer], pages pages0: [[Stroke]]? = nil, coalesce: String? = nil) {
+        let clean = settled(pages0 ?? [])
+        let pages = pages0 == nil ? nil : clean
         guard let current = canvas else { return }
         let normalized = Layers.normalize(layers)
         let first = normalized[0].id
@@ -245,8 +255,9 @@ final class EditorStore: ObservableObject {
     }
 
     /// Belgeyi değiştirir (sayfalar, boyut, arka plan); [page] verilirse o sayfa açılır.
-    func commit(pages: [[Stroke]], width: Int, height: Int, background: String, coalesce: String? = nil, page: Int? = nil,
+    func commit(pages allPages: [[Stroke]], width: Int, height: Int, background: String, coalesce: String? = nil, page: Int? = nil,
                 pageBackgrounds: [PageBackground?]? = nil, shared: BackgroundSpec? = nil) {
+        let pages = settled(allPages)
         guard let current = canvas else { return }
         func withShared(_ st: DocumentState, _ c: CanvasUi) -> DocumentState {
             guard shared != nil else { return st }
@@ -263,6 +274,7 @@ final class EditorStore: ObservableObject {
 
     /// v40 ortak arka plan resminin yeri ve boyu (geri alınabilir).
     func commitSharedBackground(_ spec: BackgroundSpec, coalesce: String? = nil) {
+        settled()
         guard let current = canvas, current.background != spec else { return }
         let full = spec.withImageTransformOf(current.background) != current.background
         var before = stateOf(current); before.sharedBackground = current.background; before.sharedBackgroundFull = full
@@ -277,6 +289,7 @@ final class EditorStore: ObservableObject {
 
     /// v64 K23 not tuvalinin ders kapsamı (`basic`: Temel); tek geri alma adımı, çizimlere dokunmaz.
     func commitLessonScope(_ basic: Bool) {
+        settled()
         guard let current = canvas, current.pageSettings.basicLessons != basic else { return }
         var c = current; c.pageSettings.basicLessons = basic
         canvas = c
@@ -316,7 +329,8 @@ final class EditorStore: ObservableObject {
     }
 
     /// Görüntüyü değiştirmeyen, geçmişe girmeyen veri güncellemesi.
-    func applySilently(_ strokes: [Stroke]) {
+    func applySilently(_ strokes0: [Stroke]) {
+        let strokes = settled([strokes0])[0]
         guard let current = canvas else { return }
         var pages = current.pages
         if pages.indices.contains(current.currentPage) { pages[current.currentPage] = strokes }
@@ -327,6 +341,7 @@ final class EditorStore: ObservableObject {
     /// v59 K23 ortak yayın: karşıdan gelen değişiklik (Android `applyRemote`). [page] sayfası [shown] olur (geçmişe girmez);
     /// [forHistory] geçmişteki her duruma uygulanır, geri al yalnız kişinin kendi değişikliğini geri alır.
     func applyRemote(page: Int, shown: [Stroke], forHistory: LiveDiff.Diff) {
+        settled()
         history.transform { st in var t = st; t.pages = CollabSync.transformPages(st.pages, page: page, forHistory); return t }
         defer { refreshHistoryFlags() }
         guard let current = canvas, current.pages.indices.contains(page), current.pages[page] != shown else { return }
@@ -339,6 +354,7 @@ final class EditorStore: ObservableObject {
 
     @discardableResult
     func undo() -> Bool {
+        settled()
         guard let current = canvas, let state = history.undo() else { return false }
         apply(current, state)
         refreshHistoryFlags()
@@ -347,6 +363,7 @@ final class EditorStore: ObservableObject {
 
     @discardableResult
     func redo() -> Bool {
+        settled()
         guard let current = canvas, let state = history.redo() else { return false }
         apply(current, state)
         refreshHistoryFlags()
@@ -357,6 +374,7 @@ final class EditorStore: ObservableObject {
 
     /// Açık sayfayı değiştirir (geçmişe girmez).
     func showPage(_ index: Int) {
+        settled()
         guard let current = canvas, current.pages.indices.contains(index), index != current.currentPage else { return }
         selectedIds = []
         var c = current; c.currentPage = index
@@ -369,6 +387,7 @@ final class EditorStore: ObservableObject {
     }
 
     func saveNow() {
+        settled()
         if sandbox != nil { return }
         guard let c = canvas else { return }
         saveQueue?.enqueue(canvasLocalId, c.pages, c.width, c.height, true, c.backgroundColorHex, c.currentPage, c.layers)
@@ -378,6 +397,7 @@ final class EditorStore: ObservableObject {
 
     /// Kılavuz gibi geçmişe girmeyen görünüm ayarları.
     func updateCanvas(_ block: (CanvasUi) -> CanvasUi) {
+        settled()
         guard let current = canvas else { return }
         canvas = block(current)
         visualVersion += 1

@@ -117,6 +117,12 @@ class ParamShapeController(
     /** v64 F7 şekillerin bu oturumdaki son canlandırma ayarı (sayfa GIF/MP4 olarak kaydedilirken kullanılır). */
     val lastAnim = HashMap<String, Anim>()
     private var animJob: kotlinx.coroutines.Job? = null
+    private val _panel = MutableStateFlow<String?>(null)
+    /** Alt paneldeki Canlandır sekmesinin açık olduğu şekil (kapalıysa null). */
+    val panel: StateFlow<String?> = _panel.asStateFlow()
+
+    init { store.previewGuard = ::settle }
+
     private val animScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main.immediate + kotlinx.coroutines.SupervisorJob())
 
     /** Seçili şekil canlandırılabilir mi (hareketi ya da taranacak parametresi var mı). */
@@ -127,15 +133,53 @@ class ParamShapeController(
 
     /** Canlandırmayı başlatır: hareketi olan şekilde zaman, yoksa ilk taranabilir parametre. */
     fun startAnim(sweep: String? = null) {
-        val stroke = selected() ?: return
+        val stroke = target() ?: return
         val m = model(stroke) ?: return
         val v = m.values(raw(stroke))
         val motion = m.motionPeriod(v)
         val key = sweep ?: if (motion == null) m.sweepable(v).firstOrNull()?.key else null
         if (motion == null && key == null) return
-        val period = if (key != null) 4.0 else motion!!.coerceIn(0.3, 30.0)
-        _anim.value = Anim(stroke.id, sweep = key, period = period, trace = _anim.value?.trace ?: false, speed = _anim.value?.speed ?: 1f)
+        val prev = _anim.value ?: lastAnim[stroke.id]
+        _anim.value = Anim(stroke.id, sweep = key, period = periodOf(key, motion), loop = prev?.loop ?: true, trace = prev?.trace ?: false, speed = prev?.speed ?: 1f)
         frame()
+        runClock()
+    }
+
+    private fun periodOf(sweep: String?, motion: Double?): Double = if (sweep != null || motion == null) 4.0 else motion.coerceIn(0.3, 30.0)
+
+    /** Panelin şekli; panel kapalıysa seçili şekil. */
+    private fun target(): Stroke? = _panel.value?.let { id -> store.canvas.value?.strokes?.firstOrNull { it.id == id } } ?: selected()
+
+    /** v64 Canlandır sekmesini açar ve oynatır (şekil düzenlemeye girilmez). */
+    fun openPanel(stroke: Stroke) {
+        if (!canAnimate(stroke)) return
+        if (_panel.value != stroke.id) stopAnim()
+        _panel.value = stroke.id
+        startAnim()
+    }
+
+    /** Sekme kapanır; şekil eski haline döner. */
+    fun closePanel() { stopAnim(); _panel.value = null }
+
+    /** Sekmede gösterilen ayarlar: süren canlandırma ya da (oynamıyorken) son ayarlarla bekleyen hali. */
+    fun shown(stroke: Stroke): Anim? {
+        _anim.value?.takeIf { it.strokeId == stroke.id }?.let { return it }
+        val m = model(stroke) ?: return null
+        val v = m.values(raw(stroke))
+        val motion = m.motionPeriod(v)
+        val last = lastAnim[stroke.id]
+        val sweep = last?.sweep?.takeIf { k -> m.sweepable(v).any { it.key == k } } ?: if (motion == null) m.sweepable(v).firstOrNull()?.key ?: return null else null
+        return Anim(stroke.id, playing = false, speed = last?.speed ?: 1f, loop = last?.loop ?: true, trace = last?.trace ?: false, sweep = sweep, period = periodOf(sweep, motion))
+    }
+
+    /** Ayar değişikliği: canlandırma yoksa bekleyen halinden başlatılır (oynatmadan). */
+    private fun change(f: (Anim) -> Anim) {
+        val a = _anim.value ?: target()?.let(::shown) ?: return
+        _anim.value = f(a)
+        if (animJob == null) runClock()
+    }
+
+    private fun runClock() {
         animJob?.cancel()
         animJob = animScope.launch {
             var last = android.os.SystemClock.uptimeMillis()
@@ -153,15 +197,33 @@ class ParamShapeController(
         }
     }
 
-    fun togglePlay() { _anim.value?.let { _anim.value = it.copy(playing = !it.playing) } }
-    fun setSpeed(speed: Float) { _anim.value?.let { _anim.value = it.copy(speed = speed) } }
-    fun toggleLoop() { _anim.value?.let { _anim.value = it.copy(loop = !it.loop) } }
-    fun toggleTrace() { _anim.value?.let { _anim.value = it.copy(trace = !it.trace); frame() } }
+    /** Döngüsüz bitmiş canlandırma yeniden baştan oynar. */
+    fun togglePlay() = change { it.copy(playing = !it.playing, t = if (!it.playing && !it.loop && it.t >= it.period) 0.0 else it.t) }
+    fun setSpeed(speed: Float) = change { it.copy(speed = speed) }
+    fun toggleLoop() = change { it.copy(loop = !it.loop) }
+    fun toggleTrace() { change { it.copy(trace = !it.trace) }; if (store.inPreview) frame() }
     /** Zaman çubuğu: [fraction] 0..1 (bir tur içinde). */
-    fun seek(fraction: Float) { _anim.value?.let { _anim.value = it.copy(t = it.period * fraction.coerceIn(0f, 1f), playing = false); frame() } }
+    fun seek(fraction: Float) { change { it.copy(t = it.period * fraction.coerceIn(0f, 1f), playing = false) }; frame() }
     fun setSweep(key: String?) { startAnim(key) }
 
-    /** Canlandırmayı durdurur; şekil eski haline döner. */
+    /** Durdur: şekil eski haline ve zaman başa döner, sekme ve ayarlar kalır. */
+    fun resetAnim() {
+        val a = _anim.value ?: return
+        _anim.value = a.copy(t = 0.0, playing = false)
+        store.endPreview()
+    }
+
+    /** Belge değişmeden önce ([EditorStore.previewGuard]): önizleme biter, kare değerleri özgün değerlere çevrilir. */
+    private fun settle(pages: List<List<Stroke>>): List<List<Stroke>> {
+        if (_anim.value == null || !store.inPreview) return pages
+        val shownParams = lastFrame
+        val base = origin?.second.orEmpty()
+        resetAnim()
+        if (shownParams == null) return pages
+        return pages.map { page -> page.map { s -> if (s.shape?.params == shownParams) (rebuilt(s, base) ?: s).copy(order = s.order) else s } }
+    }
+
+    /** Canlandırmayı bitirir; şekil eski haline döner. */
     fun stopAnim() {
         animJob?.cancel(); animJob = null
         _anim.value?.let { lastAnim[it.strokeId] = it }
@@ -193,6 +255,7 @@ class ParamShapeController(
             (if (a.trace) mapOf(com.karapp.drawguidance.content.library.science.ParamValues.TRACE to "1") else emptyMap())
     }
 
+    private var lastFrame: Map<String, String>? = null
     private var origin: Pair<String, Map<String, String>>? = null
     private fun originalRaw(id: String): Map<String, String>? = origin?.takeIf { it.first == id }?.second
 
@@ -203,6 +266,7 @@ class ParamShapeController(
         val stroke = (store.canvas.value?.strokes)?.firstOrNull { it.id == a.strokeId } ?: return
         val params = frameParams(a) ?: return
         val next = rebuilt(stroke, params) ?: return
+        lastFrame = next.shape?.params
         val all = store.canvas.value?.strokes ?: return
         store.previewStrokes(all.map { if (it.id == a.strokeId) next.copy(order = it.order) else it })
     }
