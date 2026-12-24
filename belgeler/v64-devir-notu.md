@@ -364,6 +364,14 @@ Android testleri 8 GB ortamda: `--max-workers=1`, `-Pkotlin.compiler.execution.s
 - Betikler `tools/sunucu/`: `ilk-acilis.sh`, `eski-sunucudan-aktar.sh`, `yedek-gonder.sh`.
 - **31 Aralık'tan sonra (Ahmet):** eski sunucuyu kapat; `dg-kurulum` hizmet hesabını devre dışı bırak ve PC'deki anahtar dosyasını sil. `dg-aktarim-ssh` güvenlik duvarı kuralı kapalı, silinebilir.
 
+## 24 Aralık akşamı (tamam)
+
+- **Canlandır** seçimin saydam menüsünde (Android `SelectionMenuIds.ANIMATE`, iOS `SelectionMenu.swift`); menü iptal çarpısını örtmez (boşluk 32 dp). Alt panelin yeni yerleşimi (seçenekler yan yana) önerildi; Ahmet eklenmesini istemedi, panel olduğu gibi kaldı.
+- **Hazır şablon çevirileri:** 75 metin 8 dilde eksikti (fizik, kimya, alışveriş, sınav, okuma, kelime, zaman çizelgesi). Kaynak `tools/i18n/templates.txt`, tablolara `tools/i18n/add.py` ekler, ardından iOS için `convert.py`. Test `V64TemplateLanguageTest`. Fizik şablonunda menzil satırı okun altına alındı.
+- **Web belgeleri:** `tools/web-docs/more.txt` + `more.py`: araç çubuğunda düğmesi olmayan (pencere, panel, seçim menüsü) araçlar ve bütün katalog listeleri (fırçalar, şekiller, ders şekilleri, formüller, diyagramlar, 3B şekiller, karakter ve mekânlar). `build.py` kendisi çağırır; seslendirilmiş `docs.json`'a ayrıca uygulanabilir. `library.tsv` kitaplık dökümüdür: yeni kütüphane şekli eklenince yeniden üretilmeli. Toplam 438 araç.
+- **Site:** videolar Google Drive'dan (bağlantılar yönetim panelinde **Videolar**), yazılara yorum (tablo `blog_comments`, yayında `npm run db:migrate`), ana sayfada yana kayan yazılar, Yenilikler'de kart düzeni. Altyazılı videolar PC'de `drive-videolari\<dil>\`.
+- **Mağaza görselleri:** `tools/store-shots/` (`texts.json`, `render.cjs`), ham ekranlar Android'de `V64StoreShotsTest`, iOS'ta `ios-shots.yml`. Kazakça dahil 8 uygulama dili; Pencapça (Şahmuki) metin, ekranlar İngilizce.
+
 ## Bilinen eksikler
 
 - iOS'ta arayüzü olmayan özellikler: Arka planla uyumla, Mekâna yerleştir.
