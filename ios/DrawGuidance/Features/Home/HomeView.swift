@@ -193,6 +193,23 @@ private struct HomeTab: View {
                 debugLive = true
             } else { onOpen(c) }
         }
+        // Mağaza görüntüsü: `-dg3d` 3B çizimi örnek çizimle açar
+        .task {
+            guard ProcessInfo.processInfo.arguments.contains("-dg3d") else { return }
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            new3d = true
+        }
+        // Mağaza görüntüsü: `-dgPackage DOSYA [-dgName AD]` Android'in ürettiği paylaşım paketini (.dgpack) kurup açar
+        .task {
+            let a = ProcessInfo.processInfo.arguments
+            guard let i = a.firstIndex(of: "-dgPackage"), i + 1 < a.count, let data = FileManager.default.contents(atPath: a[i + 1]) else { return }
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            var ids: [String: String] = [:]
+            guard let message = try? ShareWire.decode(data), let pkg = try? SharePackage.decode(message),
+                  let id = try? SharePackages(store: store).install(pkg, ids: &ids), var c = store.getCanvas(id) else { return }
+            if let n = a.firstIndex(of: "-dgName"), n + 1 < a.count { c.name = a[n + 1]; store.save(c) }
+            onOpen(c)
+        }
         .fullScreenCover(isPresented: $debugLive) { LiveCanvasView() }
         #endif
     }

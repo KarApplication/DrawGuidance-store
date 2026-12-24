@@ -162,6 +162,13 @@ struct CanvasEditScreen: View {
             try? await Task.sleep(nanoseconds: 4_000_000_000)
             if vm.panel != t { vm.togglePanel(t) }
         }
+        // Mağaza görüntüsü: `-dgMode ADD` ile düzenleyici o modda açılır
+        .task {
+            let a = ProcessInfo.processInfo.arguments
+            guard let i = a.firstIndex(of: "-dgMode"), i + 1 < a.count, let m = EditMode(rawValue: a[i + 1]) else { return }
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            vm.chooseMode(m)
+        }
         // Mağaza görüntüsü: `-dgTutorial GRUP [-dgSteps N]` eğitimi hızlı oynatır; `-dgChallenge` çocuk görevini başlatır
         .task {
             let a = ProcessInfo.processInfo.arguments

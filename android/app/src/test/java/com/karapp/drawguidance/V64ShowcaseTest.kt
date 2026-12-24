@@ -49,6 +49,8 @@ import kotlin.math.sin
  * v64 web sitesindeki örnek videoların kareleri: ayrıntılı çizimler (tools/web-docs/showcase klasörü), uygulamanın hazır
  * çizgi roman ve ders şablonları ve örnek 3B çizim, düzenleyicinin içinde baştan sona yapılır. Yalnız
  * `DG_SHOWCASE=<sahne klasörü>`, `DG_DOCS=<çıktı>` ve `DG_SCENE=<sahne>` ile çalışır; dil `DG_DOCS_LANG`.
+ * `DG_PACKAGES=<klasör>` verilirse kare çekilmez: çizim bir kez kurulur ve paylaşım paketi (`<sahne>.dgpack`) olarak
+ * yazılır; mağaza görüntüleri iki platformda bu paketten açılır.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -70,13 +72,15 @@ class V64ShowcaseTest : V32EditorBase() {
         return b
     }
 
+    private val packages: File? get() = System.getenv("DG_PACKAGES")?.let(::File)
+
     private fun shoot(b: Bitmap = grab()) {
         File(out, "f%05d.jpg".format(frame++)).outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 90, it) }
         b.recycle()
     }
 
     /** Bir kare (50 ms) ilerler ve çeker. */
-    private fun tick() { advanceMain(FRAME); shoot() }
+    private fun tick() { advanceMain(FRAME); if (packages == null) shoot() }
 
     @Test
     fun record() {
@@ -98,7 +102,7 @@ class V64ShowcaseTest : V32EditorBase() {
         play(kind, d.getJSONArray("steps").objects().mapIndexed { i, s ->
             Step(s.getString("key"), EditMode.valueOf(s.getString("mode")).takeIf { kind != CanvasKind.NOTES && kind != CanvasKind.KIDS }) {
                 if (i == 0 && paper != null) { host.setPaperGradient(GradientSpec(paper, 90f)); pause(400) }
-                items(s.getJSONArray("items").objects(), s.getDouble("seconds") * 1000)
+                items(s.getJSONArray("items").objects(), if (packages == null) s.getDouble("seconds") * 1000 else 0.0)
             }
         })
     }
@@ -288,11 +292,26 @@ class V64ShowcaseTest : V32EditorBase() {
             while (vm().tutorial.ui.value?.running == true && System.currentTimeMillis() < deadline) tick()
             failure?.let { e -> throw AssertionError("${s.key}: $e", e) }
             repeat(if (i == steps.lastIndex) 50 else 6) { Thread.sleep(20); tick() }
+            packages?.let { dir -> if (i == steps.lastIndex) savePackage(dir) else compose.runOnIdle { vm().tutorial.next() }; continue }
             File(out, "step-${i + 1}.jpg").writeBytes(File(out, "f%05d.jpg".format(frame - 1)).readBytes())
             if (i < steps.lastIndex) compose.runOnIdle { vm().tutorial.next() }
         }
         File(out, "marks.tsv").writeText(marks.joinToString("\n"))
         compose.runOnIdle { TutorialCapture.cardHidden = false }
+    }
+
+    private fun savePackage(dir: File) {
+        val snap = live()
+        val k = GlobalContext.get()
+        val repo = k.get<CanvasRepository>()
+        val pkg = runBlocking {
+            val c = repo.createCanvas(snap.name, snap.width, snap.height, "#FFFFFF", aiEnabled = false, kind = snap.kind)
+            repo.saveDocument(c.localId, snap.pages, snap.width, snap.height, true, snap.backgroundColorHex, snap.currentPage, snap.layers)
+            repo.saveBackgroundSpec(c.localId, snap.background, snap.pageBackgrounds)
+            k.get<com.karapp.drawguidance.data.share.SharePackages>().canvasPackage(c.localId, com.karapp.drawguidance.data.share.ShareWire.TYPE_CANVAS, "p", "")!!
+        }
+        dir.mkdirs()
+        File(dir, "${System.getenv("DG_SCENE")}.dgpack").writeBytes(pkg.encode(com.karapp.drawguidance.data.share.ShareWire.PACKAGE))
     }
 
     // ------------------------------------------------------------------ 3B çizim

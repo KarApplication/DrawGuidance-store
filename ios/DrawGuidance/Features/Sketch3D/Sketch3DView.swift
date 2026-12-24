@@ -143,6 +143,13 @@ struct Sketch3DView: View {
         .onAppear {
             if showIntro && !ProcessInfo.processInfo.arguments.contains("-uiTesting") && !UserDefaults.standard.bool(forKey: Self.INTRO_KEY) { introOpen = true }
         }
+        #if DEBUG
+        .task {
+            guard ProcessInfo.processInfo.arguments.contains("-dg3d") else { return }
+            for _ in 0..<40 where vm.model == nil { try? await Task.sleep(nanoseconds: 250_000_000) }
+            vm.openExample()
+        }
+        #endif
         .sheet(item: Binding(get: { shareURL.map { ShareItem3(url: $0) } }, set: { shareURL = $0?.url })) { item in ShareSheet(items: [item.url]) }
         .alert(L("model3d_rename"), isPresented: $renaming) {
             TextField(L("model3d_name"), text: $nameText)

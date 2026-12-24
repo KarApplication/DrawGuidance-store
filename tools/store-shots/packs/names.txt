@@ -1,0 +1,6 @@
+id|tr|en|hi|ru|zh|ja|ko|kk
+vector-city|Günbatımında şehir|City at sunset|सूर्यास्त में शहर|Город на закате|日落城市|夕暮れの街|노을 지는 도시|Күн батқандағы қала
+vector-isometric|İzometrik mahalle|Isometric district|आइसोमेट्रिक मोहल्ला|Изометрический район|等距街区|アイソメトリックの街|아이소메트릭 동네|Изометриялық аудан
+art-lighthouse|Gece feneri|Night lighthouse|रात का लाइटहाउस|Ночной маяк|夜晚的灯塔|夜の灯台|밤의 등대|Түнгі маяк
+art-sunflowers|Ayçiçekleri|Sunflowers|सूरजमुखी|Подсолнухи|向日葵|ひまわり|해바라기|Күнбағыстар
+kids-ocean|Denizin altı|Under the sea|समुद्र के नीचे|Подводный мир|海底世界|海の中|바닷속|Теңіз асты

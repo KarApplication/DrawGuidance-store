@@ -22,6 +22,15 @@ Bu rehber iki durumu anlatır: **A)** çalışan siteyi güncellemek, **B)** sı
 
 **Geri alma:** Vercel → **Deployments** → önceki dağıtım → **Promote to Production**. Saniyeler sürer. Göçler yalnız ekleme yaptığı için veritabanını geri almak gerekmez.
 
+### v64'te bir kez yapılacaklar
+
+- **Göç zorunlu:** `npm run db:migrate` yorum tablosunu ve video ayarını ekler. Yapılmazsa site açılır, ama yorum bölümü görünmez ve panelde
+  video kaydedilemez.
+- **Belge videoları Google Drive'da:** `drive-videolari` klasörünü Drive'a yükleyin, klasörü "Bağlantıya sahip olan herkes: Görüntüleyen"
+  yapın. Bağlantıları yönetim panelinde **Videolar** sayfasına girin (tek tek ya da toplu: her satıra `tr/vector-city.mp4 bağlantı`).
+  Bağlantısı girilmeyen videonun yerinde kapak resmi görünür; dağıtım videoları beklemez.
+- **Yorumlar:** yeni yorumlar panelde **Yorumlar** sayfasında onay bekler.
+
 ## B. Sıfırdan kurulum
 
 ### 1. Proje
@@ -84,7 +93,8 @@ pg_restore --no-owner --no-privileges -d "$YENI_DATABASE_URL" site.dump
 |---|---|
 | `/` | Tarayıcı diline yönlenir |
 | `/tr`, `/en`, `/ar`, `/hi` | Açılır; Arapça sağdan sola |
-| `/tr/docs` | Dokümantasyon ve videolar (v64) |
+| `/tr/docs` | Dokümantasyon; bağlantısı girilmiş videolar Drive oynatıcısıyla açılır |
+| `/tr/blog` ve bir yazı | Kart düzeni; yazının altında yorum formu ve "Tavsiye edilen yazılar" |
 | `/tr/privacy`, `/tr/delete-account` | Açılır (mağazalar denetler) |
 | `/app-ads.txt`, `/robots.txt`, `/sitemap.xml`, `/.well-known/security.txt` | 200 |
 | `/tr/contact` | Deneme iletisi panelde **Mesajlar**'da görünür |
