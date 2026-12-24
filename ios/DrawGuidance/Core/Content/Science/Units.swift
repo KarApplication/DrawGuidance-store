@@ -58,7 +58,7 @@ enum Units {
     static func text(_ raw: [String: String], _ s: String) -> String {
         if !active(raw) || !s.contains(where: { $0.isASCII && $0.isNumber }) { return s }
         let bases = TABLE.keys.filter { chosen(raw, $0) != nil }.sorted { ($0.count, $1) > ($1.count, $0) }
-        let pat = "(?<![\\d,.])([−-]?\\d+(?:,\\d+)?)( ?)(" + bases.map { NSRegularExpression.escapedPattern(for: $0) }.joined(separator: "|") + ")(?![\\p{L}\\p{M}/·²³⁻¹⁰^\\d])"
+        let pat = "(?<![\\d,.])([−-]?\\d+(?:[.,]\\d+)?)( ?)(" + bases.map { NSRegularExpression.escapedPattern(for: $0) }.joined(separator: "|") + ")(?![\\p{L}\\p{M}/·²³⁻¹⁰^\\d])"
         guard let re = try? NSRegularExpression(pattern: pat) else { return s }
         let ns = s as NSString
         var out = "", last = 0

@@ -68,7 +68,7 @@ object Units {
     fun text(raw: Map<String, String>, s: String): String {
         if (!active(raw) || s.none { it.isDigit() }) return s
         val bases = TABLE.keys.filter { chosen(raw, it) != null }.sortedByDescending { it.length }
-        val re = Regex("(?<![\\d,.])([−-]?\\d+(?:,\\d+)?)( ?)(" + bases.joinToString("|") { Regex.escape(it) } + ")(?![\\p{L}\\p{M}/·²³⁻¹⁰^\\d])")
+        val re = Regex("(?<![\\d,.])([−-]?\\d+(?:[.,]\\d+)?)( ?)(" + bases.joinToString("|") { Regex.escape(it) } + ")(?![\\p{L}\\p{M}/·²³⁻¹⁰^\\d])")
         return re.replace(s) { m ->
             val o = chosen(raw, m.groupValues[3])!!; val x = m.groupValues[1].replace(',', '.').replace('−', '-').toDouble()
             val diff = s.substring(0, m.range.first).substringAfterLast(';').contains('Δ')

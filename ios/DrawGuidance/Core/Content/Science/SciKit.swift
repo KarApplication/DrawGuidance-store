@@ -65,6 +65,11 @@ enum SciLang {
     nonisolated(unsafe) static var look: (String, String) -> String = { _, s in s }
     static let KEEP = "\u{200B}"
     static func name(_ lang: String, _ s: String) -> String { look(lang, s) }
+    /// Ondalık işareti: Türkçe, Rusça ve Kazakçada virgül, öteki dillerde nokta.
+    nonisolated(unsafe) static var decimal = ","
+    /// Şeklin içindeki yazı uygulamanın dilinde (tek harfli simgeler ve formüller olduğu gibi kalır).
+    static func drawn(_ s: String) -> String { s.hasSuffix(KEEP) || !hasWord(s) ? s : look("", s) }
+    private static func hasWord(_ s: String) -> Bool { var n = 0; for c in s { n = c.isLetter && c.isLowercase ? n + 1 : 0; if n >= 3 { return true } }; return false }
 }
 
 struct Pen {
@@ -83,7 +88,7 @@ struct Pen {
     @discardableResult func dot(_ x: Double, _ y: Double, _ r: Double = 0.014, _ color: String = INK_COLOR) -> Part { circle(x, y, r).fill(color).noStroke() }
     func hatch(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double, _ side: Double = 1) { b.hatch(Float(x1), Float(y1), Float(x2), Float(y2), side: Float(side)) }
     func coil(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double, _ turns: Int, _ r: Double) { b.coil(Float(x1), Float(y1), Float(x2), Float(y2), turns: turns, r: Float(r)) }
-    func tw(_ s: String, _ size: Double) -> Double { Double(Lb.width(s, Float(size))) }
+    func tw(_ s: String, _ size: Double) -> Double { Double(Lb.width(SciLang.drawn(s), Float(size))) }
     func ray(_ xy: [Double], _ color: String = Sc.RAY) { b.ray(xy.map { Float($0) }, color: color) }
 
     @discardableResult func txt(_ x: Double, _ y: Double, _ s: String, _ size: Double = 0.055, _ color: String = INK_COLOR) -> Part { lb.c(Float(x), Float(y), s, Float(size), color == INK_COLOR ? nil : color) }

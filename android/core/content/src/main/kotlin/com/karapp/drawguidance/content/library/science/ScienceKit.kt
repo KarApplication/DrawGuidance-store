@@ -51,15 +51,15 @@ internal class Lb(private val b: VectorBuilder, w: Float, h: Float, private val 
     private val k = sqrt(w * h) / min(w, h)
 
     /** Sol-üst çapalı yazı. */
-    fun t(x: Float, y: Float, s: String, size: Float = 0.08f, color: String? = null) = b.text(x, y, conv(s), size * k, color)
+    fun t(x: Float, y: Float, s: String, size: Float = 0.08f, color: String? = null) = b.text(x, y, conv(SciLang.drawn(s)), size * k, color)
 
     /** ([cx],[cy]) merkezli yazı (genişlik yaklaşık). */
     fun c(cx: Float, cy: Float, s: String, size: Float = 0.08f, color: String? = null) =
-        conv(s).let { b.text(cx - width(it, size) / 2f, cy - size * 0.52f, it, size * k, color) }
+        conv(SciLang.drawn(s)).let { b.text(cx - width(it, size) / 2f, cy - size * 0.52f, it, size * k, color) }
 
     /** Sağa yaslı yazı: sağ kenarı [rx]. */
     fun r(rx: Float, cy: Float, s: String, size: Float = 0.08f, color: String? = null) =
-        conv(s).let { b.text(rx - width(it, size), cy - size * 0.52f, it, size * k, color) }
+        conv(SciLang.drawn(s)).let { b.text(rx - width(it, size), cy - size * 0.52f, it, size * k, color) }
 
     companion object {
         /** v64 K13 alt simgeli yazının genişliği (yaklaşık). */

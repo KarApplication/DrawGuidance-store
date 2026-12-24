@@ -15,6 +15,9 @@ import java.util.Locale
 object I18n {
     const val DEFAULT = "tr"
 
+    /** Ondalık virgül kullanan diller. */
+    private val COMMA = setOf("tr", "ru", "kk")
+
     @Volatile
     var language: String = DEFAULT
         private set
@@ -27,6 +30,7 @@ object I18n {
         val c = AppLanguage.of(code).code
         com.karapp.drawguidance.content.library.science.chem.MoleculeNames.language = c // v64 K13 molekül adları
         com.karapp.drawguidance.content.library.science.SciLang.look = ::label // v64 K13 organ etiketleri
+        com.karapp.drawguidance.content.library.science.SciLang.decimal = if (c in COMMA) ',' else '.'
         if (c == language && (c == DEFAULT || table.isNotEmpty())) return
         // v56 K10: dilin tablosunda olmayan metin Türkçe kalmasın diye İngilizce tablo alta serilir
         table = when (c) {

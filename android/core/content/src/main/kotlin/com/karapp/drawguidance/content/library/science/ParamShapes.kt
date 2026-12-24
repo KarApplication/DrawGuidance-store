@@ -503,12 +503,12 @@ abstract class ParamModel(
             return if (r == round(r) && abs(r) < 1e15) r.toLong().toString() else String.format(Locale.ROOT, "%.6f", r).trimEnd('0').trimEnd('.')
         }
 
-        /** Gösterilen sayı: en çok [dec] ondalık, Türkçe virgül. */
+        /** Gösterilen sayı: en çok [dec] ondalık, ondalık işareti uygulamanın dilinde. */
         fun num(v: Double, dec: Int = 2): String {
             if (!v.isFinite()) return "∞"
             val r = round(v * Math.pow(10.0, dec.toDouble())) / Math.pow(10.0, dec.toDouble())
             val s = if (r == round(r)) r.toLong().toString() else String.format(Locale.ROOT, "%.${dec}f", r).trimEnd('0').trimEnd('.')
-            return s.replace('.', ',').replace("-", "−")
+            return s.replace('.', SciLang.decimal).replace("-", "−")
         }
     }
 }

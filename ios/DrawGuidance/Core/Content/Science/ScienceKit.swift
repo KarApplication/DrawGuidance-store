@@ -37,17 +37,17 @@ struct Lb {
 
     @discardableResult
     func t(_ x: Float, _ y: Float, _ s: String, _ size: Float = 0.08, _ color: String? = nil) -> VectorBuilder.Part {
-        b.text(x, y, conv(s), size * k, color: color)
+        b.text(x, y, conv(SciLang.drawn(s)), size * k, color: color)
     }
 
     @discardableResult
     func c(_ cx: Float, _ cy: Float, _ s: String, _ size: Float = 0.08, _ color: String? = nil) -> VectorBuilder.Part {
-        let s = conv(s); return b.text(cx - Lb.width(s, size) / 2, cy - size * 0.52, s, size * k, color: color)
+        let s = conv(SciLang.drawn(s)); return b.text(cx - Lb.width(s, size) / 2, cy - size * 0.52, s, size * k, color: color)
     }
 
     @discardableResult
     func r(_ rx: Float, _ cy: Float, _ s: String, _ size: Float = 0.08, _ color: String? = nil) -> VectorBuilder.Part {
-        let s = conv(s); return b.text(rx - Lb.width(s, size), cy - size * 0.52, s, size * k, color: color)
+        let s = conv(SciLang.drawn(s)); return b.text(rx - Lb.width(s, size), cy - size * 0.52, s, size * k, color: color)
     }
 
     /// v64 K13 alt simgeli yazının genişliği (yaklaşık).

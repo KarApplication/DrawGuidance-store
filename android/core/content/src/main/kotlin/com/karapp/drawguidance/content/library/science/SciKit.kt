@@ -73,6 +73,11 @@ object SciLang {
     internal const val KEEP = "\u200B"
     @Volatile var look: (String, String) -> String = { _, s -> s }
     internal fun name(lang: String, s: String): String = look(lang, s)
+    /** Ondalık işareti: Türkçe, Rusça ve Kazakçada virgül, öteki dillerde nokta. */
+    @Volatile var decimal: Char = ','
+    /** Şeklin içindeki yazı uygulamanın dilinde (tek harfli simgeler ve formüller olduğu gibi kalır). */
+    internal fun drawn(s: String): String = if (s.endsWith(KEEP) || !hasWord(s)) s else look("", s)
+    private fun hasWord(s: String): Boolean { var n = 0; for (c in s) { n = if (c.isLetter() && c.isLowerCase()) n + 1 else 0; if (n >= 3) return true }; return false }
 }
 
 /** Birim kutuya değil sanal tuvale Double koordinatlarla çizen kalem. */
@@ -91,7 +96,7 @@ internal class Pen(val b: VectorBuilder, val lb: Lb) {
     fun hatch(x1: Double, y1: Double, x2: Double, y2: Double, side: Double = 1.0) { b.hatch(x1.toFloat(), y1.toFloat(), x2.toFloat(), y2.toFloat(), side.toFloat()) }
     fun coil(x1: Double, y1: Double, x2: Double, y2: Double, turns: Int, r: Double) { b.coil(x1.toFloat(), y1.toFloat(), x2.toFloat(), y2.toFloat(), turns, r.toFloat()) }
     /** Yazının yaklaşık genişliği. */
-    fun tw(s: String, size: Double): Double = lb.width(s, size.toFloat()).toDouble()
+    fun tw(s: String, size: Double): Double = lb.width(SciLang.drawn(s), size.toFloat()).toDouble()
     fun ray(xy: List<Double>, color: String = Sc.RAY) { b.ray(*FloatArray(xy.size) { xy[it].toFloat() }, color = color) }
 
     /** Ortalı ve sola dayalı yazı. */

@@ -451,7 +451,7 @@ class ParamModel: ParamShapeModel {
         let p = pow(10.0, Double(dec))
         let r = (v * p).rounded(.toNearestOrEven) / p
         let s = r == r.rounded(.toNearestOrEven) && abs(r) < 1e15 ? String(Int64(r)) : trimZeros(String(format: "%.\(dec)f", r))
-        return s.replacingOccurrences(of: ".", with: ",").replacingOccurrences(of: "-", with: "−")
+        return s.replacingOccurrences(of: ".", with: SciLang.decimal).replacingOccurrences(of: "-", with: "−")
     }
 
     func num(_ v: Double, _ dec: Int = 2) -> String { Self.num(v, dec) }

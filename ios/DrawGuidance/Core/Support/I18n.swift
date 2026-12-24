@@ -26,6 +26,7 @@ enum I18n {
         let c = code.lowercased()
         MoleculeNames.language = c // v64 K13 molekül adları
         SciLang.look = label // v64 K13 organ etiketleri
+        SciLang.decimal = ["tr", "ru", "kk"].contains(c) ? "," : "."
         // v56 K10: dilin tablosunda olmayan metin Türkçe kalmasın diye İngilizce tablo alta serilir
         let t: [String: String] = c == DEFAULT ? [:] : (c == "en" ? load(c) : load("en").merging(load(c)) { _, new in new })
         lock.lock(); _language = c; table = t; lock.unlock()
