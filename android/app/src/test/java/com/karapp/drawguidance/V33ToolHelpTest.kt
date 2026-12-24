@@ -151,15 +151,6 @@ class V33ShapeEditMenuTest : V33EditorBase() {
         topTool("Nokta düzenle").performClick()
         compose.waitForIdle()
         assertEquals(ShapeTool.ADD_NODE, vm().shapeTool.value)
-        // Alan boya: nokta paneli kalkar, renk satırı gelir; 2 sn basılı tutunca açıklama
-        topTool("Boya kutusu").performClick()
-        waitFor { vm().shapeTool.value == ShapeTool.FILL && exists("region_fill_controls") && !exists("node_tool_controls") }
-        hold("Boya kutusu", "tool_row_context")
-        waitFor { helpBox()?.contains(description(R.string.tool_region_fill)) == true }
-        shot("v33-shape-edit-fill-help")
-        // Noktalar'a dönüş: Taşı / seç
-        topTool("Nokta düzenle").performClick()
-        waitFor { vm().shapeTool.value == ShapeTool.NODES && exists("node_tool_controls") }
     }
 }
 

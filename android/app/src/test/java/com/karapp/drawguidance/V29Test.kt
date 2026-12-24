@@ -191,7 +191,7 @@ class V29TextDefaultsTest : V29EditorBase() {
         val balloon = texts().single()
         assertEquals(TextAlignKind.CENTER, balloon.text!!.align)
         mode("Seç")
-        addTextAt(Offset(size.x * 0.25f, size.y * 0.8f), "Normal")
+        addTextAt(Offset(size.x * 0.25f, size.y * 0.35f), "Normal")
         waitFor { texts().size == 2 }
         val plain = texts().first { it.text?.content == "Normal" }.text!!
         assertEquals("balonun yazı tipi geçmedi", TextFont.SANS, plain.font)
@@ -215,7 +215,7 @@ class V29TextDefaultsTest : V29EditorBase() {
         waitFor { texts().size == 3 }
 
         mode("Seç")
-        addTextAt(Offset(size.x * 0.6f, size.y * 0.85f), "Kalın yazı")
+        addTextAt(Offset(size.x * 0.5f, size.y * 0.15f), "Kalın yazı")
         waitFor { texts().any { it.text?.content == "Kalın yazı" } }
         val bold = texts().first { it.text?.content == "Kalın yazı" }.text!!
         assertTrue("kalın son ayar oldu", bold.bold)

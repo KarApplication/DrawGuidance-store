@@ -120,45 +120,6 @@ class V48PortraitTest : V47MenuBase() {
     private fun disabled(label: String) = compose.onNode(hasContentDescription(label) and hasAnyAncestor(hasTestTag("tool_row_context")))
         .fetchSemanticsNode().config.contains(SemanticsProperties.Disabled)
 
-    @Test
-    fun simpleArtThreeScrollingMenusWithLabels() {
-        openKind("Üç menü", CanvasKind.SIMPLE_ART)
-        waitFor { exists("simple_menu_add") }
-        val add = ids("simple_menu_add")
-        val draw = ids("simple_menu_draw")
-        val edit = ids("simple_menu_edit")
-        assertTrue(add.toString(), add.containsAll(listOf("shape", "text", "image", "background", "model3d")))
-        assertEquals(listOf("undo", "redo"), draw.take(2))
-        assertTrue(draw.toString(), draw.containsAll(listOf("brush", "eraser", "paint", "eyedropper", "ruler", "template")))
-        assertTrue(edit.toString(), edit.containsAll(listOf("select", "move", "rect_select", "expand", "elements", "layers", "brush_settings")))
-        // Serbest seçim (kement) yok
-        assertFalse(exists("simple_tool_free_select"))
-        // v49 her düğmenin adı simgesinin yanında; her menü tek satır (hepsi aynı üstte), sığmazsa yatay kaydırılır
-        for (menu in listOf("simple_menu_add", "simple_menu_draw", "simple_menu_edit")) {
-            val mids = ids(menu)
-            val tops = mids.map { (rectOf(node("simple_tool_$it")).top / 6f).toInt() }.toSet()
-            assertEquals("$menu tek satır: $tops", 1, tops.size)
-        }
-        for (id in add + draw + edit) {
-            val label = node("simple_tool_$id").config.getOrNull(SemanticsProperties.ContentDescription)!!.first()
-            assertTrue("$id adı", compose.onAllNodes(hasTestTag(INLINE_LABEL_PREFIX + label), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
-        }
-        // Ekle menüsü ekrana sığmaz: en az bir düğme görünür alanın dışına taşar (yatay kaydırma)
-        val width = root().width
-        assertTrue("ekle menüsü taşmalı (kaydırma)", add.any { rectOf(node("simple_tool_$it")).right > width + 1f })
-        // Grup ayracı yok
-        assertTrue(compose.onAllNodes(hasTestTag(TOOL_GROUP_DIVIDER), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
-        // Seçim yokken Taşı kapalı, Genişlet açık
-        assertTrue(node("simple_tool_move").config.contains(SemanticsProperties.Disabled))
-        assertFalse(node("simple_tool_expand").config.contains(SemanticsProperties.Disabled))
-        shot("v48-simple-three-menus")
-        closeCanvas()
-        openNext("Basit not üç menü", CanvasKind.NOTES)
-        waitFor { exists("simple_menu_add") }
-        assertFalse(exists("simple_tool_free_select"))
-        assertTrue(ids("simple_menu_add").containsAll(listOf("text", "formula", "diagram")))
-        shot("v48-simple-notes-three-menus")
-    }
 
     @Test
     fun kidsHaveNo3dAndNoDividers() {

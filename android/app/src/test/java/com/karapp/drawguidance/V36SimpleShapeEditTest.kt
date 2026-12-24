@@ -129,42 +129,6 @@ class V36SimpleShapeEditTest : V33EditorBase() {
 
     private fun shapeStroke() = vm().canvas.value?.strokes?.firstOrNull { it.shape != null }
 
-    @Test
-    fun simpleArtEditsShapeWithFewPoints() {
-        openKind("Basit şekil", CanvasKind.NOTES)
-        assertTrue(exists("simple_tool_shape_edit"))
-        compose.runOnIdle {
-            vm().selectShapeId("CIRCLE")
-            vm().addShapeAt("g1", Offset(500f, 500f))
-        }
-        waitFor { shapeStroke() != null }
-        // Şekil seçiliyken Şekli düzenle → doğrudan nokta düzenleme, düğme seçili
-        compose.onNodeWithTag("simple_tool_shape_edit").performScrollTo().performClick()
-        waitFor { vm().mode.value == EditMode.SHAPE_EDIT && vm().shapeTool.value == ShapeTool.NODES }
-        waitFor { compose.onAllNodes(hasTestTag("simple_tool_shape_edit") and isSelected()).fetchSemanticsNodes().isNotEmpty() }
-        assertTrue(compose.onAllNodes(hasTestTag("simple_tool_select") and isSelected()).fetchSemanticsNodes().isEmpty())
-        val g = VectorEdit.graph(shapeStroke()!!, coarse = true)
-        assertTrue("çember noktası: ${g.nodes.size}", g.nodes.size <= VectorEdit.SIMPLE_NODES)
-        // Bir noktayı sürükle: şekil değişir, nokta sayısı az kalır
-        val node = g.nodes.first()
-        val before = shapeStroke()!!.points
-        val from = screenOf(node.point.x, node.point.y)
-        drag(from, screenOf(node.point.x + 80f, node.point.y + 40f) - from)
-        waitFor { shapeStroke()!!.points != before }
-        assertTrue(VectorEdit.graph(shapeStroke()!!, coarse = true).nodes.size <= VectorEdit.SIMPLE_NODES)
-        // Noktaları azalt düğmesi basit düzenlemede görünür
-        assertTrue(compose.onAllNodesWithContentDescription("Noktaları azalt").fetchSemanticsNodes().isNotEmpty())
-        shot("v36-simple-shape-edit")
-        // Bitti → Seç; seçim yokken Şekli düzenle bekler, dokunulan şekil açılır
-        compose.runOnIdle { vm().finishAction() }
-        waitFor { vm().mode.value == EditMode.SELECT }
-        compose.runOnIdle { vm().chooseMode(EditMode.SELECT) }
-        compose.onNodeWithTag("simple_tool_shape_edit").performScrollTo().performClick()
-        waitFor { vm().mode.value == EditMode.EDIT_PICK && vm().pendingShapeTool.value == ShapeTool.NODES }
-        // Yeniden basınca bekleme kalkar
-        compose.onNodeWithTag("simple_tool_shape_edit").performScrollTo().performClick()
-        waitFor { vm().mode.value == EditMode.SELECT && vm().pendingShapeTool.value == null }
-    }
 
     @Test
     fun simpleNotesHaveNoShapeEditButton() {

@@ -146,8 +146,8 @@ class V58PaintViewModelTest {
         vm.importModel(mapOf("kare.obj" to obj.toByteArray()))
         waitIdle { vm.model.value!!.parts.isNotEmpty() }
         val part = vm.model.value!!.parts.single()
-        // Dokusuz OBJ'de kutu eşlemesi; boyarken otomatik yerleşim verilir
-        assertEquals(UvMode.BOX, part.uv)
+        // Doku koordinatı olan OBJ kendi yerleşimini korur
+        assertEquals(UvMode.MESH, part.uv)
         assertEquals(setOf(part.id), vm.selection.value)
         assertEquals(vm.activeLayer.value, part.layer)
         // Bozuk dosya: anlaşılır ileti

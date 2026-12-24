@@ -136,14 +136,16 @@ class V41BackgroundUiTest : V33EditorBase() {
         compose.onNodeWithTag("bg_apply").assertIsNotEnabled()
         compose.onNodeWithTag("bg_images").performScrollTo()
         compose.onNodeWithContentDescription("Suluboya kağıdı").performScrollTo().performClick()
-        compose.onNodeWithContentDescription("#E8EEF6").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("#E8EEF6").performScrollTo()
         compose.waitForIdle()
+        compose.onNodeWithContentDescription("#E8EEF6").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        waitFor { compose.onAllNodes(hasContentDescription("#E8EEF6") and androidx.compose.ui.test.isSelected()).fetchSemanticsNodes().isNotEmpty() }
         // Uygulanmadan tuval değişmez
         assertEquals("art.polka", bg().patternId)
         assertNull(bg().imageId)
         assertTrue(compose.onAllNodesWithText("Seçimler henüz uygulanmadı").fetchSemanticsNodes().isNotEmpty())
         shot("v41-01-background-pending")
-        compose.onNodeWithTag("bg_apply").assertIsEnabled().performClick()
+        compose.onNodeWithTag("bg_apply").assertIsEnabled().performScrollTo().performClick()
         waitFor { !exists("background_sheet") }
         waitFor { bg().paperImageId == "art.img.coldpress" }
         assertNull("eski desen kalktı", bg().patternId)
@@ -231,7 +233,8 @@ class V41BackgroundUiTest : V33EditorBase() {
         waitFor { vm().selectedIds.value.isEmpty() }
         assertFalse("ilk dokunuş yalnız seçimi kaldırır", exists("bg_transform_overlay"))
         advanceMain(500) // art arda iki dokunuş çift dokunma sayılmasın
-        tap(screenOf(600f, 800f))
+        Thread.sleep(700)
+        tap(screenOf(300f, 600f))
         waitFor { exists("bg_selected_title") }
         // Elemana dokunmak arka planın seçimini kaldırır (katman dışına dokunarak kapanır)
         bgEdit("bg_transform_done")

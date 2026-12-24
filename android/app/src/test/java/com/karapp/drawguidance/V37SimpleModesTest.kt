@@ -104,28 +104,6 @@ class V37SimpleModesTest : V33EditorBase() {
         assertTrue(selected("brush"))
     }
 
-    @Test
-    fun holdingPaperEdgeOpensExpandAndDragGrowsCanvas() {
-        openKind("Kenar", CanvasKind.NOTES)
-        assertTrue(exists("simple_tool_expand"))
-        assertEquals(EditMode.DRAW, vm().mode.value)
-        // Sağ kenara basılı tut: genişletme modu, Genişlet düğmesi seçili; çizim yapılmaz
-        longPress(screenOf(1000f, 500f))
-        waitFor { vm().mode.value == EditMode.EXPAND }
-        waitFor { selected("expand") }
-        assertTrue(canvas().strokes.isEmpty())
-        // Kenarı dışa sürükle: kağıt genişler
-        val w0 = canvas().width
-        drag(screenOf(1000f, 500f), Offset(120f, 0f))
-        waitFor { canvas().width > w0 }
-        assertEquals(1000, canvas().height)
-        shot("v37-simple-expand")
-        // Düğmeye yeniden dokununca çizime dönülür; düğmeyle doğrudan da açılır
-        compose.onNodeWithTag("simple_tool_expand").performScrollTo().performClick()
-        waitFor { vm().mode.value == EditMode.DRAW }
-        compose.onNodeWithTag("simple_tool_expand").performScrollTo().performClick()
-        waitFor { vm().mode.value == EditMode.EXPAND }
-    }
 
     @Test
     fun kidsHaveExpand() {

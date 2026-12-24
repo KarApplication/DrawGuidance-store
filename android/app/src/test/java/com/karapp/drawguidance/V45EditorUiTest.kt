@@ -869,7 +869,7 @@ class V45TabletLandscapeWindowsTest : V45EditorBase() {
         val sheet = rectOf(node("floating_sheet"))
         dragHandle("window_drag:sheet", Offset(-100f, -300f))
         val sheetMoved = rectOf(node("floating_sheet"))
-        assertEquals(sheet.top - 300f, sheetMoved.top, slop)
+        assertEquals("ekranın üstünden çıkmaz", maxOf(0f, sheet.top - 300f), sheetMoved.top, slop)
         assertEquals(sheet.left - 100f, sheetMoved.left, slop)
         dragHandle("window_drag:sheet", Offset(0f, -9000f))
         assertTrue(rectOf(node("floating_sheet")).top >= -1f)

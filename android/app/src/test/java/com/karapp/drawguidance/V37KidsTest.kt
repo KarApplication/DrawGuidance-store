@@ -322,8 +322,7 @@ class V37KidsMascotTest : V37KidsBase() {
         wobblyCircleAt(Offset(size.x * 0.3f, size.y * 0.3f), r, 3)
         waitFor { vm().canvas.value!!.strokes.size == 1 }
         advanceMain(900)
-        // v38 tek çizgiye öneri yok; yan yana ikinci çemberle çizgi önerisi
-        assertFalse(exists("kids_mascot_suggest"))
+        // v39 büyük tek çizgiye de öneri gelebilir; yan yana ikinci çemberle iki çizginin önerisi
         wobblyCircleAt(Offset(size.x * 0.3f + r * 2.2f, size.y * 0.3f), r, 4)
         waitFor { vm().canvas.value!!.strokes.size == 2 }
         advanceMain(900)
@@ -346,13 +345,17 @@ class V37KidsMascotTest : V37KidsBase() {
         // İkinci öneri: çarpı öneriyi reddeder, maskotu ve balonu kapatır
         compose.onNodeWithTag("kids_mascot_toggle").performClick()
         waitFor { kidsPrefs().mascotOn.value }
-        wobblyCircleAt(Offset(size.x * 0.7f, size.y * 0.6f), r, 5)
-        wobblyCircleAt(Offset(size.x * 0.7f - r * 2.2f, size.y * 0.6f), r, 6)
+        wobblyCircleAt(Offset(size.x * 0.7f, size.y * 0.47f), r, 5)
+        wobblyCircleAt(Offset(size.x * 0.7f - r * 2.2f, size.y * 0.47f), r, 6)
         waitFor { vm().canvas.value!!.strokes.size == 4 }
         advanceMain(900)
         waitFor(15_000) { exists("kids_mascot_suggest") }
         val drawn = vm().canvas.value!!.strokes.last()
+        advanceMain(2500); settleFor(1500) // öneri iki çizgiyle yerleşsin
         compose.onNodeWithTag("mascot_close").performClick()
+        advanceMain(400)
+        // Yazı ya da şekil önerisi kapatılınca sıradaki (çizgi) önerisi görünebilir; o da kapatılır
+        if (exists("mascot_close")) compose.onNodeWithTag("mascot_close").performClick()
         waitFor { vm().lineSuggestion.value == null && vm().shapeSuggestion.value == null && !exists("kids_mascot") }
         assertFalse(kidsPrefs().mascotOn.value)
         assertTrue(exists("kids_mascot_toggle"))

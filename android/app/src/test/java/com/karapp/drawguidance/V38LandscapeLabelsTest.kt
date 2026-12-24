@@ -51,7 +51,7 @@ abstract class V38LabelsBase : V33EditorBase() {
         assertTrue("adı yazmayan düğmeler: $missing", missing.isEmpty())
         // ⋮ ve kaydet menü kaydırılsa da ekranda kalır
         val width = compose.onRoot().fetchSemanticsNode().boundsInRoot.width
-        for (name in HEADER) {
+        for (name in extra) {
             val b = compose.onNode(hasContentDescription(name)).fetchSemanticsNode().boundsInRoot
             assertTrue("$name ekranda: ${b.right} > $width", b.left >= 0f && b.right <= width + 0.5f && b.width > 20f)
         }
@@ -93,7 +93,7 @@ class V38LandscapeLabelsTest : V38LabelsBase() {
     fun simpleMenuShowsAllNames() {
         openKind("Basit", CanvasKind.NOTES)
         waitFor { exists("simple_tool_row") }
-        assertAllLabelled("simple_tool_row")
+        assertAllLabelled("simple_tool_row", listOf("Diğer seçenekler", "Kaydet")) // sayfalı tuvalde "Kaydet"
         // Seçili araç hap değil: adı altında, kendisi seçili
         val selected = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Selected, true) and hasAnyAncestor(hasTestTag("simple_tool_row")))
             .fetchSemanticsNodes()

@@ -172,11 +172,12 @@ class V31BalloonPlacementTest : V31EditorBase() {
         waitFor { exists("line_fix_option") }
         val chip = bounds("line_suggest_chip")
         val zoom = bounds("zoom_chip")
-        val bar = bounds("mode_bar")
+        // v64 düzenleme önerisi mod çubuğu kapalıyken de açılır
+        val bar = if (exists("mode_bar")) bounds("mode_bar") else null
         println("$name: balon $chip, yakınlık $zoom, mod çubuğu $bar")
         shot("v31-balloon-$name")
         assertTrue("balon yakınlık göstergesinin altında", !chip.overlaps(zoom))
-        assertTrue("balon mod çubuğunun altında", chip.bottom <= bar.top + 1f)
+        assertTrue("balon mod çubuğunun altında", bar == null || chip.bottom <= bar.top + 1f)
         val before = canvas().strokes
         touch("line_fix_option")
         waitFor { canvas().strokes.count { s -> before.first { it.id == s.id }.points != s.points } >= 2 }

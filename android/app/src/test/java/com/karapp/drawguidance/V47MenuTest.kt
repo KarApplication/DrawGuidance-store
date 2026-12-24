@@ -104,7 +104,7 @@ class V47PortraitMenuTest : V47MenuBase() {
         openKind("Dört mod", CanvasKind.ART)
         waitFor { exists("mode_selector") }
         val modes = names("mode_selector")
-        assertEquals(listOf("Seç", "Çiz", "Ekle", "Düzenle", "Elemanlar", "Katmanlar", "Özellikler"), modes)
+        assertEquals(listOf("Çiz", "Seç", "Düzenle", "Ekle", "Elemanlar", "Katmanlar", "Özellikler"), modes)
         assertFalse("Taşı ve Genişlet mod menüsünde yok", modes.contains("Taşı") || modes.contains("Genişlet"))
         // Üst satırlarda artık yok
         for (row in listOf("tool_row_draw")) {
@@ -212,7 +212,7 @@ class V47LandscapeMenuTest : V47MenuBase() {
 
     @Test
     fun simpleSingleRowAndRail() {
-        openKind("Yatay basit", CanvasKind.SIMPLE_ART)
+        openKind("Yatay basit", CanvasKind.NOTES)
         waitFor { exists("simple_tool_row") && exists("panel_rail") }
         assertTrue(part("simple_tool_row_2") == null)
         val n = names("simple_tool_row")

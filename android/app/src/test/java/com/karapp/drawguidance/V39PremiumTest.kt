@@ -439,7 +439,7 @@ class V39GatingUiTest {
     fun suggestionShownButLockedOnFree() {
         var applied = -1
         var asked: PremiumFeature? = null
-        val suggestion = com.karapp.drawguidance.ui.screens.canvasedit.state.ShapeSuggestion(listOf(fix(0, 6), fix(1, 1, vector = true, solid = "circle")), emptySet(), androidx.compose.ui.geometry.Rect.Zero)
+        val suggestion = com.karapp.drawguidance.ui.screens.canvasedit.state.ShapeSuggestion(listOf(fix(0, 6, solid = "Küp"), fix(1, 1, vector = true, solid = "circle")), emptySet(), androidx.compose.ui.geometry.Rect.Zero)
         compose.setContent {
             DrawGuidanceTheme {
                 CompositionLocalProvider(LocalPremium provides PremiumAccess(Entitlements.FREE, CanvasKind.ART) { asked = it }) {

@@ -150,15 +150,15 @@ class V18TopRowTest : V18EditorBase() {
         // Arası küçük boşluklu iki çizgi seçiliyken bağlam menüsünde "Boşlukları doldur" (eski komut kutusundaki)
         mode("Çiz")
         val size = canvasSize()
-        val y = size.y * 0.8f
-        drag(Offset(size.x * 0.1f, y), Offset(size.x * 0.3f, 0f))
-        drag(Offset(size.x * 0.44f, y), Offset(size.x * 0.3f, 0f))
+        val y = size.y * 0.42f // v64 alttaki Seç paneli sayfanın altını örter: çizgiler üstte
+        drag(Offset(size.x * 0.06f, y), Offset(size.x * 0.16f, 0f))
+        drag(Offset(size.x * 0.26f, y), Offset(size.x * 0.16f, 0f))
         waitFor { canvas().strokes.size == 3 }
         mode("Seç")
-        tap(Offset(size.x * 0.25f, y))
+        tap(Offset(size.x * 0.12f, y))
         waitForText("1 eleman seçili")
         advanceMain(500) // art arda iki dokunuş çift dokunma sayılmasın
-        tap(Offset(size.x * 0.6f, y))
+        tap(Offset(size.x * 0.35f, y))
         waitForText("2 eleman seçili")
         twoFingerHold(Offset(size.x * 0.5f, size.y * 0.3f))
         waitFor { compose.onAllNodes(hasText("Boşlukları doldur") and inContextMenu()).fetchSemanticsNodes().isNotEmpty() }
