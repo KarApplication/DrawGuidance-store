@@ -87,6 +87,16 @@ class TutorialAnchors {
     val rects = mutableStateMapOf<String, Rect>()
     /** Tanıtılan araç: kaydırılan bir satırdaysa görünür alana getirilir. */
     var focus by mutableStateOf<String?>(null)
+    /** v64 tanıtılan araç çubuğu düğmesinin ekrandaki adı (adım [TutorialAnchor.tool] ile araç gösteriyorsa). */
+    var toolLabel by mutableStateOf<String?>(null)
+}
+
+/** v64 adı [label] olan düğme tanıtılıyorsa yerini bildirir (araç çubuklarının ortak düğmelerinde kullanılır). */
+@Composable
+fun tutorialToolAnchor(label: String?): Modifier {
+    val registry = LocalTutorialAnchors.current ?: return Modifier
+    val focus = registry.focus
+    return if (label != null && focus != null && focus.startsWith(TutorialAnchor.TOOL) && registry.toolLabel == label) Modifier.tutorialAnchor(focus) else Modifier
 }
 
 val LocalTutorialAnchors = staticCompositionLocalOf<TutorialAnchors?> { null }
@@ -105,7 +115,12 @@ fun Modifier.tutorialAnchor(id: String?): Modifier = if (id == null) this else c
     if (registry == null) Modifier else {
         val requester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
         val focused = registry.focus == id
-        androidx.compose.runtime.LaunchedEffect(focused) { if (focused) runCatching { requester.bringIntoView() } }
+        androidx.compose.runtime.LaunchedEffect(focused) { if (focused) runCatching {
+            // Kenardaki solmanın altında kalmasın: iki yanında boşlukla görünür alana gelir
+            val w = registry.rects[id]?.width ?: 0f
+            val side = w * 0.6f + 60f
+            if (w > 0f) requester.bringIntoView(Rect(-side, 0f, w + side, 1f)) else requester.bringIntoView()
+        } }
         DisposableEffect(registry, id) { onDispose { registry.rects.remove(id) } }
         Modifier
             .bringIntoViewRequester(requester)

@@ -129,17 +129,6 @@ internal object TutorialV56 {
         },
     )
 
-    private fun group(kind: CanvasKind, quick: Boolean, simple: Boolean) = TutorialGroup(
-        id = "v56_new_${kind.name.lowercase()}", kind = kind, title = R.string.v56_tut_title, summary = R.string.v56_tut_summary,
-        icon = Icons.Filled.AutoAwesome, ai = false, steps = steps(quick, simple),
-    )
-
-    /** Türün v56 yenilik grubu (not alma ve çocukta yok). */
-    fun forKind(kind: CanvasKind): TutorialGroup? = when (kind) {
-        CanvasKind.ART -> group(kind, quick = true, simple = false)
-        CanvasKind.COMIC -> group(kind, quick = false, simple = false)
-        CanvasKind.SIMPLE_ART -> group(kind, quick = true, simple = true)
-        else -> null
-    }
-
+    /** Çizim türlerinin adımları (hızlı fırça çizgi romanda yok). */
+    fun stepsFor(kind: CanvasKind): List<TutorialStep> = steps(quick = kind != CanvasKind.COMIC, simple = false)
 }

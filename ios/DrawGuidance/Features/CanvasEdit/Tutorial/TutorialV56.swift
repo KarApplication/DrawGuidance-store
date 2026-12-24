@@ -101,24 +101,6 @@ enum TutorialV56 {
         return out
     }
 
-    private static var cache: [String: TutorialGroup] = [:]
-
-    private static func group(_ kind: CanvasKind, quick: Bool, simple: Bool) -> TutorialGroup {
-        let id = "v56_new_\(String(describing: kind).lowercased())"
-        if let g = cache[id] { return g }
-        let g = TutorialGroup(id: id, kind: kind, title: "v56_tut_title", summary: "v56_tut_summary",
-                              icon: "sparkles", ai: false, steps: steps(quick: quick, simple: simple))
-        cache[id] = g
-        return g
-    }
-
-    /// Türün v56 yenilik grubu (not alma ve çocukta yok).
-    static func forKind(_ kind: CanvasKind) -> TutorialGroup? {
-        switch kind {
-        case .ART: return group(kind, quick: true, simple: false)
-        case .COMIC: return group(kind, quick: false, simple: false)
-        case .SIMPLE_ART: return group(kind, quick: true, simple: true)
-        default: return nil
-        }
-    }
+    /// Çizim türlerinin adımları (hızlı fırça çizgi romanda yok).
+    static func stepsFor(_ kind: CanvasKind) -> [TutorialStep] { steps(quick: kind != .COMIC, simple: false) }
 }

@@ -58,6 +58,15 @@ abstract class V32EditorBase : V31EditorBase() {
         waitFor { calloutShown() }
     }
 
+    /** Sanatsal çizimin örnek çalışması (gün batımı); tanıttığı araçlar her çizim türünde var. */
+    protected val sunset get() = com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialScripts.groups(com.karapp.drawguidance.data.model.CanvasKind.SIMPLE_ART).first { it.id == "simple_art_example" }
+
+    protected fun startSunset() {
+        waitFor { offerShown() }
+        compose.runOnIdle { vm().tutorial.start(sunset) }
+        waitFor { calloutShown() }
+    }
+
     protected fun next() {
         compose.onNodeWithTag("tutorial_next", useUnmergedTree = true).performClick()
         compose.waitForIdle()
@@ -83,7 +92,7 @@ class V32OfferTest : V32EditorBase() {
         createCanvasAndOpen("Eğitim")
         waitFor { offerShown() }
         assertTrue(compose.onAllNodesWithText("Çizim moduna hoş geldin").fetchSemanticsNodes().isNotEmpty())
-        listOf("art_basics", "art_add", "art_ai").forEach { assertTrue(it, exists("tutorial_group_$it")) }
+        listOf("art_example", "art_pens", "art_select", "art_suggest").forEach { assertTrue(it, exists("tutorial_group_$it")) }
         shot("v32-offer-art")
         compose.onNodeWithTag("tutorial_later").clickInPopup()
         waitFor { !offerShown() }
@@ -109,9 +118,8 @@ class V32ArtBasicsTest : V32EditorBase() {
     @Test
     fun stepsBelowToolsAndCanvasRestored() {
         createCanvasAndOpen("Manzara")
-        startGroup("art_basics")
-        // v51 "Çizim" işlev grubu: v32 temel araçlar başta, ardından aynı işi anlatan sonraki sürümlerin adımları
-        val group = com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialScripts.groups(com.karapp.drawguidance.data.model.CanvasKind.ART).first { it.id == "art_basics" }
+        startSunset()
+        val group = sunset
         val n = group.steps.size
         assertEquals("1 / $n", stepText())
         assertEquals(listOf(TutorialAnchor.BRUSH, TutorialAnchor.BRUSH_SETTINGS, TutorialAnchor.FILL, TutorialAnchor.ERASER, TutorialAnchor.PEN, TutorialAnchor.UNDO, TutorialAnchor.LAYERS),
@@ -139,14 +147,14 @@ class V32ArtBasicsTest : V32EditorBase() {
         assertTrue(live().strokes.isEmpty())
         assertNull(live().background.gradient)
         assertTrue(canvas().strokes.isEmpty())
-        assertTrue("art_basics" in vm().tutorial.completed.value)
+        assertTrue("simple_art_example" in vm().tutorial.completed.value)
     }
 
     /** Kutunun tanıtılan aracın altında olduğu: fırça ve boya kutusu adımlarında. */
     @Test
     fun calloutSitsUnderTheTool() {
         createCanvasAndOpen("Konum")
-        startGroup("art_basics")
+        startSunset()
         awaitDemo()
         advanceMain(300)
         val brush = vm().let { compose.onNodeWithContentDescription("Fırça Seç").fetchSemanticsNode().boundsInRoot }
@@ -181,7 +189,7 @@ class V32CancelTest : V32EditorBase() {
         compose.onNodeWithContentDescription("Diğer seçenekler").performClick()
         waitFor { exists("tutorial_menu_item") }
         compose.onNodeWithTag("tutorial_menu_item").performClick()
-        startGroup("art_basics")
+        startSunset()
         assertTrue("eğitim boş sayfada", live().strokes.none { it.id == mine.first().id })
         // Çizim bitmeden sonraki adım: ilk adımın dört çizgisi hemen tamamlanır
         next()
@@ -212,7 +220,7 @@ class V32ArtAiTest : V32EditorBase() {
         createCanvasAndOpen("YZ")
         val repo = org.koin.core.context.GlobalContext.get().get<com.karapp.drawguidance.data.repository.ShapeTemplateRepository>()
         waitFor(90_000) { repo.indexFlow.value != null }
-        startGroup("art_ai")
+        startGroup("art_suggest")
         awaitDemo()
         next()
         runUntil { stepText() == "2 / 6" }
@@ -263,76 +271,20 @@ class V32NotesComicTest : V32EditorBase() {
     fun comicPanelsHeroAndBalloons() {
         createComicCanvasAndOpen("Kahraman")
         waitFor { offerShown() }
-        startGroup("comic_panels")
-        // v51 "Sayfa ve paneller" işlev grubu: v32 panel/kahraman adımları başta, ardından sonraki sürümlerin panel adımları
-        val panels = com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialScripts.groups(com.karapp.drawguidance.data.model.CanvasKind.COMIC).first { it.id == "comic_panels" }.steps.size
+        startGroup("comic_example")
+        val n = com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialScripts.groups(com.karapp.drawguidance.data.model.CanvasKind.COMIC).first { it.id == "comic_example" }.steps.size
         repeat(3) { awaitDemo(); next() }
-        runUntil { stepText() == "4 / $panels" }
+        runUntil { stepText() == "4 / $n" }
         awaitDemo()
-        val strokes = live().strokes
-        assertEquals(3, strokes.count { it.brushType == BrushType.SHAPE })
-        assertTrue(strokes.count { it.brushType == BrushType.INK_PEN } > 20)
+        assertEquals(3, live().strokes.count { it.brushType == BrushType.SHAPE })
+        assertTrue(live().strokes.count { it.brushType == BrushType.INK_PEN } > 20)
         shot("v32-comic-panels")
-        for (i in 5..panels) { next(); runUntil(60_000) { stepText() == "$i / $panels" }; awaitDemo(60_000) }
-        next()
-        waitFor { !calloutShown() }
-        compose.onNodeWithContentDescription("Diğer seçenekler").performClick()
-        waitFor { exists("tutorial_menu_item") }
-        compose.onNodeWithTag("tutorial_menu_item").performClick()
-        startGroup("comic_text")
-        // v51 "Karakterler ve yazı" grubunda v32 balon ve efekt yazısı adımları en sonda (kendi temiz sayfasında)
-        val text = com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialScripts.groups(com.karapp.drawguidance.data.model.CanvasKind.COMIC).first { it.id == "comic_text" }.steps.size
-        repeat(text - 1) { awaitDemo(60_000); next(); advanceMain(200) }
-        runUntil(60_000) { stepText() == "$text / $text" }
-        awaitDemo()
+        for (i in 5..n) { next(); runUntil(60_000) { stepText() == "$i / $n" }; awaitDemo(60_000) }
         val balloons = live().strokes.filter { it.text?.box?.balloon != null }
         assertEquals(2, balloons.size)
         assertTrue(live().strokes.any { it.text?.content == "POW!" })
         shot("v32-comic-text")
         next()
         waitFor { !calloutShown() }
-    }
-}
-
-/** v32 ekran görüntüleri (DG_SHOTS verilince): şekil ve yazı grubu, not yazma grubu, çizgi roman yapay zekâ grubu. */
-@RunWith(AndroidJUnit4::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
-class V32ShotsTest : V32EditorBase() {
-    private fun playAll(prefix: String, count: Int, shotAt: Set<Int> = emptySet()) {
-        for (i in 1..count) {
-            runUntil { stepText() == "$i / $count" }
-            awaitDemo(60_000)
-            advanceMain(400)
-            if (i in shotAt || i == count) shot("$prefix-$i")
-            next()
-        }
-        waitFor { !calloutShown() }
-    }
-
-    @Test
-    fun artAddShots() {
-        org.junit.Assume.assumeTrue(System.getenv("DG_SHOTS") != null)
-        createCanvasAndOpen("Vektör")
-        startGroup("art_add")
-        playAll("v32-artadd", com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialScripts.groups(com.karapp.drawguidance.data.model.CanvasKind.ART).first { it.id == "art_add" }.steps.size, setOf(2, 3))
-    }
-
-    @Test
-    fun notesWriteShots() {
-        org.junit.Assume.assumeTrue(System.getenv("DG_SHOTS") != null)
-        createNotesCanvasAndOpen("Not")
-        startGroup("simple_notes_intro")
-        playAll("v32-noteswrite", com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialScripts.groups(com.karapp.drawguidance.data.model.CanvasKind.NOTES).first { it.id == "simple_notes_intro" }.steps.size, setOf(3))
-    }
-
-    @Test
-    fun comicAiShots() {
-        org.junit.Assume.assumeTrue(System.getenv("DG_SHOTS") != null)
-        createComicCanvasAndOpen("Roman")
-        val repo = org.koin.core.context.GlobalContext.get().get<com.karapp.drawguidance.data.repository.ShapeTemplateRepository>()
-        waitFor(90_000) { repo.indexFlow.value != null }
-        startGroup("comic_ai")
-        playAll("v32-comicai", 4, setOf(1, 2, 3))
     }
 }

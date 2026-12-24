@@ -15,6 +15,52 @@ extension View {
     @ViewBuilder func tutorialAnchor(_ id: String?) -> some View {
         if let id { anchorPreference(key: TutorialAnchorKey.self, value: .bounds) { [id: $0] } } else { self }
     }
+
+    /// v64 araç çubuğu düğmesinin yerini ekranda yazan adıyla da bildirir (araç araç eğitim adımları için).
+    func tutorialLabel(_ text: String) -> some View {
+        transformAnchorPreference(key: TutorialAnchorKey.self, value: .bounds) { $0[TutorialAnchor.label(text)] = $1 }
+    }
+}
+
+/// v64 eğitimde tanıtılan aracın kimliği (`TutorialAnchor.resolved`): araç satırları bu düğmeye kayar.
+private struct TutorialFocusKey: EnvironmentKey { static let defaultValue: String? = nil }
+
+extension EnvironmentValues {
+    var tutorialFocus: String? {
+        get { self[TutorialFocusKey.self] }
+        set { self[TutorialFocusKey.self] = newValue }
+    }
+}
+
+extension View {
+    /// Kaydırma için kimlik (yoksa eklenmez).
+    @ViewBuilder func tutorialScrollId(_ id: String?) -> some View { if let id { self.id(id) } else { self } }
+}
+
+/// Yana kayan araç satırı: eğitimde tanıtılan araç satırın dışındaysa görünür alana getirilir.
+struct TutorialScrollRow<Content: View>: View {
+    @Environment(\.tutorialFocus) private var focus
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) { content() }
+                .onChangeCompat(of: focus) { _, id in reveal(proxy, id) }
+                .onAppear { reveal(proxy, focus) }
+        }
+    }
+
+    private func reveal(_ proxy: ScrollViewProxy, _ id: String?) {
+        guard let id else { return }
+        // Mod değişince satır yeniden kurulur: düğmeler yerleştikten sonra kayar
+        DispatchQueue.main.async { withAnimation(.easeInOut(duration: 0.25)) { proxy.scrollTo(id, anchor: .center) } }
+    }
+}
+
+/// Eğitim adımı değiştikçe odaktaki aracı alt görünümlere bildirir.
+struct TutorialFocusProvider: ViewModifier {
+    @ObservedObject var ctl: TutorialController
+    func body(content: Content) -> some View { content.environment(\.tutorialFocus, ctl.ui.map { TutorialAnchor.resolved($0.step.anchor) }) }
 }
 
 private extension CGRect {
@@ -76,13 +122,13 @@ struct TutorialOverlay: View {
 
     @ViewBuilder private func content(_ ui: TutorialUi, _ size: CGSize) -> some View {
         let canvasRect = rects[TutorialAnchor.CANVAS]
-        let stepTarget = rects[ui.step.anchor] ?? canvasRect
-        let focusTarget = rects[ui.focus] ?? rects[ui.step.anchor] ?? canvasRect
+        let stepTarget = rects[TutorialAnchor.resolved(ui.step.anchor)] ?? canvasRect
+        let focusTarget = rects[TutorialAnchor.resolved(ui.focus)] ?? rects[TutorialAnchor.resolved(ui.step.anchor)] ?? canvasRect
         let onCanvas = ui.step.anchor == TutorialAnchor.CANVAS
         let hole = TutorialAnchor.SUGGESTS.contains(ui.focus) ? focusTarget?.insetBy(dx: -6, dy: -6) : nil
         ZStack(alignment: .topLeading) {
             TouchBlocker(hole: hole)
-            if let r = rects[ui.step.anchor] {
+            if let r = rects[TutorialAnchor.resolved(ui.step.anchor)] {
                 Color.clear.frame(width: max(r.width, 1), height: max(r.height, 1)).offset(x: r.minX, y: r.minY)
                     .allowsHitTesting(false)
                     .accessibilityElement().accessibilityIdentifier("tutorial_target").accessibilityValue(ui.step.anchor)
@@ -132,7 +178,7 @@ struct TutorialOverlay: View {
     /// Her adımda kâğıt açıklama kutusunun kapatmadığı bölgeye sığar.
     private func fitPaper(_ key: String, _ size: CGSize, _ area0: CGRect?) {
         guard calloutSize.height > 0, let area0, let ui = ctl.ui else { return }
-        let off = mascot ? mascotOffset(size, area0) : calloutOffset(size, rects[ui.step.anchor] ?? area0, area0, ui.step.anchor == TutorialAnchor.CANVAS)
+        let off = mascot ? mascotOffset(size, area0) : calloutOffset(size, rects[TutorialAnchor.resolved(ui.step.anchor)] ?? area0, area0, ui.step.anchor == TutorialAnchor.CANVAS)
         let gap: Float = 10
         let top = Float(off.height - area0.minY), bottom = top + Float(calloutSize.height)
         let aw = Float(area0.width), ah = Float(area0.height)
@@ -147,7 +193,7 @@ struct TutorialOverlay: View {
         let live = ctl.live
         let pulseV: CGFloat = pulse ? 1 : 0
         let pointer: CGPoint? = {
-            if let a = live.pointerAnchor { return rects[a]?.center }
+            if let a = live.pointerAnchor { return rects[TutorialAnchor.resolved(a)]?.center }
             if let p = live.pointer, let canvas {
                 let s = viewport.toScreen(p)
                 return CGPoint(x: canvas.minX + CGFloat(s.x), y: canvas.minY + CGFloat(s.y))

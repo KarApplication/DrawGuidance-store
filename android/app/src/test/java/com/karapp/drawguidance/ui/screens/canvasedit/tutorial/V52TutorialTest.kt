@@ -21,11 +21,6 @@ import com.karapp.drawguidance.TestDrawGuidanceApp
 class V52TutorialTest {
     @org.junit.After fun tearDown() { org.koin.core.context.stopKoin() }
 
-    @Test fun scienceGroupInNotes() {
-        val g = TutorialScripts.groups(CanvasKind.NOTES).first { it.id == "notes_science_v52" }
-        assertEquals(5, g.steps.size)
-    }
-
     @Test fun shapesBuild() {
         val style = ShapeStyle("#263238", 2.5f)
         for ((kind, params) in listOf(

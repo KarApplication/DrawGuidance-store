@@ -187,15 +187,6 @@ class V46LandscapeSplitTest : V46SplitBase() {
 class V46TutorialsTest : V32EditorBase() {
     private fun repo() = org.koin.core.context.GlobalContext.get().get<com.karapp.drawguidance.data.repository.CanvasRepository>()
 
-    private fun play(kind: CanvasKind, id: String, check: (List<com.karapp.drawguidance.data.model.Stroke>) -> Unit) =
-        play(kind, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialScripts.groups(kind).first { it.id == id }, check)
-
-    /** Adımlar (başlık + yer) türün işlev gruplarından birinde var: v51 sürüm grupları işlev gruplarına dağıldı. */
-    private fun covered(kind: CanvasKind, g: com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialGroup): Boolean {
-        val all = com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialScripts.groups(kind).flatMap { it.steps }
-        return g.steps.all { st -> all.any { it.title == st.title && it.anchor == st.anchor } }
-    }
-
     /**
      * v51 eski sürüm grubunun gösterimleri işlev gruplarının içinde (her dizi kendi temiz sayfasında) oynar; sonuç
      * çizimini doğrulamak için dizi kendi başına oynatılır.
@@ -225,34 +216,6 @@ class V46TutorialsTest : V32EditorBase() {
         assertTrue(id in vm().tutorial.completed.value)
     }
 
-    @Test fun whatsNewIsV48Everywhere() {
-        val s = com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialScripts
-        // v50 eğitim sürümü: çizim modlarında yenilikler "Resimden çizim", not almada v48 basit menüler
-        // v51 not alma tek mod (basit çizim altında); gruplar sürüme göre değil işleve göre
-        // v56: çizim modlarında v56 yenilik grubu, not alma ve çocukta yok
-        assertEquals(56, s.VERSION)
-        assertTrue(s.whatsNew(CanvasKind.NOTES) == null && s.whatsNew(CanvasKind.KIDS) == null)
-        for ((kind, id) in listOf(CanvasKind.ART to "v56_new_art", CanvasKind.COMIC to "v56_new_comic",
-            CanvasKind.SIMPLE_ART to "v56_new_simple_art")) {
-            val fresh = s.whatsNew(kind)!!
-            assertEquals(id, fresh.id)
-            assertTrue("$kind yenilikleri listede", s.groups(kind).any { it.id == id } || covered(kind, fresh))
-        }
-        // v46/v48 yenilik grupları artık ayrı değil: adımları işlev gruplarında
-        assertTrue(s.groups(CanvasKind.ART).none { it.id == "art_v46" || it.id == "v48_advanced_art" || it.id == "art_v40" })
-        assertTrue(covered(CanvasKind.ART, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialV46.art))
-        assertTrue(covered(CanvasKind.ART, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialV48.advanced(CanvasKind.ART)))
-        assertTrue(covered(CanvasKind.COMIC, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialV46.comic))
-        assertTrue(covered(CanvasKind.COMIC, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialV48.advanced(CanvasKind.COMIC)))
-        assertTrue(covered(CanvasKind.SIMPLE_ART, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialV46.simpleArt))
-        assertTrue(covered(CanvasKind.SIMPLE_ART, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialV48.simple(CanvasKind.SIMPLE_ART)))
-        assertTrue(covered(CanvasKind.KIDS, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialV48.kids))
-        assertTrue(covered(CanvasKind.NOTES, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialV46.simpleNotes))
-        assertTrue(covered(CanvasKind.NOTES, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialV48.simple(CanvasKind.NOTES)))
-        // Çocuk tanıtımında v45 boya fırçası
-        assertTrue(com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialKids.intro.steps.any { it.anchor == com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialAnchor.simple("paint_brush") })
-    }
-
     @Test fun art() = play(CanvasKind.ART, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialV46.art) { s ->
         assertTrue(s.any { it.shape?.kind == "CIRCLE" } && s.count { it.shape?.kind == "TRIANGLE" } >= 2)
         assertTrue("kuşlar kopyalandı", s.count { it.brushType == com.karapp.drawguidance.data.model.BrushType.INK_PEN } >= 3)
@@ -269,9 +232,7 @@ class V46TutorialsTest : V32EditorBase() {
         assertTrue(s.count { it.text?.box?.balloon != null } >= 3)
     }
 
-    @Test fun simpleArt() = play(CanvasKind.SIMPLE_ART, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialV46.simpleArt) { s -> assertTrue(s.any { it.shape?.kind == "HOUSE" }) }
-
-    @Test fun simpleNotes() = play(CanvasKind.NOTES, "simple_notes_v46") { s ->
+    @Test fun simpleNotes() = play(CanvasKind.NOTES, com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialV46.simpleNotes) { s ->
         val lever = s.first { it.shape?.kind == "lib.sci.phys.lever" }
         assertEquals("90", lever.shape!!.params!!["P"])
         assertEquals("3", lever.shape!!.params!!["b"])

@@ -31,6 +31,9 @@ struct ChromeButton: View {
             .accessibilityAddTraits(selected ? .isSelected : [])
             .accessibilityIdentifier(id ?? label)
             .tutorialAnchor(anchor)
+            .tutorialLabel(label)
+            .id(TutorialAnchor.label(label))
+            .tutorialScrollId(anchor)
     }
 
     private var fg: Color {
@@ -95,7 +98,7 @@ struct ChromeBar<Content: View>: View {
     var body: some View {
         Group {
             if scroll {
-                ScrollView(.horizontal, showsIndicators: false) {
+                TutorialScrollRow {
                     HStack(spacing: 4) { content() }.padding(.horizontal, 6)
                 }
             } else {

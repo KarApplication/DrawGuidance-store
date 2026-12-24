@@ -9,6 +9,19 @@ import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Functions
 import androidx.compose.material.icons.filled.Straighten
+import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Gesture
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.Landscape
+import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.OpenWith
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Polyline
+import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.filled.SelectAll
+import androidx.compose.material.icons.filled.Texture
+import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import com.karapp.drawguidance.R
@@ -28,91 +41,183 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * v32 eğitimlerin içeriği: her tuval türünde (çizim, not alma, çizgi roman) araç grupları ve adımları. Her grup boş bir
- * sayfada başlar ve adım adım bitmiş, profesyonel görünen bir çizim ortaya çıkarır: gün batımı manzarası, fizik ders
- * notu, çizgi roman sayfası. Yapay zekâ gruplarında gerçek öneriler (şekil düzeltme, şablon, tümünü düzelt, el yazısı)
- * gösterilir; öneri gelmezse aynı sonuç doğrudan çizilir.
+ * Eğitimlerin içeriği. Her tuval türünde eğitimler amaçlarına göre ayrılır (örnek çalışma, fırça ve boyama, seçme,
+ * dönüştürme, renk ve efekt …). Gruplarda uçtan uca gösterimler ve araç araç adımlar ([TutorialTools]) birlikte bulunur;
+ * araç adımlarının adı ve açıklaması düğmenin kendi metnidir. Web sitesindeki belgeler bu gruplardan üretilir
+ * (`tools/web-docs`), bu yüzden site ile uygulama aynı içeriği gösterir. iOS karşılığı `TutorialScripts.swift`.
  */
 object TutorialScripts {
 
-    /**
-     * v51 eğitimler sürümlere ("Yenilikler v40/v46/v48") göre değil işlevlerine göre gruplanır: aynı işi anlatan adımlar
-     * (ör. bütün cetvel adımları, bütün seçim adımları) tek grupta. Gruplar eski grupların adım dizilerinden kurulur;
-     * her dizi kendi boş sayfasında başlar ([merge]). Eski grupların kimlikleri (tamamlandı işareti) mümkün olduğunca
-     * korunur.
-     */
     fun groups(kind: CanvasKind): List<TutorialGroup> = when (kind) {
-        CanvasKind.ART -> {
-            val a40 = TutorialV40.art.steps
-            val a46 = TutorialV46.art.steps
-            val m48 = TutorialV48.advanced(kind).steps
-            listOf(
-                merge("art_basics", kind, R.string.tut51_draw, R.string.tut51_draw_text, Icons.Filled.Brush, false,
-                    artBasics().steps, a46.take(1), listOf(a40[1], a40[6], m48[1])),
-                merge("art_add", kind, R.string.tut51_edit, R.string.tut51_edit_text, Icons.Filled.Category, false,
-                    artAdd().steps, a46.drop(1), a40.take(1), listOf(m48[0], m48[2])),
-                merge("art_guides", kind, R.string.tut51_guides, R.string.tut51_guides_text, Icons.Filled.Straighten, false,
-                    a40.subList(2, 6)),
-                TutorialV50.advanced(kind),
-                // v56 yenilikleri: hızlı fırça, kement dolgu, seçimle boyama, katman modları
-                TutorialV56.forKind(kind)!!,
-                artAi(),
-            )
-        }
-        CanvasKind.COMIC -> {
-            val c40 = TutorialV40.comic.steps
-            val c46 = TutorialV46.comic.steps
-            val m48 = TutorialV48.advanced(kind).steps
-            listOf(
-                merge("comic_panels", kind, R.string.tut51_comic_pages, R.string.tut51_comic_pages_text, Icons.Filled.Dashboard, false,
-                    comicPanels().steps, listOf(c46[0]), listOf(c46[5]), c40.subList(2, 4)),
-                merge("comic_text", kind, R.string.tut51_comic_cast, R.string.tut51_comic_cast_text, Icons.Filled.ChatBubble, false,
-                    c40.take(2), c46.subList(1, 5), comicText().steps),
-                merge("comic_guides", kind, R.string.tut51_select_guides, R.string.tut51_select_guides_text, Icons.Filled.Straighten, false,
-                    m48, c40.subList(4, 7)),
-                TutorialV50.advanced(kind),
-                TutorialV56.forKind(kind)!!,
-                comicAi(),
-            )
-        }
-        CanvasKind.SIMPLE_ART -> {
-            val s40 = TutorialV40.simpleArt.steps
-            val s46 = TutorialV46.simpleArt.steps
-            val s48 = TutorialV48.simple(kind).steps
-            listOf(
-                merge("simple_art_intro", kind, R.string.tut51_simple_draw, R.string.tut51_simple_draw_text, Icons.Filled.Brush, false,
-                    s40.take(3), s46.take(2), s48.drop(1)),
-                merge("simple_art_v46", kind, R.string.tut51_simple_edit, R.string.tut51_simple_edit_text, Icons.Filled.Category, false,
-                    s48.take(1), s40.subList(3, 6), s46.drop(2), listOf(s40[7])),
-                merge("v50_trace_simple_art", kind, R.string.tut51_simple_guides, R.string.tut51_simple_guides_text, Icons.Filled.Straighten, false,
-                    listOf(s40[6]), TutorialV50.simpleArt.steps),
-                TutorialV56.forKind(kind)!!,
-            )
-        }
-        // v51 tek not alma modu basit çizimde (eski SIMPLE_NOTES kayıtları NOTES okunur): basit notun tek menülü
-        // eğitimleri işleve göre (eski gelişmiş not eğitimleri mod menüsü ister)
-        CanvasKind.NOTES, CanvasKind.SIMPLE_NOTES -> {
-            val n40 = TutorialV40.simpleNotes.steps
-            listOf(
-                merge("simple_notes_intro", kind, R.string.tut51_notes_write, R.string.tut51_notes_write_text, Icons.Filled.EditNote, false,
-                    TutorialV48.simple(kind).steps, n40.take(2), n40.subList(5, 7)),
-                merge("simple_notes_v46", kind, R.string.tut51_notes_add, R.string.tut51_notes_add_text, Icons.Filled.Functions, false,
-                    listOf(n40[2]), TutorialV46.simpleNotes.steps),
-                merge("simple_notes_guides", kind, R.string.tut51_select_guides, R.string.tut51_select_guides_text, Icons.Filled.Straighten, false,
-                    n40.subList(3, 5)),
-                // v52 formülle bilim şekilleri ve formül hesaplama
-                TutorialV52.notesScience.let { g -> TutorialGroup(g.id, kind, g.title, g.summary, g.icon, g.ai, g.steps) },
-            )
-        }
-        // v37 çocuklar için maskot Boyacık araçları tanıtır; sonraki araçlar (cetvel, taşıma, görev) tek grupta, kalıpla çizme ayrı.
-        // Maskotun yüz ifadesi adım nesnesine bağlı olduğundan çocuk adımları sarılmaz (sayfa temizlenmez).
-        CanvasKind.KIDS -> listOf(
+        CanvasKind.SIMPLE_ART -> artistic
+        CanvasKind.ART -> vector
+        CanvasKind.COMIC -> comic
+        CanvasKind.NOTES, CanvasKind.SIMPLE_NOTES -> notes
+        CanvasKind.KIDS -> kids
+    }
+
+    // --- grup kurma yardımcıları ---
+
+    private val DRAW = EditMode.DRAW
+    private val SELECT = EditMode.SELECT
+    private val EDIT = EditMode.EDIT_PICK
+    private val ADD = EditMode.ADD
+
+    /** Araç adımları ([mode] satırındaki düğmeler sırayla). */
+    private fun tools(mode: EditMode?, vararg names: Int, kind: TutorialTools.Kind = TutorialTools.Kind.DRAWING): List<TutorialStep> =
+        names.map { TutorialTools.step(it, mode, kind) }
+
+    private fun noteTools(vararg names: Int) = tools(null, *names, kind = TutorialTools.Kind.NOTES)
+
+    /** Gösterimli adımlar arasından başlığıyla seçilenler. */
+    private fun List<TutorialStep>.only(vararg titles: Int): List<TutorialStep> = titles.map { t -> first { it.title == t } }
+
+    private fun group(kind: CanvasKind, id: String, title: Int, summary: Int, icon: androidx.compose.ui.graphics.vector.ImageVector, vararg segments: List<TutorialStep>) =
+        merge("${kind.name.lowercase()}_$id", kind, title, summary, icon, false, *segments)
+
+    /** Bitmiş bir eğitim grubunu başka tuval türünde kullanır (aynı adımlar). */
+    private fun TutorialGroup.on(kind: CanvasKind, id: String) = TutorialGroup("${kind.name.lowercase()}_$id", kind, title, summary, icon, ai, steps)
+
+    // --- cetvel, kalıp, seçimle boyama: gösterimli adımlar ---
+
+    private fun rulerSteps() = TutorialV40.art.steps.only(R.string.tut40_ruler, R.string.tut40_ruler_bar, R.string.tut40_ruler_draw)
+    private fun stencilStep() = TutorialV40.art.steps.only(R.string.tut40_template)
+    private fun holdStep() = TutorialV40.art.steps.only(R.string.tut40_hold)
+    private fun saveStep() = TutorialV40.art.steps.only(R.string.tut40_save)
+    private fun areaPaint(kind: CanvasKind) = TutorialV56.stepsFor(kind).only(R.string.v56_tut_lasso_t, R.string.v56_tut_area_t)
+    private fun blendStep(kind: CanvasKind) = TutorialV56.stepsFor(kind).only(R.string.v56_tut_blend_t)
+    private fun quickStep(kind: CanvasKind) = TutorialV56.stepsFor(kind).only(R.string.v56_tut_quick_t)
+
+    // --- sanatsal çizim ---
+
+    private val artistic: List<TutorialGroup> by lazy {
+        val k = CanvasKind.SIMPLE_ART
+        listOf(
+            group(k, "example", R.string.v64_tg_example_art, R.string.v64_tg_example_art_s, Icons.Filled.Landscape, artBasics().steps, saveStep()),
+            group(k, "paint", R.string.v64_tg_paint, R.string.v64_tg_paint_s, Icons.Filled.Brush,
+                tools(DRAW, R.string.brush_select), quickStep(k),
+                tools(DRAW, R.string.v64_brush_color, R.string.brush_eraser, R.string.fill_color, R.string.v64_at_dynamic, R.string.v56_glitter_brush, R.string.undo)),
+            group(k, "lines", R.string.v64_tg_lines, R.string.v64_tg_lines_s, Icons.Filled.Timeline,
+                tools(DRAW, R.string.v64_at_line, R.string.v64_at_ellipse, R.string.v64_at_rect, R.string.v64_at_polygon, R.string.v64_at_polyline, R.string.v64_at_bezier, R.string.v64_at_freehand, R.string.add_pen)),
+            group(k, "layers", R.string.v64_tg_layers, R.string.v64_tg_layers_s, Icons.Filled.Layers,
+                tools(DRAW, R.string.v64_layer_add_paint, R.string.v56_shadow_layer, R.string.v56_light_layer), blendStep(k),
+                tools(DRAW, R.string.v56_add_texture, R.string.v64_kr_colorize, R.string.v64_kr_smart_patch)),
+            group(k, "select", R.string.v64_tg_select, R.string.v64_tg_select_s, Icons.Filled.SelectAll,
+                tools(SELECT, R.string.v43_select_rect, R.string.v43_select_lasso, R.string.v64_kr_select_ellipse, R.string.v64_kr_select_polygon, R.string.v64_kr_select_magnetic, R.string.v64_kr_select_contiguous, R.string.v64_kr_select_similar, R.string.v43_eyedropper),
+                areaPaint(k),
+                tools(SELECT, R.string.duplicate_selection, R.string.v56_clip_cut, R.string.v56_clip_copy, R.string.v56_clip_paste, R.string.hide_elements, R.string.delete_selection)),
+            group(k, "transform", R.string.v64_tg_transform, R.string.v64_tg_transform_s, Icons.Filled.OpenWith,
+                tools(EDIT, R.string.mode_move, R.string.mode_rotate, R.string.mode_scale, R.string.mode_crop, R.string.v56_transform, R.string.v56_reflection, R.string.v56_liquify, R.string.mode_expand), holdStep()),
+            group(k, "color", R.string.v64_tg_color, R.string.v64_tg_color_s, Icons.Filled.Palette,
+                tools(EDIT, R.string.v64_gradient_tool, R.string.v64_fx_open, R.string.v56_color_adjust, R.string.v56_pattern, R.string.v56_object_menu, R.string.v56_clone, R.string.v56_opacity_mask)),
+            group(k, "guides", R.string.v64_tg_guides, R.string.v64_tg_guides_s, Icons.Filled.Straighten,
+                rulerSteps(), stencilStep(), tools(ADD, R.string.add_guide, R.string.add_perspective), tools(DRAW, R.string.v64_kr_measure, R.string.v64_kr_reference)),
+            group(k, "insert", R.string.v64_tg_insert, R.string.v64_tg_insert_s, Icons.Filled.Category,
+                tools(ADD, R.string.add_shape, R.string.add_text, R.string.add_model3d), tools(DRAW, R.string.add_background)),
+            TutorialV50.advanced(k).on(k, "trace"),
+            artAi().on(k, "suggest"),
+        )
+    }
+
+    // --- vektörel çizim ---
+
+    private val vector: List<TutorialGroup> by lazy {
+        val k = CanvasKind.ART
+        listOf(
+            group(k, "example", R.string.v64_tg_example_vec, R.string.v64_tg_example_vec_s, Icons.Filled.Landscape, artAdd().steps, saveStep()),
+            group(k, "pens", R.string.v64_tg_vector, R.string.v64_tg_vector_s, Icons.Filled.Gesture,
+                tools(DRAW, R.string.v64_vt_pencil, R.string.add_pen, R.string.v64_at_ellipse, R.string.v64_vt_circle, R.string.v64_vt_curvature_circle, R.string.brush_select, R.string.brush_eraser), quickStep(k), tools(DRAW, R.string.undo)),
+            group(k, "nodes", R.string.v64_tg_nodes, R.string.v64_tg_nodes_s, Icons.Filled.Polyline,
+                tools(EDIT, R.string.v64_vt_grp_reshape, R.string.v64_vt_grp_path, R.string.edit_nodes, R.string.edit_lines),
+                TutorialV46.art.steps.only(R.string.v46_tut_addmenu, R.string.v46_tut_selmenu, R.string.v46_tut_scale, R.string.v46_tut_edit)),
+            group(k, "color", R.string.v64_tg_color, R.string.v64_tg_color_s, Icons.Filled.Palette,
+                tools(DRAW, R.string.v64_brush_color, R.string.fill_color),
+                tools(EDIT, R.string.v64_gradient_tool, R.string.v64_fx_open, R.string.v56_color_adjust, R.string.v56_pattern, R.string.v56_object_menu, R.string.v56_clone, R.string.v56_opacity_mask)),
+            group(k, "layers", R.string.v64_tg_layers, R.string.v64_tg_layers_s, Icons.Filled.Layers,
+                tools(DRAW, R.string.v56_shadow_layer, R.string.v56_light_layer), blendStep(k), tools(DRAW, R.string.v56_add_texture, R.string.v56_glitter_brush)),
+            group(k, "select", R.string.v64_tg_select, R.string.v64_tg_select_s, Icons.Filled.SelectAll,
+                tools(SELECT, R.string.v43_select_rect, R.string.v43_select_lasso, R.string.v56_magic_wand, R.string.v64_vt_poly_lasso, R.string.v64_vt_enclose_lasso, R.string.v43_eyedropper),
+                areaPaint(k),
+                tools(SELECT, R.string.duplicate_selection, R.string.v56_clip_cut, R.string.v56_clip_copy, R.string.v56_clip_paste, R.string.hide_elements, R.string.delete_selection)),
+            group(k, "transform", R.string.v64_tg_transform, R.string.v64_tg_transform_s, Icons.Filled.OpenWith,
+                tools(EDIT, R.string.mode_move, R.string.mode_rotate, R.string.mode_scale, R.string.mode_crop, R.string.v56_transform, R.string.v56_reflection, R.string.mode_expand), holdStep()),
+            group(k, "guides", R.string.v64_tg_guides, R.string.v64_tg_guides_s, Icons.Filled.Straighten,
+                rulerSteps(), stencilStep(), tools(ADD, R.string.add_guide, R.string.add_perspective), tools(DRAW, R.string.v53_struct_short, R.string.v50_practice)),
+            group(k, "insert", R.string.v64_tg_insert, R.string.v64_tg_insert_s, Icons.Filled.Category,
+                tools(ADD, R.string.add_shape, R.string.add_text, R.string.add_model3d), tools(DRAW, R.string.add_background)),
+            TutorialV50.advanced(k).on(k, "trace"),
+            artAi().on(k, "suggest"),
+        )
+    }
+
+    // --- çizgi roman ---
+
+    private val comic: List<TutorialGroup> by lazy {
+        val k = CanvasKind.COMIC
+        val c40 = TutorialV40.comic.steps
+        val c46 = TutorialV46.comic.steps
+        listOf(
+            group(k, "example", R.string.v64_tg_example_comic, R.string.v64_tg_example_comic_s, Icons.Filled.AutoStories, comicPanels().steps + comicText().steps),
+            group(k, "panels", R.string.v64_tg_panels, R.string.v64_tg_panels_s, Icons.Filled.Dashboard,
+                c46.only(R.string.v46_tut_tpl), c46.only(R.string.v46_tut_cover), c40.only(R.string.tut40_page_settings, R.string.tut40_comic_export)),
+            group(k, "cast", R.string.v64_tg_cast, R.string.v64_tg_cast_s, Icons.Filled.Groups,
+                c46.only(R.string.v46_tut_tpl, R.string.v46_tut_places, R.string.v46_tut_chars), tools(ADD, R.string.v42_add_objects), tools(EDIT, R.string.v43_harmonize, R.string.v43_place)),
+            group(k, "balloons", R.string.v64_tg_balloon, R.string.v64_tg_balloon_s, Icons.Filled.ChatBubble,
+                c46.only(R.string.v46_tut_tpl, R.string.v46_tut_places, R.string.v46_tut_chars, R.string.v46_tut_balloons, R.string.v46_tut_fx), tools(ADD, R.string.add_text)),
+            group(k, "tones", R.string.v64_tg_tones, R.string.v64_tg_tones_s, Icons.Filled.Texture,
+                tools(ADD, R.string.v53_tones, R.string.v53_patterns, R.string.effects_tab_lines), tools(DRAW, R.string.v56_shadow_layer, R.string.v56_light_layer, R.string.v56_add_texture), blendStep(k)),
+            group(k, "paint", R.string.v64_tg_paint, R.string.v64_tg_paint_s, Icons.Filled.Brush,
+                tools(DRAW, R.string.brush_select, R.string.v63_color, R.string.brush_eraser, R.string.fill_color, R.string.add_pen, R.string.v56_glitter_brush, R.string.undo), tools(EDIT, R.string.tool_region_fill)),
+            group(k, "select", R.string.v64_tg_select, R.string.v64_tg_select_s, Icons.Filled.SelectAll,
+                tools(SELECT, R.string.v43_select_rect, R.string.v43_select_lasso, R.string.v43_eyedropper), areaPaint(k),
+                tools(SELECT, R.string.duplicate_selection, R.string.v56_clip_cut, R.string.v56_clip_copy, R.string.v56_clip_paste, R.string.hide_elements, R.string.delete_selection)),
+            group(k, "transform", R.string.v64_tg_transform, R.string.v64_tg_transform_s, Icons.Filled.OpenWith,
+                tools(EDIT, R.string.mode_move, R.string.mode_rotate, R.string.mode_scale, R.string.mode_crop, R.string.edit_nodes, R.string.edit_lines, R.string.v56_transform, R.string.v56_reflection, R.string.v56_liquify, R.string.v56_pattern, R.string.v56_color_adjust, R.string.mode_expand), holdStep()),
+            group(k, "guides", R.string.v64_tg_guides, R.string.v64_tg_guides_s, Icons.Filled.Straighten,
+                rulerSteps(), stencilStep(), tools(ADD, R.string.add_guide, R.string.add_perspective), tools(DRAW, R.string.v53_struct_short)),
+            group(k, "insert", R.string.v64_tg_insert, R.string.v64_tg_insert_s, Icons.Filled.Category,
+                tools(ADD, R.string.add_shape, R.string.add_model3d), tools(DRAW, R.string.add_background)),
+            TutorialV50.advanced(k).on(k, "trace"),
+            comicAi().on(k, "suggest"),
+        )
+    }
+
+    // --- not alma ---
+
+    private val notes: List<TutorialGroup> by lazy {
+        val k = CanvasKind.NOTES
+        val n40 = TutorialV40.simpleNotes.steps
+        val n46 = TutorialV46.simpleNotes.steps
+        listOf(
+            group(k, "example", R.string.v64_tg_example_notes, R.string.v64_tg_example_notes_s, Icons.Filled.EditNote, n40),
+            group(k, "write", R.string.v64_tg_write, R.string.v64_tg_write_s, Icons.Filled.Edit,
+                noteTools(R.string.brush_select, R.string.v63_color, R.string.brush_eraser, R.string.v53_quick_text, R.string.add_text, R.string.undo)),
+            group(k, "lesson", R.string.v64_tg_lesson, R.string.v64_tg_lesson_s, Icons.Filled.Functions,
+                noteTools(R.string.add_formula), TutorialV52.notesScience.steps.only(R.string.v52_tut_calc, R.string.v52_tut_calc_edit),
+                noteTools(R.string.v52_graph_short, R.string.v52_table_short, R.string.add_diagram)),
+            group(k, "science", R.string.v64_tg_science_t, R.string.v64_tg_science_s, Icons.Filled.Science,
+                noteTools(R.string.add_shape), TutorialV52.notesScience.steps.only(R.string.v52_tut_molecule, R.string.v52_tut_atom, R.string.v52_tut_projectile), n46),
+            group(k, "pages", R.string.v64_tg_pages, R.string.v64_tg_pages_s, Icons.Filled.AutoStories,
+                n46.only(R.string.v46_tut_panels), noteTools(R.string.add_background), n40.only(R.string.tut40_sn_pages, R.string.tut40_sn_pdf)),
+            group(k, "select", R.string.v64_tg_select, R.string.v64_tg_select_s, Icons.Filled.SelectAll,
+                noteTools(R.string.v44_select_rect_simple, R.string.mode_paint), n40.only(R.string.tut40_sn_diagram, R.string.tut40_hold_simple)),
+            group(k, "guides", R.string.v64_tg_guides, R.string.v64_tg_guides_s, Icons.Filled.Straighten,
+                n40.only(R.string.tut40_sn_ruler), TutorialV50.kids.steps),
+            group(k, "insert", R.string.v64_tg_insert, R.string.v64_tg_insert_s, Icons.Filled.Category, noteTools(R.string.add_image, R.string.add_model3d)),
+        )
+    }
+
+    // --- çocuk ---
+
+    // v37 çocuklar için maskot Boyacık araçları tanıtır; sonraki araçlar (cetvel, taşıma, görev) tek grupta, kalıpla çizme
+    // ayrı. Maskotun yüz ifadesi adım nesnesine bağlı olduğundan çocuk adımları sarılmaz (sayfa temizlenmez).
+    private val kids: List<TutorialGroup> by lazy {
+        listOf(
             TutorialKids.intro,
             TutorialGroup(
-                "kids_v40", kind, R.string.tut51_kids_more, R.string.tut51_kids_more_text, Icons.Filled.Straighten, false,
+                "kids_v40", CanvasKind.KIDS, R.string.tut51_kids_more, R.string.tut51_kids_more_text, Icons.Filled.Straighten, false,
                 TutorialKids.whatsNew.steps.drop(1) + TutorialV48.kids.steps,
             ),
-            // Kalıpla çizme ayrı işlev (yenilikler de bu grup)
             TutorialV50.kids,
         )
     }
@@ -141,15 +246,8 @@ object TutorialScripts {
         }
     }
 
-    /** v40 eğitimlerin sürümü: eski sürümün eğitimini bitirmiş kullanıcıya [whatsNew] bir kez gösterilir (v48). */
-    const val VERSION = 56
-
-    /** Bu türde sürümün yenilikleri (v48: yeni menü sistemi). */
-    fun whatsNew(kind: CanvasKind): TutorialGroup? = when (kind) {
-        // v56 çizim modlarında yenilik grubu (hızlı fırça yalnız resim ve basit resimde); not alma ve çocukta yok
-        CanvasKind.ART, CanvasKind.COMIC, CanvasKind.SIMPLE_ART -> TutorialV56.forKind(kind)
-        CanvasKind.NOTES, CanvasKind.SIMPLE_NOTES, CanvasKind.KIDS -> null
-    }
+    /** Eğitimlerin sürümü: eğitimler yenilenince eski kullanıcılara eğitim listesi bir kez gösterilir. */
+    const val VERSION = 64
 
     // ------------------------------------------------------------------ ortak
 

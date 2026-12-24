@@ -135,6 +135,7 @@ struct CanvasEditScreen: View {
         }
         .background(Color(uiColor: CanvasColors.background))
         .overlay { EditorToastHost(events: vm.events) }
+        .modifier(TutorialFocusProvider(ctl: vm.tutorial))
         .overlayPreferenceValue(TutorialAnchorKey.self) { anchors in
             GeometryReader { geo in
                 TutorialOverlay(ctl: vm.tutorial, viewport: vm.viewport, rects: anchors.mapValues { geo[$0] },

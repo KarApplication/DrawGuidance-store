@@ -1,15 +1,11 @@
 import Foundation
 
-/// v32 eğitimlerin içeriği (Android `TutorialScripts`): her tuval türünde (çizim, not alma, çizgi roman) araç grupları ve
-/// adımları. Her grup boş bir sayfada başlar ve adım adım bitmiş, profesyonel görünen bir çizim ortaya çıkarır: gün batımı
-/// manzarası, fizik ders notu, çizgi roman sayfası. Yapay zekâ gruplarında gerçek öneriler (şekil düzeltme, şablon, tümünü
-/// düzelt, el yazısı) gösterilir; öneri gelmezse aynı sonuç doğrudan çizilir.
+/// Eğitimlerin içeriği (Android `TutorialScripts` ile aynı gruplar): her tuval türünde eğitimler amaçlarına göre ayrılır.
+/// Gruplarda uçtan uca gösterimler ve araç araç adımlar (`TutorialTools`) birlikte bulunur. Web sitesindeki belgeler de bu
+/// gruplardan üretilir.
 @MainActor
 enum TutorialScripts {
 
-    /// v51 eğitimler sürümlere ("Yenilikler v40/v46/v48") göre değil işlevlerine göre gruplanır (Android
-    /// `TutorialScripts.groups`): aynı işi anlatan adımlar tek grupta; her adım dizisi kendi boş sayfasında başlar
-    /// ([merge]). Eski grup kimlikleri (tamamlandı işareti) mümkün olduğunca korunur.
     static func groups(_ kind: CanvasKind) -> [TutorialGroup] {
         if let g = groupCache[kind] { return g }
         let g = makeGroups(kind)
@@ -21,56 +17,111 @@ enum TutorialScripts {
 
     private static func makeGroups(_ kind: CanvasKind) -> [TutorialGroup] {
         switch kind {
-        case .ART:
-            let a40 = TutorialV40.art.steps, a46 = TutorialV46.art.steps, m48 = TutorialV48.advanced(kind).steps
-            return [
-                merge("art_basics", kind, "tut51_draw", "tut51_draw_text", "paintbrush", [artBasics.steps, Array(a46.prefix(1)), [a40[1], a40[6], m48[1]]]),
-                merge("art_add", kind, "tut51_edit", "tut51_edit_text", "square.on.circle", [artAdd.steps, Array(a46.dropFirst()), Array(a40.prefix(1)), [m48[0], m48[2]]]),
-                merge("art_guides", kind, "tut51_guides", "tut51_guides_text", "ruler", [Array(a40[2..<6])]),
-                TutorialV50.advanced(kind),
-                // v56 yenilikleri: hızlı fırça, kement dolgu, seçimle boyama, katman modları
-                TutorialV56.forKind(kind)!,
-                artAi,
-            ]
-        case .COMIC:
-            let c40 = TutorialV40.comic.steps, c46 = TutorialV46.comic.steps, m48 = TutorialV48.advanced(kind).steps
-            return [
-                merge("comic_panels", kind, "tut51_comic_pages", "tut51_comic_pages_text", "rectangle.split.2x2", [comicPanels.steps, [c46[0]], [c46[5]], Array(c40[2..<4])]),
-                merge("comic_text", kind, "tut51_comic_cast", "tut51_comic_cast_text", "bubble.left", [Array(c40.prefix(2)), Array(c46[1..<5]), comicText.steps]),
-                merge("comic_guides", kind, "tut51_select_guides", "tut51_select_guides_text", "ruler", [m48, Array(c40[4..<7])]),
-                TutorialV50.advanced(kind),
-                TutorialV56.forKind(kind)!,
-                comicAi,
-            ]
-        case .SIMPLE_ART:
-            let s40 = TutorialV40.simpleArt.steps, s46 = TutorialV46.simpleArt.steps, s48 = TutorialV48.simple(kind).steps
-            return [
-                merge("simple_art_intro", kind, "tut51_simple_draw", "tut51_simple_draw_text", "paintbrush", [Array(s40.prefix(3)), Array(s46.prefix(2)), Array(s48.dropFirst())]),
-                merge("simple_art_v46", kind, "tut51_simple_edit", "tut51_simple_edit_text", "square.on.circle", [Array(s48.prefix(1)), Array(s40[3..<6]), Array(s46.dropFirst(2)), [s40[7]]]),
-                merge("v50_trace_simple_art", kind, "tut51_simple_guides", "tut51_simple_guides_text", "ruler", [[s40[6]], TutorialV50.simpleArt.steps]),
-                TutorialV56.forKind(kind)!,
-            ]
-        // v51 tek not alma modu basit çizimde (eski SIMPLE_NOTES kayıtları NOTES okunur): basit notun tek menülü eğitimleri
-        case .NOTES, .SIMPLE_NOTES:
-            let n40 = TutorialV40.simpleNotes.steps
-            return [
-                merge("simple_notes_intro", kind, "tut51_notes_write", "tut51_notes_write_text", "square.and.pencil", [TutorialV48.simple(kind).steps, Array(n40.prefix(2)), Array(n40[5..<7])]),
-                merge("simple_notes_v46", kind, "tut51_notes_add", "tut51_notes_add_text", "function", [[n40[2]], TutorialV46.simpleNotes.steps]),
-                merge("simple_notes_guides", kind, "tut51_select_guides", "tut51_select_guides_text", "ruler", [Array(n40[3..<5])]),
-                // v52 formülle bilim şekilleri ve formül hesaplama
-                TutorialGroup(id: TutorialV52.notesScience.id, kind: kind, title: TutorialV52.notesScience.title, summary: TutorialV52.notesScience.summary,
-                              icon: TutorialV52.notesScience.icon, ai: false, steps: TutorialV52.notesScience.steps),
-            ]
+        case .SIMPLE_ART: return artistic()
+        case .ART: return vector()
+        case .COMIC: return comic()
+        case .NOTES, .SIMPLE_NOTES: return notes()
         // v37 çocuklar için maskot Boyacık araçları tanıtır; sonraki araçlar tek grupta (maskot adımları sarılmaz)
         case .KIDS:
             return [
                 TutorialKids.intro,
                 TutorialGroup(id: "kids_v40", kind: kind, title: "tut51_kids_more", summary: "tut51_kids_more_text", icon: "ruler", ai: false,
                               steps: Array(TutorialKids.whatsNew.steps.dropFirst()) + TutorialV48.kids.steps),
-                // Kalıpla çizme ayrı işlev (yenilikler de bu grup)
                 TutorialV50.kids,
             ]
         }
+    }
+
+    // MARK: - grup kurma yardımcıları
+
+    private static func tools(_ mode: EditMode?, _ names: String...) -> [TutorialStep] { names.map { TutorialTools.step($0, mode) } }
+    private static func noteTools(_ names: String...) -> [TutorialStep] { names.map { TutorialTools.step($0, nil, .NOTES) } }
+    /// Gösterimli adımlar arasından başlığıyla seçilenler.
+    private static func only(_ steps: [TutorialStep], _ titles: String...) -> [TutorialStep] { titles.compactMap { t in steps.first { $0.title == t } } }
+    private static func kindId(_ k: CanvasKind) -> String { String(describing: k).lowercased() }
+    private static func group(_ k: CanvasKind, _ id: String, _ title: String, _ summary: String, _ icon: String, _ segments: [TutorialStep]...) -> TutorialGroup {
+        merge("\(kindId(k))_\(id)", k, title, summary, icon, segments)
+    }
+    /// Bitmiş bir eğitim grubunu başka tuval türünde kullanır (aynı adımlar).
+    private static func on(_ g: TutorialGroup, _ k: CanvasKind, _ id: String) -> TutorialGroup {
+        TutorialGroup(id: "\(kindId(k))_\(id)", kind: k, title: g.title, summary: g.summary, icon: g.icon, ai: g.ai, steps: g.steps)
+    }
+    private static func rulerSteps() -> [TutorialStep] { only(TutorialV40.art.steps, "tut40_ruler", "tut40_ruler_bar", "tut40_ruler_draw") }
+    private static func stencilStep() -> [TutorialStep] { only(TutorialV40.art.steps, "tut40_template") }
+    private static func holdStep() -> [TutorialStep] { only(TutorialV40.art.steps, "tut40_hold") }
+    private static func saveStep() -> [TutorialStep] { only(TutorialV40.art.steps, "tut40_save") }
+    private static func areaPaint(_ k: CanvasKind) -> [TutorialStep] { only(TutorialV56.stepsFor(k), "v56_tut_lasso_t", "v56_tut_area_t") }
+    private static func blendStep(_ k: CanvasKind) -> [TutorialStep] { only(TutorialV56.stepsFor(k), "v56_tut_blend_t") }
+    private static func quickStep(_ k: CanvasKind) -> [TutorialStep] { only(TutorialV56.stepsFor(k), "v56_tut_quick_t") }
+
+    // MARK: - gruplar
+
+    private static func artistic() -> [TutorialGroup] {
+        let k = CanvasKind.SIMPLE_ART
+        var g: [TutorialGroup] = []
+        g.append(group(k, "example", "v64_tg_example_art", "v64_tg_example_art_s", "photo", artBasics.steps, saveStep()))
+        g.append(group(k, "paint", "v64_tg_paint", "v64_tg_paint_s", "paintbrush", tools(.DRAW, "brush_select"), quickStep(k), tools(.DRAW, "v64_brush_color", "brush_eraser", "fill_color", "v64_at_dynamic", "v56_glitter_brush", "undo")))
+        g.append(group(k, "lines", "v64_tg_lines", "v64_tg_lines_s", "line.diagonal", tools(.DRAW, "v64_at_line", "v64_at_ellipse", "v64_at_rect", "v64_at_polygon", "v64_at_polyline", "v64_at_bezier", "v64_at_freehand", "add_pen")))
+        g.append(group(k, "layers", "v64_tg_layers", "v64_tg_layers_s", "square.3.layers.3d", tools(.DRAW, "v64_layer_add_paint", "v56_shadow_layer", "v56_light_layer"), blendStep(k), tools(.DRAW, "v56_add_texture", "v64_kr_colorize", "v64_kr_smart_patch")))
+        g.append(group(k, "select", "v64_tg_select", "v64_tg_select_s", "selection.pin.in.out", tools(.SELECT, "v43_select_rect", "v43_select_lasso", "v64_kr_select_ellipse", "v64_kr_select_polygon", "v64_kr_select_magnetic", "v64_kr_select_contiguous", "v64_kr_select_similar", "v43_eyedropper"), areaPaint(k), tools(.SELECT, "duplicate_selection", "v56_clip_cut", "v56_clip_copy", "v56_clip_paste", "hide_elements", "delete_selection")))
+        g.append(group(k, "transform", "v64_tg_transform", "v64_tg_transform_s", "arrow.up.and.down.and.arrow.left.and.right", tools(.EDIT_PICK, "mode_move", "mode_rotate", "mode_scale", "mode_crop", "v56_transform", "v56_reflection", "v56_liquify", "mode_expand"), holdStep()))
+        g.append(group(k, "color", "v64_tg_color", "v64_tg_color_s", "paintpalette", tools(.EDIT_PICK, "v64_gradient_tool", "v64_fx_open", "v56_color_adjust", "v56_pattern", "v56_object_menu", "v56_clone", "v56_opacity_mask")))
+        g.append(group(k, "guides", "v64_tg_guides", "v64_tg_guides_s", "ruler", rulerSteps(), stencilStep(), tools(.ADD, "add_guide", "add_perspective"), tools(.DRAW, "v64_kr_measure", "v64_kr_reference")))
+        g.append(group(k, "insert", "v64_tg_insert", "v64_tg_insert_s", "square.on.circle", tools(.ADD, "add_shape", "add_text", "add_model3d"), tools(.DRAW, "add_background")))
+        g.append(on(TutorialV50.advanced(k), k, "trace"))
+        g.append(on(artAi, k, "suggest"))
+        return g
+    }
+
+    private static func vector() -> [TutorialGroup] {
+        let k = CanvasKind.ART
+        var g: [TutorialGroup] = []
+        g.append(group(k, "example", "v64_tg_example_vec", "v64_tg_example_vec_s", "photo", artAdd.steps, saveStep()))
+        g.append(group(k, "pens", "v64_tg_vector", "v64_tg_vector_s", "scribble.variable", tools(.DRAW, "v64_vt_pencil", "add_pen", "v64_at_ellipse", "v64_vt_circle", "v64_vt_curvature_circle", "brush_select", "brush_eraser"), quickStep(k), tools(.DRAW, "undo")))
+        g.append(group(k, "nodes", "v64_tg_nodes", "v64_tg_nodes_s", "point.topleft.down.to.point.bottomright.curvepath", tools(.EDIT_PICK, "v64_vt_grp_reshape", "v64_vt_grp_path", "edit_nodes", "edit_lines"), only(TutorialV46.art.steps, "v46_tut_addmenu", "v46_tut_selmenu", "v46_tut_scale", "v46_tut_edit")))
+        g.append(group(k, "color", "v64_tg_color", "v64_tg_color_s", "paintpalette", tools(.DRAW, "v64_brush_color", "fill_color"), tools(.EDIT_PICK, "v64_gradient_tool", "v64_fx_open", "v56_color_adjust", "v56_pattern", "v56_object_menu", "v56_clone", "v56_opacity_mask")))
+        g.append(group(k, "layers", "v64_tg_layers", "v64_tg_layers_s", "square.3.layers.3d", tools(.DRAW, "v56_shadow_layer", "v56_light_layer"), blendStep(k), tools(.DRAW, "v56_add_texture", "v56_glitter_brush")))
+        g.append(group(k, "select", "v64_tg_select", "v64_tg_select_s", "selection.pin.in.out", tools(.SELECT, "v43_select_rect", "v43_select_lasso", "v56_magic_wand", "v64_vt_poly_lasso", "v64_vt_enclose_lasso", "v43_eyedropper"), areaPaint(k), tools(.SELECT, "duplicate_selection", "v56_clip_cut", "v56_clip_copy", "v56_clip_paste", "hide_elements", "delete_selection")))
+        g.append(group(k, "transform", "v64_tg_transform", "v64_tg_transform_s", "arrow.up.and.down.and.arrow.left.and.right", tools(.EDIT_PICK, "mode_move", "mode_rotate", "mode_scale", "mode_crop", "v56_transform", "v56_reflection", "mode_expand"), holdStep()))
+        g.append(group(k, "guides", "v64_tg_guides", "v64_tg_guides_s", "ruler", rulerSteps(), stencilStep(), tools(.ADD, "add_guide", "add_perspective"), tools(.DRAW, "v53_struct_short", "v50_practice")))
+        g.append(group(k, "insert", "v64_tg_insert", "v64_tg_insert_s", "square.on.circle", tools(.ADD, "add_shape", "add_text", "add_model3d"), tools(.DRAW, "add_background")))
+        g.append(on(TutorialV50.advanced(k), k, "trace"))
+        g.append(on(artAi, k, "suggest"))
+        return g
+    }
+
+    private static func comic() -> [TutorialGroup] {
+        let k = CanvasKind.COMIC
+        let c40 = TutorialV40.comic.steps, c46 = TutorialV46.comic.steps
+        var g: [TutorialGroup] = []
+        g.append(group(k, "example", "v64_tg_example_comic", "v64_tg_example_comic_s", "book", comicPanels.steps + comicText.steps))
+        g.append(group(k, "panels", "v64_tg_panels", "v64_tg_panels_s", "rectangle.split.2x2", only(c46, "v46_tut_tpl"), only(c46, "v46_tut_cover"), only(c40, "tut40_page_settings", "tut40_comic_export")))
+        g.append(group(k, "cast", "v64_tg_cast", "v64_tg_cast_s", "person.2", only(c46, "v46_tut_tpl", "v46_tut_places", "v46_tut_chars"), tools(.ADD, "v42_add_objects"), []))
+        g.append(group(k, "balloons", "v64_tg_balloon", "v64_tg_balloon_s", "bubble.left", only(c46, "v46_tut_tpl", "v46_tut_places", "v46_tut_chars", "v46_tut_balloons", "v46_tut_fx"), tools(.ADD, "add_text")))
+        g.append(group(k, "tones", "v64_tg_tones", "v64_tg_tones_s", "circle.grid.3x3.fill", tools(.ADD, "v53_tones", "v53_patterns", "effects_tab_lines"), tools(.DRAW, "v56_shadow_layer", "v56_light_layer", "v56_add_texture"), blendStep(k)))
+        g.append(group(k, "paint", "v64_tg_paint", "v64_tg_paint_s", "paintbrush", tools(.DRAW, "brush_select", "v63_color", "brush_eraser", "fill_color", "add_pen", "v56_glitter_brush", "undo"), tools(.EDIT_PICK, "tool_region_fill")))
+        g.append(group(k, "select", "v64_tg_select", "v64_tg_select_s", "selection.pin.in.out", tools(.SELECT, "v43_select_rect", "v43_select_lasso", "v43_eyedropper"), areaPaint(k), tools(.SELECT, "duplicate_selection", "v56_clip_cut", "v56_clip_copy", "v56_clip_paste", "hide_elements", "delete_selection")))
+        g.append(group(k, "transform", "v64_tg_transform", "v64_tg_transform_s", "arrow.up.and.down.and.arrow.left.and.right", tools(.EDIT_PICK, "mode_move", "mode_rotate", "mode_scale", "mode_crop", "edit_nodes", "edit_lines", "v56_transform", "v56_reflection", "v56_liquify", "v56_pattern", "v56_color_adjust", "mode_expand"), holdStep()))
+        g.append(group(k, "guides", "v64_tg_guides", "v64_tg_guides_s", "ruler", rulerSteps(), stencilStep(), tools(.ADD, "add_guide", "add_perspective"), tools(.DRAW, "v53_struct_short")))
+        g.append(group(k, "insert", "v64_tg_insert", "v64_tg_insert_s", "square.on.circle", tools(.ADD, "add_shape", "add_model3d"), tools(.DRAW, "add_background")))
+        g.append(on(TutorialV50.advanced(k), k, "trace"))
+        g.append(on(comicAi, k, "suggest"))
+        return g
+    }
+
+    private static func notes() -> [TutorialGroup] {
+        let k = CanvasKind.NOTES
+        let n40 = TutorialV40.simpleNotes.steps, n46 = TutorialV46.simpleNotes.steps
+        var g: [TutorialGroup] = []
+        g.append(group(k, "example", "v64_tg_example_notes", "v64_tg_example_notes_s", "square.and.pencil", n40))
+        g.append(group(k, "write", "v64_tg_write", "v64_tg_write_s", "pencil", noteTools("brush_select", "v63_color", "brush_eraser", "v53_quick_text", "add_text", "undo")))
+        g.append(group(k, "lesson", "v64_tg_lesson", "v64_tg_lesson_s", "function", noteTools("add_formula"), only(TutorialV52.notesScience.steps, "v52_tut_calc", "v52_tut_calc_edit"), noteTools("v52_graph_short", "v52_table_short", "add_diagram")))
+        g.append(group(k, "science", "v64_tg_science_t", "v64_tg_science_s", "atom", noteTools("add_shape"), only(TutorialV52.notesScience.steps, "v52_tut_molecule", "v52_tut_atom", "v52_tut_projectile"), n46))
+        g.append(group(k, "pages", "v64_tg_pages", "v64_tg_pages_s", "book", only(n46, "v46_tut_panels"), noteTools("add_background"), only(n40, "tut40_sn_pages", "tut40_sn_pdf")))
+        g.append(group(k, "select", "v64_tg_select", "v64_tg_select_s", "selection.pin.in.out", noteTools("v44_select_rect_simple", "mode_paint"), only(n40, "tut40_sn_diagram", "tut40_hold_simple")))
+        g.append(group(k, "guides", "v64_tg_guides", "v64_tg_guides_s", "ruler", only(n40, "tut40_sn_ruler"), TutorialV50.kids.steps))
+        g.append(group(k, "insert", "v64_tg_insert", "v64_tg_insert_s", "square.on.circle", noteTools("add_image", "add_model3d")))
+        return g
     }
 
     /// v51 adım dizilerinden işlev grubu: sonraki her dizinin ilk adımı önce sayfayı temizler.
@@ -98,18 +149,8 @@ enum TutorialScripts {
         return s
     }
 
-    /// v40 eğitimlerin sürümü: eski sürümün eğitimini bitirmiş kullanıcıya [whatsNew] bir kez gösterilir (v48).
-    static let VERSION = 56
-
-    /// Bu türde sürümün yenilikleri (v48: yeni menü sistemi).
-    static func whatsNew(_ kind: CanvasKind) -> TutorialGroup? {
-        switch kind {
-        // v50 çizim modlarında "Resimden çizim" (vektörleştirme ve kalıpla çizme), not türlerinde v48 menüleri
-        // v56 çizim modlarında yenilik grubu (hızlı fırça yalnız resim ve basit resimde); not alma ve çocukta yok
-        case .ART, .COMIC, .SIMPLE_ART: return TutorialV56.forKind(kind)
-        case .NOTES, .SIMPLE_NOTES, .KIDS: return nil
-        }
-    }
+    /// Eğitimlerin sürümü: eğitimler yenilenince eski kullanıcılara eğitim listesi bir kez gösterilir.
+    static let VERSION = 64
 
     // MARK: - ortak
 

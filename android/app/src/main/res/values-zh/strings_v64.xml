@@ -399,4 +399,5 @@
     <string name="v64_tg_science_s">输入数值即可绘制物理、化学、生物和数学图形。</string>
     <string name="v64_tg_pages">页面布局与 PDF</string>
     <string name="v64_tg_pages_s">新页面、背景、面板、页码和 PDF。</string>
+    <string name="v64_help_add_graph">添加函数图像、坐标平面，或柱状图、折线图和饼图。公式和数值之后可以更改。</string>
 </resources>

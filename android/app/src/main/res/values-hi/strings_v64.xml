@@ -399,4 +399,5 @@
     <string name="v64_tg_science_s">मान लिखकर भौतिकी, रसायन, जीव विज्ञान और गणित के आकार बनाना।</string>
     <string name="v64_tg_pages">पेज लेआउट और PDF</string>
     <string name="v64_tg_pages_s">नए पेज, पृष्ठभूमि, पैनल, पेज नंबर और PDF।</string>
+    <string name="v64_help_add_graph">फलन का ग्राफ़, निर्देशांक तल या बार, लाइन और पाई चार्ट जोड़ता है। सूत्र और मान बाद में बदले जा सकते हैं।</string>
 </resources>

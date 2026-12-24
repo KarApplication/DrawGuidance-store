@@ -15,6 +15,11 @@ enum TutorialAnchor {
     static func add(_ id: String) -> String { "add_\(id)" }
     static func selection(_ id: String) -> String { "selection_\(id)" }
     static func simple(_ id: String) -> String { "simple_\(id)" }
+    /// v64 araç çubuğundaki düğme: yeri, ekranda yazan adından ([key] metin anahtarı) bulunur (`tutorialLabel`).
+    static func tool(_ key: String) -> String { "tool:" + key }
+    static func label(_ text: String) -> String { "label:" + text }
+    /// Adımın hedefinin yerler sözlüğündeki kimliği.
+    static func resolved(_ id: String) -> String { id.hasPrefix("tool:") ? label(L(String(id.dropFirst(5)))) : id }
 }
 
 typealias TutorialDemoBlock = @MainActor (TutorialDemo) async -> Void
@@ -175,9 +180,7 @@ final class TutorialController: ObservableObject {
         if prefs.offered(name) {
             if prefs.version(name) >= TutorialScripts.VERSION { return }
             prefs.markVersion(name, TutorialScripts.VERSION)
-            guard let fresh = TutorialScripts.whatsNew(kind) else { return }
-            let done = prefs.completed
-            if groups(kind).contains(where: { $0.id != fresh.id && done.contains($0.id) }) && !done.contains(fresh.id) { start(fresh) }
+            if kind != .KIDS { offer = true }
             return
         }
         prefs.markOffered(name)

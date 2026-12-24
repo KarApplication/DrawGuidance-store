@@ -117,6 +117,9 @@ fun NeuIconButton(
     label: String? = null,
 ) {
     val colors = NeuTheme.colors
+    // v64 araç araç eğitimde tanıtılan düğme yerini bildirir
+    @Suppress("NAME_SHADOWING")
+    val modifier = modifier.then(com.karapp.drawguidance.ui.screens.canvasedit.tutorial.tutorialToolAnchor(contentDescription))
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val iconTint = when {

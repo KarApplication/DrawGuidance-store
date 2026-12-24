@@ -284,7 +284,27 @@ object ToolDescriptions {
         R.string.v56_node_corner to R.string.v56_help_node_corner,
         R.string.v56_node_smooth to R.string.v56_help_node_smooth,
         R.string.v56_path_extend to R.string.v56_help_path_extend,
+        // v64 boya katmanı, renklendirme, yama, ölçü, referans ve seçim araçları
+        R.string.v64_layer_add_paint to R.string.v64_help_kr_paint_layer,
+        R.string.v64_kr_colorize to R.string.v64_help_kr_colorize,
+        R.string.v64_kr_smart_patch to R.string.v64_help_kr_smart_patch,
+        R.string.v64_kr_measure to R.string.v64_help_kr_measure,
+        R.string.v64_kr_reference to R.string.v64_help_kr_reference,
+        R.string.v64_kr_select_ellipse to R.string.v64_help_kr_sel_ellipse,
+        R.string.v64_kr_select_polygon to R.string.v64_help_kr_sel_polygon,
+        R.string.v64_kr_select_magnetic to R.string.v64_help_kr_sel_magnetic,
+        R.string.v64_kr_select_contiguous to R.string.v64_help_kr_sel_contiguous,
+        R.string.v64_kr_select_similar to R.string.v64_help_kr_sel_similar,
     )
+
+    private val byName: Map<Int, Int> by lazy { pairs.toMap() }
+
+    /** [name] adlı düğmenin açıklama kaynağı (eğitim adımları ve web belgeleri aynı metni kullanır). */
+    fun helpOf(name: Int): Int? = when (name) {
+        R.string.v63_color -> R.string.v64_help_brush_color
+        R.string.v52_graph_short -> R.string.v64_help_add_graph
+        else -> byName[name]
+    }
 
     /** Kaynak olmayan sabit adlar (Döndür ve Ölçekle mod çubuğundaki adım düğmeleri). */
     private val literals: List<Pair<String, Int>> = listOf(

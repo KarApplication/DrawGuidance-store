@@ -399,4 +399,5 @@
     <string name="v64_tg_science_s">رسم أشكال الفيزياء والكيمياء والأحياء والرياضيات بإدخال القيم.</string>
     <string name="v64_tg_pages">تخطيط الصفحة وPDF</string>
     <string name="v64_tg_pages_s">صفحات جديدة وخلفية ولوحات وأرقام صفحات وPDF.</string>
+    <string name="v64_help_add_graph">يضيف رسمًا بيانيًا لدالة أو مستوى إحداثيات أو مخطط أعمدة أو خطوط أو دائرة. يمكنك تغيير الصيغة والقيم لاحقًا.</string>
 </resources>

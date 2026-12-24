@@ -62,6 +62,10 @@ object TutorialAnchor {
     const val PAGES = "pages"
     fun mode(mode: EditMode) = "mode_${mode.name}"
     fun add(id: String) = "add_$id"
+    /** v64 araç çubuğundaki düğme: yeri, ekranda yazan adından ([name] metin kaynağı) bulunur. */
+    fun tool(@StringRes name: Int) = "$TOOL$name"
+    const val TOOL = "tool:"
+    fun toolName(anchor: String): Int? = if (anchor.startsWith(TOOL)) anchor.removePrefix(TOOL).toIntOrNull() else null
     /** v46 seçili elemanın köşesindeki seçim menüsünün düğmesi (Taşı, Ölçekle, Kopyala, Sil, Düzenle). */
     fun selection(id: String) = "selection_$id"
     /** v37 alttaki mod çubuğu (çocuk eğitiminde maskot bunun üstünde durur). */
@@ -232,12 +236,10 @@ class TutorialController(
         val p = prefs ?: return
         if (!p.autoOffer || groups(kind).isEmpty()) return
         if (p.offered(kind.name)) {
-            // v40 eski eğitimi bitirmiş kullanıcıya bu sürümün yenilikleri bir kez gösterilir
+            // Eğitimler yenilendiyse eski kullanıcıya eğitim listesi bir kez gösterilir
             if (p.version(kind.name) >= TutorialScripts.VERSION) return
             p.markVersion(kind.name, TutorialScripts.VERSION)
-            val fresh = TutorialScripts.whatsNew(kind) ?: return
-            val done = p.completed.value
-            if (groups(kind).any { it.id != fresh.id && it.id in done } && fresh.id !in done) start(fresh)
+            if (kind != CanvasKind.KIDS) _offer.value = true
             return
         }
         p.markOffered(kind.name)

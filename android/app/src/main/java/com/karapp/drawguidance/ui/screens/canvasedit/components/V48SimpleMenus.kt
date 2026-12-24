@@ -74,7 +74,8 @@ fun SimpleMenuColumn(
             @Composable
             fun pill(item: SimpleTool) {
                 val anchor = when (item.id) { "undo" -> TutorialAnchor.UNDO; "redo" -> TutorialAnchor.REDO; else -> TutorialAnchor.simple(item.id) }
-                SimpleToolPill(item, Modifier.testTag("simple_tool_${item.id}").tutorialAnchor(anchor))
+                SimpleToolPill(item, Modifier.testTag("simple_tool_${item.id}").tutorialAnchor(anchor)
+                    .then(com.karapp.drawguidance.ui.screens.canvasedit.tutorial.tutorialToolAnchor(item.label)))
             }
             NeuSurface(modifier = Modifier.fillMaxWidth(), elevation = 4.dp, inset = true) {
                 Row(

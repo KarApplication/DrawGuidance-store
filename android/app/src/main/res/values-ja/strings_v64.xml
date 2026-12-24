@@ -399,4 +399,5 @@
     <string name="v64_tg_science_s">値を入力して物理、化学、生物、数学の図を描きます。</string>
     <string name="v64_tg_pages">ページ設定とPDF</string>
     <string name="v64_tg_pages_s">新しいページ、背景、パネル、ページ番号、PDF。</string>
+    <string name="v64_help_add_graph">関数グラフ、座標平面、棒・折れ線・円グラフを追加します。式と値は後から変更できます。</string>
 </resources>

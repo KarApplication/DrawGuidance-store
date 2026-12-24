@@ -387,3 +387,8 @@ Ortak kurallar:
 | Raindrops | Yağmur damlaları | Yeni |  |
 | Small Tiles | Küçük karolar | Yeni |  |
 
+## Ek istekler (24 Aralık)
+
+- **Eski tuval uyumu:** bu sürümde olmayan şekil, diyagram, resim ya da yazı tipi tuvali bozmaz; yerine yer tutucu ya da varsayılan gelir, özgün bilgi kayıtta kalır. Bozuk kaydın okunan kısmı açılır, aslı yedeklenir. Android ve iOS.
+- **Eğitimler:** sürüm adı yok, her tuval türünde amaca göre gruplar (`TutorialScripts`, `TutorialTools`). Araç adımlarının metni düğmenin kendi adı ve açıklamasıdır.
+- **Web belgeleri (K21):** eğitimlerdeki bütün gruplar ve adımlar aynı metinle yer alır; ayrıca her araçta menüdeki yeri, adım adım kullanımı, alt seçenekleri ve ilgili araçlar anlatılır. Üretici, uygulamanın ekranından okunan araç listesiyle karşılaştırır: belgesi olmayan araç varsa derleme durur.

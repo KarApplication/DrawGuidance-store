@@ -271,6 +271,8 @@ struct V56PanelTabsHost: View {
 
     private var tabs: [BottomTab] {
         var t: [BottomTab] = []
+        // v64 eğitimde seçim paneli açılmaz: gösterimin çizildiği yeri kapatmasın
+        if vm.tutorial.active { return t }
         // v59 K24 Seç menüsü (çocuk modu dışında) taşınabilir, sekmeli alt panelde
         if vm.mode == .SELECT && !store.selectedIds.isEmpty && store.canvas?.kind != .KIDS {
             t.append(BottomTab(id: "select", icon: "cursorarrow.rays", title: L("mode_select"), onClose: { vm.selection.clear() },

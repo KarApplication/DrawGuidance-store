@@ -168,9 +168,7 @@ struct SimpleToolbar: View {
     private func menu<Content: View>(_ tag: String, fixed: [Tool], @ViewBuilder _ content: () -> Content) -> some View {
         HStack(spacing: 6) {
             ForEach(fixed) { pill($0) }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) { content() }
-            }
+            TutorialScrollRow { HStack(spacing: 6) { content() } }
         }
         .padding(.horizontal, 6).padding(.vertical, 4)
         .background(
@@ -197,6 +195,7 @@ struct SimpleToolbar: View {
         .opacity(t.enabled ? 1 : 0.4)
         .accessibilityIdentifier("simple_tool_\(t.id)")
         .tutorialAnchor(t.id == "undo" ? TutorialAnchor.UNDO : t.id == "redo" ? TutorialAnchor.REDO : TutorialAnchor.simple(t.id))
+        .tutorialScrollId(t.id == "undo" ? TutorialAnchor.UNDO : t.id == "redo" ? TutorialAnchor.REDO : TutorialAnchor.simple(t.id))
     }
 
     private func openRuler() {

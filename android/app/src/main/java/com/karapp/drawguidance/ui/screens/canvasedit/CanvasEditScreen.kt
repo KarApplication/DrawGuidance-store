@@ -457,7 +457,8 @@ fun CanvasEditScreen(
     val tutorialOffer by viewModel.tutorial.offer.collectAsState()
     val tutorialCompleted by viewModel.tutorial.completed.collectAsState()
     val tutorialAnchors = remember { com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialAnchors() }
-    androidx.compose.runtime.SideEffect { tutorialAnchors.focus = tutorialUi?.step?.anchor }
+    val tutorialTool = tutorialUi?.step?.anchor?.let(com.karapp.drawguidance.ui.screens.canvasedit.tutorial.TutorialAnchor::toolName)?.let { stringResource(it) }
+    androidx.compose.runtime.SideEffect { tutorialAnchors.focus = tutorialUi?.step?.anchor; tutorialAnchors.toolLabel = tutorialTool }
     var tutorialCallout by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
     // v30 gizleme seçim penceresi
     var hideOpen by rememberSaveable { mutableStateOf(false) }
@@ -2076,7 +2077,8 @@ fun CanvasEditScreen(
             ) {
                 modeBarContent()
             }
-            if (panelTabs.isNotEmpty() || (movableModePanel && modeBarShown)) {
+            // v64 eğitimde seçim paneli açılmaz: gösterimin çizildiği yeri kapatmasın
+            if (tutorialUi == null && (panelTabs.isNotEmpty() || (movableModePanel && modeBarShown))) {
                 val allTabs = if (modeBarShown) listOf(
                     com.karapp.drawguidance.ui.screens.canvasedit.components.BottomTab(
                         "mode", com.karapp.drawguidance.ui.screens.canvasedit.components.modeIcon(mode), modeLabelText(mode),
