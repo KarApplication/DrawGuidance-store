@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Functions
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.ScatterPlot
+import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,6 +47,7 @@ import com.karapp.drawguidance.content.library.science.ParamModel
 import com.karapp.drawguidance.content.library.science.SciChoices
 import com.karapp.drawguidance.i18n.I18n
 import com.karapp.drawguidance.content.library.science.ThermometerModel
+import com.karapp.drawguidance.content.library.science.Units
 import com.karapp.drawguidance.content.library.science.chem.ChemError
 import com.karapp.drawguidance.content.math.MathError
 import com.karapp.drawguidance.data.model.Stroke
@@ -180,9 +182,6 @@ private fun molViewLabel(view: String): String = ThermometerModel.choiceText(vie
     },
 )
 
-/** Sayının kısa gösterimi (adım düğmesinin yazısında). */
-private fun short(v: Double): String = ParamModel.num(v, 2)
-
 /**
  * Parametreli şeklin düzenleyicisi: formül (dokununca yazma penceresi), her değerin adımlayıcısı, metin seçenekleri
  * (molekül görünümü) ve "Vektör düzenle" (şekil vektör noktalarıyla düzenlenir).
@@ -198,6 +197,9 @@ fun ParamControls(viewModel: CanvasEditViewModel, selected: Stroke?, modifier: M
     val formulaText = model.editText(raw)
     val steps = model.steps(values)
     var stepsOpen by remember { mutableStateOf(false) }
+    // v64 K13 (F2) gösterilecekler ve birimler
+    var showOpen by remember { mutableStateOf(false) }
+    val canShow = remember(model, raw) { model.unitBases(raw).isNotEmpty() || model.hideableParts(raw).isNotEmpty() }
     Column(modifier.testTag("param_controls"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             NeuChip(formulaText, false, { editing = true }, Modifier.widthIn(max = 320.dp).testTag("param_formula"), icon = Icons.Filled.Functions)
@@ -216,17 +218,18 @@ fun ParamControls(viewModel: CanvasEditViewModel, selected: Stroke?, modifier: M
                         val v = values[d.key]
                         // v64 K9 tam ad: "İlk hız (v): 20 m/s" (kesilmez; satır yana kayar), yanında "?" yardımı
                         ParamStepper(
-                            "${V64Sci.name(d)}: ${short(v)}${V64Sci.unit(d)}",
+                            "${V64Sci.name(d)}: ${Units.shown(raw, d.unit, v)}${V64Sci.unit(d, raw)}",
                             onMinus = { ctl.setValue(d.key, v - d.step) },
                             onPlus = { ctl.setValue(d.key, v + d.step) },
                             tag = "param_step_${d.key}",
                             error = error?.key == d.key,
                         )
-                        ParamHelpButton(d)
+                        ParamHelpButton(d, raw)
                     }
                 }
             }
             // v64 K10 canlandır, çözüm adımları, gezegen (satır sonunda, yana kayar)
+            if (canShow) NeuChip(stringResource(R.string.v64_show_units), showOpen, { showOpen = !showOpen }, Modifier.testTag("param_show_toggle"), icon = Icons.Filled.Straighten)
             ParamExtraChips(ctl, selected, model, values["g"], steps.isNotEmpty() && error == null, stepsOpen) { stepsOpen = !stepsOpen }
             // v51 not almada vektör (nokta/çizgi) düzenleme yok
             if (viewModel.canvas.collectAsState().value?.kind?.isNotes != true) NeuButton(
@@ -235,6 +238,7 @@ fun ParamControls(viewModel: CanvasEditViewModel, selected: Stroke?, modifier: M
             )
         }
         // v64 K10 canlandırma denetimleri (yalnız oynarken) ve açıksa çözüm adımları
+        if (showOpen && canShow) ParamShowRow(ctl, model, raw)
         ParamAnimBar(ctl, selected, model)
         if (stepsOpen && error == null && steps.isNotEmpty()) ParamStepsBox(steps)
         // v64 K9 hata kutusu (neden, nerede, öneri) ve uyarılar; kimyada "Neler destekleniyor?"

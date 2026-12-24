@@ -35,6 +35,7 @@ import com.karapp.drawguidance.R
 import com.karapp.drawguidance.content.library.science.ParamDef
 import com.karapp.drawguidance.content.library.science.ParamError
 import com.karapp.drawguidance.content.library.science.ParamModel
+import com.karapp.drawguidance.content.library.science.Units
 import com.karapp.drawguidance.content.library.science.chem.ChemError
 import com.karapp.drawguidance.i18n.I18n
 import com.karapp.drawguidance.ui.components.NeuChip
@@ -75,7 +76,9 @@ object V64Sci {
         return if (d.symbol.isBlank() || d.symbol == t) t else "$t (${d.symbol})"
     }
 
-    fun unit(d: ParamDef): String = if (d.unit.isEmpty() || d.unit == "°") d.unit else " ${d.unit}"
+    fun unit(d: ParamDef, raw: Map<String, String> = emptyMap()): String = Units.name(raw, d.unit).let { u -> if (u.isEmpty() || u == "°") u else " $u" }
+    /** Alan aralığı ve adımı gösterilen birimde. */
+    fun step(d: ParamDef, raw: Map<String, String>): String = Units.chosen(raw, d.unit)?.let { Units.num(d.step * it.k) } ?: ParamModel.num(d.step, 2)
 }
 
 @Composable
@@ -208,15 +211,15 @@ fun SciSupportDialog(onDismiss: () -> Unit) {
 
 /** Parametre yardımı ("?"): tam ad, geçerli aralık ve adım. */
 @Composable
-fun ParamHelpDialog(d: ParamDef, onDismiss: () -> Unit) {
+fun ParamHelpDialog(d: ParamDef, raw: Map<String, String> = emptyMap(), onDismiss: () -> Unit) {
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = NeuTheme.colors.background,
         title = { Text(V64Sci.name(d)) },
         text = {
             Text(
-                stringResource(R.string.v64_param_help_range, V64Sci.name(d), ParamModel.num(d.min, 2), ParamModel.num(d.max, 2), V64Sci.unit(d).trim()) + "\n" +
-                    stringResource(R.string.v64_param_help_step, ParamModel.num(d.step, 2) + V64Sci.unit(d)),
+                stringResource(R.string.v64_param_help_range, V64Sci.name(d), Units.shown(raw, d.unit, d.min), Units.shown(raw, d.unit, d.max), V64Sci.unit(d, raw).trim()) + "\n" +
+                    stringResource(R.string.v64_param_help_step, V64Sci.step(d, raw) + V64Sci.unit(d, raw)),
                 modifier = Modifier.testTag("param_help_body"),
             )
         },
@@ -225,13 +228,31 @@ fun ParamHelpDialog(d: ParamDef, onDismiss: () -> Unit) {
     )
 }
 
+/** v64 K13 (F2) hangi okların, etiketlerin ve değerlerin görüneceği; altında birim seçimi. */
+@Composable
+fun ParamShowRow(ctl: com.karapp.drawguidance.ui.screens.canvasedit.state.ParamShapeController, model: ParamModel, raw: Map<String, String>) {
+    val parts = remember(model, raw) { model.hideableParts(raw) }
+    val hidden = raw[com.karapp.drawguidance.content.library.science.ParamValues.HIDE].orEmpty()
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("param_show_row"), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        for (p in parts) NeuChip(
+            stringResource(when (p) { 'a' -> R.string.v64_show_arrows; 'n' -> R.string.v64_show_names; else -> R.string.v64_show_values }),
+            p !in hidden, { ctl.toggleHidden(p) }, Modifier.testTag("param_show_$p"),
+        )
+        for (base in model.unitBases(raw)) {
+            val cur = Units.name(raw, base)
+            Text("|", color = NeuTheme.colors.contentMuted)
+            for (u in listOf(base) + Units.options(base).map { it.name }) NeuChip(u, u == cur, { ctl.setUnit(base, u) }, Modifier.testTag("param_unit_${base}_$u"))
+        }
+    }
+}
+
 /** "?" düğmesi. */
 @Composable
-fun ParamHelpButton(d: ParamDef) {
+fun ParamHelpButton(d: ParamDef, raw: Map<String, String> = emptyMap()) {
     var open by remember { mutableStateOf(false) }
     com.karapp.drawguidance.ui.components.NeuIconButton(Icons.Filled.HelpOutline, stringResource(R.string.v64_param_help, V64Sci.name(d)), { open = true }, size = 32.dp,
         modifier = Modifier.testTag("param_help_${d.key}"))
-    if (open) ParamHelpDialog(d) { open = false }
+    if (open) ParamHelpDialog(d, raw) { open = false }
 }
 
 /**

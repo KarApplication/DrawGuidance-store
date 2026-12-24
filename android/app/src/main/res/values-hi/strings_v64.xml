@@ -282,4 +282,9 @@
     <string name="v64_m3_cells">कोष्ठिकाओं की संख्या</string>
     <string name="v64_m3_large">यह अणु 3D मॉडल के लिए बहुत बड़ा है (अधिकतम %1$d परमाणु)।</string>
     <string name="v64_m3_ring_note">संतृप्त वलय सरल बल क्षेत्र से मोड़े गए हैं; कोण और दूरियाँ लगभग हैं।</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_show_units">दृश्य और इकाइयाँ</string>
+    <string name="v64_show_arrows">तीर</string>
+    <string name="v64_show_names">लेबल</string>
+    <string name="v64_show_values">मान</string>
 </resources>

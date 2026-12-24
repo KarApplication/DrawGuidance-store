@@ -282,4 +282,9 @@
     <string name="v64_m3_cells">晶胞数</string>
     <string name="v64_m3_large">该分子过大，无法生成3D模型（最多%1$d个原子）。</string>
     <string name="v64_m3_ring_note">饱和环由简单力场折叠，角度和距离为近似值。</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_show_units">显示与单位</string>
+    <string name="v64_show_arrows">箭头</string>
+    <string name="v64_show_names">标签</string>
+    <string name="v64_show_values">数值</string>
 </resources>

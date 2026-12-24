@@ -282,4 +282,9 @@
     <string name="v64_m3_cells">عدد الخلايا</string>
     <string name="v64_m3_large">هذا الجزيء كبير جدًا لنموذج ثلاثي الأبعاد (بحد أقصى %1$d ذرة).</string>
     <string name="v64_m3_ring_note">طُويت الحلقات المشبعة بمجال قوة بسيط؛ الزوايا والمسافات تقريبية.</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_show_units">العرض والوحدات</string>
+    <string name="v64_show_arrows">الأسهم</string>
+    <string name="v64_show_names">التسميات</string>
+    <string name="v64_show_values">القيم</string>
 </resources>

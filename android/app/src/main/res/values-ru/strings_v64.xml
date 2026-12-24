@@ -282,4 +282,9 @@
     <string name="v64_m3_cells">Число ячеек</string>
     <string name="v64_m3_large">Молекула слишком велика для 3D-модели (не более %1$d атомов).</string>
     <string name="v64_m3_ring_note">Насыщенные кольца изогнуты простым силовым полем; углы и расстояния приближённые.</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_show_units">Вид и единицы</string>
+    <string name="v64_show_arrows">Стрелки</string>
+    <string name="v64_show_names">Подписи</string>
+    <string name="v64_show_values">Значения</string>
 </resources>

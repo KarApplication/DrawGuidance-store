@@ -282,4 +282,9 @@
     <string name="v64_m3_cells">Hücre sayısı</string>
     <string name="v64_m3_large">Bu molekül 3B model için çok büyük (en çok %1$d atom).</string>
     <string name="v64_m3_ring_note">Doymuş halkalar basit bir kuvvet alanıyla kıvrıldı; açılar ve uzaklıklar yaklaşıktır.</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_show_units">Görünüm ve birimler</string>
+    <string name="v64_show_arrows">Oklar</string>
+    <string name="v64_show_names">Etiketler</string>
+    <string name="v64_show_values">Değerler</string>
 </resources>

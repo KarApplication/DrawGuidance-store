@@ -48,6 +48,19 @@ final class ParamShapeController: ObservableObject {
         commit(stroke, model.withText(raw(stroke), key, text))
     }
 
+    /// v64 K13 (F2) gösterilen birim; taban seçilirse eski haline döner.
+    func setUnit(_ base: String, _ name: String) { edit { m, raw in m.withUnit(raw, base, name) } }
+
+    /// v64 K13 (F2) okları ("a"), adları ("n") ya da değerleri ("v") gizler, gösterir.
+    func toggleHidden(_ part: Character) { edit { m, raw in m.toggleHidden(raw, part) } }
+
+    private func edit(_ change: (ParamModel, [String: String]) -> [String: String]) {
+        stopAnim()
+        guard let stroke = selected(), let model = model(stroke) else { return }
+        error = nil
+        commit(stroke, change(model, raw(stroke)))
+    }
+
     private func rebuilt(_ stroke: Stroke, _ params: [String: String]) -> Stroke? {
         guard let spec = stroke.shape else { return nil }
         return ShapeFactory.rebuild(stroke, style: spec.style, graph: spec.graph, params: params)

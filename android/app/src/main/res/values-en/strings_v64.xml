@@ -282,4 +282,9 @@
     <string name="v64_m3_cells">Number of cells</string>
     <string name="v64_m3_large">This molecule is too large for a 3D model (at most %1$d atoms).</string>
     <string name="v64_m3_ring_note">Saturated rings were puckered with a simple force field; angles and distances are approximate.</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_show_units">View and units</string>
+    <string name="v64_show_arrows">Arrows</string>
+    <string name="v64_show_names">Labels</string>
+    <string name="v64_show_values">Values</string>
 </resources>

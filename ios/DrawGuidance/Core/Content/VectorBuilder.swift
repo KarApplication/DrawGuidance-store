@@ -45,6 +45,12 @@ final class VectorBuilder {
 
     let resolution: Float
     private(set) var paths: [VPath] = []
+
+    /// v64 K13 (F2) ok çizen parçalar: şekilde "Oklar" kapatılınca çizilmez.
+    private var arrows = Set<Int>()
+    func arrowGroup<T>(_ block: () -> T) -> T { let n = paths.count, r = block(); if paths.count > n { arrows.formUnion(n..<paths.count) }; return r }
+    func isArrow(_ i: Int) -> Bool { arrows.contains(i) }
+    func removeWhere(_ test: (Int, VPath) -> Bool) { paths = paths.enumerated().filter { !test($0.offset, $0.element) }.map(\.element); arrows = [] }
     private var transform = Affine.identity
     private var current = PathStyle()
 

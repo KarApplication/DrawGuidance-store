@@ -159,6 +159,9 @@ final class MoleculeModel: ParamModel {
     override var labelSize: Float { 0.07 * min(w, h) }
     var top: Float { labelSize * 2.6 + 0.02 }
 
+    /// v64 K13 (F6) 3B görünümlerde molekül düşey eksende döner.
+    override func motionPeriod(_ v: ParamValues) -> Double? { [MolView.BALL, MolView.CPK, MolView.WIRE].contains(viewOf(v)) ? MolPlaced.SPIN_PERIOD : nil }
+
     override func draw(_ b: VectorBuilder, _ lb: Lb, _ v: ParamValues) {
         guard let r = result(v) ?? result(defaultFormula) else { return }
         let view = fits(viewOf(v), r.mol) ? viewOf(v) : MolView.STRUCTURAL

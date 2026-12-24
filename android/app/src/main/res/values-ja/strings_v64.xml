@@ -282,4 +282,9 @@
     <string name="v64_m3_cells">格子の数</string>
     <string name="v64_m3_large">この分子は3Dモデルには大きすぎます（最大%1$d原子）。</string>
     <string name="v64_m3_ring_note">飽和環は簡単な力場で折り曲げています。角度と距離はおおよその値です。</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_show_units">表示と単位</string>
+    <string name="v64_show_arrows">矢印</string>
+    <string name="v64_show_names">ラベル</string>
+    <string name="v64_show_values">値</string>
 </resources>

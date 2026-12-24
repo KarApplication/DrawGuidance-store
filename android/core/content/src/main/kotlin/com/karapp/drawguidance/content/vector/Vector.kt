@@ -101,6 +101,12 @@ class VectorBuilder(val resolution: Float = 512f) {
 
     val paths: List<VPath> get() = out
 
+    /** v64 K13 (F2) ok çizen parçalar: şekilde "Oklar" kapatılınca çizilmez. */
+    private val arrows = HashSet<Int>()
+    fun <T> arrowGroup(block: () -> T): T { val n = out.size; val r = block(); for (i in n until out.size) arrows += i; return r }
+    fun isArrow(i: Int): Boolean = i in arrows
+    fun removeWhere(test: (Int, VPath) -> Boolean) { val keep = out.filterIndexed { i, p -> !test(i, p) }; out.clear(); out += keep; arrows.clear() }
+
     /** Zincirle biçim verilen parça. */
     inner class Part internal constructor(private val index: Int) {
         private fun edit(block: (VPath) -> VPath): Part { out[index] = block(out[index]); return this }

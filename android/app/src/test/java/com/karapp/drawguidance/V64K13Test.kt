@@ -3,6 +3,7 @@ package com.karapp.drawguidance
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -55,6 +56,23 @@ class V64K13UiTest : V33EditorBase() {
         val p = shape().points.minByOrNull { abs(it.x - 600f) + abs(it.y - 450f) }!!
         tap(Offset((size.x - 1200f * scale) / 2f + p.x * scale, (size.y - 900f * scale) / 2f + p.y * scale))
         waitFor { vm().mode.value == EditMode.SHAPE_EDIT && has("param_controls") }
+    }
+
+    /** F2: birim seçilir, oklar ve değerler gizlenir; seçimler kaydedilir, tabana dönünce silinir. */
+    @Test
+    fun unitsAndVisibility() {
+        openMolecule("sci.phys.free_body")
+        val all = shape().shape!!.params.orEmpty()
+        assertFalse(has("param_show_row"))
+        click("param_show_toggle"); waitFor { has("param_show_row") }
+        click("param_show_a"); waitFor { shape().shape!!.params?.get("__hide") == "a" }
+        click("param_show_v"); waitFor { shape().shape!!.params?.get("__hide") == "av" }
+        click("param_show_a"); waitFor { shape().shape!!.params?.get("__hide") == "v" }
+        click("param_show_v"); waitFor { shape().shape!!.params?.get("__hide") == null }
+        click("param_unit_N_kgf"); waitFor { shape().shape!!.params?.get("__u:N") == "kgf" }
+        waitFor { compose.onAllNodesWithText("kgf", substring = true, useUnmergedTree = true).fetchSemanticsNodes().size > 1 }
+        click("param_unit_N_N"); waitFor { shape().shape!!.params?.get("__u:N") == null }
+        assertEquals(all.filterKeys { it.startsWith("__") }, shape().shape!!.params.orEmpty().filterKeys { it.startsWith("__") })
     }
 
     @Test

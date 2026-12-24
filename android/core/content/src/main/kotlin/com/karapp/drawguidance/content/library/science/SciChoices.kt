@@ -3,6 +3,7 @@ package com.karapp.drawguidance.content.library.science
 /** v64 K13 yeni şekillerin seçenek ve uyarı kimliği → Türkçe metni (uygulama `i18n` tablosundan çevirir). */
 object SciChoices {
     val names: Map<String, String> = mapOf(
+        "ss_row" to "Sıralı", "ss_orbit" to "Yörüngeler", "ss_names" to "Gezegen adları", "dn_place" to "Seçilen yer", "cm_near" to "Yakından", "cm_orbit" to "Yörüngede", "st_orbit" to "Dünya çevresinde",
         "lever_1" to "Destek ortada", "lever_2" to "Yük ortada", "lever_3" to "Kuvvet ortada", "series" to "Seri", "parallel" to "Paralel",
         "gear_teeth" to "Dişli", "gear_belt" to "Düz kayış", "gear_cross" to "Çapraz kayış",
         "vessel_straight" to "Düz kap", "vessel_wide" to "Yukarı genişleyen kap", "vessel_narrow" to "Yukarı daralan kap", "brick_flat" to "Yatık", "brick_side" to "Dik",

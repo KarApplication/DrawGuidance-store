@@ -93,7 +93,7 @@ struct Pen {
         let l = hypot(x2 - x1, y2 - y1)
         if l < 0.02 { return }
         b.vec(Float(x1), Float(y1), Float(x2), Float(y2), head: 0.035, color: color == INK_COLOR ? nil : color, width: 1.2)
-        if !name.isEmpty { txt(x2 + (x2 - x1) / l * 0.05, y2 + (y2 - y1) / l * 0.05, name, 0.055, color) }
+        if !name.isEmpty { b.arrowGroup { txt(x2 + (x2 - x1) / l * 0.05, y2 + (y2 - y1) / l * 0.05, name, 0.055, color) } }
     }
     func dim(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double, _ name: String = "") {
         let l = hypot(x2 - x1, y2 - y1)
@@ -165,8 +165,8 @@ struct Grip { let key: String; let x: Double; let y: Double; init(_ key: String,
 
 /// Yeni fen şekillerinin tabanı: çizimin tamamı `paint`'te; hareketliler `v.time`'ı kullanır.
 class SciModel: ParamModel {
-    init(_ id: String, _ title: String, _ w: Double, _ h: Double, _ tags: String) {
-        super.init(id, title, w: Float(w), h: Float(h), tags: tags.components(separatedBy: ", "))
+    init(_ id: String, _ title: String, _ w: Double, _ h: Double, _ tags: String, _ square: Bool = false) {
+        super.init(id, title, w: Float(w), h: Float(h), fit: square ? .SQUARE : .BOX, tags: tags.components(separatedBy: ", "))
     }
     override func steps(_ v: ParamValues) -> [String] { [] }
     override var labelSize: Float { 0.055 }
@@ -182,13 +182,13 @@ class SciModel: ParamModel {
 extension Collection { var isNotEmpty: Bool { !isEmpty } }
 extension Double { func toInt() -> Int { isNaN ? 0 : Int(Swift.max(-2147483648, Swift.min(2147483647, rounded(.towardZero)))) } }
 func tm(_ v: ParamValues) -> Double { v.time ?? 0 }
-extension Array { mutating func add(_ x: Element) { append(x) } }
+extension Array { mutating func add(_ x: Element) { append(x) }; mutating func addAll(_ x: [Element]) { append(contentsOf: x) } }
 func gravP() -> ParamDef { ParamDef("g", "g", "Yer çekimi ivmesi", default: 9.8, min: 0.5, max: 30, step: 0.1, unit: "m/s²", advanced: true) }
 
 /// v64 K13'te eklenen parametreli şekiller (Android ile aynı sırada).
 let SCI_PHYSICS: [ParamModel] = SCI_MECHANICS + SCI_MATTER + SCI_ELECTRIC + SCI_WAVES
 let SCI_BIOLOGY: [ParamModel] = SCI_CELL + SCI_ECOLOGY + SCI_BODY
-let SCI_MODELS: [ParamModel] = SCI_PHYSICS + SCI_CHEMISTRY + SCI_BIOLOGY + SCI_ORGANS
+let SCI_MODELS: [ParamModel] = SCI_PHYSICS + SCI_CHEMISTRY + SCI_BIOLOGY + SCI_ORGANS + SCI_SOLIDS + SCI_LAB + SCI_SPACE
 extension Array { mutating func dropLast1() { removeLast() } }
 extension String { func toDoubleOrNull() -> Double? { Double(self) }; func replace(_ a: String, _ b: String) -> String { replacingOccurrences(of: a, with: b) } }
 extension String { func indexOf(_ s: String) -> Int { range(of: s).map { distance(from: startIndex, to: $0.lowerBound) } ?? -1 } }

@@ -19,9 +19,9 @@ internal object Chemistry {
             audience = Audience.NOTES,
             section = "Fen",
             shapes = listOf(
-                beaker, erlenmeyerFlask, testTubes, volumetricFlask, graduatedCylinder, titration,
-                bunsen, spiritLamp, filtration, separatoryFunnel, distillation,
-                BohrAtomModel.shape, Molecules.water.shape, Molecules.methane.shape, Molecules.benzene.shape, nacl, PeriodicCellModel.shape, phScale,
+                beaker, erlenmeyerFlask, testTubes, volumetricFlask, graduatedCylinder, TitrationSetupModel.shape,
+                bunsen, spiritLamp, filtration, separatoryFunnel, DistillationModel.shape,
+                BohrAtomModel.shape, Molecules.water.shape, Molecules.methane.shape, Molecules.benzene.shape, NaclLatticeModel.shape, PeriodicCellModel.shape, PhScaleModel.shape,
                 Molecules.any2d.shape, Molecules.any3d.shape, EquationModel.shape, PeriodicTableModel.shape,
                 OrbitalDiagramModel.shape, LewisDotModel.shape,
                 Molecules.propane.shape, Molecules.ethylene.shape, Molecules.ethanol.shape, Molecules.aceticAcid.shape,
@@ -235,37 +235,6 @@ internal object Chemistry {
         poly(0.05f, 0.975f, 0.41f, 0.975f, 0.36f, b, 0.1f, b, closed = true).fill("#DDE7EE").width(1.2f)
     }
 
-    private val titration = sci(
-        "sci.chem.titration", "Büret ve titrasyon düzeneği", 0.8f, 1.1f,
-        tags = listOf("büret", "titrasyon", "asit baz", "erlenmeyer", "laboratuvar"),
-    ) { _ ->
-        val bx = 0.47f; val bw = 0.026f
-        stand(0.13f, 0.03f, 1.02f, 0.04f, 0.72f)
-        // kıskaç
-        bar(0.143f, 0.3f, bx - bw, 0.3f, 0.011f).fill(Sc.METAL).width(0.8f)
-        // büret
-        rect(bx - bw, 0.03f, bw * 2, 0.64f).fill(Sc.GLASS).noStroke()
-        rect(bx - bw, 0.12f, bw * 2, 0.55f).fill(Sc.LIQUID).noStroke()
-        for (i in 0..13) {
-            val y = 0.08f + i * 0.04f
-            line(bx - bw, y, bx - bw + if (i % 5 == 0) 0.03f else 0.016f, y).width(0.5f)
-        }
-        line(bx - bw, 0.03f, bx - bw, 0.67f).width(1.2f)
-        line(bx + bw, 0.03f, bx + bw, 0.67f).width(1.2f)
-        roundRect(bx - bw - 0.012f, 0.285f, (bw + 0.012f) * 2, 0.03f, 0.008f).fill(Sc.METAL_DARK).width(0.8f)
-        // musluk ve uç
-        path(closed = true) {
-            moveTo(bx - bw, 0.67f); lineTo(bx + bw, 0.67f); lineTo(bx + 0.009f, 0.8f); lineTo(bx - 0.009f, 0.8f)
-        }.fill(Sc.GLASS).width(1.1f)
-        rect(bx - 0.035f, 0.69f, 0.07f, 0.04f).fill("#90A4AE").width(1f)
-        roundRect(bx - 0.12f, 0.7f, 0.24f, 0.018f, 0.008f).fill("#607D8B").width(0.8f)
-        // damla
-        path(closed = true) {
-            moveTo(bx, 0.825f); quadTo(bx + 0.014f, 0.85f, bx, 0.858f); quadTo(bx - 0.014f, 0.85f, bx, 0.825f)
-        }.fill(Sc.LIQUID).width(0.6f)
-        erlenmeyer(bx, 0.78f, 0.84f, 1.02f, 0.04f, 0.17f, liquid = 0.94f, color = PINK, cr = 0.03f)
-    }
-
     private val bunsen = sci(
         "sci.chem.bunsen", "Bunsen beki", 0.55f, 1f,
         tags = listOf("bunsen", "ısıtıcı", "alev", "laboratuvar"),
@@ -378,117 +347,8 @@ internal object Chemistry {
         roundRect(cx - 0.12f, 0.733f, 0.24f, 0.018f, 0.008f).fill("#607D8B").width(0.8f)
     }
 
-    private val distillation = sci(
-        "sci.chem.distillation", "Damıtma düzeneği", 1.8f, 1f,
-        tags = listOf("damıtma", "soğutucu", "kaynama noktası", "ayırma", "laboratuvar"),
-    ) { _ ->
-        val fx = 0.3f; val fy = 0.55f; val fr = 0.15f; val nh = 0.026f
-        stand(0.08f, 0.06f, 0.95f, 0.03f, 0.56f)
-        // ısıtıcı
-        roundRect(fx - 0.08f, 0.925f, 0.16f, 0.025f, 0.008f).fill(Sc.METAL_DARK).width(0.9f)
-        rect(fx - 0.018f, 0.81f, 0.036f, 0.115f).fill(Sc.METAL).width(0.9f)
-        path(closed = true) {
-            moveTo(fx - 0.03f, 0.81f); cubicTo(fx - 0.05f, 0.77f, fx - 0.01f, 0.74f, fx, 0.715f)
-            cubicTo(fx + 0.01f, 0.74f, fx + 0.05f, 0.77f, fx + 0.03f, 0.81f)
-        }.fill("#BBD6FA").stroke("#5C8FE0").width(0.7f)
-        // balon
-        val neckY = fy - sqrt(fr * fr - nh * nh)
-        val la0 = angleOf(fx, fy, fx - nh, neckY); val ra0 = angleOf(fx, fy, fx + nh, neckY)
-        val sweep = -(360f - (ra0 - la0))
-        path(closed = true) {
-            moveTo(fx - nh, 0.14f); lineTo(fx - nh, neckY); arcTo(fx, fy, fr, fr, la0, sweep); lineTo(fx + nh, 0.14f)
-        }.fill(Sc.GLASS).noStroke()
-        val ly = 0.58f
-        val hw = sqrt(fr * fr - (ly - fy) * (ly - fy))
-        val la = angleOf(fx, fy, fx - hw, ly); val ra = angleOf(fx, fy, fx + hw, ly)
-        path(closed = true) { moveTo(fx - hw, ly); arcTo(fx, fy, fr, fr, la, -(la - ra)) }.fill(Sc.LIQUID).noStroke()
-        line(fx - hw, ly, fx + hw, ly).stroke("#6FA8C8").width(0.6f)
-        for ((bx, by, br) in listOf(Triple(fx - 0.05f, 0.64f, 0.012f), Triple(fx + 0.03f, 0.62f, 0.01f), Triple(fx + 0.07f, 0.66f, 0.008f), Triple(fx - 0.01f, 0.67f, 0.009f))) {
-            circle(bx, by, br).width(0.6f)
-        }
-        // yan kol
-        val a1 = P(fx + nh, 0.215f); val p1 = P(0.56f, 0.31f)
-        bar(a1.x - 0.005f, a1.y + 0.013f, p1.x, p1.y, 0.012f).fill(Sc.GLASS).width(1.1f)
-        path { moveTo(fx - nh, 0.14f); lineTo(fx - nh, neckY); arcTo(fx, fy, fr, fr, la0, sweep); lineTo(fx + nh, 0.14f) }.width(1.3f)
-        // termometre ve tıpa
-        rect(fx - 0.036f, 0.1f, 0.072f, 0.06f).fill("#8D6E63").width(1f)
-        rect(fx - 0.008f, 0.02f, 0.016f, 0.2f).fill("#FFFFFF").width(0.8f)
-        line(fx, 0.05f, fx, 0.21f).stroke(Sc.RED).width(1.2f)
-        circle(fx, 0.225f, 0.013f).fill(Sc.RED).width(0.8f)
-        // balon kıskacı
-        bar(0.093f, 0.13f, fx - 0.036f, 0.13f, 0.01f).fill(Sc.METAL).width(0.8f)
-        // soğutucu (Liebig)
-        val p2 = P(1.44f, 0.7f)
-        val j1 = lerp(p1, p2, 0.1f); val j2 = lerp(p1, p2, 0.86f)
-        val u = unit(p2.x - p1.x, p2.y - p1.y)
-        // su giriş/çıkış boruları
-        val inP = lerp(p1, p2, 0.78f); val outP = lerp(p1, p2, 0.2f)
-        bar(inP.x, inP.y, inP.x, inP.y + 0.16f, 0.015f).fill("#D6EEFA").width(1f)
-        bar(outP.x, outP.y, outP.x, outP.y - 0.16f, 0.015f).fill("#D6EEFA").width(1f)
-        vec(inP.x + 0.06f, inP.y + 0.24f, inP.x + 0.06f, inP.y + 0.12f, 0.03f, Sc.BLUE, 1f)
-        vec(outP.x + 0.06f, outP.y - 0.1f, outP.x + 0.06f, outP.y - 0.22f, 0.03f, Sc.BLUE, 1f)
-        bar(j1.x, j1.y, j2.x, j2.y, 0.06f).fill("#D6EEFA").width(1.2f)
-        bar(p1.x, p1.y, p2.x, p2.y, 0.017f).fill("#FFFFFF").width(1f)
-        // alıcı erlenmeyer
-        erlenmeyer(1.47f, 0.66f, 0.72f, 0.95f, 0.045f, 0.17f, liquid = 0.88f, cr = 0.03f)
-        bar(p2.x - u.x * 0.02f, p2.y - u.y * 0.02f, p2.x, p2.y, 0.017f).fill("#FFFFFF").width(1f)
-    }
-
     // ------------------------------------------------------------------ Atom ve moleküller
 
     // v46: bohrAtom, periodicCell → ParamElements.kt (yazılan elemente göre çizilir)
     // v45: su, metan ve benzen ParamChemistry.kt'de (formülden çizilen molekül; kimlikler aynı)
-    private val nacl = sci(
-        "sci.chem.nacl_lattice", "NaCl kristal örgüsü", 1f, 1f, Fit.SQUARE,
-        tags = listOf("sodyum klorür", "iyonik bağ", "kristal", "örgü", "tuz"),
-    ) { _ ->
-        val yaw = Math.toRadians(32.0); val pitch = Math.toRadians(22.0)
-        val s = 0.19
-        fun proj(i: Int, j: Int, k: Int): Pair<P, Double> {
-            val x = (i - 1) * s; val y = (1 - j) * s; val z = (k - 1) * s
-            val x1 = x * cos(yaw) + z * sin(yaw); val z1 = -x * sin(yaw) + z * cos(yaw)
-            val y2 = y * cos(pitch) - z1 * sin(pitch); val z2 = y * sin(pitch) + z1 * cos(pitch)
-            return P(0.5f + x1.toFloat(), 0.5f - y2.toFloat()) to z2
-        }
-        // çizim öğeleri derinliğe göre (uzaktan yakına)
-        data class Item(val z: Double, val draw: VectorBuilder.() -> Unit)
-        val items = ArrayList<Item>()
-        for (i in 0..2) for (j in 0..2) for (k in 0..2) {
-            val (p, z) = proj(i, j, k)
-            val na = (i + j + k) % 2 == 0
-            items += Item(z) {
-                val r = if (na) 0.042f else 0.068f
-                circle(p.x, p.y, r).fill(if (na) "#9575CD" else "#81C784").width(0.8f)
-                shine(p.x, p.y, r)
-            }
-            for ((di, dj, dk) in listOf(Triple(1, 0, 0), Triple(0, 1, 0), Triple(0, 0, 1))) {
-                if (i + di > 2 || j + dj > 2 || k + dk > 2) continue
-                val (q, zq) = proj(i + di, j + dj, k + dk)
-                items += Item((z + zq) / 2 - 0.001) { line(p.x, p.y, q.x, q.y).stroke("#78909C").width(0.8f) }
-            }
-        }
-        items.sortedBy { it.z }.forEach { it.draw(this) }
-    }
-
-    private val phScale = sci(
-        "sci.chem.ph_scale", "pH çizelgesi", 2.4f, 0.75f,
-        tags = listOf("ph", "asit", "baz", "nötr", "indikatör", "turnusol"),
-    ) { lb ->
-        val cols = listOf(
-            "#EE1C25", "#F26724", "#F8C611", "#F5ED1C", "#B5D333", "#84C341", "#4DB749", "#33A94B",
-            "#22B46B", "#0AB8B6", "#4690CD", "#3853A4", "#5A51A2", "#63459D", "#462C83",
-        )
-        val x0 = 0.075f; val cw = 0.15f; val t = 0.1f; val h = 0.26f
-        for (i in cols.indices) {
-            rect(x0 + i * cw, t, cw, h).fill(cols[i]).width(0.8f)
-            lb.c(x0 + (i + 0.5f) * cw, t + h + 0.07f, "$i", 0.075f)
-        }
-        rect(x0, t, cw * 15, h).width(1.3f)
-        val ay = t + h + 0.17f
-        vec(x0 + 6.3f * cw, ay, x0 + 0.1f * cw, ay, 0.04f, width = 1f)
-        vec(x0 + 8.7f * cw, ay, x0 + 14.9f * cw, ay, 0.04f, width = 1f)
-        lb.c(x0 + 3.2f * cw, ay + 0.09f, "asidik", 0.08f)
-        lb.c(x0 + 7.5f * cw, ay, "nötr", 0.08f)
-        lb.c(x0 + 11.8f * cw, ay + 0.09f, "bazik", 0.08f)
-    }
 }

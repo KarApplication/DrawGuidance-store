@@ -125,6 +125,9 @@ final class BohrAtomModel: ElementModel {
     }
     override var labelSize: Float { 0.06 }
 
+    /// v64 K13 (F6) elektronlar döner: iç katman hızlı; bir turda her katman tam sayıda dolanır.
+    override func motionPeriod(_ v: ParamValues) -> Double? { ionShells(v).reduce(0, +) > 0 ? 8 : nil }
+
     override func draw(_ b: VectorBuilder, _ lb: Lb, _ v: ParamValues) {
         let e = element(v)
         let shells = ionShells(v)
@@ -139,9 +142,10 @@ final class BohrAtomModel: ElementModel {
             let n = shells[k]
             if n == 0 { continue }
             let r = radii[k]
+            let turn = v.time.map { Float(-360 * $0 / 8 * Double(shells.count - k)) } ?? 0
             let er = min(0.022, (2 * Float.pi * r / Float(n)) * 0.32)
             for i in 0..<n {
-                let p = onCircle(c, c, r, -90 + 360 * Float(i) / Float(n) + Float(k) * 17)
+                let p = onCircle(c, c, r, -90 + 360 * Float(i) / Float(n) + Float(k) * 17 + turn)
                 b.circle(p.x, p.y, er).fill(Sc.BLUE).width(0.6).tag("electron")
             }
         }

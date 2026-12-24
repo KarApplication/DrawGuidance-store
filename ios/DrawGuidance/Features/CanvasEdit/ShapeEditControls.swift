@@ -66,6 +66,7 @@ struct ParamControlsBar: View {
     @State private var draft = ""
     @State private var support = false
     @State private var stepsOpen = false
+    @State private var showOpen = false
 
     var body: some View {
         if let stroke = shapes.selectedShape, let model = params.model(stroke) {
@@ -83,6 +84,12 @@ struct ParamControlsBar: View {
                         // v64 K13 kapalı formülün başka yapıları (izomerler)
                         ParamVariantChips(params: params, model: model, raw: raw)
                         ForEach(model.defs, id: \.key) { d in defControl(d, values) }
+                        // v64 K13 (F2) gösterilecekler ve birimler
+                        if !model.unitBases(raw).isEmpty || !model.hideableParts(raw).isEmpty {
+                            Button { showOpen.toggle() } label: { Label(L("v64_show_units"), systemImage: "ruler") }
+                                .buttonStyle(.bordered).tint(showOpen ? Color.accentColor : Color.secondary)
+                                .accessibilityIdentifier("param_show_toggle")
+                        }
                         // v64 K10 canlandır, çözüm adımları, gezegen (satır sonunda)
                         ParamExtraChips(params: params, stroke: stroke, model: model, g: values["g"],
                                         hasSteps: params.error == nil && !model.steps(values).isEmpty, stepsOpen: $stepsOpen)
@@ -97,6 +104,7 @@ struct ParamControlsBar: View {
                     }
                     .padding(.horizontal, 12)
                 }
+                if showOpen { ParamShowRow(params: params, model: model, raw: raw) }
                 // v64 K10 canlandırma (hareket ya da parametre tarama)
                 ParamAnimBar(params: params, stroke: stroke, model: model)
                 if stepsOpen && params.error == nil { ParamStepsBox(steps: model.steps(values)) }
@@ -143,7 +151,7 @@ struct ParamControlsBar: View {
         } else if d.kind != .TEXT && !d.advanced {
             let v = values[d.key]
             // v64 K9 tam ad: "İlk hız (v): 20 m/s" (kesilmez; satır yana kayar), yanında "?" yardımı
-            let label = "\(V64Sci.name(d)): \(ParamModel.num(v, 2))\(V64Sci.unit(d))"
+            let label = "\(V64Sci.name(d)): \(Units.shown(values.raw, d.unit, v))\(V64Sci.unit(d, values.raw))"
             HStack(spacing: 4) {
                 Button { _ = params.setValue(d.key, v - d.step) } label: { Image(systemName: "minus") }
                     .accessibilityLabel(L("v45_param_less", label))
@@ -156,7 +164,7 @@ struct ParamControlsBar: View {
             .background(Capsule().fill(Color(uiColor: .secondarySystemBackground)))
             .overlay(Capsule().stroke(params.error?.key == d.key ? Color.red : Color.clear, lineWidth: 2))
             .accessibilityIdentifier("param_step_\(d.key)")
-            ParamHelpButton(d: d)
+            ParamHelpButton(d: d, raw: values.raw)
         }
     }
 

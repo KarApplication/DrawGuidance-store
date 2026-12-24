@@ -100,6 +100,9 @@ internal class MoleculeModel(
         else -> true
     }
 
+    /** v64 K13 (F6) 3B görünümlerde molekül düşey eksende döner. */
+    override fun motionPeriod(v: ParamValues): Double? = if (view(v) in SPINNING) SPIN_PERIOD else null
+
     override fun choicesFor(d: ParamDef, v: ParamValues): List<String> =
         if (d.key != "view") d.choices else result(v)?.mol.let { m -> d.choices.filter { it !in MolView.projections || (m != null && fits(it, m)) } }
 
@@ -381,6 +384,8 @@ internal class MoleculeModel(
         private val size = labelSize * 0.72f
         private val rows: List<List<Triple<String, String?, Float>>>
         val footer: Float
+        /** v64 K13 (F6) canlandırmada dönme açısı (durgunken null). */
+        val spin: Double? = v.time?.takeIf { motionPeriod(v) != null }?.let { 360 * it / SPIN_PERIOD }
 
         init {
             val parts = ArrayList<List<Pair<String, String?>>>()
@@ -453,14 +458,18 @@ internal class MoleculeModel(
 
     // ------------------------------------------------------------------ v64 K13 3B konumlu görünümler
 
+    private fun centered(p: List<Embed3D.V>): List<Embed3D.V> { val n = p.size.toDouble(); val c = Embed3D.V(p.sumOf { it.x } / n, p.sumOf { it.y } / n, p.sumOf { it.z } / n); return p.map { it - c } }
+
     /** Kutuya sığdırılmış 3B konumlar: [at] ekran yeri, [s] birim. */
     private inner class Placed(m: Molecule, wedge: Boolean, x: MolExtras, rad: List<Double>, cap: Double) {
         val raw = Embed3D.embed(m)
-        val p = if (Embed3D.planar(raw)) raw else if (wedge && m.atoms.size <= 60) flattest(m, raw) else Embed3D.view(raw, 22.0, 16.0)
-        private val minX = p.indices.minOf { p[it].x - rad[it] }
-        private val maxX = p.indices.maxOf { p[it].x + rad[it] }
-        private val minY = p.indices.minOf { p[it].y - rad[it] }
-        private val maxY = p.indices.maxOf { p[it].y + rad[it] }
+        val p = if (x.spin != null && !wedge) Embed3D.view(centered(raw), 22 + x.spin, 16.0) else if (Embed3D.planar(raw)) raw else if (wedge && m.atoms.size <= 60) flattest(m, raw) else Embed3D.view(raw, 22.0, 16.0)
+        // dönerken ölçek değişmesin: bütün tur boyunca en geniş duruş
+        private val turn = if (x.spin != null && !wedge) centered(raw).map { hypot(it.x, it.z) to it.y } else null
+        private val minX = turn?.let { t -> -t.indices.maxOf { t[it].first + rad[it] } } ?: p.indices.minOf { p[it].x - rad[it] }
+        private val maxX = turn?.let { -minX } ?: p.indices.maxOf { p[it].x + rad[it] }
+        private val minY = turn?.let { t -> t.indices.minOf { t[it].second * TILT_C - t[it].first * TILT_S - rad[it] } } ?: p.indices.minOf { p[it].y - rad[it] }
+        private val maxY = turn?.let { t -> t.indices.maxOf { t[it].second * TILT_C + t[it].first * TILT_S + rad[it] } } ?: p.indices.maxOf { p[it].y + rad[it] }
         private val availW = w - 0.08f
         private val availH = h - top - 0.04f - x.footer
         val s = min(min(availW / (maxX - minX), availH / (maxY - minY)), cap * min(w, h)).toFloat()
@@ -635,6 +644,10 @@ internal class MoleculeModel(
         const val ANOMER = "anomer"
         private val ATOM_LAYERS = setOf(MolView.NUMBERS, MolView.POLARITY, MolView.STEREO)
         private const val MAX_ROWS = 5
+        private val SPINNING = setOf(MolView.BALL, MolView.CPK, MolView.WIRE)
+        private const val SPIN_PERIOD = 8.0
+        private val TILT_C = cos(16 * PI / 180)
+        private val TILT_S = sin(16 * PI / 180)
         /** Bağın iki ucunun derinlik farkı / bağ boyu bundan küçükse bağ düzlemde sayılır. */
         private const val IN_PLANE = 0.35
         private val VDW = mapOf("H" to 1.2, "C" to 1.7, "N" to 1.55, "O" to 1.52, "F" to 1.47, "P" to 1.8, "S" to 1.8, "Cl" to 1.75, "Br" to 1.85, "I" to 1.98)

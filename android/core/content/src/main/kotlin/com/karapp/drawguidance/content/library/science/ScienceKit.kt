@@ -47,19 +47,19 @@ internal object Sc {
 }
 
 /** Sanal tuvalde yazı: [size] sanal birim (harf boyu); kutunun kısa kenarına oranlanarak kaydedilir. */
-internal class Lb(private val b: VectorBuilder, w: Float, h: Float) {
+internal class Lb(private val b: VectorBuilder, w: Float, h: Float, private val conv: (String) -> String = { it }) {
     private val k = sqrt(w * h) / min(w, h)
 
     /** Sol-üst çapalı yazı. */
-    fun t(x: Float, y: Float, s: String, size: Float = 0.08f, color: String? = null) = b.text(x, y, s, size * k, color)
+    fun t(x: Float, y: Float, s: String, size: Float = 0.08f, color: String? = null) = b.text(x, y, conv(s), size * k, color)
 
     /** ([cx],[cy]) merkezli yazı (genişlik yaklaşık). */
     fun c(cx: Float, cy: Float, s: String, size: Float = 0.08f, color: String? = null) =
-        b.text(cx - width(s, size) / 2f, cy - size * 0.52f, s, size * k, color)
+        conv(s).let { b.text(cx - width(it, size) / 2f, cy - size * 0.52f, it, size * k, color) }
 
     /** Sağa yaslı yazı: sağ kenarı [rx]. */
     fun r(rx: Float, cy: Float, s: String, size: Float = 0.08f, color: String? = null) =
-        b.text(rx - width(s, size), cy - size * 0.52f, s, size * k, color)
+        conv(s).let { b.text(rx - width(it, size), cy - size * 0.52f, it, size * k, color) }
 
     companion object {
         /** v64 K13 alt simgeli yazının genişliği (yaklaşık). */
@@ -126,19 +126,20 @@ internal fun VectorBuilder.dot(x: Float, y: Float, r: Float = 0.014f, color: Str
 internal fun VectorBuilder.vec(
     x1: Float, y1: Float, x2: Float, y2: Float,
     head: Float = 0.05f, color: String? = null, width: Float = 1.2f,
-): VectorBuilder.Part {
+): VectorBuilder.Part = arrowGroup {
     val u = unit(x2 - x1, y2 - y1)
     val body = line(x1, y1, x2 - u.x * head * 0.7f, y2 - u.y * head * 0.7f).stroke(color).width(width)
     arrowHead(x2, y2, u.x, u.y, head, filled = true).fill(color ?: INK_COLOR).stroke(color).width(0.8f)
-    return body
+    body
 }
 
 /** Çift yönlü ölçü oku (uzunluk gösterimi). */
-internal fun VectorBuilder.dim(x1: Float, y1: Float, x2: Float, y2: Float, head: Float = 0.035f, color: String? = null) {
+internal fun VectorBuilder.dim(x1: Float, y1: Float, x2: Float, y2: Float, head: Float = 0.035f, color: String? = null) = arrowGroup {
     val u = unit(x2 - x1, y2 - y1)
     line(x1 + u.x * head * 0.6f, y1 + u.y * head * 0.6f, x2 - u.x * head * 0.6f, y2 - u.y * head * 0.6f).stroke(color).width(0.8f)
     arrowHead(x2, y2, u.x, u.y, head, filled = true).fill(color ?: INK_COLOR).stroke(color).width(0.6f)
     arrowHead(x1, y1, -u.x, -u.y, head, filled = true).fill(color ?: INK_COLOR).stroke(color).width(0.6f)
+    Unit
 }
 
 /** Kırık çizgi ışın; her parçanın ortasında yönü gösteren ok ucu. */

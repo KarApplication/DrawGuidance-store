@@ -4,6 +4,7 @@ import Foundation
 /// v64 K13 yeni şekillerin seçenek ve uyarı kimliği → Türkçe metni (uygulama `i18n` tablosundan çevirir). 
 enum SciChoices {
     static let names: [String: String] = [
+        "ss_row": "Sıralı", "ss_orbit": "Yörüngeler", "ss_names": "Gezegen adları", "dn_place": "Seçilen yer", "cm_near": "Yakından", "cm_orbit": "Yörüngede", "st_orbit": "Dünya çevresinde",
         "lever_1": "Destek ortada", "lever_2": "Yük ortada", "lever_3": "Kuvvet ortada", "series": "Seri", "parallel": "Paralel",
         "gear_teeth": "Dişli", "gear_belt": "Düz kayış", "gear_cross": "Çapraz kayış",
         "vessel_straight": "Düz kap", "vessel_wide": "Yukarı genişleyen kap", "vessel_narrow": "Yukarı daralan kap", "brick_flat": "Yatık", "brick_side": "Dik",

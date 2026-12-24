@@ -31,21 +31,23 @@ struct Lb {
     let b: VectorBuilder
     private let k: Float
 
-    init(_ b: VectorBuilder, _ w: Float, _ h: Float) { self.b = b; k = (w * h).squareRoot() / min(w, h) }
+    /// v64 K13 (F2) seçilen birime çevirme.
+    private let conv: (String) -> String
+    init(_ b: VectorBuilder, _ w: Float, _ h: Float, _ conv: @escaping (String) -> String = { $0 }) { self.b = b; k = (w * h).squareRoot() / min(w, h); self.conv = conv }
 
     @discardableResult
     func t(_ x: Float, _ y: Float, _ s: String, _ size: Float = 0.08, _ color: String? = nil) -> VectorBuilder.Part {
-        b.text(x, y, s, size * k, color: color)
+        b.text(x, y, conv(s), size * k, color: color)
     }
 
     @discardableResult
     func c(_ cx: Float, _ cy: Float, _ s: String, _ size: Float = 0.08, _ color: String? = nil) -> VectorBuilder.Part {
-        b.text(cx - Lb.width(s, size) / 2, cy - size * 0.52, s, size * k, color: color)
+        let s = conv(s); return b.text(cx - Lb.width(s, size) / 2, cy - size * 0.52, s, size * k, color: color)
     }
 
     @discardableResult
     func r(_ rx: Float, _ cy: Float, _ s: String, _ size: Float = 0.08, _ color: String? = nil) -> VectorBuilder.Part {
-        b.text(rx - Lb.width(s, size), cy - size * 0.52, s, size * k, color: color)
+        let s = conv(s); return b.text(rx - Lb.width(s, size), cy - size * 0.52, s, size * k, color: color)
     }
 
     /// v64 K13 alt simgeli yazının genişliği (yaklaşık).
@@ -118,17 +120,21 @@ extension VectorBuilder {
     /// Dolu uçlu vektör oku. color nil: kalem rengi.
     @discardableResult
     func vec(_ x1: Float, _ y1: Float, _ x2: Float, _ y2: Float, head: Float = 0.05, color: String? = nil, width: Float = 1.2) -> Part {
-        let u = sciUnit(x2 - x1, y2 - y1)
-        let body = line(x1, y1, x2 - u.x * head * 0.7, y2 - u.y * head * 0.7).stroke(color).width(width)
-        arrowHead(x2, y2, u.x, u.y, size: head, filled: true).fill(color ?? INK_COLOR).stroke(color).width(0.8)
-        return body
+        arrowGroup {
+            let u = sciUnit(x2 - x1, y2 - y1)
+            let body = line(x1, y1, x2 - u.x * head * 0.7, y2 - u.y * head * 0.7).stroke(color).width(width)
+            arrowHead(x2, y2, u.x, u.y, size: head, filled: true).fill(color ?? INK_COLOR).stroke(color).width(0.8)
+            return body
+        }
     }
 
     func dim(_ x1: Float, _ y1: Float, _ x2: Float, _ y2: Float, head: Float = 0.035, color: String? = nil) {
-        let u = sciUnit(x2 - x1, y2 - y1)
-        line(x1 + u.x * head * 0.6, y1 + u.y * head * 0.6, x2 - u.x * head * 0.6, y2 - u.y * head * 0.6).stroke(color).width(0.8)
-        arrowHead(x2, y2, u.x, u.y, size: head, filled: true).fill(color ?? INK_COLOR).stroke(color).width(0.6)
-        arrowHead(x1, y1, -u.x, -u.y, size: head, filled: true).fill(color ?? INK_COLOR).stroke(color).width(0.6)
+        arrowGroup {
+            let u = sciUnit(x2 - x1, y2 - y1)
+            line(x1 + u.x * head * 0.6, y1 + u.y * head * 0.6, x2 - u.x * head * 0.6, y2 - u.y * head * 0.6).stroke(color).width(0.8)
+            arrowHead(x2, y2, u.x, u.y, size: head, filled: true).fill(color ?? INK_COLOR).stroke(color).width(0.6)
+            arrowHead(x1, y1, -u.x, -u.y, size: head, filled: true).fill(color ?? INK_COLOR).stroke(color).width(0.6)
+        }
     }
 
     /// Kırık çizgi ışın; her parçanın ortasında yön oku.

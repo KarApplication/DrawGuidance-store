@@ -285,6 +285,22 @@ menü), `@Ignore` edildi.
 - Etiketler `SciLang.look` ile çevrilir (uygulama açılışta verir); yazının sonundaki `SciLang.KEEP` yeniden çevrilmesini önler.
 - Testler: Android bütün `:core:content` paketi geçti; iOS `SciModelsTests`, `SciBioTests`. Kotlin ve Swift çizimleri uç değerlerle 830.101 satırlık dökümde aynı.
 
+### K13j (tamam, 24 Aralık 2026): fizik F2 kalanı (birim, görünürlük) ve F6 (canlandırmanın geometri, kimya ve uzaya yayılması)
+
+**F2 kalanı:** `Units.kt`/`Units.swift` (`__u:<taban birim>` = seçilen birim; formül satırı, yazılan değer, köşe yazısı, çözüm adımı ve sürgü adı seçilen birimde; hesap hep taban birimde), `ParamValues.HIDE` (`__hide`: "a" oklar, "n" adlar, "v" değerler). Arayüz: satırda cetvel düğmesi (`param_show_toggle`) → `param_show_row` (`param_show_a|n|v`, `param_unit_<taban>_<birim>`). Oklar `VectorBuilder.arrowGroup` ile işaretlenir.
+
+**F6:** eskiden sabit olan 25 şekil aynı kimlikle parametreli ve canlanır oldu:
+- `SciSolids.kt`: merkez–çevre açı, Pisagor (kareler sıvı gibi dolar), koni/silindir/kare piramit/küp açınımı (`fold` ile uzunluk korunarak katlanır), küre, prizma, kesik piramit, sekizyüzlü, onikiyüzlü (`rot`). Ortak 3B araçlar: `spin`, `faces3`, `solid3`, `depthOrder` (eşit derinlikte 1e-7 payı: iki platformda aynı sıra).
+- `SciLab.kt`: titrasyon düzeneği, damıtma, NaCl örgüsü, pH çizelgesi (tarama).
+- `SciSpace.kt`: Güneş sistemi (sıralı / yörüngeler), gece–gündüz (yer ve saat, gündüz süresi), mevsimler, Ay'ın evreleri, Güneş ve Ay tutulması (Dünya'dan görünüş), kuyruklu yıldız (yakından / yörüngede), sarmal gökada, roket, uydu (yakından / Dünya çevresinde). Kıtaları dönen Dünya: `earth`.
+- 3B görünümlerde (top-çubuk, dolu küre, tel kafes) molekül döner (`MolExtras.spin`), Bohr modelinde elektronlar döner.
+- Durgun varsayılan görünüm eski yerleşimle aynı; yeni öğeler yalnız değer değişince ya da canlanınca görünür. `SciModel(..., square = true)`: kare kutu (`Fit.SQUARE`).
+- Yeni hareketler döngüde kesintisizdir (test: tur başı ve sonu aynı kare); GIF dışa aktarma için gerekli.
+
+Üretici (`port.py`) sınırları: `ArrayList` işlev parametresi olamaz (liste döndürülüp `addAll` ile eklenir), `Derived` dört bağımsız değişkenle yazılır (`null` olabilir), `v.time` üzerinden akıllı dönüşüm yok (`tm(v)` ve `v.time != null` ayrı).
+
+Testler: `V64K13UnitsTest`, `V64K13MotionTest`, `V64K13UiTest.unitsAndVisibility`; iOS `V64K13UnitsTests`, `V64K13MotionTests`. Çekirdek testlerinin hepsi, `V45ScienceTest`, `I18n*`, `V64K10*` geçti. Android–iOS karşılaştırması: 840.601 satır, fark 0; dönen molekül ve Bohr: fark 0. iOS uygulaması derlenmedi (derleme adımında).
+
 ### K13i (tamam, 24 Aralık 2026): kimya Madde 4 (formülden 3B model, kristal örgüleri) ve Madde 5 kalanı (element adları)
 
 - **Formülden 3B model** (`content/model3d/Chem3D.kt|swift`): molekül `mol:<ball|fill|wire>:<formül, ad ya da SMILES>`, örgü `lat:<nacl|cscl|diamond|graphite|bcc|fcc|hcp>:<ball|fill>:<1–3 hücre>` kimliğiyle kurulur; `Catalog3D.byId` bunları da çözer. Bu yüzden tuvale ekleme ve 3B Çizim'e aktarma (`importCatalogModel`) aynı yoldan çalışır. En çok 200 atom. Aynı elementin küreleri tek parçadır (adı element adı).
@@ -321,7 +337,7 @@ Android testleri 8 GB ortamda: `--max-workers=1`, `-Pkotlin.compiler.execution.s
 
 Ahmet'in seçimi (23 Aralık 18:00): önce fen planına devam, derlemeler sonra.
 
-1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Biyoloji (K13h) ve kimya (K13i) bitti. Sıra: F2 kalanı (birim, etiket ve ok görünürlüğü) → F6 (kalan sabit şekillerde canlandırma) → F7 GIF/MP4. Her madde Android + iOS, 9 dil, testler.
+1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Biyoloji (K13h), kimya (K13i), F2 kalanı ve F6 (K13j) bitti. Sıra: F7 (not sayfasının GIF/MP4 dışa aktarımı). Her madde Android + iOS, 9 dil, testler.
 2. Yeni kütüphane şekli eklenince iOS içerik dosyaları: `cd ios/tools/content-export && ../../../android/gradlew -p . -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs=-Xmx4500m run --args=<çıkış>` (in-process olmadan Kotlin süreci bellek yetmeyip yeniden başlıyor, saatlerce sürüyor; böyle ~2 dk); `catalog-vectors.bin`, `catalog-nets.bin`, `catalog-categories.json` → `ios/DrawGuidance/Resources/Content/`. repo1 429 verirse: `-I` ile ayna deposu ekleyen bir init betiği ve `--project-cache-dir` kullan. `ios/tools/content-export/.gradle` izlenen dosyalar: commit'e katma.
 3. **K23** (Ahmet, 23 Aralık 21:38): not alma tuvali oluştururken Temel (varsayılan, lise düzeyi) / Gelişmiş (bütün ders şekilleri ve formülleri) anahtarı; ayrı mod değil. Eski not tuvalleri Gelişmiş sayılır, ayar tuval ayarlarından da değişir. Ayrıntı planda; fen işlerinden sonra, derlemelerden önce. Yeni eklenen her ders şekline düzeyi (lise / ileri) yazılır.
 4. K14 kalanı, açılış optimizasyonu dahil (plandaki K14 satırı: ölçüm, Baseline Profile, ertelenen işler, istendiğinde yükleme, R8 (yalnız hiçbir özelliği bozmuyorsa; imzalı sürümde denenir, sorun çıkaran ayar geri alınır); Android ve iOS; fen işlerinden sonra, derlemelerden önce); sonra derlemeler (Android ve iOS) (imzalı test APK, Device Farm IPA; iOS derlemesi GitHub Actions ödemesi düzelince); K21 (araç grubu sayfaları, altında araç sayfaları) ve K22.

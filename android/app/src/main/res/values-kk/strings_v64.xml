@@ -282,4 +282,9 @@
     <string name="v64_m3_cells">Ұяшықтар саны</string>
     <string name="v64_m3_large">Бұл молекула 3D үлгі үшін тым үлкен (ең көбі %1$d атом).</string>
     <string name="v64_m3_ring_note">Қаныққан сақиналар қарапайым күш өрісімен майыстырылды; бұрыштар мен қашықтықтар шамамен.</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_show_units">Көрініс және бірліктер</string>
+    <string name="v64_show_arrows">Көрсеткілер</string>
+    <string name="v64_show_names">Белгілер</string>
+    <string name="v64_show_values">Мәндер</string>
 </resources>

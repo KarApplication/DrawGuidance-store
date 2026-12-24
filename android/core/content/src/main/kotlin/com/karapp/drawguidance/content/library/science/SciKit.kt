@@ -103,7 +103,7 @@ internal class Pen(val b: VectorBuilder, val lb: Lb) {
         val l = hypot(x2 - x1, y2 - y1)
         if (l < 0.02) return
         b.vec(x1.toFloat(), y1.toFloat(), x2.toFloat(), y2.toFloat(), head = 0.035f, color = if (color == INK_COLOR) null else color, width = 1.2f)
-        if (name.isNotEmpty()) txt(x2 + (x2 - x1) / l * 0.05, y2 + (y2 - y1) / l * 0.05, name, 0.055, color)
+        if (name.isNotEmpty()) b.arrowGroup { txt(x2 + (x2 - x1) / l * 0.05, y2 + (y2 - y1) / l * 0.05, name, 0.055, color) }
     }
     /** Ölçü çizgisi; adı ortada. */
     fun dim(x1: Double, y1: Double, x2: Double, y2: Double, name: String = "") {
@@ -176,8 +176,8 @@ internal fun VectorBuilder.Part.wd(w: Double): VectorBuilder.Part = width(w.toFl
 internal fun VectorBuilder.Part.op(a: Double): VectorBuilder.Part = alpha(a.toFloat())
 
 /** Yeni fen şekillerinin tabanı: çizimin tamamı [paint]'te; hareketliler [ParamValues.time]'ı (`v.time ?: 0.0`) kullanır. */
-internal abstract class SciModel(id: String, title: String, w: Double, h: Double, tags: String) :
-    ParamModel(id, title, w.toFloat(), h.toFloat(), tags = tags.split(", ")) {
+internal abstract class SciModel(id: String, title: String, w: Double, h: Double, tags: String, square: Boolean = false) :
+    ParamModel(id, title, w.toFloat(), h.toFloat(), if (square) com.karapp.drawguidance.content.library.Fit.SQUARE else com.karapp.drawguidance.content.library.Fit.BOX, tags = tags.split(", ")) {
     override fun label(v: ParamValues): List<String> = emptyList()
     override fun steps(v: ParamValues): List<String> = emptyList()
     override val labelSize = 0.055f
@@ -201,5 +201,5 @@ internal fun gravP(): ParamDef = ParamDef("g", "g", "Yer çekimi ivmesi", defaul
 /** v64 K13'te eklenen parametreli şekiller (kütüphanedeki sırayla). */
 internal val SCI_PHYSICS: List<ParamModel> get() = SCI_MECHANICS + SCI_MATTER + SCI_ELECTRIC + SCI_WAVES
 internal val SCI_BIOLOGY: List<ParamModel> get() = SCI_CELL + SCI_ECOLOGY + SCI_BODY
-internal val SCI_MODELS: List<ParamModel> get() = SCI_PHYSICS + SCI_CHEMISTRY + SCI_BIOLOGY + SCI_ORGANS
+internal val SCI_MODELS: List<ParamModel> get() = SCI_PHYSICS + SCI_CHEMISTRY + SCI_BIOLOGY + SCI_ORGANS + SCI_SOLIDS + SCI_LAB + SCI_SPACE
 internal fun <T> ArrayList<T>.dropLast1() { removeAt(size - 1) }

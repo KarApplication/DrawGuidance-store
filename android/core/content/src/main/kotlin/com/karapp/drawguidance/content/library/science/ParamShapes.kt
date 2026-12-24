@@ -128,6 +128,8 @@ class ParamValues(val model: ParamModel, val raw: Map<String, String>) {
         /** Canlandırma zamanı (kayda yazılmaz; yalnız önizlemede ya da "Bu kareyi sabitle" ile). */
         const val TIME = "__t"
         const val TRACE = "__trace"
+        /** v64 K13 (F2) gizlenenler: "a" oklar, "n" adlar, "v" değerler. */
+        const val HIDE = "__hide"
     }
 
     /** Formüllerde sembol → değer (açılar derece). */
@@ -196,7 +198,8 @@ abstract class ParamModel(
             sub = re.replace(sub) { m -> if (m.range.first > 0 && sub[m.range.first - 1].isDigit()) "·$shown" else shown }
         }
         val result = "$left = ${num(d.value(v))}${if (d.unit.isNotEmpty()) " ${d.unit}" else ""}"
-        return listOfNotNull(f, "$left = $sub".takeIf { sub != right }, result)
+        // başka birim seçiliyse sonuç o birimde bir satır daha
+        return listOfNotNull(f, "$left = $sub".takeIf { sub != right }, result, Units.text(v.raw, result).takeIf { it != result })
     }
 
     /** Çizim (sanal birimlerde). */
@@ -250,7 +253,7 @@ abstract class ParamModel(
 
     private fun render(b: VectorBuilder, v: ParamValues) {
         b.withTransform(Affine.scale(1f / w, 1f / h)) {
-            val lb = Lb(this, w, h)
+            val lb = if (Units.active(v.raw)) Lb(this, w, h) { Units.text(v.raw, it) } else Lb(this, w, h)
             // v45 görünmez kutu işareti (kalınlık 0, açık iki kısa çizgi; dolgu almaz): çizimin sınırları değerlerden
             // bağımsız olarak hep modelin kutusudur. Böylece yeniden kurulan şekil kaymaz/küçülmez ve tutamaklar
             // oranı korunan (kare) şekillerde de doğru yerde durur.
@@ -260,7 +263,34 @@ abstract class ParamModel(
             v.time?.let { t -> if (motionPeriod(v) != null) drawMotion(this, lb, v, t) }
             drawLabel(this, lb, v)
         }
+        val hide = v.raw[ParamValues.HIDE].orEmpty()
+        if (hide.isNotEmpty() && hideable) b.removeWhere { i, p -> partOf(b, i, p)?.let { it in hide } == true }
     }
+
+    /** v64 K13 (F2) oklar, adlar ve değerler ayrı ayrı gizlenebilir mi (molekül ve denklemde yazılar şeklin kendisidir). */
+    open val hideable: Boolean get() = def("formula") == null && this !is ElementModel
+
+    private fun partOf(b: VectorBuilder, i: Int, p: VPath): Char? {
+        val s = p.label
+        return when { b.isArrow(i) -> 'a'; s == null -> null; p.tag?.startsWith("formula") == true || VALUE.containsMatchIn(s) -> 'v'; s.any { it.isLetter() } -> 'n'; else -> null }
+    }
+
+    /** Şekilde bulunan gizlenebilir türler ("a", "n", "v"). Kendi etiket ayarı olan şekilde adlar burada sorulmaz. */
+    fun hideableParts(raw: Map<String, String>?): String {
+        if (!hideable) return ""
+        val b = VectorBuilder(64f).apply { render(this, values(raw.orEmpty() - ParamValues.HIDE)) }; val own = def("labels") != null || def("hide") != null
+        val found = HashSet<Char>(); b.paths.forEachIndexed { i, p -> partOf(b, i, p)?.let { found += it } }
+        return "anv".filter { it in found && !(own && it == 'n') }
+    }
+
+    /** Birimi değiştirilebilen taban birimler (görünen değerler ve hesaplananlar; sırayla). */
+    fun unitBases(raw: Map<String, String>?): List<String> { val v = values(raw); return (defs.filter { it.kind != ParamKind.TEXT && shown(it, v) }.map { it.unit } + derived.map { it.unit }).distinct().filter { Units.options(it).isNotEmpty() } }
+
+    /** Birim seçimi; [name] tabanın kendisiyse kayıttan silinir. */
+    fun withUnit(raw: Map<String, String>?, base: String, name: String): Map<String, String> = if (name == base) raw.orEmpty() - (Units.KEY + base) else raw.orEmpty() + (Units.KEY + base to name)
+
+    /** [part] türünü gizler ya da gösterir. */
+    fun toggleHidden(raw: Map<String, String>?, part: Char): Map<String, String> { val h = raw?.get(ParamValues.HIDE).orEmpty(); val n = if (part in h) h.filter { it != part } else "anv".filter { it in h || it == part }; return if (n.isEmpty()) raw.orEmpty() - ParamValues.HIDE else raw.orEmpty() + (ParamValues.HIDE to n) }
 
     private fun drawLabel(b: VectorBuilder, lb: Lb, v: ParamValues) {
         val lines = label(v).filter { it.isNotBlank() }
@@ -314,7 +344,7 @@ abstract class ParamModel(
     open fun editText(raw: Map<String, String>?): String {
         val v = values(raw)
         curve(v)?.let { _ -> curveText(v)?.let { return it } }
-        return defs.filter { it.kind != ParamKind.TEXT }.joinToString("; ") { d -> "${d.symbol} = ${num(v[d.key])}${if (d.kind == ParamKind.ANGLE) "°" else ""}" }
+        return defs.filter { it.kind != ParamKind.TEXT }.joinToString("; ") { d -> "${d.symbol} = ${Units.shown(v.raw, d.unit, v[d.key])}${if (d.kind == ParamKind.ANGLE) "°" else ""}" }
     }
 
     /** Eğri şekillerinde eğrinin sayılarla yazımı ("y = 2x² − 3"); yoksa null. */
@@ -356,31 +386,33 @@ abstract class ParamModel(
         val rel = try { MathExpr.parseRelation(part, names) } catch (e: MathException) { return failed(ParamError.Code.SYNTAX, math = e.error) }
         val v = values(raw)
         val known = v.symbols() + derived.associate { it.symbol to it.value(v) }
+        // v64 K13 (F2) başka birim seçiliyse yazılan sayı o birimdedir; sağ yandaki simgeler de gösterilen değerleriyle okunur
+        val seen = if (!Units.active(raw)) known else known + defs.filter { it.kind != ParamKind.TEXT }.associate { it.symbol to Units.show(raw, it.unit, known.getValue(it.symbol)) } + derived.associate { it.symbol to Units.show(raw, it.unit, known.getValue(it.symbol)) }
         val cv = curveVar
         // eğri şeklinde yalın ifade: "2x² − 3" = eğri
         val sides = if (!rel.isRelation && cv != null) listOf(MNode.Var(cv), rel.sides[0]) else rel.sides
         if (sides.size != 2 || (rel.isRelation && (rel.ops.size != 1 || rel.ops[0] != Rel.EQ))) return failed(ParamError.Code.NO_MATCH)
         val lhs = sides[0]
         val rhs = sides[1]
-        fun evalRhs(node: MNode, extra: Map<String, Double> = emptyMap()): Double {
+        fun evalRhs(node: MNode, extra: Map<String, Double> = emptyMap(), from: Map<String, Double> = known): Double {
             val unknown = node.variables().filter { it !in known && it !in extra }
             if (unknown.isNotEmpty()) throw UnknownSymbol(unknown.first())
-            return MathExpr.evalStrict(node, known + extra, AngleMode.DEG)
+            return MathExpr.evalStrict(node, from + extra, AngleMode.DEG)
         }
         try {
             if (lhs is MNode.Var) {
                 val d = defs.firstOrNull { it.symbol == lhs.name && it.kind != ParamKind.TEXT }
                 if (d != null && cv != lhs.name) {
-                    val value = evalRhs(rhs)
+                    val value = Units.back(raw, d.unit, evalRhs(rhs, from = seen))
                     // v64 K9 aralık dışı: alan işaretlenir, en yakın geçerli değer önerilir
                     if (value < d.min - 1e-9 || value > d.max + 1e-9) return ParamApply.Failed(ParamError(
-                        ParamError.Code.OUT_OF_RANGE, d.symbol, key = d.key, hint = "${d.symbol} = ${num(value.coerceIn(d.min, d.max), 2)}",
+                        ParamError.Code.OUT_OF_RANGE, d.symbol, key = d.key, hint = "${d.symbol} = ${Units.shown(raw, d.unit, value.coerceIn(d.min, d.max))}",
                     ))
                     return ParamApply.Ok(withValue(raw, d.key, value))
                 }
                 val dv = derived.firstOrNull { it.symbol == lhs.name }
                 if (dv != null && (cv != lhs.name || curveArg !in rhs.variables())) {
-                    val target = evalRhs(rhs)
+                    val target = Units.back(raw, dv.unit, evalRhs(rhs, from = seen))
                     val key = dv.solveFor ?: return failed(ParamError.Code.NO_MATCH, dv.symbol)
                     val solved = solve(raw, key) { dv.value(it) - target } ?: return failed(ParamError.Code.OUT_OF_RANGE, dv.symbol)
                     return ParamApply.Ok(solved)
@@ -457,6 +489,7 @@ abstract class ParamModel(
 
     companion object {
         const val LABEL_COLOR = "#37474F"
+        private val VALUE = Regex("=|\\d ?[\\p{L}°%]")
         /** v45 görünmez kutu işaretinin etiketi ve boyu (sanal birim). */
         const val FRAME_TAG = "param:frame"
         const val FRAME_MARK = 0.001f

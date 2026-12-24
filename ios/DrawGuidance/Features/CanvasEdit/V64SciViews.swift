@@ -30,7 +30,9 @@ enum V64Sci {
         return d.symbol.isEmpty || d.symbol == t ? t : "\(t) (\(d.symbol))"
     }
 
-    static func unit(_ d: ParamDef) -> String { d.unit.isEmpty || d.unit == "°" ? d.unit : " \(d.unit)" }
+    static func unit(_ d: ParamDef, _ raw: [String: String] = [:]) -> String { let u = Units.name(raw, d.unit); return u.isEmpty || u == "°" ? u : " " + u }
+    /// Adım gösterilen birimde.
+    static func step(_ d: ParamDef, _ raw: [String: String]) -> String { Units.chosen(raw, d.unit).map { Units.num(d.step * $0.k) } ?? ParamModel.num(d.step, 2) }
 
     static func chemTitle(_ c: ChemError) -> String {
         switch c.code {
@@ -157,8 +159,37 @@ struct SciNotes: View {
 }
 
 /// "?" düğmesi: tam ad, geçerli aralık ve adım.
+/// v64 K13 (F2) hangi okların, etiketlerin ve değerlerin görüneceği; yanında birim seçimi (Android `ParamShowRow`).
+struct ParamShowRow: View {
+    @ObservedObject var params: ParamShapeController
+    let model: ParamModel
+    let raw: [String: String]
+
+    var body: some View {
+        let hidden = raw[ParamValues.HIDE] ?? ""
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                ForEach(Array(model.hideableParts(raw)), id: \.self) { p in
+                    chip(L(p == "a" ? "v64_show_arrows" : p == "n" ? "v64_show_names" : "v64_show_values"), !hidden.contains(p), "param_show_\(p)") { params.toggleHidden(p) }
+                }
+                ForEach(model.unitBases(raw), id: \.self) { base in
+                    Divider().frame(height: 22)
+                    ForEach([base] + Units.options(base).map(\.name), id: \.self) { u in chip(u, Units.name(raw, base) == u, "param_unit_\(base)_\(u)") { params.setUnit(base, u) } }
+                }
+            }
+            .padding(.horizontal, 12)
+        }
+        .accessibilityIdentifier("param_show_row")
+    }
+
+    private func chip(_ t: String, _ on: Bool, _ id: String, _ act: @escaping () -> Void) -> some View {
+        Button(t, action: act).buttonStyle(.bordered).tint(on ? Color.accentColor : Color.secondary).accessibilityIdentifier(id).accessibilityAddTraits(on ? .isSelected : [])
+    }
+}
+
 struct ParamHelpButton: View {
     let d: ParamDef
+    var raw: [String: String] = [:]
     @State private var open = false
     var body: some View {
         Button { open = true } label: { Image(systemName: "questionmark.circle") }
@@ -167,8 +198,8 @@ struct ParamHelpButton: View {
             .alert(V64Sci.name(d), isPresented: $open) {
                 Button(L("v64_sci_close"), role: .cancel) {}
             } message: {
-                Text(L("v64_param_help_range", V64Sci.name(d), ParamModel.num(d.min, 2), ParamModel.num(d.max, 2), V64Sci.unit(d).trimmingCharacters(in: .whitespaces))
-                     + "\n" + L("v64_param_help_step", ParamModel.num(d.step, 2) + V64Sci.unit(d)))
+                Text(L("v64_param_help_range", V64Sci.name(d), Units.shown(raw, d.unit, d.min), Units.shown(raw, d.unit, d.max), V64Sci.unit(d, raw).trimmingCharacters(in: .whitespaces))
+                     + "\n" + L("v64_param_help_step", V64Sci.step(d, raw) + V64Sci.unit(d, raw)))
             }
     }
 }

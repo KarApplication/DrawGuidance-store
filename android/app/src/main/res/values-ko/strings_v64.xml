@@ -282,4 +282,9 @@
     <string name="v64_m3_cells">격자 수</string>
     <string name="v64_m3_large">이 분자는 3D 모형으로 만들기에 너무 큽니다 (최대 %1$d개 원자).</string>
     <string name="v64_m3_ring_note">포화 고리는 간단한 힘장으로 접었습니다. 각도와 거리는 근삿값입니다.</string>
+    <!-- v64 K13 (Madde 4) formülden 3B model -->
+    <string name="v64_show_units">보기와 단위</string>
+    <string name="v64_show_arrows">화살표</string>
+    <string name="v64_show_names">라벨</string>
+    <string name="v64_show_values">값</string>
 </resources>

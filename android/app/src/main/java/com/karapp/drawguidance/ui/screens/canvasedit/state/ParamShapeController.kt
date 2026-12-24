@@ -69,6 +69,20 @@ class ParamShapeController(
         commit(stroke, model.withText(raw(stroke), key, text))
     }
 
+    /** v64 K13 (F2) gösterilen birim; [name] tabanın kendisiyse eski haline döner. */
+    fun setUnit(base: String, name: String) { edit { m, raw -> m.withUnit(raw, base, name) } }
+
+    /** v64 K13 (F2) okları ("a"), adları ("n") ya da değerleri ("v") gizler, gösterir. */
+    fun toggleHidden(part: Char) { edit { m, raw -> m.toggleHidden(raw, part) } }
+
+    private fun edit(change: (ParamModel, Map<String, String>) -> Map<String, String>) {
+        stopAnim()
+        val stroke = selected() ?: return
+        val model = model(stroke) ?: return
+        _error.value = null
+        commit(stroke, change(model, raw(stroke)))
+    }
+
     private fun rebuilt(stroke: Stroke, params: Map<String, String>): Stroke? {
         val spec = stroke.shape ?: return null
         return ShapeFactory.rebuild(stroke, spec.style, spec.graph, params)

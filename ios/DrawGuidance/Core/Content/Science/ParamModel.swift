@@ -87,6 +87,8 @@ final class ParamValues {
     // v64 K10 (F1) canlandırma: o anki zaman (s) ve iz bırakma; kayıtta "__t", "__trace"
     static let TIME = "__t"
     static let TRACE = "__trace"
+    /// v64 K13 (F2) gizlenenler: "a" oklar, "n" adlar, "v" değerler.
+    static let HIDE = "__hide"
     var time: Double? {
         guard let s = raw[Self.TIME], let d = Double(s), d.isFinite, d >= 0 else { return nil }
         return d
@@ -160,7 +162,8 @@ class ParamModel: ParamShapeModel {
             sub = out
         }
         let result = "\(left) = \(Self.num(d.value(v)))\(d.unit.isEmpty ? "" : " " + d.unit)"
-        return [formula] + (sub != right ? ["\(left) = \(sub)"] : []) + [result]
+        let other = Units.text(v.raw, result)
+        return [formula] + (sub != right ? ["\(left) = \(sub)"] : []) + [result] + (other != result ? [other] : [])
     }
     func draw(_ b: VectorBuilder, _ lb: Lb, _ v: ParamValues) {}
     /// v64 K10 (F1) zamana bağlı hareketin bir turu (s); hareketi olmayan şekilde nil.
@@ -199,13 +202,52 @@ class ParamModel: ParamShapeModel {
 
     private func render(_ b: VectorBuilder, _ v: ParamValues) {
         b.withTransform(Affine.scale(1 / w, 1 / h)) {
-            let lb = Lb(b, w, h)
+            let raw = v.raw, lb = Units.active(raw) ? Lb(b, w, h) { Units.text(raw, $0) } : Lb(b, w, h)
             b.line(0, 0, Self.FRAME_MARK, 0).width(0).tag(Self.FRAME_TAG)
             b.line(w - Self.FRAME_MARK, h, w, h).width(0).tag(Self.FRAME_TAG)
             draw(b, lb, v)
             if let t = v.time, motionPeriod(v) != nil { drawMotion(b, lb, v, t) }
             drawLabel(lb, v)
         }
+        if let hide = v.raw[ParamValues.HIDE], !hide.isEmpty, hideable { b.removeWhere { i, p in Self.partOf(b, i, p).map { hide.contains($0) } ?? false } }
+    }
+
+    /// v64 K13 (F2) oklar, adlar ve değerler ayrı ayrı gizlenebilir mi (molekül ve denklemde yazılar şeklin kendisidir).
+    var hideable: Bool { def("formula") == nil && !(self is ElementModel) }
+
+    private static let VALUE = try! NSRegularExpression(pattern: "=|\\d ?[\\p{L}°%]")
+    private static func partOf(_ b: VectorBuilder, _ i: Int, _ p: VPath) -> Character? {
+        if b.isArrow(i) { return "a" }
+        guard let s = p.label else { return nil }
+        if p.tag?.hasPrefix("formula") == true || VALUE.firstMatch(in: s, range: NSRange(location: 0, length: (s as NSString).length)) != nil { return "v" }
+        return s.contains(where: \.isLetter) ? "n" : nil
+    }
+
+    /// Şekilde bulunan gizlenebilir türler ("a", "n", "v").
+    func hideableParts(_ raw: [String: String]?) -> String {
+        if !hideable { return "" }
+        var r = raw ?? [:]; r[ParamValues.HIDE] = nil
+        let b = VectorBuilder(resolution: 64); render(b, values(r))
+        let own = def("labels") != nil || def("hide") != nil
+        var found = Set<Character>()
+        for (i, p) in b.paths.enumerated() { if let c = Self.partOf(b, i, p) { found.insert(c) } }
+        return "anv".filter { found.contains($0) && !(own && $0 == "n") }
+    }
+
+    /// Birimi değiştirilebilen taban birimler.
+    func unitBases(_ raw: [String: String]?) -> [String] {
+        let v = values(raw); var out: [String] = []
+        for u in defs.filter({ $0.kind != .TEXT && shown($0, v) }).map(\.unit) + derived.map(\.unit) where !Units.options(u).isEmpty && !out.contains(u) { out.append(u) }
+        return out
+    }
+
+    func withUnit(_ raw: [String: String]?, _ base: String, _ name: String) -> [String: String] { var r = raw ?? [:]; r[Units.KEY + base] = name == base ? nil : name; return r }
+
+    func toggleHidden(_ raw: [String: String]?, _ part: Character) -> [String: String] {
+        var r = raw ?? [:]; let h = r[ParamValues.HIDE] ?? ""
+        let n = h.contains(part) ? h.filter { $0 != part } : "anv".filter { h.contains($0) || $0 == part }
+        r[ParamValues.HIDE] = n.isEmpty ? nil : n
+        return r
     }
 
     private func drawLabel(_ lb: Lb, _ v: ParamValues) {
@@ -255,7 +297,7 @@ class ParamModel: ParamShapeModel {
     func editText(_ raw: [String: String]?) -> String {
         let v = values(raw)
         if curve(v) != nil, let t = curveText(v) { return t }
-        return defs.filter { $0.kind != .TEXT }.map { d in "\(d.symbol) = \(num(v[d.key]))\(d.kind == .ANGLE ? "°" : "")" }.joined(separator: "; ")
+        return defs.filter { $0.kind != .TEXT }.map { d in "\(d.symbol) = \(Units.shown(v.raw, d.unit, v[d.key]))\(d.kind == .ANGLE ? "°" : "")" }.joined(separator: "; ")
     }
 
     func derivedValues(_ raw: [String: String]?) -> [String: Double] {
@@ -293,26 +335,32 @@ class ParamModel: ParamShapeModel {
         let v = values(raw)
         var known = v.symbols()
         for d in derived { known[d.symbol] = d.value(v) }
+        // v64 K13 (F2) başka birim seçiliyse yazılan sayı o birimdedir
+        var seen = known
+        if Units.active(raw) {
+            for d in defs where d.kind != .TEXT { seen[d.symbol] = Units.show(raw, d.unit, known[d.symbol]!) }
+            for d in derived { seen[d.symbol] = Units.show(raw, d.unit, known[d.symbol]!) }
+        }
         let cv = curveVar
         let sides: [MNode] = (!rel.isRelation && cv != nil) ? [.variable(cv!), rel.sides[0]] : rel.sides
         if sides.count != 2 || (rel.isRelation && (rel.ops.count != 1 || rel.ops[0] != .EQ)) { return failed(.NO_MATCH) }
         let lhs = sides[0], rhs = sides[1]
-        func evalRhs(_ node: MNode, _ extra: [String: Double] = [:]) throws -> Double {
+        func evalRhs(_ node: MNode, _ extra: [String: Double] = [:], from: [String: Double]? = nil) throws -> Double {
             if let u = node.variables().first(where: { known[$0] == nil && extra[$0] == nil }) { throw UnknownSymbol(symbol: u) }
-            return try MathExpr.evalStrict(node, known.merging(extra) { _, b in b }, .DEG)
+            return try MathExpr.evalStrict(node, (from ?? known).merging(extra) { _, b in b }, .DEG)
         }
         do {
             if case let .variable(name) = lhs {
                 if let d = defs.first(where: { $0.symbol == name && $0.kind != .TEXT }), cv != name {
-                    let value = try evalRhs(rhs)
+                    let value = Units.back(raw, d.unit, try evalRhs(rhs, from: seen))
                     // v64 K9 aralık dışı: alan işaretlenir, en yakın geçerli değer önerilir
                     if value < d.min - 1e-9 || value > d.max + 1e-9 {
-                        return .failed(ParamError(code: .OUT_OF_RANGE, detail: d.symbol, key: d.key, hint: "\(d.symbol) = \(ParamModel.num(min(max(value, d.min), d.max), 2))"))
+                        return .failed(ParamError(code: .OUT_OF_RANGE, detail: d.symbol, key: d.key, hint: "\(d.symbol) = \(Units.shown(raw, d.unit, min(max(value, d.min), d.max)))"))
                     }
                     return .ok(withValue(raw, d.key, value))
                 }
                 if let dv = derived.first(where: { $0.symbol == name }), cv != name || !rhs.variables().contains(curveArg) {
-                    let target = try evalRhs(rhs)
+                    let target = Units.back(raw, dv.unit, try evalRhs(rhs, from: seen))
                     guard let key = dv.solveFor else { return failed(.NO_MATCH, dv.symbol) }
                     guard let solved = solve(raw, key, { dv.value($0) - target }) else { return failed(.OUT_OF_RANGE, dv.symbol) }
                     return .ok(solved)

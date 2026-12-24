@@ -124,6 +124,9 @@ internal object BohrAtomModel : ElementModel(
     }
     override val labelSize = 0.06f
 
+    /** v64 K13 (F6) elektronlar döner: iç katman hızlı; bir turda her katman tam sayıda dolanır. */
+    override fun motionPeriod(v: ParamValues): Double? = if (ionShells(v).sum() > 0) 8.0 else null
+
     override fun draw(b: VectorBuilder, lb: Lb, v: ParamValues): Unit = with(b) {
         val e = element(v)
         val shells = ionShells(v)
@@ -142,9 +145,10 @@ internal object BohrAtomModel : ElementModel(
             val n = shells[k]
             if (n == 0) continue
             val r = radii[k]
+            val turn = v.time?.let { (-360 * it / 8 * (shells.size - k)).toFloat() } ?: 0f
             val er = min(0.022f, (2 * Math.PI.toFloat() * r / n) * 0.32f)
             for (i in 0 until n) {
-                val p = onCircle(c, c, r, -90f + 360f * i / n + k * 17f)
+                val p = onCircle(c, c, r, -90f + 360f * i / n + k * 17f + turn)
                 circle(p.x, p.y, er).fill(Sc.BLUE).width(0.6f).tag("electron")
             }
         }

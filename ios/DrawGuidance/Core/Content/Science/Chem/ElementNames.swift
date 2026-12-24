@@ -12,7 +12,7 @@ enum ElementNames {
         return m
     }()
 
-    private static let ALIASES = ["aluminum": "Al", "cesium": "Cs", "sulphur": "S", "wolfram": "W", "natrium": "Na", "kalium": "K"]
+    private static let ALIASES = ["aluminum": "Al", "cesium": "Cs", "sulphur": "S", "wolfram": "W", "natrium": "Na", "kalium": "K", "ртуть": "Hg"]
 
     static func symbolOf(_ name: String) -> String? { byName[name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()] }
 

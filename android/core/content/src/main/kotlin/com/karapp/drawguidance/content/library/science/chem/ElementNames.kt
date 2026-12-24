@@ -10,7 +10,7 @@ object ElementNames {
     private val byName: Map<String, String> by lazy { val m = HashMap<String, String>(); for (r in rows) for (k in 1 until r.size) m.putIfAbsent(r[k].lowercase(java.util.Locale.ROOT), r[0]); for ((a, b) in ALIASES) m.putIfAbsent(a, b); m }
 
     /** Yaygın öteki yazımlar. */
-    private val ALIASES = mapOf("aluminum" to "Al", "cesium" to "Cs", "sulphur" to "S", "wolfram" to "W", "natrium" to "Na", "kalium" to "K")
+    private val ALIASES = mapOf("aluminum" to "Al", "cesium" to "Cs", "sulphur" to "S", "wolfram" to "W", "natrium" to "Na", "kalium" to "K", "ртуть" to "Hg")
 
     /** Herhangi bir dildeki ad → sembol. */
     fun symbolOf(name: String): String? = byName[name.trim().lowercase(java.util.Locale.ROOT)]

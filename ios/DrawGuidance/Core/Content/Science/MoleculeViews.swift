@@ -70,10 +70,13 @@ final class MolExtras {
     private let h: Float
     private(set) var rows: [[Item]] = []
     let footer: Float
+    /// v64 K13 (F6) canlandırmada dönme açısı (durgunken nil).
+    let spin: Double?
 
     init(_ mol: Molecule, _ v: ParamValues, _ w: Float, _ h: Float, _ labelSize: Float, _ lead: [String] = []) {
         let active = Set(MolView.layers.filter { !v.text($0).isEmpty })
         on = active
+        spin = v.model.motionPeriod(v) == nil ? nil : v.time.map { 360 * $0 / MolPlaced.SPIN_PERIOD }
         annotated = active.contains(MolView.NUMBERS) || active.contains(MolView.POLARITY) || active.contains(MolView.STEREO)
         let size = labelSize * 0.72
         self.size = size
@@ -177,10 +180,16 @@ struct MolPlaced {
 
     init(_ m: Molecule, wedge: Bool, _ x: MolExtras, _ rad: [Double], _ cap: Double, w: Float, h: Float, top: Float) {
         let raw = Embed3D.embed(m)
-        let q = Embed3D.planar(raw) ? raw : wedge && m.atoms.count <= 60 ? Self.flattest(m, raw) : Embed3D.view(raw, 22, 16)
+        let spin = wedge ? nil : x.spin, mid = Self.centered(raw)
+        let q = spin != nil ? Embed3D.view(mid, 22 + spin!, 16) : Embed3D.planar(raw) ? raw : wedge && m.atoms.count <= 60 ? Self.flattest(m, raw) : Embed3D.view(raw, 22, 16)
         p = q
-        let x0 = q.indices.map { q[$0].x - rad[$0] }.min()!, x1 = q.indices.map { q[$0].x + rad[$0] }.max()!
-        let y0 = q.indices.map { q[$0].y - rad[$0] }.min()!, y1 = q.indices.map { q[$0].y + rad[$0] }.max()!
+        var x0 = q.indices.map { q[$0].x - rad[$0] }.min()!, x1 = q.indices.map { q[$0].x + rad[$0] }.max()!
+        var y0 = q.indices.map { q[$0].y - rad[$0] }.min()!, y1 = q.indices.map { q[$0].y + rad[$0] }.max()!
+        if spin != nil { // dönerken ölçek değişmesin: bütün tur boyunca en geniş duruş
+            let c = cos(16 * Double.pi / 180), n = sin(16 * Double.pi / 180), r = mid.map { hypot($0.x, $0.z) }
+            x1 = mid.indices.map { r[$0] + rad[$0] }.max()!; x0 = -x1
+            y0 = mid.indices.map { mid[$0].y * c - r[$0] * n - rad[$0] }.min()!; y1 = mid.indices.map { mid[$0].y * c + r[$0] * n + rad[$0] }.max()!
+        }
         let availW = w - 0.08, availH = h - top - 0.04 - x.footer
         let fit = min(Double(availW) / (x1 - x0), Double(availH) / (y1 - y0))
         let sc = Float(min(fit, cap * Double(min(w, h))))
@@ -191,6 +200,12 @@ struct MolPlaced {
     }
 
     func at(_ i: Int) -> P { P(ox + Float(p[i].x - minX) * s, oy + Float(maxY - p[i].y) * s) }
+
+    static let SPIN_PERIOD = 8.0
+    private static func centered(_ p: [Embed3D.V]) -> [Embed3D.V] {
+        let n = Double(p.count), c = Embed3D.V(p.reduce(0) { $0 + $1.x } / n, p.reduce(0) { $0 + $1.y } / n, p.reduce(0) { $0 + $1.z } / n)
+        return p.map { $0 - c }
+    }
 
     static func length(_ v: Embed3D.V) -> Double { (v.x * v.x + v.y * v.y + v.z * v.z).squareRoot() }
 
