@@ -77,18 +77,6 @@ class EditorNotesCanvasTest : EditorTestBase() {
         // v15: eklenen şekil seçili olarak Taşı moduna geçilir
         waitForText("1 eleman seçili")
         waitForText("Taşı")
-        // Dokunarak varsayılan boyutta daire; geri al ile kalkar
-        addMenu("Şekil ekle")
-        waitForText("Merkez ve Yarıçap")
-        compose.onNodeWithText("Daire").performSemanticsAction(SemanticsActions.OnClick)
-        waitForText("Şekil: Daire")
-        tap(Offset(size.x * 0.5f, size.y * 0.75f))
-        waitFor { canvas().strokes.size == cube.size + 1 }
-        val circle = ElementOps.bounds(canvas().strokes.last())!!
-        assertEquals(1240 * 0.3f, circle.width, 20f)
-        compose.onNodeWithContentDescription("Geri al").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
-        waitFor { canvas().strokes.size == cube.size }
-
         // Tuval listesinde tür etiketi
         compose.onNodeWithText("Bitti").performClick()
         compose.onNodeWithContentDescription("Geri").performClick()

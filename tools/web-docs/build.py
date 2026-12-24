@@ -372,7 +372,7 @@ def showcase(cid, cap, web, used):
         for l in ('tr', 'en'):
             src = os.path.join(cap, 'showcase', l if l in have else have[0])
             d = os.path.join(web, 'public/docs', l); os.makedirs(d, exist_ok=True)
-            open(os.path.join(d, eid + '.mp4'), 'wb').write(open(os.path.join(src, sid + '.mp4'), 'rb').read()); used[l].add(eid + '.mp4')
+            used[l].add(eid + '.mp4')  # sesli videoyu narrate.py yazar
             for f in sorted(glob.glob(os.path.join(src, sid, 'step-*.jpg'))):
                 name = f"{eid}-{re.search(r'step-(.+)[.]jpg', f)[1]}.webp"
                 im = Image.open(f).convert('RGB'); im = im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS); size = im.size
@@ -394,8 +394,6 @@ def video_info(cap, web, used, gid):
         src = os.path.join(cap, 'video', l, gid + '.mp4')
         if not os.path.exists(src): src = os.path.join(cap, 'video', 'tr', gid + '.mp4')
         if not os.path.exists(src): return 0
-        dst = os.path.join(web, 'public/docs', l, gid + '.mp4')
-        if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src): open(dst, 'wb').write(open(src, 'rb').read())
         used[l].add(gid + '.mp4')
         secs = float(open(os.path.splitext(src)[0] + '.txt').read())
     return round(secs)

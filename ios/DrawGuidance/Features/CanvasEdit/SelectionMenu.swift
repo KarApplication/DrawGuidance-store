@@ -3,6 +3,8 @@ import SwiftUI
 /// v45 seçim menüsünün düğme kimlikleri (Android `SelectionMenuIds`).
 enum SelectionMenuIds {
     static let MOVE = "move", SCALE = "scale", COPY = "copy", DELETE = "delete", EDIT = "edit"
+    /// v64 yalnız canlandırılabilen şekilde (Kopyala'dan sonra).
+    static let ANIMATE = "animate"
     static let ORDER = [MOVE, SCALE, COPY, DELETE, EDIT]
 }
 
@@ -42,7 +44,7 @@ struct SelectionMenu: View {
     }
 
     private var actions: [Action] {
-        [
+        var list = [
             Action(id: SelectionMenuIds.MOVE, label: L("mode_move"), icon: "arrow.up.and.down.and.arrow.left.and.right",
                    selected: vm.mode == .MOVE) { vm.chooseMode(.MOVE) },
             Action(id: SelectionMenuIds.SCALE, label: L("mode_scale"), icon: "arrow.up.left.and.arrow.down.right",
@@ -51,6 +53,11 @@ struct SelectionMenu: View {
             Action(id: SelectionMenuIds.DELETE, label: L("delete_selection"), icon: "trash", danger: true) { vm.selection.delete() },
             Action(id: SelectionMenuIds.EDIT, label: L("mode_edit_pick"), icon: "pencil", selected: listOpen) { listOpen.toggle() },
         ]
+        // v64 canlandırılabilen şekilde Kopyala'dan sonra Canlandır (değerleri açar ve oynatır)
+        if vm.canAnimateSelected() {
+            list.insert(Action(id: SelectionMenuIds.ANIMATE, label: L("v64_anim_open"), icon: "play.circle") { vm.animateSelected() }, at: 3)
+        }
+        return list
     }
 
     private var editItems: [Action] {
@@ -105,7 +112,7 @@ struct SelectionMenu: View {
                 let screenH = UIScreen.main.bounds.height
                 let covered = max(0, geo.frame(in: .global).maxY - screenH * (1 - docked.coveredFraction))
                 let area = CGSize(width: geo.size.width, height: max(geo.size.height - max(covered, panelMetrics.bottomHeight), 80))
-                let at = CanvasMenuPlacement.aboveOrBelow(box, menu: size, area: area, gap: 8, margin: 8, rtl: rtl)
+                let at = CanvasMenuPlacement.aboveOrBelow(box, menu: size, area: area, gap: 32, margin: 8, rtl: rtl)
                 VStack(alignment: rtl ? .leading : .trailing, spacing: 6) {
                     row
                     if listOpen { list }

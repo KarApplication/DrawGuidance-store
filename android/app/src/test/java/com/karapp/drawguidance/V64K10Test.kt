@@ -101,6 +101,26 @@ class V64K10UiTest : V33EditorBase() {
         assertTrue(shape().shape!!.subpaths.any { it.tag == "bob" })
     }
 
+    /** Seçili şeklin saydam menüsündeki Canlandır: değerleri açar ve oynatır; canlandırılamayan şekilde görünmez. */
+    @Test
+    fun animateFromSelectionMenu() {
+        open(sci("sci.phys.pendulum"))
+        val id = shape().id
+        compose.runOnIdle { vm().chooseMode(EditMode.SELECT); if (vm().selectedIds.value.isEmpty()) shape().points[0].let { vm().selectAt(it.x, it.y, 20f) } }
+        waitFor { has("selection_menu_animate") }
+        val cancel = compose.onNodeWithTag("selection_cancel", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val menu = compose.onNodeWithTag("selection_menu", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        assertTrue("iptal çarpısı menünün üstüne binmez: $cancel $menu", !cancel.overlaps(menu))
+        click("selection_menu_animate")
+        waitFor { vm().paramShapes.anim.value?.strokeId == id && has("param_anim_play") }
+        assertEquals(EditMode.SHAPE_EDIT, vm().mode.value)
+        click("param_anim_stop")
+        compose.runOnIdle { vm().selectShapeId("STAR"); vm().addShapeAt("STAR", Offset(200f, 200f)) }
+        compose.runOnIdle { vm().chooseMode(EditMode.SELECT) }
+        waitFor { has("selection_menu_edit") }
+        assertTrue(!has("selection_menu_animate"))
+    }
+
     @Test
     fun staticShapesOnlySweep() {
         open(sci("sci.phys.convex_lens"))

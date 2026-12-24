@@ -222,7 +222,7 @@ class CanvasFlowTest {
         compose.onNodeWithContentDescription("Resim olarak kaydet").assertExists()
         assertTrue(compose.onAllNodesWithContentDescription("Cloud", substring = true, ignoreCase = true).fetchSemanticsNodes().isEmpty())
         // Sunucuda çizim kaydı ucu yok; çizimler yalnızca yerel veritabanında
-        assertEquals(404, httpGet("/api/canvases").first)
+        if (runCatching { java.net.Socket("127.0.0.1", 4747).close() }.isSuccess) assertEquals(404, httpGet("/api/canvases").first) // yerel sunucu açıksa
         assertEquals(3, canvases().single().strokes.size)
 
         // 9) Context menü -> Tuval Ayarları modalı -> ad güncellenir

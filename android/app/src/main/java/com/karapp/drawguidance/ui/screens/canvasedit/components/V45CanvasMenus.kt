@@ -29,6 +29,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Animation
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -85,6 +86,8 @@ object SelectionMenuIds {
     const val COPY = "copy"
     const val DELETE = "delete"
     const val EDIT = "edit"
+    /** v64 yalnız canlandırılabilen şekilde (Kopyala'dan sonra). */
+    const val ANIMATE = "animate"
     val ORDER = listOf(MOVE, SCALE, COPY, DELETE, EDIT)
 }
 
@@ -173,7 +176,8 @@ fun SelectionMenu(
     val shown = actions.map { a -> if (a.id == SelectionMenuIds.EDIT) a.copy(selected = editOpen, onClick = { editOpen = !editOpen; a.onClick() }) else a }
     val density = LocalDensity.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val gap = with(density) { 8.dp.toPx() }
+    // v64 seçimin köşesindeki iptal çarpısı (26 dp) ve ad etiketi menünün altında kalmasın
+    val gap = with(density) { 32.dp.toPx() }
     val margin = with(density) { 8.dp.toPx() }
     Layout(
         modifier = modifier.fillMaxSize(),
@@ -306,10 +310,13 @@ fun selectionMenuActions(
     copyEnabled: Boolean = true,
     moveSelected: Boolean = false,
     scaleSelected: Boolean = false,
-): List<SelectionMenuAction> = listOf(
+    /** Seçili şekil canlandırılabiliyorsa: değerlerini açıp canlandırmayı başlatır. */
+    onAnimate: (() -> Unit)? = null,
+): List<SelectionMenuAction> = listOfNotNull(
     SelectionMenuAction(SelectionMenuIds.MOVE, stringResource(R.string.mode_move), Icons.Filled.OpenWith, onMove, enabled = moveEnabled, selected = moveSelected),
     SelectionMenuAction(SelectionMenuIds.SCALE, stringResource(R.string.mode_scale), Icons.Filled.OpenInFull, onScale, enabled = scaleEnabled, selected = scaleSelected),
     SelectionMenuAction(SelectionMenuIds.COPY, stringResource(R.string.duplicate_selection), Icons.Filled.ContentCopy, onCopy, enabled = copyEnabled),
+    onAnimate?.let { SelectionMenuAction(SelectionMenuIds.ANIMATE, stringResource(R.string.v64_anim_open), Icons.Filled.Animation, it) },
     SelectionMenuAction(SelectionMenuIds.DELETE, stringResource(R.string.delete_selection), Icons.Filled.Delete, onDelete, danger = true),
     SelectionMenuAction(SelectionMenuIds.EDIT, stringResource(R.string.mode_edit_pick), Icons.Filled.Edit, onEdit),
 )

@@ -975,7 +975,7 @@ fun CanvasEditScreen(
         viewModel, hasSelection, selectedIds.size, objectMenuOpen || objectTabs.isNotEmpty(),
         { patternOpen = true }, { colorAdjustOpen = true }, { objectMenuOpen = true },
     )
-    val inkEditItems = com.karapp.drawguidance.ui.screens.canvasedit.components.v56InkEditItems(viewModel, editInEditRow && selectionKind == SelectionKind.INK) { inkColorOpen = true }
+    val inkEditItems = com.karapp.drawguidance.ui.screens.canvasedit.components.v56InkEditItems(viewModel, editInEditRow, selectionKind) { inkColorOpen = true }
     val toolItems: List<ToolItem>? = when (mode.rowKind) {
         ToolRowKind.DRAW -> null
         ToolRowKind.SELECT -> selectedTableItems + (if (selectionHasLiveFx) listOf(
@@ -1863,7 +1863,7 @@ fun CanvasEditScreen(
                     anchor = { selectionBox?.let { b -> androidx.compose.ui.geometry.Rect(viewport.toScreen(b.topLeft), viewport.toScreen(b.bottomRight)) } },
                     actions = com.karapp.drawguidance.ui.screens.canvasedit.components.selectionMenuActions(
                         onMove = { viewModel.chooseMode(EditMode.MOVE) }, onScale = { viewModel.chooseMode(EditMode.SCALE) },
-                        onCopy = viewModel::duplicateSelected, onDelete = viewModel::deleteSelected,
+                        onCopy = viewModel::duplicateSelected, onDelete = viewModel::deleteSelected, onAnimate = viewModel.animateSelected(),
                     ),
                     editItems = editItems,
                     resetKey = selectedIds,

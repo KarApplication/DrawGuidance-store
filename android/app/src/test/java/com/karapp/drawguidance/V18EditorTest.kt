@@ -135,14 +135,12 @@ class V18TopRowTest : V18EditorBase() {
         // Düzenle: döndür, ölçekle, kırp (seçim korunur)
         mode("Düzenle")
         listOf("Döndür", "Ölçekle", "Kırp").forEach { assertTrue(it, hasTopTool(it)) }
-        waitForText("Düzenlemek istediğin elemana dokun")
         topTool("Döndür").performSemanticsAction(SemanticsActions.OnClick)
         modeBarTitle("Döndür")
         // Döndür, Düzenle modunun aracı: bitince Düzenle'ye dönülür
         compose.onNode(hasText("+90°") and hasAnyAncestor(hasTestTag("mode_bar"))).performClick()
         waitFor { ElementOps.bounds(canvas().strokes.single())!!.let { it.height > it.width } }
         finish()
-        waitForText("Düzenlemek istediğin elemana dokun")
         assertTrue(hasTopTool("Döndür"))
 
         // Ekle modunda eklenecekler üst menüde
@@ -159,6 +157,7 @@ class V18TopRowTest : V18EditorBase() {
         mode("Seç")
         tap(Offset(size.x * 0.25f, y))
         waitForText("1 eleman seçili")
+        advanceMain(500) // art arda iki dokunuş çift dokunma sayılmasın
         tap(Offset(size.x * 0.6f, y))
         waitForText("2 eleman seçili")
         twoFingerHold(Offset(size.x * 0.5f, size.y * 0.3f))

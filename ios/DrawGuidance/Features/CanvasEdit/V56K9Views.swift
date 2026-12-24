@@ -68,6 +68,11 @@ struct V56InkEditItems: View {
             ChromeButton(icon: "plus", label: L("ink_thicker"), id: "edit_ink_thick") { vm.scaleSelectedInkWidth(1.25) }
             ChromeButton(icon: "scribble", label: L("ink_smooth"), id: "edit_ink_smooth") { vm.smoothSelectedInk() }
         }
+        // v64 öneriler açıksa seçilen çizimler için düzeltme önerisi (karışık seçimde de; Android ile aynı)
+        if !store.selectedIds.isEmpty, vm.selectionKind() == .INK || vm.selectionKind() == .MIXED, vm.offersCorrection() {
+            ChromeButton(icon: "wand.and.stars", label: L(vm.selectionKind() == .MIXED || vm.selectedInkCount() >= 2 ? "ink_correct_multi" : "ink_correct"),
+                         id: "edit_ink_correct") { vm.suggestInkCorrection() }
+        }
     }
 }
 

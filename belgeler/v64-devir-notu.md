@@ -347,13 +347,31 @@ Android testleri 8 GB ortamda: `--max-workers=1`, `-Pkotlin.compiler.execution.s
 - iOS'ta eksik olan **Sayfa ayarları** penceresi eklendi (`PageSettingsSheet.swift`: sayfa numarası, üst/alt bilgi, ders kapsamı).
 - Testler: `V64K23LevelTest`, `V64K23Test`; iOS `V64K23LevelTests`. Eskiyen iki test (`V59K14aTest`, `V58ModeNamesTest` içindeki iOS `.lproj` denetimi) yeni `Lang/*.lzfse` düzenine göre düzeltildi.
 
+## K14 sonu, K21, K22 (tamam, 24 Aralık 2026)
+
+- **Eski tuval uyumu:** bu sürümde olmayan şekil, diyagram, resim ya da yazı tipinin yerine yer tutucu gelir, özgün bilgi kayıtta kalır; bozuk kaydın okunan kısmı açılır, aslı yedeklenir (Android ve iOS).
+- **Eğitimler:** amaçlarına göre gruplandı ve çoğaldı; web belgeleriyle aynı kaynaktan (`catalog.json`). `TutorialCapture.cardHidden` çekimde eğitim kartını gizler.
+- **Yüzde ve ondalık:** `I18n.pct` (Türkçede `%50`, ötekilerde `50%`); ondalık işareti dile göre (`SciLang.decimal`: tr, ru, kk virgül). Ders şekillerinin **içindeki yazılar** artık uygulamanın dilinde (`Lb` yazarken `SciLang.drawn`); yeni sözcük eklenirse 8 dilin `i18n/*.tsv` dosyasına yazılır, `V64DrawnLabelTest` eksik çeviride kalır.
+- **Testler:** v7–v44 ekran görüntüsü üreticileri silindi. `FailShot`: `DG_FAIL_SHOTS=<klasör>` verilince kalan testin ekranı resim olarak yazılır. Eski düzenleyici testleri yeni menülere uyarlandı (düğme adları: Nokta düzenle, Çizgi düzenle, Boya kutusu; seçimin işlemleri Düzenle satırında).
+- **Web belgeleri (K21)** `tools/web-docs/`: `build.py <yakalama> <web>` (6 bölüm, 326 araç, 8 dil; belgesi olmayan araç varsa durur) → `narrate.py <web> <yakalama> <önbellek>` (18 video × 8 dil: sesli anlatım, araç şeridi, zamanlar; Google Text-to-Speech, `DG_TTS_TOKEN`/`DG_TTS_PROJECT`; `node band.cjs` için playwright, `DG_ICONS`, `DG_FONTS`). Ayrıntılı örnekler `showcase/*.py` → JSON → `V64ShowcaseTest` (uygulamanın içinde canlandırılır) → `videos.sh`. Adımlarda kullanılan araçlar `showcase/tools.txt`. Metin değişince yalnız değişen sesler ve videolar yeniden üretilir.
+- **Site:** `web/` (bu depoda değil, PC'de). Belgeler yönetim panelinden düzenlenir (tablo `site_docs`: yayında bir kez `npm run db:migrate`). Panelden değiştirilen metin altyazıya yansır, sese yansımaz (ses `narrate.py` ile yeniden üretilir).
+
+## Sunucu taşındı (24 Aralık 2026)
+
+- **Yeni sunucu canlıda:** Google Cloud projesi `drawguidance-sunucu`, `dg-sunucu` (e2-medium, europe-west3-a, Ubuntu 24.04), sabit IP `35.242.246.44`. `drawapi.ahmetkar.com` buraya bakıyor. Ağ `dg-ag` (yalnız 80/443 açık, SSH yalnız IAP: Console → SSH, sonra `sudo -i`; root parolası yok).
+- Yığın `/opt/drawguidance/docker/swarm` (55.0.0); `dg-cli.sh` `/usr/local/bin`'de. Disk anlık görüntüsü her gün, 7 gün. MongoDB yedeği 03:00 UTC, 03:30'da `gs://drawguidance-sunucu-yedek/mongo/`ya kopyalanır (30 gün; makine hesabı yalnız yazabilir). Kesinti uyarısı e-postayla.
+- `dgpackets` kovası, Firebase ve Play hizmet hesabı `drawguidance` projesinde kaldı (sahiplik Ahmet'in yeni Google hesabında). RTDN: konu `play-rtdn`, abonelik `play-rtdn-push`; test bildirimi doğrulandı.
+- Betikler `tools/sunucu/`: `ilk-acilis.sh`, `eski-sunucudan-aktar.sh`, `yedek-gonder.sh`.
+- **31 Aralık'tan sonra (Ahmet):** eski sunucuyu kapat; `dg-kurulum` hizmet hesabını devre dışı bırak ve PC'deki anahtar dosyasını sil. `dg-aktarim-ssh` güvenlik duvarı kuralı kapalı, silinebilir.
+
+## Bilinen eksikler
+
+- iOS'ta arayüzü olmayan özellikler: Arka planla uyumla, Mekâna yerleştir.
+- Ders kapsamı (Temel/Gelişmiş) sınıflaması Claude'un değerlendirmesidir; Ahmet gözden geçirebilir.
+
 ## Sıradaki
 
-**Proje klasörü kuralı (Ahmet, 24 Aralık 03:12): kontrol noktalarında klasöre yazılmaz. Klasör `540e35b` kaydında; Ahmet söylediğinde o kayıttan o ana kadar değişen dosyalar tek seferde (eskiler `_eski_v64\` altına yedeklenerek) yazılır. GitHub'a göndermeye devam edilir.**
+**Proje klasörü kuralı (Ahmet, 24 Aralık 03:12): kontrol noktalarında klasöre yazılmaz. Klasör `28ac9b6` kaydında; Ahmet söylediğinde o kayıttan o ana kadar değişen dosyalar tek seferde (eskiler `_eski_v64\` altına yedeklenerek) yazılır. GitHub'a göndermeye devam edilir.**
 
-Ahmet'in seçimi (23 Aralık 18:00): önce fen planına devam, derlemeler sonra.
-
-1. K13: fen planının kalanı (`fen-sekilleri-genisletme-plani.md`). Hepsi bitti (K13a–K13k).
-2. Yeni kütüphane şekli eklenince iOS içerik dosyaları: `cd ios/tools/content-export && ../../../android/gradlew -p . -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs=-Xmx4500m run --args=<çıkış>` (in-process olmadan Kotlin süreci bellek yetmeyip yeniden başlıyor, saatlerce sürüyor; böyle ~2 dk); `catalog-vectors.bin`, `catalog-nets.bin`, `catalog-categories.json` → `ios/DrawGuidance/Resources/Content/`. repo1 429 verirse: `-I` ile ayna deposu ekleyen bir init betiği ve `--project-cache-dir` kullan. `ios/tools/content-export/.gradle` izlenen dosyalar: commit'e katma.
-3. K23 bitti (yukarıda).
-4. K14 kalanı, açılış optimizasyonu dahil (plandaki K14 satırı: ölçüm, Baseline Profile, ertelenen işler, istendiğinde yükleme, R8 (yalnız hiçbir özelliği bozmuyorsa; imzalı sürümde denenir, sorun çıkaran ayar geri alınır); Android ve iOS; fen işlerinden sonra, derlemelerden önce); sonra derlemeler (Android ve iOS) (imzalı test APK, Device Farm IPA; iOS derlemesi GitHub Actions ödemesi düzelince); K21 (araç grubu sayfaları, altında araç sayfaları) ve K22.
+1. Yeni kütüphane şekli eklenince iOS içerik dosyaları: `cd ios/tools/content-export && ../../../android/gradlew -p . -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs=-Xmx4500m run --args=<çıkış>` (in-process olmadan Kotlin süreci bellek yetmeyip yeniden başlıyor, saatlerce sürüyor; böyle ~2 dk); `catalog-vectors.bin`, `catalog-nets.bin`, `catalog-categories.json` → `ios/DrawGuidance/Resources/Content/`. repo1 429 verirse: `-I` ile ayna deposu ekleyen bir init betiği ve `--project-cache-dir` kullan. `ios/tools/content-export/.gradle` izlenen dosyalar: commit'e katma.
+2. Mağaza: TestFlight ve Play Console yüklemesi yalnız Ahmet isteyince.

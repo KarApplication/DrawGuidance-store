@@ -16,9 +16,11 @@ import androidx.compose.material.icons.filled.Crop
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.AutoFixNormal
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Flip
@@ -36,6 +38,7 @@ import com.karapp.drawguidance.R
 import com.karapp.drawguidance.data.model.V56Flags
 import com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel
 import com.karapp.drawguidance.ui.screens.canvasedit.EditMode
+import com.karapp.drawguidance.ui.screens.canvasedit.SelectionKind
 
 /** v56 K9 madde 11: seçimi düzenleyen araçlar (gelişmiş çizimde Düzenle satırında, diğerlerinde Seç'te). */
 @Composable
@@ -61,9 +64,22 @@ fun v56SelectionEditItems(
         ToolItem(Icons.Filled.Category, stringResource(R.string.v56_object_menu), onObject, enabled = hasSelection, selected = objectOpen, tag = "v56_object_menu_open") else null,
 ) + v56ObjectToolItems(viewModel, hasSelection, selectedCount)
 
-/** Düzenle satırında seçili fırça izinin düzenlemeleri (renk, incelt, kalınlaştır, yumuşat). */
+/** Düzenle satırında seçili fırça izinin düzenlemeleri (renk, incelt, kalınlaştır, yumuşat); öneriler açıksa düzeltme önerisi (karışık seçimde de). */
 @Composable
-fun v56InkEditItems(viewModel: CanvasEditViewModel, show: Boolean, onColor: () -> Unit): List<ToolItem> = if (!show) emptyList() else listOf(
+fun v56InkEditItems(viewModel: CanvasEditViewModel, inRow: Boolean, kind: SelectionKind?, onColor: () -> Unit): List<ToolItem> {
+    if (!inRow || (kind != SelectionKind.INK && kind != SelectionKind.MIXED)) return emptyList()
+    val on by viewModel.suggestions.collectAsState()
+    val canvas by viewModel.canvas.collectAsState()
+    val ids by viewModel.selectedIds.collectAsState()
+    val correct = remember(on, canvas?.aiEnabled, canvas?.strokes, ids) { on && viewModel.canSuggestForSelection(ids) }
+    val many = kind == SelectionKind.MIXED || remember(canvas?.strokes, ids) { viewModel.selectedInkCount(ids) >= 2 }
+    return (if (kind == SelectionKind.INK) inkEditItems(viewModel, onColor) else emptyList()) + listOfNotNull(
+        if (correct) ToolItem(Icons.Filled.AutoFixHigh, stringResource(if (many) R.string.ink_correct_multi else R.string.ink_correct), viewModel::suggestInkCorrection, tag = "edit_ink_correct") else null,
+    )
+}
+
+@Composable
+private fun inkEditItems(viewModel: CanvasEditViewModel, onColor: () -> Unit): List<ToolItem> = listOf(
     ToolItem(Icons.Filled.Palette, stringResource(R.string.ink_color), onColor, tag = "edit_ink_color"),
     ToolItem(Icons.Filled.Remove, stringResource(R.string.ink_thinner), { viewModel.scaleSelectedInkWidth(0.8f) }, tag = "edit_ink_thin"),
     ToolItem(Icons.Filled.Add, stringResource(R.string.ink_thicker), { viewModel.scaleSelectedInkWidth(1.25f) }, tag = "edit_ink_thick"),

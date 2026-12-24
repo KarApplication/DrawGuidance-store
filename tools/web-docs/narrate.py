@@ -102,8 +102,12 @@ def make(job):
     mix = ''.join(f'[{i + 1}:a]adelay={int((start[i] + LEAD) * 1000)}[a{i}];' for i in range(len(voices))) + ''.join(f'[a{i}]' for i in range(len(voices)))
     graph = f"[0:v]setpts='({pts})/TB',fps=20,tpad=stop_mode=clone:stop_duration=30,scale=810:-2:flags=lanczos,setsar=1,format=yuv420p[m];[{len(voices) + 1}:v]fps=20,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=30[b];[b][m]vstack=shortest=1[v];{mix}amix=inputs={len(voices)}:normalize=0:duration=longest,apad[a]"
     args += ['-filter_complex', graph, '-map', '[v]', '-map', '[a]', '-t', f'{t:.3f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28', '-g', '200', '-c:a', 'aac', '-b:a', '48k', '-ac', '1', '-movflags', '+faststart', out]
-    r = subprocess.run(args, capture_output=True, text=True)
-    if r.returncode: sys.exit(f"{e['id']} {lang}: {r.stderr[-600:]}")
+    # girdiler ve ayarlar aynıysa video yeniden üretilmez
+    key = hashlib.sha1(json.dumps([args, rows, os.path.getmtime(f), [hashlib.sha1(open(p, 'rb').read()).hexdigest() for p in sorted({p for p, _ in rows})]]).encode()).hexdigest(); mark = os.path.join(cache, 'band', f"{lang}-{e['video']}.key")
+    if not (os.path.exists(out) and os.path.exists(mark) and open(mark).read() == key + str(os.path.getsize(out))):
+        r = subprocess.run(args, capture_output=True, text=True)
+        if r.returncode: sys.exit(f"{e['id']} {lang}: {r.stderr[-600:]}")
+        open(mark, 'w').write(key + str(os.path.getsize(out)))
     return e, lang, {'seconds': round(t, 2), 'at': [round(x, 2) for x in start], 'say': [round(LEAD + v[1], 2) for v in voices]}
 
 
@@ -118,7 +122,7 @@ for c in data['categories']:
         jobs += [(c['id'], e, l, src, use) for l in CODE if not only or f"{l}:{e['id']}" in only or f"{l}:{e['video']}" in only]
 with ThreadPoolExecutor(6) as p: list(p.map(lambda x: say(*x), {(j[2], spoken(s, j[2])) for j in jobs for s in j[1]['steps']}))
 bands(jobs)
-with ThreadPoolExecutor(2) as p:
+with ThreadPoolExecutor(int(os.environ.get('DG_JOBS', 2))) as p:
     for e, lang, v in p.map(make, jobs):
         e.setdefault('voice', {})[lang] = v; e['captions'] = True; print(lang, e['video'], v['seconds'], flush=True)
         if 'frame' not in e:

@@ -37,6 +37,23 @@ final class V64K4eTests: XCTestCase {
         XCTAssertFalse(V64BucketRules.applies(.NOTES) || V64BucketRules.applies(.COMIC) || V64BucketRules.applies(.KIDS))
     }
 
+    /// Seçili şeklin saydam menüsündeki Canlandır: değerleri açar ve oynatır; canlandırılamayan şekilde yok.
+    func testAnimateFromSelectionMenu() async throws {
+        let vm = try await makeEditor(kind: .NOTES)
+        let style = ShapeStyle(strokeColorHex: "#000000", strokeWidth: 3)
+        let pendulum = try XCTUnwrap(ShapeFactory.build("lib.sci.phys.pendulum", P(100, 100), P(500, 500), style: style, id: "sarkac", order: 0))
+        let rect = try XCTUnwrap(ShapeFactory.build("RECTANGLE", P(600, 600), P(700, 700), style: style, id: "kutu", order: 1))
+        vm.store.commit([pendulum, rect])
+        vm.store.select(["kutu"])
+        XCTAssertFalse(vm.canAnimateSelected())
+        vm.store.select(["sarkac"])
+        XCTAssertTrue(vm.canAnimateSelected())
+        vm.animateSelected()
+        XCTAssertEqual(vm.shapes.paramShapes.anim?.strokeId, "sarkac")
+        vm.shapes.paramShapes.stopAnim()
+        XCTAssertNil(vm.shapes.paramShapes.anim)
+    }
+
     func testBucketSelectsThenPaints() async throws {
         let vm = try await makeEditor(kind: .SIMPLE_ART)
         let rect = try XCTUnwrap(ShapeFactory.build("RECTANGLE", P(100, 100), P(300, 300),

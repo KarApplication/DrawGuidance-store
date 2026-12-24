@@ -2427,6 +2427,12 @@ class CanvasEditViewModel(
     fun setRegionColor(hex: String?) = shapes.setRegionColor(hex)
     fun regionInk(): String = shapes.regionInk()
     fun editSelectedShape() = shapes.editSelected()
+    /** v64 saydam seçim menüsündeki Canlandır: tek seçili canlandırılabilir şekilde değerleri açar ve oynatır (değilse null). */
+    fun animateSelected(): (() -> Unit)? {
+        val one = selectedShape.value?.takeIf { it.id in selectedIds.value && paramShapes.canAnimate(it) } ?: return null
+        return { editSelectedShape(); if (selectedShape.value?.id == one.id) paramShapes.startAnim() }
+    }
+
     /** v51 not almada düz şekillerde "Şekli düzenle" gösterilmez (vektör düzenleme yok). */
     fun canEditSelectedShape(): Boolean = shapes.canEditSelected()
     /** v45 parametreli şekillerin değer/formül düzenleyicisi ve tutamakları. */

@@ -134,6 +134,7 @@ class V41BackgroundUiTest : V33EditorBase() {
         open("Uygula")
         openSheet()
         compose.onNodeWithTag("bg_apply").assertIsNotEnabled()
+        compose.onNodeWithTag("bg_images").performScrollTo()
         compose.onNodeWithContentDescription("Suluboya kağıdı").performScrollTo().performClick()
         compose.onNodeWithContentDescription("#E8EEF6").performScrollTo().performClick()
         compose.waitForIdle()
@@ -163,6 +164,7 @@ class V41BackgroundUiTest : V33EditorBase() {
     fun closingWithoutApplyKeepsBackground() {
         open("Vazgeç")
         openSheet()
+        compose.onNodeWithTag("bg_images").performScrollTo()
         compose.onNodeWithContentDescription("Suluboya kağıdı").performScrollTo().performClick()
         compose.waitForIdle()
         SystemBack.press()
@@ -228,6 +230,7 @@ class V41BackgroundUiTest : V33EditorBase() {
         tap(screenOf(600f, 800f))
         waitFor { vm().selectedIds.value.isEmpty() }
         assertFalse("ilk dokunuş yalnız seçimi kaldırır", exists("bg_transform_overlay"))
+        advanceMain(500) // art arda iki dokunuş çift dokunma sayılmasın
         tap(screenOf(600f, 800f))
         waitFor { exists("bg_selected_title") }
         // Elemana dokunmak arka planın seçimini kaldırır (katman dışına dokunarak kapanır)

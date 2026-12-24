@@ -2008,6 +2008,9 @@ final class EditorViewModel: ObservableObject, EditorHost {
         return aiOn() && handwriting.canSuggest(store.strokes.filter { s.contains($0.id) })
     }
 
+    /// v64 Düzeltme öner düğmesi görünsün mü (öneriler açık ve seçimde düzeltilebilecek çizim var).
+    func offersCorrection() -> Bool { prefs.handwriting && canSuggestForSelection() }
+
     func suggestInkCorrection() {
         if !aiOn() { emit(.aiOff); return }
         handwriting.suggestForSelection { [weak self] found in if !found { self?.emit(.noCorrection) } }
@@ -2088,6 +2091,18 @@ final class EditorViewModel: ObservableObject, EditorHost {
         default: setMode(.SELECT)
         }
         return true
+    }
+
+    /// v64 saydam seçim menüsündeki Canlandır: tek seçili canlandırılabilir şekil.
+    func canAnimateSelected() -> Bool {
+        guard selectionKind() == .SHAPE, let s = store.selectedStroke({ $0.shape != nil }) else { return false }
+        return shapes.paramShapes.canAnimate(s)
+    }
+
+    func animateSelected() {
+        guard canAnimateSelected() else { return }
+        shapes.editSelected()
+        shapes.paramShapes.startAnim()
     }
 
     @discardableResult
