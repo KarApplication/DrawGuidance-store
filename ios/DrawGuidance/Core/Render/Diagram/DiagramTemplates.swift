@@ -18,9 +18,6 @@ enum DiagramCatalog {
 
     private static func ordinal(_ k: DiagramKind) -> Int { DiagramKind.allCases.firstIndex(of: k)! }
 
-    /// v28 türlerinden elle yerleşimli olanlar.
-    static func isManual(_ kind: DiagramKind) -> Bool { ordinal(kind) >= ordinal(.SEQUENCE) && !isData(kind) }
-
     /// v28 türü mü.
     static func isNew(_ kind: DiagramKind) -> Bool { ordinal(kind) >= ordinal(.SEQUENCE) }
 

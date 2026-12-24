@@ -18,7 +18,6 @@ import com.karapp.drawguidance.data.model.CanvasUi
 import com.karapp.drawguidance.data.model.DiagramBox
 import com.karapp.drawguidance.data.model.DiagramKind
 import com.karapp.drawguidance.data.model.DiagramSide
-import com.karapp.drawguidance.data.model.DiagramSpec
 import com.karapp.drawguidance.data.model.GraphSpec
 import com.karapp.drawguidance.data.model.GuideKind
 import com.karapp.drawguidance.data.model.GuideSpec
@@ -372,8 +371,6 @@ class CanvasEditViewModel(
         load = prefs::quickBrush, save = prefs::setQuickBrush, loadCorner = prefs::quickCorner, saveCorner = prefs::setQuickCorner,
     )
 
-
-
     // --- v51 geçici resim düzenleme tuvali (not almadan açılır; otomatik kayıt kapalı, Kaydet nota aktarır) ---
 
     private val tempSession = com.karapp.drawguidance.data.notes.TempCanvases.session(canvasLocalId)
@@ -726,10 +723,6 @@ class CanvasEditViewModel(
 
     /** v64 K2 panelden mevcut araçlara geçiş: elips/daire şekil modu, kement ve sihirli değnek Seç'te. */
     fun vectorToolShape(kind: ShapeKind) { vectorTools.stopTool(); selectShape(kind) }
-    fun vectorToolPick(pick: com.karapp.drawguidance.ui.screens.canvasedit.components.CanvasPick) {
-        vectorTools.stopTool()
-        if (_canvasPick.value != pick) toggleCanvasPick(pick) else if (_mode.value != EditMode.SELECT) setMode(EditMode.SELECT)
-    }
 
     /** v64 K2 seçili açık yolları birleştirir (tek yolsa kapatır). */
     fun joinPaths(): Boolean = vectorTools.join()
@@ -1624,7 +1617,6 @@ class CanvasEditViewModel(
         ensureStampAssets(canvasLocalId)
     }
     fun deletePersonalBrush(id: String) = savePersonal(com.karapp.drawguidance.data.model.PersonalBrushes2D.remove(_personalBrushes.value, id))
-    fun renamePersonalBrush(id: String, name: String) = savePersonal(com.karapp.drawguidance.data.model.PersonalBrushes2D.rename(_personalBrushes.value, id, name))
     fun updateBrushSize(sizePx: Float) = brush.updateSize(sizePx)
     fun updateBrushColor(colorHex: String) {
         brush.updateColor(colorHex)
@@ -2112,8 +2104,6 @@ class CanvasEditViewModel(
     /** Seçili tek vektör şekil (biçim ve şekil düzenleme bunu kullanır). */
     val selectedShape: StateFlow<Stroke?> get() = shapes.selectedShape
     val shapeTool: StateFlow<ShapeTool> get() = shapes.tool
-    /** Bağla aracında ilk dokunulan nokta (ikinci dokunuşta ona bağlanır). */
-    val shapeConnectFrom: StateFlow<Offset?> get() = shapes.connectFrom
 
     fun openShapePicker() = shapes.openPicker()
     fun openGraphPicker() = shapes.openGraphPicker()
@@ -2614,13 +2604,6 @@ class CanvasEditViewModel(
     }
     fun addDiagram(gestureId: String, start: Offset, end: Offset) = diagrams.add(gestureId, start, end)
     fun addDiagramAt(gestureId: String, center: Offset) = diagrams.addAt(gestureId, center)
-    fun updateDiagram(strokeId: String, coalesce: String? = null, block: (DiagramSpec) -> DiagramSpec) = diagrams.update(strokeId, coalesce, block)
-    fun addDiagramNode(strokeId: String, text: String) = diagrams.addNode(strokeId, text)
-    fun addDiagramEdge(strokeId: String, from: String, to: String, label: String = "") = diagrams.addEdge(strokeId, from, to, label)
-    fun removeDiagramNode(strokeId: String, nodeId: String) = diagrams.removeNode(strokeId, nodeId)
-    fun removeDiagramEdge(strokeId: String, index: Int) = diagrams.removeEdge(strokeId, index)
-    fun renameDiagramNode(strokeId: String, nodeId: String, text: String) = diagrams.renameNode(strokeId, nodeId, text)
-    fun setDiagramNodeBox(strokeId: String, nodeId: String, box: DiagramBox) = diagrams.setNodeBox(strokeId, nodeId, box)
     fun editSelectedDiagram() = diagrams.editSelected()
     fun diagramTap(point: Offset, tolerance: Float) = diagrams.tap(point, tolerance)
     fun diagramHasHandleAt(point: Offset, tolerance: Float): Boolean = diagrams.hasHandleAt(point, tolerance)
@@ -2904,12 +2887,6 @@ class CanvasEditViewModel(
         if (!value) handwriting.dismiss()
     }
 
-    /** v20 öneri balonundaki "Önerileri kapat". */
-    fun turnOffSuggestions() {
-        setSuggestions(false)
-        emit(EditEvent.SuggestionsOff)
-    }
-
     /** v23 yazı önerisi / şekil önerisi ayrı ayrı. */
     val textSuggestOn: StateFlow<Boolean> get() = prefs.textSuggest
     val shapeSuggestOn: StateFlow<Boolean> get() = prefs.shapeSuggest
@@ -2952,11 +2929,6 @@ class CanvasEditViewModel(
     val selectionSuggestOn: StateFlow<Boolean> get() = prefs.selectionSuggest
     fun setSelectionSuggest(value: Boolean) {
         prefs.setSelectionSuggest(value)
-    }
-    /** Parça balonundaki "Seçim önerilerini kapat". */
-    fun turnOffSelectionSuggestions() {
-        setSelectionSuggest(false)
-        emit(EditEvent.SelectionSuggestionsOff)
     }
     fun saveNow() {
         texts.commitOpenDraft()
@@ -3129,7 +3101,6 @@ class CanvasEditViewModel(
     fun selectedBalloon(): Stroke? = comic.selectedBalloon()
     fun updateBalloon(style: com.karapp.drawguidance.data.model.BalloonStyle? = null, speakers: Int? = null, fillHex: String? = null, strokeHex: String? = null) =
         comic.updateBalloon(style, speakers, fillHex, strokeHex)
-    fun balloonWithTail(stroke: Stroke, index: Int, tail: com.karapp.drawguidance.data.model.BalloonTail): Stroke? = comic.withTail(stroke, index, tail)
     /** v36 Şablonlar: şablon ekleme ve sayfadaki şablonun panellerini düzenleme (boyut, sıra, aralık, ekleme, silme). */
     fun insertTemplate(templateId: String) = comic.insertTemplate(templateId)
     fun editPanels(coalesce: String? = null, edit: (com.karapp.drawguidance.content.comic.PanelPage) -> com.karapp.drawguidance.content.comic.PanelPage?) =
@@ -3162,12 +3133,6 @@ class CanvasEditViewModel(
 
     /** Seçili tek 3B şekil. */
     fun selectedModel3d(): com.karapp.drawguidance.data.model.Stroke? = models3d.selected()
-
-    /** Tuvali hemen kaydeder (3B düzenleyiciye geçmeden önce "Kaydet ve aç"). */
-    fun saveBeforeLeaving() {
-        texts.commitOpenDraft()
-        store.saveNow()
-    }
 
     // --- Ekle menüsü ---
 
@@ -3249,28 +3214,6 @@ class CanvasEditViewModel(
         return true
     }
 
-    /**
-     * v21 Düzenle üst menüsündeki "Vektör düzenle": seçili elemanın düzenleyicisini (şekilde vektör noktaları) dokunmadan
-     * açar. Fırça izinin vektör düzenleyicisi yok (alt çubukta kendi düzenlemeleri var).
-     */
-    fun editSelection(): Boolean {
-        when (selectionKind()) {
-            SelectionKind.SHAPE -> shapes.editSelected()
-            SelectionKind.DIAGRAM -> diagrams.editSelected()
-            SelectionKind.IMAGE -> imageEdit.editSelected()
-            SelectionKind.TEXT -> {
-                setMode(EditMode.SELECT)
-                texts.editSelected()
-            }
-            SelectionKind.FORMULA -> {
-                setMode(EditMode.SELECT)
-                formulas.edit(null)
-            }
-            else -> return false
-        }
-        return true
-    }
-
     // --- v34 Düzenle üst menüsünde Nokta düzenle / Çizgi düzenle / Alan boya ---
 
     private val _pendingShapeTool = MutableStateFlow<ShapeTool?>(null)
@@ -3295,9 +3238,6 @@ class CanvasEditViewModel(
         if (tool != null && _mode.value == EditMode.SHAPE_EDIT) shapes.selectTool(tool)
         _pendingShapeTool.value = null
     }
-
-    /** Seçimin düzenleyicisi var mı (tek türden şekil, diyagram, resim, yazı ya da formül). */
-    fun canEditSelection(ids: Set<String> = store.selection): Boolean = selectionKind(ids) in EDITABLE_KINDS
 
     private fun kindOf(type: BrushType): SelectionKind = when (type) {
         BrushType.TEXT -> SelectionKind.TEXT
@@ -3410,7 +3350,6 @@ class CanvasEditViewModel(
     fun editFormulaSource() = formulas.editSource()
     fun nextFormulaSlot() = formulas.nextSlot()
     fun closeFormulaEditor() = formulas.closeEditor()
-    fun focusFormulaSlot(name: String?) = formulas.focusSlot(name)
     fun tapFormulaSlot(point: Offset): Boolean = formulas.tapSlot(point)
     fun setFormulaSlot(name: String, value: String) = formulas.setSlot(name, value)
     fun setFormulaSource(source: String) = formulas.setSource(source)
@@ -3425,11 +3364,9 @@ class CanvasEditViewModel(
     fun penDrag(start: Offset, current: Offset, done: Boolean) = pen.drag(start, current, done)
     fun penUndo() = pen.undoAnchor()
     fun penFinish(closed: Boolean) = pen.finish(closed)
-    fun penCancel() = pen.cancelPath()
     /** v44 kalem yolunda iki nokta arasındaki çizgiyi elle eğme. */
     fun penGrab(point: Offset, tolerance: Float): Boolean = pen.grab(point, tolerance)
     fun penEditDrag(point: Offset, done: Boolean) = pen.editDrag(point, done)
-    fun penSample(anchors: List<PenAnchor>, closed: Boolean): List<Offset> = pen.sample(anchors, closed)
 
     // --- Katmanlar ---
 
@@ -3497,17 +3434,6 @@ class CanvasEditViewModel(
 
     /** v63 görüntüyü düzleştir: görünür katmanların hepsi tek katmanda (gizli katmanlar olduğu gibi kalır). */
     fun flattenLayerIds(): Set<String> = layers.value.filter { it.visible }.map { it.id }.toSet()
-
-    fun flattenImage() {
-        val ids = flattenLayerIds()
-        if (ids.size >= 2) mergeLayers(ids)
-    }
-
-    /** Aşağıyla birleştir (en alttaki katmanda etkisiz). */
-    fun mergeLayerDown(id: String) {
-        val below = com.karapp.drawguidance.data.model.LayerOps.below(layers.value, id) ?: return
-        mergeLayers(setOf(id, below.id))
-    }
 
     private var colorBase: List<Stroke>? = null
 
@@ -3865,7 +3791,6 @@ class CanvasEditViewModel(
     fun acceptHandwriting(text: String) = handwriting.accept(text)
     fun acceptTemplate(position: Int) = handwriting.acceptTemplate(position)
     fun acceptLines() = handwriting.acceptLines()
-    fun dismissHandwriting() = handwriting.dismiss()
     fun dismissTextSuggestion() = handwriting.dismissText()
     fun dismissShapeSuggestion() = handwriting.dismissShape()
     fun dismissLineSuggestion() = handwriting.dismissLine()
@@ -3880,8 +3805,6 @@ class CanvasEditViewModel(
         /** v43 nesne araçları (Düzenle menüsü). */
         const val SCENE_HARMONY = "harmony"
         const val SCENE_PLACE = "place"
-
-        fun roundCanvas(value: Float): Int = value.roundToInt()
 
         /** v38 çizgi önerileri kapatılınca gösterilen ileti (çevirisi i18n tablolarında). */
         const val LINE_SUGGEST_OFF = "Çizgi önerileri kapatıldı (⋮ menüsünden açılabilir)"

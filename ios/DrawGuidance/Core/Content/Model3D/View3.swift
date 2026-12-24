@@ -16,10 +16,6 @@ struct Transform3 {
            m[8] * v.x + m[9] * v.y + m[10] * v.z + m[11])
     }
 
-    func applyDir(_ v: V3) -> V3 {
-        V3(m[0] * v.x + m[1] * v.y + m[2] * v.z, m[4] * v.x + m[5] * v.y + m[6] * v.z, m[8] * v.x + m[9] * v.y + m[10] * v.z)
-    }
-
     func normal(_ x: Float, _ y: Float, _ z: Float, _ out: inout [Float], _ o: Int) {
         let a = n[0] * x + n[1] * y + n[2] * z
         let b = n[3] * x + n[4] * y + n[5] * z
@@ -54,10 +50,6 @@ struct Transform3 {
         return [r0, r1, r2, r3, r4, r5, -sy, cy * sx, cy * cx]
     }
 
-    static func inverseRotate(_ deg: V3, _ v: V3) -> V3 {
-        let r = rotation(deg)
-        return V3(r[0] * v.x + r[3] * v.y + r[6] * v.z, r[1] * v.x + r[4] * v.y + r[7] * v.z, r[2] * v.x + r[5] * v.y + r[8] * v.z)
-    }
 }
 
 /// Kameranın ekrana izdüşümü (Android `View3`).

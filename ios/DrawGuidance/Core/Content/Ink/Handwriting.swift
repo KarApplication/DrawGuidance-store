@@ -32,13 +32,6 @@ enum Handwriting {
         return HandwritingNet.active?.writingProb(ps)
     }
 
-    static func detectScript(_ strokes: [InkStroke], language: String? = nil) -> InkScript? {
-        let ps = Prep.polys(strokes).map(\.1)
-        if ps.count > MAX_STROKES_CJK { return nil }
-        guard let net = HandwritingNet.active else { return nil }
-        return ScriptDecoder.detect(ps, net, InkScript.fromHint(language))?.0
-    }
-
     static func warmUp() {
         ShapeModel.warmUp()
         _ = HandwritingNet.active

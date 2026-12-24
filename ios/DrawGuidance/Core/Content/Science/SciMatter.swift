@@ -427,7 +427,6 @@ fileprivate func heatPts(_ v: ParamValues) -> [Double] {
     let m = v["m"] / 1000; let q1 = m * 2.1 * (0 - v["t0"]); let q2 = q1 + m * 334; let q3 = q2 + m * 4.18 * 100; let q4 = q3 + m * 2260; let q5 = q4 + m * 2.0 * 20
     return [0.0, v["t0"], q1, 0.0, q2, 0.0, q3, 100.0, q4, 100.0, q5, 120.0]
 }
-fileprivate func heatT(_ v: ParamValues, _ q: Double) -> Double { let a = heatPts(v); for i in (span(HEAT_PTS - 1)) { if (q <= a[i * 2 + 2]) { return a[i * 2 + 1] + (a[i * 2 + 3] - a[i * 2 + 1]) * (q - a[i * 2]) / max(a[i * 2 + 2] - a[i * 2], 1e-9) } }; return 120.0 }
 final class HeatingCurveModel: SciModel {
     static let shared = HeatingCurveModel()
     private init() { super.init("sci.phys.heating_curve", "Isı ve hâl değişimi grafiği", 1.6, 1.0, "hâl değişimi, erime, kaynama, ısıtma eğrisi, buz, buhar, sıcaklık, formül") }

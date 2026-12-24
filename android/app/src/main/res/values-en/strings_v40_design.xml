@@ -13,16 +13,13 @@
     <string name="v40_home_kind_simple_art">Start drawing easily</string>
     <string name="v40_home_kind_simple_notes">Quick, simple notes</string>
     <string name="v40_home_kind_kids">Fun coloring for kids</string>
-    <string name="v40_home_kind_3d">Design 3D shapes</string>
     <string name="v40_home_group_simple">Simple and easy</string>
     <string name="v40_home_group_advanced">Every tool at hand</string>
     <string name="v40_home_most_time_title">Where you spent the most time</string>
-    <string name="v40_home_most_time_cd">%1$s, %2$s spent</string>
     <string name="v40_time_lt_minute">Under 1 min</string>
     <string name="v40_time_minutes">%1$d min</string>
     <string name="v40_time_hours_minutes">%1$d h %2$d min</string>
     <string name="v40_time_hours">%1$d h</string>
-    <string name="v40_stats_title">Summary</string>
     <string name="v40_stats_total">Total</string>
     <string name="v40_stats_week">This week</string>
     <string name="v40_stats_time">Drawing time</string>

@@ -33,7 +33,6 @@
     <string name="v53_sg_tower">मीनार</string>
     <string name="v53_sg_umbrella">छाता</string>
     <string name="v53_sg_wine_glass">डंडी वाला गिलास</string>
-    <string name="v54_image_err_dimensions" formatted="true">रिज़ॉल्यूशन बहुत अधिक है (%1$d×%2$d)। हर भुजा अधिकतम 8192 px हो सकती है, कुल अधिकतम 64 MP।</string>
     <string name="v54_image_err_suspicious">यह फ़ाइल सुरक्षित चित्र नहीं है: इसमें कोड या कोई दूसरी फ़ाइल है। इसे नहीं जोड़ा गया।</string>
     <string name="v54_image_err_too_large" formatted="true">फ़ाइल बहुत बड़ी है: %1$s। अधिकतम 10 MB है।</string>
     <string name="v54_image_warn_near_limit" formatted="true">फ़ाइल 10 MB सीमा के करीब है (%1$s)।</string>

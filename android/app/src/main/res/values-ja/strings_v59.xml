@@ -305,7 +305,6 @@
     <string name="v59_brush_search">ブラシを検索</string>
     <string name="v59_brush_search_none">一致するブラシはありません</string>
     <string name="v59_brush_personal">マイブラシ</string>
-    <string name="v59_brush_save_current">このブラシを保存</string>
     <string name="v59_brush_personal_name">ブラシ名</string>
     <string name="v59_brush_personal_empty">調整したブラシを設定ごとここに保存できます。</string>
     <string name="v59_brush_personal_delete">ブラシを削除</string>

@@ -83,5 +83,4 @@
     <string name="v51_fx_mixer_hint">Alttaki boyayı alıp fırça rengiyle karıştırarak sürükler.</string>
     <string name="v51_paint_hint">Piksel tabanlı fırça: iz bitince alttaki boyayla birlikte hesaplanır.</string>
     <string name="v51_default">Varsayılan</string>
-    <string name="v51_off">Kapalı</string>
 </resources>

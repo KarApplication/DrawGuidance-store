@@ -398,17 +398,8 @@ struct Model3D {
 
     func part(_ id: String) -> Part? { parts.first { $0.id == id } }
 
-    func replacePart(_ part: Part) -> Model3D {
-        var c = self
-        c.parts = parts.map { $0.id == part.id ? part : $0 }
-        return c
-    }
-
     var triangleCount: Int { parts.reduce(0) { s, p in s + p.mesh.faces.reduce(0) { $0 + max($1.count - 2, 0) } } }
 
-    var visibleTriangles: Int {
-        parts.filter { $0.visible }.reduce(0) { s, p in s + p.mesh.faces.reduce(0) { $0 + max($1.count - 2, 0) } }
-    }
 }
 
 /// Dünya kutusu.

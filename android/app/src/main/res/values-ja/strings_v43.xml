@@ -12,15 +12,8 @@
     <string name="v43_pack_window_shapes">図形</string>
     <string name="v43_pack_window_diagrams">ダイアグラム</string>
     <string name="v43_pack_empty">このウィンドウにはダウンロード済みのパッケージ内容がありません。</string>
-    <string name="v43_pen_edit_hint">点/線の編集：点やハンドルをドラッグして移動、タップで選択。</string>
-    <string name="v43_pen_point_selected">点を選択中：削除するか、角と曲線を切り替えられます。</string>
-    <string name="v43_pen_delete_point">点を削除</string>
-    <string name="v43_pen_make_curve">曲線にする</string>
-    <string name="v43_pen_make_corner">角にする</string>
-    <string name="v43_pen_edit_shape">完了して編集</string>
     <string name="v43_panel_drag">パネルをドラッグ（離すと端に固定）</string>
     <string name="v43_eyedropper">スポイト</string>
-    <string name="v43_select_tap">タップ</string>
     <string name="v43_select_rect">矩形選択</string>
     <string name="v43_select_lasso">自由選択</string>
     <string name="v43_harmonize">背景に合わせる</string>

@@ -299,10 +299,6 @@ class VectorBuilder(val resolution: Float = 512f) {
         return Part(out.size - 1)
     }
 
-    /** Ortalanmış yazı (genişlik yaklaşık: harf başına 0.55·boy). */
-    fun textCentered(cx: Float, cy: Float, text: String, size: Float = 0.08f, color: String? = null): Part =
-        text(cx - text.length * size * 0.55f / 2f, cy - size / 2f, text, size, color)
-
     /** Kutu birimindeki uzunluk için eğri örnek sayısı (ekrandaki boya göre). */
     fun segments(unitLength: Float, minN: Int, maxN: Int): Int =
         ceil(abs(unitLength) * resolution * transform.scale / 6f).toInt().coerceIn(minN, maxN)

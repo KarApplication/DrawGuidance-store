@@ -537,23 +537,6 @@ class TutorialDemo internal constructor(private val c: TutorialController, val h
         pause(500)
     }
 
-    /** El yazısının yazı önerisini bekler ve uygular (gelmezse [fallback]). */
-    suspend fun aiText(@StringRes hint: Int, fallback: () -> Unit) {
-        val s = if (fast) null else withTimeoutOrNull(AI_WAIT_MS) { host.textSuggestion.first { it != null } }
-        if (s == null) {
-            host.dismissSuggestions()
-            fallback()
-            return
-        }
-        focus(TutorialAnchor.SUGGEST_TEXT, hint)
-        val changed = if (fast) null else withTimeoutOrNull(USER_WAIT_MS) { host.textSuggestion.first { it !== s } }
-        if (changed == null && host.textSuggestion.value === s) {
-            tapAnchor(TutorialAnchor.SUGGEST_TEXT)
-            if (host.textSuggestion.value === s) host.acceptText(s.text)
-        }
-        pause(500)
-    }
-
     /**
      * v38 çizgi önerisini bekler ([accept] koşulunu sağlayan; en az iki çizgi) ve tek düğmeyle uygular (gelmezse
      * [fallback]).

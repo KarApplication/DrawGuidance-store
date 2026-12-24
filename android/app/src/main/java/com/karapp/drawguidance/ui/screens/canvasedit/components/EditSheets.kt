@@ -87,7 +87,6 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import com.karapp.drawguidance.ui.screens.canvasedit.tutorial.tutorialAnchor
@@ -1052,18 +1051,6 @@ fun ShapeSuggestionChip(
     )
 }
 
-/** v17: düzeltilen şeklin adı. */
-fun fixLabel(kind: com.karapp.drawguidance.content.ink.InkShapeKind): Int = when (kind) {
-    com.karapp.drawguidance.content.ink.InkShapeKind.LINE -> R.string.fix_line
-    com.karapp.drawguidance.content.ink.InkShapeKind.POLYLINE -> R.string.fix_polyline
-    com.karapp.drawguidance.content.ink.InkShapeKind.CIRCLE -> R.string.fix_circle
-    com.karapp.drawguidance.content.ink.InkShapeKind.ELLIPSE -> R.string.fix_ellipse
-    com.karapp.drawguidance.content.ink.InkShapeKind.TRIANGLE -> R.string.fix_triangle
-    com.karapp.drawguidance.content.ink.InkShapeKind.RECTANGLE -> R.string.fix_rectangle
-    com.karapp.drawguidance.content.ink.InkShapeKind.SQUARE -> R.string.fix_square
-    com.karapp.drawguidance.content.ink.InkShapeKind.POLYGON -> R.string.fix_polygon
-}
-
 /**
  * Başlığın altındaki bilgi satırı: tuval boyutu, son seçilen renk ve yazı ayarları (yazı tipi, boyut, kalın/eğik).
  * Dokununca Fırça ve yazı ayarları paneli açılır. Ayarlar tuvaller arasında hatırlanır.
@@ -1279,7 +1266,6 @@ fun UnsavedChangesDialog(onSave: () -> Unit, onDiscard: () -> Unit, onDismiss: (
     )
 }
 
-
 /** v56 katman görünümü işlemleri ([blend]: opaklık ve mod; [lockClip]: alfa kilidi ve kırpma gösterilir). */
 class LayerLookActions(
     val blend: Boolean,
@@ -1427,7 +1413,6 @@ private fun LayerMaskRow(layer: Layer, m: LayerMaskActions) {
     }
     if (editing) Text(stringResource(R.string.v59_mask_hint), style = MaterialTheme.typography.bodySmall, color = colors.accent, modifier = Modifier.testTag("layer_mask_hint"))
 }
-
 
 /** v64 K4c sanatsal çizimde katman türleri (Krita gibi boya ve vektör katmanı). */
 class LayerKindActions(val onAddVector: () -> Unit, val onSetVector: (String, Boolean) -> Unit)

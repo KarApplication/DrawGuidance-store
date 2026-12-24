@@ -85,8 +85,6 @@ enum TempCanvases {
     static func setActive(_ id: String, _ on: Bool) { if on { active.insert(id) } else { active.remove(id) } }
     static func isActive(_ id: String) -> Bool { active.contains(id) }
 
-    /// Testler için.
-    static func clearForTest() { state = State(); active = []; persist() }
 }
 
 /// v51 nottaki resim elemanının yeni resimle güncellenmesi (saf; birim testli).

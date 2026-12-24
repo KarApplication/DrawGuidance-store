@@ -82,23 +82,6 @@ final class PageController {
                      page: min(index, pages.count - 1), pageBackgrounds: backgrounds)
     }
 
-    /// v40 sayfaları yeniden sıralar (sayfa şeridinde sürükleme).
-    func movePage(_ from: Int, _ to: Int) {
-        guard let current = store.canvas, current.pages.indices.contains(from), current.pages.indices.contains(to), from != to else { return }
-        if current.isCover(from) || current.isCover(to) { return }
-        beforeChange()
-        var pages = current.pages
-        let p = pages.remove(at: from)
-        pages.insert(p, at: to)
-        var backgrounds = current.pageBackgrounds
-        if !backgrounds.isEmpty {
-            while backgrounds.count < current.pages.count { backgrounds.append(nil) }
-            let b = backgrounds.remove(at: from)
-            backgrounds.insert(b, at: to)
-        }
-        store.commit(pages: pages, width: current.width, height: current.height, background: current.backgroundColorHex, page: to, pageBackgrounds: backgrounds)
-    }
-
     private func insertBackground(_ current: CanvasUi, _ at: Int, _ value: PageBackground?) -> [PageBackground?] {
         if current.pageBackgrounds.isEmpty && value == nil { return current.pageBackgrounds }
         var list = current.pageBackgrounds

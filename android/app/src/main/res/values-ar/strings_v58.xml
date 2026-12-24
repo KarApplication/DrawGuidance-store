@@ -51,10 +51,6 @@
     <string name="v58_sk_light_pad_hint">اسحب لوضع الضوء</string>
     <string name="v58_sk_layer_opacity">شفافية الطبقة</string>
     <string name="v58_sk_blend">المزج</string>
-    <string name="v58_sk_blend_normal">عادي</string>
-    <string name="v58_sk_blend_multiply">ضرب</string>
-    <string name="v58_sk_blend_screen">شاشة</string>
-    <string name="v58_sk_blend_add">إضافة</string>
     <string name="v58_sk_solo">هذه الطبقة فقط</string>
     <string name="v58_sk_solo_hint">اضغط مطولًا على طبقة لإخفاء الطبقات الأخرى مؤقتًا</string>
     <string name="v58_sk_video_motion">الحركة</string>

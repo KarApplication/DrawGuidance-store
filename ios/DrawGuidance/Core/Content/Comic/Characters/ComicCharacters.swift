@@ -170,9 +170,6 @@ final class CharacterDef {
 enum ComicCharacters {
     static let ID_PREFIX = "chr."
 
-    /// Ayakta duran yetişkinin tasarım birimindeki boyu (eklemede ölçek).
-    static let STANDING_HEIGHT: Float = 200
-
     private static let lock = NSLock()
     private static var shapes: [String: LibShape] = [:]
     private static var defs: [String: CharacterDef] = [:]

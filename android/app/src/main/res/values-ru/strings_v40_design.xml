@@ -13,16 +13,13 @@
     <string name="v40_home_kind_simple_art">Легко начните рисовать</string>
     <string name="v40_home_kind_simple_notes">Быстрые простые заметки</string>
     <string name="v40_home_kind_kids">Весёлая раскраска для детей</string>
-    <string name="v40_home_kind_3d">Создавайте 3D-фигуры</string>
     <string name="v40_home_group_simple">Просто и легко</string>
     <string name="v40_home_group_advanced">Все инструменты под рукой</string>
     <string name="v40_home_most_time_title">Больше всего времени</string>
-    <string name="v40_home_most_time_cd">%1$s, потрачено %2$s</string>
     <string name="v40_time_lt_minute">Меньше 1 мин</string>
     <string name="v40_time_minutes">%1$d мин</string>
     <string name="v40_time_hours_minutes">%1$d ч %2$d мин</string>
     <string name="v40_time_hours">%1$d ч</string>
-    <string name="v40_stats_title">Сводка</string>
     <string name="v40_stats_total">Всего</string>
     <string name="v40_stats_week">На этой неделе</string>
     <string name="v40_stats_time">Время рисования</string>

@@ -55,8 +55,6 @@
     <string name="v39_home_premium_cta">プランを見る</string>
     <string name="v39_challenge_title">お絵かきチャレンジ</string>
     <string name="v39_challenge_body_new">ボヤジュクが待ってるよ!お絵かきチャレンジを始めてレベルをクリアしよう!</string>
-    <string name="v39_challenge_body_resume">すごいね!%1$dレベルクリアしたよ。</string>
     <string name="v39_challenge_continue">続ける</string>
     <string name="v39_challenge_resume">続きのレベルから (%1$d)</string>
-    <string name="v39_challenge_mascot">ボヤジュク</string>
 </resources>

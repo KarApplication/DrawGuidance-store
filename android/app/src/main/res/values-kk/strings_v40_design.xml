@@ -13,16 +13,13 @@
     <string name="v40_home_kind_simple_art">Сурет салуды оңай бастаңыз</string>
     <string name="v40_home_kind_simple_notes">Жылдам, қарапайым жазбалар</string>
     <string name="v40_home_kind_kids">Балаларға арналған көңілді бояу</string>
-    <string name="v40_home_kind_3d">3D пішіндерді жобалаңыз</string>
     <string name="v40_home_group_simple">Қарапайым әрі оңай</string>
     <string name="v40_home_group_advanced">Әр құрал қол астында</string>
     <string name="v40_home_most_time_title">Ең көп уақыт өткізген жеріңіз</string>
-    <string name="v40_home_most_time_cd">%1$s, %2$s өткізілді</string>
     <string name="v40_time_lt_minute">1 минуттан аз</string>
     <string name="v40_time_minutes">%1$d мин</string>
     <string name="v40_time_hours_minutes">%1$d сағ %2$d мин</string>
     <string name="v40_time_hours">%1$d сағ</string>
-    <string name="v40_stats_title">Қорытынды</string>
     <string name="v40_stats_total">Барлығы</string>
     <string name="v40_stats_week">Осы апта</string>
     <string name="v40_stats_time">Сурет салу уақыты</string>

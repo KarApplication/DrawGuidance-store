@@ -79,7 +79,6 @@ struct SuggestBalloon: View {
 /// Premium kuralı (Android `PremiumRules.isAdvancedSuggestion`): v54 şekil ve yazı önerileri Free; yalnız 3B cisim
 /// önerisi (çizimi 3B cisme çevirme) Premium.
 enum SuggestPremium {
-    static let ADVANCED_SUGGEST_PARTS = 4
     static func isAdvanced(vector: Bool, solid: String?, parts: Int) -> Bool {
         if vector { return false }
         return solid != nil

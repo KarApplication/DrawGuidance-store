@@ -55,8 +55,6 @@
     <string name="v39_home_premium_cta">Посмотреть планы</string>
     <string name="v39_challenge_title">Задание по рисованию</string>
     <string name="v39_challenge_body_new">Бояджик ждёт тебя! Начнём задание по рисованию и пройдём уровни?</string>
-    <string name="v39_challenge_body_resume">Отлично! Пройдено уровней: %1$d.</string>
     <string name="v39_challenge_continue">Продолжить</string>
     <string name="v39_challenge_resume">Продолжить с уровня %1$d</string>
-    <string name="v39_challenge_mascot">Бояджик</string>
 </resources>

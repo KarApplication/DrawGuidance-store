@@ -155,13 +155,10 @@ final class ShapeIndex {
     }
 
     var templateCount: Int { metaList.count }
-    var entryCount: Int { entryList.count }
     var rowCount: Int { rowEntry.count }
     var metas: [TemplateMeta] { metaList }
 
     func meta(_ key: String) -> TemplateMeta? { keyIndex[key].map { metaList[$0] } }
-    func isGeneric(_ key: String) -> Bool { keyIndex[key].map { generic[$0] } ?? false }
-    func geometryOf(_ key: String) -> [[P]]? { keyIndex[key].flatMap { baseGeometry[$0] } }
 
     func recordFeedback(_ key: String, accepted: Bool) {
         lock.withLock {
@@ -169,8 +166,6 @@ final class ShapeIndex {
             if accepted { usage[k] += 1 } else { rejects[k] += 1 }
         }
     }
-    func usageOf(_ key: String) -> Int { lock.withLock { keyIndex[key].map { usage[$0] } ?? 0 } }
-    func rejectsOf(_ key: String) -> Int { lock.withLock { keyIndex[key].map { rejects[$0] } ?? 0 } }
 
     func plus(_ entry: IndexEntry) -> ShapeIndex {
         lock.withLock {
@@ -190,8 +185,6 @@ final class ShapeIndex {
             for e in entryList.indices where !entryList[e].user { _ = qOf(e); _ = graphOf(e) }
         }
     }
-
-    func userExemplars(_ key: String) -> Int { entryList.filter { $0.user && $0.templateKey == key }.count }
 
     private func maskFor(_ scope: ShapeScope?) -> [Bool] {
         guard let scope else { return generalMask }
@@ -419,47 +412,6 @@ final class ShapeIndex {
             for i in 0..<n where !col[i].isNaN { out[i] += weights[t] * min(col[i] - mn, cap) }
         }
         return out
-    }
-
-    func partialMatches(_ query: [[P]], limit: Int = 4, minConfidence: Float = 0.45, scope: ShapeScope? = nil) -> [PartialResult] {
-        lock.withLock {
-            let strokes = query.filter { !$0.isEmpty }
-            if strokes.isEmpty || strokes.count > 3 { return [] }
-            let norm = ShapeSignatures.normalize(strokes)
-            let polys = ShapeSignatures.polys(norm)
-            let qg = PartGraph.of(polys)
-            let mask = maskFor(scope)
-            let net = ShapeComplexity.usesNet(strokes.count) ? scope?.net : nil
-            let probs = net.flatMap { n in ShapeNet.inputOf(strokes).map { n.probs($0) } }
-            let maxP = probs?.max() ?? 1
-            var best: [Int: (Int, PartialMatch)] = [:]
-            var order: [Int] = []
-            for e in entryList.indices {
-                if entryList[e].user { continue }
-                if !mask[entryKey[e]] { continue }
-                let sig = entryList[e].signature
-                if sig.strokeCount <= strokes.count || sig.strokeCount > 24 { continue }
-                let k = entryKey[e]
-                let prev = best[k]
-                guard let pm = PartGraph.partial(qg, graphOf(e), min(PartGraph.PARTIAL_MAX, prev?.1.cost ?? .infinity)) else { continue }
-                if prev == nil || pm.cost < prev!.1.cost {
-                    if prev == nil { order.append(k) }
-                    best[k] = (e, pm)
-                }
-            }
-            var res: [PartialResult] = []
-            for k in javaHashOrder(order) {
-                let v = best[k]!
-                let lr = Float(log(Double((Float(usageIn(scope, k)) + 1) / (Float(rejectsIn(scope, k)) + 1)))).coerceIn(-1, 1)
-                var conf = PartGraph.confidence(v.1.cost) * (1 + 0.03 * Float(popularity[k] - 3)) * (1 + 0.05 * lr)
-                if let net, let probs { conf *= 1 + 0.5 * scope!.netWeight * (relativeProb(probs, net.indexOf(metaList[k].key), maxP) - 0.5) }
-                let r = PartialResult(key: metaList[k].key, name: metaList[k].name, category: metaList[k].category, confidence: conf.coerceIn(0, 1),
-                                      mapping: v.1.mapping, geometry: entryList[v.0].signature.geometry)
-                if r.confidence >= minConfidence { res.append(r) }
-            }
-            res = res.enumerated().sorted { $0.element.confidence != $1.element.confidence ? $0.element.confidence > $1.element.confidence : $0.offset < $1.offset }.map(\.element)
-            return Array(res.prefix(limit))
-        }
     }
 
     private func coarseRow(_ r: Int, _ qc: [Float], _ qa: Float, _ allowed: [Bool], _ best: inout [Float]) -> Int {

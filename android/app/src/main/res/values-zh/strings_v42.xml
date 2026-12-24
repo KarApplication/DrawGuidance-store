@@ -13,14 +13,6 @@
     <string name="v42_err_share">分享 / 邮件</string>
     <string name="v42_err_copied">报告已复制。可以通过邮件或消息发给我们。</string>
     <string name="v42_err_share_hint">如果无法登录或无法连接服务器，可以复制或分享报告发给我们。</string>
-    <string name="v42_server_title">服务器（临时）</string>
-    <string name="v42_server_hint">应用连接的服务器：远程服务器，或在本地网络电脑上运行的服务器。</string>
-    <string name="v42_server_remote">远程服务器</string>
-    <string name="v42_server_local">本地网络</string>
-    <string name="v42_server_current">当前：%1$s</string>
-    <string name="v42_server_local_hint">手机和电脑需连接同一 Wi-Fi。在电脑上运行 Yerel-Sunucuyu-Baslat.bat，输入显示的地址或点“在网络中搜索”。连接未加密，请仅在自己的网络中使用。</string>
-    <string name="v42_server_local_invalid">只能填写本地网络地址（例如 192.168.1.20:4747）。</string>
-    <string name="v42_server_use">使用此服务器</string>
     <string name="v42_add_objects">物品</string>
     <string name="v42_obj_title">添加物品</string>
     <string name="v42_obj_hint">按主题包和类别分类的现成物品。点按即可添加到页面，可移动、旋转和缩放。</string>

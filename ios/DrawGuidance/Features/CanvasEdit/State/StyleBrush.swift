@@ -232,8 +232,6 @@ final class BrushController: ObservableObject {
         if settings.brushType == .ERASER || host.mode != .DRAW { select(drawingBrush) } else { openPicker() }
     }
 
-    func pickerSelection() -> BrushType { settings.brushType != .ERASER ? settings.brushType : drawingBrush }
-
     func closePicker() { isPickerOpen = false }
 
     func select(_ type: BrushType) {

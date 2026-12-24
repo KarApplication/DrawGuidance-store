@@ -462,15 +462,12 @@ class ShareManager(
         send(peerKey, ShareWire.encode(ShareWire.LIVE_INK, ShareWire.json.encodeToString(ShareInk.serializer(), ShareInk(strokeId, brush, colorHex, size, opacity, from, flat, page, who = settings.deviceName.value))))
     }
 
-    fun isBroadcasting(canvasId: String): Boolean = _liveOut.value?.canvasId == canvasId
-
     fun answerOffer(accept: Boolean) {
         val o = _offer.value ?: return
         _offer.value = null
         reply(o.key, o.offer, accept)
     }
 
-    fun clearStatus() { _status.value = null }
     fun clearError() { _errors.value = null }
 
     // ---- Bağlantı yollarından gelenler ----

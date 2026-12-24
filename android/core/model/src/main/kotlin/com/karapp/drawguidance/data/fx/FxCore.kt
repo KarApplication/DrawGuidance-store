@@ -1,6 +1,5 @@
 package com.karapp.drawguidance.data.fx
 
-import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
@@ -266,5 +265,4 @@ object Fx {
     fun fromMask(src: FxImage, m: BooleanArray, on: Int = 0xFF000000.toInt(), off: Int = -1): FxImage = FxImage(src.w, src.h, IntArray(m.size) { if (m[it]) on else off })
 
     fun dist(x: Float, y: Float) = sqrt(x * x + y * y)
-    fun absf(v: Float) = abs(v)
 }

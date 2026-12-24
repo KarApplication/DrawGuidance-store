@@ -101,14 +101,12 @@ enum LibraryTemplates {
         return m
     }()
     static func libraryId(_ templateKey: String) -> String? { byKey[templateKey] }
-    static func isLibraryKey(_ key: String) -> Bool { key.hasPrefix(OBJECT_PREFIX) || key.hasPrefix(CHARACTER_PREFIX) || key.hasPrefix(EFFECT_PREFIX) }
 }
 
 /// v23 en çok çizilen şekillerin önseli (1..5).
 enum TemplatePopularity {
     private static let table: [String: Int] = ["nesne.kalp": 5, "doga.yildiz": 5, "doga.yildiz_cizgi": 5, "doga.gunes": 5, "doga.bulut": 5, "yapi.ev.besik": 5, "bitki.agac": 5, "bitki.agac_yuvarlak": 5, "bitki.papatya": 5, "bitki.cicek_basit": 5, "yuz.ifade.gulen": 5, "vucut.cop_adam": 5, "simge.tik": 5, "simge.ok_sag": 5, "hayvan.balik": 4, "hayvan.kedi_yuz": 4, "hayvan.kedi": 4, "hayvan.kopek": 4, "hayvan.kus": 4, "hayvan.kus_ucan": 4, "hayvan.kelebek": 4, "tasit.araba": 4, "tasit.ucak": 4, "tasit.tekne": 4, "tasit.yelkenli": 4, "tasit.roket": 4, "doga.hilal": 4, "doga.gokkusagi": 4, "doga.dag": 4, "doga.simsek": 4, "nesne.balon": 4, "nesne.ampul": 4, "meyve.elma": 4, "yiyecek.pasta": 4, "yiyecek.dondurma": 4, "doga.kardan_adam": 4, "simge.carpi": 4, "simge.nota": 4, "nesne.top": 4, "yuz.goz.badem": 4, "yapi.ev.bacali": 4, "bitki.lale": 4, "bitki.cam": 4, "nesne.semsiye": 3, "nesne.hediye": 3, "yiyecek.pizza": 3, "meyve.muz": 3, "meyve.cilek": 3, "hayvan.orumcek": 3, "hayvan.ari": 3, "hayvan.salyangoz": 3, "yapi.kale": 3, "tasit.tren": 3, "tasit.bisiklet": 3, "tasit.otobus": 3, "simge.sonsuz": 3, "simge.konum": 3, "simge.buyutec": 3, "nesne.kupa": 3, "nesne.kitap": 3, "nesne.kalem": 3, "nesne.saat": 3, "nesne.anahtar": 3, "esya.makas": 3, "esya.gitar": 3, "esya.futbol_topu": 3, "vucut.el": 3, "hayvan.baykus": 3, "hayvan.penguen": 3, "hayvan.yilan": 3, "hayvan.kaplumbaga": 3, "hayvan.ordek": 3, "yiyecek.hamburger": 3, "yiyecek.kek": 3, "esya.telefon": 3, "esya.mum": 3, "hayal.hayalet": 3, "hayal.robot": 3, "simge.ok_yukari": 3, "simge.arti": 3, "doga.yagmur": 3, "doga.kar_tanesi": 3, "doga.ates": 3, "doga.dalga": 3, "nesne.tac": 3, "nesne.elmas": 3, "nesne.zarf": 3, "nesne.konusma": 3, "simge.dusunce": 3, "simge.parilti": 3, "yuz.tam.kulakli": 4, "yapi.ev.tam": 4, "insan.basit_govde": 4, "bitki.cicek_saksi": 4, "doga.dag_gunes": 4, "yuz.tam.sacli": 3, "bitki.agac_elmali": 3, "hayvan.tirtil": 3, "tasit.araba_pencereli": 3, "nesne.robot_kafa": 3]
     static func of(_ key: String) -> Int { table[key] ?? 2 }
-    static var frequent: Set<String> { Set(table.filter { $0.value >= 4 }.keys) }
 }
 
 /// v21 aramaya hazır imza (Android `ShapeSignature`).
@@ -133,7 +131,6 @@ enum ShapeSignatures {
         Distort(slantDeg: 0, rotDeg: 8, sx: 1), Distort(slantDeg: 0, rotDeg: -8, sx: 1),
         Distort(slantDeg: 0, rotDeg: 0, sx: 0.8), Distort(slantDeg: 0, rotDeg: 0, sx: 1.25),
     ]
-    static var VARIANTS: Int { distortions.count }
     static let DOT_PART: Float = 0.12
 
     static func normalize(_ strokes: [[P]]) -> [[P]] {
@@ -291,14 +288,6 @@ enum ShapeComplexity {
         return .MANY
     }
     static func usesNet(_ elements: Int) -> Bool { elements >= NET_MIN_ELEMENTS }
-    static func algorithms(_ tier: Tier) -> [String] {
-        switch tier {
-        case .PRIMITIVE: return ["Geometrik uydurma"]
-        case .SINGLE: return ["LSH", "Kosinüs", "kNN", "Yön dizisi", "Chamfer", "$Q", "IDM"]
-        case .FEW: return ["LSH", "Kosinüs", "kNN", "Chamfer", "$Q", "IDM", "Parça grafiği"]
-        case .MANY: return ["LSH", "Kosinüs", "kNN", "Chamfer", "$Q", "IDM", "Parça grafiği", "Sinir ağı"]
-        }
-    }
 }
 
 /// v38 öneri kuralları (Android `SuggestRules`).
@@ -428,8 +417,5 @@ enum TemplateGrouping {
 
 enum TemplateSuggest {
     static let MIN_SIMILARITY: Float = 0.5
-    static let MIN_SINGLE = MIN_SIMILARITY
     static let MIN_GROUP = MIN_SIMILARITY
-    static let STRONG_SINGLE: Float = 0.86
-    static let STRONG_GROUP: Float = 0.84
 }

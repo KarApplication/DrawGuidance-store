@@ -16,7 +16,6 @@ enum GStyle {
 
     static let GRID = "#DDE3EA"
     static let GRID_MINOR = "#EEF1F5"
-    static let ASYMPTOTE = "#90A4AE"
     static let GUIDE = "#90A4AE"
     static let WHITE = "#FFFFFF"
     static let BOX_BORDER = "#C9D3DE"

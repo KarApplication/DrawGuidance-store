@@ -3,7 +3,6 @@
     <!-- v20 çizim önerileri -->
     <string name="suggestions_setting">Çizim önerileri</string>
     <string name="suggestions_setting_hint">Çizip durunca düzeltme önerir</string>
-    <string name="suggestions_turn_off">Önerileri kapat</string>
     <string name="suggestions_off_event">Çizim önerileri kapatıldı (⋮ menüsünden açılabilir)</string>
 
     <!-- v20 üç parmakla geri al / yinele -->

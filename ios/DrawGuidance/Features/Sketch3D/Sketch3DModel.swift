@@ -55,10 +55,7 @@ final class Sketch3DModel: ObservableObject {
     static let WIDE_SCALE: Float = 2.6
     static let MIN_LASSO_AREA: Float = 400
     static let CANVAS_SIDE = 1024
-    static let GIF_SIDE = 480
     static let GIF_FPS = 20
-    static let MP4_W = 1920
-    static let MP4_H = 1080
     static let MP4_FPS = 30
 
     @Published private(set) var model: Model3D?
@@ -125,7 +122,6 @@ final class Sketch3DModel: ObservableObject {
     /// v59 son teslim: dönen video Kaydedilenler'e yazılır (nil: yalnız paylaşım; testler).
     var images: ImagesRepository?
     private var videoCancel = VideoCancelFlag()
-
 
     let repository: Model3DRepository?
     let textures: TextureRepository
@@ -588,9 +584,6 @@ final class Sketch3DModel: ObservableObject {
         if m.layerHidden(activeLayer) { message(Self.MSG_LAYER_HIDDEN); return false }
         return true
     }
-
-    /// Ekran noktasının çizim düzlemindeki dünya karşılığı.
-    func planePoint(_ x: Float, _ y: Float) -> V3? { currentView().flatMap { PlaneSnap.project(plane, $0, x, y) } }
 
     /// Ekranda çizilen izi ([xy] çiftler) düzleme izdüşürüp çizgi ekler. [pressures] kalem basıncı (parmakta nil);
     /// [straight] basılı tutulunca düz çizgi.
@@ -1889,12 +1882,6 @@ final class Sketch3DModel: ObservableObject {
         videoProgress = nil
     }
 
-    /// Ekran noktaları arası uzaklık (testler).
-    func screenDistance(_ a: V3, _ b: V3) -> Float {
-        guard let v = currentView() else { return 0 }
-        let p = v.project(a), q = v.project(b)
-        return ((p[0] - q[0]) * (p[0] - q[0]) + (p[1] - q[1]) * (p[1] - q[1])).squareRoot()
-    }
 }
 
 /// v59 son teslim: dönen video kaydının iş parçacıkları arası durdurma bayrağı.

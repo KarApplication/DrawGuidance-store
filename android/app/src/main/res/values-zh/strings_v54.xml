@@ -33,7 +33,6 @@
     <string name="v53_sg_tower">塔楼</string>
     <string name="v53_sg_umbrella">雨伞</string>
     <string name="v53_sg_wine_glass">高脚杯</string>
-    <string name="v54_image_err_dimensions" formatted="true">分辨率过高（%1$d×%2$d）。边长最大 8192 px，总像素最多 64 MP。</string>
     <string name="v54_image_err_suspicious">此文件不是安全的图片：其中包含代码或其他文件，未添加。</string>
     <string name="v54_image_err_too_large" formatted="true">文件过大：%1$s。最大不能超过 10 MB。</string>
     <string name="v54_image_warn_near_limit" formatted="true">文件接近 10 MB 上限（%1$s）。</string>

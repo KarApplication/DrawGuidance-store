@@ -8,7 +8,5 @@
     <string name="v41_bg_selected_hint">배경을 바꾸거나 불투명도를 조절하거나 삭제하세요</string>
     <string name="v41_bg_opacity">불투명도</string>
     <string name="v41_bg_change">변경</string>
-    <string name="v41_bg_remove">삭제</string>
     <string name="v41_bg_element">배경</string>
-    <string name="v41_bg_element_none">배경 없음</string>
 </resources>

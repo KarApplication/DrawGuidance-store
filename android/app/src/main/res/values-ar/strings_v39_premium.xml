@@ -55,8 +55,6 @@
     <string name="v39_home_premium_cta">عرض الخطط</string>
     <string name="v39_challenge_title">تحدي الرسم</string>
     <string name="v39_challenge_body_new">بوياجيك ينتظرك! ما رأيك أن تبدأ تحدي الرسم وتجتاز المستويات؟</string>
-    <string name="v39_challenge_body_resume">أداء رائع! اجتزت %1$d مستويات.</string>
     <string name="v39_challenge_continue">متابعة</string>
     <string name="v39_challenge_resume">تابع من مستواك (%1$d)</string>
-    <string name="v39_challenge_mascot">بوياجيك</string>
 </resources>

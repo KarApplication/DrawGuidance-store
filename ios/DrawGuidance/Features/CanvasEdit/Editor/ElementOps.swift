@@ -318,19 +318,6 @@ enum ElementOps {
         }
     }
 
-    /// Silginin değdiği nesne elemanları (bilgi amaçlı).
-    static func objectsHitBy(_ strokes: [Stroke], _ eraser: Stroke) -> Set<String> {
-        if eraser.brushType != .ERASER || eraser.points.isEmpty { return [] }
-        let half = halfWidth(eraser)
-        let samples = densePoints(eraser.points, max(2, half * 0.6))
-        var out = Set<String>()
-        for target in strokes where target.brushType.isObject {
-            guard let box = bounds(target)?.inflate(half + 1) else { continue }
-            if samples.contains(where: { box.contains($0) && distanceToShape($0, target) <= half + halfWidth(target) }) { out.insert(target.id) }
-        }
-        return out
-    }
-
     static func delete(_ strokes: [Stroke], _ ids: Set<String>) -> [Stroke] {
         reorder(strokes.filter { !ids.contains($0.id) })
     }
@@ -345,55 +332,6 @@ enum ElementOps {
     fileprivate static func point(_ x: Float, _ y: Float) -> StrokePoint { StrokePoint(ContentCodec.quantize(x), ContentCodec.quantize(y)) }
 
     // MARK: Tamamen silinenlerin temizliği
-
-    /// Sonradan çizilen silgilerin tamamen örttüğü çizimleri, ardından hiçbir şeye değmeyen silgileri çıkarır.
-    static func pruneErased(_ strokes: [Stroke], focus: FRect? = nil) -> [Stroke] {
-        let erasers = strokes.enumerated().filter { $0.element.brushType == .ERASER && !$0.element.points.isEmpty }
-        if erasers.isEmpty { return strokes }
-        var eraserBounds = [String: FRect]()
-        for e in erasers { eraserBounds[e.element.id] = fullBounds(e.element)! }
-
-        var removed = Set<String>()
-        for (position, stroke) in strokes.enumerated() {
-            if stroke.brushType == .ERASER || stroke.points.isEmpty { continue }
-            guard let box = bounds(stroke) else { continue }
-            if let f = focus, !f.overlaps(box) { continue }
-            let later = erasers.filter {
-                $0.offset > position && $0.element.flow >= 0.99 && $0.element.opacity >= 0.99 && eraserBounds[$0.element.id]!.overlaps(box)
-            }.map { $0.element }
-            if later.isEmpty { continue }
-            let union = later.map { eraserBounds[$0.id]! }.reduce(eraserBounds[later[0].id]!) { $0.union($1) }
-            if union.left > box.left || union.top > box.top || union.right < box.right || union.bottom < box.bottom { continue }
-            var covered = true
-            coverageSamples(stroke) { sample in
-                let ok = later.contains { eraser in
-                    eraserBounds[eraser.id]!.contains(sample) && distanceToPolyline(sample, eraser.points) <= halfWidth(eraser) - COVER_MARGIN
-                }
-                if !ok { covered = false }
-                return ok
-            }
-            if covered { removed.insert(stroke.id) }
-        }
-
-        let remaining = strokes.filter { !removed.contains($0.id) }
-        var visibleBefore: [Stroke] = []
-        var kept: [Stroke] = []
-        kept.reserveCapacity(remaining.count)
-        let gcArea: FRect? = focus.map { f in
-            removed.compactMap { id in strokes.first { $0.id == id }.flatMap { bounds($0) } }.reduce(f) { $0.union($1) }
-        }
-        for stroke in remaining {
-            if stroke.brushType != .ERASER {
-                visibleBefore.append(stroke); kept.append(stroke)
-            } else if let area = gcArea, bounds(stroke)?.overlaps(area) != true {
-                kept.append(stroke)
-            } else if !stroke.points.isEmpty && visibleBefore.contains(where: { eraserTouches(stroke, $0) }) {
-                kept.append(stroke)
-            }
-        }
-        if kept.count == strokes.count { return strokes }
-        return reorder(kept)
-    }
 
     private static func eraserTouches(_ eraser: Stroke, _ target: Stroke) -> Bool {
         guard let eb = bounds(eraser), let tb = bounds(target), eb.overlaps(tb) else { return false }

@@ -55,8 +55,6 @@
     <string name="v39_home_premium_cta">Planları gör</string>
     <string name="v39_challenge_title">Çizim görevi</string>
     <string name="v39_challenge_body_new">Boyacık seni bekliyor! Çizim görevine başlayıp seviyeleri geçmeye ne dersin?</string>
-    <string name="v39_challenge_body_resume">Harika gidiyorsun! %1$d seviye geçtin.</string>
     <string name="v39_challenge_continue">Devam et</string>
     <string name="v39_challenge_resume">Kaldığın seviyeden devam et (%1$d)</string>
-    <string name="v39_challenge_mascot">Boyacık</string>
 </resources>

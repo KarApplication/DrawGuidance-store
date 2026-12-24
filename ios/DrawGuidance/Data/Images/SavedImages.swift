@@ -106,17 +106,6 @@ final class ImagesRepository {
         }
     }
 
-    /// v25 3B şeklin (ya da başka bir kaynağın) resmini Kaydedilenler'e yazar.
-    func saveImageData(_ bytes: Data, width: Int, height: Int, title: String, source: String, format: ImageFormat,
-                       target: SaveTarget = .defaultLocation) throws -> SavedImage {
-        let name = ImageExporter.safeName(title) + "." + format.ext
-        let file = try exporter.write(bytes, name, subfolder: nil, target: target)
-        let (path, bm) = relative(file.url, target)
-        return store.insert(SavedImage(id: 0, canvasLocalId: source, title: title, path: path, bookmark: bm, width: width, height: height,
-                                       createdAt: Self.now(), location: file.location, sizeBytes: file.sizeBytes, mime: format.mime,
-                                       defaultLocation: target == .defaultLocation))
-    }
-
     /// v59 son teslim: 3B dönen video (MP4, HEVC, GIF ya da PNG dizisi ZIP) seçilen yere taşınır ve Kaydedilenler'e yazılır.
     @discardableResult
     func saveVideo(_ file: URL, title: String, source: String, mime: String, width: Int, height: Int,

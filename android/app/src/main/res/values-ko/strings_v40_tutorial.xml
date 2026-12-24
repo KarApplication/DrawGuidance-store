@@ -50,9 +50,7 @@
     <string name="tut40_art_a5_text">선택한 요소를 드래그하거나 화살표 버튼으로 1–10픽셀씩 옮겨요. 요소를 5초 길게 눌러도 이동이 켜져요. 해를 산 뒤로 지게 내려요.</string>
     <string name="tut40_art_ai_text">선 고치기, 템플릿 인식(서로 가까운 요소 4개 이상), 한 획 제안, AI 설정.</string>
     <string name="tut40_art_ai2_text">선을 여러 개 그리고 펜을 떼면 각 선이 깔끔해지고 가까운 끝은 서로 이어져요. 호 두 개로 달을 그려요.</string>
-    <string name="tut40_notes_ai_text">손글씨를 글자로 바꾸기, 선 함께 고치기, 한 획 제안.</string>
     <string name="tut40_comic_ai_text">만화 전용 인식(말풍선, 표정), 선 함께 고치기, 한 획 제안.</string>
-    <string name="tut40_notes_w4_text">아래쪽 바에서 페이지를 추가, 복제, 삭제하고 페이지 사이를 이동해요. 바를 길게 누르면 페이지 스크러버가 열려요. 노트는 ⋮ 메뉴에서 PDF로 저장할 수 있어요.</string>
     <string name="tut40_comic_p1_text">만화에서는 템플릿, 말풍선, 기본 캐릭터, 효과, 속도선이 이 메뉴에 있어요.</string>
     <string name="tut40_sa_brush">붓</string>
     <string name="tut40_sa_brush_text">붓으로 자유롭게 그려요. 색과 굵기는 붓 버튼에서 골라요.</string>

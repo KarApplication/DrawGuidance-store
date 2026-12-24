@@ -8,7 +8,5 @@
     <string name="v41_bg_selected_hint">Arka planı değiştir, örtücülüğünü ayarla ya da sil</string>
     <string name="v41_bg_opacity">Örtücülük</string>
     <string name="v41_bg_change">Değiştir</string>
-    <string name="v41_bg_remove">Sil</string>
     <string name="v41_bg_element">Arka plan</string>
-    <string name="v41_bg_element_none">Arka plan yok</string>
 </resources>

@@ -22,8 +22,6 @@ enum Primitives {
         }
     }
 
-    static let MAX_SEGMENTS = 48
-    static let MAX_RINGS = 24
     private static let SQRT2: Float = 1.41421356
 
     static func build(_ spec: PrimitiveSpec) -> Mesh {

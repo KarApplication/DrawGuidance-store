@@ -19,12 +19,10 @@
     <string name="v41_sub_f_modes">Әр режим: сурет, жазбалар, комикс, 3D және балалар</string>
     <string name="v41_sub_f_shapes">Барлық пішіндер мен диаграммалар</string>
     <string name="v41_sub_f_basic_comic">Негізгі эффектілер, үлгілер, кейіпкерлер және фондар</string>
-    <string name="v41_sub_f_sync">Google арқылы кіргенде бұлттық синхрондау</string>
     <string name="v41_sub_f_ads">Жарнамамен</string>
     <string name="v41_sub_f_everything_free">Тегіндегі бәрі</string>
     <string name="v41_sub_f_bg_removal">Сурет фонын алу және кеңейтілген эффектілер</string>
     <string name="v41_sub_f_ai">3D сызуда ЖИ ұсынысы</string>
     <string name="v41_sub_f_comic">Барлық комикс кейіпкерлері, фондары мен үлгілері</string>
-    <string name="v41_sub_f_kids">Балалар сурет тапсырмасының 36–50 деңгейлері</string>
     <string name="v41_sub_f_no_ads">Жарнамасыз</string>
 </resources>

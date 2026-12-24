@@ -55,8 +55,6 @@
     <string name="v39_home_premium_cta">查看方案</string>
     <string name="v39_challenge_title">绘画挑战</string>
     <string name="v39_challenge_body_new">Boyacık 在等你！来开始绘画挑战、闯过关卡吧？</string>
-    <string name="v39_challenge_body_resume">太棒了！你已通过 %1$d 关。</string>
     <string name="v39_challenge_continue">继续</string>
     <string name="v39_challenge_resume">从你的关卡继续（%1$d）</string>
-    <string name="v39_challenge_mascot">Boyacık</string>
 </resources>

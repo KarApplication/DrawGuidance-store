@@ -84,8 +84,6 @@ class SceneCamera(val yaw: Float, val pitch: Float, val persp: Float, val cx: Fl
         }
     }
 
-    fun withView(yaw: Float = this.yaw, pitch: Float = this.pitch, persp: Float = this.persp, extent: Float) =
-        SceneCamera(yaw, pitch, persp, cx, cy, extent)
 }
 
 /**

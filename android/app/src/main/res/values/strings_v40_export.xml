@@ -25,7 +25,6 @@
     <string name="v40_proof_print">Baskı</string>
     <string name="v40_cmyk_hint">Baskıya hazır dosya: dört süreç mürekkebi (CMYK), 300 dpi. Saydam alanlar kağıt beyazı olur.</string>
     <string name="v40_cmyk_saved">Baskı dosyası kaydedildi: %1$s (%2$s)</string>
-    <string name="v40_export_cbz">CBZ olarak kaydet</string>
     <string name="v40_cbz_title">Çizgi roman arşivi (CBZ)</string>
     <string name="v40_cbz_hint">Her sayfa ayrı resim (00001.jpg …) ve ComicInfo.xml; çizgi roman okuyucularında açılır.</string>
     <string name="v40_cbz_format">Sayfa resmi</string>

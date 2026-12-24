@@ -19,12 +19,10 @@
     <string name="v41_sub_f_modes">Все режимы: рисунок, заметки, комиксы, 3D и детский</string>
     <string name="v41_sub_f_shapes">Все фигуры и диаграммы</string>
     <string name="v41_sub_f_basic_comic">Базовые эффекты, шаблоны, персонажи и фоны</string>
-    <string name="v41_sub_f_sync">Облачная синхронизация при входе через Google</string>
     <string name="v41_sub_f_ads">С рекламой</string>
     <string name="v41_sub_f_everything_free">Всё, что есть в Free</string>
     <string name="v41_sub_f_bg_removal">Удаление фона изображения и продвинутые эффекты</string>
     <string name="v41_sub_f_ai">Подсказки ИИ в 3D-рисовании</string>
     <string name="v41_sub_f_comic">Все персонажи, фоны и шаблоны комиксов</string>
-    <string name="v41_sub_f_kids">Уровни 36–50 детского задания</string>
     <string name="v41_sub_f_no_ads">Без рекламы</string>
 </resources>

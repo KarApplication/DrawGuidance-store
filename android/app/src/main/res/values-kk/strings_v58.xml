@@ -51,10 +51,6 @@
     <string name="v58_sk_light_pad_hint">Жарықты орналастыру үшін сүйреңіз</string>
     <string name="v58_sk_layer_opacity">Қабат мөлдірсіздігі</string>
     <string name="v58_sk_blend">Араластыру</string>
-    <string name="v58_sk_blend_normal">Қалыпты</string>
-    <string name="v58_sk_blend_multiply">Көбейту</string>
-    <string name="v58_sk_blend_screen">Экран</string>
-    <string name="v58_sk_blend_add">Қосу</string>
     <string name="v58_sk_solo">Тек осы қабат</string>
     <string name="v58_sk_solo_hint">Қабатты ұзақ бассаңыз, басқа қабаттар уақытша жасырылады</string>
     <string name="v58_sk_video_motion">Қозғалыс</string>

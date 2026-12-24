@@ -89,17 +89,11 @@
     <string name="home_start_button">Çizmeye başla</string>
     <string name="home_create_title">Yeni oluştur</string>
     <string name="home_new_art">Vektörel Çizim</string>
-    <string name="home_new_notes">Not</string>
-    <string name="home_new_comic">Çizgi roman</string>
-    <string name="home_new_3d">3B şekil</string>
     <string name="home_left_title">Bırakıp kapattıkların</string>
     <string name="home_recent_title">Son çizimlerin</string>
     <string name="home_see_all">Tümü</string>
     <string name="home_left_ago">%1$s bıraktın</string>
     <string name="home_edited_ago">%1$s düzenlendi</string>
-    <string name="home_stat_canvases">%1$d tuval</string>
-    <string name="home_stat_notes">%1$d not</string>
-    <string name="home_stat_comics">%1$d çizgi roman</string>
     <string name="home_kind_art">Vektörel Çizim</string>
     <string name="home_kind_notes">Not</string>
     <string name="home_kind_comic">Çizgi roman</string>
@@ -109,13 +103,4 @@
     <string name="time_yesterday">dün</string>
     <string name="time_days">%1$d gün önce</string>
     <!-- v30 sunucu: bilgi, yerel ağda arama, CRUD testi -->
-    <string name="server_info">Sunucu %1$s · veritabanı: %2$s · küme: %3$s</string>
-    <string name="server_scan">Ağda ara</string>
-    <string name="server_scanning">Yerel ağ taranıyor… %1$d / %2$d</string>
-    <string name="server_scan_none">Yerel ağda sunucu bulunamadı. Bilgisayarda sunucunun çalıştığından ve telefonun aynı Wi-Fi\'da olduğundan emin olun.</string>
-    <string name="server_scan_found">%1$d sunucu bulundu; kullanmak için dokunun:</string>
-    <string name="server_crud_test">Veritabanı testi</string>
-    <string name="server_crud_running">Oluştur, oku, değiştir ve sil deneniyor…</string>
-    <string name="server_crud_ok">Başarılı: %1$s (%2$d ms)</string>
-    <string name="server_crud_failed">%1$s adımında hata: %2$s</string>
 </resources>

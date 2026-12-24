@@ -2,9 +2,7 @@ import Foundation
 
 /// v27 seçim önerileri.
 enum SelectionSuggest {
-    static let PART_MAX = 3
     static let SHAPE_MIN = 2
-    static let PART_MIN_CONFIDENCE: Float = 0.42
     static let MAX_ELEMENTS = 24
 }
 

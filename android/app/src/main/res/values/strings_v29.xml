@@ -43,8 +43,6 @@
     <!-- Modlar arası aktarma -->
     <string name="transfer_title_canvas">Not / çizgi romana aktar</string>
     <string name="transfer_hint_canvas">Çizim, seçtiğiniz tuvalin açık sayfasının ortasına eklenir; bu tuval değişmez.</string>
-    <string name="transfer_title_3d">Tuvale / çizgi romana aktar</string>
-    <string name="transfer_hint_3d">3B şekil şu anki açısıyla, seçtiğiniz tuvalin açık sayfasının ortasına eklenir.</string>
     <string name="transfer_how">Nasıl aktarılsın</string>
     <string name="transfer_vector">Vektör</string>
     <string name="transfer_image">Resim</string>

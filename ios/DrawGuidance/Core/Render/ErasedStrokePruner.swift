@@ -95,39 +95,6 @@ enum ErasedStrokePruner {
                            seed: e.id.javaHashCode, flow: e.flow, strength: e.strength, pressures: d.pressures, tilts: d.tilts)
     }
 
-    /// Eski geometrik tahmin (yalnız karşılaştırma için).
-    private static func reaches(_ eraser: Stroke, _ target: Stroke, _ eraserBox: FRect?, _ targetBox: FRect?) -> Bool {
-        guard let eb = eraserBox, let tb = targetBox, eb.overlaps(tb) else { return false }
-        let eraserHalf = ElementOps.halfWidth(eraser)
-        let targetReach: Float = target.brushType.isQuad ? 0 : reachRadius(target)
-        let limit = eraserHalf + targetReach + 1
-        let step = max(1, eraserHalf * 0.5)
-        let pts = eraser.points
-        func near(_ x: Float, _ y: Float) -> Bool {
-            let p = P(x, y)
-            return target.brushType.isQuad ? ElementOps.distanceToShape(p, target) <= eraserHalf + 1
-                : ElementOps.distanceToPolyline(p, target.points) <= limit
-        }
-        if pts.count == 1 { return near(pts[0].x, pts[0].y) }
-        for i in 1..<pts.count {
-            let a = pts[i - 1], b = pts[i]
-            let length = hypotf(b.x - a.x, b.y - a.y)
-            var t: Float = 0
-            while true {
-                let f: Float = length == 0 ? 0 : t / length
-                if near(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f) { return true }
-                if t >= length { break }
-                t = min(length, t + step)
-            }
-        }
-        return false
-    }
-
-    private static func reachRadius(_ stroke: Stroke) -> Float {
-        let half = ElementOps.halfWidth(stroke)
-        return half + half * (stroke.brushType.style.reach - 1) * 1.6 + 2
-    }
-
     /// Doku, uçlar ve v59 K24 kalem dinamikleri (uç boyu, eğimle genişleme, 3B gölge) dahil en geniş sınır (yalnız arama alanı).
     static func inkBounds(_ stroke: Stroke) -> FRect? {
         guard let b = ElementOps.bounds(stroke) else { return nil }

@@ -33,13 +33,6 @@ enum ModelEdit {
                     material: Material(color: palette[index % palette.count]), smooth: kind.smoothByDefault, uv: kind.uvByDefault)
     }
 
-    static func setPrimitive(_ part: Part, _ spec: PrimitiveSpec) -> Part {
-        if part.primitive == nil { return part }
-        var p = part
-        p.primitive = spec; p.mesh = Primitives.build(spec); p.faceMaterials = [:]
-        return p
-    }
-
     static func worldBounds(_ part: Part) -> Box3 {
         let t = Transform3.of(part)
         var out = [Float](repeating: 0, count: 3)
@@ -78,12 +71,6 @@ enum ModelEdit {
         return p
     }
 
-    static func worldToObjectDelta(_ part: Part, _ d: V3) -> V3 {
-        let r = Transform3.inverseRotate(part.rotation, d)
-        func div(_ a: Float, _ s: Float) -> Float { abs(s) < 1e-6 ? 0 : a / s }
-        return V3(div(r.x, part.scale.x), div(r.y, part.scale.y), div(r.z, part.scale.z))
-    }
-
     static func merge(_ parts: [Part], _ newId: String, _ name: String) -> Part? {
         guard let first = parts.first else { return nil }
         var meshes: [Mesh] = []
@@ -112,16 +99,4 @@ enum ModelEdit {
         }
     }
 
-    static func dragDelta(_ view: View3, _ dxPx: Float, _ dyPx: Float, _ axis: Int, _ atDepth: Float = 0) -> V3 {
-        let free = view.screenDelta(dxPx, dyPx, atDepth)
-        if !(0...2).contains(axis) { return free }
-        let a = axis == 0 ? V3(1, 0, 0) : axis == 1 ? V3(0, 1, 0) : V3(0, 0, 1)
-        let sx = a.dot(view.right), sy = a.dot(view.down)
-        let len2 = sx * sx + sy * sy
-        if len2 < 0.02 { return constrain(free, axis) }
-        let ps = view.persp(atDepth)
-        let s: Float = ps > 0 ? ps : 1
-        let px = (dxPx * sx + dyPx * sy) / len2.squareRoot()
-        return a * (px / (view.scale * s * len2.squareRoot()))
-    }
 }

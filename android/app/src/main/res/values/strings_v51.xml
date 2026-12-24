@@ -36,7 +36,6 @@
     <string name="v51_practice_record">Yeni rekor!</string>
     <string name="v51_practice_accuracy">İsabet</string>
     <string name="v51_practice_coverage">Kapsama</string>
-    <string name="v51_practice_smoothness">Akıcılık</string>
     <string name="v51_practice_speed">Hız</string>
     <string name="v51_practice_reward_title">Reklamla aç</string>
     <string name="v51_practice_reward_body">Kısa bir ödüllü reklam izleyerek bu alıştırmayı kalıcı olarak açabilirsin. Premium üyelerde bütün alıştırmalar açıktır.</string>

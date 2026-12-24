@@ -19,12 +19,10 @@
     <string name="v41_sub_f_modes">كل الأوضاع: الرسم والملاحظات والقصص المصورة وثلاثي الأبعاد والأطفال</string>
     <string name="v41_sub_f_shapes">كل الأشكال والمخططات</string>
     <string name="v41_sub_f_basic_comic">المؤثرات والقوالب والشخصيات والخلفيات الأساسية</string>
-    <string name="v41_sub_f_sync">مزامنة سحابية عند تسجيل الدخول بـ Google</string>
     <string name="v41_sub_f_ads">مع إعلانات</string>
     <string name="v41_sub_f_everything_free">كل ما في Free</string>
     <string name="v41_sub_f_bg_removal">إزالة خلفية الصورة والمؤثرات المتقدمة</string>
     <string name="v41_sub_f_ai">اقتراحات الذكاء الاصطناعي في الرسم ثلاثي الأبعاد</string>
     <string name="v41_sub_f_comic">كل شخصيات وخلفيات وقوالب القصص المصورة</string>
-    <string name="v41_sub_f_kids">المستويات 36–50 من تحدي الرسم للأطفال</string>
     <string name="v41_sub_f_no_ads">بدون إعلانات</string>
 </resources>

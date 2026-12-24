@@ -13,14 +13,6 @@
     <string name="v42_err_share">साझा करें / ईमेल</string>
     <string name="v42_err_copied">रिपोर्ट कॉपी हो गई। आप इसे हमें ईमेल या संदेश से भेज सकते हैं।</string>
     <string name="v42_err_share_hint">अगर साइन इन नहीं हो सकता या सर्वर तक नहीं पहुँचा जा सकता, तो रिपोर्ट कॉपी या साझा करके हमें भेजें।</string>
-    <string name="v42_server_title">सर्वर (अस्थायी)</string>
-    <string name="v42_server_hint">ऐप किस सर्वर से जुड़ता है: दूरस्थ सर्वर या आपके स्थानीय नेटवर्क के कंप्यूटर पर चलने वाला।</string>
-    <string name="v42_server_remote">दूरस्थ सर्वर</string>
-    <string name="v42_server_local">स्थानीय नेटवर्क</string>
-    <string name="v42_server_current">अभी: %1$s</string>
-    <string name="v42_server_local_hint">आपका फ़ोन और कंप्यूटर एक ही Wi-Fi पर होने चाहिए। कंप्यूटर पर Yerel-Sunucuyu-Baslat.bat चलाएँ, फिर उसका दिखाया पता दर्ज करें या नेटवर्क खोजें पर टैप करें। कनेक्शन अनएन्क्रिप्टेड है; इसे केवल अपने नेटवर्क पर उपयोग करें।</string>
-    <string name="v42_server_local_invalid">केवल स्थानीय नेटवर्क पता मान्य है (जैसे 192.168.1.20:4747)।</string>
-    <string name="v42_server_use">यह सर्वर उपयोग करें</string>
     <string name="v42_add_objects">वस्तुएँ</string>
     <string name="v42_obj_title">वस्तु जोड़ें</string>
     <string name="v42_obj_hint">थीम पैक और श्रेणी के अनुसार तैयार वस्तुएँ। पृष्ठ में जोड़ने के लिए टैप करें; आप उसे खिसका, घुमा और आकार बदल सकते हैं।</string>

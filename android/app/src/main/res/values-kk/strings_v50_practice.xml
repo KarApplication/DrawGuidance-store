@@ -20,7 +20,6 @@
     <string name="v50_practice_hint">Кеңес</string>
     <string name="v50_practice_list">Тізім</string>
     <string name="v50_practice_close">Жабу</string>
-    <string name="v50_practice_score">%1$d / 100</string>
     <string name="v50_practice_best">Ең жақсы: %1$d</string>
     <string name="v50_practice_hints_used">%1$d кеңес қолданылды (−%2$d ұпай)</string>
     <string name="v50_practice_passed">Тамаша!</string>

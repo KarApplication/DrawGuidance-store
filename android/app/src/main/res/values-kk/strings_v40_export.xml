@@ -25,7 +25,6 @@
     <string name="v40_proof_print">Баспа</string>
     <string name="v40_cmyk_hint">Баспаға дайын файл: төрт процесс сия (CMYK), 300 dpi. Мөлдір аймақтар қағаз ақ түсіне айналады.</string>
     <string name="v40_cmyk_saved">Баспа файлы сақталды: %1$s (%2$s)</string>
-    <string name="v40_export_cbz">CBZ ретінде сақтау</string>
     <string name="v40_cbz_title">Комикс мұрағаты (CBZ)</string>
     <string name="v40_cbz_hint">Әр бет сурет ретінде (00001.jpg …) және ComicInfo.xml; комикс оқу бағдарламаларында ашылады.</string>
     <string name="v40_cbz_format">Бет суреті</string>

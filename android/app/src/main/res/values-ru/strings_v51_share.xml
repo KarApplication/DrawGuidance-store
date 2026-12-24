@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v51 cihazlar arası tuval paylaşımı ve canlı yayın (aynı Wi-Fi ağı) -->
 <resources>
-    <string name="v51_share_title">Обмен между устройствами</string>
-    <string name="v51_share_open">Обмен</string>
-    <string name="v51_share_settings_hint">Делитесь холстами и изображениями с устройствами в той же сети Wi-Fi (Android, iPhone, iPad) и ведите трансляцию</string>
-    <string name="v51_share_open_page">Открыть страницу обмена</string>
     <string name="v51_share_this_device">Это устройство</string>
     <string name="v51_share_device_name">Имя устройства</string>
     <string name="v51_share_device_name_hint">Под этим именем вас видят другие устройства</string>
@@ -54,7 +50,6 @@
     <string name="v51_share_live_edit">Изменить</string>
     <string name="v51_share_settings_title">Настройки обмена</string>
     <string name="v51_share_ask">Подтверждать получение</string>
-    <string name="v51_share_ask_hint">Если выключено, холсты, изображения и трансляции от подключённых устройств принимаются без вопроса</string>
     <string name="v51_share_folder">Помещать полученные холсты в папку «Полученные»</string>
     <string name="v51_share_folder_hint">Полученные холсты собираются в отдельной папке в «Мои холсты»</string>
     <string name="v51_share_smooth">Плавная трансляция</string>
@@ -63,7 +58,6 @@
     <string name="v51_share_platform_ios">iPhone / iPad</string>
     <string name="v51_share_platform_android">Android</string>
     <string name="v51_share_error">Предупреждение соединения: %1$s</string>
-    <string name="v51_share_how">Оба устройства должны быть в одной сети Wi-Fi. Пока приложение открыто, устройства находят друг друга автоматически, а соединение устанавливается само при отправке или начале трансляции.</string>
     <string name="v51_share_save">Сохранить</string>
     <string name="v51_share_folder_name">Полученные</string>
     <string name="v51_share_shared_live_badge">Из трансляции · %1$s</string>

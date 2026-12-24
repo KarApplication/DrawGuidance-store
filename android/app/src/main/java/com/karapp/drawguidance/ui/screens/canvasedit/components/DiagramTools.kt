@@ -32,10 +32,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.East
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import com.karapp.drawguidance.ui.i18n.Text
 import androidx.compose.runtime.Composable
@@ -57,11 +55,8 @@ import com.karapp.drawguidance.R
 import com.karapp.drawguidance.data.model.DiagramBox
 import com.karapp.drawguidance.data.model.DiagramKind
 import com.karapp.drawguidance.data.model.DiagramSpec
-import com.karapp.drawguidance.ui.components.NeuButton
-import com.karapp.drawguidance.ui.components.NeuChip
 import com.karapp.drawguidance.ui.components.NeuIconButton
 import com.karapp.drawguidance.ui.components.NeuSurface
-import com.karapp.drawguidance.ui.components.NeuTextField
 import com.karapp.drawguidance.ui.theme.NeuCardShape
 import com.karapp.drawguidance.ui.theme.NeuFieldShape
 import com.karapp.drawguidance.ui.theme.NeuTheme
@@ -169,42 +164,6 @@ private fun DiagramTile(kind: DiagramKind, selected: Boolean, onClick: () -> Uni
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-}
-
-/** Diyagram türünün küçük şeması (gerçek yerleşimiyle çizilir). */
-@Composable
-fun DiagramIcon(kind: DiagramKind, color: androidx.compose.ui.graphics.Color, modifier: Modifier = Modifier) {
-    androidx.compose.foundation.Canvas(modifier) {
-        val nodes = com.karapp.drawguidance.ui.drawing.DiagramRenderer.layout(
-            kind, com.karapp.drawguidance.ui.drawing.DiagramRenderer.defaultNodes(kind),
-        )
-        val edges = com.karapp.drawguidance.ui.drawing.DiagramRenderer.defaultEdges(kind, nodes)
-        val w = size.width
-        val h = size.height
-        val line = 1.3.dp.toPx()
-        // Düğümlerin x, y değeri sol-üst köşedir
-        edges.forEach { edge ->
-            val a = nodes.firstOrNull { it.id == edge.from } ?: return@forEach
-            val b = nodes.firstOrNull { it.id == edge.to } ?: return@forEach
-            drawLine(
-                color.copy(alpha = 0.55f),
-                androidx.compose.ui.geometry.Offset((a.x + a.w / 2f) * w, (a.y + a.h / 2f) * h),
-                androidx.compose.ui.geometry.Offset((b.x + b.w / 2f) * w, (b.y + b.h / 2f) * h),
-                line,
-            )
-        }
-        nodes.forEach { node ->
-            val bw = (node.w * w).coerceAtLeast(6f)
-            val bh = (node.h * h).coerceAtLeast(5f)
-            drawRoundRect(
-                color,
-                topLeft = androidx.compose.ui.geometry.Offset(node.x * w, node.y * h),
-                size = androidx.compose.ui.geometry.Size(bw, bh),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(bh * 0.35f),
-                style = androidx.compose.ui.graphics.drawscope.Stroke(width = line),
             )
         }
     }

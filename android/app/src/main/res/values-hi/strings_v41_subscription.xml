@@ -19,12 +19,10 @@
     <string name="v41_sub_f_modes">हर मोड: ड्रॉइंग, नोट्स, कॉमिक, 3D और बच्चे</string>
     <string name="v41_sub_f_shapes">सभी आकृतियाँ और आरेख</string>
     <string name="v41_sub_f_basic_comic">मूल प्रभाव, टेम्पलेट, पात्र और पृष्ठभूमियाँ</string>
-    <string name="v41_sub_f_sync">Google से साइन इन होने पर क्लाउड सिंक</string>
     <string name="v41_sub_f_ads">विज्ञापनों के साथ</string>
     <string name="v41_sub_f_everything_free">मुफ़्त में सब कुछ</string>
     <string name="v41_sub_f_bg_removal">चित्र पृष्ठभूमि हटाना और उन्नत प्रभाव</string>
     <string name="v41_sub_f_ai">3D ड्रॉइंग में AI सुझाव</string>
     <string name="v41_sub_f_comic">सभी कॉमिक पात्र, पृष्ठभूमियाँ और टेम्पलेट</string>
-    <string name="v41_sub_f_kids">बच्चों की ड्रॉइंग चुनौती के स्तर 36–50</string>
     <string name="v41_sub_f_no_ads">कोई विज्ञापन नहीं</string>
 </resources>

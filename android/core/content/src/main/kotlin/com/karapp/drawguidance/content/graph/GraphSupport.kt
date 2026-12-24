@@ -7,7 +7,6 @@ import com.karapp.drawguidance.content.vector.VPath
 import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.hypot
@@ -35,7 +34,6 @@ internal object Style {
 
     const val GRID = "#DDE3EA"
     const val GRID_MINOR = "#EEF1F5"
-    const val ASYMPTOTE = "#90A4AE"
     const val GUIDE = "#90A4AE"
     const val WHITE = "#FFFFFF"
     const val BOX_BORDER = "#C9D3DE"

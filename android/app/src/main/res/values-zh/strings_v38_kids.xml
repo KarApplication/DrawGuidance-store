@@ -17,7 +17,6 @@
     <string name="challenge_intro_paint">第 %1$d 关：%2$s！用颜料桶按彩色圆点的颜色给图画上色。画完点“完成”。</string>
     <string name="challenge_intro_build">第 %1$d 关：%2$s！在“添加形状”里找到这幅图，放到虚线上，再按圆点的颜色上色。</string>
 
-    <string name="challenge_tip_brush">选上面的画笔，用手指沿着虚线慢慢画。</string>
     <string name="challenge_tip_eraser">画出线了？选橡皮擦，把多出来的擦掉。</string>
     <string name="challenge_tip_undo">画错了？上面的后退箭头可以撤销上一步。</string>
     <string name="challenge_tip_paint">选颜料桶，选圆点的颜色，再点那个地方。</string>

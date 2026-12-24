@@ -169,9 +169,6 @@ class CanvasRepository(
     /** v30 tuvalin yapay zekâ ayarı (düzenleyiciden; tuvalin güncellenme zamanı değişmez). */
     suspend fun setAiEnabled(localId: String, enabled: Boolean) = dao.updateAiEnabled(localId, enabled)
 
-    /** v30 tuvalin yapay zekâ ayarı (tuval yoksa null). */
-    suspend fun isAiEnabled(localId: String): Boolean? = dao.aiEnabled(localId)
-
     // Tuval başına kodlama önbelleği: her kayıtta yalnızca yeni çizimler kodlanır
     private val encodeCaches = java.util.concurrent.ConcurrentHashMap<String, ContentCodec.EncodeCache>()
 
@@ -192,18 +189,12 @@ class CanvasRepository(
         dao.updateContent(localId, encodeCached(localId, pages, layers), System.currentTimeMillis())
     }
 
-    suspend fun saveSizeAndStrokes(localId: String, width: Int, height: Int, pages: List<List<Stroke>>) {
-        dao.updateSizeAndContent(localId, width, height, encodeCached(localId, pages), System.currentTimeMillis())
-    }
-
     /** Tuvalleri bir klasöre taşır (null: köke). */
     suspend fun moveToFolder(ids: List<String>, folderId: String?) {
         if (ids.isNotEmpty()) dao.moveTo(ids, folderId)
     }
 
     suspend fun idsInFolders(folderIds: List<String>): List<String> = if (folderIds.isEmpty()) emptyList() else dao.idsInFolders(folderIds)
-
-    suspend fun saveCurrentPage(localId: String, page: Int) = dao.updateCurrentPage(localId, page)
 
     /**
      * Çizim ekranının kaydı: içerik (ve boyut değiştiyse boyut), arka plan ve açık sayfa tek transaction'da yazılır;
@@ -232,10 +223,6 @@ class CanvasRepository(
 
     suspend fun saveGuide(localId: String, guide: com.karapp.drawguidance.data.model.GuideSpec) {
         dao.updateGuide(localId, encodeGuide(guide), System.currentTimeMillis())
-    }
-
-    suspend fun saveBackground(localId: String, backgroundColorHex: String) {
-        dao.updateBackground(localId, backgroundColorHex, System.currentTimeMillis())
     }
 
     /** v23 arka plan resmi/deseni; v24 sayfaların kendi arka planlarıyla. */

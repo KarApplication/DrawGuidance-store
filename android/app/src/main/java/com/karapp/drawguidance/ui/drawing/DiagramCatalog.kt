@@ -31,9 +31,6 @@ object DiagramCatalog {
 
     fun isData(kind: DiagramKind) = kind in dataKinds
 
-    /** v28 türlerinden elle yerleşimli olanlar. */
-    fun isManual(kind: DiagramKind): Boolean = kind.ordinal >= DiagramKind.SEQUENCE.ordinal && !isData(kind)
-
     /** v28 türü mü (eski türlerin yerleşimi [DiagramRenderer]'da). */
     fun isNew(kind: DiagramKind): Boolean = kind.ordinal >= DiagramKind.SEQUENCE.ordinal
 

@@ -33,7 +33,6 @@
     <string name="v53_sg_tower">Башня</string>
     <string name="v53_sg_umbrella">Зонт</string>
     <string name="v53_sg_wine_glass">Бокал</string>
-    <string name="v54_image_err_dimensions" formatted="true">Слишком высокое разрешение (%1$d×%2$d). Стороны — не более 8192 px, общий размер — не более 64 MP.</string>
     <string name="v54_image_err_suspicious">Это небезопасное изображение: внутри код или другой файл. Не добавлено.</string>
     <string name="v54_image_err_too_large" formatted="true">Файл слишком большой: %1$s. Максимум — 10 MB.</string>
     <string name="v54_image_warn_near_limit" formatted="true">Размер файла близок к пределу в 10 MB (%1$s).</string>

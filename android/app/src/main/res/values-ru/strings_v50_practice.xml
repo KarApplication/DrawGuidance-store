@@ -20,7 +20,6 @@
     <string name="v50_practice_hint">Подсказка</string>
     <string name="v50_practice_list">Список</string>
     <string name="v50_practice_close">Закрыть</string>
-    <string name="v50_practice_score">%1$d / 100</string>
     <string name="v50_practice_best">Лучший: %1$d</string>
     <string name="v50_practice_hints_used">Использовано подсказок: %1$d (−%2$d очков)</string>
     <string name="v50_practice_passed">Отлично!</string>

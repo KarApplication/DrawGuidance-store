@@ -147,26 +147,6 @@ final class Mesh: Equatable, Hashable {
 
     // MARK: düzenleme
 
-    func moveVertices<C: Collection>(_ indices: C, _ d: V3) -> Mesh where C.Element == Int {
-        var p = pos
-        for i in Set(indices) where i >= 0 && i < vertexCount {
-            p[3 * i] += d.x; p[3 * i + 1] += d.y; p[3 * i + 2] += d.z
-        }
-        return Mesh(p, faces, uvs)
-    }
-
-    func scaleFace(_ f: Int, _ s: Float) -> Mesh {
-        if !faces.indices.contains(f) { return self }
-        let c = faceCenter(f)
-        var p = pos
-        for v in Set(faces[f]) {
-            p[3 * v] = c.x + (pos[3 * v] - c.x) * s
-            p[3 * v + 1] = c.y + (pos[3 * v + 1] - c.y) * s
-            p[3 * v + 2] = c.z + (pos[3 * v + 2] - c.z) * s
-        }
-        return Mesh(p, faces, uvs)
-    }
-
     func extrudeFace(_ f: Int, _ distance: Float) -> Mesh {
         if !faces.indices.contains(f) { return self }
         let face = faces[f], n = faceNormal(f), base = vertexCount
@@ -181,30 +161,6 @@ final class Mesh: Equatable, Hashable {
         nf[f] = (0..<face.count).map { base + $0 }
         for i in face.indices { let j = (i + 1) % face.count; nf.append([face[i], face[j], base + j, base + i]) }
         return Mesh(p, nf)
-    }
-
-    func insetFace(_ f: Int, _ amount: Float) -> Mesh {
-        if !faces.indices.contains(f) { return self }
-        let t = amount.coerceIn(0.02, 0.95)
-        let face = faces[f], c = faceCenter(f), base = vertexCount
-        var p = pos + [Float](repeating: 0, count: face.count * 3)
-        for i in face.indices {
-            let v = face[i]
-            p[3 * (base + i)] = pos[3 * v] + (c.x - pos[3 * v]) * t
-            p[3 * (base + i) + 1] = pos[3 * v + 1] + (c.y - pos[3 * v + 1]) * t
-            p[3 * (base + i) + 2] = pos[3 * v + 2] + (c.z - pos[3 * v + 2]) * t
-        }
-        var nf = faces
-        nf[f] = (0..<face.count).map { base + $0 }
-        for i in face.indices { let j = (i + 1) % face.count; nf.append([face[i], face[j], base + j, base + i]) }
-        return Mesh(p, nf)
-    }
-
-    func deleteFace(_ f: Int) -> Mesh {
-        if !faces.indices.contains(f) || faces.count <= 1 { return self }
-        var nf = faces; nf.remove(at: f)
-        var nu = uvs; nu?.remove(at: f)
-        return Mesh(pos, nf, nu).compact()
     }
 
     /// Kullanılmayan köşeleri atar.
@@ -229,20 +185,9 @@ final class Mesh: Equatable, Hashable {
         return Mesh(p, faces, uvs)
     }
 
-    func maxNonPlanarity() -> Float {
-        var worst: Float = 0
-        for f in faces.indices {
-            let n = faceNormal(f), c = faceCenter(f)
-            for v in faces[f] { worst = Swift.max(worst, abs((vertex(v) - c).dot(n))) }
-        }
-        return worst
-    }
-
     static func == (a: Mesh, b: Mesh) -> Bool { a === b || (a.pos == b.pos && a.faces == b.faces && a.uvs == b.uvs) }
 
     func hash(into h: inout Hasher) { h.combine(pos.count); h.combine(faces.count); h.combine(pos.first) }
-
-    func withoutUvs() -> Mesh { uvs == nil ? self : Mesh(pos, faces) }
 
     /// Ağların birleşimi.
     static func concat(_ meshes: [Mesh]) -> Mesh {

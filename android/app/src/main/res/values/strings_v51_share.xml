@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v51 cihazlar arası tuval paylaşımı ve canlı yayın (aynı Wi-Fi ağı) -->
 <resources>
-    <string name="v51_share_title">Cihazlar arası paylaşım</string>
-    <string name="v51_share_open">Paylaşım</string>
-    <string name="v51_share_settings_hint">Aynı Wi-Fi ağındaki cihazlarla (Android, iPhone, iPad) tuval ve resim paylaşın, canlı yayın yapın</string>
-    <string name="v51_share_open_page">Paylaşım sayfasını aç</string>
     <string name="v51_share_this_device">Bu cihaz</string>
     <string name="v51_share_device_name">Cihaz adı</string>
     <string name="v51_share_device_name_hint">Diğer cihazlarda bu adla görünürsünüz</string>
@@ -54,7 +50,6 @@
     <string name="v51_share_live_edit">Düzenle</string>
     <string name="v51_share_settings_title">Paylaşım ayarları</string>
     <string name="v51_share_ask">Gelenleri onaylayarak al</string>
-    <string name="v51_share_ask_hint">Kapalıysa bağlı cihazlardan gelen tuval, resim ve yayınlar sormadan alınır</string>
     <string name="v51_share_folder">Alınanları “Paylaşılanlar” klasörüne koy</string>
     <string name="v51_share_folder_hint">Alınan tuvaller Tuvallerim\'de ayrı bir klasörde toplanır</string>
     <string name="v51_share_smooth">Akıcı yayın</string>
@@ -63,7 +58,6 @@
     <string name="v51_share_platform_ios">iPhone / iPad</string>
     <string name="v51_share_platform_android">Android</string>
     <string name="v51_share_error">Bağlantı uyarısı: %1$s</string>
-    <string name="v51_share_how">İki cihaz aynı Wi-Fi ağında olmalı. Uygulama açıkken cihazlar birbirini kendiliğinden bulur; gönder ya da yayın başlat dediğinizde bağlantı kendiliğinden kurulur.</string>
     <string name="v51_share_save">Kaydet</string>
     <string name="v51_share_folder_name">Paylaşılanlar</string>
     <string name="v51_share_shared_live_badge">Canlı yayından · %1$s</string>

@@ -305,7 +305,6 @@
     <string name="v59_brush_search">Search brushes</string>
     <string name="v59_brush_search_none">No matching brushes</string>
     <string name="v59_brush_personal">My brushes</string>
-    <string name="v59_brush_save_current">Save this brush</string>
     <string name="v59_brush_personal_name">Brush name</string>
     <string name="v59_brush_personal_empty">Save the brush you set up here, with all its settings.</string>
     <string name="v59_brush_personal_delete">Delete brush</string>

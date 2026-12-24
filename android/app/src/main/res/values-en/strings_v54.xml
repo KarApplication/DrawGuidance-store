@@ -33,7 +33,6 @@
     <string name="v53_sg_tower">Tower</string>
     <string name="v53_sg_umbrella">Umbrella</string>
     <string name="v53_sg_wine_glass">Stemmed glass</string>
-    <string name="v54_image_err_dimensions" formatted="true">Resolution is too high (%1$d×%2$d). Each side can be at most 8192 px, with a total of at most 64 MP.</string>
     <string name="v54_image_err_suspicious">This file is not a safe image: it contains code or another file. It was not added.</string>
     <string name="v54_image_err_too_large" formatted="true">File is too large: %1$s. The maximum is 10 MB.</string>
     <string name="v54_image_warn_near_limit" formatted="true">File is close to the 10 MB limit (%1$s).</string>

@@ -61,9 +61,6 @@ struct SceneCamera {
         return [c0, c1, c2, q[0] - c0, q[1] - c1, q[2] - c2]
     }
 
-    func withView(yaw: Float? = nil, pitch: Float? = nil, persp: Float? = nil, extent: Float) -> SceneCamera {
-        SceneCamera(yaw ?? self.yaw, pitch ?? self.pitch, persp ?? self.persp, cx, cy, extent)
-    }
 }
 
 /// v22 döndürülebilir 3B sahne (Android `Scene3D`).

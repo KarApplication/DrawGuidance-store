@@ -25,7 +25,6 @@
     <string name="v40_proof_print">प्रिंट</string>
     <string name="v40_cmyk_hint">प्रिंट के लिए तैयार फ़ाइल: चार प्रोसेस स्याही (CMYK), 300 dpi। पारदर्शी क्षेत्र कागज़ जैसे सफ़ेद हो जाते हैं।</string>
     <string name="v40_cmyk_saved">प्रिंट फ़ाइल सहेजी गई: %1$s (%2$s)</string>
-    <string name="v40_export_cbz">CBZ के रूप में सहेजें</string>
     <string name="v40_cbz_title">कॉमिक संग्रह (CBZ)</string>
     <string name="v40_cbz_hint">हर पृष्ठ एक चित्र के रूप में (00001.jpg …) और ComicInfo.xml; कॉमिक रीडर में खुलता है।</string>
     <string name="v40_cbz_format">पृष्ठ चित्र</string>

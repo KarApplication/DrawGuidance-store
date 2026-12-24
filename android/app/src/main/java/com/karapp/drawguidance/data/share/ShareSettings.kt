@@ -45,7 +45,6 @@ class ShareSettings(context: Context) {
     /** v52 katılınan yayın kendiliğinden açılsın (kapalıysa Canlı yayın sayfasındaki karttan açılır). */
     val liveAutoOpen: StateFlow<Boolean> = _liveAutoOpen.asStateFlow()
 
-    fun setAskBeforeLive(on: Boolean) { _askLive.value = on; prefs.edit().putBoolean(KEY_ASK_LIVE, on).apply() }
     fun setLiveAutoOpen(on: Boolean) { _liveAutoOpen.value = on; prefs.edit().putBoolean(KEY_LIVE_OPEN, on).apply() }
 
     fun setDeviceName(name: String) {

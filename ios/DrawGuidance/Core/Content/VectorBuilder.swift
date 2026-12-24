@@ -268,11 +268,6 @@ final class VectorBuilder {
         return Part(owner: self, index: paths.count - 1)
     }
 
-    @discardableResult
-    func textCentered(_ cx: Float, _ cy: Float, _ text: String, _ size: Float = 0.08, color: String? = nil) -> Part {
-        self.text(cx - Float(text.count) * size * 0.55 / 2, cy - size / 2, text, size, color: color)
-    }
-
     /// Kutu birimindeki uzunluk için eğri örnek sayısı.
     func segments(_ unitLength: Float, _ minN: Int, _ maxN: Int) -> Int {
         clampI(ktInt((abs(unitLength) * resolution * transform.scale / 6).rounded(.up)), minN, maxN)

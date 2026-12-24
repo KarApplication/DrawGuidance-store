@@ -39,7 +39,6 @@ final class EditHistory<S> {
     var canUndo: Bool { !undoStack.isEmpty }
     var canRedo: Bool { !redoStack.isEmpty }
     var undoSize: Int { undoStack.count }
-    var redoSize: Int { redoStack.count }
 
     func record(before: S, after: S, key: String? = nil, now: Int64 = 0) {
         redoStack.removeAll()

@@ -7,8 +7,6 @@ enum TextOnPath {
         return first.label == nil && first.count >= 2 && length(points(s)) > 1
     }
 
-    static func isPenPath(_ s: Stroke) -> Bool { s.shape?.kind == InkFill.FREE_PATH }
-
     static func points(_ s: Stroke) -> [P] {
         let n = s.shape?.subpaths.first?.count ?? 0
         return s.points.prefix(n).map { P($0.x, $0.y) }

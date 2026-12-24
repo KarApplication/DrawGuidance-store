@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.FormatAlignLeft
 import androidx.compose.material.icons.automirrored.filled.FormatAlignRight
@@ -28,9 +27,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.karapp.drawguidance.ui.components.NeuButton
 import androidx.compose.material3.MaterialTheme
 import com.karapp.drawguidance.ui.i18n.Text
 import androidx.compose.runtime.Composable
@@ -43,9 +40,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.karapp.drawguidance.R
 import com.karapp.drawguidance.data.model.TextAlignKind
@@ -55,7 +49,6 @@ import com.karapp.drawguidance.ui.components.NeuChip
 import com.karapp.drawguidance.ui.components.NeuIconButton
 import com.karapp.drawguidance.ui.components.NeuSectionTitle
 import com.karapp.drawguidance.ui.components.NeuSlider
-import com.karapp.drawguidance.ui.components.NeuTextField
 import com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel
 import com.karapp.drawguidance.ui.screens.canvasedit.TextSettings
 import com.karapp.drawguidance.ui.theme.NeuTheme
@@ -69,9 +62,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.draw.clip
 import com.karapp.drawguidance.ui.components.NeuSheet
-
-/** Yazı tipinin listede görünen adı. */
-fun fontLabel(font: TextFont): String = font.title
 
 /** Ekranda yazı tipinin kendisiyle gösterilmesi için Compose karşılığı. */
 fun composeFamily(font: TextFont): FontFamily = com.karapp.drawguidance.ui.drawing.FontRegistry.family(font)

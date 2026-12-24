@@ -28,8 +28,6 @@ object GuideMetrics {
     const val HANDLE_RADIUS_DP = 24f
     /** Tutamağın gövdeden uzaklığı (dp). */
     const val HANDLE_GAP_DP = 30f
-    /** Kenara yapışma uzaklığı (dp; ekranda sabit). */
-    const val CAPTURE_DP = 28f
     /** Düz cetvelin eni (dp; açılışta). */
     const val THICKNESS_DP = 72f
 }

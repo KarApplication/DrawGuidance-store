@@ -109,7 +109,6 @@ object GL {
     const val BLEND = 0x0BE2
     const val CULL_FACE = 0x0B44
     const val POLYGON_OFFSET_FILL = 0x8037
-    const val LESS = 0x0201
     const val LEQUAL = 0x0203
     const val ALWAYS = 0x0207
     const val ZERO = 0
@@ -139,9 +138,6 @@ object GL {
     const val DEPTH_ATTACHMENT = 0x8D00
     const val FRAMEBUFFER_COMPLETE = 0x8CD5
     const val DEPTH_COMPONENT16 = 0x81A5
-    const val RGBA4 = 0x8056
-    const val VENDOR = 0x1F00
-    const val RENDERER = 0x1F01
     const val VERSION = 0x1F02
     const val STENCIL_TEST = 0x0B90
     const val STENCIL_BUFFER_BIT = 0x0400
@@ -150,5 +146,4 @@ object GL {
     const val REPLACE = 0x1E01
     const val STENCIL_INDEX8 = 0x8D48
     const val STENCIL_ATTACHMENT = 0x8D20
-    const val TEXTURE1 = 0x84C1
 }

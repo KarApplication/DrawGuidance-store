@@ -115,9 +115,6 @@ interface SyncEventDao {
     @Query("SELECT COUNT(*) FROM sync_events WHERE status = 'PENDING' AND direction = 'OUT'")
     fun observePendingCount(): Flow<Int>
 
-    @Query("SELECT * FROM sync_events ORDER BY id DESC LIMIT :limit")
-    fun observeRecent(limit: Int = 50): Flow<List<SyncEventEntity>>
-
     @Query("SELECT * FROM sync_events ORDER BY id")
     suspend fun all(): List<SyncEventEntity>
 
@@ -163,17 +160,11 @@ interface SyncEventDao {
     @Query("SELECT * FROM sync_events WHERE direction = 'IN' AND kind = 'APP_UPDATE' AND dataReceived = 1 AND dismissed = 0 ORDER BY refVersion DESC LIMIT 1")
     fun observeAppUpdate(): Flow<SyncEventEntity?>
 
-    @Query("SELECT * FROM sync_events WHERE direction = 'IN' AND kind = 'APP_UPDATE' AND dataReceived = 1 ORDER BY refVersion DESC LIMIT 1")
-    suspend fun latestAppUpdate(): SyncEventEntity?
-
     @Query("UPDATE sync_events SET handled = 1, handledAt = :now, isNew = 0 WHERE id = :id AND handled = 0")
     suspend fun markHandled(id: Long, now: Long)
 
     @Query("UPDATE sync_events SET dismissed = 1, isNew = 0, updatedAt = :now WHERE id = :id")
     suspend fun dismiss(id: Long, now: Long)
-
-    @Query("SELECT COUNT(*) FROM sync_events WHERE direction = 'IN' AND isNew = 1")
-    fun observeNewCount(): Flow<Int>
 
     /**
      * Gelen teslimat geçmişi: bitmiş ve işi kalmamış kayıtlardan (kapatılmış duyurular; gösterilmiş bildirimler, kurulmuş

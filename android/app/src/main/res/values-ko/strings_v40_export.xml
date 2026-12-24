@@ -25,7 +25,6 @@
     <string name="v40_proof_print">인쇄</string>
     <string name="v40_cmyk_hint">인쇄용 파일: 4원색 잉크(CMYK), 300dpi. 투명한 부분은 종이 흰색이 됩니다.</string>
     <string name="v40_cmyk_saved">인쇄용 파일 저장됨: %1$s (%2$s)</string>
-    <string name="v40_export_cbz">CBZ로 저장</string>
     <string name="v40_cbz_title">만화 아카이브(CBZ)</string>
     <string name="v40_cbz_hint">각 페이지를 이미지(00001.jpg …)와 ComicInfo.xml로 저장. 만화 뷰어에서 열립니다.</string>
     <string name="v40_cbz_format">페이지 이미지</string>

@@ -305,7 +305,6 @@
     <string name="v59_brush_search">Қылқалам іздеу</string>
     <string name="v59_brush_search_none">Сәйкес қылқалам жоқ</string>
     <string name="v59_brush_personal">Менің қылқаламдарым</string>
-    <string name="v59_brush_save_current">Осы қылқаламды сақтау</string>
     <string name="v59_brush_personal_name">Қылқалам атауы</string>
     <string name="v59_brush_personal_empty">Баптаған қылқаламды барлық баптауларымен осында сақтауға болады.</string>
     <string name="v59_brush_personal_delete">Қылқаламды жою</string>

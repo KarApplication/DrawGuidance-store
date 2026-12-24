@@ -2,20 +2,14 @@ package com.karapp.drawguidance.content.library.science
 
 import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.acos
 import kotlin.math.asin
-import kotlin.math.atan
-import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.exp
-import kotlin.math.floor
-import kotlin.math.hypot
 import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
-import kotlin.math.tan
 
 // v64 K13 (fen planı F5, F9): iş ve enerji, tork, dönme, kütle çekimi, akışkanlar, ısı ve gazlar.
 
@@ -369,7 +363,6 @@ private fun heatPts(v: ParamValues): List<Double> {
     val m = v["m"] / 1000; val q1 = m * 2.1 * (0 - v["t0"]); val q2 = q1 + m * 334; val q3 = q2 + m * 4.18 * 100; val q4 = q3 + m * 2260; val q5 = q4 + m * 2.0 * 20
     return listOf(0.0, v["t0"], q1, 0.0, q2, 0.0, q3, 100.0, q4, 100.0, q5, 120.0)
 }
-private fun heatT(v: ParamValues, q: Double): Double { val a = heatPts(v); for (i in span(HEAT_PTS - 1)) { if (q <= a[i * 2 + 2]) { return a[i * 2 + 1] + (a[i * 2 + 3] - a[i * 2 + 1]) * (q - a[i * 2]) / max(a[i * 2 + 2] - a[i * 2], 1e-9) } }; return 120.0 }
 internal object HeatingCurveModel : SciModel("sci.phys.heating_curve", "Isı ve hâl değişimi grafiği", 1.6, 1.0, "hâl değişimi, erime, kaynama, ısıtma eğrisi, buz, buhar, sıcaklık, formül") {
     override val defs = listOf(numP("m", "m", "Buzun kütlesi", 100.0, 1.0, 5000.0, 10.0, "g"), numP("t0", "t₀", "Başlangıç sıcaklığı", -20.0, -50.0, -1.0, 1.0, "°C"), numP("P", "P", "Isıtıcının gücü", 500.0, 10.0, 5000.0, 50.0, "W"))
     override val derived = listOf(Derived("Qe", "Erime ısısı", "kJ", "m") { it["m"] * 0.334 }, Derived("Qk", "Kaynama ısısı", "kJ", "m") { it["m"] * 2.26 }, Derived("t", "Toplam süre", "s", "P") { heatPts(it)[10] * 1000 / it["P"] })

@@ -357,13 +357,6 @@ func minBy<T>(_ list: [T], _ key: (T) -> Int) -> T? {
     return best
 }
 
-func minByD<T>(_ list: [T], _ key: (T) -> Double) -> T? {
-    var best: T?
-    var bk = Double.infinity
-    for x in list { let k = key(x); if best == nil || k < bk { best = x; bk = k } }
-    return best
-}
-
 /// Java `String.hashCode` (UTF-16).
 func javaHash(_ s: String) -> Int32 {
     var h: Int32 = 0

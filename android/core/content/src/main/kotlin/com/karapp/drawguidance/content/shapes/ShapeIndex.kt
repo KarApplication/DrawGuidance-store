@@ -144,16 +144,10 @@ class ShapeIndex(metas: List<TemplateMeta>, entries: List<IndexEntry>) {
     private val parts = arrayOfNulls<Array<FloatArray>>(entryList.size)
 
     val templateCount: Int get() = metaList.size
-    val entryCount: Int get() = entryList.size
     val rowCount: Int get() = rowEntry.size
     val metas: List<TemplateMeta> get() = metaList
 
     fun meta(key: String): TemplateMeta? = keyIndex[key]?.let { metaList[it] }
-
-    /** Şablonun genel (az ayırt edici) olup olmadığı. */
-    fun isGeneric(key: String): Boolean = keyIndex[key]?.let { generic[it] } ?: false
-
-    fun geometryOf(key: String): List<List<P>>? = keyIndex[key]?.let { baseGeometry[it] }
 
     /** Öneri kabul/ret sayacı (bellekte; kalıcı kayıt veritabanında ayrıca tutulur). */
     @Synchronized
@@ -774,9 +768,4 @@ object TemplateSuggest {
     /** Çok elemanlı şekilde önerilecek en düşük benzerlik. */
     const val MIN_GROUP = MIN_SIMILARITY
 
-    /** Basit geometri (çember, üçgen…) de güçlü tanındıysa tek çizgi şablonunun önde gösterilmesi için gereken benzerlik. */
-    const val STRONG_SINGLE = 0.86f
-
-    /** Tanınan yazının önüne geçmek için çok elemanlı şablonda gereken benzerlik. */
-    const val STRONG_GROUP = 0.84f
 }

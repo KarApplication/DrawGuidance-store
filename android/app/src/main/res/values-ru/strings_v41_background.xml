@@ -8,7 +8,5 @@
     <string name="v41_bg_selected_hint">Измените фон, его непрозрачность или удалите его</string>
     <string name="v41_bg_opacity">Непрозрачность</string>
     <string name="v41_bg_change">Изменить</string>
-    <string name="v41_bg_remove">Удалить</string>
     <string name="v41_bg_element">Фон</string>
-    <string name="v41_bg_element_none">Нет фона</string>
 </resources>

@@ -121,41 +121,6 @@ object ErasedStrokePruner {
         }
     }
 
-    /** Silgi, çizimin (doku ve saçılma dahil) mürekkebine erişebilir mi? (eski geometrik tahmin; yalnız testlerde karşılaştırma) */
-    @Suppress("unused")
-    private fun reaches(eraser: Stroke, target: Stroke, eraserBox: Rect?, targetBox: Rect?): Boolean {
-        if (eraserBox == null || targetBox == null || !eraserBox.overlaps(targetBox)) return false
-        val eraserHalf = ElementOps.halfWidth(eraser)
-        val targetReach = if (target.brushType.isQuad) 0f else reachRadius(target)
-        val limit = eraserHalf + targetReach + 1f
-        val step = max(1f, eraserHalf * 0.5f)
-        val pts = eraser.points
-        fun near(x: Float, y: Float): Boolean {
-            val p = androidx.compose.ui.geometry.Offset(x, y)
-            return if (target.brushType.isQuad) ElementOps.distanceToShape(p, target) <= eraserHalf + 1f
-            else ElementOps.distanceToPolyline(p, target.points) <= limit
-        }
-        if (pts.size == 1) return near(pts[0].x, pts[0].y)
-        for (i in 1 until pts.size) {
-            val a = pts[i - 1]; val b = pts[i]
-            val length = kotlin.math.hypot(b.x - a.x, b.y - a.y)
-            var t = 0f
-            while (true) {
-                val f = if (length == 0f) 0f else t / length
-                if (near(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f)) return true
-                if (t >= length) break
-                t = min(length, t + step)
-            }
-        }
-        return false
-    }
-
-    /** Çizimin merkez çizgisinden mürekkebin en uzak ulaşabildiği mesafe. */
-    private fun reachRadius(stroke: Stroke): Float {
-        val half = ElementOps.halfWidth(stroke)
-        return half + half * (stroke.brushType.style().reach - 1f) * 1.6f + 2f
-    }
-
     /**
      * Fırça dokusu, sapma, uçlar ve v59 K24 kalem dinamikleri (uç boyu, eğimle genişleme, 3B gölge) dahil çizimin en geniş
      * sınırı. Yalnız arama alanıdır (asıl karar piksellerle verilir): geniş tutmak zararsız, dar tutmak mürekkebi keserdi.

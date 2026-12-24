@@ -50,9 +50,7 @@
     <string name="tut40_art_a5_text">Drag the selection or nudge it by 1–10 pixels with the arrow buttons; holding an element for 5 seconds also turns on Move. We lower the sun toward the space behind the mountains.</string>
     <string name="tut40_art_ai_text">Line fixing, template recognition (4+ elements close together), single-stroke suggestions and AI settings.</string>
     <string name="tut40_art_ai2_text">Draw several lines and lift the pen: each line becomes clean and nearby ends join up. We\'re drawing the moon with two arcs.</string>
-    <string name="tut40_notes_ai_text">Turning handwriting into text, fixing lines together and single-stroke suggestions.</string>
     <string name="tut40_comic_ai_text">Comic-specific recognition (speech balloon, facial expressions), fixing lines together and single-stroke suggestions.</string>
-    <string name="tut40_notes_w4_text">Add, duplicate and delete pages and switch between them with the bar at the bottom; long-press the bar to open the page scrubber. You can save your notes as a PDF from the ⋮ menu.</string>
     <string name="tut40_comic_p1_text">In Comic mode, templates, speech balloons, ready-made characters, effects and speed lines are in this menu.</string>
     <string name="tut40_sa_brush">Brush</string>
     <string name="tut40_sa_brush_text">Draw freely with the brush. You pick the color and thickness with the brush button.</string>

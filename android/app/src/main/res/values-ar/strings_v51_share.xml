@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v51 cihazlar arası tuval paylaşımı ve canlı yayın (aynı Wi-Fi ağı) -->
 <resources>
-    <string name="v51_share_title">المشاركة بين الأجهزة</string>
-    <string name="v51_share_open">مشاركة</string>
-    <string name="v51_share_settings_hint">شارك اللوحات والصور مع الأجهزة على شبكة Wi-Fi نفسها (Android وiPhone وiPad) وابثّ مباشرةً</string>
-    <string name="v51_share_open_page">افتح صفحة المشاركة</string>
     <string name="v51_share_this_device">هذا الجهاز</string>
     <string name="v51_share_device_name">اسم الجهاز</string>
     <string name="v51_share_device_name_hint">تراك الأجهزة الأخرى بهذا الاسم</string>
@@ -54,7 +50,6 @@
     <string name="v51_share_live_edit">تعديل</string>
     <string name="v51_share_settings_title">إعدادات المشاركة</string>
     <string name="v51_share_ask">التأكيد قبل الاستلام</string>
-    <string name="v51_share_ask_hint">عند الإيقاف تُستلم اللوحات والصور والبثوث من الأجهزة المتصلة دون سؤال</string>
     <string name="v51_share_folder">ضع اللوحات المستلمة في مجلد «المشتركة»</string>
     <string name="v51_share_folder_hint">تُجمع اللوحات المستلمة في مجلد خاص في لوحاتي</string>
     <string name="v51_share_smooth">بث سلس</string>
@@ -63,7 +58,6 @@
     <string name="v51_share_platform_ios">iPhone / iPad</string>
     <string name="v51_share_platform_android">Android</string>
     <string name="v51_share_error">تحذير الاتصال: %1$s</string>
-    <string name="v51_share_how">يجب أن يكون الجهازان على شبكة Wi-Fi نفسها. أثناء فتح التطبيق تعثر الأجهزة على بعضها تلقائيًا، ويُنشأ الاتصال تلقائيًا عند الإرسال أو بدء البث.</string>
     <string name="v51_share_save">حفظ</string>
     <string name="v51_share_folder_name">المشتركة</string>
     <string name="v51_share_shared_live_badge">من بث مباشر · %1$s</string>

@@ -12,8 +12,6 @@ import com.karapp.drawguidance.data.account.SignInResult
 import com.karapp.drawguidance.data.catalog.CatalogStore
 import com.karapp.drawguidance.data.local.LocalUserEntity
 import com.karapp.drawguidance.data.sync.SyncEngine
-import com.karapp.drawguidance.data.sync.SyncTypes
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -310,13 +308,6 @@ class AccountViewModel(
         com.karapp.drawguidance.data.account.AccountEdit.Error.CURRENT_PASSWORD_REQUIRED -> R.string.v59_account_current_password_required
     }
 
-    fun saveProfile(givenName: String, familyName: String, birthDate: LocalDate?) {
-        viewModelScope.launch {
-            _state.value = runCatching { account.updateProfile(givenName, familyName, birthDate) }
-                .fold({ AccountUiState(message = R.string.account_saved) }, { AccountUiState(message = R.string.birth_date_invalid) })
-        }
-    }
-
     fun refreshFromGoogle() {
         viewModelScope.launch {
             _state.value = AccountUiState(busy = true)
@@ -352,16 +343,6 @@ class AccountViewModel(
                 android.util.Log.w(TAG, "hesap silinemedi", e)
                 AccountUiState(message = R.string.account_delete_server_failed)
             }
-        }
-    }
-
-    /** Katalog ve bekleyen işler hemen denenir. */
-    fun syncNow() {
-        viewModelScope.launch {
-            engine.enqueue(SyncTypes.CATALOG_SYNC)
-            // v39 çizim görevi ilerlemesi de eşitlenir
-            engine.enqueue(com.karapp.drawguidance.data.challenge.ChallengeProgressRepository.SYNC_TYPE)
-            engine.process()
         }
     }
 

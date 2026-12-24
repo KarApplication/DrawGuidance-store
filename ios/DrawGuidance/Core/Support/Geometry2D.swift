@@ -18,7 +18,6 @@ struct FRect: Equatable {
     var bottomLeft: P { P(left, bottom) }
     var isEmpty: Bool { left >= right || top >= bottom }
     var minDimension: Float { min(abs(width), abs(height)) }
-    var maxDimension: Float { max(abs(width), abs(height)) }
     func overlaps(_ o: FRect) -> Bool { !(left >= o.right || o.left >= right || top >= o.bottom || o.top >= bottom) }
     func contains(_ p: P) -> Bool { p.x >= left && p.x < right && p.y >= top && p.y < bottom }
     func inflate(_ d: Float) -> FRect { FRect(left - d, top - d, right + d, bottom + d) }

@@ -17,7 +17,6 @@
     <string name="challenge_intro_paint">स्तर %1$d: %2$s! पेंट बाल्टी से चित्र को बिंदुओं के रंगों में रंगो। पूरा होने पर हो गया पर टैप करो।</string>
     <string name="challenge_intro_build">स्तर %1$d: %2$s! आकृति जोड़ें में चित्र ढूँढो, उसे डैश वाली रेखा पर रखो और बिंदुओं के रंगों में रंगो।</string>
 
-    <string name="challenge_tip_brush">ऊपर से ब्रश चुनो और उँगली से धीरे-धीरे डैश वाली रेखा पर चलो।</string>
     <string name="challenge_tip_eraser">रेखा से बाहर चले गए? रबर चुनो और ज़्यादा हिस्सा मिटा दो।</string>
     <string name="challenge_tip_undo">ओह? ऊपर वाला पीछे का तीर तुम्हारा पिछला कदम पूर्ववत करता है।</string>
     <string name="challenge_tip_paint">पेंट बाल्टी चुनो, बिंदु का रंग चुनो और उस जगह पर टैप करो।</string>

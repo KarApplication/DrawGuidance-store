@@ -24,10 +24,6 @@ enum Budget3D {
         lowRam ? max(normal * 2 / 5, min(20, normal)) : normal
     }
 
-    static var csgTriangles: Int { tier == .LOW ? 4_000 : tier == .MID ? 12_000 : 30_000 }
-    static var brushSides: Int { tier == .LOW ? 8 : tier == .MID ? 10 : 14 }
-    static var brushSamples: Int { tier == .LOW ? 90 : tier == .MID ? 160 : 240 }
-    static var holeSegments: Int { tier == .LOW ? 16 : tier == .MID ? 24 : 32 }
     /// Resim dışa aktarmada en uzun kenar (piksel).
     static var exportMaxSide: Int { tier == .LOW ? 1600 : tier == .MID ? 2048 : 3072 }
     /// Yazılım çizicinin bir karede işleyebileceği en çok piksel (örnekleme dahil).

@@ -50,9 +50,7 @@
     <string name="tut40_art_a5_text">Seçimi sürükle ya da ok düğmeleriyle 1–10 piksel kaydır; bir elemana 5 saniye basılı tutmak da Taşı\'yı açar. Güneşi dağların ardına doğru batırıyoruz.</string>
     <string name="tut40_art_ai_text">Çizgi düzeltme, şablon tanıma (birbirine yakın 4+ eleman), tek çizgi önerisi ve yapay zekâ ayarları.</string>
     <string name="tut40_art_ai2_text">Birden çok çizgi çizip kalemi kaldır: her çizgi düzgün haline döner, birbirine yakın uçlar birleşir. Ay\'ı iki yayla çiziyoruz.</string>
-    <string name="tut40_notes_ai_text">El yazısını yazıya çevirme, çizgileri birlikte düzeltme ve tek çizgi önerisi.</string>
     <string name="tut40_comic_ai_text">Çizgi romana özel tanıma (konuşma balonu, yüz ifadeleri), çizgileri birlikte düzeltme ve tek çizgi önerisi.</string>
-    <string name="tut40_notes_w4_text">Alttaki şeritten sayfa ekle, çoğalt, sil ve sayfalar arasında geç; şeride uzun basınca sayfa kaydırıcı açılır. Notlarını ⋮ menüsünden PDF olarak kaydedebilirsin.</string>
     <string name="tut40_comic_p1_text">Çizgi romanda şablonlar, konuşma balonu, hazır karakterler, efektler ve hız çizgileri bu menüdedir.</string>
     <string name="tut40_sa_brush">Fırça</string>
     <string name="tut40_sa_brush_text">Fırçayla serbestçe çiz. Rengi ve kalınlığı fırça düğmesinden seçersin.</string>

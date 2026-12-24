@@ -5,7 +5,6 @@ import com.karapp.drawguidance.data.fx.Fx.b
 import com.karapp.drawguidance.data.fx.Fx.g
 import com.karapp.drawguidance.data.fx.Fx.r
 import kotlin.math.abs
-import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -285,5 +284,4 @@ internal object FxColor {
         },
     )
 
-    @Suppress("unused") private fun sigmoid(x: Float) = 1f / (1f + exp(-x))
 }

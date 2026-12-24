@@ -20,7 +20,6 @@
     <string name="v50_practice_hint">ヒント</string>
     <string name="v50_practice_list">一覧</string>
     <string name="v50_practice_close">閉じる</string>
-    <string name="v50_practice_score">%1$d / 100</string>
     <string name="v50_practice_best">ベスト: %1$d</string>
     <string name="v50_practice_hints_used">ヒント %1$d 回使用 (−%2$d 点)</string>
     <string name="v50_practice_passed">すばらしい！</string>

@@ -33,7 +33,6 @@
     <string name="v53_sg_tower">برج</string>
     <string name="v53_sg_umbrella">مظلة</string>
     <string name="v53_sg_wine_glass">كأس</string>
-    <string name="v54_image_err_dimensions" formatted="true">الدقة مرتفعة جدًا (%1$d×%2$d). يجب ألا يزيد طول الحواف عن 8192 px، وألا يتجاوز المجموع 64 MP.</string>
     <string name="v54_image_err_suspicious">هذا الملف ليس صورة آمنة: يحتوي على شيفرة أو ملف آخر. لم تتم إضافته.</string>
     <string name="v54_image_err_too_large" formatted="true">الملف كبير جدًا: %1$s. الحد الأقصى 10 MB.</string>
     <string name="v54_image_warn_near_limit" formatted="true">الملف قريب من حد 10 MB (%1$s).</string>

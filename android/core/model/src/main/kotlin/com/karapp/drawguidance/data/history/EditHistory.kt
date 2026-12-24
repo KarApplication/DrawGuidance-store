@@ -49,7 +49,6 @@ class EditHistory<S : Any>(
     val canUndo: Boolean get() = undoStack.isNotEmpty()
     val canRedo: Boolean get() = redoStack.isNotEmpty()
     val undoSize: Int get() = undoStack.size
-    val redoSize: Int get() = redoStack.size
 
     /** [before] → [after] değişikliğini kaydeder; [key] aynıysa ve süre içindeyse son kayıtla birleştirir. */
     fun record(before: S, after: S, key: String? = null, now: Long = 0L) {

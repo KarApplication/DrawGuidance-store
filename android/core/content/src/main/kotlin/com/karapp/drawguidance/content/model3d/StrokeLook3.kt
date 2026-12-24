@@ -3,12 +3,10 @@ package com.karapp.drawguidance.content.model3d
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
-import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
-import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
@@ -387,6 +385,4 @@ object Stroke3Geom {
     /** Ekranı izleyen doku: ekran pikseli. */
     fun screenUv(x: Float, y: Float, scale: Float): FloatArray = floatArrayOf(x / (Grain3.SIZE * scale), y / (Grain3.SIZE * scale))
 
-    @Suppress("unused")
-    private fun rot2(x: Float, y: Float, a: Float): FloatArray = floatArrayOf(x * cos(a) - y * sin(a), x * sin(a) + y * cos(a))
 }

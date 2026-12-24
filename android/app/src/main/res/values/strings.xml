@@ -10,9 +10,7 @@
     <string name="new_canvas">Yeni Tuval</string>
     <string name="empty_canvas_list">Henüz bir tuvaliniz yok. Başlamak için “Yeni Tuval” ile bir tuval oluşturun.</string>
     <string name="canvas_count">%1$d tuval</string>
-    <string name="open_menu">Menüyü aç</string>
     <string name="selected_canvas_subtitle">Seçili tuval</string>
-    <string name="drawer_tagline">Çizim atölyen</string>
     <string name="canvas_name_placeholder">Örn. Manzara eskizi</string>
     <string name="background_color_cd">Arkaplan rengi %1$s</string>
 
@@ -21,12 +19,6 @@
     <string name="canvas_settings_title">Tuval Ayarları</string>
     <string name="canvas_name_label">Tuval Adı</string>
     <string name="canvas_size_label">Boyut</string>
-    <string name="canvas_size_square">Kare</string>
-    <string name="canvas_size_portrait">Portre</string>
-    <string name="canvas_size_landscape">Manzara</string>
-    <string name="canvas_size_custom">Özel</string>
-    <string name="canvas_width_label">Genişlik (px)</string>
-    <string name="canvas_height_label">Yükseklik (px)</string>
     <string name="canvas_background_color_label">Arkaplan Rengi</string>
     <string name="ai_switch_label">Yapay zeka kullanılsın</string>
     <string name="ai_switch_hint">Çizim, yazı ve şekil önerileri; seçime ve 3B şekillere öneri</string>
@@ -55,17 +47,7 @@
     <string name="brush_settings_toggle">Özellikler</string>
     <!-- Ayarlar -->
     <string name="back">Geri</string>
-    <string name="server_section_title">Sunucu</string>
-    <string name="server_section_description">Backend adresi (ileride yapay zeka özellikleri için). Çizimlerin sunucuya gönderilmez, yalnızca bu cihazda saklanır. Telefonda test ederken bilgisayarının Wi-Fi adresini yaz (ör. 192.168.1.20:4747); Telefonda-Ac.bat bunu otomatik ayarlar.</string>
-    <string name="server_url_label">Sunucu adresi</string>
-    <string name="server_url_hint">192.168.1.20:4747</string>
-    <string name="server_url_invalid">Geçersiz adres</string>
-    <string name="server_url_saved">Kaydedildi</string>
     <string name="save_button">Kaydet</string>
-    <string name="test_connection_button">Bağlantıyı Test Et</string>
-    <string name="connection_checking">Bağlanılıyor…</string>
-    <string name="connection_ok">Bağlantı başarılı</string>
-    <string name="connection_failed">Sunucuya ulaşılamadı: %1$s</string>
     <!-- Çizim ekranı: panel, renkler, elemanlar -->
     <string name="tab_brush">Özellikler</string>
     <string name="tab_elements">Elemanlar</string>
@@ -89,7 +71,6 @@
     <string name="action_recolor">Renk Ver</string>
     <string name="action_move">Taşı</string>
     <string name="action_delete_elements">Seçilenleri Sil</string>
-    <string name="move_hint">Taşımak için tuvalde sürükle</string>
     <string name="move_done">Bitti</string>
 
     <!-- Resimler -->
@@ -121,26 +102,21 @@
     <!-- Çizim alanı modları -->
     <string name="mode_draw">Çiz</string>
     <string name="mode_select">Seç</string>
-    <string name="mode_zoom">Yakınlaştır</string>
     <string name="mode_move">Taşı</string>
     <string name="mode_rotate">Döndür</string>
     <string name="mode_scale">Ölçekle</string>
     <string name="mode_expand">Genişlet</string>
     <string name="mode_hint_select">Dokun: elemanı seç · Çift dokun: seçimi kaldır · Sürükle: kaydır</string>
-    <string name="mode_hint_zoom">Dokunduğun noktaya yakınlaşır · Sürükle: kaydır · İki parmak: yakınlaştır</string>
     <string name="mode_hint_move">Seçili elemanları tuvalde sürükle</string>
     <string name="mode_hint_rotate">Sürükleyerek istediğin açıda döndür (15°\'lik açılara yapışır)</string>
     <string name="mode_hint_scale">Köşe: orantılı · Kenar: tek yönde · İçeride sürükle: merkezden</string>
     <string name="mode_hint_expand">Kağıdın kenarlarını ya da köşelerini sürükleyerek boyutunu değiştir</string>
     <string name="mode_hint_need_selection">Bir elemana dokunarak seç (ya da Seç modunu kullan)</string>
-    <string name="zoom_in">Yakınlaş</string>
-    <string name="zoom_out">Uzaklaş</string>
     <string name="zoom_fit">Sığdır</string>
     <string name="zoom_fit_cd">Yakınlaştırma %%%1$d, ekrana sığdır</string>
     <string name="stroke_count">%1$d çizim</string>
     <string name="recolor_title">Renk Ver</string>
     <string name="apply_button">Uygula</string>
-    <string name="images_saving">Resim kaydediliyor…</string>
     <!-- Resim ekleme -->
     <string name="element_image">Resim</string>
     <string name="add_image">Resim ekle</string>
@@ -149,15 +125,12 @@
     <string name="image_warning_title">Resim eklenmeden önce</string>
     <string name="image_add_anyway">Yine de ekle</string>
     <string name="image_added">Resim eklendi (%1$s olarak saklandı, orijinali %2$s)</string>
-    <string name="image_err_too_large">Dosya çok büyük: %1$s. En fazla 1 MB olabilir.</string>
     <string name="image_err_format">Desteklenmeyen biçim. Yalnızca PNG, JPEG veya WEBP resim eklenebilir.</string>
     <string name="image_err_unreadable">Resim okunamadı; dosya bozuk olabilir.</string>
     <string name="image_err_too_small">Resim çok küçük (%1$d×%2$d). Kenarlar en az 16 px olmalı.</string>
-    <string name="image_err_dimensions">Çözünürlük çok yüksek (%1$d×%2$d). Kenarlar en fazla 4096 px, toplam en fazla 16 MP olmalı.</string>
     <string name="image_err_detail">Resim çok detaylı (detay %%%1$d, sınır %%30). Daha sade bir çizim, logo ya da taslak seçin.</string>
     <string name="image_warn_detail">Resim oldukça detaylı (detay %%%1$d). Tuval yavaşlayabilir ve daha çok yer kaplar.</string>
     <string name="image_warn_downscale">Resim %1$d×%2$d; yer kazanmak için %3$d×%4$d boyutuna küçültülecek.</string>
-    <string name="image_warn_near_limit">Dosya 1 MB sınırına yakın (%1$s).</string>
     <string name="erased_removed">Tamamen silinen %1$d eleman listeden ve kayıttan kaldırıldı</string>
     <!-- Fırçalar ve kategoriler -->
     <string name="brush_ink_pen">Mürekkep Kalemi</string>
@@ -226,15 +199,9 @@
     <string name="shape_picker_title">Şekil Ekle</string>
     <string name="shape_picker_hint">Şekli seç, sonra tuvalde sürükleyerek çiz. Seçili fırça, renk ve kalınlık kullanılır.</string>
     <string name="text_settings">Yazı Ayarları</string>
-    <string name="text_settings_title">Yazı Ayarları</string>
     <string name="text_settings_selected">Seçili %1$d yazıya uygulanır</string>
     <string name="text_settings_new">Yeni yazılar için</string>
     <string name="edit_text">Metni Düzenle</string>
-    <string name="text_add_title">Yazı Ekle</string>
-    <string name="text_edit_title">Yazıyı Düzenle</string>
-    <string name="text_add_button">Ekle</string>
-    <string name="text_content_label">Metin</string>
-    <string name="text_content_placeholder">Yazınızı girin</string>
     <string name="text_font_label">Yazı Tipi</string>
     <string name="text_size_label">Yazı Boyutu</string>
     <string name="text_bold">Kalın</string>
@@ -243,12 +210,6 @@
     <string name="text_align_left">Sola hizala</string>
     <string name="text_align_center">Ortala</string>
     <string name="text_align_right">Sağa hizala</string>
-    <string name="font_sans">Sans</string>
-    <string name="font_serif">Serif</string>
-    <string name="font_mono">Daktilo</string>
-    <string name="font_condensed">Dar</string>
-    <string name="font_handwriting">El Yazısı</string>
-    <string name="font_casual">Gündelik</string>
     <string name="shape_cat_basic">Temel Şekiller</string>
     <string name="shape_cat_landscape">Manzara</string>
     <string name="shape_cat_portrait">Portre</string>
@@ -346,9 +307,6 @@
     <string name="mode_diagram">Diyagram</string>
     <string name="mode_shape_edit">Şekli Düzenle</string>
     <string name="mode_hint_diagram">Diyagramı yerleştirmek için sürükleyin ya da dokunun.</string>
-    <string name="mode_hint_shape_edit">Kenara dokun: nokta ekle · Noktayı sürükle: taşı</string>
-    <string name="mode_hint_shape_split">Şekle dokun: o yerden parçala (kopukluk şeklin üstünde görünür)</string>
-    <string name="mode_hint_shape_connect">İki noktaya sırayla dokun: doğrudan bağla</string>
     <string name="add_diagram">Diyagram ekle</string>
     <string name="add_guide">Kılavuz çizgileri</string>
     <string name="diagram_picker_title">Diyagram Türü</string>
@@ -376,7 +334,6 @@
     <string name="box_cylinder">Veri</string>
     <string name="box_pill">Hap</string>
     <string name="box_note">Not</string>
-    <string name="pages_title">Sayfalar</string>
     <string name="page_number">Sayfa %1$d</string>
     <string name="page_add">Sayfa ekle</string>
     <string name="page_duplicate">Sayfayı çoğalt</string>
@@ -417,8 +374,6 @@
     <string name="graph_formula_invalid">Formül okunamadı</string>
     <string name="graph_range">x aralığı</string>
     <string name="shape_edit_open">Şekli düzenle</string>
-    <string name="tool_split">Parçala</string>
-    <string name="text_inline_hint">Yazın; bitince onaylayın.</string>
     <string name="text_cancel">Yazıyı iptal et</string>
     <string name="text_done">Yazıyı bitir</string>
 
@@ -427,13 +382,11 @@
     <string name="pick_color_title">Renk seç</string>
     <string name="fill_color">Boya kutusu</string>
     <string name="add_perspective">Perspektif çizgileri</string>
-    <string name="text_style_title">Yazı biçimi</string>
     <string name="perspective_title">Perspektif</string>
     <string name="guide_bar_title">Kılavuz: %1$s</string>
     <string name="perspective_bar_title">Perspektif · %1$d nokta</string>
     <string name="perspective_bar_hint">Kaçış noktalarını tuvalde sürükle</string>
     <string name="guide_remove">Kaldır</string>
-    <string name="tool_add_point">Nokta</string>
     <string name="tool_subdivide">Noktaları çoğalt</string>
     <string name="mode_hint_diagram_edit">Adıma ya da oka dokun · + tutamaktan sürükle: adıma bırakırsan bağlanır, boşluğa bırakırsan yeni adım açılır</string>
     <string name="mode_hint_diagram_link">Okun gideceği adımın kenarına dokun (ortası: otomatik) · boşluğa dokunursan yeni adım</string>
@@ -474,9 +427,6 @@
     <string name="recolor_fill_subtitle">Verilen renk seçili elemanların dolgu rengi olur · %1$d eleman</string>
     <!-- v12 -->
     <string name="redo">Yinele</string>
-    <string name="mode_view">İncele</string>
-    <string name="mode_view_toggle">İnceleme modu (seçimsiz)</string>
-    <string name="view_mode_chip">İnceleme · kaydır, yakınlaştır · çift dokun: sığdır</string>
     <string name="diagram_edge_from">Çıkış</string>
     <string name="diagram_edge_to">Giriş</string>
     <string name="diagram_side_auto">Otomatik</string>
@@ -515,23 +465,6 @@
     <string name="diagram_color_text">Yazı</string>
     <string name="delete_selection">Sil</string>
     <string name="duplicate_selection">Kopyala</string>
-    <string name="tool_parts">Parça</string>
-    <string name="tool_line">Çizgi</string>
-    <string name="tool_curve">Eğri</string>
-    <string name="tool_paint">Boya</string>
-    <string name="shape_convert">Dönüştür</string>
-    <string name="shape_separate">Ayır</string>
-    <string name="shape_delete_parts">Parçayı sil</string>
-    <string name="paint_color">Boya rengi</string>
-    <string name="shape_convert_title">Şekli dönüştür</string>
-    <string name="mode_hint_shape_parts">Parçaya dokunarak seç · sürükleyerek taşı</string>
-    <string name="mode_hint_shape_parts_selected">Sürükle: taşı · üstteki tutamak: döndür · Ayır: ayrı eleman yap</string>
-    <string name="mode_hint_shape_line">Şekle eklemek için düz bir çizgi çek</string>
-    <string name="mode_hint_shape_curve">Şekle eklemek için parmağınla eğri çiz (yumuşatılır)</string>
-    <string name="mode_hint_shape_paint">Bölgenin içine dokun: dolgu · çizgisine dokun: çizgi rengi</string>
-    <string name="developer_mode_title">Geliştirici modu</string>
-    <string name="developer_mode_description">Uygulamanın çalışırken yazdığı hata, uyarı ve tüm günlüklere erişim</string>
-    <string name="logs_open">Günlükleri aç</string>
     <string name="logs_title">Günlükler</string>
     <string name="logs_count">%1$d kayıt</string>
     <string name="logs_refresh">Yenile</string>
@@ -560,12 +493,6 @@
     <string name="images_section_month">Bu ay</string>
     <string name="images_section_older">Daha eski</string>
     <!-- v14 -->
-    <string name="shape_break">Parçala</string>
-    <string name="shape_delete_parts_short">Sil</string>
-    <string name="shape_pick_separate_title">Ayır: parçaları seç</string>
-    <string name="shape_pick_break_title">Parçala: parçaları seç</string>
-    <string name="mode_hint_shape_pick_separate">Ayrılacak parçalara dokun · seçilenler birlikte yeni bir eleman olur</string>
-    <string name="mode_hint_shape_pick_break">Parçalanacak parçalara dokun · seçilen her parça ayrı bir eleman olur</string>
     <string name="canvas_sort_recent">Son düzenlenen</string>
     <string name="canvas_sort_newest">En yeni</string>
 </resources>

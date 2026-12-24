@@ -7,12 +7,6 @@ enum Model3DStore {
 
     static let MIME = Gltf3.MIME
 
-    /// v56 3B çizimin (D3 v2) türü.
-    static let SKETCH_MIME = "application/x-dg-model3d"
-
-    /// Eski (v23) tuval 3B şekil verisinin türü.
-    static let LEGACY_MIME = SKETCH_MIME
-
     /// 3B çizim kaydı (D3 v2).
     static func encode(_ model: Model3D) -> Data { Model3DCodec.encode(model) }
 

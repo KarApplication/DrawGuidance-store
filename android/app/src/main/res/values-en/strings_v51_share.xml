@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v51 cihazlar arası tuval paylaşımı ve canlı yayın (aynı Wi-Fi ağı) -->
 <resources>
-    <string name="v51_share_title">Share between devices</string>
-    <string name="v51_share_open">Share</string>
-    <string name="v51_share_settings_hint">Share canvases and images with devices on the same Wi-Fi network (Android, iPhone, iPad) and broadcast live</string>
-    <string name="v51_share_open_page">Open the share page</string>
     <string name="v51_share_this_device">This device</string>
     <string name="v51_share_device_name">Device name</string>
     <string name="v51_share_device_name_hint">Other devices see you by this name</string>
@@ -54,7 +50,6 @@
     <string name="v51_share_live_edit">Edit</string>
     <string name="v51_share_settings_title">Share settings</string>
     <string name="v51_share_ask">Confirm before receiving</string>
-    <string name="v51_share_ask_hint">When off, canvases, images and broadcasts from connected devices are received without asking</string>
     <string name="v51_share_folder">Put received canvases in a “Shared” folder</string>
     <string name="v51_share_folder_hint">Received canvases are collected in their own folder in My canvases</string>
     <string name="v51_share_smooth">Smooth broadcast</string>
@@ -63,7 +58,6 @@
     <string name="v51_share_platform_ios">iPhone / iPad</string>
     <string name="v51_share_platform_android">Android</string>
     <string name="v51_share_error">Connection warning: %1$s</string>
-    <string name="v51_share_how">Both devices must be on the same Wi-Fi network. While the app is open, devices find each other automatically; the connection is made automatically when you send or start a broadcast.</string>
     <string name="v51_share_save">Save</string>
     <string name="v51_share_folder_name">Shared</string>
     <string name="v51_share_shared_live_badge">From a live broadcast · %1$s</string>

@@ -105,9 +105,6 @@ val BrushType.isHelper: Boolean
     get() = this == BrushType.FX_BLUR || this == BrushType.FX_SHARPEN || this == BrushType.FX_DODGE || this == BrushType.FX_BURN ||
         this == BrushType.FX_SPONGE || this == BrushType.FX_CLONE || this == BrushType.FX_HEAL || this == BrushType.FX_MIXER
 
-/** v51 alttaki çizimi okuyan raster fırçalar (karışım, süzgeç, klon): çizim listesindeki bağlamla çizilmeli. */
-val BrushType.readsBelow: Boolean get() = isRaster
-
 /** Noktaları 4 köşeli bir kutu olan (fırça izi olmayan) elemanlar: resim, yazı ve diyagram. */
 val BrushType.isQuad: Boolean
     get() = this == BrushType.IMAGE || this == BrushType.TEXT || this == BrushType.DIAGRAM || this == BrushType.FORMULA

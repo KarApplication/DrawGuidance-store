@@ -185,9 +185,6 @@ class BrushController(
         else openPicker()
     }
 
-    /** v22 fırça seçicide seçili gösterilen fırça: silgideyken son kullanılan fırça. */
-    fun pickerSelection(): BrushType = _settings.value.brushType.takeIf { it != BrushType.ERASER } ?: _drawingBrush.value
-
     fun closePicker() { _isPickerOpen.value = false }
 
     fun select(type: BrushType) {

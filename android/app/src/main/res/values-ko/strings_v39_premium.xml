@@ -55,8 +55,6 @@
     <string name="v39_home_premium_cta">플랜 보기</string>
     <string name="v39_challenge_title">그리기 도전</string>
     <string name="v39_challenge_body_new">보야즉이 기다리고 있어요! 그리기 도전을 시작해서 레벨을 깨 볼까요?</string>
-    <string name="v39_challenge_body_resume">잘하고 있어요! %1$d개 레벨을 통과했어요.</string>
     <string name="v39_challenge_continue">계속</string>
     <string name="v39_challenge_resume">이어서 하기 (%1$d)</string>
-    <string name="v39_challenge_mascot">보야즉</string>
 </resources>

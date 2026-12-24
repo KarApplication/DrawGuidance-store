@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v57 Kazakh (kk) -->
 <resources>
-    <string name="v51_share_title">Құрылғылар арасында бөлісу</string>
-    <string name="v51_share_open">Бөлісу</string>
-    <string name="v51_share_settings_hint">Кенептер мен суреттерді бір Wi-Fi желісіндегі құрылғылармен (Android, iPhone, iPad) бөлісіп, тікелей эфирге шығарыңыз</string>
-    <string name="v51_share_open_page">Бөлісу бетін ашу</string>
     <string name="v51_share_this_device">Бұл құрылғы</string>
     <string name="v51_share_device_name">Құрылғы атауы</string>
     <string name="v51_share_device_name_hint">Басқа құрылғылар сізді осы атаумен көреді</string>
@@ -54,7 +50,6 @@
     <string name="v51_share_live_edit">Өңдеу</string>
     <string name="v51_share_settings_title">Бөлісу баптаулары</string>
     <string name="v51_share_ask">Қабылдамас бұрын растау</string>
-    <string name="v51_share_ask_hint">Өшірулі болса, қосылған құрылғылардан кенептер, суреттер және эфирлер сұраусыз қабылданады</string>
     <string name="v51_share_folder">Қабылданған кенептерді «Бөлісілгендер» қалтасына салу</string>
     <string name="v51_share_folder_hint">Қабылданған кенептер Менің кенептерімде өз қалтасына жиналады</string>
     <string name="v51_share_smooth">Тегіс эфир</string>
@@ -63,7 +58,6 @@
     <string name="v51_share_platform_ios">iPhone / iPad</string>
     <string name="v51_share_platform_android">Android</string>
     <string name="v51_share_error">Байланыс ескертуі: %1$s</string>
-    <string name="v51_share_how">Екі құрылғы да бір Wi-Fi желісінде болуы керек. Қолданба ашық тұрғанда құрылғылар бір-бірін автоматты табады; жіберген не эфирді бастаған кезде байланыс автоматты орнайды.</string>
     <string name="v51_share_save">Сақтау</string>
     <string name="v51_share_folder_name">Бөлісілген</string>
     <string name="v51_share_shared_live_badge">Тікелей эфирден · %1$s</string>

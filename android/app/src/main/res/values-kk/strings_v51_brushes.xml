@@ -83,5 +83,4 @@
     <string name="v51_fx_mixer_hint">Астындағы бояуды алып, қылқалам түсімен араластырып сүйрейді.</string>
     <string name="v51_paint_hint">Пиксельге негізделген қылқалам: қаламды көтергенде сызық астындағы бояумен есептеледі.</string>
     <string name="v51_default">Әдепкі</string>
-    <string name="v51_off">Өшірулі</string>
 </resources>

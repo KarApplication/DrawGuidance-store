@@ -8,7 +8,5 @@
     <string name="v41_bg_selected_hint">غيّر الخلفية أو اضبط عتامتها أو احذفها</string>
     <string name="v41_bg_opacity">العتامة</string>
     <string name="v41_bg_change">تغيير</string>
-    <string name="v41_bg_remove">حذف</string>
     <string name="v41_bg_element">الخلفية</string>
-    <string name="v41_bg_element_none">لا توجد خلفية</string>
 </resources>

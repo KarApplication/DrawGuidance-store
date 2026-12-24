@@ -32,10 +32,6 @@ object Primitives {
         PrimitiveKind.STAR -> PrimitiveSpec(kind, 5, 1, thickness = 0.4f)
     }
 
-    /** v24 düzenleyicide dilim/halka ayarının üst sınırı (ayrıntı sınırı). */
-    const val MAX_SEGMENTS = 48
-    const val MAX_RINGS = 24
-
     /** Ayarlara göre ağ. */
     fun build(spec: PrimitiveSpec): Mesh = when (spec.kind) {
         PrimitiveKind.CUBE -> cube()

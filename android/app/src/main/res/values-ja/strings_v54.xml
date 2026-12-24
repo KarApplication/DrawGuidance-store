@@ -33,7 +33,6 @@
     <string name="v53_sg_tower">塔</string>
     <string name="v53_sg_umbrella">傘</string>
     <string name="v53_sg_wine_glass">グラス</string>
-    <string name="v54_image_err_dimensions" formatted="true">解像度が高すぎます（%1$d×%2$d）。各辺は最大8192 px、合計は最大64 MPにしてください。</string>
     <string name="v54_image_err_suspicious">このファイルは安全な画像ではありません（コードや別のファイルが含まれています）。追加しませんでした。</string>
     <string name="v54_image_err_too_large" formatted="true">ファイルが大きすぎます：%1$s。上限は10 MBです。</string>
     <string name="v54_image_warn_near_limit" formatted="true">ファイルが10 MBの上限に近づいています（%1$s）。</string>

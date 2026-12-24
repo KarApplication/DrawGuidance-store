@@ -83,5 +83,4 @@
     <string name="v51_fx_mixer_hint">يلتقط الطلاء أسفله ويسحبه ممزوجًا بلون الفرشاة.</string>
     <string name="v51_paint_hint">فرشاة قائمة على البكسل: تُحسب الضربة مع الطلاء أسفلها عند الرفع.</string>
     <string name="v51_default">افتراضي</string>
-    <string name="v51_off">إيقاف</string>
 </resources>

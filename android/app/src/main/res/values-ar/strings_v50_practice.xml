@@ -20,7 +20,6 @@
     <string name="v50_practice_hint">تلميح</string>
     <string name="v50_practice_list">القائمة</string>
     <string name="v50_practice_close">إغلاق</string>
-    <string name="v50_practice_score">%1$d / 100</string>
     <string name="v50_practice_best">الأفضل: %1$d</string>
     <string name="v50_practice_hints_used">استُخدم %1$d تلميح (−%2$d نقطة)</string>
     <string name="v50_practice_passed">رائع!</string>

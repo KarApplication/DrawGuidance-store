@@ -12,15 +12,8 @@
     <string name="v43_pack_window_shapes">Пішіндер</string>
     <string name="v43_pack_window_diagrams">Диаграммалар</string>
     <string name="v43_pack_empty">Бұл терезеге жүктелген жинақ мазмұны жоқ.</string>
-    <string name="v43_pen_edit_hint">Нүктелерді / сызықтарды өңдеу: жылжыту үшін нүктені не оның тұтқасын сүйреңіз, таңдау үшін түртіңіз.</string>
-    <string name="v43_pen_point_selected">Нүкте таңдалды: оны жойыңыз немесе сызығын бұрыш пен қисық арасында ауыстырыңыз.</string>
-    <string name="v43_pen_delete_point">Нүктені жою</string>
-    <string name="v43_pen_make_curve">Қисық ету</string>
-    <string name="v43_pen_make_corner">Бұрыш ету</string>
-    <string name="v43_pen_edit_shape">Аяқтап, өңдеу</string>
     <string name="v43_panel_drag">Панельді сүйреу (жақын жағына бекиді)</string>
     <string name="v43_eyedropper">Тамызғыш</string>
-    <string name="v43_select_tap">Түрту арқылы</string>
     <string name="v43_select_rect">Тіктөртбұрышпен таңдау</string>
     <string name="v43_select_lasso">Еркін таңдау</string>
     <string name="v43_harmonize">Фонға сәйкестендіру</string>

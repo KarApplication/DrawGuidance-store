@@ -43,7 +43,6 @@ import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.pow
 import kotlin.math.sqrt
 
 /** v56 3B Çizim modları (alt mod çubuğu). */
@@ -222,7 +221,6 @@ class Sketch3DViewModel(
 
     fun setPaintLayerVisible(id: String, on: Boolean) = updatePaintLayer(id) { it.copy(visible = on) }
     fun setPaintLayerOpacity(id: String, o: Float) = updatePaintLayer(id) { it.copy(opacity = o.coerceIn(0f, 1f)) }
-    fun renamePaintLayer(id: String, name: String) = updatePaintLayer(id) { it.copy(name = name.ifBlank { it.name }) }
 
     fun deletePaintLayer(id: String) {
         _pendingPaintLayers.value = _pendingPaintLayers.value.filterNot { it.id == id }
@@ -1126,9 +1124,6 @@ class Sketch3DViewModel(
         return true
     }
 
-    /** Ekran noktasının çizim düzlemindeki dünya karşılığı (önizleme ve testler için). */
-    fun planePoint(x: Float, y: Float): V3? = currentView()?.let { PlaneSnap.project(_plane.value, it, x, y) }
-
     /**
      * Ekranda çizilen izi ([xy] çiftler) düzleme izdüşürüp çizgi ekler. [pressures] kalem basıncı (parmakta null);
      * [straight] basılı tutulunca düz çizgi. Fırça türü kalınlık eğrisini ve örtücülüğü belirler.
@@ -1992,13 +1987,6 @@ class Sketch3DViewModel(
         videoJob = null
         _videoProgress.value = null
         j.cancel()
-    }
-
-    /** Ekran noktaları arası uzaklık (testler). */
-    internal fun screenDistance(a: V3, b: V3): Float {
-        val v = currentView() ?: return 0f
-        val p = v.project(a); val q = v.project(b)
-        return hypot(p[0] - q[0], p[1] - q[1])
     }
 
     companion object {

@@ -144,86 +144,6 @@ class Mesh(val pos: FloatArray, val faces: Array<IntArray>, val uvs: Array<Float
 
     // ---------------------------------------------------------------- düzenleme (yeni ağ döndürür)
 
-    /** Verilen köşeleri [d] kadar taşır. */
-    fun moveVertices(indices: Collection<Int>, d: V3): Mesh {
-        val p = pos.copyOf()
-        for (i in indices.toSet()) {
-            if (i !in 0 until vertexCount) continue
-            p[3 * i] += d.x; p[3 * i + 1] += d.y; p[3 * i + 2] += d.z
-        }
-        return Mesh(p, faces, uvs)
-    }
-
-    /** Yüzün köşelerini merkezine göre [s] katına getirir (paylaşılan köşeler: komşu yüzler de esner). */
-    fun scaleFace(f: Int, s: Float): Mesh {
-        if (f !in faces.indices) return this
-        val c = faceCenter(f)
-        val p = pos.copyOf()
-        for (v in faces[f].toSet()) {
-            p[3 * v] = c.x + (pos[3 * v] - c.x) * s
-            p[3 * v + 1] = c.y + (pos[3 * v + 1] - c.y) * s
-            p[3 * v + 2] = c.z + (pos[3 * v + 2] - c.z) * s
-        }
-        return Mesh(p, faces, uvs)
-    }
-
-    /**
-     * Yüzü normali yönünde [distance] kadar dışarı çeker (uzatma): yüz yeni köşelerle yerinde kalır (aynı sıra numarası),
-     * eski kenarları ile yeni kenarlar arasına yan yüzler eklenir (ağın sonuna). Eksi uzaklık içeri iter.
-     */
-    fun extrudeFace(f: Int, distance: Float): Mesh {
-        if (f !in faces.indices) return this
-        val face = faces[f]
-        val n = faceNormal(f)
-        val base = vertexCount
-        val p = pos.copyOf(pos.size + face.size * 3)
-        for (i in face.indices) {
-            val v = face[i]
-            p[3 * (base + i)] = pos[3 * v] + n.x * distance
-            p[3 * (base + i) + 1] = pos[3 * v + 1] + n.y * distance
-            p[3 * (base + i) + 2] = pos[3 * v + 2] + n.z * distance
-        }
-        val newFaces = ArrayList<IntArray>(faces.size + face.size)
-        faces.forEachIndexed { i, fc -> newFaces += if (i == f) IntArray(face.size) { base + it } else fc }
-        for (i in face.indices) {
-            val j = (i + 1) % face.size
-            newFaces += intArrayOf(face[i], face[j], base + j, base + i)
-        }
-        return Mesh(p, newFaces.toTypedArray())
-    }
-
-    /**
-     * Yüzün içine küçük bir yüz açar (içe kaydırma): yeni köşeler merkeze doğru [amount] (0..1) oranında; iç yüz aynı sıra
-     * numarasını alır, aradaki halka dörtgenleri ağın sonuna eklenir.
-     */
-    fun insetFace(f: Int, amount: Float): Mesh {
-        if (f !in faces.indices) return this
-        val t = amount.coerceIn(0.02f, 0.95f)
-        val face = faces[f]
-        val c = faceCenter(f)
-        val base = vertexCount
-        val p = pos.copyOf(pos.size + face.size * 3)
-        for (i in face.indices) {
-            val v = face[i]
-            p[3 * (base + i)] = pos[3 * v] + (c.x - pos[3 * v]) * t
-            p[3 * (base + i) + 1] = pos[3 * v + 1] + (c.y - pos[3 * v + 1]) * t
-            p[3 * (base + i) + 2] = pos[3 * v + 2] + (c.z - pos[3 * v + 2]) * t
-        }
-        val newFaces = ArrayList<IntArray>(faces.size + face.size)
-        faces.forEachIndexed { i, fc -> newFaces += if (i == f) IntArray(face.size) { base + it } else fc }
-        for (i in face.indices) {
-            val j = (i + 1) % face.size
-            newFaces += intArrayOf(face[i], face[j], base + j, base + i)
-        }
-        return Mesh(p, newFaces.toTypedArray())
-    }
-
-    /** Yüzü siler (köşeler kalır; kullanılmayanlar [compact] ile atılır). */
-    fun deleteFace(f: Int): Mesh {
-        if (f !in faces.indices || faces.size <= 1) return this
-        return Mesh(pos, faces.filterIndexed { i, _ -> i != f }.toTypedArray(), uvs?.filterIndexed { i, _ -> i != f }?.toTypedArray()).compact()
-    }
-
     /** Hiçbir yüzün kullanmadığı köşeleri atar. */
     fun compact(): Mesh {
         val used = BooleanArray(vertexCount)
@@ -271,9 +191,6 @@ class Mesh(val pos: FloatArray, val faces: Array<IntArray>, val uvs: Array<Float
         faces.forEach { h = h * 31 + it.contentHashCode() }
         return h
     }
-
-    /** v24 aynı ağ, kendi doku koordinatları olmadan. */
-    fun withoutUvs(): Mesh = if (uvs == null) this else Mesh(pos, faces)
 
     companion object {
         /** Birden çok ağın birleşimi (köşe numaraları kaydırılır). */

@@ -19,12 +19,10 @@
     <string name="v41_sub_f_modes">Bütün modlar: resim, not, çizgi roman, 3B ve çocuk</string>
     <string name="v41_sub_f_shapes">Şekillerin ve diyagramların hepsi</string>
     <string name="v41_sub_f_basic_comic">Temel efektler, şablonlar, karakterler ve arka planlar</string>
-    <string name="v41_sub_f_sync">Google ile girişte bulut eşitleme</string>
     <string name="v41_sub_f_ads">Reklamlı</string>
     <string name="v41_sub_f_everything_free">Free\'deki her şey</string>
     <string name="v41_sub_f_bg_removal">Resim arka planını kaldırma ve gelişmiş efektler</string>
     <string name="v41_sub_f_ai">3B çizimde yapay zekâ önerisi</string>
     <string name="v41_sub_f_comic">Bütün çizgi roman karakterleri, arka planları ve şablonları</string>
-    <string name="v41_sub_f_kids">Çocuk çizim görevinin 36–50. seviyeleri</string>
     <string name="v41_sub_f_no_ads">Reklamsız</string>
 </resources>

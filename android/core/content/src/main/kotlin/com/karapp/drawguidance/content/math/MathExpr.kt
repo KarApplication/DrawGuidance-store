@@ -220,9 +220,6 @@ object MathExpr {
         return r
     }
 
-    internal fun isTrig(fn: String) = fn in TRIG
-    internal fun isInvTrig(fn: String) = fn in INV_TRIG
-
     /** Tek bağımsız değişkenli fonksiyonun değeri (açı biriminde); tanımsızsa NaN. */
     fun apply(fn: String, a: Double, mode: AngleMode = AngleMode.RAD): Double {
         val r = if (mode == AngleMode.DEG && fn in TRIG) a * PI / 180.0 else a

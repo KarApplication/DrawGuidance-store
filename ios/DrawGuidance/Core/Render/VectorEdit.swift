@@ -398,13 +398,6 @@ enum VectorEdit {
         return moveNodes(g, deltas, rigid: (edge.id, rot))
     }
 
-    static func setAngle(_ g: Graph, _ edge: Edge, _ target: Float) -> [EditablePath] {
-        var diff = (target - edge.angle()).truncatingRemainder(dividingBy: 180)
-        if diff > 90 { diff -= 180 }
-        if diff <= -90 { diff += 180 }
-        return rotateEdge(g, edge, diff)
-    }
-
     static func cutNodes(_ g: Graph, _ nodes: Set<Int>) -> ([EditablePath], [EditablePath]) {
         let cut = Set(g.edges.filter { nodes.contains($0.a) || nodes.contains($0.b) }.map(\.id))
         return split(g, cut, nodes)

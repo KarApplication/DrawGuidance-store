@@ -12,15 +12,8 @@
     <string name="v43_pack_window_shapes">आकृतियाँ</string>
     <string name="v43_pack_window_diagrams">आरेख</string>
     <string name="v43_pack_empty">इस विंडो के लिए कोई डाउनलोड की गई पैकेज सामग्री नहीं।</string>
-    <string name="v43_pen_edit_hint">बिंदु / रेखाएँ संपादित करें: खिसकाने के लिए बिंदु या उसका हैंडल खींचें, चुनने के लिए टैप करें।</string>
-    <string name="v43_pen_point_selected">बिंदु चुना गया: उसे हटाएँ या उसकी रेखा को कोने और वक्र के बीच बदलें।</string>
-    <string name="v43_pen_delete_point">बिंदु हटाएँ</string>
-    <string name="v43_pen_make_curve">वक्र बनाएँ</string>
-    <string name="v43_pen_make_corner">कोना बनाएँ</string>
-    <string name="v43_pen_edit_shape">पूरा करें और संपादित करें</string>
     <string name="v43_panel_drag">पैनल खींचें (निकटतम ओर जुड़ता है)</string>
     <string name="v43_eyedropper">आईड्रॉपर</string>
-    <string name="v43_select_tap">टैप से</string>
     <string name="v43_select_rect">आयत चयन</string>
     <string name="v43_select_lasso">मुक्त चयन</string>
     <string name="v43_harmonize">पृष्ठभूमि से मिलाएँ</string>

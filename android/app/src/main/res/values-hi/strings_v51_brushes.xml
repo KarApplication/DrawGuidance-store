@@ -83,5 +83,4 @@
     <string name="v51_fx_mixer_hint">नीचे का रंग उठाता है और ब्रश के रंग से मिलाकर खींचता है।</string>
     <string name="v51_paint_hint">पिक्सेल-आधारित ब्रश: उँगली उठाने पर स्ट्रोक नीचे के रंग के साथ गणना होता है।</string>
     <string name="v51_default">डिफ़ॉल्ट</string>
-    <string name="v51_off">बंद</string>
 </resources>

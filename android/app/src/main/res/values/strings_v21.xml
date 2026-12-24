@@ -43,19 +43,6 @@
     <string name="shape_solid_hex_prism">Altıgen prizma (3B)</string>
 
     <!-- v21 3B çizim modu -->
-    <string name="draw3d_title">3B çizim</string>
-    <string name="draw3d_toggle">3B çizim modunu aç/kapat</string>
-    <string name="draw3d_chip_off">3B kapalı</string>
-    <string name="draw3d_chip_on">3B: %1$s</string>
-    <string name="draw3d_close">3B çizimi kapat</string>
-    <string name="draw3d_plane_free">Serbest</string>
-    <string name="draw3d_plane_front">Ön yüz</string>
-    <string name="draw3d_plane_side">Yan yüz</string>
-    <string name="draw3d_plane_top">Üst (zemin)</string>
-    <string name="draw3d_depth">Derinlik</string>
-    <string name="draw3d_hint">Çizgi seçilen yüze yatırılır, derinlik kadar kabarır. Daireyi sürükleyerek sahneyi döndür; 3B izler ve cisimler de döner.</string>
-    <string name="draw3d_on_event">3B çizim açık: yüz seç, derinliği ayarla</string>
-    <string name="draw3d_off_event">3B çizim kapatıldı</string>
     <!-- v21 şekil veritabanı önerileri -->
     <string name="template_apply_cd">Şablonla değiştir: %1$s</string>
     <string name="template_solid">%1$s (gölgeli)</string>

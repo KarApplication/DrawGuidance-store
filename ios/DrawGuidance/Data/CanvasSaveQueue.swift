@@ -128,5 +128,4 @@ final class CanvasSaveQueue: @unchecked Sendable {
         work.sync { for id in ids { write(id) } }
     }
 
-    var isIdle: Bool { lock.lock(); defer { lock.unlock() }; return pending.isEmpty }
 }

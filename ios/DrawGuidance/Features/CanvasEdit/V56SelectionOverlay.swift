@@ -45,10 +45,6 @@ struct V56SelectionOverlay: View {
         }
     }
 
-    private func wandChip(_ key: String, _ value: V56Selection.WandCriterion) -> some View {
-        chip(L(key), on: vm.wandCriterion == value, id: "v56_wand_\(String(describing: value).lowercased())") { vm.wandCriterion = value }
-    }
-
     private func chip(_ label: String, on: Bool = false, id: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(label).font(.footnote.weight(.medium)).lineLimit(1)

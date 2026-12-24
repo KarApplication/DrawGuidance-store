@@ -13,14 +13,6 @@
     <string name="v42_err_share">مشاركة / بريد</string>
     <string name="v42_err_copied">تم نسخ التقرير. يمكنك إرساله إلينا بالبريد أو برسالة.</string>
     <string name="v42_err_share_hint">إذا تعذّر تسجيل الدخول أو الوصول إلى الخادم، انسخ التقرير أو شاركه وأرسله إلينا.</string>
-    <string name="v42_server_title">الخادم (مؤقت)</string>
-    <string name="v42_server_hint">الخادم الذي يتصل به التطبيق: الخادم البعيد أو خادم يعمل على حاسوب في شبكتك المحلية.</string>
-    <string name="v42_server_remote">خادم بعيد</string>
-    <string name="v42_server_local">شبكة محلية</string>
-    <string name="v42_server_current">الآن: %1$s</string>
-    <string name="v42_server_local_hint">يجب أن يكون الهاتف والحاسوب على نفس شبكة Wi-Fi. شغّل Yerel-Sunucuyu-Baslat.bat على الحاسوب ثم اكتب العنوان الظاهر أو ابحث في الشبكة. الاتصال غير مشفّر؛ استخدمه في شبكتك فقط.</string>
-    <string name="v42_server_local_invalid">يُسمح بعنوان الشبكة المحلية فقط (مثل 192.168.1.20:4747).</string>
-    <string name="v42_server_use">استخدم هذا الخادم</string>
     <string name="v42_add_objects">عناصر</string>
     <string name="v42_obj_title">إضافة عنصر</string>
     <string name="v42_obj_hint">عناصر جاهزة حسب حزمة الموضوع والفئة. انقر للإضافة إلى الصفحة؛ يمكنك تحريكها وتدويرها وتغيير حجمها.</string>

@@ -51,10 +51,6 @@
     <string name="v58_sk_light_pad_hint">드래그해서 조명을 배치하세요</string>
     <string name="v58_sk_layer_opacity">레이어 불투명도</string>
     <string name="v58_sk_blend">혼합</string>
-    <string name="v58_sk_blend_normal">보통</string>
-    <string name="v58_sk_blend_multiply">곱하기</string>
-    <string name="v58_sk_blend_screen">스크린</string>
-    <string name="v58_sk_blend_add">더하기</string>
     <string name="v58_sk_solo">이 레이어만</string>
     <string name="v58_sk_solo_hint">레이어를 길게 누르면 다른 레이어가 잠시 숨겨집니다</string>
     <string name="v58_sk_video_motion">움직임</string>

@@ -518,8 +518,6 @@ internal object InclineModel : ParamModel(
     private val p0 = P(0.1f, 0.9f)
     private const val BASE = 1.35f
 
-    private fun topY(th: Double) = (0.9 - BASE * tan(rad(th))).toFloat()
-
     override fun draw(b: VectorBuilder, lb: Lb, v: ParamValues): Unit = with(b) {
         val th = v["theta"]
         // çok dik açıda düzlem kutuya sığsın diye taban kısalır

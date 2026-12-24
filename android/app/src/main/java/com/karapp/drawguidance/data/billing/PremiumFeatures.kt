@@ -2,9 +2,7 @@ package com.karapp.drawguidance.data.billing
 
 import com.karapp.drawguidance.content.comic.ComicLinesKind
 import com.karapp.drawguidance.content.comic.ComicTemplate
-import com.karapp.drawguidance.content.comic.EffectGroup
 import com.karapp.drawguidance.content.image.ImageLook
-import com.karapp.drawguidance.content.library.ShapeLibrary
 import com.karapp.drawguidance.data.model.CanvasKind
 
 /**
@@ -119,8 +117,6 @@ enum class PremiumFeature {
  * - 3B mod: 3B şekil önerilerinin hepsi Premium (gösterilir, uygulanamaz).
  */
 object PremiumRules {
-    const val ADVANCED_SUGGEST_PARTS = 4
-    const val BASIC_TEMPLATE_PANELS = 4
 
     /**
      * v44 Premium resim görünümleri: Noir ve Canlı ile Soğuk, Sıcak ve Eski fotoğraf. Parıltı, yağlı boya, karakalem,
@@ -160,8 +156,6 @@ object PremiumRules {
         if (vector) return false
         return solid != null
     }
-
-    fun isAdvancedEffectGroup(group: EffectGroup): Boolean = group == EffectGroup.MAGIC || group == EffectGroup.ATMOSPHERE
 
     fun isAdvancedLines(kind: ComicLinesKind): Boolean = kind.ordinal > ComicLinesKind.BURST.ordinal && kind !in FREE_THIRD_LINES
 

@@ -7,7 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,8 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.withFrameMillis
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.material.icons.Icons
@@ -129,7 +126,6 @@ object CanvasMenuPlacement {
 
     /** v45 çift dokunmanın iki dokunuşu arasındaki en uzun süre (tuvalin çift dokunmasıyla aynı) ve en uzak mesafe. */
     const val DOUBLE_TAP_MS = 320L
-    val DOUBLE_TAP_SLOP = 24.dp
 
     /**
      * Menü [openedAt] anında (ilk dokunuşun hemen ardındaki kare) açıldıysa [downAt] anındaki ve [down] noktasındaki

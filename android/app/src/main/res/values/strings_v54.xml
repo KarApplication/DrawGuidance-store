@@ -33,7 +33,6 @@
     <string name="v53_sg_tower">Kule</string>
     <string name="v53_sg_umbrella">Şemsiye</string>
     <string name="v53_sg_wine_glass">Kadeh</string>
-    <string name="v54_image_err_dimensions" formatted="true">Çözünürlük çok yüksek (%1$d×%2$d). Kenarlar en fazla 8192 px, toplam en fazla 64 MP olmalı.</string>
     <string name="v54_image_err_suspicious">Bu dosya güvenli bir resim değil: içinde kod ya da başka bir dosya var. Eklenmedi.</string>
     <string name="v54_image_err_too_large" formatted="true">Dosya çok büyük: %1$s. En fazla 10 MB olabilir.</string>
     <string name="v54_image_warn_near_limit" formatted="true">Dosya 10 MB sınırına yakın (%1$s).</string>

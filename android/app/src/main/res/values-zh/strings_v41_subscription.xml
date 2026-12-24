@@ -19,12 +19,10 @@
     <string name="v41_sub_f_modes">所有模式：绘画、笔记、漫画、3D 和儿童</string>
     <string name="v41_sub_f_shapes">全部形状和图表</string>
     <string name="v41_sub_f_basic_comic">基础特效、模板、角色和背景</string>
-    <string name="v41_sub_f_sync">使用 Google 登录后云同步</string>
     <string name="v41_sub_f_ads">含广告</string>
     <string name="v41_sub_f_everything_free">免费版的全部功能</string>
     <string name="v41_sub_f_bg_removal">图片背景移除和高级特效</string>
     <string name="v41_sub_f_ai">3D 绘图中的 AI 建议</string>
     <string name="v41_sub_f_comic">全部漫画角色、背景和模板</string>
-    <string name="v41_sub_f_kids">儿童绘画任务第 36–50 关</string>
     <string name="v41_sub_f_no_ads">无广告</string>
 </resources>

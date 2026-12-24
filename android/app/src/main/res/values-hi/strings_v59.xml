@@ -305,7 +305,6 @@
     <string name="v59_brush_search">ब्रश खोजें</string>
     <string name="v59_brush_search_none">कोई मेल खाता ब्रश नहीं</string>
     <string name="v59_brush_personal">मेरे ब्रश</string>
-    <string name="v59_brush_save_current">यह ब्रश सहेजें</string>
     <string name="v59_brush_personal_name">ब्रश का नाम</string>
     <string name="v59_brush_personal_empty">अपने सेट किए ब्रश को उसकी सभी सेटिंग के साथ यहाँ सहेजें।</string>
     <string name="v59_brush_personal_delete">ब्रश हटाएँ</string>

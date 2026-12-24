@@ -21,10 +21,6 @@ enum BalloonTails {
         }
     }
 
-    static func tailFromLocal(_ x: Float, _ y: Float, _ w: Float, _ h: Float, curve: Float = 0.3) -> BalloonTail {
-        BalloonTail(x: (x / max(w, 1e-3)).coerceIn(-3, 4), y: (y / max(h, 1e-3)).coerceIn(-3, 4), curve: curve)
-    }
-
     static func tailsToward(_ dir: TailDirection, _ count: Int, _ length: Float, _ curve: Float) -> [BalloonTail] {
         if count <= 0 { return [] }
         let l = length.coerceIn(MIN_TAIL, MAX_TAIL)

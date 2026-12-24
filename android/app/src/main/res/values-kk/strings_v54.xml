@@ -33,7 +33,6 @@
     <string name="v53_sg_tower">Мұнара</string>
     <string name="v53_sg_umbrella">Қолшатыр</string>
     <string name="v53_sg_wine_glass">Аяқты бокал</string>
-    <string name="v54_image_err_dimensions" formatted="true">Ажыратымдылық тым жоғары (%1$d×%2$d). Әр жағы ең көбі 8192 px, барлығы ең көбі 64 MP болуы мүмкін.</string>
     <string name="v54_image_err_suspicious">Бұл файл қауіпсіз сурет емес: онда код не басқа файл бар. Ол қосылмады.</string>
     <string name="v54_image_err_too_large" formatted="true">Файл тым үлкен: %1$s. Ең көбі 10 МБ.</string>
     <string name="v54_image_warn_near_limit" formatted="true">Файл 10 МБ шегіне жақын (%1$s).</string>

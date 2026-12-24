@@ -12,15 +12,8 @@
     <string name="v43_pack_window_shapes">도형</string>
     <string name="v43_pack_window_diagrams">다이어그램</string>
     <string name="v43_pack_empty">이 창에 다운로드된 패키지 콘텐츠가 없습니다.</string>
-    <string name="v43_pen_edit_hint">점/선 편집: 점이나 핸들을 끌어 이동하고, 탭하여 선택하세요.</string>
-    <string name="v43_pen_point_selected">점 선택됨: 삭제하거나 모서리/곡선을 전환하세요.</string>
-    <string name="v43_pen_delete_point">점 삭제</string>
-    <string name="v43_pen_make_curve">곡선으로</string>
-    <string name="v43_pen_make_corner">모서리로</string>
-    <string name="v43_pen_edit_shape">완료 후 편집</string>
     <string name="v43_panel_drag">패널 끌기(놓으면 가장자리에 고정)</string>
     <string name="v43_eyedropper">스포이트</string>
-    <string name="v43_select_tap">탭으로</string>
     <string name="v43_select_rect">사각형 선택</string>
     <string name="v43_select_lasso">자유 선택</string>
     <string name="v43_harmonize">배경과 어울리게</string>

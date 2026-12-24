@@ -25,7 +25,6 @@
     <string name="v40_proof_print">الطباعة</string>
     <string name="v40_cmyk_hint">ملف جاهز للطباعة: أربعة أحبار (CMYK)، 300 نقطة/بوصة. تصبح المناطق الشفافة بلون الورق.</string>
     <string name="v40_cmyk_saved">حُفظ ملف الطباعة: %1$s (%2$s)</string>
-    <string name="v40_export_cbz">حفظ بصيغة CBZ</string>
     <string name="v40_cbz_title">أرشيف قصص مصورة (CBZ)</string>
     <string name="v40_cbz_hint">كل صفحة صورة مستقلة (00001.jpg …) مع ComicInfo.xml؛ يُفتح في قارئات القصص المصورة.</string>
     <string name="v40_cbz_format">صورة الصفحة</string>

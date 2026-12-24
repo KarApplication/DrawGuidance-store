@@ -52,15 +52,6 @@ struct BigInt: Equatable, Hashable, Comparable, CustomStringConvertible {
         return (m.count - 1) * 32 + (32 - top.leadingZeroBitCount)
     }
 
-    /// 64 bite sığıyorsa değeri.
-    var int64: Int64? {
-        if mag.count > 2 { return nil }
-        var u: UInt64 = 0
-        for (k, l) in mag.enumerated() { u |= UInt64(l) << (32 * UInt64(k)) }
-        if neg { return u <= UInt64(Int64.max) + 1 ? Int64(truncatingIfNeeded: 0 &- u) : nil }
-        return u <= UInt64(Int64.max) ? Int64(u) : nil
-    }
-
     /// Java `intValue` gibi düşük 32 bit (işaretli).
     var intValue: Int {
         let low = Int64(mag.first ?? 0)

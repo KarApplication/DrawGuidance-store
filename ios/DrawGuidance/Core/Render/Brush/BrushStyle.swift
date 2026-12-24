@@ -395,7 +395,6 @@ enum Iso3D {
         return min(min(max(depth.depth, 0), 1) * (10 + 1.2 * inkWidth), 160)
     }
 
-    static let gridDirections: [P] = [P(C, S), P(-C, S), P(0, 1)]
 }
 
 extension BrushType {

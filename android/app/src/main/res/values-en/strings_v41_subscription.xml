@@ -19,12 +19,10 @@
     <string name="v41_sub_f_modes">Every mode: drawing, notes, comics, 3D and kids</string>
     <string name="v41_sub_f_shapes">All shapes and diagrams</string>
     <string name="v41_sub_f_basic_comic">Basic effects, templates, characters and backgrounds</string>
-    <string name="v41_sub_f_sync">Cloud sync when signed in with Google</string>
     <string name="v41_sub_f_ads">With ads</string>
     <string name="v41_sub_f_everything_free">Everything in Free</string>
     <string name="v41_sub_f_bg_removal">Image background removal and advanced effects</string>
     <string name="v41_sub_f_ai">AI suggestions in 3D drawing</string>
     <string name="v41_sub_f_comic">All comic characters, backgrounds and templates</string>
-    <string name="v41_sub_f_kids">Kids drawing challenge levels 36–50</string>
     <string name="v41_sub_f_no_ads">No ads</string>
 </resources>

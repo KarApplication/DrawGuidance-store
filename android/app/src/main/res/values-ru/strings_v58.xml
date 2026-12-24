@@ -51,10 +51,6 @@
     <string name="v58_sk_light_pad_hint">Перетащите, чтобы разместить свет</string>
     <string name="v58_sk_layer_opacity">Непрозрачность слоя</string>
     <string name="v58_sk_blend">Наложение</string>
-    <string name="v58_sk_blend_normal">Обычное</string>
-    <string name="v58_sk_blend_multiply">Умножение</string>
-    <string name="v58_sk_blend_screen">Экран</string>
-    <string name="v58_sk_blend_add">Сложение</string>
     <string name="v58_sk_solo">Только этот слой</string>
     <string name="v58_sk_solo_hint">Удерживайте слой, чтобы на время скрыть остальные</string>
     <string name="v58_sk_video_motion">Движение</string>

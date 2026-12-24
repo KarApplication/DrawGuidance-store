@@ -18,12 +18,10 @@ import com.karapp.drawguidance.content.comic.ComicSfx
 import com.karapp.drawguidance.data.model.BalloonStyle
 import com.karapp.drawguidance.data.model.BrushType
 import com.karapp.drawguidance.data.model.CanvasKind
-import com.karapp.drawguidance.data.model.DiagramKind
 import com.karapp.drawguidance.data.model.GradientSpec
 import com.karapp.drawguidance.data.model.Stroke
 import com.karapp.drawguidance.data.model.StrokePoint
 import com.karapp.drawguidance.data.model.TextFont
-import com.karapp.drawguidance.ui.drawing.DiagramThemes
 import com.karapp.drawguidance.ui.screens.canvasedit.EditMode
 import kotlin.math.PI
 import kotlin.math.cos
@@ -409,113 +407,6 @@ object TutorialScripts {
 
     private const val NOTE_INK = "#1C1B19"
     private const val BALLPOINT = "#1E3A8A"
-
-    private fun notesWrite() = TutorialGroup(
-        id = "notes_write", kind = CanvasKind.NOTES, title = R.string.tut_notes_write, summary = R.string.tut_notes_write_text,
-        icon = Icons.Filled.EditNote, ai = false,
-        steps = listOf(
-            TutorialStep(TutorialAnchor.add("text"), R.string.tut_notes_w1, R.string.tut_notes_w1_text, mode = EditMode.ADD) {
-                tapAnchor(TutorialAnchor.add("text"))
-                val size = u * 0.06f
-                val title = "Newton'un Hareket Yasaları"
-                place(p(.1f, .07f), listOf(TutorialArt.text(title, w * 0.07f, h * 0.05f, size, NOTE_INK, TextFont.MERRIWEATHER, bold = true)))
-                val (_, th) = TutorialArt.measure(title, size, TextFont.MERRIWEATHER, bold = true)
-                pause(250)
-                place(null, listOf(TutorialArt.text("Fizik · Kuvvet ve hareket", w * 0.07f, h * 0.05f + th + u * 0.015f, u * 0.032f, "#6E6A63", TextFont.LORA, italic = true)))
-                pause(300)
-            },
-            TutorialStep(TutorialAnchor.BRUSH, R.string.tut_notes_w2, R.string.tut_notes_w2_text) {
-                val top = h * 0.05f + u * 0.16f
-                val word = TutorialArt.handwriting("kütle", 5, Rect(w * 0.08f, top, w * 0.6f, top + u * 0.075f))
-                word.forEach { stroke(it, BrushType.NOTE_BALLPOINT, BALLPOINT, u * 0.0045f, speed = 1.6f) }
-                val ys = word.flatten().maxOf { it.y }
-                val xs = word.flatten().let { it.minOf { o -> o.x } to it.maxOf { o -> o.x } }
-                stroke(TutorialArt.wobble(listOf(Offset(xs.first, ys + u * 0.012f), Offset(xs.second, ys + u * 0.016f)), u * 0.001f, 3), BrushType.NOTE_BALLPOINT, BALLPOINT, u * 0.004f)
-                val word2 = TutorialArt.handwriting("ivme", 2, Rect(w * 0.08f, top + u * 0.11f, w * 0.6f, top + u * 0.11f + u * 0.075f))
-                word2.forEach { stroke(it, BrushType.NOTE_BALLPOINT, BALLPOINT, u * 0.0045f, speed = 1.6f) }
-            },
-            TutorialStep(TutorialAnchor.BRUSH, R.string.tut_notes_w3, R.string.tut_notes_w3_text) {
-                val size = u * 0.06f
-                val (tw, th) = TutorialArt.measure("Newton'un Hareket Yasaları", size, TextFont.MERRIWEATHER, bold = true)
-                val y = h * 0.05f + th * 0.62f
-                stroke(listOf(Offset(w * 0.06f, y), Offset(w * 0.07f + tw + u * 0.01f, y + u * 0.002f)), BrushType.NOTE_HIGHLIGHTER, "#FFE066", u * 0.05f, opacity = 0.55f, speed = 0.9f, taper = false)
-            },
-            TutorialStep(TutorialAnchor.PAGES, R.string.tut_notes_w4, R.string.tut40_notes_w4_text) {
-                tapAnchor(TutorialAnchor.PAGES)
-            },
-        ),
-    )
-
-    private fun notesFormula() = TutorialGroup(
-        id = "notes_formula", kind = CanvasKind.NOTES, title = R.string.tut_notes_formula, summary = R.string.tut_notes_formula_text,
-        icon = Icons.Filled.Functions, ai = false,
-        steps = listOf(
-            TutorialStep(TutorialAnchor.mode(EditMode.ADD), R.string.tut_notes_f1, R.string.tut_notes_f1_text, mode = EditMode.ADD) {
-                tapAnchor(TutorialAnchor.mode(EditMode.ADD))
-            },
-            TutorialStep(TutorialAnchor.add("formula"), R.string.tut_notes_f2, R.string.tut_notes_f2_text, mode = EditMode.ADD) {
-                tapAnchor(TutorialAnchor.add("formula"))
-                place(p(.3f, .1f), TutorialArt.formula("physics.newton2", w * 0.1f, h * 0.06f, u * 0.09f, NOTE_INK).list())
-                pause(350)
-                place(p(.3f, .2f), TutorialArt.formula("physics.velocity", w * 0.1f, h * 0.06f + u * 0.16f, u * 0.07f, "#2F6BD8").list())
-                pause(300)
-            },
-            TutorialStep(TutorialAnchor.add("diagram"), R.string.tut_notes_f3, R.string.tut_notes_f3_text, mode = EditMode.ADD) {
-                tapAnchor(TutorialAnchor.add("diagram"))
-                val top = h * 0.06f + u * 0.34f
-                val rect = Rect(w * 0.08f, top, w * 0.92f, top + minOf(h * 0.42f, u * 0.75f))
-                drag(Offset(rect.left, rect.top), Offset(rect.right, rect.bottom), 700) { a, b ->
-                    listOf(TutorialArt.diagram(
-                        DiagramKind.FLOW, Rect(a, b), shapeStyle(NOTE_INK, u * 0.003f), DiagramThemes.EDITORIAL,
-                        listOf("Kuvvet uygulanır", "İvme oluşur", "Hız değişir", "Cisim hareket eder", "Sonuç"),
-                    ))
-                }
-            },
-            TutorialStep(TutorialAnchor.add("shape"), R.string.tut_notes_f4, R.string.tut_notes_f4_text, mode = EditMode.ADD) {
-                tapAnchor(TutorialAnchor.add("shape"))
-                // Hız denkleminin altından diyagramın ilk adımına
-                val strokes = host.canvas()?.strokes.orEmpty()
-                val formulaBottom = strokes.filter { it.brushType == BrushType.FORMULA }.flatMap { it.points }.maxOfOrNull { it.y } ?: (h * 0.25f)
-                val diagram = strokes.firstOrNull { it.brushType == BrushType.DIAGRAM }
-                val dTop = diagram?.points?.minOf { it.y } ?: (formulaBottom + u * 0.12f)
-                val dCx = diagram?.points?.let { p -> (p.minOf { it.x } + p.maxOf { it.x }) / 2f } ?: (w * 0.5f)
-                val from = Offset(w * 0.24f, formulaBottom + u * 0.02f)
-                val to = Offset(dCx - u * 0.13f, dTop + u * 0.035f)
-                drag(from, to, 600) { a, b -> TutorialArt.shape("ARROW", a, b, shapeStyle("#D9572B", u * 0.006f)).list() }
-            },
-        ),
-    )
-
-    private fun notesAi() = TutorialGroup(
-        id = "notes_ai", kind = CanvasKind.NOTES, title = R.string.tut_notes_ai, summary = R.string.tut40_notes_ai_text,
-        icon = Icons.Filled.AutoAwesome, ai = true,
-        steps = listOf(
-            TutorialStep(TutorialAnchor.CANVAS, R.string.tut_notes_ai1, R.string.tut_notes_ai1_text, ai = true) {
-                val box = Rect(w * 0.1f, h * 0.2f, w * 0.7f, h * 0.2f + u * 0.085f)
-                val drawn = TutorialArt.handwriting("kuvvet", 3, box).map { stroke(it, BrushType.NOTE_BALLPOINT, BALLPOINT, u * 0.0045f, suggest = true, speed = 1.8f) }
-                val ids = drawn.mapTo(HashSet()) { it.id }
-                aiText(R.string.tut_hint_text) {
-                    host.mutate { list -> list.filter { it.id !in ids } + TutorialArt.text("kuvvet", box.left, box.top, box.height / 0.72f * 0.72f, BALLPOINT) }
-                }
-            },
-            TutorialStep(TutorialAnchor.CANVAS, R.string.tut_lines_v38, R.string.tut_notes_ai2_text_v38, ai = true) {
-                val l = w * 0.1f; val t = h * 0.2f + u * 0.2f; val r = w * 0.62f; val b = t + u * 0.16f
-                aiLines(sides(l, t, r, b, u * 0.012f), BrushType.NOTE_FELT, NOTE_INK, u * 0.005f)
-            },
-            TutorialStep(TutorialAnchor.CANVAS, R.string.tut_lines_v38, R.string.tut_notes_ai3_text_v38, ai = true) {
-                val y = h * 0.2f + u * 0.56f
-                val r = u * 0.07f
-                val rings = listOf(w * 0.26f, w * 0.26f + r * 1.7f, w * 0.26f + r * 3.4f).mapIndexed { i, x -> TutorialArt.roughCircle(Offset(x, y), r, 50L + i) }
-                aiLines(rings, BrushType.NOTE_FELT, "#2F6BD8", u * 0.005f)
-            },
-            TutorialStep(TutorialAnchor.CANVAS, R.string.tut40_single, R.string.tut40_single_text, ai = true) {
-                aiSingle(Offset(w * 0.5f, h * 0.82f), u * 0.16f, BrushType.NOTE_FELT, "#C2410C", u * 0.005f, 32)
-            },
-            TutorialStep(TutorialAnchor.MORE, R.string.tut_ai_more, R.string.tut_ai_more_text_v38, ai = true) {
-                tapAnchor(TutorialAnchor.MORE)
-            },
-        ),
-    )
 
     // ------------------------------------------------------------------ Çizgi roman
 

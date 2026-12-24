@@ -13,16 +13,13 @@
     <string name="v40_home_kind_simple_art">쉽게 그리기 시작</string>
     <string name="v40_home_kind_simple_notes">빠르고 간단한 메모</string>
     <string name="v40_home_kind_kids">아이들을 위한 즐거운 색칠</string>
-    <string name="v40_home_kind_3d">3D 도형 디자인</string>
     <string name="v40_home_group_simple">간단하고 쉽게</string>
     <string name="v40_home_group_advanced">모든 도구를 손안에</string>
     <string name="v40_home_most_time_title">가장 오래 머문 그림</string>
-    <string name="v40_home_most_time_cd">%1$s, %2$s 사용</string>
     <string name="v40_time_lt_minute">1분 미만</string>
     <string name="v40_time_minutes">%1$d분</string>
     <string name="v40_time_hours_minutes">%1$d시간 %2$d분</string>
     <string name="v40_time_hours">%1$d시간</string>
-    <string name="v40_stats_title">요약</string>
     <string name="v40_stats_total">전체</string>
     <string name="v40_stats_week">이번 주</string>
     <string name="v40_stats_time">그리기 시간</string>

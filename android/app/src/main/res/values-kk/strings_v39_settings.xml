@@ -2,8 +2,5 @@
 <!-- v57 Kazakh (kk) -->
 <resources>
     <string name="sync_merged_title">Синхрондау</string>
-    <string name="sync_auto_title">Автоматты синхрондау</string>
-    <string name="sync_auto_on">Қосулы: сервермен күніне бір рет синхрондайды</string>
-    <string name="sync_auto_off">Өшірулі: тек \"Қазір синхрондау\" арқылы синхрондайды</string>
     <string name="sync_last">Соңғы синхрондау: %1$s</string>
 </resources>

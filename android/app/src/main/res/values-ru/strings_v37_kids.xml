@@ -19,25 +19,16 @@
     <string name="kids_praise_2">Супер! Продолжай, у тебя отлично выходит!</string>
     <string name="kids_praise_3">Мне очень нравится! Что дальше?</string>
 
-    <string name="kids_say_shape_1">Это фигура «%1$s»! Хочешь, я сделаю её ровной и аккуратной?</string>
-    <string name="kids_say_shape_2">Ого, ты нарисовал фигуру «%1$s»! Выпрямить линии?</string>
-    <string name="kids_say_shape_3">Красивая фигура «%1$s»! Сделаем края ровными?</string>
     <string name="kids_say_template_1">Похоже на «%1$s»! Заменить на готовую картинку?</string>
     <string name="kids_say_template_2">Ой, это как «%1$s»! Могу превратить в картинку, которую легко раскрасить!</string>
     <string name="kids_say_template_3">Хм… кажется, ты хотел нарисовать «%1$s». Поставить готовую?</string>
-    <string name="kids_say_all_1">Ты нарисовал фигур: %1$d! Исправить все сразу?</string>
-    <string name="kids_say_all_2">Я могу выровнять линии у фигур (%1$d) за один раз. Сделаем?</string>
     <string name="kids_say_text_1">Кажется, ты написал «%1$s»! Превратить в красивый текст?</string>
     <string name="kids_say_text_2">Я прочитал «%1$s»! Написать ровными буквами?</string>
-    <string name="kids_say_part_1">Я могу дорисовать «%1$s», добавив частей: %2$d. Добавить?</string>
-    <string name="kids_say_part_2">Хочешь закончить рисунок как «%1$s»? Я добавлю частей: %2$d!</string>
 
     <string name="tut_kids">Рисуем с Красюшей</string>
     <string name="tut_kids_text">Красюша покажет инструменты и шаг за шагом нарисует с тобой картинку.</string>
     <string name="tut_kids_1">Привет!</string>
     <string name="tut_kids_1_text">Я Красюша! Я покажу тебе инструменты, и мы вместе нарисуем большую картинку. Готов?</string>
-    <string name="tut_kids_2">Кисть</string>
-    <string name="tut_kids_2_text">Кистью можно рисовать что угодно. Смотри, я рисую на небе яркое солнце!</string>
     <string name="tut_kids_3">Готовые картинки</string>
     <string name="tut_kids_3_text">Кнопка фигур добавляет готовые картинки. Я ставлю домик и разноцветные шарики.</string>
     <string name="tut_kids_4">Ведёрко с краской</string>
@@ -51,7 +42,6 @@
     <string name="tut_kids_8">Цвет бумаги</string>
     <string name="tut_kids_8_text">Цвет бумаги тоже можно менять. Делаю небесно-голубой!</string>
     <string name="tut_kids_9">Готово!</string>
-    <string name="tut_kids_9_text">И напоследок зелёная травка! Наша картинка готова. Теперь твоя очередь, нарисуй самую красивую картинку!</string>
 
     <string name="kids_home_say">Если хочешь, начни рисовать самые весёлые рисунки</string>
     <string name="kids_home_title">Детский режим</string>

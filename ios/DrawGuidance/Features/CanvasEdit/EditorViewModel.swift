@@ -847,10 +847,6 @@ final class EditorViewModel: ObservableObject, EditorHost {
 
     /// v64 K2 panelden mevcut araçlara geçiş: elips/daire şekil modu, kement ve sihirli değnek Seç'te.
     func vectorToolShape(_ kind: ShapeKind) { vectorTools.stopTool(); selectShapeId(kind.rawValue) }
-    func vectorToolPick(_ pick: CanvasPick) {
-        vectorTools.stopTool()
-        if canvasPick != pick { toggleCanvasPick(pick) } else if mode != .SELECT { setMode(.SELECT) }
-    }
 
     /// v64 K2 seçili açık yolları birleştirir (tek yolsa kapatır).
     @discardableResult
@@ -1198,11 +1194,6 @@ final class EditorViewModel: ObservableObject, EditorHost {
 
     /// v63 görüntüyü düzleştir: görünür katmanların hepsi (gizliler olduğu gibi kalır).
     func flattenLayerIds() -> Set<String> { Set((store.canvas?.layers ?? []).filter { $0.visible }.map { $0.id }) }
-
-    func mergeLayerDown(_ id: String) {
-        guard let below = LayerOps.below(store.canvas?.layers ?? [], id) else { return }
-        mergeLayers([id, below.id])
-    }
 
     private var colorBase: [Stroke]?
 
@@ -1978,16 +1969,9 @@ final class EditorViewModel: ObservableObject, EditorHost {
         emit(.saved)
     }
 
-    func saveBeforeLeaving() {
-        if tempSession != nil { return }
-        texts.commitOpenDraft()
-        store.saveNow()
-    }
-
     // MARK: Öneri ayarları
 
     func setSuggestions(_ v: Bool) { deps.prefs.setHandwriting(v); if !v { handwriting.dismiss() } }
-    func turnOffSuggestions() { setSuggestions(false); emit(.suggestionsOff) }
     func setTextSuggest(_ v: Bool) { deps.prefs.setTextSuggest(v); if !v { handwriting.dismissText() } }
     func setShapeSuggest(_ v: Bool) { deps.prefs.setShapeSuggest(v); if !v { handwriting.dismissShape() } }
     func turnOffTextSuggestions() { setTextSuggest(false); emit(.textSuggestionsOff) }
@@ -1995,7 +1979,6 @@ final class EditorViewModel: ObservableObject, EditorHost {
     func setLineSuggest(_ v: Bool) { deps.prefs.setLineSuggest(v); if !v { handwriting.dismissLine() } }
     func turnOffLineSuggestions() { setLineSuggest(false); emit(.message(I18n.tr(Self.LINE_SUGGEST_OFF))) }
     func setSelectionSuggest(_ v: Bool) { deps.prefs.setSelectionSuggest(v) }
-    func turnOffSelectionSuggestions() { setSelectionSuggest(false); emit(.selectionSuggestionsOff) }
 
     var aiEnabled: Bool { store.canvas?.aiEnabled == true }
 
@@ -2233,10 +2216,6 @@ final class EditorViewModel: ObservableObject, EditorHost {
     }
 
     func comicPanelRects() -> [Int: FRect] { comic.panelSet()?.strokes.mapValues { Backdrop.bounds($0) } ?? [:] }
-
-    func panelAt(_ p: P) -> Int? {
-        comicPanelRects().first { p.x >= $0.value.left && p.x <= $0.value.right && p.y >= $0.value.top && p.y <= $0.value.bottom }?.key
-    }
 
     func insertLocationBackground(_ b: ComicBackground, leaf: Int?, onDone: @escaping (String?) -> Void = { _ in }) {
         guard let c = store.canvas else { return }

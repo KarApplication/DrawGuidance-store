@@ -8,7 +8,5 @@
     <string name="v41_bg_selected_hint">Фонды ауыстырыңыз, мөлдірлігін реттеңіз не жойыңыз</string>
     <string name="v41_bg_opacity">Мөлдірлік</string>
     <string name="v41_bg_change">Ауыстыру</string>
-    <string name="v41_bg_remove">Жою</string>
     <string name="v41_bg_element">Фон</string>
-    <string name="v41_bg_element_none">Фонсыз</string>
 </resources>

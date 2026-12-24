@@ -12,15 +12,8 @@
     <string name="v43_pack_window_shapes">Şekiller</string>
     <string name="v43_pack_window_diagrams">Diyagramlar</string>
     <string name="v43_pack_empty">Bu pencere için inmiş paket içeriği yok.</string>
-    <string name="v43_pen_edit_hint">Nokta / çizgi düzenle: noktayı ya da tutamağını sürükleyerek taşıyın, dokunarak seçin.</string>
-    <string name="v43_pen_point_selected">Nokta seçili: silebilir ya da çizgisini köşe/eğri yapabilirsiniz.</string>
-    <string name="v43_pen_delete_point">Noktayı sil</string>
-    <string name="v43_pen_make_curve">Eğri yap</string>
-    <string name="v43_pen_make_corner">Köşe yap</string>
-    <string name="v43_pen_edit_shape">Bitir ve düzenle</string>
     <string name="v43_panel_drag">Paneli sürükle (bırakınca kenara yerleşir)</string>
     <string name="v43_eyedropper">Damlalık</string>
-    <string name="v43_select_tap">Dokunarak</string>
     <string name="v43_select_rect">Dikdörtgen seçim</string>
     <string name="v43_select_lasso">Serbest seçim</string>
     <string name="v43_harmonize">Arka planla uyumla</string>

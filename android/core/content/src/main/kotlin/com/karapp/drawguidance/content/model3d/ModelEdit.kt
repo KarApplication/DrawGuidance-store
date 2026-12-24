@@ -1,6 +1,5 @@
 package com.karapp.drawguidance.content.model3d
 
-import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
@@ -51,12 +50,6 @@ object ModelEdit {
         )
     }
 
-    /** Cisim ayarları değişti: ağ yeniden üretilir (yüz boyamaları sıfırlanır). Düzenlenmiş ağda değişmez. */
-    fun setPrimitive(part: Part, spec: PrimitiveSpec): Part {
-        if (part.primitive == null) return part
-        return part.copy(primitive = spec, mesh = Primitives.build(spec), faceMaterials = emptyMap())
-    }
-
     /** Parçanın dünya kutusu. */
     fun worldBounds(part: Part): Box3 {
         val t = Transform3.of(part)
@@ -89,13 +82,6 @@ object ModelEdit {
 
     fun duplicate(part: Part, newId: String): Part =
         part.copy(id = newId, name = part.name + " (kopya)", position = part.position + V3(0.35f, 0f, 0.35f))
-
-    /** Dünya ötelemesini parçanın nesne uzayına çevirir (döndürme ve ölçeğin tersi). */
-    fun worldToObjectDelta(part: Part, d: V3): V3 {
-        val r = Transform3.inverseRotate(part.rotation, d)
-        fun div(a: Float, s: Float) = if (abs(s) < 1e-6f) 0f else a / s
-        return V3(div(r.x, part.scale.x), div(r.y, part.scale.y), div(r.z, part.scale.z))
-    }
 
     /**
      * Parçaları tek ağda birleştirir: dönüşümler ağa işlenir, yeni parçanın konumu birleşimin taban merkezidir. Malzemesi

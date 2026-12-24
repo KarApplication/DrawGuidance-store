@@ -3,7 +3,6 @@ import Foundation
 /// v64 K23 ders şekillerinin ve formüllerinin düzeyi (Android `LessonLevel` ile aynı listeler). Temel not tuvalinde yalnız lise
 /// düzeyinde gerekenler, Gelişmiş'te hepsi görünür.
 enum LessonLevel {
-    static let REVIEWED = 273
 
     /// Lise programının dışında kalan ya da derinlik olarak aşan ders şekilleri.
     static let ADVANCED: Set<String> = [

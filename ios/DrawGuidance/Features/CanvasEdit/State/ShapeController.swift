@@ -61,8 +61,6 @@ final class ShapeController: ObservableObject {
         arrowFrom = bounds
     }
 
-    func clearArrowFrom() { arrowFrom = nil }
-
     private func edgePoint(_ box: FRect, _ target: P) -> P {
         let c = box.center
         let d = target - c

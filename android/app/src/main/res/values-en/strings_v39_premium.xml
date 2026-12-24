@@ -55,8 +55,6 @@
     <string name="v39_home_premium_cta">See plans</string>
     <string name="v39_challenge_title">Drawing challenge</string>
     <string name="v39_challenge_body_new">Boyacık is waiting for you! How about starting the drawing challenge and passing the levels?</string>
-    <string name="v39_challenge_body_resume">You\'re doing great! You passed %1$d levels.</string>
     <string name="v39_challenge_continue">Continue</string>
     <string name="v39_challenge_resume">Continue from your level (%1$d)</string>
-    <string name="v39_challenge_mascot">Boyacık</string>
 </resources>

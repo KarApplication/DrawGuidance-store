@@ -12,15 +12,8 @@
     <string name="v43_pack_window_shapes">الأشكال</string>
     <string name="v43_pack_window_diagrams">المخططات</string>
     <string name="v43_pack_empty">لا يوجد محتوى حزم منزَّل لهذه النافذة.</string>
-    <string name="v43_pen_edit_hint">تعديل النقاط / الخطوط: اسحب نقطة أو مقبضها لتحريكها، واضغط للتحديد.</string>
-    <string name="v43_pen_point_selected">تم تحديد نقطة: احذفها أو بدّل خطها بين زاوية ومنحنى.</string>
-    <string name="v43_pen_delete_point">حذف النقطة</string>
-    <string name="v43_pen_make_curve">اجعله منحنى</string>
-    <string name="v43_pen_make_corner">اجعله زاوية</string>
-    <string name="v43_pen_edit_shape">إنهاء وتعديل</string>
     <string name="v43_panel_drag">اسحب اللوحة (تُثبت عند الحافة)</string>
     <string name="v43_eyedropper">القطارة</string>
-    <string name="v43_select_tap">باللمس</string>
     <string name="v43_select_rect">تحديد مستطيل</string>
     <string name="v43_select_lasso">تحديد حر</string>
     <string name="v43_harmonize">مواءمة مع الخلفية</string>

@@ -71,8 +71,5 @@ object Iso3D {
     fun extrudeLength(depth: Depth3D?, inkWidth: Float): Float =
         if (depth == null || depth.depth <= 0.01f) 0f else (depth.depth.coerceIn(0f, 1f) * (10f + 1.2f * inkWidth)).coerceAtMost(160f)
 
-    /** İzometrik ızgara çizgilerinin yönleri (kılavuz için): X, Z ve dikey. */
-    val gridDirections: List<Offset> = listOf(Offset(C, S), Offset(-C, S), Offset(0f, 1f))
-
     fun length(o: Offset): Float = sqrt(o.x * o.x + o.y * o.y)
 }

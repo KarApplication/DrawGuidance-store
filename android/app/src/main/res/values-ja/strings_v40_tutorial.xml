@@ -50,9 +50,7 @@
     <string name="tut40_art_a5_text">選択範囲をドラッグするか、矢印ボタンで1〜10ピクセルずつ動かせます。オブジェクトを5秒長押ししても移動になります。太陽を山の向こうへ沈めていきます。</string>
     <string name="tut40_art_ai_text">線の補正、テンプレート認識（近くにある4つ以上の要素）、1本線の提案、AIの設定。</string>
     <string name="tut40_art_ai2_text">線を何本かかいてペンを離すと、それぞれの線が整い、近くの端どうしがつながります。2つの弧で月をかきます。</string>
-    <string name="tut40_notes_ai_text">手書きを文字に変換、線のまとめて補正、1本線の提案。</string>
     <string name="tut40_comic_ai_text">マンガ専用の認識（吹き出し、表情）、線のまとめて補正、1本線の提案。</string>
-    <string name="tut40_notes_w4_text">下のバーでページの追加、複製、削除、切り替えができます。バーを長押しするとページスクラバーが開きます。ノートは⋮メニューからPDFとして保存できます。</string>
     <string name="tut40_comic_p1_text">コミックでは、テンプレート、吹き出し、キャラクター素材、エフェクト、スピード線がこのメニューにあります。</string>
     <string name="tut40_sa_brush">ブラシ</string>
     <string name="tut40_sa_brush_text">ブラシで自由に描きます。色と太さはブラシボタンで選びます。</string>

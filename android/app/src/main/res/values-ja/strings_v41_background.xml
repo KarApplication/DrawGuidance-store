@@ -8,7 +8,5 @@
     <string name="v41_bg_selected_hint">背景を変更、不透明度を調整、または削除</string>
     <string name="v41_bg_opacity">不透明度</string>
     <string name="v41_bg_change">変更</string>
-    <string name="v41_bg_remove">削除</string>
     <string name="v41_bg_element">背景</string>
-    <string name="v41_bg_element_none">背景なし</string>
 </resources>

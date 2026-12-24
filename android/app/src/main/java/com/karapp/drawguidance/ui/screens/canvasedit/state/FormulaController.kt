@@ -143,8 +143,6 @@ class FormulaController(
         store.endCoalesce()
     }
 
-    fun focusSlot(name: String?) { _activeSlot.value = name }
-
     /**
      * Dokunulan noktada seçili formülün bir yuvası varsa o yuva formülün üstünde düzenlenir; değilse açık düzenleme
      * kapanır (dokunuş normal işine devam eder).

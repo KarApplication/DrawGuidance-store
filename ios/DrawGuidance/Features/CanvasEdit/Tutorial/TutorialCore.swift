@@ -459,18 +459,6 @@ final class TutorialDemo {
         await pause(500)
     }
 
-    /// El yazısının yazı önerisini bekler ve uygular (gelmezse [fallback]).
-    func aiText(_ hint: String, fallback: () -> Void) async {
-        guard let s = await waitFor(Self.AI_WAIT_MS, { host.textSuggestion }) else { host.dismissSuggestions(); fallback(); return }
-        focus(TutorialAnchor.SUGGEST_TEXT, hint)
-        let changed = await waitFor(Self.USER_WAIT_MS, { host.textSuggestion != s ? true : nil })
-        if changed == nil && host.textSuggestion == s {
-            await tapAnchor(TutorialAnchor.SUGGEST_TEXT)
-            if host.textSuggestion == s { host.acceptText(s.text) }
-        }
-        await pause(500)
-    }
-
     /// v38 çizgi önerisini bekler ve tek düğmeyle uygular (gelmezse [fallback]).
     func aiLines(_ hint: String, accept: (LineSuggestion) -> Bool = { _ in true }, fallback: () -> Void) async {
         guard let s = await waitFor(Self.AI_WAIT_MS, { host.lineSuggestion.flatMap { accept($0) ? $0 : nil } }) else {

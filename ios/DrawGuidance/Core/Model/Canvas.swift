@@ -61,8 +61,6 @@ enum CanvasKind: String, CaseIterable, Codable, Identifiable {
 
     static let Simple: [CanvasKind] = [.SIMPLE_ART, .NOTES, .KIDS]
     static let Advanced: [CanvasKind] = [.ART, .COMIC]
-    /// v51 kullanıcıya sunulan türler (eski basit not alma yok).
-    static let Selectable: [CanvasKind] = Advanced + Simple
 
     /// Fırça, şekil kataloğu ve kağıt seçeneklerinde kullanılan temel tür.
     var base: CanvasKind {

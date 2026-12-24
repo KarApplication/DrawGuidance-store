@@ -144,13 +144,6 @@ object OrbitTrack {
     /** [seconds] (1..[MAX_SECONDS]) uzunluğunda kare sayısı. */
     fun framesFor(fps: Int, seconds: Int): Int = (seconds.coerceIn(1, MAX_SECONDS) * fps).coerceAtLeast(2)
 
-    /** Kısmi dönüşte (< 360°) son karede seçilen açıya varılır; tam turda ilk kare tekrarlanmaz. */
-    fun camerasFor(base: Camera3, frames: Int, degrees: Float): List<Camera3> {
-        val d = degrees.coerceIn(15f, 360f)
-        val steps = if (d >= 360f) frames else (frames - 1).coerceAtLeast(1)
-        return List(frames) { i -> base.copy(yaw = base.yaw + d * i / steps) }
-    }
-
     fun cameras(base: Camera3, frames: Int, degrees: Float = 360f): List<Camera3> =
         List(frames) { i -> base.copy(yaw = base.yaw + degrees * i / frames) }
 

@@ -267,5 +267,4 @@ enum ShapeModel {
         return (a0 + a1) + (a2 + a3)
     }
 
-    static func sketchesOf(_ label: String) -> [[Poly]] { Glyphs.sketches.filter { $0.0 == label }.map { Sketch.renderAll($0.1, 8) } }
 }

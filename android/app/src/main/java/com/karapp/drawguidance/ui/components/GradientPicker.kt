@@ -29,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -126,5 +125,3 @@ fun GradientPicker(value: GradientSpec?, onChange: (GradientSpec?) -> Unit, modi
     }
 }
 
-/** Özel gradyan önizleme rengi (yoksa saydam). */
-fun gradientPreviewColor(spec: GradientSpec?): Color = spec?.let { Color(Gradients.average(it)) } ?: Color.Transparent

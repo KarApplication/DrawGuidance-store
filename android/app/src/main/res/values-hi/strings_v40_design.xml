@@ -13,16 +13,13 @@
     <string name="v40_home_kind_simple_art">आसानी से ड्रॉ करना शुरू करें</string>
     <string name="v40_home_kind_simple_notes">तेज़, सरल नोट्स</string>
     <string name="v40_home_kind_kids">बच्चों के लिए मज़ेदार रंगाई</string>
-    <string name="v40_home_kind_3d">3D आकृतियाँ डिज़ाइन करें</string>
     <string name="v40_home_group_simple">सरल और आसान</string>
     <string name="v40_home_group_advanced">हर उपकरण हाथ में</string>
     <string name="v40_home_most_time_title">जहाँ आपने सबसे अधिक समय बिताया</string>
-    <string name="v40_home_most_time_cd">%1$s, %2$s बिताए</string>
     <string name="v40_time_lt_minute">1 मिनट से कम</string>
     <string name="v40_time_minutes">%1$d मिनट</string>
     <string name="v40_time_hours_minutes">%1$d घंटे %2$d मिनट</string>
     <string name="v40_time_hours">%1$d घंटे</string>
-    <string name="v40_stats_title">सारांश</string>
     <string name="v40_stats_total">कुल</string>
     <string name="v40_stats_week">इस सप्ताह</string>
     <string name="v40_stats_time">ड्रॉइंग समय</string>

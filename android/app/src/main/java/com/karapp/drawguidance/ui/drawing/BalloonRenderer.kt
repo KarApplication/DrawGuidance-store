@@ -390,10 +390,6 @@ object BalloonRenderer {
         p.close()
     }
 
-    /** Kuyruk ucunun kutuya göre oranı (dünya noktasından; [inverse] tuvalden yerel düzleme). */
-    fun tailFromLocal(x: Float, y: Float, w: Float, h: Float, curve: Float = 0.3f): BalloonTail =
-        BalloonTail((x / w.coerceAtLeast(1e-3f)).coerceIn(-3f, 4f), (y / h.coerceAtLeast(1e-3f)).coerceIn(-3f, 4f), curve)
-
     /**
      * v36 kuyrukların yönü: [dir] tarafta, kenardan [length] (kutu boyunun oranı) uzakta, [curve] eğrilikte; birden çok
      * kuyruk o kenar boyunca yayılır.

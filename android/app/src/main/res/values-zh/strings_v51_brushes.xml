@@ -83,5 +83,4 @@
     <string name="v51_fx_mixer_hint">拾取下方颜料并与画笔颜色混合拖动。</string>
     <string name="v51_paint_hint">像素画笔：抬起时会与下方颜料一起计算笔触。</string>
     <string name="v51_default">默认</string>
-    <string name="v51_off">关闭</string>
 </resources>

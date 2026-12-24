@@ -12,11 +12,6 @@ import com.karapp.drawguidance.platform.DeviceCaps
 object Budget3D {
     val tier: DeviceCaps.Tier get() = DeviceCaps.tier
 
-    val csgTriangles: Int get() = when (tier) { DeviceCaps.Tier.LOW -> 4_000; DeviceCaps.Tier.MID -> 12_000; DeviceCaps.Tier.HIGH -> 30_000 }
-    val brushSides: Int get() = when (tier) { DeviceCaps.Tier.LOW -> 8; DeviceCaps.Tier.MID -> 10; DeviceCaps.Tier.HIGH -> 14 }
-    val brushSamples: Int get() = when (tier) { DeviceCaps.Tier.LOW -> 90; DeviceCaps.Tier.MID -> 160; DeviceCaps.Tier.HIGH -> 240 }
-    val holeSegments: Int get() = when (tier) { DeviceCaps.Tier.LOW -> 16; DeviceCaps.Tier.MID -> 24; DeviceCaps.Tier.HIGH -> 32 }
-
     /** Resim dışa aktarmada en uzun kenar (piksel). */
     val exportMaxSide: Int get() = minOf(DeviceCaps.exportMaxSide, when (tier) { DeviceCaps.Tier.LOW -> 1600; DeviceCaps.Tier.MID -> 2048; DeviceCaps.Tier.HIGH -> 3072 })
 

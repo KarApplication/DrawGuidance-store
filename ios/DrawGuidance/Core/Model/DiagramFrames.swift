@@ -10,19 +10,6 @@ enum DiagramFrames {
         return StrokePoint(p0.x + u * (p1.x - p0.x) + v * (p3.x - p0.x), p0.y + u * (p1.y - p0.y) + v * (p3.y - p0.y))
     }
 
-    static func toDesign(_ corners: [StrokePoint], _ frame: DiagramFrame, _ x: Float, _ y: Float) -> StrokePoint? {
-        if corners.count < 4 { return nil }
-        let p0 = corners[0], p1 = corners[1], p3 = corners[3]
-        let ax = p1.x - p0.x, ay = p1.y - p0.y
-        let bx = p3.x - p0.x, by = p3.y - p0.y
-        let det = ax * by - ay * bx
-        if abs(det) < 1e-6 { return nil }
-        let dx = x - p0.x, dy = y - p0.y
-        let u = (dx * by - dy * bx) / det
-        let v = (ax * dy - ay * dx) / det
-        return StrokePoint(frame.left + u * frame.width, frame.top + v * frame.height)
-    }
-
     static func grow(_ corners: [StrokePoint], _ spec: DiagramSpec, left: Float, top: Float, right: Float, bottom: Float,
                      margin: Float = 0.02) -> ([StrokePoint], DiagramSpec)? {
         let f = spec.frame

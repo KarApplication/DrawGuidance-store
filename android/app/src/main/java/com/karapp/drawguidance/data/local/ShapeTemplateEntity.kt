@@ -123,10 +123,6 @@ interface ShapeTemplateDao {
     @Query("SELECT `key` FROM shape_templates WHERE strokeCount BETWEEN :minStrokes AND :maxStrokes AND aspectBucket BETWEEN :minAspect AND :maxAspect")
     suspend fun keysByShape(minStrokes: Int, maxStrokes: Int, minAspect: Int, maxAspect: Int): List<String>
 
-    /** Aynı SimHash kovasındaki kayıtlar. */
-    @Query("SELECT `key` FROM shape_templates WHERE lshKey IN (:keys)")
-    suspend fun keysByLsh(keys: List<Int>): List<String>
-
     @Query("SELECT category, COUNT(*) AS count FROM shape_templates WHERE source = 'catalog' GROUP BY category ORDER BY category")
     suspend fun categoryCounts(): List<ShapeCategoryCount>
 }

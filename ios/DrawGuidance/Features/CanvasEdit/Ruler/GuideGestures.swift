@@ -4,7 +4,6 @@ import Foundation
 enum GuideMetrics {
     static let HANDLE_RADIUS: Float = 24
     static let HANDLE_GAP: Float = 30
-    static let CAPTURE: Float = 28
     static let THICKNESS: Float = 72
     static let PICK_TOLERANCE: Float = 14
 }

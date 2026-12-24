@@ -107,16 +107,6 @@ enum ColorAdjustOps {
             return (a << 24) | (UInt32(ri) << 16) | (UInt32(gi) << 8) | UInt32(bi)
         }
 
-        /// RGBA (önceden çarpılmamış) bayt dizisi üzerinde yerinde.
-        func mapRGBA(_ px: inout [UInt8]) {
-            var i = 0
-            while i + 3 < px.count {
-                let c = (UInt32(px[i + 3]) << 24) | (UInt32(px[i]) << 16) | (UInt32(px[i + 1]) << 8) | UInt32(px[i + 2])
-                let o = map(c)
-                px[i] = UInt8((o >> 16) & 0xFF); px[i + 1] = UInt8((o >> 8) & 0xFF); px[i + 2] = UInt8(o & 0xFF)
-                i += 4
-            }
-        }
     }
 
     static func apply(_ argb: UInt32, _ adj: ColorAdjust) -> UInt32 { Mapper(adj).map(argb) }

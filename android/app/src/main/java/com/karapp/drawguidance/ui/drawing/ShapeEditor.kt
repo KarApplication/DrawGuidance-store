@@ -151,10 +151,6 @@ object ShapeEditor {
         return out.take(MAX_HANDLES)
     }
 
-    /** Şeklin noktalarına en yakın mesafe (düzenleme dokunuşlarında kullanılır). */
-    fun distanceToPaths(stroke: Stroke, at: Offset): Float =
-        nearestSegment(ShapeFactory.subPaths(stroke), at)?.distance ?: Float.MAX_VALUE
-
     // --- Yardımcılar ---
 
     private fun rebuild(stroke: Stroke, paths: List<EditablePath>, index: Int, replacement: List<EditablePath>): Stroke? {
@@ -210,38 +206,6 @@ object ShapeEditor {
 
     // --- v13: genel kullanıcı için şekil düzenleme (parçalar, çizgi/eğri ekleme, boyama, dönüştürme) ---
 
-    /**
-     * Dokunulan parça (alt yol): çizgisine [tolerance] içinde en yakın parça; yoksa içine dokunulan dolu
-     * bölge (en küçük alanlı). Yazı etiketleri de parçadır.
-     */
-    fun partAt(stroke: Stroke, at: Offset, tolerance: Float): Int? {
-        val paths = ShapeFactory.subPaths(stroke)
-        var best: Int? = null
-        var bestDistance = Float.MAX_VALUE
-        paths.forEachIndexed { i, path ->
-            val d = if (path.label != null) {
-                val p = path.points.firstOrNull() ?: return@forEachIndexed
-                val size = max(8f, path.labelSize)
-                val box = androidx.compose.ui.geometry.Rect(p.x - 2f, p.y - 2f, p.x + size * max(1, path.label.length) * 0.6f, p.y + size * 1.2f)
-                if (box.contains(at)) 0f else Float.MAX_VALUE
-            } else distanceToPath(path, at)
-            if (d < bestDistance) { bestDistance = d; best = i }
-        }
-        if (best != null && bestDistance <= tolerance) return best
-        // Bölgenin içi
-        val style = stroke.shape?.style
-        var inside: Int? = null
-        var insideArea = Float.MAX_VALUE
-        paths.forEachIndexed { i, path ->
-            if (path.label != null || path.points.size < 3) return@forEachIndexed
-            val closedEnough = path.closed || fillsOpen(path, style?.strokeWidth ?: 4f)
-            if (!closedEnough || !contains(path.points, at)) return@forEachIndexed
-            val area = abs(area(path.points))
-            if (area < insideArea) { insideArea = area; inside = i }
-        }
-        return inside
-    }
-
     /** İçine dokunulan dolu (kapalı) bölge; yoksa null. */
     fun regionAt(stroke: Stroke, at: Offset): Int? {
         val paths = ShapeFactory.subPaths(stroke)
@@ -255,19 +219,6 @@ object ShapeEditor {
             if (area < insideArea) { insideArea = area; inside = i }
         }
         return inside
-    }
-
-    /** Çizgisine [tolerance] içinde en yakın parça. */
-    fun lineAt(stroke: Stroke, at: Offset, tolerance: Float): Int? {
-        val paths = ShapeFactory.subPaths(stroke)
-        var best: Int? = null
-        var bestDistance = Float.MAX_VALUE
-        paths.forEachIndexed { i, path ->
-            if (path.label != null) return@forEachIndexed
-            val d = distanceToPath(path, at)
-            if (d < bestDistance) { bestDistance = d; best = i }
-        }
-        return best?.takeIf { bestDistance <= tolerance }
     }
 
     private fun fillsOpen(path: EditablePath, width: Float): Boolean {
@@ -319,40 +270,10 @@ object ShapeEditor {
         return if (any) androidx.compose.ui.geometry.Rect(l, t, r, b) else null
     }
 
-    /** Seçili parçaların noktalarını dönüştürür (şekil tek eleman kalır). */
-    fun transformParts(stroke: Stroke, parts: Set<Int>, transform: (Offset) -> Offset): Stroke? {
-        if (parts.isEmpty()) return null
-        val paths = ShapeFactory.subPaths(stroke).mapIndexed { i, p ->
-            if (i in parts) p.copy(points = p.points.map(transform)) else p
-        }
-        return ShapeFactory.fromEditable(stroke, paths)
-    }
-
-    /** Seçili parçaları [dx],[dy] kadar taşır. */
-    fun moveParts(stroke: Stroke, parts: Set<Int>, dx: Float, dy: Float): Stroke? =
-        transformParts(stroke, parts) { Offset(it.x + dx, it.y + dy) }
-
-    /** Seçili parçaları [pivot] çevresinde [degrees] kadar döndürür. */
-    fun rotateParts(stroke: Stroke, parts: Set<Int>, degrees: Float, pivot: Offset): Stroke? {
-        val rad = Math.toRadians(degrees.toDouble())
-        val c = kotlin.math.cos(rad).toFloat(); val sn = kotlin.math.sin(rad).toFloat()
-        return transformParts(stroke, parts) { p ->
-            val x = p.x - pivot.x; val y = p.y - pivot.y
-            Offset(pivot.x + x * c - y * sn, pivot.y + x * sn + y * c)
-        }
-    }
-
     /** Şekle yeni bir çizgi (düz ya da eğri) parçası ekler. */
     fun addPath(stroke: Stroke, points: List<Offset>): Stroke? {
         if (points.size < 2) return null
         return ShapeFactory.fromEditable(stroke, ShapeFactory.subPaths(stroke) + EditablePath(points))
-    }
-
-    /** Seçili parçaları siler; hiçbir parça kalmazsa null. */
-    fun removeParts(stroke: Stroke, parts: Set<Int>): Stroke? {
-        val remaining = ShapeFactory.subPaths(stroke).filterIndexed { i, _ -> i !in parts }
-        if (remaining.none { it.label == null }) return null
-        return ShapeFactory.fromEditable(stroke, remaining)
     }
 
     /**
@@ -389,38 +310,6 @@ object ShapeEditor {
             ShapeFactory.fromEditable(stroke, indices.map { paths[it] }, id = id)
         }
     }
-
-    /** Parçanın çizgi rengini ([fill] ise bölgenin dolgusunu) verir; null varsayılana döndürür. */
-    fun paintPart(stroke: Stroke, index: Int, colorHex: String?, fill: Boolean): Stroke? {
-        val paths = ShapeFactory.subPaths(stroke)
-        if (index !in paths.indices) return null
-        val updated = paths.mapIndexed { i, p ->
-            if (i != index) p else if (fill) p.copy(fillColorHex = colorHex) else p.copy(strokeColorHex = colorHex)
-        }
-        return ShapeFactory.fromEditable(stroke, updated)
-    }
-
-    /** Parmakla çizilen yolu yumuşak bir eğriye çevirir (gereksiz noktalar atılır, köşeler yuvarlanır). */
-    fun smoothCurve(points: List<Offset>, tolerance: Float): List<Offset> {
-        if (points.size < 3) return points
-        val simplified = simplify(points, max(0.5f, tolerance * 0.35f))
-        var pts = simplified
-        repeat(3) {
-            if (pts.size < 3) return@repeat
-            val out = ArrayList<Offset>(pts.size * 2)
-            out += pts.first()
-            for (i in 0 until pts.size - 1) {
-                val a = pts[i]; val b = pts[i + 1]
-                out += Offset(a.x * 0.75f + b.x * 0.25f, a.y * 0.75f + b.y * 0.25f)
-                out += Offset(a.x * 0.25f + b.x * 0.75f, a.y * 0.25f + b.y * 0.75f)
-            }
-            out += pts.last()
-            pts = out
-        }
-        return if (pts.size > MAX_CURVE_POINTS) simplify(pts, tolerance * 0.08f) else pts
-    }
-
-    private const val MAX_CURVE_POINTS = 160
 
     /** Ramer–Douglas–Peucker sadeleştirme. */
     private fun simplify(points: List<Offset>, epsilon: Float): List<Offset> {

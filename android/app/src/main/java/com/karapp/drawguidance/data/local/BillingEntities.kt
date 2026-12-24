@@ -127,9 +127,6 @@ interface BillingDao {
     @Query("SELECT COUNT(*) FROM plans")
     suspend fun planCount(): Int
 
-    @Query("SELECT COUNT(*) FROM plans WHERE source = 'remote'")
-    suspend fun remotePlanCount(): Int
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertPlans(plans: List<PlanEntity>)
 
@@ -164,8 +161,6 @@ interface BillingDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertSubscription(entity: SubscriptionEntity)
 
-    @Query("DELETE FROM subscriptions WHERE firebaseUid = :uid")
-    suspend fun deleteSubscription(uid: String)
 }
 
 /**

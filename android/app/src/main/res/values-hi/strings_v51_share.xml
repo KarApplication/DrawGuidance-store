@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v51 cihazlar arası tuval paylaşımı ve canlı yayın (aynı Wi-Fi ağı) -->
 <resources>
-    <string name="v51_share_title">डिवाइसों के बीच साझा करें</string>
-    <string name="v51_share_open">साझा करें</string>
-    <string name="v51_share_settings_hint">एक ही Wi-Fi नेटवर्क के डिवाइसों (Android, iPhone, iPad) के साथ कैनवस और चित्र साझा करें और लाइव प्रसारण करें</string>
-    <string name="v51_share_open_page">साझा पृष्ठ खोलें</string>
     <string name="v51_share_this_device">यह डिवाइस</string>
     <string name="v51_share_device_name">डिवाइस का नाम</string>
     <string name="v51_share_device_name_hint">अन्य डिवाइस आपको इस नाम से देखते हैं</string>
@@ -54,7 +50,6 @@
     <string name="v51_share_live_edit">संपादित करें</string>
     <string name="v51_share_settings_title">साझा सेटिंग्स</string>
     <string name="v51_share_ask">प्राप्त करने से पहले पुष्टि करें</string>
-    <string name="v51_share_ask_hint">बंद होने पर जुड़े डिवाइसों से कैनवस, चित्र और प्रसारण बिना पूछे प्राप्त होते हैं</string>
     <string name="v51_share_folder">प्राप्त कैनवस को “साझा” फ़ोल्डर में रखें</string>
     <string name="v51_share_folder_hint">प्राप्त कैनवस मेरे कैनवस में अपने अलग फ़ोल्डर में इकट्ठे होते हैं</string>
     <string name="v51_share_smooth">सहज प्रसारण</string>
@@ -63,7 +58,6 @@
     <string name="v51_share_platform_ios">iPhone / iPad</string>
     <string name="v51_share_platform_android">Android</string>
     <string name="v51_share_error">कनेक्शन चेतावनी: %1$s</string>
-    <string name="v51_share_how">दोनों डिवाइस एक ही Wi-Fi नेटवर्क पर होने चाहिए। ऐप खुला रहने पर डिवाइस एक-दूसरे को अपने आप ढूँढते हैं; भेजने या प्रसारण शुरू करने पर कनेक्शन अपने आप बनता है।</string>
     <string name="v51_share_save">सहेजें</string>
     <string name="v51_share_folder_name">साझा</string>
     <string name="v51_share_shared_live_badge">लाइव प्रसारण से · %1$s</string>

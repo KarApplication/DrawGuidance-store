@@ -6,35 +6,8 @@ enum ShapeEditor {
     private static let SHOW_ALL_VERTICES = 48
     private static let MAX_HANDLES = 160
     private static let MAX_POINTS = 4000
-    private static let MAX_CURVE_POINTS = 160
 
     struct Handle: Equatable { let point: P; let openEnd: Bool }
-
-    static func insertPoint(_ stroke: Stroke, _ at: P) -> Stroke? {
-        let paths = ShapeFactory.subPaths(stroke)
-        guard let hit = nearestSegment(paths, at) else { return nil }
-        var path = paths[hit.path]
-        path.points.insert(hit.point, at: min(hit.segment + 1, path.points.count))
-        path.nodes = nil
-        return rebuild(stroke, paths, hit.path, [path])
-    }
-
-    static func subdivide(_ stroke: Stroke) -> Stroke? {
-        if stroke.points.count * 2 > MAX_POINTS { return nil }
-        let paths = ShapeFactory.subPaths(stroke).map { path -> EditablePath in
-            if path.label != nil || path.points.count < 2 { return path }
-            let src = path.points
-            var out: [P] = []
-            out.reserveCapacity(src.count * 2)
-            for i in src.indices {
-                out.append(src[i])
-                let next: P? = i + 1 < src.count ? src[i + 1] : (path.closed ? src[0] : nil)
-                if let next { out.append(P((src[i].x + next.x) / 2, (src[i].y + next.y) / 2)) }
-            }
-            var c = path; c.points = out; c.nodes = nil; return c
-        }
-        return ShapeFactory.fromEditable(stroke, paths)
-    }
 
     static func movePoint(_ stroke: Stroke, _ from: P, _ to: P, tolerance: Float) -> Stroke? {
         var paths = ShapeFactory.subPaths(stroke)
@@ -119,10 +92,6 @@ enum ShapeEditor {
         return Array(out.prefix(MAX_HANDLES))
     }
 
-    static func distanceToPaths(_ stroke: Stroke, _ at: P) -> Float {
-        nearestSegment(ShapeFactory.subPaths(stroke), at)?.distance ?? .greatestFiniteMagnitude
-    }
-
     // MARK: Yardımcılar
 
     private static func rebuild(_ stroke: Stroke, _ paths: [EditablePath], _ index: Int, _ replacement: [EditablePath]) -> Stroke? {
@@ -175,26 +144,6 @@ enum ShapeEditor {
 
     // MARK: v13 parçalar
 
-    static func partAt(_ stroke: Stroke, _ at: P, tolerance: Float) -> Int? {
-        let paths = ShapeFactory.subPaths(stroke)
-        var best: Int?
-        var bestDistance = Float.greatestFiniteMagnitude
-        for (i, path) in paths.enumerated() {
-            let d: Float
-            if let label = path.label {
-                guard let p = path.points.first else { continue }
-                let size = max(8, path.labelSize)
-                let box = FRect(p.x - 2, p.y - 2, p.x + size * Float(max(1, label.count)) * 0.6, p.y + size * 1.2)
-                d = box.contains(at) ? 0 : .greatestFiniteMagnitude
-            } else {
-                d = distanceToPath(path, at)
-            }
-            if d < bestDistance { bestDistance = d; best = i }
-        }
-        if let best, bestDistance <= tolerance { return best }
-        return regionAt(stroke, at, paths: paths)
-    }
-
     static func regionAt(_ stroke: Stroke, _ at: P) -> Int? { regionAt(stroke, at, paths: ShapeFactory.subPaths(stroke)) }
 
     private static func regionAt(_ stroke: Stroke, _ at: P, paths: [EditablePath]) -> Int? {
@@ -207,16 +156,6 @@ enum ShapeEditor {
             if a < insideArea { insideArea = a; inside = i }
         }
         return inside
-    }
-
-    static func lineAt(_ stroke: Stroke, _ at: P, tolerance: Float) -> Int? {
-        var best: Int?
-        var bestDistance = Float.greatestFiniteMagnitude
-        for (i, path) in ShapeFactory.subPaths(stroke).enumerated() where path.label == nil {
-            let d = distanceToPath(path, at)
-            if d < bestDistance { bestDistance = d; best = i }
-        }
-        return bestDistance <= tolerance ? best : nil
     }
 
     private static func fillsOpen(_ path: EditablePath, _ width: Float) -> Bool {
@@ -261,37 +200,9 @@ enum ShapeEditor {
         return any ? FRect(l, t, r, b) : nil
     }
 
-    static func transformParts(_ stroke: Stroke, _ parts: Set<Int>, _ transform: (P) -> P) -> Stroke? {
-        if parts.isEmpty { return nil }
-        let paths = ShapeFactory.subPaths(stroke).enumerated().map { i, p -> EditablePath in
-            guard parts.contains(i) else { return p }
-            var c = p; c.points = p.points.map(transform); return c
-        }
-        return ShapeFactory.fromEditable(stroke, paths)
-    }
-
-    static func moveParts(_ stroke: Stroke, _ parts: Set<Int>, _ dx: Float, _ dy: Float) -> Stroke? {
-        transformParts(stroke, parts) { P($0.x + dx, $0.y + dy) }
-    }
-
-    static func rotateParts(_ stroke: Stroke, _ parts: Set<Int>, _ degrees: Float, pivot: P) -> Stroke? {
-        let rad = Double(degrees) * .pi / 180
-        let c = Float(cos(rad)), sn = Float(sin(rad))
-        return transformParts(stroke, parts) { p in
-            let x = p.x - pivot.x, y = p.y - pivot.y
-            return P(pivot.x + x * c - y * sn, pivot.y + x * sn + y * c)
-        }
-    }
-
     static func addPath(_ stroke: Stroke, _ points: [P]) -> Stroke? {
         if points.count < 2 { return nil }
         return ShapeFactory.fromEditable(stroke, ShapeFactory.subPaths(stroke) + [EditablePath(points: points)])
-    }
-
-    static func removeParts(_ stroke: Stroke, _ parts: Set<Int>) -> Stroke? {
-        let remaining = ShapeFactory.subPaths(stroke).enumerated().filter { !parts.contains($0.offset) }.map(\.element)
-        if !remaining.contains(where: { $0.label == nil }) { return nil }
-        return ShapeFactory.fromEditable(stroke, remaining)
     }
 
     static func separate(_ stroke: Stroke, _ parts: Set<Int>, each: Bool, ids: () -> String) -> [Stroke]? {
@@ -321,30 +232,6 @@ enum ShapeEditor {
         return groups.enumerated().compactMap { g, indices in
             ShapeFactory.fromEditable(stroke, indices.map { paths[$0] }, id: g == 0 ? stroke.id : ids())
         }
-    }
-
-    static func paintPart(_ stroke: Stroke, _ index: Int, _ colorHex: String?, fill: Bool) -> Stroke? {
-        var paths = ShapeFactory.subPaths(stroke)
-        guard paths.indices.contains(index) else { return nil }
-        if fill { paths[index].fillColorHex = colorHex } else { paths[index].strokeColorHex = colorHex }
-        return ShapeFactory.fromEditable(stroke, paths)
-    }
-
-    static func smoothCurve(_ points: [P], tolerance: Float) -> [P] {
-        if points.count < 3 { return points }
-        var pts = simplify(points, max(0.5, tolerance * 0.35))
-        for _ in 0..<3 {
-            if pts.count < 3 { break }
-            var out: [P] = [pts[0]]
-            for i in 0..<(pts.count - 1) {
-                let a = pts[i], b = pts[i + 1]
-                out.append(P(a.x * 0.75 + b.x * 0.25, a.y * 0.75 + b.y * 0.25))
-                out.append(P(a.x * 0.25 + b.x * 0.75, a.y * 0.25 + b.y * 0.75))
-            }
-            out.append(pts[pts.count - 1])
-            pts = out
-        }
-        return pts.count > MAX_CURVE_POINTS ? simplify(pts, tolerance * 0.08) : pts
     }
 
     private static func simplify(_ points: [P], _ epsilon: Float) -> [P] {
@@ -389,5 +276,4 @@ enum ShapeEditor {
         return out
     }
 
-    static func splitGap(_ stroke: Stroke) -> Float { max(4, (stroke.shape?.style.strokeWidth ?? 4) * 2.2) }
 }

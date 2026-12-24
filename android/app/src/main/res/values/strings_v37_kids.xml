@@ -20,25 +20,16 @@
     <string name="kids_praise_2">Süper! Devam et, çok iyi gidiyorsun!</string>
     <string name="kids_praise_3">Bayıldım! Sırada ne var?</string>
 
-    <string name="kids_say_shape_1">Bu bir %1$s! İstersen onu dümdüz ve tertemiz yapayım.</string>
-    <string name="kids_say_shape_2">Vay, %1$s çizmişsin! Çizgilerini düzelteyim mi?</string>
-    <string name="kids_say_shape_3">Ne güzel bir %1$s! Kenarlarını düzgün yapalım mı?</string>
     <string name="kids_say_template_1">Bu bir %1$s gibi görünüyor! Hazır resmiyle değiştireyim mi?</string>
     <string name="kids_say_template_2">Aaa, sanki bir %1$s! Onu boyaması kolay bir resme çevireyim mi?</string>
     <string name="kids_say_template_3">Hmm… galiba %1$s çizmek istedin. Hazır bir tane koyayım mı?</string>
-    <string name="kids_say_all_1">Tam %1$d şekil çizmişsin! Hepsini birden düzelteyim mi?</string>
-    <string name="kids_say_all_2">%1$d şeklin çizgilerini tek seferde düzgünleştirebilirim. Yapalım mı?</string>
     <string name="kids_say_text_1">Sanırım “%1$s” yazdın! Bunu güzel bir yazıya çevireyim mi?</string>
     <string name="kids_say_text_2">“%1$s” yazısını okuyabildim! Düzgün harflerle yazayım mı?</string>
-    <string name="kids_say_part_1">Bu %1$s çizimine %2$d parça ekleyerek tamamlayabilirim. Ekleyeyim mi?</string>
-    <string name="kids_say_part_2">Çizimini %1$s gibi tamamlamak ister misin? %2$d parça eklerim!</string>
 
     <string name="tut_kids">Boyacık ile resim yapalım</string>
     <string name="tut_kids_text">Boyacık araçları tanıtır ve seninle adım adım bir resim yapar.</string>
     <string name="tut_kids_1">Merhaba!</string>
     <string name="tut_kids_1_text">Ben Boyacık! Sana çizim araçlarını göstereceğim ve birlikte kocaman bir resim yapacağız. Hazır mısın?</string>
-    <string name="tut_kids_2">Fırça</string>
-    <string name="tut_kids_2_text">Fırçayla istediğin gibi çizersin. Bak, gökyüzüne parlak bir güneş çiziyorum!</string>
     <string name="tut_kids_3">Hazır resimler</string>
     <string name="tut_kids_3_text">Şekil düğmesinden hazır resimler eklersin. Bir ev ve renkli balonlar koyuyorum.</string>
     <string name="tut_kids_4">Boya kovası</string>
@@ -52,7 +43,6 @@
     <string name="tut_kids_8">Kâğıdın rengi</string>
     <string name="tut_kids_8_text">Kâğıdın rengini de değiştirebilirsin. Gökyüzü mavisi yapıyorum!</string>
     <string name="tut_kids_9">Bitti!</string>
-    <string name="tut_kids_9_text">Son olarak yemyeşil çimen! İşte resmimiz hazır. Şimdi sıra sende, en güzel resmi sen yap!</string>
 
     <string name="kids_home_say">İstersen en eğlenceli çizimleri yapmaya başla</string>
     <string name="kids_home_title">Çocuk modu</string>

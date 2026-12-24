@@ -55,8 +55,6 @@
     <string name="v39_home_premium_cta">Жоспарларды көру</string>
     <string name="v39_challenge_title">Сурет тапсырмасы</string>
     <string name="v39_challenge_body_new">Бояушық сені күтіп тұр! Сурет тапсырмасын бастап, деңгейлерден өтсең қайтеді?</string>
-    <string name="v39_challenge_body_resume">Жақсы шығып жатыр! Сен %1$d деңгейден өттің.</string>
     <string name="v39_challenge_continue">Жалғастыру</string>
     <string name="v39_challenge_resume">Деңгейіңнен жалғастыру (%1$d)</string>
-    <string name="v39_challenge_mascot">Бояушық</string>
 </resources>

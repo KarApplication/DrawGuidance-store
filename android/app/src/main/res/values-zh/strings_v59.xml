@@ -305,7 +305,6 @@
     <string name="v59_brush_search">搜索画笔</string>
     <string name="v59_brush_search_none">没有匹配的画笔</string>
     <string name="v59_brush_personal">我的画笔</string>
-    <string name="v59_brush_save_current">保存此画笔</string>
     <string name="v59_brush_personal_name">画笔名称</string>
     <string name="v59_brush_personal_empty">可将调好的画笔连同全部设置保存在这里。</string>
     <string name="v59_brush_personal_delete">删除画笔</string>

@@ -188,17 +188,6 @@ object Pick3 {
         return hidden
     }
 
-    /** Ekrandaki noktanın kenar üzerindeki oranı (a'dan b'ye; nokta eklerken). */
-    fun edgeParam(model: Model3D, view: View3, partIndex: Int, edge: EdgeRef, sx: Float, sy: Float): Float {
-        val part = model.parts.getOrNull(partIndex) ?: return 0.5f
-        val t = Transform3.of(part)
-        val pa = t.apply(part.mesh.vertex(edge.a)); val pb = t.apply(part.mesh.vertex(edge.b))
-        val sa = view.project(pa); val sb = view.project(pb)
-        val dx = sb[0] - sa[0]; val dy = sb[1] - sa[1]
-        val len2 = dx * dx + dy * dy
-        return if (len2 < 1e-6f) 0.5f else (((sx - sa[0]) * dx + (sy - sa[1]) * dy) / len2).coerceIn(0.05f, 0.95f)
-    }
-
     /** Ekrana en yakın 3B çizgi ([radius] piksel içinde): çizginin sırası. */
     fun stroke(model: Model3D, view: View3, sx: Float, sy: Float, radius: Float): Int? {
         val s = FloatArray(4)

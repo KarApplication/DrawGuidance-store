@@ -20,7 +20,6 @@ struct PatOp {
     static let CIRCLE = 2
     static let POLY = 3
 
-    static let SLOT_MAIN = 0
     static let SLOT_LIGHT = 1
     static let SLOT_DARK = 2
     static let SLOT_PAPER = 3

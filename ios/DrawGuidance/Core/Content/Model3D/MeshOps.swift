@@ -108,11 +108,6 @@ enum MeshOps {
         return out
     }
 
-    static func edgeList(_ mesh: Mesh) -> [EdgeRef] {
-        let e = mesh.edges
-        return (0..<(e.count / 4)).map { EdgeRef(e[4 * $0], e[4 * $0 + 1]) }
-    }
-
     static func edgeNormal(_ mesh: Mesh, _ e: EdgeRef) -> V3 {
         let adj = facesOfEdge(mesh, e)
         if adj.count == 1 {

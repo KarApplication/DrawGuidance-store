@@ -118,7 +118,6 @@ final class HandwritingNet {
     static let WRITING = "WRITING"
     static let WRITING_MAX = "WRITING_MAX"
     static let WRITING_ALL = "WRITING_ALL"
-    static let GATE_SHAPE = 0
     static let GATE_TEXT = 1
     static let GATE_MAX_CLUSTERS = 24
     static let NONE = "-"

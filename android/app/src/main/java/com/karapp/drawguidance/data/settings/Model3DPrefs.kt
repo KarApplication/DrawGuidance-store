@@ -52,32 +52,6 @@ class Model3DPrefs(context: Context, private val versionCode: Long = 0L) {
     private val _suggest by lazy { MutableStateFlow(prefs.getBoolean(KEY_SUGGEST, true)) }
     val suggest: StateFlow<Boolean> get() = _suggest.asStateFlow()
 
-    fun setSuggest(value: Boolean) {
-        _suggest.value = value
-        prefs.edit().putBoolean(KEY_SUGGEST, value).apply()
-    }
-
-    /** Öneri modelinin kişisel durumu (yoksa null). */
-    val sketchModel: String? get() = prefs.getString(KEY_SKETCH_MODEL, null)
-
-    fun setSketchModel(value: String) { prefs.edit().putString(KEY_SKETCH_MODEL, value).apply() }
-
-    fun setGpu(value: Boolean) {
-        _gpu.value = value
-        prefs.edit().putBoolean(KEY_GPU, value).apply()
-        // Kullanıcı yeniden açınca sınama tekrarlanır (sürücü güncellenmiş olabilir)
-        if (value && _available.value == false && !isRobolectric) {
-            _available.value = null
-            prefs.edit().remove(KEY_PROBE_VERSION).apply()
-            probe()
-        }
-    }
-
-    fun setQuality(value: Int) {
-        _quality.value = value.coerceIn(QUALITY_HIGH, QUALITY_FAST)
-        prefs.edit().putInt(KEY_QUALITY, _quality.value).apply()
-    }
-
     /** Gerekirse ekran kartını arka planda sınar. */
     fun probe() {
         if (_available.value != null) return

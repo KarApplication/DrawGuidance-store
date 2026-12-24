@@ -305,7 +305,6 @@
     <string name="v59_brush_search">Поиск кистей</string>
     <string name="v59_brush_search_none">Подходящих кистей нет</string>
     <string name="v59_brush_personal">Мои кисти</string>
-    <string name="v59_brush_save_current">Сохранить эту кисть</string>
     <string name="v59_brush_personal_name">Название кисти</string>
     <string name="v59_brush_personal_empty">Сохраните сюда настроенную кисть со всеми параметрами.</string>
     <string name="v59_brush_personal_delete">Удалить кисть</string>

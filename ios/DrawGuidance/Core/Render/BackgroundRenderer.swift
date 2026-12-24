@@ -84,12 +84,6 @@ enum PaperLibrary {
         return img
     }
 
-    /// Resimleri arka planda önceden üretir (ilk çizim beklemesin).
-    static func prefetch(_ ids: [String]) {
-        let todo = ids.filter { images.object(forKey: $0 as NSString) == nil && PaperImages.byId($0) != nil }
-        if todo.isEmpty { return }
-        DispatchQueue.global(qos: .utility).async { for id in todo { _ = image(id) } }
-    }
 }
 
 /// v23 arka plan çizimi (Android `BackgroundRenderer`): tuvalin arka plan resmi ve deseni (kağıt renginin üstünde,

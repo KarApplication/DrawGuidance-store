@@ -78,16 +78,6 @@ object FormulaEval {
         return s.substring(i, k) + tok
     }
 
-    private fun relOfToken(t: String): Rel? = when (t.trim()) {
-        "=" -> Rel.EQ
-        "<", "\\lt" -> Rel.LT
-        ">", "\\gt" -> Rel.GT
-        "\\le", "\\leq", "\\leqslant", "≤" -> Rel.LE
-        "\\ge", "\\geq", "\\geqslant", "≥" -> Rel.GE
-        "\\ne", "\\neq", "≠" -> Rel.NE
-        else -> null
-    }
-
     private fun texOf(code: String): String = when (code) {
         "eq" -> "="; "lt" -> "<"; "gt" -> ">"; "le" -> "\\le "; "ge" -> "\\ge "; "ne" -> "\\neq "
         else -> "="

@@ -61,9 +61,6 @@ internal fun VectorBuilder.wheel(cx: Float, cy: Float, r: Float, spokes: Int = 0
 /** Noktalardan geçen yumuşak kapalı çizgi. */
 internal fun VectorBuilder.blob(vararg xy: Float): VectorBuilder.Part = smooth(*xy, closed = true)
 
-/** Noktalardan geçen yumuşak açık çizgi. */
-internal fun VectorBuilder.curveThrough(vararg xy: Float): VectorBuilder.Part = smooth(*xy, closed = false)
-
 /** Elips üzerindeki nokta ([deg] derece, 0° sağ, y aşağı). */
 internal fun onEllipse(cx: Float, cy: Float, rx: Float, ry: Float, deg: Float): P {
     val a = Math.toRadians(deg.toDouble())

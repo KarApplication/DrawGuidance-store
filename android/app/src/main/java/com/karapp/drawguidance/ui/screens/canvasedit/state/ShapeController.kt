@@ -8,7 +8,6 @@ import com.karapp.drawguidance.data.model.CanvasUi
 import com.karapp.drawguidance.data.model.GraphSpec
 import com.karapp.drawguidance.data.model.ShapeStyle
 import com.karapp.drawguidance.data.model.Stroke
-import com.karapp.drawguidance.ui.drawing.GraphShapes
 import com.karapp.drawguidance.ui.drawing.ShapeEditor
 import com.karapp.drawguidance.ui.drawing.ShapeFactory
 import com.karapp.drawguidance.ui.drawing.ShapeRenderer
@@ -75,8 +74,6 @@ class ShapeController(
         host.startAction(EditMode.SHAPE)
         _arrowFrom.value = bounds
     }
-
-    fun clearArrowFrom() { _arrowFrom.value = null }
 
     /** Kutunun merkezinden [target]'a giden doğrunun kutu kenarından biraz dışarıdaki noktası. */
     private fun edgePoint(box: androidx.compose.ui.geometry.Rect, target: Offset): Offset {

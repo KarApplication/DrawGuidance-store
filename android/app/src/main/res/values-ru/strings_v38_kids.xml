@@ -17,7 +17,6 @@
     <string name="challenge_intro_paint">Уровень %1$d: %2$s! Раскрась картинку ведёрком в цвета точек. Когда закончишь, нажми «Готово».</string>
     <string name="challenge_intro_build">Уровень %1$d: %2$s! Найди картинку в «Добавить фигуру», поставь её на пунктир и раскрась в цвета точек.</string>
 
-    <string name="challenge_tip_brush">Выбери кисточку наверху и медленно веди пальцем по пунктиру.</string>
     <string name="challenge_tip_eraser">Вылез за линию? Выбери ластик и сотри лишнее.</string>
     <string name="challenge_tip_undo">Ошибся? Стрелка «назад» вверху отменяет последний шаг.</string>
     <string name="challenge_tip_paint">Выбери ведёрко, выбери цвет точки и коснись этого места.</string>

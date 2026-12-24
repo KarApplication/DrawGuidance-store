@@ -14,12 +14,8 @@ import kotlin.math.sqrt
  * - az (1–3) eleman seçiliyken çizimi tamamlayacak parçaların önerisi ([ShapeIndex.partialMatches] + [PartFit]).
  */
 object SelectionSuggest {
-    /** Bu kadar ve daha az eleman seçiliyken parça önerilir (şekil bulunamazsa). */
-    const val PART_MAX = 3
     /** Şekil önerisi bu kadar elemandan başlar. */
     const val SHAPE_MIN = 2
-    /** Parça önerisinin en düşük güveni. */
-    const val PART_MIN_CONFIDENCE = 0.42f
     /** Bu kadar elemandan fazlası tek şekil sayılmaz (yalnız vektör şekil ve "tümünü düzelt"). */
     const val MAX_ELEMENTS = 24
 }

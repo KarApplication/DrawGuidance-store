@@ -9,12 +9,6 @@ object Model3DStore {
 
     const val MIME = Gltf3.MIME
 
-    /** v56 3B çizimin (D3 v2) türü. */
-    const val SKETCH_MIME = "application/x-dg-model3d"
-
-    /** Eski (v23) tuval 3B şekil verisinin türü. */
-    const val LEGACY_MIME = SKETCH_MIME
-
     /** 3B çizim kaydı (D3 v2). */
     fun encode(model: Model3D): ByteArray = Model3DCodec.encode(model)
 

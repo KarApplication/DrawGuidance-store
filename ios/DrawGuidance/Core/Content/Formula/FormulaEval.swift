@@ -81,18 +81,6 @@ enum FormulaEval {
         return -1
     }
 
-    private static func relOfToken(_ t: String) -> Rel? {
-        switch t.trimmingCharacters(in: .whitespaces) {
-        case "=": return .EQ
-        case "<", "\\lt": return .LT
-        case ">", "\\gt": return .GT
-        case "\\le", "\\leq", "\\leqslant", "≤": return .LE
-        case "\\ge", "\\geq", "\\geqslant", "≥": return .GE
-        case "\\ne", "\\neq", "≠": return .NE
-        default: return nil
-        }
-    }
-
     private static func codeOf(_ r: Rel) -> String {
         switch r { case .EQ: return "eq"; case .LT: return "lt"; case .GT: return "gt"; case .LE: return "le"; case .GE: return "ge"; case .NE: return "ne" }
     }

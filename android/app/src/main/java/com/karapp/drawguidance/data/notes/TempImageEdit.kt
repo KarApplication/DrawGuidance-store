@@ -162,10 +162,6 @@ object TempCanvases {
         p.edit().putString(KEY_SESSIONS, s.toString()).putString(KEY_RESULTS, r.toString()).apply()
     }
 
-    /** Testler için. */
-    internal fun clearForTest() {
-        sessions.clear(); results.clear(); active.clear()
-    }
 }
 
 /**

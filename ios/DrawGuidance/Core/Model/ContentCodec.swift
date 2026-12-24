@@ -732,8 +732,4 @@ enum LegacyJson {
         (try? JSONDecoder().decode([Stroke].self, from: Data(json.utf8))) ?? []
     }
 
-    static func encodeStrokes(_ strokes: [Stroke]) -> String {
-        guard let d = try? JSONEncoder().encode(strokes) else { return "[]" }
-        return String(decoding: d, as: UTF8.self)
-    }
 }

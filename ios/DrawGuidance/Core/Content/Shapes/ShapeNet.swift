@@ -71,7 +71,6 @@ final class ShapeNet: ShapeClassifier {
     static let IN_DIM = 83
     private static let MAGIC: Int32 = 0x5348_4E54
     static let MODE_NET_VERSION = 1
-    static let V38 = 38
     /// v54: yeni çizim şablonlarıyla yeniden eğitilen ağlar (Android ShapeNet.V54).
     static let V54 = 54
     static func modeNetVersion(_ mode: ShapeMode) -> Int { V54 }

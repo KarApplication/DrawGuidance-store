@@ -83,5 +83,4 @@
     <string name="v51_fx_mixer_hint">아래 물감을 묻혀 브러시 색과 섞어 끌어갑니다.</string>
     <string name="v51_paint_hint">픽셀 기반 브러시: 손을 떼면 아래 물감과 함께 계산됩니다.</string>
     <string name="v51_default">기본값</string>
-    <string name="v51_off">끔</string>
 </resources>

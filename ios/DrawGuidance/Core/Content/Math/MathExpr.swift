@@ -182,9 +182,6 @@ enum MathExpr {
         return r
     }
 
-    static func isTrig(_ fn: String) -> Bool { TRIG.contains(fn) }
-    static func isInvTrig(_ fn: String) -> Bool { INV_TRIG.contains(fn) }
-
     /// Kotlin `round` (yarım çifte).
     private static func roundEven(_ x: Double) -> Double { x.rounded(.toNearestOrEven) }
 

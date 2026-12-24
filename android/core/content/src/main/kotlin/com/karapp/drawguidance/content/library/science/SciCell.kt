@@ -2,32 +2,14 @@ package com.karapp.drawguidance.content.library.science
 
 import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.acos
-import kotlin.math.asin
-import kotlin.math.atan
-import kotlin.math.atan2
 import kotlin.math.cos
-import kotlin.math.exp
-import kotlin.math.floor
-import kotlin.math.hypot
-import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
-import kotlin.math.tan
-
 
 // v64 K13 (biyoloji B2 ve B3): hücre zarı, osmoz, bölünme, organeller; kalıtım, DNA, protein sentezi ve mutasyon.
 
-private const val CYTO: String = "#FDEBD8"
-private const val NUC: String = "#E4DAF5"
-
-/** Zar: çift katlı fosfolipit; [gap] açıklığı (kanal) bırakır. */
-private fun bilayer(p: Pen, x1: Double, x2: Double, y: Double, gx: Double, gw: Double) {
-    val n = ((x2 - x1) / 0.045).toInt()
-    for (i in span(n)) { val x = x1 + 0.0225 + 0.045 * i.toDouble(); if (abs(x - gx) > gw) { for (s in listOf(-1.0, 1.0)) { p.line(x - 0.008, y + s * 0.05, x - 0.008, y + s * 0.008).stroke("#F9A825").wd(0.9); p.line(x + 0.008, y + s * 0.05, x + 0.008, y + s * 0.008).stroke("#F9A825").wd(0.9); p.circle(x, y + s * 0.062, 0.017).fill("#90CAF9").wd(0.7).tag("lipid") } } }
-}
 internal object MembraneModel : SciModel("sci.bio.membrane", "Hücre zarından madde geçişi", 1.4, 1.0, "hücre zarı, difüzyon, osmoz, aktif taşıma, kolaylaştırılmış difüzyon, endositoz, ekzositoz, ATP") {
     override val defs = listOf(optP("kind", "Geçiş", listOf("mb_diffusion", "mb_facilitated", "mb_active", "mb_endo", "mb_exo")), intP("out", "Cd", "Dışarıdaki tanecik", 14.0, 0.0, 24.0), intP("in", "Ci", "İçerideki tanecik", 4.0, 0.0, 24.0), numP("q", "%", "Geçiş aşaması", 50.0, 0.0, 100.0, 5.0))
     override fun shown(d: ParamDef, v: ParamValues): Boolean { val k = v.text("kind"); return if (d.key == "out" || d.key == "in") k != "mb_endo" && k != "mb_exo" else true }

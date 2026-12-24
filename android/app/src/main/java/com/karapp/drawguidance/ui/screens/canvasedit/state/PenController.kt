@@ -109,12 +109,6 @@ class PenController(
         _anchors.value = _anchors.value.dropLast(1).let { l -> if (l.isEmpty()) l else l.dropLast(1) + l.last().copy(bend = null) }
     }
 
-    fun cancelPath() {
-        _anchors.value = emptyList()
-        _pending.value = null
-        bending = null
-    }
-
     fun sample(anchors: List<PenAnchor>, closed: Boolean): List<Offset> = PenPath.sample(anchors, closed)
 
     /** Yolu tamamlayıp şekil olarak ekler; eklenen yol seçili olur ve yeni yol çizilebilir. */

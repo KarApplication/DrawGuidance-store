@@ -37,7 +37,6 @@ struct PhotoHsl: Equatable {
     var isIdentity: Bool { hue.allSatisfy { $0 == 0 } && saturation.allSatisfy { $0 == 0 } && lightness.allSatisfy { $0 == 0 } }
 
     static let CENTERS: [Float] = [0, 30, 60, 120, 180, 240, 275, 315]
-    static let SWATCHES: [UInt32] = [0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF00ACC1, 0xFF1E88E5, 0xFF8E24AA, 0xFFD81B60]
 }
 
 /// v53 renk dengesi: gölgeler/orta tonlar/vurgular × (camgöbeği–kırmızı, macenta–yeşil, sarı–mavi).

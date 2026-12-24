@@ -51,10 +51,6 @@
     <string name="v58_sk_light_pad_hint">लाइट रखने के लिए खींचें</string>
     <string name="v58_sk_layer_opacity">लेयर अपारदर्शिता</string>
     <string name="v58_sk_blend">मिश्रण</string>
-    <string name="v58_sk_blend_normal">सामान्य</string>
-    <string name="v58_sk_blend_multiply">गुणा</string>
-    <string name="v58_sk_blend_screen">स्क्रीन</string>
-    <string name="v58_sk_blend_add">जोड़</string>
     <string name="v58_sk_solo">केवल यह लेयर</string>
     <string name="v58_sk_solo_hint">किसी लेयर को देर तक दबाएँ, बाकी लेयर कुछ समय के लिए छिप जाएँगी</string>
     <string name="v58_sk_video_motion">गति</string>

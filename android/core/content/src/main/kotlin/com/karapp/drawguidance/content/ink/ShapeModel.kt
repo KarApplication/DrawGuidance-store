@@ -296,7 +296,4 @@ internal object ShapeModel {
         return (a0 + a1) + (a2 + a3)
     }
 
-    /** Önizleme için: etiketlerin ham taslakları. */
-    fun sketchesOf(label: String): List<List<Poly>> =
-        Glyphs.sketches.filter { it.first == label }.map { Sketch.renderAll(it.second, 8) }
 }

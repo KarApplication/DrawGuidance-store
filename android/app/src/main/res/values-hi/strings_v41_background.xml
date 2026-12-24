@@ -8,7 +8,5 @@
     <string name="v41_bg_selected_hint">पृष्ठभूमि बदलें, उसकी अपारदर्शिता समायोजित करें या उसे हटाएँ</string>
     <string name="v41_bg_opacity">अपारदर्शिता</string>
     <string name="v41_bg_change">बदलें</string>
-    <string name="v41_bg_remove">हटाएँ</string>
     <string name="v41_bg_element">पृष्ठभूमि</string>
-    <string name="v41_bg_element_none">कोई पृष्ठभूमि नहीं</string>
 </resources>

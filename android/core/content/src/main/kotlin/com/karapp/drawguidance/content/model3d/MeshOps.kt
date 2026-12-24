@@ -2,7 +2,6 @@ package com.karapp.drawguidance.content.model3d
 
 import kotlin.math.abs
 import kotlin.math.max
-import kotlin.math.min
 import kotlin.math.sqrt
 
 /** Ağdaki bir kenar: iki köşenin sırası (küçük önce). */
@@ -342,6 +341,4 @@ object MeshOps {
     /** İki nokta arası (yardımcı). */
     fun dist(a: V3, b: V3): Float = sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z))
 
-    @Suppress("unused")
-    private fun clamp01(x: Float) = min(1f, max(0f, x))
 }

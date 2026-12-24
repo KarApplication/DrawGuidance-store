@@ -357,7 +357,6 @@ final class InboxRepository: ObservableObject {
         return (w, h)
     }
 
-    static let MODEL_MODE = "SKETCH3D"
     static let MODEL_WINDOW = "models"
 
     /// v59 C5 GLB (sürüm 2, uzunluk tutarlı) ya da USDZ (ZIP) imzası (Android `isModel` ile aynı).

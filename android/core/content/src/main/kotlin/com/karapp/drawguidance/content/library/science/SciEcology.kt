@@ -2,21 +2,14 @@ package com.karapp.drawguidance.content.library.science
 
 import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.acos
-import kotlin.math.asin
-import kotlin.math.atan
-import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.exp
-import kotlin.math.floor
 import kotlin.math.hypot
 import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
-import kotlin.math.tan
-
 
 // v64 K13 (biyoloji B4, B5, B7, B8): ekoloji, bitkiler, bağışıklık ve mikrobiyoloji, mikroskopta ölçme.
 
@@ -169,7 +162,6 @@ internal object PhotoRespModel : SciModel("sci.bio.photosynthesis_respiration", 
 /** Stoma: iki bekçi hücresi (iç çeperi kalın), kloroplastlar. [o] açıklık. */
 private fun stomaArt(a: Art, x: Double, y: Double, r: Double, o: Double) { a.flat(ring(x, y, r * (0.12 + 0.6 * o), r * 0.78, 0.0, 30), "#24361B", 0.0); for (s in listOf(-1.0, 1.0)) { val g = r * (0.06 + 0.5 * o); val q = cat(listOf(x, y - r, x + s * (g * 0.8 + r * 0.05), y - r * 0.58, x + s * g, y, x + s * (g * 0.8 + r * 0.05), y + r * 0.58, x, y + r, x + s * (g + r * 0.4), y + r * 0.78, x + s * (g + r * 0.56), y, x + s * (g + r * 0.4), y - r * 0.78), true, 7); a.body(q, "#7FB653", r * 0.13, 5, 1.3); a.line(listOf(x, y - r * 0.93, x + s * (g * 0.8 + r * 0.06), y - r * 0.55, x + s * (g + r * 0.02), y, x + s * (g * 0.8 + r * 0.06), y + r * 0.55, x, y + r * 0.93), "#3F6B25", 2.2); for (i in span(6)) { val t = (i.toDouble() - 2.5) / 3.4; a.ball(x + s * (g * (1 - 0.3 * t * t) + r * 0.3), y + r * 0.8 * t, r * 0.062, r * 0.045, s * 40 * t, "#2F7A2B") }; a.ball(x + s * (g + r * 0.31), y, r * 0.09, r * 0.09, 0.0, "#A58BD6") } }
 private fun note(p: Pen, x: Double, y: Double, s: String, ax: Double, ay: Double) { val t = p.tw(s, 0.04); val side = ax > x + t || ax < x; val lx = pick(ax > x + t, x + t + 0.012, pick(ax < x, x - 0.012, x + t / 2)); p.line(lx, y + pick(side, 0.0, pick(ay > y, 0.03, -0.03)), ax, ay).stroke("#455A64").wd(0.8); p.dot(ax, ay, 0.007, "#455A64"); p.txtL(x, y, s, 0.04) }
-private fun stomaCells(p: Pen, x: Double, y: Double, r: Double, o: Double) { for (s in listOf(-1.0, 1.0)) { val g = r * (0.1 + 0.55 * o); p.smooth(listOf(x, y - r, x + s * (g * 0.8 + r * 0.05), y - r * 0.55, x + s * g, y, x + s * (g * 0.8 + r * 0.05), y + r * 0.55, x, y + r, x + s * (g + r * 0.42), y + r * 0.7, x + s * (g + r * 0.5), y, x + s * (g + r * 0.42), y - r * 0.7), true).fill("#9CCC65").wd(1.3).tag("guard"); for (i in span(3)) { p.oval(x + s * (g + r * 0.25), y - r * 0.4 + r * 0.4 * i.toDouble(), r * 0.08, r * 0.05).fill("#33691E").noStroke() } } }
 internal object LeafModel : SciModel("sci.bio.leaf", "Yaprağın yapısı ve stoma", 1.6, 1.0, "yaprak kesiti, stoma, epidermis, palizat, sünger parankiması, kütikula, terleme, bekçi hücresi") {
     override val defs = listOf(optP("kind", "Görünüm", listOf("lf_section", "lf_stoma")), numP("o", "%", "Stomanın açıklığı", 80.0, 0.0, 100.0, 10.0), togP("hide", "Etiketler", "hide_labels"))
     override fun motionPeriod(v: ParamValues): Double? = 5.0

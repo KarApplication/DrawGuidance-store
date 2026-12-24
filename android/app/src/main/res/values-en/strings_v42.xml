@@ -13,14 +13,6 @@
     <string name="v42_err_share">Share / email</string>
     <string name="v42_err_copied">Report copied. You can send it to us by email or message.</string>
     <string name="v42_err_share_hint">If you can\'t sign in or the server can\'t be reached, copy or share the report and send it to us.</string>
-    <string name="v42_server_title">Server (temporary)</string>
-    <string name="v42_server_hint">Which server the app connects to: the remote server or one running on a computer on your local network.</string>
-    <string name="v42_server_remote">Remote server</string>
-    <string name="v42_server_local">Local network</string>
-    <string name="v42_server_current">Now: %1$s</string>
-    <string name="v42_server_local_hint">Your phone and computer must be on the same Wi-Fi. Run Yerel-Sunucuyu-Baslat.bat on the computer, then enter the address it shows or tap Search network. The connection is unencrypted; use it only on your own network.</string>
-    <string name="v42_server_local_invalid">Only a local network address is allowed (e.g. 192.168.1.20:4747).</string>
-    <string name="v42_server_use">Use this server</string>
     <string name="v42_add_objects">Objects</string>
     <string name="v42_obj_title">Add object</string>
     <string name="v42_obj_hint">Ready-made objects by theme pack and category. Tap to add to the page; you can move, rotate and resize it.</string>

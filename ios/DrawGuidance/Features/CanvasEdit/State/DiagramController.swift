@@ -91,17 +91,6 @@ final class DiagramController: ObservableObject {
         if changed { store.commit(updated, coalesce: coalesce) }
     }
 
-    func addNode(_ strokeId: String, _ text: String) {
-        update(strokeId) { spec in
-            let last = spec.nodes.last
-            let blank = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            let node = DiagramNode(id: Self.newId(spec.nodes.count),
-                                   text: blank ? DiagramCatalog.newNodeText(spec.kind, spec.nodes.count + 1, last?.text) : text,
-                                   x: 0.5, y: 0.5, w: 0.3, h: 0.12, box: last?.box ?? .ROUNDED, role: DiagramCatalog.inheritRole(last?.role))
-            var n = spec; n.nodes = DiagramRenderer.layout(spec.kind, spec.nodes + [node]); return n
-        }
-    }
-
     func addEdge(_ strokeId: String, _ from: String, _ to: String, label: String = "", fromSide: DiagramSide = .AUTO, toSide: DiagramSide = .AUTO) {
         update(strokeId) { spec in
             if from == to || !spec.nodes.contains(where: { $0.id == from }) || !spec.nodes.contains(where: { $0.id == to }) { return spec }

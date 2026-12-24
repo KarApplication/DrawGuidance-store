@@ -305,7 +305,6 @@
     <string name="v59_brush_search">Fırça ara</string>
     <string name="v59_brush_search_none">Eşleşen fırça yok</string>
     <string name="v59_brush_personal">Fırçalarım</string>
-    <string name="v59_brush_save_current">Bu fırçayı kaydet</string>
     <string name="v59_brush_personal_name">Fırça adı</string>
     <string name="v59_brush_personal_empty">Ayarladığınız fırçayı bütün ayarlarıyla buraya kaydedebilirsiniz.</string>
     <string name="v59_brush_personal_delete">Fırçayı sil</string>

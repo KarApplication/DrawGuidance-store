@@ -12,15 +12,8 @@
     <string name="v43_pack_window_shapes">Фигуры</string>
     <string name="v43_pack_window_diagrams">Диаграммы</string>
     <string name="v43_pack_empty">Для этого окна нет загруженного содержимого пакетов.</string>
-    <string name="v43_pen_edit_hint">Точки / линии: перетащите точку или маркер, коснитесь, чтобы выбрать.</string>
-    <string name="v43_pen_point_selected">Точка выбрана: удалите её или переключите угол/кривую.</string>
-    <string name="v43_pen_delete_point">Удалить точку</string>
-    <string name="v43_pen_make_curve">Сделать кривой</string>
-    <string name="v43_pen_make_corner">Сделать углом</string>
-    <string name="v43_pen_edit_shape">Готово и править</string>
     <string name="v43_panel_drag">Перетащите панель (закрепится у края)</string>
     <string name="v43_eyedropper">Пипетка</string>
-    <string name="v43_select_tap">Касанием</string>
     <string name="v43_select_rect">Прямоугольное выделение</string>
     <string name="v43_select_lasso">Свободное выделение</string>
     <string name="v43_harmonize">Согласовать с фоном</string>

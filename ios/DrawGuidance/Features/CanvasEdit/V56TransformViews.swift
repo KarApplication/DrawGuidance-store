@@ -179,33 +179,6 @@ private struct TransformOverlay: View {
     }
 }
 
-private struct V56Chip: View {
-    let label: String
-    var on = false
-    let id: String
-    let action: () -> Void
-    var body: some View {
-        Button(action: action) {
-            Text(label).font(.footnote.weight(.medium)).lineLimit(1)
-                .padding(.horizontal, 10).padding(.vertical, 6)
-                .background(Capsule().fill(on ? Color.accentColor.opacity(0.22) : Color.secondary.opacity(0.10)))
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier(id)
-    }
-}
-
-private struct PanelBox<C: View>: View {
-    @ViewBuilder let content: () -> C
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) { content() }
-            .padding(8)
-            .background(RoundedRectangle(cornerRadius: 18).fill(Color(.systemBackground).opacity(0.95)))
-            .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.secondary.opacity(0.22), lineWidth: 1))
-            .padding(8)
-    }
-}
-
 /// v56 K9 madde 1: Dönüştür alt paneli, simgeli ve yazılı düğmeler, gruplar (Kip, Döndür ve çevir, Yerleştir, Çoğalt).
 struct V56TransformPanelContent: View {
     @ObservedObject var transform: TransformController

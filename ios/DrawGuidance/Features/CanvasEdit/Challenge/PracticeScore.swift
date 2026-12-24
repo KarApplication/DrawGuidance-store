@@ -15,7 +15,6 @@ struct PracticeScore: Equatable {
     static let ZERO = PracticeScore(total: 0, outline: 0, accuracy: 0, coverage: 0, smoothness: 0, speed: nil, hints: 0)
     static let SMOOTH_FULL: Float = 0.05
     static let SMOOTH_ZERO: Float = 0.40
-    static let SMOOTH_BONUS_MAX = 12
     private static let SMOOTH_SAMPLES: Float = 90
 
     static func of(_ parts: ChallengeScore.OutlineParts, smoothness: Int, speed: Int?, hints: Int) -> PracticeScore {

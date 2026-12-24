@@ -25,7 +25,6 @@
     <string name="v40_proof_print">印刷</string>
     <string name="v40_cmyk_hint">可直接印刷的文件：四色印刷油墨（CMYK），300 dpi。透明区域变为纸白。</string>
     <string name="v40_cmyk_saved">印刷文件已保存：%1$s（%2$s）</string>
-    <string name="v40_export_cbz">保存为 CBZ</string>
     <string name="v40_cbz_title">漫画归档（CBZ）</string>
     <string name="v40_cbz_hint">每页一张图片（00001.jpg …）及 ComicInfo.xml，可在漫画阅读器中打开。</string>
     <string name="v40_cbz_format">页面图片</string>

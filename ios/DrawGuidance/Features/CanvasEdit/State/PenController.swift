@@ -77,8 +77,6 @@ final class PenController: ObservableObject {
         if !anchors.isEmpty { anchors[anchors.count - 1].bend = nil }
     }
 
-    func cancelPath() { anchors = []; pending = nil; bending = nil }
-
     func sample(_ anchors: [PenAnchor], closed: Bool) -> [P] { PenPath.sample(anchors, closed: closed) }
 
     func finish(closed: Bool) {

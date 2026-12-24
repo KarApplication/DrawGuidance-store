@@ -20,7 +20,6 @@
     <string name="v50_practice_hint">힌트</string>
     <string name="v50_practice_list">목록</string>
     <string name="v50_practice_close">닫기</string>
-    <string name="v50_practice_score">%1$d / 100</string>
     <string name="v50_practice_best">최고: %1$d</string>
     <string name="v50_practice_hints_used">힌트 %1$d회 사용 (−%2$d점)</string>
     <string name="v50_practice_passed">훌륭해요!</string>

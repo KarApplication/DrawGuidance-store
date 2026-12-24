@@ -13,14 +13,6 @@
     <string name="v42_err_share">共有 / メール</string>
     <string name="v42_err_copied">レポートをコピーしました。メールやメッセージで送ってください。</string>
     <string name="v42_err_share_hint">ログインできない場合やサーバーに接続できない場合は、レポートをコピーまたは共有して送ってください。</string>
-    <string name="v42_server_title">サーバー（一時的）</string>
-    <string name="v42_server_hint">アプリの接続先：リモートサーバー、またはローカルネットワーク内のパソコンで動くサーバー。</string>
-    <string name="v42_server_remote">リモート</string>
-    <string name="v42_server_local">ローカルネットワーク</string>
-    <string name="v42_server_current">現在：%1$s</string>
-    <string name="v42_server_local_hint">スマホとパソコンは同じWi-Fiに接続してください。パソコンでYerel-Sunucuyu-Baslat.batを実行し、表示されたアドレスを入力するか「ネットワークを検索」を押します。通信は暗号化されないので自宅のネットワークだけで使ってください。</string>
-    <string name="v42_server_local_invalid">ローカルネットワークのアドレスのみ入力できます（例：192.168.1.20:4747）。</string>
-    <string name="v42_server_use">このサーバーを使う</string>
     <string name="v42_add_objects">アイテム</string>
     <string name="v42_obj_title">アイテムを追加</string>
     <string name="v42_obj_hint">テーマパックとカテゴリ別のアイテム。タップでページに追加。移動・回転・拡大縮小できます。</string>

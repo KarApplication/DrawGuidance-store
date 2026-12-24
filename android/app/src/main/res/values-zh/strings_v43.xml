@@ -12,15 +12,8 @@
     <string name="v43_pack_window_shapes">形状</string>
     <string name="v43_pack_window_diagrams">图表</string>
     <string name="v43_pack_empty">此窗口没有已下载的扩展包内容。</string>
-    <string name="v43_pen_edit_hint">编辑点/线：拖动点或其控制柄来移动，轻点以选择。</string>
-    <string name="v43_pen_point_selected">已选择点：可删除，或在角点与曲线之间切换。</string>
-    <string name="v43_pen_delete_point">删除点</string>
-    <string name="v43_pen_make_curve">转为曲线</string>
-    <string name="v43_pen_make_corner">转为角点</string>
-    <string name="v43_pen_edit_shape">完成并编辑</string>
     <string name="v43_panel_drag">拖动面板（松开后停靠到边缘）</string>
     <string name="v43_eyedropper">吸管</string>
-    <string name="v43_select_tap">点选</string>
     <string name="v43_select_rect">矩形选择</string>
     <string name="v43_select_lasso">自由选择</string>
     <string name="v43_harmonize">与背景协调</string>

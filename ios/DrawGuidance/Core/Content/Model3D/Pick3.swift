@@ -176,16 +176,6 @@ enum Pick3 {
         return hidden
     }
 
-    static func edgeParam(_ model: Model3D, _ view: View3, _ partIndex: Int, _ edge: EdgeRef, _ sx: Float, _ sy: Float) -> Float {
-        guard model.parts.indices.contains(partIndex) else { return 0.5 }
-        let part = model.parts[partIndex]
-        let t = Transform3.of(part)
-        let sa = view.project(t.apply(part.mesh.vertex(edge.a))), sb = view.project(t.apply(part.mesh.vertex(edge.b)))
-        let dx = sb[0] - sa[0], dy = sb[1] - sa[1]
-        let len2 = dx * dx + dy * dy
-        return len2 < 1e-6 ? 0.5 : (((sx - sa[0]) * dx + (sy - sa[1]) * dy) / len2).coerceIn(0.05, 0.95)
-    }
-
     static func stroke(_ model: Model3D, _ view: View3, _ sx: Float, _ sy: Float, _ radius: Float) -> Int? {
         var s = [Float](repeating: 0, count: 4)
         var best = -1, bestD = radius

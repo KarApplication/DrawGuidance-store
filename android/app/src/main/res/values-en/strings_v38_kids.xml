@@ -17,7 +17,6 @@
     <string name="challenge_intro_paint">Level %1$d: %2$s! Use the paint bucket to paint the picture in the colors of the dots. When you finish, tap Done.</string>
     <string name="challenge_intro_build">Level %1$d: %2$s! Find the picture under Add shape, put it on the dashed line and paint it in the colors of the dots.</string>
 
-    <string name="challenge_tip_brush">Pick the brush at the top and slowly trace the dashed line with your finger.</string>
     <string name="challenge_tip_eraser">Went over the line? Pick the eraser and rub out the extra bit.</string>
     <string name="challenge_tip_undo">Oops? The back arrow at the top undoes your last step.</string>
     <string name="challenge_tip_paint">Pick the paint bucket, choose the color of the dot and tap that spot.</string>

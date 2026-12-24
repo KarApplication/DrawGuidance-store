@@ -83,5 +83,4 @@
     <string name="v51_fx_mixer_hint">Захватывает краску и растягивает её, смешивая с цветом кисти.</string>
     <string name="v51_paint_hint">Пиксельная кисть: мазок рассчитывается вместе с краской под ним, когда вы отпускаете.</string>
     <string name="v51_default">По умолчанию</string>
-    <string name="v51_off">Выкл.</string>
 </resources>

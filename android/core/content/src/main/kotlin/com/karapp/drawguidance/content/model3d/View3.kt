@@ -25,9 +25,6 @@ class Transform3(val m: FloatArray, val n: FloatArray) {
         m[8] * v.x + m[9] * v.y + m[10] * v.z + m[11],
     )
 
-    /** Yön (öteleme olmadan). */
-    fun applyDir(v: V3): V3 = V3(m[0] * v.x + m[1] * v.y + m[2] * v.z, m[4] * v.x + m[5] * v.y + m[6] * v.z, m[8] * v.x + m[9] * v.y + m[10] * v.z)
-
     /** Normal (birim). */
     fun normal(x: Float, y: Float, z: Float, out: FloatArray, o: Int) {
         val a = n[0] * x + n[1] * y + n[2] * z
@@ -71,11 +68,6 @@ class Transform3(val m: FloatArray, val n: FloatArray) {
             )
         }
 
-        /** Döndürmenin tersi (devriği) ile yön: dünya yönünü parçanın döndürülmemiş eksenlerine çevirir. */
-        fun inverseRotate(deg: V3, v: V3): V3 {
-            val r = rotation(deg)
-            return V3(r[0] * v.x + r[3] * v.y + r[6] * v.z, r[1] * v.x + r[4] * v.y + r[7] * v.z, r[2] * v.x + r[5] * v.y + r[8] * v.z)
-        }
     }
 }
 

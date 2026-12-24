@@ -20,7 +20,6 @@
     <string name="v50_practice_hint">提示</string>
     <string name="v50_practice_list">列表</string>
     <string name="v50_practice_close">关闭</string>
-    <string name="v50_practice_score">%1$d / 100</string>
     <string name="v50_practice_best">最佳：%1$d</string>
     <string name="v50_practice_hints_used">使用了 %1$d 次提示（−%2$d 分）</string>
     <string name="v50_practice_passed">太棒了！</string>

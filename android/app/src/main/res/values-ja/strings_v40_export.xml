@@ -25,7 +25,6 @@
     <string name="v40_proof_print">印刷</string>
     <string name="v40_cmyk_hint">印刷用ファイル: プロセス4色（CMYK）、300 dpi。透明部分は紙の白になります。</string>
     <string name="v40_cmyk_saved">印刷用ファイルを保存しました: %1$s（%2$s）</string>
-    <string name="v40_export_cbz">CBZ で保存</string>
     <string name="v40_cbz_title">コミックアーカイブ（CBZ）</string>
     <string name="v40_cbz_hint">各ページを画像（00001.jpg …）と ComicInfo.xml で保存。コミックリーダーで開けます。</string>
     <string name="v40_cbz_format">ページ画像</string>

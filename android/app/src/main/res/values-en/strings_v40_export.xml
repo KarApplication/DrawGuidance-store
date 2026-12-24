@@ -25,7 +25,6 @@
     <string name="v40_proof_print">Print</string>
     <string name="v40_cmyk_hint">Print-ready file: four process inks (CMYK), 300 dpi. Transparent areas become paper white.</string>
     <string name="v40_cmyk_saved">Print file saved: %1$s (%2$s)</string>
-    <string name="v40_export_cbz">Save as CBZ</string>
     <string name="v40_cbz_title">Comic archive (CBZ)</string>
     <string name="v40_cbz_hint">Each page as an image (00001.jpg …) plus ComicInfo.xml; opens in comic readers.</string>
     <string name="v40_cbz_format">Page image</string>

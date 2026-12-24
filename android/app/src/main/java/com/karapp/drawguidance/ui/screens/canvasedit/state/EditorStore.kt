@@ -521,24 +521,6 @@ class EditorStore(
         return state.copy(pages = pages)
     }
 
-    /**
-     * v22 sahnenin kamerası değişti: 3B elemanlar yeni görünümden çizilir (geri alma geçmişine girmez; görünüm ayarı
-     * gibi). [persist] false iken (döndürme sürerken) kaydedilmez; son adımda kaydedilir.
-     */
-    fun applyView(persist: Boolean) {
-        val current = canvas.value ?: return
-        val pages = com.karapp.drawguidance.ui.drawing.Scene3D.syncPages(current.pages, current.guide, current.width, current.height)
-        if (pages != null) {
-            canvas.value = current.copy(pages = pages)
-            visualVersion.value++
-            indexRequests.value = canvas.value?.strokes
-        }
-        if (!persist || sandbox != null) return
-        val c = canvas.value ?: return
-        if (autosave) saveQueue.enqueue(canvasLocalId, c.pages, c.width, c.height, false, null, null, c.layers)
-        else if (pages != null) dirty.value = true
-    }
-
     private fun apply(current: CanvasUi, state0: DocumentState, visual: Boolean = true) {
         val state = synced(current, state0)
         val sizeChanged = state.width != current.width || state.height != current.height

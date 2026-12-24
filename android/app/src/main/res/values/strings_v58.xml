@@ -51,10 +51,6 @@
     <string name="v58_sk_light_pad_hint">Işığı yerleştirmek için sürükleyin</string>
     <string name="v58_sk_layer_opacity">Katman örtücülüğü</string>
     <string name="v58_sk_blend">Karışım</string>
-    <string name="v58_sk_blend_normal">Normal</string>
-    <string name="v58_sk_blend_multiply">Çarp</string>
-    <string name="v58_sk_blend_screen">Ekran</string>
-    <string name="v58_sk_blend_add">Ekle</string>
     <string name="v58_sk_solo">Yalnız bu katman</string>
     <string name="v58_sk_solo_hint">Katmana uzun basınca öteki katmanlar geçici olarak gizlenir</string>
     <string name="v58_sk_video_motion">Hareket</string>

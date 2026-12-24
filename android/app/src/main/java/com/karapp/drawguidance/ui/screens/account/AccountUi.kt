@@ -29,9 +29,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Cake
-import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.ManageAccounts
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Refresh
@@ -65,7 +63,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -342,38 +339,6 @@ fun parseBirthDate(day: String, month: String, year: String): LocalDate? = runCa
     val d = LocalDate.of(year.toInt(), month.toInt(), day.toInt())
     d.takeIf { it.year >= 1900 && !it.isAfter(LocalDate.now()) }
 }.getOrNull()
-
-/** v33 Ayarlar'da sunucu eşitleme durumu: bekleyen işler, katalog sürümü ve son denetim; "Şimdi eşitle". */
-@Composable
-fun SyncStatusCard(vm: AccountViewModel) {
-    val colors = NeuTheme.colors
-    val pending by vm.pendingCount.collectAsState()
-    val online by vm.online.collectAsState()
-    NeuSurface(modifier = Modifier.fillMaxWidth().testTag("sync_card"), elevation = 6.dp) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Icon(Icons.Filled.CloudSync, null, tint = colors.accent)
-                Text(stringResource(R.string.sync_title), style = MaterialTheme.typography.titleMedium)
-            }
-            Text(stringResource(R.string.sync_text), style = MaterialTheme.typography.bodySmall, color = colors.contentMuted)
-            Text(
-                if (pending > 0) stringResource(R.string.sync_pending, pending) else stringResource(R.string.sync_nothing_pending),
-                style = MaterialTheme.typography.bodyMedium, color = if (pending > 0) colors.accent else colors.contentMuted,
-                modifier = Modifier.testTag("sync_pending"),
-            )
-            val last = vm.catalogLastCheck
-            Text(
-                stringResource(
-                    R.string.sync_catalog, vm.catalogVersion,
-                    if (last > 0) DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(last)) else stringResource(R.string.sync_never),
-                ),
-                style = MaterialTheme.typography.bodySmall, color = colors.contentMuted,
-            )
-            if (!online) Text(stringResource(R.string.sync_offline), style = MaterialTheme.typography.bodySmall, color = colors.danger)
-            // v43 elle eşitleme kaldırıldı: eşitleme her zaman kendiliğinden
-        }
-    }
-}
 
 /**
  * v33 Hesap ayarları; v34 düzen: profil başlığı, düzenlenebilir bilgiler (ad, soyad, doğum tarihi), Google'dan alınan

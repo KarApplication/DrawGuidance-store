@@ -255,7 +255,6 @@ enum NotesPanels {
     ]
 
     static func byId(_ id: String) -> Layout? { layouts.first { $0.id == id } }
-    static func isNotesPanel(_ s: Stroke) -> Bool { s.shape?.kind == KIND }
 
     static func style(_ w: Float, _ h: Float) -> ShapeStyle {
         let s = min(w, h)

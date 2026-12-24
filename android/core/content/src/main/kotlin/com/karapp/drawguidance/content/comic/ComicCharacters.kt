@@ -121,9 +121,6 @@ class CharacterDef(val kind: CharKind, val expression: CharExpression, val pose:
 object ComicCharacters {
     const val ID_PREFIX = "chr."
 
-    /** Ayakta duran yetişkinin tasarım birimindeki boyu (eklemede ölçek). */
-    const val STANDING_HEIGHT = 200f
-
     private val shapes = ConcurrentHashMap<String, LibShape>()
     private val defs = ConcurrentHashMap<String, CharacterDef>()
 

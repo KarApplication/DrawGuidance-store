@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v51 cihazlar arası tuval paylaşımı ve canlı yayın (aynı Wi-Fi ağı) -->
 <resources>
-    <string name="v51_share_title">设备间共享</string>
-    <string name="v51_share_open">共享</string>
-    <string name="v51_share_settings_hint">与同一 Wi-Fi 网络中的设备（Android、iPhone、iPad）共享画布和图片，并进行直播</string>
-    <string name="v51_share_open_page">打开共享页面</string>
     <string name="v51_share_this_device">本设备</string>
     <string name="v51_share_device_name">设备名称</string>
     <string name="v51_share_device_name_hint">其他设备将以此名称看到你</string>
@@ -54,7 +50,6 @@
     <string name="v51_share_live_edit">编辑</string>
     <string name="v51_share_settings_title">共享设置</string>
     <string name="v51_share_ask">接收前确认</string>
-    <string name="v51_share_ask_hint">关闭后，来自已连接设备的画布、图片和直播将直接接收</string>
     <string name="v51_share_folder">将收到的画布放入“已共享”文件夹</string>
     <string name="v51_share_folder_hint">收到的画布会集中在我的画布中的单独文件夹里</string>
     <string name="v51_share_smooth">流畅直播</string>
@@ -63,7 +58,6 @@
     <string name="v51_share_platform_ios">iPhone / iPad</string>
     <string name="v51_share_platform_android">Android</string>
     <string name="v51_share_error">连接警告：%1$s</string>
-    <string name="v51_share_how">两台设备必须连接同一 Wi-Fi 网络。应用打开时，设备会自动互相发现；发送或开始直播时会自动建立连接。</string>
     <string name="v51_share_save">保存</string>
     <string name="v51_share_folder_name">已共享</string>
     <string name="v51_share_shared_live_badge">来自直播 · %1$s</string>

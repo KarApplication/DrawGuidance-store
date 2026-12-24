@@ -13,16 +13,13 @@
     <string name="v40_home_kind_simple_art">ابدأ الرسم بسهولة</string>
     <string name="v40_home_kind_simple_notes">ملاحظات سريعة وبسيطة</string>
     <string name="v40_home_kind_kids">تلوين ممتع للأطفال</string>
-    <string name="v40_home_kind_3d">صمّم أشكالًا ثلاثية الأبعاد</string>
     <string name="v40_home_group_simple">بسيط وسهل</string>
     <string name="v40_home_group_advanced">كل الأدوات بين يديك</string>
     <string name="v40_home_most_time_title">الأكثر وقتًا</string>
-    <string name="v40_home_most_time_cd">%1$s، قضيت %2$s</string>
     <string name="v40_time_lt_minute">أقل من دقيقة</string>
     <string name="v40_time_minutes">%1$d د</string>
     <string name="v40_time_hours_minutes">%1$d س %2$d د</string>
     <string name="v40_time_hours">%1$d س</string>
-    <string name="v40_stats_title">ملخص</string>
     <string name="v40_stats_total">الإجمالي</string>
     <string name="v40_stats_week">هذا الأسبوع</string>
     <string name="v40_stats_time">وقت الرسم</string>

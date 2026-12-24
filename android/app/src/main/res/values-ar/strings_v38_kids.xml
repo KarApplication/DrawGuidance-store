@@ -17,7 +17,6 @@
     <string name="challenge_intro_paint">المستوى %1$d: %2$s! لوّن الصورة بدلو الألوان بألوان النقاط. عندما تنتهي اضغط تم.</string>
     <string name="challenge_intro_build">المستوى %1$d: %2$s! ابحث عن الصورة في إضافة شكل، وضعها فوق الخط المتقطع، ثم لوّنها بألوان النقاط.</string>
 
-    <string name="challenge_tip_brush">اختر الفرشاة في الأعلى ومرّر إصبعك ببطء فوق الخط المتقطع.</string>
     <string name="challenge_tip_eraser">خرج خطك عن الحدود؟ اختر الممحاة وامسح الزائد.</string>
     <string name="challenge_tip_undo">أخطأت؟ سهم الرجوع في الأعلى يتراجع عن آخر خطوة.</string>
     <string name="challenge_tip_paint">اختر دلو الألوان، ثم لون النقطة، ثم المس ذلك المكان.</string>

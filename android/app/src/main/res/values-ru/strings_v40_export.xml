@@ -25,7 +25,6 @@
     <string name="v40_proof_print">Печать</string>
     <string name="v40_cmyk_hint">Файл для печати: четыре триадные краски (CMYK), 300 dpi. Прозрачные области станут белым цветом бумаги.</string>
     <string name="v40_cmyk_saved">Файл для печати сохранён: %1$s (%2$s)</string>
-    <string name="v40_export_cbz">Сохранить как CBZ</string>
     <string name="v40_cbz_title">Архив комикса (CBZ)</string>
     <string name="v40_cbz_hint">Каждая страница — отдельное изображение (00001.jpg …) и ComicInfo.xml; открывается в читалках комиксов.</string>
     <string name="v40_cbz_format">Изображение страницы</string>

@@ -83,5 +83,4 @@
     <string name="v51_fx_mixer_hint">下の絵の具を取り、ブラシの色と混ぜて引き伸ばします。</string>
     <string name="v51_paint_hint">ピクセルベースのブラシ: 指を離すと下の絵の具と合わせて計算されます。</string>
     <string name="v51_default">デフォルト</string>
-    <string name="v51_off">オフ</string>
 </resources>

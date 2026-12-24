@@ -19,12 +19,10 @@
     <string name="v41_sub_f_modes">すべてのモード：お絵かき、ノート、マンガ、3D、キッズ</string>
     <string name="v41_sub_f_shapes">すべての図形とダイアグラム</string>
     <string name="v41_sub_f_basic_comic">基本エフェクト、テンプレート、キャラクター、背景</string>
-    <string name="v41_sub_f_sync">Google ログインでクラウド同期</string>
     <string name="v41_sub_f_ads">広告あり</string>
     <string name="v41_sub_f_everything_free">Free のすべて</string>
     <string name="v41_sub_f_bg_removal">画像の背景削除と高度なエフェクト</string>
     <string name="v41_sub_f_ai">3D 描画での AI 提案</string>
     <string name="v41_sub_f_comic">すべてのマンガキャラクター、背景、テンプレート</string>
-    <string name="v41_sub_f_kids">キッズお絵かきミッションのレベル 36〜50</string>
     <string name="v41_sub_f_no_ads">広告なし</string>
 </resources>

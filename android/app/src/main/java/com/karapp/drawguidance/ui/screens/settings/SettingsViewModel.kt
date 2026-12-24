@@ -1,14 +1,11 @@
 package com.karapp.drawguidance.ui.screens.settings
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.karapp.drawguidance.data.settings.ExportSettings
 import com.karapp.drawguidance.data.settings.ExportSettingsStore
 import com.karapp.drawguidance.data.settings.ImageFormat
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
 
 class SettingsViewModel(
     private val exportSettings: ExportSettingsStore,
@@ -46,8 +43,6 @@ class SettingsViewModel(
 
     /** Geliştirici modu: açıkken uygulama günlükleri görüntülenebilir. */
     val developerMode: StateFlow<Boolean> = developer.enabled
-
-    fun setDeveloperMode(value: Boolean) = developer.setEnabled(value)
 
     /** Resim kaydetme ayarları: dizin, varsayılan çözünürlük ve biçim. */
     val export: StateFlow<ExportSettings> = exportSettings.settings

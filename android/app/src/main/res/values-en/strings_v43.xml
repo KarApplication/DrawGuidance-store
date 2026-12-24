@@ -12,15 +12,8 @@
     <string name="v43_pack_window_shapes">Shapes</string>
     <string name="v43_pack_window_diagrams">Diagrams</string>
     <string name="v43_pack_empty">No downloaded package content for this window.</string>
-    <string name="v43_pen_edit_hint">Edit points / lines: drag a point or its handle to move it, tap to select.</string>
-    <string name="v43_pen_point_selected">Point selected: delete it or switch its line between corner and curve.</string>
-    <string name="v43_pen_delete_point">Delete point</string>
-    <string name="v43_pen_make_curve">Make curve</string>
-    <string name="v43_pen_make_corner">Make corner</string>
-    <string name="v43_pen_edit_shape">Finish and edit</string>
     <string name="v43_panel_drag">Drag panel (docks to the nearest side)</string>
     <string name="v43_eyedropper">Eyedropper</string>
-    <string name="v43_select_tap">By tap</string>
     <string name="v43_select_rect">Rectangle select</string>
     <string name="v43_select_lasso">Free select</string>
     <string name="v43_harmonize">Match to background</string>

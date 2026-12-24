@@ -13,14 +13,6 @@
     <string name="v42_err_share">Бөлісу / эл. пошта</string>
     <string name="v42_err_copied">Есеп көшірілді. Оны бізге эл. пошта не хабар арқылы жібере аласыз.</string>
     <string name="v42_err_share_hint">Кіре алмасаңыз не серверге қосылу мүмкін болмаса, есепті көшіріп не бөлісіп, бізге жіберіңіз.</string>
-    <string name="v42_server_title">Сервер (уақытша)</string>
-    <string name="v42_server_hint">Қолданба қай серверге қосылады: қашықтағы сервер немесе жергілікті желіңіздегі компьютерде жұмыс істейтін сервер.</string>
-    <string name="v42_server_remote">Қашықтағы сервер</string>
-    <string name="v42_server_local">Жергілікті желі</string>
-    <string name="v42_server_current">Қазір: %1$s</string>
-    <string name="v42_server_local_hint">Телефон мен компьютер бір Wi-Fi желісінде болуы керек. Компьютерде Yerel-Sunucuyu-Baslat.bat іске қосып, ол көрсеткен мекенжайды енгізіңіз немесе Желіні іздеу түймесін түртіңіз. Байланыс шифрланбаған; тек өз желіңізде қолданыңыз.</string>
-    <string name="v42_server_local_invalid">Тек жергілікті желі мекенжайына рұқсат етіледі (мыс. 192.168.1.20:4747).</string>
-    <string name="v42_server_use">Осы серверді қолдану</string>
     <string name="v42_add_objects">Нысандар</string>
     <string name="v42_obj_title">Нысан қосу</string>
     <string name="v42_obj_hint">Тақырып жинағы мен санат бойынша дайын нысандар. Бетке қосу үшін түртіңіз; оны жылжытуға, бұруға және өлшемін өзгертуге болады.</string>

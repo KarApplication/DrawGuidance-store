@@ -5,7 +5,6 @@ import com.karapp.drawguidance.content.library.Fit
 import com.karapp.drawguidance.content.library.LibCategory
 import com.karapp.drawguidance.content.library.LibShape
 import com.karapp.drawguidance.content.vector.VectorBuilder
-import kotlin.math.asin
 
 /** Fizik: optik, mekanik, elektrik, dalgalar ve ölçüm araçları. */
 internal object Physics {
@@ -30,30 +29,6 @@ internal object Physics {
     }
 
     // ------------------------------------------------------------------ Optik
-
-    /** Çift dışbükey mercek gövdesi: yarı yükseklik [h], merkez yarı kalınlığı [t]. */
-    private fun VectorBuilder.convexLensShape(cx: Float, cy: Float, h: Float, t: Float) {
-        val r = (h * h + t * t) / (2f * t)
-        val a = deg(asin((h / r).toDouble()))
-        path(closed = true) {
-            arcTo(cx + t - r, cy, r, r, -a, 2f * a)
-            arcTo(cx - t + r, cy, r, r, 180f - a, 2f * a)
-        }.fill(Sc.LENS).width(1.2f)
-    }
-
-    /** Çift içbükey mercek: kenar yarı kalınlığı [e], merkez yarı kalınlığı [t]. */
-    private fun VectorBuilder.concaveLensShape(cx: Float, cy: Float, h: Float, e: Float, t: Float) {
-        val s = e - t
-        val r = (h * h + s * s) / (2f * s)
-        val a = deg(asin((h / r).toDouble()))
-        path(closed = true) {
-            moveTo(cx - e, cy - h)
-            lineTo(cx + e, cy - h)
-            arcTo(cx + t + r, cy, r, r, 180f + a, -2f * a)
-            lineTo(cx - e, cy + h)
-            arcTo(cx - t - r, cy, r, r, a, -2f * a)
-        }.fill(Sc.LENS).width(1.2f)
-    }
 
     // v45: convexLens → ParamPhysics.kt (formülle ve tutamakla düzenlenen model)
     // v45: concaveLens → ParamPhysics.kt (formülle ve tutamakla düzenlenen model)

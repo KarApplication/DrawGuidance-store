@@ -305,7 +305,6 @@
     <string name="v59_brush_search">브러시 검색</string>
     <string name="v59_brush_search_none">일치하는 브러시가 없습니다</string>
     <string name="v59_brush_personal">내 브러시</string>
-    <string name="v59_brush_save_current">이 브러시 저장</string>
     <string name="v59_brush_personal_name">브러시 이름</string>
     <string name="v59_brush_personal_empty">설정한 브러시를 모든 설정과 함께 여기에 저장하세요.</string>
     <string name="v59_brush_personal_delete">브러시 삭제</string>

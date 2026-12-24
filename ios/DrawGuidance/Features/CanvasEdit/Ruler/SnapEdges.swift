@@ -15,7 +15,6 @@ final class SnapEdges: @unchecked Sendable {
     private init(_ kinds: [Int], _ data: [Float], _ contourStart: [Int]) { self.kinds = kinds; self.data = data; self.contourStart = contourStart }
 
     var contourCount: Int { contourStart.count - 1 }
-    var segmentCount: Int { kinds.count }
     var isEmpty: Bool { kinds.isEmpty }
 
     /// En yakın konturun sırası (yoksa -1) ve en yakın nokta + uzaklık.

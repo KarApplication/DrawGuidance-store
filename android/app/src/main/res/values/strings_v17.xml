@@ -24,15 +24,6 @@
     <string name="hint_select_empty">Elemana dokunarak seç · boş yerde kaydır</string>
     <string name="hint_add">Eklemek istediğin yere dokun</string>
     <string name="hint_edit_pick">Düzenlemek istediğin elemana dokun</string>
-    <string name="add_here_title">Buraya ekle</string>
-    <string name="context_add_title">Ekle</string>
-    <string name="context_text_title">Yazı</string>
-    <string name="context_shape_title">Şekil</string>
-    <string name="context_ink_title">Çizim</string>
-    <string name="context_formula_title">Formül</string>
-    <string name="context_image_title">Resim</string>
-    <string name="context_diagram_title">Diyagram</string>
-    <string name="context_mixed_title">%1$d eleman seçili</string>
     <string name="text_color">Yazı rengi</string>
     <string name="region_fill_open">Alan boya</string>
     <string name="ink_color">Renk</string>
@@ -46,16 +37,6 @@
     <string name="formula_edit_slots">Katsayıları düzenle</string>
     <string name="formula_write">Formülü yaz</string>
     <string name="group_selection">Grupla</string>
-    <string name="shape_tools_label">Şekil araçları</string>
     <!-- v17: çizim düzeltme -->
-    <string name="fix_line">Düz çizgi</string>
-    <string name="fix_polyline">Düz kenarlar</string>
-    <string name="fix_circle">Daire</string>
-    <string name="fix_ellipse">Elips</string>
-    <string name="fix_triangle">Üçgen</string>
-    <string name="fix_rectangle">Dikdörtgen</string>
-    <string name="fix_square">Kare</string>
-    <string name="fix_polygon">Çokgen</string>
-    <string name="fix_apply_cd">Düzeltmeyi uygula: %1$s</string>
     <string name="no_correction">Bu çizim için düzeltme bulunamadı.</string>
 </resources>

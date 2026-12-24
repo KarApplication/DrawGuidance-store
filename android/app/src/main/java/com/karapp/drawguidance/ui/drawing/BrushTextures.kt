@@ -11,7 +11,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.max
-import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -129,41 +128,6 @@ object BrushTextures {
 
     private val spheres = android.util.LruCache<Int, Bitmap>(12)
     init { com.karapp.drawguidance.platform.DeviceCaps.cache(editor = true) { synchronized(spheres) { spheres.evictAll() } } }
-
-    /**
-     * 3B fırçanın damgası: [color] renginde, sol üstten ışık alan küre (koyu kenar, parlak ışık lekesi). Damgalar sık
-     * dizilince gölgeli bir tüp görünür; ışık yönü sabit olduğu için çizgi boyunca tutarlıdır.
-     */
-    fun sphereStamp(color: Int): Bitmap = synchronized(spheres) {
-        spheres.get(color) ?: run {
-            val size = 64
-            val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-            val pixels = IntArray(size * size)
-            val c = (size - 1) / 2f
-            val r0 = Color.red(color) / 255f; val g0 = Color.green(color) / 255f; val b0 = Color.blue(color) / 255f
-            // Işık yönü (sol üst, kameraya doğru)
-            val lx = -0.45f; val ly = -0.55f; val lz = 0.70f
-            for (y in 0 until size) for (x in 0 until size) {
-                val nx = (x - c) / c; val ny = (y - c) / c
-                val d2 = nx * nx + ny * ny
-                if (d2 >= 1f) { pixels[y * size + x] = 0; continue }
-                val nz = sqrt(1f - d2)
-                val diffuse = max(0f, nx * lx + ny * ly + nz * lz)
-                val shade = 0.28f + 0.82f * diffuse
-                // Parlak yansıma (Blinn-Phong, yarım vektör ≈ ışık + bakış)
-                val hx = lx; val hy = ly; val hz = lz + 1f
-                val hl = sqrt(hx * hx + hy * hy + hz * hz)
-                val spec = max(0f, (nx * hx + ny * hy + nz * hz) / hl).let { it * it }.let { it * it }.let { it * it * it }
-                fun ch(v: Float) = ((v * shade + spec * 0.85f).coerceIn(0f, 1f) * 255).roundToInt()
-                // Kenarda yumuşak kenar yumuşatması
-                val edge = ((1f - sqrt(d2)) * c).coerceIn(0f, 1f)
-                pixels[y * size + x] = Color.argb((edge * 255).roundToInt(), ch(r0), ch(g0), ch(b0))
-            }
-            bitmap.setPixels(pixels, 0, size, 0, 0, size, size)
-            spheres.put(color, bitmap)
-            bitmap
-        }
-    }
 
     /** Merkezde, birim boyutta (≈1×1) şekil yolu. */
     fun shapePath(shape: StampShape): Path = when (shape) {

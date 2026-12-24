@@ -401,8 +401,6 @@ data class Model3D(
     /** Toplam üçgen sayısı (bilgi satırı için). */
     val triangleCount: Int get() = parts.sumOf { p -> p.mesh.faces.sumOf { (it.size - 2).coerceAtLeast(0) } }
 
-    /** v24 görünür parçaların toplam üçgen sayısı. */
-    val visibleTriangles: Int get() = parts.filter { it.visible }.sumOf { p -> p.mesh.faces.sumOf { (it.size - 2).coerceAtLeast(0) } }
 }
 
 /** Dünya kutusu: en küçük ve en büyük köşe. */

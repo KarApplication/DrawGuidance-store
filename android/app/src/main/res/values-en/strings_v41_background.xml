@@ -8,7 +8,5 @@
     <string name="v41_bg_selected_hint">Change the background, adjust its opacity or delete it</string>
     <string name="v41_bg_opacity">Opacity</string>
     <string name="v41_bg_change">Change</string>
-    <string name="v41_bg_remove">Delete</string>
     <string name="v41_bg_element">Background</string>
-    <string name="v41_bg_element_none">No background</string>
 </resources>

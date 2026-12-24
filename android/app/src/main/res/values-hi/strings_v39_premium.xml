@@ -55,8 +55,6 @@
     <string name="v39_home_premium_cta">प्लान देखें</string>
     <string name="v39_challenge_title">ड्रॉइंग चुनौती</string>
     <string name="v39_challenge_body_new">पेंटी तुम्हारा इंतज़ार कर रहा है! ड्रॉइंग चुनौती शुरू करके स्तर पार करें?</string>
-    <string name="v39_challenge_body_resume">तुम बहुत अच्छा कर रहे हो! तुमने %1$d स्तर पार किए।</string>
     <string name="v39_challenge_continue">जारी रखें</string>
     <string name="v39_challenge_resume">अपने स्तर से जारी रखें (%1$d)</string>
-    <string name="v39_challenge_mascot">पेंटी</string>
 </resources>

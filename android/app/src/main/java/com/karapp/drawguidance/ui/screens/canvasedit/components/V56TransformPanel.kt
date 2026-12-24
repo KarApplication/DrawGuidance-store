@@ -4,17 +4,12 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextButton
@@ -40,7 +35,6 @@ import androidx.compose.ui.unit.dp
 import com.karapp.drawguidance.R
 import com.karapp.drawguidance.data.model.TransformFilter
 import com.karapp.drawguidance.data.model.TransformKind
-import com.karapp.drawguidance.data.model.TransformOps
 import com.karapp.drawguidance.data.model.WarpMesh
 import com.karapp.drawguidance.ui.components.NeuChip
 import com.karapp.drawguidance.ui.components.NeuSlider
@@ -439,5 +433,3 @@ fun V56LiquifyBar(controller: LiquifyController, modifier: Modifier = Modifier) 
     }
 }
 
-@Suppress("unused")
-private fun angleLabel(s: com.karapp.drawguidance.data.model.TransformState): Int = TransformOps.angleOf(s.quad).roundToInt()

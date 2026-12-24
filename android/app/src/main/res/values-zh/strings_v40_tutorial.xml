@@ -50,9 +50,7 @@
     <string name="tut40_art_a5_text">拖动所选内容，或用箭头按钮每次移动 1–10 像素；长按元素 5 秒也会进入移动。我们让太阳向山后沉下去。</string>
     <string name="tut40_art_ai_text">线条修正、模板识别（相互靠近的 4 个以上元素）、单笔建议和 AI 设置。</string>
     <string name="tut40_art_ai2_text">画几条线后抬起笔：每条线都会变整齐，相近的端点会连在一起。我们用两段弧画月亮。</string>
-    <string name="tut40_notes_ai_text">把手写转换为文字、一起修正线条以及单笔建议。</string>
     <string name="tut40_comic_ai_text">漫画专用识别（对话气泡、面部表情）、一起修正线条以及单笔建议。</string>
-    <string name="tut40_notes_w4_text">用底部的条带添加、复制、删除页面，并在页面之间切换；长按条带会打开页面滑动条。可从 ⋮ 菜单将笔记另存为 PDF。</string>
     <string name="tut40_comic_p1_text">漫画里的模板、对话气泡、现成角色、特效和速度线都在这个菜单中。</string>
     <string name="tut40_sa_brush">画笔</string>
     <string name="tut40_sa_brush_text">用画笔随意画。颜色和粗细在画笔按钮里选。</string>

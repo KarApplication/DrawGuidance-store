@@ -83,5 +83,4 @@
     <string name="v51_fx_mixer_hint">Picks up paint underneath and drags it, mixed with the brush color.</string>
     <string name="v51_paint_hint">Pixel-based brush: the stroke is computed with the paint underneath when you lift.</string>
     <string name="v51_default">Default</string>
-    <string name="v51_off">Off</string>
 </resources>

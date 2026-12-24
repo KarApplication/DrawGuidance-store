@@ -1,17 +1,8 @@
 // Bu dosya `ios/tools/sci-port/port.py` ile Android `SciCell.kt`'den üretilir; elle değiştirmeyin.
 import Foundation
 
-
 // v64 K13 (biyoloji B2 ve B3): hücre zarı, osmoz, bölünme, organeller; kalıtım, DNA, protein sentezi ve mutasyon.
 
-fileprivate let CYTO: String = "#FDEBD8"
-fileprivate let NUC: String = "#E4DAF5"
-
-/// Zar: çift katlı fosfolipit; [gap] açıklığı (kanal) bırakır. 
-fileprivate func bilayer(_ p: Pen, _ x1: Double, _ x2: Double, _ y: Double, _ gx: Double, _ gw: Double) {
-    let n = ((x2 - x1) / 0.045).toInt()
-    for i in (span(n)) { let x = x1 + 0.0225 + 0.045 * i.toDouble(); if (abs(x - gx) > gw) { for s in ([-1.0, 1.0]) { p.line(x - 0.008, y + s * 0.05, x - 0.008, y + s * 0.008).stroke("#F9A825").wd(0.9); p.line(x + 0.008, y + s * 0.05, x + 0.008, y + s * 0.008).stroke("#F9A825").wd(0.9); p.circle(x, y + s * 0.062, 0.017).fill("#90CAF9").wd(0.7).tag("lipid") } } }
-}
 final class MembraneModel: SciModel {
     static let shared = MembraneModel()
     private init() { super.init("sci.bio.membrane", "Hücre zarından madde geçişi", 1.4, 1.0, "hücre zarı, difüzyon, osmoz, aktif taşıma, kolaylaştırılmış difüzyon, endositoz, ekzositoz, ATP") }

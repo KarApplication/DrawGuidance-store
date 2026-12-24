@@ -20,7 +20,6 @@
     <string name="v50_practice_hint">İpucu</string>
     <string name="v50_practice_list">Liste</string>
     <string name="v50_practice_close">Kapat</string>
-    <string name="v50_practice_score">%1$d / 100</string>
     <string name="v50_practice_best">En iyi: %1$d</string>
     <string name="v50_practice_hints_used">%1$d ipucu kullanıldı (−%2$d puan)</string>
     <string name="v50_practice_passed">Harika!</string>

@@ -305,7 +305,6 @@
     <string name="v59_brush_search">البحث عن فرشاة</string>
     <string name="v59_brush_search_none">لا توجد فرشاة مطابقة</string>
     <string name="v59_brush_personal">فرشاتي</string>
-    <string name="v59_brush_save_current">حفظ هذه الفرشاة</string>
     <string name="v59_brush_personal_name">اسم الفرشاة</string>
     <string name="v59_brush_personal_empty">احفظ الفرشاة التي ضبطتها هنا بكل إعداداتها.</string>
     <string name="v59_brush_personal_delete">حذف الفرشاة</string>

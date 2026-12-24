@@ -51,10 +51,6 @@
     <string name="v58_sk_light_pad_hint">Drag to place the light</string>
     <string name="v58_sk_layer_opacity">Layer opacity</string>
     <string name="v58_sk_blend">Blend</string>
-    <string name="v58_sk_blend_normal">Normal</string>
-    <string name="v58_sk_blend_multiply">Multiply</string>
-    <string name="v58_sk_blend_screen">Screen</string>
-    <string name="v58_sk_blend_add">Add</string>
     <string name="v58_sk_solo">Only this layer</string>
     <string name="v58_sk_solo_hint">Long-press a layer to hide the others for a while</string>
     <string name="v58_sk_video_motion">Motion</string>

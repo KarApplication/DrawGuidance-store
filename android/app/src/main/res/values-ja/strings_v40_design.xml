@@ -13,16 +13,13 @@
     <string name="v40_home_kind_simple_art">かんたんに描き始めよう</string>
     <string name="v40_home_kind_simple_notes">すばやくシンプルなメモ</string>
     <string name="v40_home_kind_kids">子ども向けの楽しいぬりえ</string>
-    <string name="v40_home_kind_3d">3D形状をデザイン</string>
     <string name="v40_home_group_simple">シンプルでかんたん</string>
     <string name="v40_home_group_advanced">すべてのツールを手元に</string>
     <string name="v40_home_most_time_title">いちばん時間をかけた作品</string>
-    <string name="v40_home_most_time_cd">%1$s、%2$s</string>
     <string name="v40_time_lt_minute">1分未満</string>
     <string name="v40_time_minutes">%1$d分</string>
     <string name="v40_time_hours_minutes">%1$d時間%2$d分</string>
     <string name="v40_time_hours">%1$d時間</string>
-    <string name="v40_stats_title">概要</string>
     <string name="v40_stats_total">合計</string>
     <string name="v40_stats_week">今週</string>
     <string name="v40_stats_time">描画時間</string>

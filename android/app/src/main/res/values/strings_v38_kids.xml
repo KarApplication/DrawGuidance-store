@@ -18,7 +18,6 @@
     <string name="challenge_intro_paint">%1$d. seviye: %2$s! Boya kovasıyla resmi renkli noktalardaki renklere boya. Bitince Bitti\'ye dokun.</string>
     <string name="challenge_intro_build">%1$d. seviye: %2$s! Resmi Şekil ekle düğmesinde bul, kesikli çizginin üstüne koy ve noktalardaki renklere boya.</string>
 
-    <string name="challenge_tip_brush">Üstteki fırçayı seç ve parmağınla kesikli çizginin üstünden yavaşça geç.</string>
     <string name="challenge_tip_eraser">Çizgin taştı mı? Silgiyi seç ve fazlasını sil.</string>
     <string name="challenge_tip_undo">Yanlış mı oldu? Üstteki geri ok son yaptığını geri alır.</string>
     <string name="challenge_tip_paint">Boya kovasını seç, noktadaki rengi seç ve o yere dokun.</string>

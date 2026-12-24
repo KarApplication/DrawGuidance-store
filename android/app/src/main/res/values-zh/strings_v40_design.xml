@@ -13,16 +13,13 @@
     <string name="v40_home_kind_simple_art">轻松开始绘画</string>
     <string name="v40_home_kind_simple_notes">快速简洁的笔记</string>
     <string name="v40_home_kind_kids">儿童趣味涂色</string>
-    <string name="v40_home_kind_3d">设计 3D 形状</string>
     <string name="v40_home_group_simple">简单易用</string>
     <string name="v40_home_group_advanced">所有工具尽在手中</string>
     <string name="v40_home_most_time_title">投入时间最多的作品</string>
-    <string name="v40_home_most_time_cd">%1$s，已用 %2$s</string>
     <string name="v40_time_lt_minute">不到 1 分钟</string>
     <string name="v40_time_minutes">%1$d 分钟</string>
     <string name="v40_time_hours_minutes">%1$d 小时 %2$d 分钟</string>
     <string name="v40_time_hours">%1$d 小时</string>
-    <string name="v40_stats_title">概览</string>
     <string name="v40_stats_total">总数</string>
     <string name="v40_stats_week">本周</string>
     <string name="v40_stats_time">绘画时间</string>

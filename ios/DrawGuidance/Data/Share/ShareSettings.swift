@@ -41,7 +41,6 @@ final class ShareSettings: ObservableObject {
     func setAskBeforeReceive(_ on: Bool) { askBeforeReceive = on; defaults.set(on, forKey: Self.KEY_ASK) }
     func setDiscoverable(_ on: Bool) { discoverable = on; defaults.set(on, forKey: Self.KEY_VISIBLE) }
     func setLiveSmooth(_ on: Bool) { liveSmooth = on; defaults.set(on, forKey: Self.KEY_SMOOTH) }
-    func setAskBeforeLive(_ on: Bool) { askBeforeLive = on; defaults.set(on, forKey: Self.KEY_ASK_LIVE) }
     func setLiveAutoOpen(_ on: Bool) { liveAutoOpen = on; defaults.set(on, forKey: Self.KEY_LIVE_OPEN) }
 
     /// Yayın karelerinin aralığı (saniye).

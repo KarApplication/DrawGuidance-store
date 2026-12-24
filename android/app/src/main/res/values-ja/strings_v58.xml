@@ -51,10 +51,6 @@
     <string name="v58_sk_light_pad_hint">ドラッグしてライトを配置</string>
     <string name="v58_sk_layer_opacity">レイヤーの不透明度</string>
     <string name="v58_sk_blend">描画モード</string>
-    <string name="v58_sk_blend_normal">通常</string>
-    <string name="v58_sk_blend_multiply">乗算</string>
-    <string name="v58_sk_blend_screen">スクリーン</string>
-    <string name="v58_sk_blend_add">加算</string>
     <string name="v58_sk_solo">このレイヤーのみ</string>
     <string name="v58_sk_solo_hint">レイヤーを長押しすると他のレイヤーが一時的に隠れます</string>
     <string name="v58_sk_video_motion">動き</string>

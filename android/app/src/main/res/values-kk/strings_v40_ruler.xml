@@ -14,14 +14,11 @@
     <string name="v40_ruler_unit">Бірлік</string>
     <string name="v40_ruler_scale">Масштаб</string>
     <string name="v40_ruler_type">Сызғыш түрі</string>
-    <string name="v40_ruler_hint">Жиекке жақын салыңыз, сызық соған ереді. Жылжыту үшін денесін сүйреңіз, екі саусақпен бұраңыз.</string>
-    <string name="v40_compass_hint">Қай жерде салсаңыз да, сызық шеңберге ереді. Жылжыту үшін түйреуішті сүйреңіз, радиусты тұтқамен өзгертіңіз.</string>
     <string name="v40_template_pick_hint">Кенептегі пішінді түртіңіз немесе кітапханадан таңдаңыз</string>
     <string name="v40_template_library">Кітапханадан</string>
     <string name="v40_template_lock">Құлыптау</string>
     <string name="v40_template_unlock">Құлпын ашу</string>
     <string name="v40_template_hint">Үлгінің жиектеріне жақын салыңыз; оны тұтқалармен жылжытып, өлшемін өзгертіңіз.</string>
-    <string name="v40_template_none">Мұнда пішін жоқ</string>
     <string name="v40_help_ruler">Сызғышты ашады: жиегіне жақын салынған сызықтар жиекке ереді. Түрін, бірлігін және масштабын сызғыштың қасындағы түймелермен өзгертіңіз.</string>
     <string name="v40_help_template">Пішін үлгісін ашады: пішінді түртіңіз не кітапханадан таңдаңыз; жиектеріне жақын салынған сызықтар оларға ереді.</string>
 </resources>

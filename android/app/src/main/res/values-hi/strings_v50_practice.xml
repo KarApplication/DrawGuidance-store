@@ -20,7 +20,6 @@
     <string name="v50_practice_hint">संकेत</string>
     <string name="v50_practice_list">सूची</string>
     <string name="v50_practice_close">बंद करें</string>
-    <string name="v50_practice_score">%1$d / 100</string>
     <string name="v50_practice_best">सर्वश्रेष्ठ: %1$d</string>
     <string name="v50_practice_hints_used">%1$d संकेत उपयोग किए (−%2$d अंक)</string>
     <string name="v50_practice_passed">शानदार!</string>

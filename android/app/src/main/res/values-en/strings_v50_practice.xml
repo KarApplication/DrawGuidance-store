@@ -20,7 +20,6 @@
     <string name="v50_practice_hint">Hint</string>
     <string name="v50_practice_list">List</string>
     <string name="v50_practice_close">Close</string>
-    <string name="v50_practice_score">%1$d / 100</string>
     <string name="v50_practice_best">Best: %1$d</string>
     <string name="v50_practice_hints_used">%1$d hint(s) used (−%2$d points)</string>
     <string name="v50_practice_passed">Great!</string>

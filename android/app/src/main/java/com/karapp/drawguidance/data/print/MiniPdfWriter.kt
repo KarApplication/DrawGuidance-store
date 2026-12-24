@@ -53,13 +53,6 @@ class MiniPdfWriter(out: OutputStream, private val title: String? = null) {
         }
     }
 
-    /** RGB resimli sayfa ([rgbRows] satır başına 3 bayt yazar). */
-    fun addRgbPage(
-        pageWidth: Float, pageHeight: Float, width: Int, height: Int,
-        left: Float = 0f, top: Float = 0f, drawWidth: Float = pageWidth, drawHeight: Float = pageHeight,
-        rgbRows: (OutputStream) -> Unit,
-    ) = addImagePage(pageWidth, pageHeight, width, height, "/DeviceRGB", left, top, drawWidth, drawHeight, rgbRows)
-
     private fun addImagePage(
         pageWidth: Float, pageHeight: Float, width: Int, height: Int, colorSpace: String,
         left: Float, top: Float, drawWidth: Float, drawHeight: Float,

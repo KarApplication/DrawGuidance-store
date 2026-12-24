@@ -436,22 +436,6 @@ final class EditorStore: ObservableObject {
         var s = state; s.pages = pages; return s
     }
 
-    /// v22 sahnenin kamerası değişti: 3B elemanlar yeni görünümden çizilir.
-    func applyView(persist: Bool) {
-        guard let current = canvas else { return }
-        let pages = Scene3D.syncPages(current.pages, current.guide, current.width, current.height)
-        if let pages {
-            var c = current; c.pages = pages
-            canvas = c
-            visualVersion += 1
-            requestIndex()
-        }
-        if !persist || sandbox != nil { return }
-        guard let c = canvas else { return }
-        if autosave { saveQueue?.enqueue(canvasLocalId, c.pages, c.width, c.height, false, nil, nil, c.layers) }
-        else if pages != nil { dirty = true }
-    }
-
     private func apply(_ current: CanvasUi, _ state0: DocumentState, visual: Bool = true) {
         let state = synced(current, state0)
         let sizeChanged = state.width != current.width || state.height != current.height

@@ -132,18 +132,6 @@ class DiagramController(
         if (changed) store.commit(updated, coalesce = coalesce)
     }
 
-    /** Diyagrama yeni adım (düğüm) ekler; yerleşim türe göre yeniden hesaplanır. */
-    fun addNode(strokeId: String, text: String) = update(strokeId) { spec ->
-        val id = "n${spec.nodes.size + 1}-${UUID.randomUUID().toString().take(4)}"
-        val last = spec.nodes.lastOrNull()
-        val node = DiagramNode(
-            id = id, text = text.ifBlank { DiagramCatalog.newNodeText(spec.kind, spec.nodes.size + 1, last?.text) },
-            x = 0.5f, y = 0.5f, w = 0.3f, h = 0.12f,
-            box = last?.box ?: DiagramBox.ROUNDED, role = DiagramCatalog.inheritRole(last?.role),
-        )
-        spec.copy(nodes = DiagramRenderer.layout(spec.kind, spec.nodes + node))
-    }
-
     /** Ok ekler; aynı ok varsa yalnızca bağlandığı tarafları günceller. */
     fun addEdge(
         strokeId: String, from: String, to: String, label: String = "",
@@ -197,14 +185,6 @@ class DiagramController(
                 else n.copy(role = if (n.role == "focal") null else "focal")
             })
         }
-    }
-
-    /** Odaktaki adım vurgulu mu (null: vurgulanamaz). */
-    fun focusedFocal(): Boolean? {
-        val spec = selected.value?.diagram ?: return null
-        val focus = _focus.value as? DiagramFocus.Node ?: return null
-        val node = spec.nodes.firstOrNull { it.id == focus.id } ?: return null
-        return if (DiagramCatalog.isStructural(node.role)) null else node.role == "focal"
     }
 
     fun setNodeBox(strokeId: String, nodeId: String, box: DiagramBox) = update(strokeId) { spec ->
