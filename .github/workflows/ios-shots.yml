@@ -51,15 +51,16 @@ jobs:
               sys.exit("uygun simülatör yok")
           P
 
+      # Reklam paketlerinin indirilmesi 429 ile reddedilebilir; ayrıntı betikte
+      - name: Swift paketleri
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/spm-hazirla.sh
+
       - name: Derle
         run: |
           mkdir -p build
-          # Paket indirmesi geçici olarak reddedilebilir (GitHub 429): birkaç kez denenir
-          for i in 1 2 3 4 5 6; do
-            xcodebuild -resolvePackageDependencies -project DrawGuidance.xcodeproj -scheme DrawGuidance -derivedDataPath build/sim > build/spm.log 2>&1 && break
-            tail -3 build/spm.log; sleep $((i * 60))
-          done
-          xcodebuild build -project DrawGuidance.xcodeproj -scheme DrawGuidance -configuration Debug \
+          xcodebuild build -project DrawGuidance.xcodeproj -scheme DrawGuidance -clonedSourcePackagesDirPath build/spm -configuration Debug \
             -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build/sim CODE_SIGNING_ALLOWED=NO DG_GOOGLE_URL_SCHEME="" \
             > build/sim.log 2>&1 || { grep -E "error:" build/sim.log | sort -u | head -60; tail -20 build/sim.log; exit 1; }
 

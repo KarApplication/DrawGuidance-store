@@ -92,11 +92,17 @@ jobs:
           echo "udid=$ID" >> "$GITHUB_OUTPUT"
           xcrun simctl list devices | grep "$ID"
 
+      # Reklam paketlerinin indirilmesi 429 ile reddedilebilir; ayrıntı betikte
+      - name: Swift paketleri
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/spm-hazirla.sh
+
       - name: Cihaz için Release derleme (imzasız)
         if: ${{ !inputs.ui_only && !inputs.quick && !inputs.tests_only }}
         run: |
           mkdir -p build
-          xcodebuild build -project DrawGuidance.xcodeproj -scheme DrawGuidance \
+          xcodebuild build -project DrawGuidance.xcodeproj -scheme DrawGuidance -clonedSourcePackagesDirPath build/spm \
             -configuration Release -sdk iphoneos -destination "generic/platform=iOS" \
             -derivedDataPath build/dd \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
@@ -126,7 +132,7 @@ jobs:
         if: ${{ inputs.quick }}
         run: |
           mkdir -p build/diag
-          xcodebuild build -project DrawGuidance.xcodeproj -scheme DrawGuidance -configuration Debug \
+          xcodebuild build -project DrawGuidance.xcodeproj -scheme DrawGuidance -clonedSourcePackagesDirPath build/spm -configuration Debug \
             -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build/sim \
             CODE_SIGNING_ALLOWED=NO DG_GOOGLE_URL_SCHEME="$DG_GOOGLE_URL_SCHEME" > build/diag/sim-build.log 2>&1 || { grep -E "error:" build/diag/sim-build.log | sort -u | head -80; tail -30 build/diag/sim-build.log; exit 1; }
           grep -E "warning:.*(never|unused|deprecated)" build/diag/sim-build.log | sort -u | head -20 || true
@@ -153,7 +159,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p build/diag
-          xcodebuild build -project DrawGuidance.xcodeproj -scheme DrawGuidance -configuration Debug \
+          xcodebuild build -project DrawGuidance.xcodeproj -scheme DrawGuidance -clonedSourcePackagesDirPath build/spm -configuration Debug \
             -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build/sim \
             CODE_SIGNING_ALLOWED=NO DG_GOOGLE_URL_SCHEME="$DG_GOOGLE_URL_SCHEME" > build/diag/sim-build.log 2>&1 || { tail -30 build/diag/sim-build.log; exit 1; }
           UDID=${{ steps.sim.outputs.udid }}
@@ -192,7 +198,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p build
-          xcodebuild test -project DrawGuidance.xcodeproj -scheme DrawGuidance \
+          xcodebuild test -project DrawGuidance.xcodeproj -scheme DrawGuidance -clonedSourcePackagesDirPath build/spm \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath build/TestResults.xcresult \
             ${{ inputs.ui_only && '-only-testing:DrawGuidanceUITests' || '' }} \
@@ -300,15 +306,16 @@ jobs:
           PY
           xcodegen generate
 
+      # Reklam paketlerinin indirilmesi 429 ile reddedilebilir; ayrıntı betikte
+      - name: Swift paketleri
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/spm-hazirla.sh
+
       - name: Arşivle
         run: |
           mkdir -p build
-          # Paket indirmesi geçici olarak reddedilebilir (GitHub 429): birkaç kez denenir
-          for i in 1 2 3 4 5; do
-            xcodebuild -resolvePackageDependencies -project DrawGuidance.xcodeproj -scheme DrawGuidance > build/spm.log 2>&1 && break
-            tail -3 build/spm.log; sleep $((i * 60))
-          done
-          xcodebuild archive -project DrawGuidance.xcodeproj -scheme DrawGuidance -configuration Release \
+          xcodebuild archive -project DrawGuidance.xcodeproj -scheme DrawGuidance -clonedSourcePackagesDirPath build/spm -configuration Release \
             -destination "generic/platform=iOS" -archivePath build/DrawGuidance.xcarchive \
             OTHER_CODE_SIGN_FLAGS="--keychain $SIGN_KEYCHAIN" \
             DG_GOOGLE_URL_SCHEME="$DG_GOOGLE_URL_SCHEME" > build/archive.log 2>&1 \
