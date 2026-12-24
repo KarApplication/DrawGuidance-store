@@ -115,6 +115,7 @@ def extend(categories, b):
         mode = path[0] if path[0].startswith('mode_') else ''
         if mode and cid != 'notes': t['mode'] = b.text(mode)
         t['how'] = steps(cid, key, nm, path, how)
+        if len([x for x in path if cid != 'notes' or x not in ('mode_add', 'mode_edit_pick')]) > 1: t['where'] = steps(cid, key, nm, path, ['path'])[0]
         t['tips'] = [b.phrase(h, None, nm) for h in (['tip_multi', 'tip_undo'] if 'select_first' in how else ['tip_undo'])]
         if options: t['options'] = options
         group['tools'].append(t)
