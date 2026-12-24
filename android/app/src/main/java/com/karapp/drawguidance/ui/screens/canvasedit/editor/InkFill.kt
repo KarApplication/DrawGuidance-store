@@ -49,6 +49,8 @@ object InkFill {
         val out = ArrayList<Stroke>(strokes.size + ids.size)
         val existing = strokes.filter { it.id.startsWith(PREFIX) }.associateBy { it.id.removePrefix(PREFIX) }
         for (s in strokes) {
+            // Kement dolgu zaten dolu bir alandır: altına dolgu konmaz (görünmezdi), kendi rengi değişir
+            if (s.id in ids && s.brushType == BrushType.LASSO_FILL) { out += s.copy(colorHex = colorHex); continue }
             if (s.id.startsWith(PREFIX) && s.id.removePrefix(PREFIX) in ids) {
                 val shape = s.shape ?: continue
                 out += s.copy(colorHex = colorHex, shape = shape.copy(style = shape.style.copy(fillColorHex = colorHex, strokeColorHex = colorHex)))
@@ -63,6 +65,12 @@ object InkFill {
             out += s
         }
         return out
+    }
+
+    /** Gradyan için kement dolgular ([ids]) aynı kimlikle dolgulu serbest şekle çevrilir (kement dolgu tek renk tutar). */
+    fun lassoToShapes(strokes: List<Stroke>, ids: Set<String>, colorHex: String): List<Stroke> = strokes.map { s ->
+        if (s.id !in ids || s.brushType != BrushType.LASSO_FILL) s
+        else fill(s, colorHex)?.copy(id = s.id, groupId = s.groupId, layerId = s.layerId, opacity = s.opacity, clip = s.clip) ?: s
     }
 
     /** Çizginin içini kaplayan dolgu şekli (çizginin altında, kenarı görünmez). */

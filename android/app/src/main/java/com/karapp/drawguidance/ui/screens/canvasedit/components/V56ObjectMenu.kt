@@ -141,6 +141,8 @@ private fun AlignPanel(viewModel: CanvasEditViewModel) {
 private fun V56EffectDialog(viewModel: CanvasEditViewModel, effect: V56Arrange.Effect, onClose: () -> Unit) {
     var amount by remember(effect) { mutableFloatStateOf(V56Arrange.default(effect)) }
     LaunchedEffect(effect, amount) { viewModel.previewEffect(effect, amount) }
+    // Sekme kapatılırsa da önizleme biter (uygulandıysa etkisiz)
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { viewModel.cancelEffect() } }
     val label = stringResource(when (effect) { V56Arrange.Effect.TWIRL -> R.string.v56_fx_twirl; V56Arrange.Effect.PUCKER -> R.string.v56_fx_pucker; V56Arrange.Effect.BLOAT -> R.string.v56_fx_bloat })
     InlineDialog(
         onDismissRequest = { viewModel.cancelEffect(); onClose() }, containerColor = NeuTheme.colors.background,

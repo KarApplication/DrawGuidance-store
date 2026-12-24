@@ -120,6 +120,9 @@ fun repeatLabel(k: RepeatKind): String = stringResource(
 fun V56RepeatDialog(viewModel: CanvasEditViewModel, initial: RepeatSpec, onClose: () -> Unit) {
     var spec by remember(initial) { mutableStateOf(initial) }
     LaunchedEffect(spec) { viewModel.previewRepeat(spec) }
+    // Pencere Tamam ya da İptal olmadan (sekme kapatılarak) giderse önizleme biter; asılı kalan önizleme sonraki çizimleri geri alıyordu
+    val applied = remember { booleanArrayOf(false) }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { if (!applied[0]) viewModel.cancelRepeatPreview() } }
     @Composable
     fun slider(text: String, value: Float, range: ClosedFloatingPointRange<Float>, tag: String, set: (Float) -> Unit) {
         Text(text, style = MaterialTheme.typography.bodySmall)
@@ -162,7 +165,7 @@ fun V56RepeatDialog(viewModel: CanvasEditViewModel, initial: RepeatSpec, onClose
                 Text(stringResource(R.string.v56_repeat_live_hint), style = MaterialTheme.typography.bodySmall, color = NeuTheme.colors.contentMuted)
             }
         },
-        confirmButton = { TextButton(onClick = { viewModel.applyRepeat(spec); onClose() }, modifier = Modifier.testTag("v56_repeat_apply")) { Text(stringResource(R.string.ok_button)) } },
+        confirmButton = { TextButton(onClick = { applied[0] = true; viewModel.applyRepeat(spec); onClose() }, modifier = Modifier.testTag("v56_repeat_apply")) { Text(stringResource(R.string.ok_button)) } },
         dismissButton = { TextButton(onClick = { viewModel.cancelRepeatPreview(); onClose() }) { Text(stringResource(R.string.cancel_button)) } },
     )
 }

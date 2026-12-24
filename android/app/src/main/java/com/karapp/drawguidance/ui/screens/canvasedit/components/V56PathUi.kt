@@ -111,6 +111,9 @@ fun effectLabel(kind: EffectKind): Int = when (kind) {
 fun V56EffectsDialog(viewModel: CanvasEditViewModel, onClose: () -> Unit) {
     var list by remember { mutableStateOf(viewModel.selectedEffects()) }
     LaunchedEffect(list) { viewModel.previewEffects(list) }
+    // Sekme kapatılırsa da önizleme biter (bkz. V56RepeatDialog)
+    val applied = remember { booleanArrayOf(false) }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { if (!applied[0]) viewModel.cancelEffectsPreview() } }
     val muted = NeuTheme.colors.contentMuted
     InlineDialog(
         onDismissRequest = { viewModel.cancelEffectsPreview(); onClose() }, containerColor = NeuTheme.colors.background,
@@ -156,7 +159,7 @@ fun V56EffectsDialog(viewModel: CanvasEditViewModel, onClose: () -> Unit) {
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { viewModel.applyEffects(list); onClose() }, modifier = Modifier.testTag("v56_fx_list_apply")) { Text(stringResource(R.string.ok_button)) } },
+        confirmButton = { TextButton(onClick = { applied[0] = true; viewModel.applyEffects(list); onClose() }, modifier = Modifier.testTag("v56_fx_list_apply")) { Text(stringResource(R.string.ok_button)) } },
         dismissButton = { TextButton(onClick = { viewModel.cancelEffectsPreview(); onClose() }) { Text(stringResource(R.string.cancel_button)) } },
     )
 }

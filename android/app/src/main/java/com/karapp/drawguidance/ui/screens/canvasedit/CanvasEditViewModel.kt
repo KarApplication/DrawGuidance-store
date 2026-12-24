@@ -1716,8 +1716,10 @@ class CanvasEditViewModel(
             val updated = if (paint.gradient != null) {
                 val g = paint.gradient
                 val avg = String.format("#%06X", com.karapp.drawguidance.ui.drawing.Gradients.average(g) and 0xFFFFFF)
-                val withInk = com.karapp.drawguidance.ui.screens.canvasedit.editor.InkFill.apply(strokes, ink, avg)
-                val fillIds = (targets - ink) + ink.map { com.karapp.drawguidance.ui.screens.canvasedit.editor.InkFill.PREFIX + it }
+                val lassos = strokes.filter { it.id in ink && it.brushType == BrushType.LASSO_FILL }.mapTo(HashSet()) { it.id }
+                val base = com.karapp.drawguidance.ui.screens.canvasedit.editor.InkFill.lassoToShapes(strokes, lassos, avg)
+                val withInk = com.karapp.drawguidance.ui.screens.canvasedit.editor.InkFill.apply(base, ink - lassos, avg)
+                val fillIds = (targets - ink) + lassos + (ink - lassos).map { com.karapp.drawguidance.ui.screens.canvasedit.editor.InkFill.PREFIX + it }
                 ElementOps.fillGradient(withInk, fillIds, g)
             } else {
                 val hex = paint.colorHex ?: return null
@@ -3527,6 +3529,8 @@ class CanvasEditViewModel(
 
     private fun beginDrawPreset(kind: String) {
         cancelDrawPreset()
+        // Açık kalan boya kutusu/gradyan gibi araç kapanır; yoksa ilk çizgi çizmek yerine sayfayı kaydırıyordu
+        exclusiveTool(ToolSlot.BRUSH)
         presetPrevBrush = brush.settings.value
         presetPrevLayer = store.activeLayer.value
         _drawPreset.value = kind

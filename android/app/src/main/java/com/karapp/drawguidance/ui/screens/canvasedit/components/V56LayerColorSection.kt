@@ -182,6 +182,7 @@ fun V56LayerColorSection(viewModel: CanvasEditViewModel, modifier: Modifier = Mo
 @Composable
 fun V56ColorAdjustDialog(viewModel: CanvasEditViewModel, onDismiss: () -> Unit) {
     var adj by remember { mutableStateOf(ColorAdjust()) }
+    DisposableEffect(Unit) { onDispose { viewModel.cancelColorAdjust() } }
     InlineDialog(
         onDismissRequest = { viewModel.cancelColorAdjust(); onDismiss() }, containerColor = NeuTheme.colors.background,
         title = { Text(stringResource(R.string.v56_color_adjust)) },

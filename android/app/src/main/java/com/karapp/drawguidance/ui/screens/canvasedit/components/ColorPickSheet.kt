@@ -247,7 +247,7 @@ fun KidsPalette(selectedHex: String?, onColor: (String) -> Unit, modifier: Modif
                                 androidx.compose.foundation.shape.CircleShape,
                             )
                             .clickable { onColor(hex) }
-                            .semantics { contentDescription = name; if (selected) this.selected = true },
+                            .semantics { contentDescription = com.karapp.drawguidance.i18n.I18n.tr(name); if (selected) this.selected = true },
                     )
                 }
             }

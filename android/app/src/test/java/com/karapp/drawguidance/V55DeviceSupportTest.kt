@@ -66,8 +66,8 @@ class V55DeviceSupportTest {
 
     @Test fun versionIs55() {
         val gradle = File("build.gradle.kts").readText()
-        // v64: sürüm 64 / 1.17.0 (vektörel ve sanatsal çizimin ayrılması)
-        assertTrue(gradle.contains("versionCode = 64"))
-        assertTrue(gradle.contains("versionName = \"1.17.0\""))
+        // v64: sürüm 65 / 1.17.1 (64 Play'e yüklendi; düzeltmeler)
+        assertTrue(gradle.contains("versionCode = 65"))
+        assertTrue(gradle.contains("versionName = \"1.17.1\""))
     }
 }

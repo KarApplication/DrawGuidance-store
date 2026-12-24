@@ -1,0 +1,457 @@
+# Stüdyo videolarının anlatımı (film.py). "= örnek.adım|8 dilde ad"; altında her söz için "@başlangıç" ve 8 dilde metin (tr en zh ja ko ru ar hi).
+# Başlangıç: adımın başı (@), adımdaki n'inci araç işareti (@lasso#2, sondan: #-1) ya da betikteki beat() (@beat#1).
+# {ad}: uygulamadaki düğmenin o dildeki adı (film.py NAMES).
+! art-lighthouse|Kement dolgu, fırçalar, gradyan ve ışık katmanıyla adım adım boyanan bir gece manzarası.|A night landscape painted step by step with lasso fill, brushes, a gradient and a light layer.|用套索填充、画笔、渐变和光照图层一步步画出的夜景。|なげなわ塗り、ブラシ、グラデーション、光レイヤーで順を追って描く夜の風景です。|올가미 채우기, 브러시, 그라디언트, 빛 레이어로 차근차근 그리는 밤 풍경입니다.|Ночной пейзаж, шаг за шагом нарисованный заливкой лассо, кистями, градиентом и слоем света.|منظر ليلي يُرسم خطوة بخطوة بالتعبئة بالحبل والفرش والتدرّج وطبقة الضوء.|लैसो भराव, ब्रश, ग्रेडिएंट और रोशनी परत से क़दम-दर-क़दम बना रात का दृश्य।
+= art-lighthouse.sky|Gökyüzü|Sky|天空|空|하늘|Небо|السماء|आसमान
+@
+{edit} menüsünden {gradient} aracını aç. Laciverti, moru, pembeyi ve şeftali rengini sırayla ekle, sonra boş kâğıda dokun: gökyüzü bir dokunuşla boyanır.
+Open {gradient} in the {edit} menu. Add navy, purple, pink and peach in order, then tap the empty paper: the whole sky is painted with one tap.
+在“{edit}”菜单中打开“{gradient}”。依次添加深蓝、紫、粉和桃色，然后点按空白纸面：一次点按就画好整片天空。
+{edit}メニューの{gradient}を開きます。紺、紫、ピンク、桃色を順に加え、何もない用紙をタップすると、空が一度で塗られます。
+{edit} 메뉴에서 {gradient}를 엽니다. 남색, 보라, 분홍, 복숭아색을 차례로 넣고 빈 종이를 누르면 하늘이 한 번에 칠해집니다.
+В меню «{edit}» откройте «{gradient}». Добавьте по порядку тёмно-синий, фиолетовый, розовый и персиковый и нажмите на пустую бумагу: небо закрасится одним касанием.
+من قائمة {edit} افتح {gradient}. أضف الكحلي ثم البنفسجي ثم الوردي ثم الخوخي، واضغط الورقة الفارغة: تُلوَّن السماء كلها بضغطة واحدة.
+{edit} मेनू में {gradient} खोलें। गहरा नीला, बैंगनी, गुलाबी और आड़ू रंग क्रम से जोड़ें, फिर खाली काग़ज़ पर टैप करें: एक टैप में पूरा आसमान रंग जाता है।
+@brush:SOFT#1
+Ay için {brushes} düğmesinden {soft} seç, boyutunu büyüt ve opaklığını azalt; tek dokunuş ayın çevresindeki parıltıyı bırakır. Sonra {hard} ile üstüne daha küçük, tam opak bir nokta koy: ay hazır.
+For the moon, tap {brushes}, choose {soft}, make it large and lower its opacity; one tap leaves the glow around the moon. Then switch to {hard} and place a smaller, fully opaque dot on top: that is the moon.
+画月亮时点按“{brushes}”，选择“{soft}”，把尺寸调大、不透明度调低；点一下就留下月晕。再换成“{hard}”，在上面点一个更小、完全不透明的圆点，月亮就画好了。
+月を描くには{brushes}から{soft}を選び、サイズを大きく、不透明度を低くします。一度タップすると月のまわりの光が付きます。次に{hard}で、少し小さく不透明な点を重ねれば月の完成です。
+달을 그리려면 {brushes}에서 {soft}를 고르고 크기를 키운 뒤 불투명도를 낮춥니다. 한 번 누르면 달무리가 생깁니다. 이어서 {hard}로 더 작고 불투명한 점을 위에 찍으면 달이 완성됩니다.
+Для луны нажмите «{brushes}», выберите «{soft}», увеличьте размер и уменьшите непрозрачность: одно касание оставит сияние. Затем возьмите «{hard}» и поставьте сверху точку поменьше, полностью непрозрачную, — это и есть луна.
+لرسم القمر اضغط {brushes} واختر {soft} وكبّر الحجم وخفّف العتامة؛ ضغطة واحدة تترك الهالة حول القمر. ثم انتقل إلى {hard} وضع فوقها نقطة أصغر معتمة تمامًا: هذا هو القمر.
+चाँद के लिए {brushes} से {soft} चुनें, आकार बढ़ाएँ और अपारदर्शिता घटाएँ; एक टैप से चाँद के चारों ओर चमक बन जाती है। फिर {hard} से उस पर छोटा, पूरा अपारदर्शी बिंदु रखें: चाँद तैयार है।
+@brush:HARD#3
+Yıldızlar aynı fırçanın en küçük hâli. Boyutu altı piksele indir, rengi beyaz yap ve gökyüzüne tek tek dokun.
+The stars use the same brush at its smallest. Set the size to six pixels, pick white and tap across the sky.
+星星用的是同一支画笔的最小尺寸。把尺寸调到六像素，选白色，在天空中逐个点按。
+星は同じブラシをいちばん小さくして描きます。サイズを6ピクセル、色を白にして、空を一つずつタップします。
+별은 같은 브러시를 가장 작게 해서 찍습니다. 크기를 6픽셀로 줄이고 흰색을 고른 뒤 하늘을 톡톡 누르세요.
+Звёзды — та же кисть в самом маленьком размере. Поставьте шесть пикселей, выберите белый и нажимайте по небу.
+النجوم هي الفرشاة نفسها بأصغر حجم. اجعل الحجم ست بكسلات واختر الأبيض واضغط هنا وهناك في السماء.
+तारे उसी ब्रश के सबसे छोटे आकार से बनते हैं। आकार छह पिक्सेल करें, सफ़ेद रंग चुनें और आसमान में जगह-जगह टैप करें।
+= art-lighthouse.clouds|Bulutlar|Clouds|云|雲|구름|Облака|الغيوم|बादल
+@
+Bulut için önce {color} düğmesinden mor bir renk seç. {select} menüsündeki {lasso} ile bulutun çevresini parmağınla çiz; parmağını kaldırınca içi o renkle dolar. Rengi değiştirip aynı araçla pembe ve turuncu bulutları ekle.
+For the clouds, first pick a purple in {color}. With {lasso} in the {select} menu, trace the outline of a cloud with your finger; when you lift it, the inside fills with that colour. Change the colour and add the pink and orange clouds the same way.
+画云时先在“{color}”中选紫色。用“{select}”菜单里的“{lasso}”，手指沿着云的轮廓画一圈；抬起手指，里面就填满该颜色。换颜色，用同样的方法加上粉色和橙色的云。
+雲はまず{color}で紫を選びます。{select}メニューの{lasso}で雲の輪郭を指でなぞり、指を離すと中がその色で塗られます。色を変えて、ピンクとオレンジの雲も同じように加えます。
+구름은 먼저 {color}에서 보라색을 고릅니다. {select} 메뉴의 {lasso}로 구름 윤곽을 손가락으로 그리고 손을 떼면 안이 그 색으로 채워집니다. 색을 바꿔 분홍과 주황 구름도 같은 방법으로 더합니다.
+Для облаков сначала выберите фиолетовый в «{color}». Инструментом «{lasso}» из меню «{select}» обведите пальцем контур облака; когда отпустите палец, внутренняя часть заполнится этим цветом. Смените цвет и так же добавьте розовые и оранжевые облака.
+للغيوم اختر أولًا لونًا بنفسجيًا من {color}. وبأداة {lasso} في قائمة {select} ارسم محيط الغيمة بإصبعك؛ عند رفعه يمتلئ الداخل بذلك اللون. غيّر اللون وأضف الغيوم الوردية والبرتقالية بالطريقة نفسها.
+बादल के लिए पहले {color} से बैंगनी रंग चुनें। {select} मेनू के {lasso} से उँगली से बादल की रूपरेखा बनाएँ; उँगली उठाते ही अंदर वही रंग भर जाता है। रंग बदलकर गुलाबी और नारंगी बादल भी ऐसे ही जोड़ें।
+@brush:SOFT#1
+Bulutların üst kenarına {soft} ile yarı saydam, açık renkli birer çizgi çek. Bu ince ışık, düz biçimlere hacim verir.
+Draw a light, semi-transparent stroke along the top edge of each cloud with {soft}. That thin light gives the flat shapes volume.
+用“{soft}”沿每朵云的上缘画一笔半透明的浅色。这道细细的光让平面的形状有了体积感。
+{soft}で、雲の上の縁に半透明の明るい線を引きます。この細い光が平らな形に立体感を与えます。
+{soft}로 구름 윗부분에 반투명한 밝은 선을 긋습니다. 이 가는 빛이 평평한 모양에 부피를 줍니다.
+Инструментом «{soft}» проведите по верхнему краю облаков светлую полупрозрачную линию. Этот тонкий свет придаёт плоским формам объём.
+بـ{soft} ارسم خطًا فاتحًا شبه شفاف على الحافة العليا لكل غيمة. هذا الضوء الرفيع يمنح الأشكال المسطحة حجمًا.
+{soft} से हर बादल के ऊपरी किनारे पर हल्के रंग की अर्ध-पारदर्शी रेखा खींचें। यह पतली रोशनी सपाट आकृतियों को उभार देती है।
+= art-lighthouse.sea|Deniz ve yelkenli|Sea and sailboat|海与帆船|海とヨット|바다와 돛단배|Море и парусник|البحر والمركب الشراعي|समुद्र और पाल नाव
+@
+{lasso} ile önce uzaktaki tepeleri, sonra denizi çevrele. Deniz sayfanın altını boydan boya kaplayan tek bir biçimdir.
+With {lasso}, circle the distant hills first, then the sea. The sea is a single shape that covers the whole bottom of the page.
+用“{lasso}”先圈出远山，再圈出大海。海面是一个铺满页面下方的完整形状。
+{lasso}で、まず遠くの丘を、次に海を囲みます。海はページの下いっぱいに広がる一つの形です。
+{lasso}로 먼저 먼 언덕을, 그다음 바다를 두릅니다. 바다는 페이지 아래를 가득 덮는 하나의 도형입니다.
+Инструментом «{lasso}» обведите сначала дальние холмы, затем море. Море — это одна форма на всю нижнюю часть страницы.
+بأداة {lasso} أحط التلال البعيدة أولًا ثم البحر. البحر شكل واحد يغطي أسفل الصفحة كله.
+{lasso} से पहले दूर की पहाड़ियाँ घेरें, फिर समुद्र। समुद्र एक ही आकृति है जो पृष्ठ का पूरा निचला भाग ढकती है।
+@brush:SOFT#1
+{soft} fırçasını iyice büyüt ve ufka yatay bir çizgi çek: göğün pembesi suya yansır. Koyu lacivertle alta birkaç geniş çizgi daha çek; deniz aşağı doğru koyulaşır.
+Make {soft} very large and draw one horizontal stroke at the horizon: the pink of the sky reflects on the water. A few wide navy strokes below make the sea darker toward the bottom.
+把“{soft}”调得很大，在海平线处横画一笔：天空的粉色映在水面上。再用深蓝在下面画几笔宽线，海水就越往下越深。
+{soft}をとても大きくして、水平線に横線を一本引くと、空のピンクが水面に映ります。その下に紺の太い線を数本重ねると、海は下へいくほど暗くなります。
+{soft}를 아주 크게 하고 수평선에 가로로 한 번 그으면 하늘의 분홍빛이 물에 비칩니다. 아래에 남색으로 넓게 몇 번 더 그으면 바다가 아래로 갈수록 어두워집니다.
+Сделайте «{soft}» очень большой и проведите горизонтальную линию по горизонту: розовый цвет неба отразится в воде. Несколько широких тёмно-синих мазков ниже сделают море темнее к низу.
+كبّر {soft} كثيرًا وارسم خطًا أفقيًا عند الأفق: ينعكس وردي السماء على الماء. وبضعة خطوط عريضة كحلية في الأسفل تجعل البحر أغمق كلما نزلنا.
+{soft} को बहुत बड़ा करें और क्षितिज पर एक आड़ी रेखा खींचें: आसमान का गुलाबी पानी में झलकता है। नीचे गहरे नीले की कुछ चौड़ी रेखाएँ समुद्र को नीचे की ओर गहरा बनाती हैं।
+@brush:INK#1
+Ay ışığını {ink} ile çiz: ayın tam altından başlayıp aşağı indikçe uzayan kısa yatay çizgiler. Rengi açık maviye çevir, daha ince dalgacıklar serpiştir.
+Draw the moonlight with {ink}: short horizontal lines that start right under the moon and get longer as they go down. Switch to light blue and scatter thinner ripples.
+用“{ink}”画月光：从月亮正下方开始的短横线，越往下越长。换成浅蓝色，再点缀一些更细的波纹。
+月明かりは{ink}で描きます。月の真下から短い横線を並べ、下へいくほど長くします。色を水色に変えて、細いさざ波を散らします。
+달빛은 {ink}로 그립니다. 달 바로 아래에서 시작해 내려갈수록 길어지는 짧은 가로선입니다. 색을 하늘색으로 바꿔 더 가는 잔물결을 흩뿌립니다.
+Лунную дорожку рисуйте инструментом «{ink}»: короткие горизонтальные линии прямо под луной, которые книзу становятся длиннее. Смените цвет на голубой и добавьте тонкую рябь.
+ارسم ضوء القمر بـ{ink}: خطوط أفقية قصيرة تبدأ تحت القمر مباشرة وتطول كلما نزلت. ثم اختر الأزرق الفاتح وانثر تموّجات أرفع.
+चाँदनी {ink} से बनाएँ: चाँद के ठीक नीचे से शुरू होती छोटी आड़ी रेखाएँ, जो नीचे जाते-जाते लंबी होती हैं। फिर हल्का नीला चुनें और पतली लहरें बिखेरें।
+@lasso#3
+Yelkenli de {lasso} ile: iki üçgen yelken, altında yuvarlak gövde. Her parçadan önce rengi değiştirmek yeterli.
+The sailboat is {lasso} too: two triangular sails and a rounded hull. Just change the colour before each part.
+帆船也用“{lasso}”：两面三角帆，下面是圆弧船身。每画一部分之前换个颜色就行。
+ヨットも{lasso}です。三角の帆を二枚、その下に丸い船体。部分ごとに色を変えるだけです。
+돛단배도 {lasso}로 그립니다. 삼각 돛 두 개와 둥근 선체. 부분마다 색만 바꾸면 됩니다.
+Парусник тоже рисуется инструментом «{lasso}»: два треугольных паруса и округлый корпус. Перед каждой частью просто меняйте цвет.
+المركب أيضًا بأداة {lasso}: شراعان مثلثان وبدن مستدير. يكفي أن تغيّر اللون قبل كل جزء.
+पाल नाव भी {lasso} से: दो तिकोने पाल और नीचे गोल ढाँचा। हर हिस्से से पहले बस रंग बदल लें।
+= art-lighthouse.cliff|Kayalık|Cliff|悬崖|崖|절벽|Утёс|الجرف|चट्टान
+@
+Kayanın dış biçimini koyu bir renkle, yine {lasso} ile tek seferde çevrele.
+Circle the outer shape of the rock in a dark colour, again with {lasso}, in one go.
+仍用“{lasso}”，以深色一次圈出岩石的外形。
+岩の外形を、暗い色で、やはり{lasso}を使って一度に囲みます。
+바위의 바깥 모양을 어두운 색으로, 역시 {lasso}로 한 번에 두릅니다.
+Обведите внешний контур скалы тёмным цветом, снова инструментом «{lasso}», одним движением.
+أحط الشكل الخارجي للصخرة بلون داكن، بأداة {lasso} أيضًا، وبحركة واحدة.
+चट्टान का बाहरी आकार गहरे रंग में, फिर {lasso} से ही, एक बार में घेरें।
+@lasso#2
+Şimdi aynı araçla küçük üçgenler ekle. Işığa bakan sol yüzlere açık, sağa ve aşağıya doğru koyu tonlar ver; kaya yontulmuş gibi görünür.
+Now add small triangles with the same tool. Use lighter tones on the left faces that catch the light and darker ones toward the right and bottom; the rock looks chiselled.
+接着用同一工具加上小三角形。受光的左侧用浅色，往右往下用深色，岩石看起来就像雕凿出来的。
+次に同じツールで小さな三角形を重ねます。光の当たる左の面は明るく、右と下へいくほど暗い色にすると、岩が彫られたように見えます。
+이제 같은 도구로 작은 삼각형을 더합니다. 빛을 받는 왼쪽 면은 밝게, 오른쪽과 아래로 갈수록 어둡게 칠하면 바위가 깎인 듯 보입니다.
+Теперь тем же инструментом добавьте маленькие треугольники. Слева, где падает свет, — светлые тона, вправо и вниз — тёмные; скала станет гранёной.
+أضف الآن مثلثات صغيرة بالأداة نفسها. استخدم درجات فاتحة للأوجه اليسرى المواجهة للضوء، وأغمق نحو اليمين والأسفل، فتبدو الصخرة منحوتة.
+अब उसी टूल से छोटे त्रिभुज जोड़ें। रोशनी वाले बाएँ हिस्सों पर हल्के और दाएँ-नीचे की ओर गहरे रंग दें; चट्टान तराशी हुई लगती है।
+@brush:INK#1
+Çimen örtüsünü yeşil bir {lasso} biçimiyle kur, üzerine {ink} ile kısa, hızlı çizgiler atarak otları tek tek çıkar.
+Lay down the grass as a green {lasso} shape, then flick short, quick strokes over it with {ink} to bring out the blades.
+先用绿色的“{lasso}”铺出草地，再用“{ink}”快速甩出短线，画出一根根草叶。
+緑の{lasso}で草地を置き、その上に{ink}で短く素早い線をはねて、草の葉を一本ずつ描きます。
+초록색 {lasso} 도형으로 풀밭을 깔고, 그 위에 {ink}로 짧고 빠른 선을 튕겨 풀잎을 하나하나 살립니다.
+Траву положите зелёной формой «{lasso}», а поверх инструментом «{ink}» набросайте короткие быстрые штрихи — отдельные травинки.
+ضع العشب شكلًا أخضر بأداة {lasso}، ثم أضف فوقه بـ{ink} خطوطًا قصيرة سريعة لتظهر الأعواد.
+हरी {lasso} आकृति से घास बिछाएँ, फिर {ink} से छोटी-तेज़ रेखाएँ खींचकर एक-एक तिनका उभारें।
+= art-lighthouse.tower|Fener ve ev|Lighthouse and house|灯塔与小屋|灯台と家|등대와 집|Маяк и дом|المنارة والبيت|लाइटहाउस और घर
+@
+Kule, yukarı doğru daralan bir dörtgen: {lasso} ile dört köşesinden dolaş. Kırmızı şeritleri aynı araçla, kulenin kenarlarına oturacak biçimde ekle.
+The tower is a four-sided shape that narrows toward the top: go around its corners with {lasso}. Add the red bands with the same tool so they sit on the tower’s edges.
+塔身是一个向上收窄的四边形：用“{lasso}”绕四个角一圈。红色条纹用同一工具，贴着塔的边缘添加。
+塔は上へ細くなる四角形です。{lasso}で四つの角を回ります。赤い帯も同じツールで、塔の縁に合わせて加えます。
+탑은 위로 갈수록 좁아지는 사각형입니다. {lasso}로 네 모서리를 돌아 그립니다. 빨간 띠도 같은 도구로 탑의 가장자리에 맞춰 더합니다.
+Башня — четырёхугольник, сужающийся кверху: обойдите его углы инструментом «{lasso}». Красные полосы добавьте тем же инструментом, по краям башни.
+البرج شكل رباعي يضيق نحو الأعلى: مرّ على زواياه بأداة {lasso}. وأضف الأشرطة الحمراء بالأداة نفسها بحيث تستقر على حافتي البرج.
+मीनार ऊपर की ओर पतला होता चौकोर है: {lasso} से उसके चारों कोनों से घूमें। लाल पट्टियाँ उसी टूल से, मीनार के किनारों से मिलाकर जोड़ें।
+@shade#1
+Sağ tarafa her şeridin koyu tonuyla birer dilim daha ekle. Gölge hep aynı yanda kaldığı için kule yuvarlak görünür.
+Add one more slice on the right in a darker shade of each band. Because the shadow always stays on the same side, the tower looks round.
+在右侧用每条色带的深色再加一块。阴影始终在同一侧，塔就显得圆了。
+右側に、それぞれの帯の暗い色で細い面を重ねます。影がいつも同じ側にあるので、塔が丸く見えます。
+오른쪽에 각 띠의 어두운 색으로 조각을 하나씩 더합니다. 그림자가 늘 같은 쪽에 있어 탑이 둥글게 보입니다.
+Справа добавьте по дольке более тёмного тона каждой полосы. Тень всегда с одной стороны, поэтому башня кажется круглой.
+أضف على اليمين شريحة أخرى بدرجة أغمق لكل شريط. ولأن الظل في الجهة نفسها دائمًا يبدو البرج مستديرًا.
+दाईं ओर हर पट्टी के गहरे रंग की एक और फाँक जोड़ें। छाया हमेशा एक ही ओर रहती है, इसलिए मीनार गोल दिखती है।
+@brush:HARD#1
+Pencere ve kapı için {hard} yeterli: fırça boyutunu pencere kadar yap, kısacık bir çizgi çek. Ev de aynı yolla: gövde ve çatı {lasso}, pencereler {hard}.
+For the windows and the door, {hard} is enough: set the size to the width of a window and draw a very short stroke. The house works the same way: {lasso} for the walls and roof, {hard} for the windows.
+窗和门用“{hard}”就够了：把尺寸调成窗户的宽度，画很短的一笔。小屋也一样：墙和屋顶用“{lasso}”，窗户用“{hard}”。
+窓と扉は{hard}で十分です。サイズを窓の幅にして、ごく短い線を引きます。家も同じで、壁と屋根は{lasso}、窓は{hard}です。
+창문과 문은 {hard}면 충분합니다. 크기를 창문 너비로 맞추고 아주 짧게 긋습니다. 집도 똑같이 벽과 지붕은 {lasso}, 창문은 {hard}로 그립니다.
+Для окон и двери достаточно «{hard}»: задайте размер по ширине окна и сделайте совсем короткий штрих. Дом так же: стены и крыша — «{lasso}», окна — «{hard}».
+للنوافذ والباب تكفي {hard}: اجعل الحجم بعرض النافذة وارسم خطًا قصيرًا جدًا. والبيت كذلك: الجدران والسقف بأداة {lasso} والنوافذ بـ{hard}.
+खिड़की और दरवाज़े के लिए {hard} काफ़ी है: आकार खिड़की जितना रखें और बहुत छोटी रेखा खींचें। घर भी ऐसे ही: दीवार और छत {lasso} से, खिड़कियाँ {hard} से।
+@brush:INK#1
+Korkuluğu ve lamba camının çerçevesini {ink} ile kısa düz çizgilerle bitir.
+Finish the railing and the frame of the lamp room with short straight strokes of {ink}.
+最后用“{ink}”以短直线画出栏杆和灯室的窗框。
+手すりと灯室の枠は、{ink}の短い直線で仕上げます。
+난간과 등실의 창틀은 {ink}의 짧은 직선으로 마무리합니다.
+Перила и раму фонаря завершите короткими прямыми штрихами инструмента «{ink}».
+أنهِ الدرابزين وإطار حجرة المصباح بخطوط مستقيمة قصيرة بـ{ink}.
+रेलिंग और लैंप के काँच का चौखटा {ink} की छोटी सीधी रेखाओं से पूरा करें।
+= art-lighthouse.light|Işık huzmesi|Light beam|光束|光の筋|빛줄기|Луч света|شعاع الضوء|रोशनी की किरण
+@
+{draw} menüsünde {light} düğmesine dokun. Yeni bir katman açılır; yumuşak airbrush ve açık sarı renk kendiliğinden gelir. Lambadan kenarlara doğru çizgiler çek: altındaki renkleri aydınlatan bir huzme oluşur.
+Tap {light} in the {draw} menu. A new layer opens with a soft airbrush and a pale yellow already set. Draw strokes from the lamp toward the edges: you get a beam that brightens the colours beneath it.
+在“{draw}”菜单中点按“{light}”。会打开一个新图层，柔和的喷枪和淡黄色已自动设好。从灯向两侧画线：形成一道照亮下方颜色的光束。
+{draw}メニューの{light}をタップします。新しいレイヤーが開き、柔らかいエアブラシと淡い黄色が用意されます。灯りから外へ線を引くと、下の色を明るくする光の筋になります。
+{draw} 메뉴에서 {light}를 누릅니다. 새 레이어가 열리고 부드러운 에어브러시와 연노란색이 자동으로 준비됩니다. 등에서 가장자리로 선을 그으면 아래 색을 밝히는 빛줄기가 됩니다.
+В меню «{draw}» нажмите «{light}». Откроется новый слой, мягкий аэрограф и бледно-жёлтый цвет уже выбраны. Проведите линии от фонаря к краям: получится луч, который осветляет цвета под ним.
+في قائمة {draw} اضغط {light}. تُفتح طبقة جديدة ومعها بخاخ ناعم ولون أصفر فاتح جاهزان. ارسم خطوطًا من المصباح نحو الأطراف: يتكوّن شعاع يضيء الألوان تحته.
+{draw} मेनू में {light} पर टैप करें। नई परत खुलती है और मुलायम एयरब्रश व हल्का पीला रंग अपने-आप आ जाते हैं। लैंप से किनारों की ओर रेखाएँ खींचें: नीचे के रंगों को रोशन करती किरण बन जाती है।
+@beat#1
+Lambanın parlaması için {props} panelinden fırça boyutunu büyüt ve lambanın üstüne birkaç kez dokun. Her dokunuş ışığı biraz daha güçlendirir.
+For the glow of the lamp, increase the brush size in the {props} panel and tap the lamp a few times. Each tap makes the light a little stronger.
+要让灯发亮，在“{props}”面板中调大画笔尺寸，在灯上点按几次。每点一次，光就更强一些。
+灯りを輝かせるには、{props}パネルでブラシサイズを大きくし、灯りの上を数回タップします。タップするたびに光が少しずつ強くなります。
+등이 빛나게 하려면 {props} 패널에서 브러시 크기를 키우고 등 위를 몇 번 누릅니다. 누를 때마다 빛이 조금씩 강해집니다.
+Чтобы фонарь засиял, увеличьте размер кисти на панели «{props}» и несколько раз нажмите на фонарь. Каждое касание усиливает свет.
+لتوهّج المصباح كبّر حجم الفرشاة من لوحة {props} واضغط فوق المصباح عدة مرات. كل ضغطة تقوّي الضوء قليلًا.
+लैंप की चमक के लिए {props} पैनल में ब्रश का आकार बढ़ाएँ और लैंप पर कुछ बार टैप करें। हर टैप रोशनी को थोड़ा और तेज़ करता है।
+= art-lighthouse.foam|Köpükler ve martılar|Foam and seagulls|浪花与海鸥|波しぶきとカモメ|물거품과 갈매기|Пена и чайки|الرغوة والنوارس|झाग और समुद्री पक्षी
+@
+{light} düğmesine yeniden dokunarak ana katmana dön. {soft} ile kayanın dibini izleyen yarı saydam, geniş bir bant çek: kıyıya vuran suyun köpüğü.
+Tap {light} again to return to the main layer. With {soft}, draw a wide, semi-transparent band along the foot of the rock: the foam of water hitting the shore.
+再次点按“{light}”回到主图层。用“{soft}”沿岩石底部画一条宽而半透明的带子：这是拍岸的浪花。
+{light}をもう一度タップしてメインのレイヤーに戻ります。{soft}で岩の足元に沿って幅広い半透明の帯を引くと、岸に寄せる波の泡になります。
+{light}를 다시 눌러 기본 레이어로 돌아갑니다. {soft}로 바위 아랫부분을 따라 넓고 반투명한 띠를 그으면 해안에 부딪히는 물거품이 됩니다.
+Нажмите «{light}» ещё раз, чтобы вернуться на основной слой. Инструментом «{soft}» проведите вдоль подножия скалы широкую полупрозрачную полосу — это пена прибоя.
+اضغط {light} مرة أخرى للعودة إلى الطبقة الأساسية. وبـ{soft} ارسم شريطًا عريضًا شبه شفاف على امتداد قاعدة الصخرة: إنها رغوة الماء المتكسّر على الشاطئ.
+{light} पर फिर टैप करके मुख्य परत पर लौटें। {soft} से चट्टान की जड़ के साथ-साथ चौड़ी अर्ध-पारदर्शी पट्टी खींचें: यह किनारे से टकराते पानी का झाग है।
+@beat#1
+Fırçayı küçültüp opaklığı artır ve aynı yoldan bir kez daha geç; köpüğün parlak çizgisi ortaya çıkar. {ink} ile çevresine ince dalgalar ekle.
+Make the brush smaller, raise the opacity and go over the same path once more; the bright line of the foam appears. Add thin waves around it with {ink}.
+把画笔调小、不透明度调高，沿同样的路线再画一次，浪花的亮线就出现了。用“{ink}”在周围加上细波纹。
+ブラシを小さく、不透明度を高くして同じ道筋をもう一度なぞると、泡の明るい線が現れます。{ink}でまわりに細い波を加えます。
+브러시를 줄이고 불투명도를 높여 같은 길을 한 번 더 지나가면 거품의 밝은 선이 나타납니다. {ink}로 주변에 가는 물결을 더합니다.
+Уменьшите кисть, повысьте непрозрачность и пройдите тем же путём ещё раз: появится яркая линия пены. Инструментом «{ink}» добавьте вокруг тонкие волны.
+صغّر الفرشاة وارفع العتامة ومرّ على المسار نفسه مرة أخرى؛ يظهر الخط الساطع للرغوة. وأضف حوله موجات رفيعة بـ{ink}.
+ब्रश छोटा करें, अपारदर्शिता बढ़ाएँ और उसी रास्ते पर एक बार फिर चलें; झाग की चमकीली रेखा उभर आती है। {ink} से आसपास पतली लहरें जोड़ें।
+@beat#2
+Son olarak martılar: {ink} ile her kanat için bir kavis. İki kısa çizgi bir kuş eder ve resim tamamlanır.
+Finally the seagulls: one curve per wing with {ink}. Two short strokes make a bird, and the picture is complete.
+最后是海鸥：用“{ink}”每只翅膀画一条弧线。两笔就是一只鸟，画就完成了。
+最後にカモメです。{ink}で翼ごとに曲線を一本。短い二本の線で鳥になり、絵の完成です。
+마지막은 갈매기입니다. {ink}로 날개마다 곡선 하나씩. 짧은 두 선이 새 한 마리가 되고 그림이 완성됩니다.
+Напоследок чайки: по одной дуге на крыло инструментом «{ink}». Два коротких штриха — и птица готова, а с ней и рисунок.
+وأخيرًا النوارس: قوس واحد لكل جناح بـ{ink}. خطان قصيران يصنعان طائرًا، وتكتمل اللوحة.
+आख़िर में समुद्री पक्षी: {ink} से हर पंख के लिए एक वक्र। दो छोटी रेखाएँ एक पक्षी बनाती हैं और चित्र पूरा हो जाता है।
+! vector-city|Kalem aracı, şekiller, gradyan ve Tekrarla ile kurulan, her parçası sonradan düzenlenebilen bir kent.|A city built with the pen tool, shapes, gradients and Repeat, where every part stays editable.|用钢笔工具、图形、渐变和“重复”搭建的城市，每个部分之后都能编辑。|ペンツール、図形、グラデーション、「繰り返し」で組み立てる街。どの部分もあとから編集できます。|펜 도구, 도형, 그라디언트, 반복으로 만드는 도시. 모든 부분을 나중에 편집할 수 있습니다.|Город из контуров пера, фигур, градиентов и повтора; каждую часть можно изменить позже.|مدينة تُبنى بأداة القلم والأشكال والتدرّج والتكرار، وكل جزء منها يبقى قابلًا للتعديل.|पेन टूल, आकृतियों, ग्रेडिएंट और दोहराएँ से बना शहर, जिसका हर हिस्सा बाद में बदला जा सकता है।
+= vector-city.sky|Gökyüzü ve güneş|Sky and sun|天空与太阳|空と太陽|하늘과 해|Небо и солнце|السماء والشمس|आसमान और सूरज
+@
+{edit} menüsündeki {gradient} aracında dört renk hazırla ve boş kâğıda dokun. Gün batımı gökyüzü hazır.
+Prepare four colours in {gradient} in the {edit} menu and tap the empty paper. The sunset sky is ready.
+在“{edit}”菜单的“{gradient}”中准备四种颜色，点按空白纸面，日落的天空就画好了。
+{edit}メニューの{gradient}で四つの色を用意し、何もない用紙をタップします。夕焼けの空ができました。
+{edit} 메뉴의 {gradient}에서 네 가지 색을 준비하고 빈 종이를 누르면 노을 하늘이 완성됩니다.
+В меню «{edit}» откройте «{gradient}», подготовьте четыре цвета и нажмите на пустую бумагу. Закатное небо готово.
+في قائمة {edit} افتح {gradient} وجهّز أربعة ألوان ثم اضغط الورقة الفارغة. سماء الغروب جاهزة.
+{edit} मेनू के {gradient} में चार रंग तैयार करें और खाली काग़ज़ पर टैप करें। सूर्यास्त का आसमान तैयार है।
+@beat#1
+Güneş için {draw} menüsünden {circle} aracını seç ve sürükle; çember büyüdükçe görünür. Ardından {gradient} ile iki sarı ton hazırla, dairenin içine dokun.
+For the sun, choose {circle} in the {draw} menu and drag; you see the circle as it grows. Then prepare two yellows in {gradient} and tap inside it.
+画太阳时在“{draw}”菜单选择“{circle}”并拖动，圆会随手指变大。再用“{gradient}”准备两种黄色，点按圆内。
+太陽は{draw}メニューの{circle}を選んでドラッグします。円が大きくなるのが見えます。次に{gradient}で二つの黄色を用意し、円の中をタップします。
+해는 {draw} 메뉴에서 {circle}을 고르고 끌어서 그립니다. 원이 커지는 것이 보입니다. 이어서 {gradient}에 노란색 두 가지를 준비하고 원 안을 누릅니다.
+Для солнца выберите «{circle}» в меню «{draw}» и потяните: круг растёт на глазах. Затем подготовьте два жёлтых тона в «{gradient}» и нажмите внутри круга.
+للشمس اختر {circle} من قائمة {draw} واسحب؛ ترى الدائرة وهي تكبر. ثم جهّز درجتين من الأصفر في {gradient} واضغط داخلها.
+सूरज के लिए {draw} मेनू से {circle} चुनें और खींचें; गोला बढ़ता हुआ दिखता है। फिर {gradient} में पीले के दो शेड तैयार करें और गोले के अंदर टैप करें।
+@beat#2
+Bulutlar üst üste binen yatay şekiller. {add} menüsünden {shape} penceresini aç, {rounded} seç ve sürükleyerek çiz. İçini {bucket} ile doldur.
+The clouds are overlapping horizontal shapes. Open {shape} in the {add} menu, choose {rounded} and drag to draw. Fill it with {bucket}.
+云是互相重叠的横条。在“{add}”菜单打开“{shape}”，选择“{rounded}”，拖动绘制，再用“{bucket}”填色。
+雲は重なり合う横長の図形です。{add}メニューの{shape}を開き、{rounded}を選んでドラッグします。中は{bucket}で塗ります。
+구름은 겹쳐 놓은 가로 도형입니다. {add} 메뉴에서 {shape}를 열고 {rounded}를 골라 끌어서 그립니다. 안은 {bucket}으로 채웁니다.
+Облака — это горизонтальные фигуры внахлёст. В меню «{add}» откройте «{shape}», выберите «{rounded}» и потяните. Закрасьте инструментом «{bucket}».
+الغيوم أشكال أفقية متراكبة. من قائمة {add} افتح {shape} واختر {rounded} واسحب للرسم، ثم املأها بـ{bucket}.
+बादल एक-दूसरे पर चढ़ी आड़ी आकृतियाँ हैं। {add} मेनू से {shape} खोलें, {rounded} चुनें और खींचकर बनाएँ। अंदर {bucket} से रंग भरें।
+= vector-city.far|Uzaktaki binalar|Distant skyline|远处的楼群|遠くの街並み|먼 도시 윤곽|Дальние здания|الأفق البعيد|दूर की इमारतें
+@
+{draw} menüsünde {pen} aracını aç. Her dokunuş bir köşe koyar; sırayla dokunarak çatıların basamaklı çizgisini oluştur. İlk noktaya dokununca yol kapanır ve tek bir şekil olur.
+Open {pen} in the {draw} menu. Every tap places a corner; tap along to build the stepped line of the rooftops. Tap the first point and the path closes into a single shape.
+在“{draw}”菜单打开“{pen}”。每点一下就放一个角点；依次点按，画出屋顶的阶梯轮廓。点按第一个点，路径闭合，成为一个完整的形状。
+{draw}メニューの{pen}を開きます。タップするたびに角ができます。順にタップして屋根の段々の線を作り、最初の点をタップするとパスが閉じて一つの図形になります。
+{draw} 메뉴에서 {pen}를 엽니다. 누를 때마다 모서리가 하나씩 생깁니다. 차례로 눌러 지붕의 계단 모양 선을 만들고, 첫 점을 누르면 경로가 닫혀 하나의 도형이 됩니다.
+В меню «{draw}» откройте «{pen}». Каждое касание ставит угол; касаясь по порядку, постройте ступенчатую линию крыш. Нажмите на первую точку, и контур замкнётся в одну фигуру.
+في قائمة {draw} افتح {pen}. كل ضغطة تضع زاوية؛ اضغط بالتتابع لتكوّن خط الأسطح المتدرج. وعند ضغط النقطة الأولى يُغلق المسار ويصبح شكلًا واحدًا.
+{draw} मेनू में {pen} खोलें। हर टैप एक कोना रखता है; क्रम से टैप करके छतों की सीढ़ीदार रेखा बनाएँ। पहले बिंदु पर टैप करते ही पथ बंद होकर एक आकृति बन जाता है।
+@beat#1
+{gradient} ile mordan pembeye geçen bir dolgu ver. Göğe yakın renkler, binaları uzakta gösterir.
+Use {gradient} for a fill that goes from purple to pink. Colours close to the sky make the buildings look far away.
+用“{gradient}”填上由紫到粉的颜色。接近天空的颜色让楼群显得遥远。
+{gradient}で紫からピンクへ変わる塗りを付けます。空に近い色にすると、建物が遠くに見えます。
+{gradient}로 보라에서 분홍으로 이어지는 채우기를 줍니다. 하늘과 비슷한 색이라 건물이 멀리 보입니다.
+Инструментом «{gradient}» задайте заливку от фиолетового к розовому. Цвета, близкие к небу, отдаляют здания.
+استخدم {gradient} لتعبئة تنتقل من البنفسجي إلى الوردي. الألوان القريبة من السماء تجعل المباني تبدو بعيدة.
+{gradient} से बैंगनी से गुलाबी की ओर जाता भराव दें। आसमान से मिलते रंग इमारतों को दूर दिखाते हैं।
+= vector-city.near|Yakındaki binalar|Buildings in front|近处的楼|手前の建物|가까운 건물|Ближние здания|المباني القريبة|पास की इमारतें
+@
+Öndeki binalar da {pen} ile: beş dokunuşta çatısı sivri bir ev çizilir. {gradient} aracında koyu mor tonlar hazırla ve binanın çizgisine dokun; içi dolar.
+The buildings in front use {pen} too: five taps draw a house with a pointed roof. Prepare dark purples in {gradient} and tap the outline of the building; the inside fills.
+前面的楼也用“{pen}”：点五下就画出一座尖顶房子。在“{gradient}”中准备深紫色，点按楼的轮廓线，内部就填满了。
+手前の建物も{pen}です。五回のタップで、とがった屋根の家が描けます。{gradient}で濃い紫を用意し、建物の線をタップすると中が塗られます。
+앞쪽 건물도 {pen}로 그립니다. 다섯 번 누르면 뾰족한 지붕 집이 됩니다. {gradient}에 짙은 보라색을 준비하고 건물의 선을 누르면 안이 채워집니다.
+Передние здания тоже рисует «{pen}»: пять касаний — и дом с острой крышей готов. Подготовьте тёмно-фиолетовые тона в «{gradient}» и нажмите на линию здания: оно заполнится.
+المباني الأمامية أيضًا بـ{pen}: خمس ضغطات ترسم بيتًا بسقف مدبب. جهّز درجات بنفسجية داكنة في {gradient} واضغط خط المبنى فيمتلئ الداخل.
+आगे की इमारतें भी {pen} से: पाँच टैप में नुकीली छत वाला घर बन जाता है। {gradient} में गहरे बैंगनी शेड तैयार करें और इमारत की रेखा पर टैप करें; अंदर रंग भर जाता है।
+@beat#1
+Öbür üç bina aynı iki araçla. Yükseklikleri ve çatıları değiştir; kısa, uzun ve eğik çatılı binalar yan yana daha canlı durur.
+The other three buildings use the same two tools. Vary the heights and roofs; short, tall and slanted buildings look livelier side by side.
+另外三座楼用同样的两个工具。改变高度和屋顶：高矮不一、屋顶倾斜的楼排在一起更生动。
+残りの三棟も同じ二つのツールです。高さと屋根を変えると、低い建物、高い建物、斜めの屋根が並んで生き生きします。
+나머지 세 건물도 같은 두 도구로 그립니다. 높이와 지붕을 바꾸세요. 낮고 높고 비스듬한 건물이 나란히 있으면 더 생동감 있습니다.
+Остальные три здания — те же два инструмента. Меняйте высоту и крыши: низкие, высокие и скошенные дома рядом выглядят живее.
+المباني الثلاثة الأخرى بالأداتين نفسيهما. نوّع الارتفاعات والأسطح؛ فالمباني القصيرة والعالية والمائلة تبدو أكثر حيوية جنبًا إلى جنب.
+बाक़ी तीन इमारतें इन्हीं दो टूल से। ऊँचाई और छतें बदलें; छोटी, ऊँची और तिरछी छत वाली इमारतें साथ-साथ ज़्यादा जीवंत लगती हैं।
+= vector-city.windows|Pencereler|Windows|窗户|窓|창문|Окна|النوافذ|खिड़कियाँ
+@
+Bütün pencereleri tek tek çizmek gerekmez. {shape} penceresinden {rect} seç, bir pencere çiz ve {bucket} ile sarıya boya.
+There is no need to draw every window. Choose {rect} in {shape}, draw one window and paint it yellow with {bucket}.
+不必一扇一扇地画窗户。在“{shape}”中选择“{rect}”，画一扇窗，再用“{bucket}”涂成黄色。
+窓を一つずつ描く必要はありません。{shape}で{rect}を選び、窓を一つ描いて{bucket}で黄色に塗ります。
+창문을 하나하나 그릴 필요가 없습니다. {shape}에서 {rect}을 골라 창문 하나를 그리고 {bucket}으로 노랗게 칠합니다.
+Не нужно рисовать каждое окно. В окне «{shape}» выберите «{rect}», нарисуйте одно окно и закрасьте его жёлтым инструментом «{bucket}».
+لا حاجة إلى رسم كل نافذة على حدة. اختر {rect} من {shape} وارسم نافذة واحدة ولوّنها بالأصفر بـ{bucket}.
+हर खिड़की अलग से बनाने की ज़रूरत नहीं। {shape} में {rect} चुनें, एक खिड़की बनाएँ और {bucket} से पीला रंगें।
+@beat#1
+Pencere seçiliyken {edit} menüsünde {object}, {repeat} ve {grid} yolunu izle. Kaydırıcılarla sütun ve satır sayısını, aralıkları ayarla; önizleme hemen değişir. {ok} ile onayla.
+With the window selected, go to {object}, {repeat}, {grid} in the {edit} menu. Set the columns, rows and gaps with the sliders; the preview changes right away. Confirm with {ok}.
+选中窗户后，在“{edit}”菜单依次进入“{object}”“{repeat}”“{grid}”。用滑块设置列数、行数和间距，预览会立即变化。点“{ok}”确认。
+窓を選んだまま、{edit}メニューの{object}、{repeat}、{grid}へ進みます。スライダーで列、行、間隔を決めると、すぐにプレビューが変わります。{ok}で確定します。
+창문을 선택한 채 {edit} 메뉴에서 {object}, {repeat}, {grid} 순으로 들어갑니다. 슬라이더로 열과 행, 간격을 정하면 미리보기가 바로 바뀝니다. {ok}으로 확정합니다.
+Пока окно выбрано, в меню «{edit}» пройдите «{object}», «{repeat}», «{grid}». Ползунками задайте число столбцов, строк и промежутки; просмотр меняется сразу. Подтвердите кнопкой «{ok}».
+والنافذة محددة، انتقل في قائمة {edit} إلى {object} ثم {repeat} ثم {grid}. اضبط الأعمدة والصفوف والمسافات بأشرطة التمرير فتتغير المعاينة فورًا، ثم أكّد بـ{ok}.
+खिड़की चुनी रहने दें और {edit} मेनू में {object}, {repeat}, {grid} पर जाएँ। स्लाइडर से स्तंभ, पंक्तियाँ और दूरी तय करें; पूर्वावलोकन तुरंत बदलता है। {ok} से पुष्टि करें।
+@beat#2
+Aynı işlemi öteki binalarda farklı satır ve sütun sayılarıyla yinele. Onlarca pencere, bina başına birkaç dokunuşla yerleşir.
+Repeat this on the other buildings with different numbers of rows and columns. Dozens of windows fall into place with a few taps per building.
+在其他楼上用不同的行列数重复同样的操作。每座楼只需点几下，几十扇窗就排好了。
+ほかの建物でも、行と列の数を変えて同じことをします。建物ごとに数回のタップで、何十もの窓が並びます。
+다른 건물에서도 행과 열의 수를 바꿔 같은 작업을 합니다. 건물마다 몇 번만 누르면 수십 개의 창문이 자리를 잡습니다.
+Повторите это на других зданиях с иным числом строк и столбцов. Десятки окон встают на место за несколько касаний.
+كرّر ذلك على المباني الأخرى بأعداد مختلفة من الصفوف والأعمدة. عشرات النوافذ تأخذ أماكنها ببضع ضغطات لكل مبنى.
+बाक़ी इमारतों पर पंक्तियों और स्तंभों की अलग संख्या से यही दोहराएँ। हर इमारत पर कुछ टैप में दर्जनों खिड़कियाँ लग जाती हैं।
+= vector-city.water|Su ve yansıma|Water and reflection|水面与倒影|水面と反射|물과 반사|Вода и отражение|الماء والانعكاس|पानी और परछाईं
+@
+Su, sayfanın altını kaplayan bir {rect}. {gradient} ile üstte göğün pembesini, altta koyu moru kullan; su derinleşir.
+The water is a {rect} covering the bottom of the page. In {gradient}, use the pink of the sky at the top and dark purple below; the water gains depth.
+水面是铺满页面下方的“{rect}”。在“{gradient}”中，上面用天空的粉色，下面用深紫色，水就有了深度。
+水面はページの下を覆う{rect}です。{gradient}で、上に空のピンク、下に濃い紫を使うと、水に深みが出ます。
+물은 페이지 아래를 덮는 {rect}입니다. {gradient}에서 위에는 하늘의 분홍을, 아래에는 짙은 보라를 쓰면 물이 깊어 보입니다.
+Вода — это «{rect}» на всю нижнюю часть страницы. В «{gradient}» сверху возьмите розовый цвет неба, снизу тёмно-фиолетовый: вода обретёт глубину.
+الماء {rect} يغطي أسفل الصفحة. في {gradient} استخدم وردي السماء في الأعلى والبنفسجي الداكن في الأسفل فيكتسب الماء عمقًا.
+पानी पृष्ठ के निचले हिस्से को ढकता {rect} है। {gradient} में ऊपर आसमान का गुलाबी और नीचे गहरा बैंगनी रखें; पानी में गहराई आ जाती है।
+@beat#1
+Güneşin yansıması, aşağı indikçe daralan dört yatay {rounded}. Hepsini güneşin rengiyle, {bucket} ile doldur.
+The sun’s reflection is four horizontal shapes made with {rounded}, each narrower than the one above. Fill them all in the sun’s colour with {bucket}.
+太阳的倒影是四条横向的“{rounded}”，一条比一条窄。用“{bucket}”全部填上太阳的颜色。
+太陽の反射は、下へいくほど短くなる四本の横長の{rounded}です。すべて{bucket}で太陽の色に塗ります。
+해의 반사는 아래로 갈수록 짧아지는 가로 {rounded} 네 개입니다. 모두 {bucket}으로 해의 색을 채웁니다.
+Отражение солнца — четыре горизонтальные фигуры «{rounded}», каждая уже предыдущей. Закрасьте их цветом солнца инструментом «{bucket}».
+انعكاس الشمس أربعة أشكال أفقية من {rounded}، كل واحد أضيق مما فوقه. املأها كلها بلون الشمس بـ{bucket}.
+सूरज की परछाईं चार आड़े {rounded} हैं, हर एक ऊपर वाले से छोटा। सबमें {bucket} से सूरज का रंग भरें।
+= vector-city.bridge|Köprü|Bridge|大桥|橋|다리|Мост|الجسر|पुल
+@
+Köprünün ayakları ince ve uzun birer {rect}. Çiz, {bucket} ile kırmızıya boya.
+The bridge towers are tall, thin shapes made with {rect}. Draw them and paint them red with {bucket}.
+桥塔是细长的“{rect}”。画好后用“{bucket}”涂成红色。
+橋の塔は細長い{rect}です。描いたら{bucket}で赤く塗ります。
+다리의 기둥은 가늘고 긴 {rect}입니다. 그린 뒤 {bucket}으로 빨갛게 칠합니다.
+Опоры моста — высокие узкие фигуры «{rect}». Нарисуйте их и закрасьте красным инструментом «{bucket}».
+أبراج الجسر أشكال طويلة رفيعة من {rect}. ارسمها ولوّنها بالأحمر بـ{bucket}.
+पुल के खंभे लंबे, पतले {rect} हैं। बनाएँ और {bucket} से लाल रंगें।
+@beat#1
+Halatlar için {pen} aracıyla bir ayağa, bir tabliyeye sırayla dokun. Yol zikzak ilerler ve bütün halatlar tek çizgide çıkar. {finish} düğmesi yolu kapatmadan bitirir.
+For the cables, tap back and forth between the tower and the deck with {pen}. The path zigzags and all the cables come out as one line. {finish} ends the path without closing it.
+画拉索时，用“{pen}”在桥塔和桥面之间来回点按。路径曲折前进，所有拉索一笔完成。“{finish}”可在不闭合的情况下结束路径。
+ケーブルは{pen}で、塔と橋桁を交互にタップします。パスがジグザグに進み、すべてのケーブルが一本の線で描けます。{finish}で、閉じずにパスを終えます。
+케이블은 {pen}로 기둥과 상판을 번갈아 누릅니다. 경로가 지그재그로 나아가 모든 케이블이 한 선으로 그려집니다. {finish}는 경로를 닫지 않고 끝냅니다.
+Для тросов инструментом «{pen}» касайтесь поочерёдно опоры и полотна. Контур идёт зигзагом, и все тросы получаются одной линией. Кнопка «{finish}» завершает контур, не замыкая его.
+للكابلات اضغط بـ{pen} بالتناوب بين البرج وسطح الجسر. يتعرّج المسار وتخرج الكابلات كلها في خط واحد. و{finish} ينهي المسار دون إغلاقه.
+तारों के लिए {pen} से बारी-बारी खंभे और सड़क पर टैप करें। पथ टेढ़ा-मेढ़ा चलता है और सारे तार एक ही रेखा में बन जाते हैं। {finish} पथ को बंद किए बिना ख़त्म करता है।
+@beat#2
+En üste yolun kendisi: boydan boya ince bir {rect}. Son eklenen şekil öndedir, bu yüzden halatların uçlarını örter.
+The road goes on top: a thin {rect} from side to side. The last shape added is in front, so it covers the ends of the cables.
+最上面是桥面：一条横贯的细长“{rect}”。最后添加的图形在最前面，正好盖住拉索的末端。
+いちばん上に道路を置きます。端から端までの細い{rect}です。最後に加えた図形が手前になるので、ケーブルの端が隠れます。
+맨 위에는 도로를 놓습니다. 끝에서 끝까지 이어지는 가는 {rect}입니다. 마지막에 넣은 도형이 앞에 있어 케이블 끝을 가립니다.
+Сверху — сама дорога: тонкая фигура «{rect}» от края до края. Последняя фигура лежит впереди и закрывает концы тросов.
+وفوق الجميع الطريق نفسه: {rect} رفيع من طرف إلى طرف. آخر شكل يُضاف يكون في الأمام فيغطي أطراف الكابلات.
+सबसे ऊपर सड़क: एक सिरे से दूसरे तक पतला {rect}। आख़िर में जोड़ी आकृति सबसे आगे होती है, इसलिए तारों के सिरे ढक जाते हैं।
+= vector-city.boat|Yelkenli|Sailboat|帆船|ヨット|돛단배|Парусник|المركب الشراعي|पाल नाव
+@
+Teknenin gövdesi {pen} ile dört köşeli bir şekil. {bucket} ile kırmızıya boya.
+The hull is a four-cornered shape made with {pen}. Paint it red with {bucket}.
+船身是用“{pen}”画的四角形，用“{bucket}”涂成红色。
+船体は{pen}で描く四角い形です。{bucket}で赤く塗ります。
+선체는 {pen}로 그린 네 모서리 도형입니다. {bucket}으로 빨갛게 칠합니다.
+Корпус — четырёхугольная фигура, нарисованная инструментом «{pen}». Закрасьте её красным с помощью «{bucket}».
+البدن شكل بأربع زوايا مرسوم بـ{pen}. لوّنه بالأحمر بـ{bucket}.
+नाव का ढाँचा {pen} से बनी चार कोनों वाली आकृति है। {bucket} से लाल रंगें।
+@beat#1
+Yelkenler iki üçgen: her biri üç dokunuş, ardından bir kova boya. Bütün parçalar vektör olduğu için rengi, yeri ve boyutu istediğin zaman değişir.
+The sails are two triangles: three taps each, then a bucket of paint. Because every part is a vector, you can change its colour, place and size whenever you like.
+船帆是两个三角形：各点三下，再倒一桶颜色。所有部分都是矢量，颜色、位置和大小随时可以修改。
+帆は二つの三角形です。それぞれ三回タップして、色を流し込みます。すべてベクターなので、色も位置も大きさもいつでも変えられます。
+돛은 삼각형 두 개입니다. 각각 세 번 누르고 색을 부으면 됩니다. 모든 부분이 벡터라서 색, 위치, 크기를 언제든 바꿀 수 있습니다.
+Паруса — два треугольника: по три касания на каждый, затем заливка. Все части векторные, поэтому цвет, место и размер можно менять когда угодно.
+الشراعان مثلثان: ثلاث ضغطات لكل منهما ثم تعبئة باللون. ولأن كل الأجزاء متجهة يمكنك تغيير اللون والموضع والحجم متى شئت.
+पाल दो त्रिभुज हैं: हर एक के लिए तीन टैप, फिर बाल्टी से रंग। हर हिस्सा वेक्टर है, इसलिए रंग, जगह और आकार जब चाहें बदल सकते हैं।
+! kids-ocean|Büyük renkli düğmelerle baştan sona yapılan neşeli bir deniz altı: zemin, boya, hazır şekiller ve kova.|A cheerful underwater scene made from start to finish with the big colourful buttons: background, paint, ready-made shapes and the bucket.|用大大的彩色按钮从头到尾完成的欢乐海底世界：背景、颜料、现成图形和油漆桶。|大きくてカラフルなボタンだけで仕上げる、楽しい海の中。背景、絵の具、用意された図形、バケツを使います。|크고 알록달록한 버튼으로 처음부터 끝까지 만드는 즐거운 바닷속: 배경, 물감, 준비된 도형, 페인트 통.|Весёлый подводный мир, нарисованный большими цветными кнопками: фон, краска, готовые фигуры и ведёрко.|مشهد بحري مرح يُرسم من البداية إلى النهاية بالأزرار الكبيرة الملونة: الخلفية والألوان والأشكال الجاهزة والدلو.|बड़े रंगीन बटनों से शुरू से अंत तक बना मज़ेदार समुद्री दृश्य: पृष्ठभूमि, रंग, तैयार आकृतियाँ और बाल्टी।
+= kids-ocean.water|Deniz|The sea|大海|海|바다|Море|البحر|समुद्र
+@
+{k_background} düğmesine dokun ve turkuazı seç. Bütün sayfa bir anda deniz olur!
+Tap {k_background} and choose turquoise. The whole page turns into the sea at once!
+点按“{k_background}”，选择青绿色。整张纸一下子变成了大海！
+{k_background}をタップして、青緑を選びます。ページ全体があっという間に海になります！
+{k_background} 버튼을 누르고 청록색을 고르세요. 페이지 전체가 순식간에 바다가 돼요!
+Нажми «{k_background}» и выбери бирюзовый. Вся страница сразу станет морем!
+اضغط {k_background} واختر الفيروزي. تتحول الصفحة كلها إلى بحر في لحظة!
+{k_background} पर टैप करो और फ़िरोज़ी चुनो। पूरा पृष्ठ एक पल में समुद्र बन जाता है!
+= kids-ocean.sand|Kum, yosun ve mercan|Sand, seaweed and coral|沙子、海草和珊瑚|砂、海そう、サンゴ|모래, 해초, 산호|Песок, водоросли и кораллы|الرمل والأعشاب والمرجان|रेत, समुद्री घास और मूँगा
+@
+Kum için {k_paint} düğmesine dokun, en kalın fırçayı ve sarıyı seç. Parmağını sayfanın altında bir uçtan öbür uca dalgalandırarak kaydır.
+For the sand, tap {k_paint}, then pick the thickest brush and yellow. Slide your finger in waves from one side of the page to the other.
+画沙子时点按“{k_paint}”，选最粗的画笔和黄色。手指在页面下方从一头到另一头波浪般滑动。
+砂は{k_paint}をタップして、いちばん太い筆と黄色を選びます。ページの下を、端から端まで波のように指をすべらせましょう。
+모래는 {k_paint} 버튼을 누르고 가장 굵은 붓과 노란색을 골라요. 페이지 아래쪽에서 한쪽 끝부터 다른 끝까지 물결치듯 손가락을 움직여요.
+Для песка нажми «{k_paint}», выбери самую толстую кисть и жёлтый цвет. Проведи пальцем внизу страницы волнами от края до края.
+للرمل اضغط {k_paint} واختر أسمك فرشاة واللون الأصفر. حرّك إصبعك كالأمواج أسفل الصفحة من طرف إلى طرف.
+रेत के लिए {k_paint} पर टैप करो, सबसे मोटा ब्रश और पीला रंग चुनो। पृष्ठ के नीचे एक सिरे से दूसरे तक लहराते हुए उँगली फिराओ।
+@beat#1
+Yosunlar için orta boy fırçaya geç ve yeşili seç. Kumdan yukarı doğru kıvrılan çizgiler çiz; açık yeşil de ekleyince yosunlar canlanır.
+For the seaweed, switch to the medium brush and pick green. Draw curly lines up from the sand; add light green too and the seaweed comes alive.
+画海草时换成中号画笔，选绿色。从沙子向上画弯弯的线；再加上浅绿色，海草就活起来了。
+海そうは中くらいの筆にして、緑を選びます。砂から上へくねくねした線をかき、黄緑も足すと、いきいきします。
+해초는 중간 붓으로 바꾸고 초록색을 골라요. 모래에서 위로 구불구불한 선을 그리고 연두색도 더하면 해초가 살아나요.
+Для водорослей возьми среднюю кисть и зелёный цвет. Рисуй от песка вверх волнистые линии; добавь светло-зелёный, и водоросли оживут.
+للأعشاب البحرية انتقل إلى الفرشاة المتوسطة واختر الأخضر. ارسم خطوطًا متموجة من الرمل إلى الأعلى، وأضف الأخضر الفاتح لتنبض بالحياة.
+समुद्री घास के लिए मध्यम ब्रश लो और हरा चुनो। रेत से ऊपर की ओर लहराती रेखाएँ बनाओ; हल्का हरा भी मिलाओ तो घास जीवंत हो जाती है।
+@beat#2
+Mercanlar küçük ağaçlar gibi: önce pembe bir gövde, sonra yanlara uzanan dallar. Öbür köşeye turuncu bir mercan daha çiz.
+Corals are like little trees: first a pink trunk, then branches reaching out to the sides. Draw an orange coral in the other corner too.
+珊瑚像小树：先画粉色的树干，再画伸向两边的树枝。另一个角落再画一株橙色的珊瑚。
+サンゴは小さな木のようです。まずピンクの幹、それから横にのびる枝。反対側にはオレンジのサンゴもかきましょう。
+산호는 작은 나무 같아요. 먼저 분홍색 줄기, 그다음 옆으로 뻗는 가지. 반대쪽 구석에는 주황색 산호도 그려요.
+Кораллы похожи на деревца: сначала розовый ствол, потом веточки в стороны. В другом углу нарисуй оранжевый коралл.
+المرجان يشبه الأشجار الصغيرة: أولًا جذع وردي ثم أغصان تمتد إلى الجانبين. وارسم مرجانًا برتقاليًا في الزاوية الأخرى.
+मूँगे छोटे पेड़ों जैसे होते हैं: पहले गुलाबी तना, फिर दोनों ओर फैलती शाखाएँ। दूसरे कोने में नारंगी मूँगा भी बनाओ।
+= kids-ocean.animals|Deniz hayvanları|Sea animals|海洋动物|海のいきもの|바다 동물|Морские животные|حيوانات البحر|समुद्री जीव
+@
+{k_shapes} düğmesine dokun, Deniz grubunu aç ve ahtapotu seç. Parmağını sayfada çapraz sürükle: ne kadar uzağa çekersen ahtapot o kadar büyük olur.
+Tap {k_shapes}, open the Sea group and choose the octopus. Drag your finger diagonally across the page: the farther you pull, the bigger the octopus.
+点按“{k_shapes}”，打开“海洋”分组，选择章鱼。手指在页面上斜着拖动：拖得越远，章鱼就越大。
+{k_shapes}をタップして、「海」のグループからタコを選びます。ページの上をななめにドラッグしましょう。遠くまで引くほど、タコが大きくなります。
+{k_shapes} 버튼을 누르고 바다 묶음에서 문어를 골라요. 손가락을 대각선으로 끌어요. 멀리 끌수록 문어가 커져요.
+Нажми «{k_shapes}», открой группу «Море» и выбери осьминога. Проведи пальцем по странице наискосок: чем дальше потянешь, тем больше осьминог.
+اضغط {k_shapes} وافتح مجموعة البحر واختر الأخطبوط. اسحب إصبعك بشكل مائل على الصفحة: كلما ابتعدت كبر الأخطبوط.
+{k_shapes} पर टैप करो, समुद्र वाला समूह खोलो और ऑक्टोपस चुनो। पृष्ठ पर उँगली तिरछी खींचो: जितना दूर खींचोगे, ऑक्टोपस उतना बड़ा होगा।
+@beat#1
+Balık, balina, kaplumbağa, yengeç, deniz yıldızı ve denizanası da aynı pencerede. Her birine sayfada boş bir yer bul.
+The fish, whale, turtle, crab, starfish and jellyfish are in the same window. Find an empty spot on the page for each one.
+小鱼、鲸鱼、海龟、螃蟹、海星和水母都在同一个窗口里。给它们每一个找个空位置吧。
+さかな、クジラ、カメ、カニ、ヒトデ、クラゲも同じウィンドウにあります。それぞれに空いている場所を見つけてあげましょう。
+물고기, 고래, 거북이, 게, 불가사리, 해파리도 같은 창에 있어요. 하나하나 빈자리를 찾아 주세요.
+Рыбка, кит, черепаха, краб, морская звезда и медуза — в том же окне. Найди каждому свободное место на странице.
+السمكة والحوت والسلحفاة والسلطعون ونجم البحر وقنديل البحر في النافذة نفسها. جد لكل منها مكانًا فارغًا في الصفحة.
+मछली, व्हेल, कछुआ, केकड़ा, तारामछली और जेलीफ़िश भी उसी विंडो में हैं। हर एक के लिए पृष्ठ पर खाली जगह ढूँढो।
+= kids-ocean.colors|Boyama|Colouring|涂色|色ぬり|색칠하기|Раскрашиваем|التلوين|रंग भरना
+@
+{k_bucket} düğmesine dokun, pembeyi seç ve ahtapotun içine bir kez dokun. Çizginin dışına hiç taşmadan boyandı!
+Tap {k_bucket}, choose pink and tap once inside the octopus. It is painted without going over the lines at all!
+点按“{k_bucket}”，选粉色，在章鱼里面点一下。颜色一点也没有涂到线外！
+{k_bucket}をタップして、ピンクを選び、タコの中を一回タップします。線からはみ出さずにぬれました！
+{k_bucket} 버튼을 누르고 분홍색을 고른 뒤 문어 안을 한 번 눌러요. 선 밖으로 하나도 나가지 않고 칠해졌어요!
+Нажми «{k_bucket}», выбери розовый и один раз коснись осьминога. Он закрашен, и ни капли за линию!
+اضغط {k_bucket} واختر الوردي واضغط داخل الأخطبوط مرة واحدة. تلوّن دون أن يخرج اللون عن الخطوط أبدًا!
+{k_bucket} पर टैप करो, गुलाबी चुनो और ऑक्टोपस के अंदर एक बार टैप करो। रंग रेखा से ज़रा भी बाहर नहीं गया!
+@beat#1
+Şimdi öteki hayvanlar: önce bir renk seç, sonra boyamak istediğin hayvana dokun. Balinayı mavi mi yapsak? Karar senin.
+Now the other animals: first pick a colour, then tap the animal you want to paint. Shall we make the whale blue? It is up to you.
+现在轮到其他动物：先选颜色，再点按想涂的动物。鲸鱼涂成蓝色好吗？你来决定。
+次はほかの動物です。まず色を選んで、ぬりたい動物をタップします。クジラは青にしようかな？ 決めるのはあなたです。
+이제 다른 동물 차례예요. 먼저 색을 고르고 칠하고 싶은 동물을 눌러요. 고래는 파란색으로 할까요? 여러분이 정하세요.
+Теперь остальные животные: сначала выбери цвет, потом коснись того, кого хочешь раскрасить. Сделаем кита синим? Решать тебе.
+والآن بقية الحيوانات: اختر لونًا أولًا ثم اضغط الحيوان الذي تريد تلوينه. هل نجعل الحوت أزرق؟ القرار لك.
+अब बाक़ी जीव: पहले रंग चुनो, फिर जिसे रंगना है उस पर टैप करो। व्हेल को नीला बनाएँ? फ़ैसला तुम्हारा।
+= kids-ocean.details|Gözler ve kabarcıklar|Eyes and bubbles|眼睛和泡泡|目とあわ|눈과 물방울|Глазки и пузырьки|العيون والفقاعات|आँखें और बुलबुले
+@
+{k_paint} düğmesine dön. Orta boy beyaz fırçayla gözlere birer nokta koy, sonra ince siyah fırçayla ortasına küçük bir nokta: hepsi sana bakıyor!
+Go back to {k_paint}. Put a dot on each eye with the medium white brush, then a small dot in the middle with the thin black one: they are all looking at you!
+回到“{k_paint}”。用中号白色画笔在眼睛上各点一下，再用细的黑色画笔在中间点一个小点：它们都在看着你呢！
+{k_paint}に戻ります。中くらいの白い筆で目に点を置き、細い黒い筆でまん中に小さな点を。みんながこっちを見ています！
+{k_paint} 버튼으로 돌아가요. 중간 크기 흰 붓으로 눈에 점을 찍고, 가는 검은 붓으로 가운데에 작은 점을 찍어요. 모두 여러분을 보고 있어요!
+Вернись к кнопке «{k_paint}». Средней белой кистью поставь по точке на глазки, а тонкой чёрной — маленькую точку в середине: все смотрят на тебя!
+ارجع إلى {k_paint}. ضع نقطة على كل عين بالفرشاة البيضاء المتوسطة، ثم نقطة صغيرة في الوسط بالسوداء الرفيعة: الجميع ينظر إليك!
+{k_paint} पर लौटो। मध्यम सफ़ेद ब्रश से हर आँख पर एक बिंदु रखो, फिर पतले काले ब्रश से बीच में छोटा बिंदु: सब तुम्हें देख रहे हैं!
+@beat#1
+Son olarak kabarcıklar: ince beyaz fırçayla küçük yuvarlaklar çiz. Resmin hazır, istersen kaydedip ailene göster.
+Finally the bubbles: draw little circles with the thin white brush. Your picture is ready; save it and show it to your family if you like.
+最后是泡泡：用细的白色画笔画小圆圈。你的画完成了，可以保存下来给家人看。
+最後はあわです。細い白い筆で小さな丸をかきます。絵ができあがり！ 保存しておうちの人に見せてあげましょう。
+마지막은 물방울이에요. 가는 흰 붓으로 작은 동그라미를 그려요. 그림이 완성됐어요. 저장해서 가족에게 보여 주세요.
+И наконец пузырьки: тонкой белой кистью нарисуй маленькие кружочки. Рисунок готов — можешь сохранить его и показать семье.
+وأخيرًا الفقاعات: ارسم دوائر صغيرة بالفرشاة البيضاء الرفيعة. لوحتك جاهزة، يمكنك حفظها وعرضها على عائلتك.
+आख़िर में बुलबुले: पतले सफ़ेद ब्रश से छोटे-छोटे गोले बनाओ। तुम्हारा चित्र तैयार है; चाहो तो सहेजकर परिवार को दिखाओ।

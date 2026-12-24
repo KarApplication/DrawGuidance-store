@@ -296,7 +296,7 @@ def main(cap, web):
         for f in os.listdir(d):
             if f.endswith(('.webp', '.mp4')) and f not in used[l]: os.remove(os.path.join(d, f))
     out = os.path.join(web, 'src/content/docs'); os.makedirs(out, exist_ok=True)
-    data = {'version': '1.17.0', 'size': list(size), 'categories': categories}
+    data = {'version': '1.17.1', 'size': list(size), 'categories': categories}
     json.dump(data, open(os.path.join(out, 'docs.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print({c['id']: (len(c['examples']), len(c['groups']), sum(len(g['tools']) for g in c['groups']), sum(len(g['guide']) for g in c['groups'])) for c in categories}, 'boyut', size)
 

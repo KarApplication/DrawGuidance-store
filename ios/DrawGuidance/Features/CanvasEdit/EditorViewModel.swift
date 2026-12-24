@@ -1283,6 +1283,8 @@ final class EditorViewModel: ObservableObject, EditorHost {
 
     private func beginDrawPreset(_ kind: String) {
         cancelDrawPreset()
+        // Açık kalan boya kutusu/gradyan gibi araç kapanır (Android ile aynı)
+        exclusiveTool(.BRUSH)
         presetPrevBrush = brush.settings
         presetPrevLayer = store.activeLayer
         drawPreset = kind
@@ -1577,8 +1579,10 @@ final class EditorViewModel: ObservableObject, EditorHost {
             var updated: [Stroke]
             if let g = paint.gradient {
                 let avg = String(format: "#%06X", Gradients.average(g) & 0xFFFFFF)
-                let withInk = InkFill.apply(strokes, ink, avg)
-                let ids = targets.subtracting(ink).union(ink.map { InkFill.PREFIX + $0 })
+                let lassos = Set(strokes.filter { ink.contains($0.id) && $0.brushType == .LASSO_FILL }.map(\.id))
+                let plain = ink.subtracting(lassos)
+                let withInk = InkFill.apply(InkFill.lassoToShapes(strokes, lassos, avg), plain, avg)
+                let ids = targets.subtracting(ink).union(lassos).union(plain.map { InkFill.PREFIX + $0 })
                 updated = ElementOps.fillGradient(withInk, ids, g)
             } else {
                 guard let hex = paint.colorHex else { return nil }

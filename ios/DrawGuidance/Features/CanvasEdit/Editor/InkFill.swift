@@ -53,6 +53,8 @@ enum InkFill {
         var existing = Set<String>()
         for s in strokes where s.id.hasPrefix(PREFIX) { existing.insert(String(s.id.dropFirst(PREFIX.count))) }
         for s in strokes {
+            // Kement dolgu zaten dolu bir alandır: altına dolgu konmaz (görünmezdi), kendi rengi değişir
+            if ids.contains(s.id) && s.brushType == .LASSO_FILL { var c = s; c.colorHex = colorHex; out.append(c); continue }
             if s.id.hasPrefix(PREFIX) && ids.contains(String(s.id.dropFirst(PREFIX.count))) {
                 guard var shape = s.shape else { continue }
                 shape.style.fillColorHex = colorHex
@@ -71,6 +73,15 @@ enum InkFill {
             out.append(s)
         }
         return out
+    }
+
+    /// Gradyan için kement dolgular aynı kimlikle dolgulu serbest şekle çevrilir (Android `lassoToShapes`).
+    static func lassoToShapes(_ strokes: [Stroke], _ ids: Set<String>, _ colorHex: String) -> [Stroke] {
+        strokes.map { s in
+            guard ids.contains(s.id), s.brushType == .LASSO_FILL, var f = fill(s, colorHex) else { return s }
+            f.id = s.id; f.groupId = s.groupId; f.layerId = s.layerId; f.opacity = s.opacity; f.clip = s.clip
+            return f
+        }
     }
 
     static func fill(_ s: Stroke, _ colorHex: String) -> Stroke? {
