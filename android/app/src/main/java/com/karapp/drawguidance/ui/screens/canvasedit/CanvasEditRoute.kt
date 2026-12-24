@@ -50,6 +50,28 @@ fun CanvasEditRoute(
         androidx.compose.runtime.LaunchedEffect(Unit) { onBack() }
         return
     }
+    // v64 açılamayan tuval: neden açılamadığı söylenir, kayıt değişmez
+    val problem by vm.openProblem.collectAsState()
+    problem?.let { p ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = onBack,
+            title = { com.karapp.drawguidance.ui.i18n.Text(androidx.compose.ui.res.stringResource(com.karapp.drawguidance.R.string.v64_open_failed_title)) },
+            text = {
+                com.karapp.drawguidance.ui.i18n.Text(
+                    androidx.compose.ui.res.stringResource(
+                        if (p == com.karapp.drawguidance.data.model.DocHealth.NEWER) com.karapp.drawguidance.R.string.v64_open_newer
+                        else com.karapp.drawguidance.R.string.v64_open_unreadable,
+                    ),
+                )
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = onBack) {
+                    com.karapp.drawguidance.ui.i18n.Text(androidx.compose.ui.res.stringResource(com.karapp.drawguidance.R.string.close))
+                }
+            },
+        )
+        return
+    }
     val ads = koinInject<AdsCoordinator>()
     val context = LocalContext.current
     // v51 notta resim düzenleme: geçici tuval açılır (açılamazsa bildirilir)

@@ -87,7 +87,7 @@ class ShareManager(
     private val images: ImagesRepository,
     transports: List<ShareTransport>,
 ) : ShareTransport.Listener, androidx.lifecycle.DefaultLifecycleObserver {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.IO)
     private val transports = transports.associateBy { it.route }
     private val installLock = Mutex()
 

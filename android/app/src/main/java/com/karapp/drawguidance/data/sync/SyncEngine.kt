@@ -63,7 +63,7 @@ class PermanentSyncException(message: String) : Exception(message)
 class SyncEngine(
     private val dao: SyncEventDao,
     private val connectivity: Connectivity,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.IO),
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val handlers = HashMap<String, suspend (SyncEventEntity) -> Unit>()

@@ -631,6 +631,7 @@ fun CanvasEditScreen(
                 is EditEvent.GapsFilled -> gapsFilledText.format(event.count)
                 EditEvent.CommandNeedsSelection -> needsSelectionText
                 EditEvent.NoGapsFound -> noGapsText
+                is EditEvent.OldContent -> context.getString(if (event.partial) R.string.v64_open_partial else R.string.v64_old_items, event.count)
                 EditEvent.LayerLocked -> layerLockedText
                 EditEvent.CloneSourceSet -> cloneSourceSetText
                 EditEvent.Saved -> savedText

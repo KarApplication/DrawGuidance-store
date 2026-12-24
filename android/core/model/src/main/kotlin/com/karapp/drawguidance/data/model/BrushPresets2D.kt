@@ -31,7 +31,7 @@ object BrushPresets2D {
     @Serializable
     private data class Table(val version: Int, val presets: List<Preset>)
 
-    private val json = Json { ignoreUnknownKeys = true }
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
 
     /** Kaynak dosyanın metni (testlerde iOS kopyasıyla karşılaştırılır). */
     fun rawJson(): String = BrushPresets2D::class.java.getResourceAsStream("/brush-presets-2d.json")!!.use { it.readBytes().toString(Charsets.UTF_8) }

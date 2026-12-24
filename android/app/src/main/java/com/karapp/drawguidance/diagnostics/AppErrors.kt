@@ -59,7 +59,7 @@ object AppErrors {
     private const val MAX_BREADCRUMBS = 30
     private const val MAX_TRACE = 12_000
     private const val PENDING = "diagnostics/pending-crash.json"
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; encodeDefaults = true }
 
     private val crumbs = ArrayDeque<String>()
     /** Bu oturumda sorulan/gönderilen imzalar. */

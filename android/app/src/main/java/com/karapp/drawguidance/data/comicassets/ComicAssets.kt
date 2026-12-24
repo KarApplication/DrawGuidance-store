@@ -115,7 +115,7 @@ object ComicAssets {
     /** Hazır arka planların kimlik öneki ("paper:cbg.<kimlik>"). */
     const val BG_PREFIX = "cbg."
 
-    private val json = Json { ignoreUnknownKeys = true }
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
 
     /**
      * Varlık açıcı (uygulamada Koin'deki bağlamın AssetManager'ı; testlerde değiştirilebilir). v43 mutlak yol ("/" ile

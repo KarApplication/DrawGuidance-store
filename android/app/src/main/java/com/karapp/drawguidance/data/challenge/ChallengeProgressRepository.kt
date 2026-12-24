@@ -44,7 +44,7 @@ class ChallengeProgressRepository(
     private val kidsPrefs: KidsPrefs?,
     private val levelIds: () -> List<String>,
     private val stars: (Int) -> Int,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.IO),
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     /** Bellekteki son hal (seviye sırası → kayıt): yazma veritabanına arkadan gider, arayüz beklemez. */

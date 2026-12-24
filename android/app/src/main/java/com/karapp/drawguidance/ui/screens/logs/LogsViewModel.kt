@@ -19,7 +19,7 @@ import kotlinx.coroutines.withContext
 enum class LogFilter(val minimum: LogLevel?) { ALL(null), ERRORS(LogLevel.ERROR), WARNINGS(LogLevel.WARN), INFO(LogLevel.INFO) }
 
 /** Geliştirici modu günlük ekranı: kayıtları arka planda okur, önem ve metne göre süzer. */
-class LogsViewModel(private val app: android.content.Context) : ViewModel() {
+class LogsViewModel(private val app: android.content.Context) : ViewModel(com.karapp.drawguidance.platform.safeScope()) {
     private val _crash = MutableStateFlow<String?>(null)
     /** Son çökme kaydı (dosyadan arka planda okunur). */
     val crash: StateFlow<String?> = _crash.asStateFlow()

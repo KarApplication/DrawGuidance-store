@@ -12,7 +12,7 @@ import java.util.Currency
 import java.util.Locale
 
 /** v39 abonelik sayfası: planlar, kullanıcının aboneliği ve Play işlemleri ([SubscriptionRepository]). */
-class SubscriptionViewModel(private val repo: SubscriptionRepository) : ViewModel() {
+class SubscriptionViewModel(private val repo: SubscriptionRepository) : ViewModel(com.karapp.drawguidance.platform.safeScope()) {
     val state = repo.state
     val plans = repo.plans
     val entitlements = repo.entitlements

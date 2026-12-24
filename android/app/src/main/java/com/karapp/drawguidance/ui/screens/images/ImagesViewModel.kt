@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 class ImagesViewModel(
     private val repository: ImagesRepository,
     private val folderRepository: FolderRepository? = null,
-) : ViewModel() {
+) : ViewModel(com.karapp.drawguidance.platform.safeScope()) {
 
     val images: StateFlow<List<SavedImageEntity>?> = repository.observeImages()
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)

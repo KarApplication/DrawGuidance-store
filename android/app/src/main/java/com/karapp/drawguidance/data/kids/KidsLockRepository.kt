@@ -35,7 +35,7 @@ import javax.crypto.spec.PBEKeySpec
 class KidsLockRepository(
     private val dao: KidsLockDao,
     private val users: LocalUserDao?,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.IO),
     private val clock: () -> Long = System::currentTimeMillis,
     private val random: SecureRandom = SecureRandom(),
 ) {

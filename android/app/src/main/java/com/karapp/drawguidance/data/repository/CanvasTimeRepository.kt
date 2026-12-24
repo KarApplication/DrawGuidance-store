@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
  */
 class CanvasTimeRepository(
     private val dao: CanvasTimeDao,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.IO),
 ) {
     /** Tuval kimliği → toplam etkin düzenleme süresi (ms). */
     fun observe(): Flow<Map<String, Long>> = dao.observeAll().map { rows -> rows.associate { it.canvasLocalId to it.timeSpentMs } }

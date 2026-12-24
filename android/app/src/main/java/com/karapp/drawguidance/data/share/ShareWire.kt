@@ -69,7 +69,7 @@ object ShareWire {
     /** Tek mesajın üst sınırı (bozuk ya da kötü niyetli çerçeveye karşı). */
     const val MAX_MESSAGE = 96 * 1024 * 1024
 
-    val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; explicitNulls = false }
+    val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; encodeDefaults = true; explicitNulls = false }
 
     class Message(val type: Int, val json: String, val tail: ByteArray) {
         /** Kuyruktaki ardışık parçalar ([lengths] sırasıyla). */

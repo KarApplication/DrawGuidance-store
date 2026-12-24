@@ -36,7 +36,7 @@ class SyncPolicy(
     context: Context,
     private val connectivity: Connectivity,
     private val clock: () -> Long = System::currentTimeMillis,
-    scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+    scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.Default),
 ) {
     data class Settings(
         val network: SyncNetwork = SyncNetwork.ANY,

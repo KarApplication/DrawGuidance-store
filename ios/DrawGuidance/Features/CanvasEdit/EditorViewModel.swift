@@ -313,12 +313,17 @@ final class EditorViewModel: ObservableObject, EditorHost {
         let repo = deps.canvases
         await Task.detached { [queue = repo.saveQueue] in queue.flushNow() }.value
         guard var c = repo.getCanvas(canvasLocalId) else { store.load(nil); loaded = true; return }
+        // v64 daha yeni sürümle yazılmış ya da okunamayan kayıt açılmaz (üzerine yazılmasın)
+        if !c.health.opens { openProblem = c.health; return }
+        let missing = Compat.missingCount(c.pages)
+        let incomplete = c.health != .ok || missing > 0
         if tempSession == nil { deps.recent.opened(canvasLocalId) }
         deps.assets.ensureLoaded(c)
-        // v51 geçici tuvalden gelip henüz nota aktarılmamış resimler de korunur
-        deps.assets.prune(canvasLocalId, c.pages.flatMap { $0 },
+        // v51 geçici tuvalden gelip henüz nota aktarılmamış resimler de korunur; v64 bir bölümü okunamayan tuvalde
+        // kullanılmıyor görünen resim aslında kullanılıyor olabilir: silinmez
+        if !incomplete { deps.assets.prune(canvasLocalId, c.pages.flatMap { $0 },
                           keep: Set([c.background.assetId].compactMap { $0 } + c.pageBackgrounds.compactMap { $0?.spec?.assetId }
-                                    + TempCanvases.pendingAssetIds(canvasLocalId)).union(brush.stampAssetIds()))
+                                    + TempCanvases.pendingAssetIds(canvasLocalId)).union(brush.stampAssetIds())) }
         brush.adaptTo(c.kind)
         modeTemplates?.warm()
         brush.restore(c.kind, canvasPrefs.lastBrush.flatMap(BrushType.init(rawValue:)), canvasPrefs.lastColor)
@@ -342,6 +347,7 @@ final class EditorViewModel: ObservableObject, EditorHost {
         store.load(c)
         store.indexNow()
         loaded = true
+        if incomplete { emit(.oldContent(count: missing, partial: c.health == .partial)) }
         // v51 notta: geçici tuvalde düzenlenen resimler nota aktarılır, açık kalmamış geçici tuvaller silinir
         // v64 K1 vektörel çizimde de (resimler sanatsal çizimde düzenlenir)
         if (c.kind.isNotes || c.kind == .COMIC || c.kind == .ART) && tempSession == nil {
@@ -509,6 +515,9 @@ final class EditorViewModel: ObservableObject, EditorHost {
         deps.canvases.saveQueue.flushNow()
         if store.canvas != nil { deps.recent.closed(canvasLocalId) }
     }
+
+    /// v64 tuval neden açılamadı (nil: sorun yok).
+    @Published private(set) var openProblem: DocHealth?
 
     func emit(_ event: EditEvent) { events.send(event) }
 

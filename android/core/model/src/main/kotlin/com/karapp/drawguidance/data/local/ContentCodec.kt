@@ -125,14 +125,14 @@ object ContentCodec {
 
     /** Şekil/diyagram tanımları JSON olarak saklanır (nokta verisi ikili kalır). */
 
-    private val specJson = kotlinx.serialization.json.Json { encodeDefaults = true; ignoreUnknownKeys = true }
+    private val specJson = kotlinx.serialization.json.Json { encodeDefaults = true; ignoreUnknownKeys = true; coerceInputValues = true }
     /**
      * v36 şekil/diyagram tanımı yazımı: varsayılan değerdeki alanlar yazılmaz (çok parçalı şekillerde JSON birkaç kat
      * kısalır, kodlama ve çözme hızlanır). Okuyan taraf eksik alanı varsayılanla doldurur; eski sürümler de okur.
      */
-    private val specWriteJson = kotlinx.serialization.json.Json { encodeDefaults = false; ignoreUnknownKeys = true }
+    private val specWriteJson = kotlinx.serialization.json.Json { encodeDefaults = false; ignoreUnknownKeys = true; coerceInputValues = true }
     /** v20 fırça ayarları: yalnız varsayılandan farklı alanlar yazılır. */
-    private val paramsJson = kotlinx.serialization.json.Json { encodeDefaults = false; ignoreUnknownKeys = true }
+    private val paramsJson = kotlinx.serialization.json.Json { encodeDefaults = false; ignoreUnknownKeys = true; coerceInputValues = true }
 
     // Enum sırası değişse bile kayıtlı veri bozulmasın diye sabit kodlar
     private val typeCodes = mapOf(
@@ -204,6 +204,8 @@ object ContentCodec {
         val pages: List<List<Stroke>>,
         val layers: List<Layer>,
         val extras: com.karapp.drawguidance.data.model.DocExtras = com.karapp.drawguidance.data.model.DocExtras(),
+        /** v64 kaydın ne kadarı okunabildi ([decodeSafe]). */
+        val health: com.karapp.drawguidance.data.model.DocHealth = com.karapp.drawguidance.data.model.DocHealth.OK,
     )
 
     fun encode(strokes: List<Stroke>, cache: EncodeCache? = null): ByteArray = encodePages(listOf(strokes), cache)
@@ -284,7 +286,9 @@ object ContentCodec {
     fun decodePages(data: ByteArray): List<List<Stroke>> = decodeDocument(data).pages
 
     /** Sayfalar ve katmanlar; v4 öncesi kayıtlar tek (varsayılan) katmanlıdır. */
-    fun decodeDocument(data: ByteArray): Document {
+    fun decodeDocument(data: ByteArray): Document = decode(data, salvage = false)
+
+    private fun decode(data: ByteArray, salvage: Boolean): Document {
         if (data.size < 3 || data[0] != MAGIC_0 || data[1] != MAGIC_1) {
             // Eski (v2 veritabanı) JSON içeriği
             return Document(listOf(decodeStrokes(String(data, Charsets.UTF_8))), listOf(Layer.Default))
@@ -309,7 +313,7 @@ object ContentCodec {
         }
         val reader = Reader(body)
         val layers = if (version >= VERSION_V4) {
-            List(reader.varint().toInt()) {
+            List(reader.count()) {
                 val id = reader.string()
                 val name = reader.string()
                 val flags = reader.byte()
@@ -327,12 +331,49 @@ object ContentCodec {
                 runCatching { paramsJson.decodeFromString(com.karapp.drawguidance.data.model.DocExtras.serializer(), it) }.getOrNull()
             } ?: com.karapp.drawguidance.data.model.DocExtras()
         } else com.karapp.drawguidance.data.model.DocExtras()
-        val pageCount = if (version == VERSION) 1 else reader.varint().toInt()
+        val pageCount = if (version == VERSION) 1 else reader.count()
+        var broken = false
         val pages = List(pageCount) {
-            val count = reader.varint().toInt()
-            List(count) { readStroke(reader, version.toInt(), layers) }
+            if (salvage && broken) return@List emptyList()
+            val count = try { reader.count() } catch (e: Exception) { if (!salvage) throw e; broken = true; 0 }
+            val list = ArrayList<Stroke>(count.coerceIn(0, 4096))
+            for (k in 0 until count) {
+                val s = if (!salvage) readStroke(reader, version.toInt(), layers)
+                else try {
+                    readStroke(reader, version.toInt(), layers)
+                } catch (_: Exception) {
+                    // Akışın gerisi güvenle okunamaz: buraya kadar okunanlar korunur
+                    broken = true
+                    break
+                }
+                list += com.karapp.drawguidance.data.model.Compat.clean(s)
+            }
+            list
         }
-        return Document(pages, com.karapp.drawguidance.data.model.LayerMeta.apply(layers, extras.layerMeta), extras.copy(layerMeta = null))
+        return Document(
+            pages, com.karapp.drawguidance.data.model.LayerMeta.apply(layers, extras.layerMeta), extras.copy(layerMeta = null),
+            if (broken) com.karapp.drawguidance.data.model.DocHealth.PARTIAL else com.karapp.drawguidance.data.model.DocHealth.OK,
+        )
+    }
+
+    /**
+     * v64 hata vermeyen çözme: bozuk kaydın okunabilen kısmı döner, daha yeni sürümle yazılmış ya da hiç okunamayan
+     * kayıt boş sayfayla ve durumuyla ([Document.health]) döner. Tuval listesi ve açılış bunu kullanır; tek bozuk
+     * tuval öteki tuvalleri etkilemez.
+     */
+    fun decodeSafe(data: ByteArray): Document {
+        val empty = listOf(emptyList<Stroke>())
+        if (data.size >= 3 && data[0] == MAGIC_0 && data[1] == MAGIC_1 && data[2] > LATEST_VERSION) {
+            return Document(empty, listOf(Layer.Default), health = com.karapp.drawguidance.data.model.DocHealth.NEWER)
+        }
+        return try {
+            decode(data, salvage = true)
+        } catch (_: Exception) {
+            Document(empty, listOf(Layer.Default), health = com.karapp.drawguidance.data.model.DocHealth.UNREADABLE)
+        } catch (_: OutOfMemoryError) {
+            // Bozuk uzunluk alanı aşırı büyük bellek isteyebilir
+            Document(empty, listOf(Layer.Default), health = com.karapp.drawguidance.data.model.DocHealth.UNREADABLE)
+        }
     }
 
     /** v23: v8 biçimi gerektiren çizim (yazı kutusu ya da 3B şekil). */
@@ -431,7 +472,7 @@ object ContentCodec {
         val frame = FloatArray(12) { Float.fromBits(r.int32()) }
         val hi = r.int32().toLong(); val lo = r.int32().toLong() and 0xFFFFFFFFL
         val view = r.int32()
-        val n = r.varint().toInt()
+        val n = r.count()
         val local = FloatArray(n * 2)
         var pa = 0L; var pb = 0L
         for (i in 0 until n) {
@@ -496,10 +537,10 @@ object ContentCodec {
         }
         // Şekil ve diyagram: vektör yapısı, biçimi ve (varsa) grafik bilgisi JSON olarak
         if (s.brushType == BrushType.SHAPE) {
-            w.string(s.shape?.let { specWriteJson.encodeToString(ShapeSpec.serializer(), it) } ?: "")
+            w.string(s.shape?.let { specWriteJson.encodeToString(ShapeSpec.serializer(), it) } ?: s.lost ?: "")
         }
         if (s.brushType == BrushType.DIAGRAM) {
-            w.string(s.diagram?.let { specWriteJson.encodeToString(DiagramSpec.serializer(), it) } ?: "")
+            w.string(s.diagram?.let { specWriteJson.encodeToString(DiagramSpec.serializer(), it) } ?: s.lost ?: "")
         }
         // Yazı elemanı: içerik + yazı tipi (yalnızca bu türde yazılır; eski kayıtlar etkilenmez)
         if (s.brushType == BrushType.TEXT) {
@@ -601,7 +642,7 @@ object ContentCodec {
         val order = unzigzag(r.varint()).toInt()
         val group = if (flags and F_GROUP != 0) r.id(flags and F_GROUP_UUID != 0) else null
         val asset = if (flags and F_ASSET != 0) r.id(flags and F_ASSET_UUID != 0) else null
-        val n = r.varint().toInt()
+        val n = r.count()
         val points = ArrayList<StrokePoint>(n)
         if (flags and F_QUANTIZED != 0) {
             var qx = 0L
@@ -618,8 +659,10 @@ object ContentCodec {
                 points += StrokePoint(Float.fromBits(bx), Float.fromBits(by))
             }
         }
-        val shape = if (type == BrushType.SHAPE) r.string().takeIf { it.isNotEmpty() }?.let { specJson.decodeFromString(ShapeSpec.serializer(), it) } else null
-        val diagram = if (type == BrushType.DIAGRAM) r.string().takeIf { it.isNotEmpty() }?.let { specJson.decodeFromString(DiagramSpec.serializer(), it) } else null
+        // v64 bu sürümde okunamayan tanım elemanı (ve tuvali) bozmaz: ham bilgi saklanır, yerine yer tutucu çizilir
+        val rawSpec = if (type == BrushType.SHAPE || type == BrushType.DIAGRAM) r.string().takeIf { it.isNotEmpty() } else null
+        val shape = if (type == BrushType.SHAPE && rawSpec != null) com.karapp.drawguidance.data.model.Compat.shape(specJson, rawSpec, points.size) else null
+        val diagram = if (type == BrushType.DIAGRAM && rawSpec != null) com.karapp.drawguidance.data.model.Compat.diagram(specJson, rawSpec) else null
         val text = if (type == BrushType.TEXT && r.byte() == 1) {
             val content = r.string()
             val font = codeFonts[r.byte()] ?: TextFont.SANS
@@ -632,7 +675,8 @@ object ContentCodec {
                     outlineWidth = Float.fromBits(r.int32())
                 } else {
                     // v9 yazı kutusu: kenar rengi/kalınlığı harf kenarlığına dönüştürülür
-                    val box = specJson.decodeFromString(ShapeStyle.serializer(), r.string())
+                    val raw = r.string()
+                    val box = runCatching { specJson.decodeFromString(ShapeStyle.serializer(), raw) }.getOrDefault(ShapeStyle(strokeWidth = 0f))
                     if (box.strokeWidth > 0.05f) {
                         outlineColor = box.strokeColorHex
                         outlineWidth = box.strokeWidth
@@ -646,7 +690,7 @@ object ContentCodec {
                 outlineWidth = outlineWidth,
             )
         } else null
-        return Stroke(id, points, color, type, size, opacity, order, group, asset, flow, strength, text, shape, diagram)
+        return Stroke(id, points, color, type, size, opacity, order, group, asset, flow, strength, text, shape, diagram, lost = rawSpec?.takeIf { shape == null && diagram == null })
     }
 
     /** Koordinat 1/100'lük tamsayıdan birebir (bit düzeyinde) geri üretilebiliyor mu? */
@@ -749,7 +793,9 @@ object ContentCodec {
                 shift += 7
             }
         }
-        fun string(): String { val n = varint().toInt(); val s = String(data, pos, n, Charsets.UTF_8); pos += n; return s }
+        /** Bozuk uzunluk alanı aşırı bellek istemesin: her öğe en az bir bayttır. */
+        fun count(): Int { val n = varint(); require(n in 0..data.size.toLong()) { "bozuk uzunluk" }; return n.toInt() }
+        fun string(): String { val n = count(); val s = String(data, pos, n, Charsets.UTF_8); pos += n; return s }
         fun id(uuid: Boolean): String {
             if (!uuid) return string()
             var msb = 0L

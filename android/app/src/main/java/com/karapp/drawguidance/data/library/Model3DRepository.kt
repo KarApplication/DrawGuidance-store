@@ -39,7 +39,7 @@ class Model3DRepository(
     context: Context,
     private val dao: Model3DDao,
     private val textures: TextureRepository,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.Default),
 ) {
     private val appContext = context.applicationContext
     private val prefs = context.applicationContext.getSharedPreferences("models3d", Context.MODE_PRIVATE)

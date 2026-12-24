@@ -48,6 +48,28 @@ object StrokeRenderer {
      * Elemana kırpma uygulanmışsa yalnızca kırpma dörtgeninin içi çizilir.
      */
     fun DrawScope.drawStroke(stroke: Stroke, offset: Offset = Offset.Zero) {
+        val native = drawContext.canvas.nativeCanvas
+        if (MissingRenderer.needed(stroke)) { MissingRenderer.draw(native, stroke, offset.x, offset.y); return }
+        val depth = native.saveCount
+        try {
+            drawStrokeUnguarded(stroke, offset)
+        } catch (e: kotlin.coroutines.cancellation.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // v64 tek elemanın hatası tuvalin tamamını (ve uygulamayı) düşürmez
+            recoverDraw(native, depth, stroke, offset, e)
+        } catch (e: OutOfMemoryError) {
+            recoverDraw(native, depth, stroke, offset, e)
+        }
+    }
+
+    private fun recoverDraw(native: android.graphics.Canvas, depth: Int, stroke: Stroke, offset: Offset, error: Throwable) {
+        if (native.saveCount > depth) native.restoreToCount(depth)
+        MissingRenderer.markFailed(stroke, error)
+        MissingRenderer.draw(native, stroke, offset.x, offset.y)
+    }
+
+    private fun DrawScope.drawStrokeUnguarded(stroke: Stroke, offset: Offset) {
         // v64 K19 canlı raster efekti: hazır sonuç resim olarak çizilir; yoksa arka planda hesaplanır (bu arada efektsiz)
         if (stroke.style2?.rasterFx?.isNotEmpty() == true) {
             val hit = V64LiveFx.cached(stroke) ?: if (!V64LiveFx.onMain()) V64LiveFx.now(stroke) else { V64LiveFx.request(stroke); null }
@@ -612,6 +634,8 @@ object StrokeRenderer {
         drawIntoCanvas { canvas ->
             val native = canvas.nativeCanvas
             if (image == null) {
+                // v64 kaydı bulunamayan ya da açılamayan resim: yer tutucu (yüklenmekte olan resimde sade alan)
+                if (CanvasImageCache.isMissing(stroke.assetId)) { MissingRenderer.drawBox(native, dst); return@drawIntoCanvas }
                 val path = android.graphics.Path().apply {
                     moveTo(dst[0], dst[1]); lineTo(dst[2], dst[3]); lineTo(dst[4], dst[5]); lineTo(dst[6], dst[7]); close()
                 }

@@ -196,6 +196,7 @@ struct CanvasEditScreen: View {
             NavigationStack { CanvasEditScreen(canvasLocalId: doc.id) }
         }
         .modifier(TempImageEditCloser(vm: vm))
+        .modifier(OpenProblemAlert(vm: vm) { dismiss() })
         .modifier(V56K9Sheets(vm: vm))
         .modifier(TableSheetsHost(ctl: vm.tables, store: vm.store, viewport: vm.viewport))
         .modifier(ImageEditHost(vm: vm, images: vm.images))
@@ -425,6 +426,20 @@ struct CanvasEditHost: View {
     var body: some View {
         CanvasEditScreen(canvasLocalId: canvasLocalId) { canvasLocalId = $0 }
             .id(canvasLocalId)
+    }
+}
+
+/// v64 açılamayan tuval: neden açılamadığı söylenir, kayıt değişmez.
+struct OpenProblemAlert: ViewModifier {
+    @ObservedObject var vm: EditorViewModel
+    let onClose: () -> Void
+
+    func body(content: Content) -> some View {
+        content.alert(L("v64_open_failed_title"), isPresented: Binding(get: { vm.openProblem != nil }, set: { _ in })) {
+            Button(L("close")) { onClose() }
+        } message: {
+            Text(vm.openProblem == .newer ? L("v64_open_newer") : L("v64_open_unreadable"))
+        }
     }
 }
 

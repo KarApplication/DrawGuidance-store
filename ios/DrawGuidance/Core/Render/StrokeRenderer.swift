@@ -5,6 +5,8 @@ import Foundation
 enum StrokeRenderer {
     /// Tek çizim: kırpma dörtgeni varsa içinde.
     static func drawStroke(_ c: CGContext, _ stroke: Stroke) {
+        // v64 bu sürümde olmayan eleman: yer tutucu
+        if Compat.isMissing(stroke) { MissingRenderer.draw(c, stroke); return }
         // v64 K19 canlı raster efekti: hazır sonuç resim olarak; yoksa arka planda hesaplanır (bu arada efektsiz)
         if !(stroke.style2?.rasterFx.isEmpty ?? true) {
             var hit = V64LiveFx.cached(stroke)
@@ -52,6 +54,7 @@ enum StrokeRenderer {
 
     static func polygon(_ pts: [StrokePoint]) -> CGMutablePath {
         let path = CGMutablePath()
+        if pts.isEmpty { return path }
         path.move(to: CGPoint(x: CGFloat(pts[0].x), y: CGFloat(pts[0].y)))
         for i in 1..<pts.count { path.addLine(to: CGPoint(x: CGFloat(pts[i].x), y: CGFloat(pts[i].y))) }
         path.closeSubpath()

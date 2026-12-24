@@ -53,7 +53,7 @@ class HomeViewModel(
     canvasTime: com.karapp.drawguidance.data.repository.CanvasTimeRepository? = null,
     /** v59 son teslim: 3B çizimler (bırakıp kapattıkların). */
     models: com.karapp.drawguidance.data.library.Model3DRepository? = null,
-) : ViewModel() {
+) : ViewModel(com.karapp.drawguidance.platform.safeScope()) {
     val state: StateFlow<HomeState> = combine(
         canvasState(repository, canvasTime),
         models?.observe() ?: kotlinx.coroutines.flow.flowOf(emptyList()),

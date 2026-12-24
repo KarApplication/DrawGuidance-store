@@ -574,6 +574,8 @@ struct Stroke: Codable, Equatable, Identifiable {
     var style2: VectorStyle? = nil
     var cloneOf: CloneLink? = nil
     var `repeat`: RepeatSpec? = nil
+    /// v64 bu sürümün okuyamadığı şekil/diyagram bilgisi (olduğu gibi saklanır ve geri yazılır; bkz. `Compat`).
+    var lost: String? = nil
 
     init(id: String, points: [StrokePoint], colorHex: String, brushType: BrushType, sizePx: Float, opacity: Float,
          order: Int, groupId: String? = nil, assetId: String? = nil, flow: Float = 1, strength: Float = 1,

@@ -84,7 +84,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
-class Model3DListViewModel(private val repository: Model3DRepository) : ViewModel() {
+class Model3DListViewModel(private val repository: Model3DRepository) : ViewModel(com.karapp.drawguidance.platform.safeScope()) {
     val models: StateFlow<List<Model3DInfo>> = repository.observe().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     fun delete(id: String) { viewModelScope.launch { repository.delete(listOf(id)) } }
 }

@@ -19,7 +19,7 @@ import java.io.File
  * - Yeni sürüm gelince eski sürümün klasörü yenisiyle değiştirilir.
  * - Uygulamanın içinde gelen içerik "taban paket" sayılır ([BASE]): sunucuya kurulu olarak bildirilir, yeniden inmez.
  */
-class PackStore(private val root: File, private val json: Json = Json { ignoreUnknownKeys = true; encodeDefaults = true }) {
+class PackStore(private val root: File, private val json: Json = Json { ignoreUnknownKeys = true; coerceInputValues = true; encodeDefaults = true }) {
 
     @Serializable
     data class Item(val id: String, val window: String, val title: String, val category: String? = null, val file: String, val w: Int = 0, val h: Int = 0)

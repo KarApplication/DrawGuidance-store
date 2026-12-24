@@ -32,7 +32,7 @@ class ModeTemplateSource(
     private val base: ShapeTemplateRepository,
     private val models: ShapeModeModels,
     private val mode: () -> ShapeMode?,
-    private val worker: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+    private val worker: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.Default),
     /** v34 tuval türü: basit resimde resim modunun kapsamı sade konulara daraltılır. */
     private val kind: () -> CanvasKind? = { null },
 ) : TemplateSource {

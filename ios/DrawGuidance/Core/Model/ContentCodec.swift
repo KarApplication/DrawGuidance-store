@@ -108,6 +108,8 @@ enum ContentCodec {
         var layers: [Layer]
         /// v56 belge ek bilgileri (simetri).
         var extras = DocExtras()
+        /// v64 kaydın ne kadarı okunabildi (`decodeSafe`).
+        var health = DocHealth.ok
     }
 
     struct CodecError: Error, CustomStringConvertible {
@@ -175,7 +177,19 @@ enum ContentCodec {
 
     static func decodePages(_ data: Data) throws -> [[Stroke]] { try decodeDocument(data).pages }
 
-    static func decodeDocument(_ data: Data) throws -> Document {
+    static func decodeDocument(_ data: Data) throws -> Document { try decode(data, salvage: false) }
+
+    /// v64 hata vermeyen çözme (Android `decodeSafe`): bozuk kaydın okunabilen kısmı döner; daha yeni sürümle yazılmış ya
+    /// da hiç okunamayan kayıt boş sayfayla ve durumuyla (`Document.health`) döner.
+    static func decodeSafe(_ data: Data) -> Document {
+        let head = [UInt8](data.prefix(3))
+        if head.count == 3, head[0] == MAGIC_0, head[1] == MAGIC_1, Int(head[2]) > LATEST_VERSION {
+            return Document(pages: [[]], layers: [Layer.Default], health: .newer)
+        }
+        return (try? decode(data, salvage: true)) ?? Document(pages: [[]], layers: [Layer.Default], health: .unreadable)
+    }
+
+    private static func decode(_ data: Data, salvage: Bool) throws -> Document {
         let bytes = [UInt8](data)
         if bytes.count < 3 || bytes[0] != MAGIC_0 || bytes[1] != MAGIC_1 {
             // Eski (v2 veritabanı) JSON içeriği
@@ -185,11 +199,11 @@ enum ContentCodec {
         guard (VERSION...VERSION_V11).contains(version) else {
             throw CodecError(description: "Desteklenmeyen içerik sürümü: \(version)")
         }
-        let body = try inflate(Data(bytes[3...]))
+        let body = try inflate(Data(bytes[3...]), partial: salvage)
         var r = Reader(body)
         var layers = [Layer.Default]
         if version >= VERSION_V4 {
-            let n = Int(try r.varint())
+            let n = try r.count()
             var ls: [Layer] = []
             for _ in 0..<n {
                 let id = try r.string(), name = try r.string(), flags = try r.byte()
@@ -209,18 +223,27 @@ enum ContentCodec {
             let js = try r.string()
             if !js.isEmpty, let e = fromJson(DocExtras.self, js) { extras = e }
         }
-        let pageCount = version == VERSION ? 1 : Int(try r.varint())
+        let pageCount = version == VERSION ? 1 : try r.count()
         var pages: [[Stroke]] = []
+        var broken = false
         for _ in 0..<pageCount {
-            let count = Int(try r.varint())
             var page: [Stroke] = []
-            page.reserveCapacity(count)
-            for _ in 0..<count { page.append(try readStroke(&r, Int(version), layers)) }
+            if !broken {
+                do {
+                    let count = try r.count()
+                    page.reserveCapacity(count)
+                    for _ in 0..<count { page.append(Compat.clean(try readStroke(&r, Int(version), layers))) }
+                } catch {
+                    // Akışın gerisi güvenle okunamaz: buraya kadar okunanlar korunur
+                    if !salvage { throw error }
+                    broken = true
+                }
+            }
             pages.append(page)
         }
         let meta = extras.layerMeta
         extras.layerMeta = nil
-        return Document(pages: pages, layers: LayerMeta.apply(layers, meta), extras: extras)
+        return Document(pages: pages, layers: LayerMeta.apply(layers, meta), extras: extras, health: broken ? .partial : .ok)
     }
 
     // MARK: Çizim
@@ -326,11 +349,11 @@ enum ContentCodec {
         let hi = Int64(try r.int32())
         let lo = Int64(try r.int32()) & 0xFFFF_FFFF
         let view = try r.int32()
-        let n = Int(try r.varint())
+        let n = try r.count()
         var local = [Float](repeating: 0, count: n * 2)
         var pa: Int64 = 0, pb: Int64 = 0
         for i in 0..<n {
-            pa += unzigzag(try r.varint()); pb += unzigzag(try r.varint())
+            pa = pa &+ unzigzag(try r.varint()); pb = pb &+ unzigzag(try r.varint())
             local[2 * i] = Float(pa) / SPACE_Q; local[2 * i + 1] = Float(pb) / SPACE_Q
         }
         return Space3D(frame: frame, local: local, stamp: (hi << 32) | lo, view: view)
@@ -383,8 +406,8 @@ enum ContentCodec {
                 bx = x; by = y
             }
         }
-        if s.brushType == .SHAPE { w.string(s.shape.map { json($0) } ?? "") }
-        if s.brushType == .DIAGRAM { w.string(s.diagram.map { json($0) } ?? "") }
+        if s.brushType == .SHAPE { w.string(s.shape.map { json($0) } ?? s.lost ?? "") }
+        if s.brushType == .DIAGRAM { w.string(s.diagram.map { json($0) } ?? s.lost ?? "") }
         if s.brushType == .TEXT {
             guard let spec = s.text else { w.byte(0); return }
             w.byte(1)
@@ -488,13 +511,13 @@ enum ContentCodec {
         let order = Int(unzigzag(try r.varint()))
         let group: String? = flags & F_GROUP != 0 ? try r.id(flags & F_GROUP_UUID != 0) : nil
         let asset: String? = flags & F_ASSET != 0 ? try r.id(flags & F_ASSET_UUID != 0) : nil
-        let n = Int(try r.varint())
+        let n = try r.count()
         var points: [StrokePoint] = []
         points.reserveCapacity(n)
         if flags & F_QUANTIZED != 0 {
             var qx: Int64 = 0, qy: Int64 = 0
             for _ in 0..<n {
-                qx += unzigzag(try r.varint()); qy += unzigzag(try r.varint())
+                qx = qx &+ unzigzag(try r.varint()); qy = qy &+ unzigzag(try r.varint())
                 points.append(StrokePoint(Float(qx) / QUANT, Float(qy) / QUANT))
             }
         } else {
@@ -506,13 +529,15 @@ enum ContentCodec {
         }
         var shape: ShapeSpec? = nil
         var diagram: DiagramSpec? = nil
+        // v64 bu sürümde okunamayan tanım: ham bilgi saklanır, yerine yer tutucu çizilir
+        var lost: String? = nil
         if type == .SHAPE {
             let s = try r.string()
-            if !s.isEmpty { shape = fromJson(ShapeSpec.self, s) }
+            if !s.isEmpty { shape = Compat.shape(fromJson(ShapeSpec.self, s), points: n); if shape == nil { lost = s } }
         }
         if type == .DIAGRAM {
             let s = try r.string()
-            if !s.isEmpty { diagram = fromJson(DiagramSpec.self, s) }
+            if !s.isEmpty { diagram = fromJson(DiagramSpec.self, s); if diagram == nil { lost = s } }
         }
         var text: TextSpec? = nil
         if type == .TEXT, try r.byte() == 1 {
@@ -535,8 +560,10 @@ enum ContentCodec {
                             align: TextAlignKind.allCases.indices.contains(alignIdx) ? TextAlignKind.allCases[alignIdx] : .LEFT,
                             outlineColorHex: outlineColor, outlineWidth: outlineWidth)
         }
-        return Stroke(id: id, points: points, colorHex: color, brushType: type, sizePx: size, opacity: opacity, order: order,
-                      groupId: group, assetId: asset, flow: flow, strength: strength, text: text, shape: shape, diagram: diagram)
+        var out = Stroke(id: id, points: points, colorHex: color, brushType: type, sizePx: size, opacity: opacity, order: order,
+                         groupId: group, assetId: asset, flow: flow, strength: strength, text: text, shape: shape, diagram: diagram)
+        out.lost = lost
+        return out
     }
 
     // MARK: Yardımcılar
@@ -601,14 +628,15 @@ enum ContentCodec {
 
     static func deflate(_ input: Data) -> Data { stream(input, operation: COMPRESSION_STREAM_ENCODE) ?? Data() }
 
-    static func inflate(_ input: Data) throws -> Data {
-        guard let out = stream(input, operation: COMPRESSION_STREAM_DECODE) else {
+    /// [partial] ise yarım kalmış akışın açılabilen kısmı döner.
+    static func inflate(_ input: Data, partial: Bool = false) throws -> Data {
+        guard let out = stream(input, operation: COMPRESSION_STREAM_DECODE, partial: partial) else {
             throw CodecError(description: "Bozuk içerik")
         }
         return out
     }
 
-    private static func stream(_ input: Data, operation: compression_stream_operation) -> Data? {
+    private static func stream(_ input: Data, operation: compression_stream_operation, partial: Bool = false) -> Data? {
         let dst = UnsafeMutablePointer<UInt8>.allocate(capacity: 64 * 1024)
         defer { dst.deallocate() }
         var s = compression_stream(dst_ptr: dst, dst_size: 0, src_ptr: dst, src_size: 0, state: nil)
@@ -626,13 +654,16 @@ enum ContentCodec {
                 let produced = 64 * 1024 - s.dst_size
                 if produced > 0 { out.append(dst, count: produced) }
                 switch status {
-                case COMPRESSION_STATUS_OK: continue
+                case COMPRESSION_STATUS_OK:
+                    // Girdi bitti ve ilerleme yok: yarım akışta sonsuz döngü olmasın
+                    if produced == 0 && s.src_size == 0 { return false }
+                    continue
                 case COMPRESSION_STATUS_END: return true
                 default: return false
                 }
             }
         }
-        return ok ? out : nil
+        return ok || (partial && !out.isEmpty) ? out : nil
     }
 
     // MARK: Bayt yazıcı / okuyucu
@@ -706,9 +737,16 @@ enum ContentCodec {
             }
         }
 
+        /// Bozuk uzunluk alanı aşırı bellek istemesin (her öğe en az bir bayttır) ve aralık hatası vermesin.
+        mutating func count() throws -> Int {
+            let n = try varint()
+            guard n >= 0, n <= Int64(data.count) else { throw EOF() }
+            return Int(n)
+        }
+
         mutating func string() throws -> String {
             let n = Int(try varint())
-            guard n >= 0, pos + n <= data.count else { throw EOF() }
+            guard n >= 0, n <= data.count - pos else { throw EOF() }
             let s = String(decoding: data[pos..<(pos + n)], as: UTF8.self)
             pos += n
             return s
@@ -729,7 +767,11 @@ enum ContentCodec {
 /// Eski (v2) JSON içerik biçimi.
 enum LegacyJson {
     static func decodeStrokes(_ json: String) -> [Stroke] {
-        (try? JSONDecoder().decode([Stroke].self, from: Data(json.utf8))) ?? []
+        let data = Data(json.utf8)
+        if let all = try? JSONDecoder().decode([Stroke].self, from: data) { return all.map(Compat.clean) }
+        // v64 okunamayan tek çizim ötekileri düşürmez
+        struct Tolerant: Decodable { let value: Stroke?; init(from d: Decoder) throws { value = try? Stroke(from: d) } }
+        return ((try? JSONDecoder().decode([Tolerant].self, from: data)) ?? []).compactMap { $0.value }.map(Compat.clean)
     }
 
 }

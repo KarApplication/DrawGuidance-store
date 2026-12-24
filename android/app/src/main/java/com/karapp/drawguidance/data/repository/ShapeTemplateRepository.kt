@@ -50,7 +50,7 @@ interface TemplateSource {
  */
 class ShapeTemplateRepository(
     private val dao: ShapeTemplateDao,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.Default),
     /** v33 sunucunun (daha yeni) kataloğu uygulandı mı: uygulandıysa açılışta yerleşik katalog yeniden yazılmaz. */
     private val remoteCatalogActive: () -> Boolean = { false },
 ) : TemplateSource {

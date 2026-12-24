@@ -280,6 +280,8 @@ sealed interface EditEvent {
     data class GapsFilled(val count: Int) : EditEvent
     data object CommandNeedsSelection : EditEvent
     data object NoGapsFound : EditEvent
+    /** v64 açılan tuvalde bu sürümde olmayan [count] öğe var ([partial]: kaydın sonu da okunamadı). */
+    data class OldContent(val count: Int, val partial: Boolean) : EditEvent
     /** Etkin katman gizli ya da kilitli: çizim/ekleme yapılmadı. */
     data object LayerLocked : EditEvent
     /** Kaydedildi (otomatik kayıt kapalıyken Kaydet). */
@@ -361,7 +363,7 @@ class CanvasEditViewModel(
     private val tutorialPrefs: com.karapp.drawguidance.data.settings.TutorialPrefs? = null,
     /** v51 not almada resim düzenleme: geçici basit resim tuvali. */
     private val tempImages: com.karapp.drawguidance.data.notes.TempImageEditor? = null,
-) : ViewModel(), EditorHost {
+) : ViewModel(com.karapp.drawguidance.platform.safeScope()), EditorHost {
 
     /** v29 bu tuvalin kendi son ayarları (renk, fırça, yazı biçimi, şekil dolgusu, Ekle menüsü). */
     private val canvasPrefs = prefs.canvas(canvasLocalId)
@@ -394,6 +396,10 @@ class CanvasEditViewModel(
     private val _mode = MutableStateFlow(EditMode.DRAW)
     override val mode: StateFlow<EditMode> = _mode.asStateFlow()
     override val scope: CoroutineScope get() = viewModelScope
+
+    private val _openProblem = MutableStateFlow<com.karapp.drawguidance.data.model.DocHealth?>(null)
+    /** v64 tuval neden açılamadı (null: sorun yok). */
+    val openProblem: StateFlow<com.karapp.drawguidance.data.model.DocHealth?> = _openProblem
 
     private val _events = MutableSharedFlow<EditEvent>(extraBufferCapacity = 4)
     val events: SharedFlow<EditEvent> = _events
@@ -862,16 +868,24 @@ class CanvasEditViewModel(
         // Main.immediate'i bloğu kurucunun içinde başlatıyordu; withContext işi askıya almadan bitirince (boş kayıt
         // kuyruğu, önbellekteki tuval) akış kurucu henüz aşağıdaki alanlara (ör. `practice`) gelmeden alıştırma
         // aktarımına ulaşıyor ve NullPointerException ile çöküyordu (art arda açılan alıştırma seviyeleri).
-        viewModelScope.launch(LOAD_DISPATCHER) {
+        viewModelScope.launch(LOAD_DISPATCHER + kotlinx.coroutines.CoroutineExceptionHandler { _, e ->
+            // v64 açılışta beklenmeyen hata: ekran sonsuza dek yükleniyor görünmez
+            com.karapp.drawguidance.diagnostics.AppErrors.report("canvas-open", e)
+            if (store.canvas.value == null) _openProblem.value = com.karapp.drawguidance.data.model.DocHealth.UNREADABLE
+        }) {
             // Hemen geri dönülüp tuval yeniden açıldıysa bekleyen kayıt önce yazılır (eski içerik yüklenmesin)
             withContext(Dispatchers.Default) { saveQueue.awaitIdle() }
             val loaded = repository.getCanvas(canvasLocalId)
+            // v64 daha yeni sürümle yazılmış ya da okunamayan kayıt açılmaz (üzerine yazılmasın)
+            if (loaded != null && !loaded.health.opens) { _openProblem.value = loaded.health; return@launch }
+            val incomplete = loaded != null && (loaded.health != com.karapp.drawguidance.data.model.DocHealth.OK || com.karapp.drawguidance.data.model.Compat.missingCount(loaded.pages) > 0)
             if (loaded != null) {
                 if (tempSession == null) runCatching { recent?.opened(canvasLocalId) }
                 assetStore.ensureLoaded(loaded)
                 // Önceki oturumlarda silinmiş resimlerin verisi yer kaplamasın (arka plan resmi korunur; v51 geçici
                 // tuvalden gelip henüz nota aktarılmamış resimler de korunur)
-                assetStore.prune(
+                // v64 bir bölümü okunamayan tuvalde kullanılmıyor görünen resim aslında kullanılıyor olabilir: silinmez
+                if (!incomplete) assetStore.prune(
                     canvasLocalId, loaded.pages.flatten(),
                     listOfNotNull(loaded.background.assetId) + loaded.pageBackgrounds.mapNotNull { it?.spec?.assetId } +
                         com.karapp.drawguidance.data.notes.TempCanvases.pendingAssetIds(canvasLocalId) +
@@ -915,6 +929,9 @@ class CanvasEditViewModel(
             if (handoff == com.karapp.drawguidance.ui.screens.canvasedit.challenge.PracticeHandoff.LIST) openPracticeList.value = true
             else if (handoff != null) practice.open(handoff) else fitted?.let { tutorialOrNull?.maybeOffer(it.kind) }
             if (fitted != null) drawing.cleanOnOpen(fitted)
+            if (loaded != null && incomplete) {
+                _events.emit(EditEvent.OldContent(com.karapp.drawguidance.data.model.Compat.missingCount(loaded.pages), loaded.health == com.karapp.drawguidance.data.model.DocHealth.PARTIAL))
+            }
             // v64 K14 şekil kütüphanesi ve formül listesi tuval açılıp oturunca arka planda kurulur (seçici beklemeden açılır)
             if (fitted != null) viewModelScope.launch(Dispatchers.Default) {
                 kotlinx.coroutines.delay(LIBRARY_WARMUP_MS)

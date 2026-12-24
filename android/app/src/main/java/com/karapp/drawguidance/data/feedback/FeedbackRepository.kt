@@ -53,7 +53,7 @@ class FeedbackRepository(
     private val auth: AuthProvider?,
     private val locale: () -> String = { java.util.Locale.getDefault().toLanguageTag() },
 ) {
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; encodeDefaults = true }
 
     init {
         engine.register(SyncTypes.FEEDBACK) { event ->

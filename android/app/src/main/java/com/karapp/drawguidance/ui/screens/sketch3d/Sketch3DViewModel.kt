@@ -83,7 +83,7 @@ class Sketch3DViewModel(
     private val initialName: String? = null,
     /** v59 son teslim: ana sayfadaki "Bırakıp kapattıkların" (3B çizimler `sk3:` önekiyle). */
     private val recent: com.karapp.drawguidance.data.settings.RecentCanvasStore? = null,
-) : ViewModel(), Image3DExporter {
+) : ViewModel(com.karapp.drawguidance.platform.safeScope()), Image3DExporter {
 
     private val _model = MutableStateFlow<Model3D?>(null)
     val model: StateFlow<Model3D?> = _model.asStateFlow()
@@ -1993,7 +1993,7 @@ class Sketch3DViewModel(
         /** v59 son teslim: ana sayfa listesinde 3B çizimin anahtarı. */
         const val RECENT_PREFIX = "sk3:"
         fun recentKey(id: String) = RECENT_PREFIX + id
-        private val AUTOSAVE_SCOPE = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)
+        private val AUTOSAVE_SCOPE = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + kotlinx.coroutines.Dispatchers.Default)
         const val DEFAULT_NAME = "Yeni 3B çizim"
         const val DEFAULT_LAYER = "L1"
         private const val MAX_HISTORY = 60

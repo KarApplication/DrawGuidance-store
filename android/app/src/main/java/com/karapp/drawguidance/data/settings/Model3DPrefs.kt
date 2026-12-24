@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
  */
 class Model3DPrefs(context: Context, private val versionCode: Long = 0L) {
     private val prefs by lazy { context.getSharedPreferences("model3d_prefs", Context.MODE_PRIVATE) }
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val scope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.Default)
 
     private val _gpu by lazy { MutableStateFlow(prefs.getBoolean(KEY_GPU, true)) }
     /** Kullanıcının tercihi: ekran kartıyla çiz. */

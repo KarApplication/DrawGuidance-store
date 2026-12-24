@@ -24,7 +24,7 @@ object PersonalBrushes2D {
     const val MAX = 60
     const val MAX_NAME = 40
 
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; encodeDefaults = false }
 
     fun encode(list: List<Brush>): String = json.encodeToString(ListSerializer(Brush.serializer()), list)
 

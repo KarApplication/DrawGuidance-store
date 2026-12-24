@@ -83,7 +83,7 @@ private const val LEGACY_SCENE = "scene."
 
 class PaperRepository(
     private val dao: PaperAssetDao,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.Default),
 ) {
     private val _items = MutableStateFlow(catalogItems())
     val items: StateFlow<List<PaperItem>> = _items.asStateFlow()

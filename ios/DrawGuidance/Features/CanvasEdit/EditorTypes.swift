@@ -230,6 +230,8 @@ enum EditEvent: Equatable {
     case gapsFilled(Int)
     case commandNeedsSelection
     case noGapsFound
+    /// v64 açılan tuvalde bu sürümde olmayan öğeler var (partial: kaydın sonu da okunamadı).
+    case oldContent(count: Int, partial: Bool)
     case layerLocked
     case saved
     case regionOpen

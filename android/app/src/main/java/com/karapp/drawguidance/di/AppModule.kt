@@ -30,7 +30,7 @@ import org.koin.dsl.module
 import retrofit2.Retrofit
 import java.util.concurrent.TimeUnit
 
-private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; encodeDefaults = true }
 
 fun appModule(apiBaseUrl: String) = module {
 
@@ -224,7 +224,7 @@ fun appModule(apiBaseUrl: String) = module {
     }
     single { com.karapp.drawguidance.data.inbox.InboxForeground(get()) }
 
-    single { CanvasRepository(get(), get(), get<AppDatabase>()) }
+    single { CanvasRepository(get(), get(), get<AppDatabase>(), java.io.File(androidContext().filesDir, "canvas-backup")) }
     single { CanvasSaveQueue(get()) }
     // v51 not almada resim düzenleme için geçici basit resim tuvalleri
     single { com.karapp.drawguidance.data.notes.TempImageEditor(androidContext(), get(), get(), get()) }
@@ -282,7 +282,7 @@ fun appModule(apiBaseUrl: String) = module {
     }
     single {
         val users = get<com.karapp.drawguidance.data.local.LocalUserDao>()
-        val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
+        val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + kotlinx.coroutines.Dispatchers.IO)
         com.karapp.drawguidance.data.ads.AdsCoordinator(
             androidContext(), get(), get<com.karapp.drawguidance.data.billing.SubscriptionRepository>().entitlements,
             users.observe().stateIn(scope, kotlinx.coroutines.flow.SharingStarted.Eagerly, null),

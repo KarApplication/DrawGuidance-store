@@ -13,7 +13,7 @@ class SettingsViewModel(
     private val editorPrefs: com.karapp.drawguidance.data.settings.EditorPrefsStore? = null,
     /** v32 eğitim önerileri. */
     private val tutorials: com.karapp.drawguidance.data.settings.TutorialPrefs? = null,
-) : ViewModel() {
+) : ViewModel(com.karapp.drawguidance.platform.safeScope()) {
 
     /** v32 eğitim önerileri ilk girişteki gibi yeniden gösterilir. */
     fun resetTutorials(): Boolean {

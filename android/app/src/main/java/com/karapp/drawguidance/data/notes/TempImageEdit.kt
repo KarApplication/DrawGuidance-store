@@ -263,7 +263,7 @@ class TempImageEditor(
     private val exporter: ImageExporter,
 ) {
     private val appContext = context.applicationContext
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val scope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.Default)
 
     init {
         TempCanvases.init(appContext)

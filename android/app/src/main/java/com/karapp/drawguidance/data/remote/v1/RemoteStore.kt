@@ -17,7 +17,7 @@ class RemoteException(val status: Int, val code: String, message: String) : Exce
  * v33 sunucu kütüphanesi: hazır katalog (manifest ETag ile; değişmediyse 304 ve gövde inmez) ve kullanıcı
  * (Firebase jetonuyla). Tuval/resim/3B şekil uçları yoktur (bunlar yalnız cihazda).
  */
-class RemoteStore(private val api: DrawGuidanceApi, private val json: Json = Json { ignoreUnknownKeys = true }) {
+class RemoteStore(private val api: DrawGuidanceApi, private val json: Json = Json { ignoreUnknownKeys = true; coerceInputValues = true }) {
 
     private fun <T> Response<T>.ok(): T {
         if (isSuccessful) @Suppress("UNCHECKED_CAST") return (body() ?: Unit) as T

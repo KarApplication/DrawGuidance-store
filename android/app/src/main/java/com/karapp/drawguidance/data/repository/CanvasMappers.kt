@@ -10,7 +10,7 @@ import kotlinx.serialization.json.Json
 
 
 fun CanvasEntity.toUi(decoded: ContentCodec.Document? = null): CanvasUi {
-    val doc = decoded ?: ContentCodec.decodeDocument(content)
+    val doc = decoded ?: ContentCodec.decodeSafe(content)
     val pages = doc.pages.ifEmpty { listOf(emptyList()) }
     return CanvasUi(
         localId = localId,
@@ -35,10 +35,11 @@ fun CanvasEntity.toUi(decoded: ContentCodec.Document? = null): CanvasUi {
         background = decodeBackground(background),
         pageBackgrounds = decodePageBackgrounds(background, pages.size),
         pageSettings = decodePageSettings(background),
+        health = doc.health,
     )
 }
 
-private val backgroundJson = kotlinx.serialization.json.Json { encodeDefaults = false; ignoreUnknownKeys = true }
+private val backgroundJson = kotlinx.serialization.json.Json { encodeDefaults = false; ignoreUnknownKeys = true; coerceInputValues = true }
 
 /** v23 arka plan resmi/deseni (boş ya da bozuksa yalnızca renk). */
 fun decodeBackground(value: String): com.karapp.drawguidance.data.model.BackgroundSpec =
@@ -110,7 +111,7 @@ fun withPageSettings(encoded: String, settings: com.karapp.drawguidance.data.mod
     return kotlinx.serialization.json.JsonObject(rest + (PAGE_SETTINGS_KEY to json)).toString()
 }
 
-private val guideJson = kotlinx.serialization.json.Json { encodeDefaults = true; ignoreUnknownKeys = true }
+private val guideJson = kotlinx.serialization.json.Json { encodeDefaults = true; ignoreUnknownKeys = true; coerceInputValues = true }
 
 fun decodeGuide(value: String): com.karapp.drawguidance.data.model.GuideSpec =
     if (value.isBlank()) com.karapp.drawguidance.data.model.GuideSpec()

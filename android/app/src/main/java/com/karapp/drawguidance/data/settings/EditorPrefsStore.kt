@@ -16,7 +16,7 @@ import kotlinx.serialization.json.Json
  */
 class EditorPrefsStore(private val context: Context) {
     private val prefs by lazy { context.getSharedPreferences("editor_prefs", Context.MODE_PRIVATE) }
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; encodeDefaults = false }
 
     private val _autosave by lazy { MutableStateFlow(prefs.getBoolean(KEY_AUTOSAVE, true)) }
     /** Tuvaldeki değişiklikler otomatik kaydedilsin mi (kapalıysa üst menüde Kaydet düğmesi). */

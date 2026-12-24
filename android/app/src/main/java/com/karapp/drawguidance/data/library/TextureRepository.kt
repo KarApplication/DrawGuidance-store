@@ -25,7 +25,7 @@ data class TextureItem(val id: String, val name: String, val category: String)
  */
 class TextureRepository(
     private val dao: Texture3DDao,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.Default),
 ) {
     // Çözülmüş dokular (256×256 ≈ 256 KB); sık kullanılanlar bellekte kalır
     private val cache = object : LruCache<String, Texture>(24 * 1024 * 1024) {

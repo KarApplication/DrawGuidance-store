@@ -157,7 +157,7 @@ class InboxNowWorker(context: Context, params: WorkerParameters) : CoroutineWork
  */
 class InboxForeground(
     private val repo: InboxRepository,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.IO),
     private val clock: () -> Long = System::currentTimeMillis,
 ) : DefaultLifecycleObserver {
     private var job: Job? = null

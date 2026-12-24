@@ -131,7 +131,7 @@ open class DrawGuidanceApp : Application() {
         if (autoSync) runCatching {
             com.karapp.drawguidance.notify.EngagementScheduler.schedule(this)
             // v64 K14 ağ beklemesi sıradaki işleri tutmaz (çevrimdışı ya da yavaş ağda hesap ve kilit gecikirdi)
-            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO).launch {
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + kotlinx.coroutines.Dispatchers.IO).launch {
                 runCatching {
                     com.karapp.drawguidance.notify.EngagementChecks(
                         this@DrawGuidanceApp, koin.get(), koin.getOrNull(), postReminder = { false },
@@ -158,7 +158,7 @@ open class DrawGuidanceApp : Application() {
             runCatching {
                 val packStore = koin.get<com.karapp.drawguidance.data.inbox.PackStore>()
                 // İnmiş çizgi roman paketleri hazır pencerelere (nesneler, efektler, mekânlar, karakterler) eklenir
-                kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default).launch {
+                kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + kotlinx.coroutines.Dispatchers.Default).launch {
                     packStore.packs.collect { list ->
                         // Taban paketin yeni sürümü inmişse yalnız uygulamada olmayan öğeleri eklenir
                         val comicKnown = if (list.any { com.karapp.drawguidance.data.inbox.BasePacks.isBase(it.id) })

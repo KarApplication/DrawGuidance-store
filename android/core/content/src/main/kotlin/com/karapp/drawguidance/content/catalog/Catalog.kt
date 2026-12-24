@@ -101,7 +101,7 @@ data class CatalogModeNet(val mode: String, val version: Int, val format: String
 object CatalogCodec {
     private val b64e = Base64.getEncoder()
     private val b64d = Base64.getDecoder()
-    val json = Json { ignoreUnknownKeys = true }
+    val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
 
     // ---------------------------------------------------------------- şablonlar
 

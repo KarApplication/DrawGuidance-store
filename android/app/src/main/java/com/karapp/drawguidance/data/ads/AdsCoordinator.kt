@@ -82,7 +82,7 @@ class AdsCoordinator(
     /** v51 ödüllü reklam birimi (boşsa ödüllü reklam yok). */
     private val rewardedUnitId: String = "",
     private val policy: AdsPolicy = AdsPolicy(),
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.Main.immediate),
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val app = context.applicationContext

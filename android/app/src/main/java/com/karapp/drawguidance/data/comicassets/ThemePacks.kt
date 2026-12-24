@@ -210,10 +210,10 @@ class ThemePackRepository(
     private val now: () -> Long = System::currentTimeMillis,
     /** Son yazılan kataloğun imzası (değişmediyse açılışta yeniden yazılmaz; null: her seferinde yazılır). */
     private val prefs: android.content.SharedPreferences? = null,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.IO),
 ) {
     private val namesSerializer = MapSerializer(String.serializer(), String.serializer())
-    private val json = Json { ignoreUnknownKeys = true }
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
 
     /** Kataloğun imzası: paketler, varlıklar ve temaları (değişince yeniden yazılır). */
     fun signature(c: ComicCatalog): String {

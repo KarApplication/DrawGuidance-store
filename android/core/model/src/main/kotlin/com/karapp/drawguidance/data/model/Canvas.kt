@@ -138,6 +138,8 @@ data class CanvasUi(
     val pageBackgrounds: List<PageBackground?> = emptyList(),
     /** v40 sayfa numarası, üst bilgi ve alt bilgi (not alma ve çizgi roman). */
     val pageSettings: PageSettings = PageSettings(),
+    /** v64 kaydın bu sürümde okunabilirliği. */
+    val health: DocHealth = DocHealth.OK,
 ) {
     /** Açık sayfanın çizimleri. */
     val strokes: List<Stroke> get() = pages.getOrElse(currentPage) { pages.firstOrNull() ?: emptyList() }

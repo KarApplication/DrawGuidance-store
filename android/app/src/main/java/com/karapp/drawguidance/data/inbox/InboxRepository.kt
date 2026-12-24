@@ -87,7 +87,7 @@ class InboxRepository(
     class LimitReachedException : IOException("Günlük indirme sınırı")
 
     private val mutex = Mutex()
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; encodeDefaults = true }
 
     /** Bir sonraki arka plan yoklamasının zamanı (sunucunun önerisi + sapma). */
     val nextPollAt: Long get() = prefs.getLong(KEY_NEXT, 0L)

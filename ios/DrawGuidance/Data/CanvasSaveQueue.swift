@@ -35,12 +35,22 @@ final class CanvasFiles: @unchecked Sendable {
     func load(_ id: String) -> CanvasUi? {
         guard let meta = readMeta(id) else { return nil }
         let data = (try? Data(contentsOf: dir(id).appendingPathComponent("content.bin"))) ?? ContentCodec.EMPTY
-        let doc = (try? ContentCodec.decodeDocument(data)) ?? ContentCodec.Document(pages: [[]], layers: [Layer.Default])
-        return CanvasUi(localId: meta.localId, name: meta.name, width: meta.width, height: meta.height,
+        // v64 okunamayan ya da daha yeni sürümle yazılmış kayıt boş tuval gibi açılıp üzerine yazılmaz (`CanvasUi.health`)
+        let doc = ContentCodec.decodeSafe(data)
+        if doc.health == .partial { backup(id, data) }
+        var ui = CanvasUi(localId: meta.localId, name: meta.name, width: meta.width, height: meta.height,
                         backgroundColorHex: meta.backgroundColorHex, aiEnabled: meta.aiEnabled, pages: doc.pages.isEmpty ? [[]] : doc.pages,
                         createdAt: meta.createdAt, updatedAt: meta.updatedAt, kind: meta.kind, currentPage: meta.currentPage,
                         guide: meta.guide, layers: doc.layers, folderId: meta.folderId, sizeBytes: Int64(data.count),
                         background: meta.background, pageBackgrounds: meta.pageBackgrounds, pageSettings: meta.pageSettings)
+        ui.health = doc.health
+        return ui
+    }
+
+    /// v64 bir bölümü okunamayan tuvalin özgün kaydı, üzerine yazılmadan önce tuvalin klasöründe saklanır (bir kez).
+    private func backup(_ id: String, _ data: Data) {
+        let u = dir(id).appendingPathComponent("content-backup.bin")
+        if !FileManager.default.fileExists(atPath: u.path) { try? data.write(to: u, options: .atomic) }
     }
 
     /// Üst bilgiyi değiştirip yazar (seri kuyrukta, eşzamanlı).

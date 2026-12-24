@@ -70,7 +70,7 @@ class SubscriptionRepository(
     private val packageName: String,
     /** Testlerde elle verilen haklar (null değerde gerçek abonelik). */
     private val override: StateFlow<Entitlements?>? = null,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.IO),
     private val clock: () -> Long = System::currentTimeMillis,
     private val tickMs: Long = 60_000,
 ) {

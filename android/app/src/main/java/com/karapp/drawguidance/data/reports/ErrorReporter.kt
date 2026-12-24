@@ -54,10 +54,10 @@ class ErrorReporter(
     private val engine: SyncEngine,
     private val remote: RemoteStore,
     private val auth: AuthProvider?,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.IO),
 ) : ErrorSink {
     private val prefs = context.getSharedPreferences("error_reports", Context.MODE_PRIVATE)
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; encodeDefaults = true }
     private val _policy = MutableStateFlow(runCatching { ReportPolicy.valueOf(prefs.getString("policy", null) ?: "") }.getOrDefault(ReportPolicy.ASK))
     val policyFlow: StateFlow<ReportPolicy> = _policy.asStateFlow()
     override val policy: ReportPolicy get() = _policy.value

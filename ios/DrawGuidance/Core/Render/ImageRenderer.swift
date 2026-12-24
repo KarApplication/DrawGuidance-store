@@ -18,6 +18,8 @@ enum ImageRenderer {
         guard stroke.points.count >= 4 else { return }
         let q = (0..<4).map { CGPoint(x: CGFloat(stroke.points[$0].x), y: CGFloat(stroke.points[$0].y)) }
         guard let image = CanvasImageCache.get(stroke.assetId) else {
+            // v64 kaydı bulunamayan ya da açılamayan resim: yer tutucu (yüklenmekte olan resimde sade alan)
+            if CanvasImageCache.isMissing(stroke.assetId) { MissingRenderer.drawBox(c, q); return }
             let path = CGMutablePath()
             path.addLines(between: q); path.closeSubpath()
             c.setFillColor(ArgbColor.cgColor(placeholder)); c.addPath(path); c.fillPath()

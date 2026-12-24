@@ -118,6 +118,8 @@ struct CanvasUi: Equatable, Identifiable {
     var background = BackgroundSpec()
     var pageBackgrounds: [PageBackground?] = []
     var pageSettings = PageSettings()
+    /// v64 kaydın bu sürümde okunabilirliği.
+    var health = DocHealth.ok
 
     var id: String { localId }
 

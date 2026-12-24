@@ -37,7 +37,7 @@ class CanvasListViewModel(
     private val editorPrefs: com.karapp.drawguidance.data.settings.EditorPrefsStore? = null,
     /** v40 tuvalde geçirilen süre (Tuvallerim'in üstündeki özet). */
     canvasTime: com.karapp.drawguidance.data.repository.CanvasTimeRepository? = null,
-) : ViewModel() {
+) : ViewModel(com.karapp.drawguidance.platform.safeScope()) {
 
     /** v40 tuval kimliği → etkin düzenleme süresi (ms). */
     val times: StateFlow<Map<String, Long>> = (canvasTime?.observe() ?: kotlinx.coroutines.flow.flowOf(emptyMap()))

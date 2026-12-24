@@ -18,6 +18,8 @@ class CanvasRepository(
     private val assetStore: CanvasAssetStore,
     /** Verilirse bir kaydın parçaları (içerik, boyut, arka plan, sayfa) tek transaction'da yazılır. */
     private val database: androidx.room.RoomDatabase? = null,
+    /** v64 bir bölümü okunamayan tuvalin özgün kaydı, üzerine yazılmadan önce burada saklanır. */
+    private val backupDir: java.io.File? = null,
 ) {
 
     // Değişmeyen tuvallerin içeriği her veritabanı değişikliğinde yeniden çözülmesin
@@ -32,13 +34,30 @@ class CanvasRepository(
             list.map { entity ->
                 val key = entity.updatedAt to entity.content.size
                 val doc = decoded[entity.localId]?.takeIf { it.first == key }?.second
-                    ?: ContentCodec.decodeDocument(entity.content).also { decoded[entity.localId] = key to it }
+                    ?: ContentCodec.decodeSafe(entity.content).also { decoded[entity.localId] = key to it }
                 entity.toUi(doc)
             }
         }
         .flowOn(kotlinx.coroutines.Dispatchers.Default)
 
-    suspend fun getCanvas(localId: String): CanvasUi? = dao.getByLocalId(localId)?.toUi()
+    suspend fun getCanvas(localId: String): CanvasUi? {
+        val row = dao.getByLocalId(localId) ?: return null
+        val ui = row.toUi()
+        if (ui.health == com.karapp.drawguidance.data.model.DocHealth.PARTIAL) backup(row)
+        return ui
+    }
+
+    /** Özgün kaydın yedeği (aynı içerik bir kez). */
+    private suspend fun backup(row: CanvasEntity) {
+        val dir = backupDir ?: return
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+                dir.mkdirs()
+                val file = java.io.File(dir, "${row.localId}-${row.content.contentHashCode()}.bin")
+                if (!file.exists()) file.writeBytes(row.content)
+            }.onFailure { com.karapp.drawguidance.diagnostics.AppErrors.report("canvas-backup", it) }
+        }
+    }
 
     suspend fun createCanvas(
         name: String,

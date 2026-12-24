@@ -70,7 +70,7 @@ class AccountViewModel(
     private val engine: SyncEngine,
     private val catalog: com.karapp.drawguidance.data.catalog.CatalogSyncer,
     private val store: CatalogStore,
-) : ViewModel() {
+) : ViewModel(com.karapp.drawguidance.platform.safeScope()) {
     val user: StateFlow<LocalUserEntity?> get() = account.user
     /** Giriş yapılmış ve internet var. */
     val active: StateFlow<LocalUserEntity?> get() = account.active

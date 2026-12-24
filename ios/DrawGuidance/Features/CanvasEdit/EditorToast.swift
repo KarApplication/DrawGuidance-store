@@ -10,6 +10,7 @@ enum EditEventText {
         case let .gapsFilled(n): return L("command_gaps_filled", n)
         case .commandNeedsSelection: return L("command_needs_selection")
         case .noGapsFound: return L("command_no_gaps")
+        case let .oldContent(n, partial): return partial ? L("v64_open_partial") : L("v64_old_items", n)
         case .layerLocked: return L("layer_locked_event")
         case .cloneSourceSet: return L("v51_fx_source_wait")
         case .saved: return L("saved_event")

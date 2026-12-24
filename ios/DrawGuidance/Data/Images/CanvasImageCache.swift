@@ -29,9 +29,26 @@ enum CanvasImageCache {
         return nil
     }
 
+    /// v64 kaydı olmayan ya da açılamayan resimler (yerlerine yer tutucu çizilir; sonradan gelirse kalkar).
+    private static var missing = Set<String>()
+
+    static func isMissing(_ id: String?) -> Bool {
+        guard let id else { return true }
+        lock.lock(); defer { lock.unlock() }
+        return missing.contains(id)
+    }
+
+    static func markMissing(_ id: String) {
+        lock.lock()
+        let added = missing.insert(id).inserted
+        if added { version += 1 }
+        lock.unlock()
+        if added { NotificationCenter.default.post(name: changed, object: nil) }
+    }
+
     static func put(_ id: String, _ image: CGImage) {
         cache.setObject(image, forKey: id as NSString, cost: image.width * image.height * 4)
-        lock.lock(); version += 1; lock.unlock()
+        lock.lock(); version += 1; missing.remove(id); lock.unlock()
         NotificationCenter.default.post(name: changed, object: nil)
     }
 
@@ -164,7 +181,8 @@ final class CanvasAssetStore {
     func ensureLoaded(id: String) { decodeIntoCache(id) }
 
     private func decodeIntoCache(_ id: String) {
-        guard !CanvasImageCache.contains(id), let data = bytes(id), let img = CanvasImageCache.decode(data) else { return }
+        guard !CanvasImageCache.contains(id) else { return }
+        guard let data = bytes(id), let img = CanvasImageCache.decode(data) else { CanvasImageCache.markMissing(id); return }
         CanvasImageCache.put(id, img)
     }
 

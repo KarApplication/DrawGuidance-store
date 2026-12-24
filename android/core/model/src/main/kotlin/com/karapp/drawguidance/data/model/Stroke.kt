@@ -566,6 +566,11 @@ data class Stroke(
     val cloneOf: CloneLink? = null,
     /** v56 2E canlı tekrar (kaynakta): tekrar kopyaları [CloneLink.repeat] taşır. */
     val repeat: RepeatSpec? = null,
+    /**
+     * v64 bu sürümün okuyamadığı şekil/diyagram bilgisi (olduğu gibi saklanır ve geri yazılır); eleman tuvalde yer
+     * tutucuyla gösterilir ([Compat.isMissing]).
+     */
+    @kotlinx.serialization.Transient val lost: String? = null,
 )
 
 /**

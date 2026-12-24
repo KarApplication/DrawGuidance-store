@@ -59,7 +59,7 @@ class AccountRepository(
     private val engine: SyncEngine,
     private val remote: RemoteStore?,
     private val connectivity: Connectivity,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.IO),
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     /** Cihazın kullanıcısı (oturum kapalıysa da bilgileri durur). */

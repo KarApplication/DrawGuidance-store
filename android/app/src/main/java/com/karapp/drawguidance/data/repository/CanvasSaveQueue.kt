@@ -24,7 +24,7 @@ class CanvasSaveQueue(private val repository: CanvasRepository) {
         val layers: List<com.karapp.drawguidance.data.model.Layer> = listOf(com.karapp.drawguidance.data.model.Layer.Default),
     )
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val scope = CoroutineScope(SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.Default)
     private val pending = ConcurrentHashMap<String, Pending>()
     private val signals = Channel<String>(Channel.UNLIMITED)
     private val inFlight = AtomicInteger(0)

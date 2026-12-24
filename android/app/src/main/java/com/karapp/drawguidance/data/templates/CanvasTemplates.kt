@@ -72,7 +72,7 @@ object CanvasTemplates {
     /** v47 basit not almada da şablonlar. */
     val KINDS = setOf(CanvasKind.COMIC, CanvasKind.NOTES)
 
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; encodeDefaults = false }
 
     /** Varlık açıcı (uygulamada bağlamın AssetManager'ı; testlerde değiştirilebilir). */
     @Volatile var opener: (String) -> InputStream = { path ->

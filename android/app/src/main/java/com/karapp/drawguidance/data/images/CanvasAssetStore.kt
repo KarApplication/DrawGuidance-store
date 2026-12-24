@@ -65,7 +65,15 @@ object CanvasImageCache {
         return hit
     }
 
+    /** v64 kaydı olmayan ya da açılamayan resimler (yerlerine yer tutucu çizilir; sonradan gelirse kalkar). */
+    private val missing = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    fun isMissing(id: String?): Boolean = id == null || id in missing
+
+    fun markMissing(id: String) { if (missing.add(id)) _version.update { it + 1 } }
+
     fun put(id: String, bitmap: ImageBitmap) {
+        missing.remove(id)
         cache.put(id, bitmap)
         _version.update { it + 1 }
     }
@@ -79,16 +87,15 @@ object CanvasImageCache {
 /** Resim verisinin kaydı, yüklenmesi ve artık kullanılmayanların temizlenmesi. */
 class CanvasAssetStore(private val dao: CanvasAssetDao) {
 
-    private val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.IO)
+    private val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + Dispatchers.IO)
 
     init {
         // v18: önbellekten düşen resim çizilmek istenince veritabanından yeniden çözülür
         CanvasImageCache.loader = { id ->
             scope.launch {
                 runCatching {
-                    dao.getByIds(listOf(id)).firstOrNull()?.let { asset ->
-                        decodeForCache(asset.data)?.let { CanvasImageCache.put(asset.id, it.asImageBitmap()) }
-                    }
+                    val bitmap = dao.getByIds(listOf(id)).firstOrNull()?.let { decodeForCache(it.data) }
+                    if (bitmap != null) CanvasImageCache.put(id, bitmap.asImageBitmap()) else CanvasImageCache.markMissing(id)
                 }
             }
         }
@@ -186,12 +193,15 @@ class CanvasAssetStore(private val dao: CanvasAssetDao) {
             .distinct()
             .toList()
         if (missing.isEmpty()) return
-        val assets = dao.getByIds(missing)
+        // v64 tek tek okunur: okunamayan ya da belleğe sığmayan bir resim ötekileri ve tuvalin açılmasını engellemez
         withContext(Dispatchers.Default) {
-            assets.forEach { asset ->
-                BitmapFactory.decodeByteArray(asset.data, 0, asset.data.size)?.let {
-                    CanvasImageCache.put(asset.id, it.asImageBitmap())
-                }
+            missing.forEach { id ->
+                val bitmap = try {
+                    dao.getByIds(listOf(id)).firstOrNull()?.let { decodeForCache(it.data) }
+                } catch (e: kotlin.coroutines.cancellation.CancellationException) {
+                    throw e
+                } catch (_: Exception) { null } catch (_: OutOfMemoryError) { null }
+                if (bitmap != null) CanvasImageCache.put(id, bitmap.asImageBitmap()) else CanvasImageCache.markMissing(id)
             }
         }
     }

@@ -67,7 +67,7 @@ object Gltf3 {
     private const val ELEMENT_ARRAY_BUFFER = 34963
     private const val DG_VERSION = 1
 
-    private val json = Json { ignoreUnknownKeys = true }
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
 
     /** Verinin GLB olup olmadığı. */
     fun isGlb(data: ByteArray): Boolean = data.size >= 12 && le(data, 0) == MAGIC
