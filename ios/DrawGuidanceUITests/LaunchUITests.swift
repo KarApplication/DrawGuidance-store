@@ -230,6 +230,8 @@ final class LaunchUITests: XCTestCase {
         let callout = app.descendants(matching: .any)["tutorial_callout"].firstMatch
         XCTAssertTrue(callout.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["tutorial_step"].label.hasPrefix("1"))
+        // Tanıtılan aracın yeri araç satırında bulunmalı (bulunamazsa vurgu bütün tuvale düşüyordu)
+        XCTAssertTrue(app.descendants(matching: .any)["tutorial_target"].firstMatch.exists)
         app.buttons["tutorial_next"].tap()
         let step2 = app.staticTexts["tutorial_step"]
         XCTAssertTrue(NSPredicate(format: "label BEGINSWITH '2'").evaluate(with: step2) || step2.waitForExistence(timeout: 3))

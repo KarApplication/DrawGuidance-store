@@ -13,7 +13,8 @@ struct TutorialAnchorKey: PreferenceKey {
 extension View {
     /// Aracın yerini eğitim için bildirir (açıklama kutusu bu aracın altında açılır).
     @ViewBuilder func tutorialAnchor(_ id: String?) -> some View {
-        if let id { anchorPreference(key: TutorialAnchorKey.self, value: .bounds) { [id: $0] } } else { self }
+        // Ekler, değiştirmez: `anchorPreference` içteki düğmelerin yerlerini siliyordu (araç satırındaki araçlar bulunamıyordu)
+        if let id { transformAnchorPreference(key: TutorialAnchorKey.self, value: .bounds) { $0[id] = $1 } } else { self }
     }
 
     /// v64 araç çubuğu düğmesinin yerini ekranda yazan adıyla da bildirir (araç araç eğitim adımları için).
