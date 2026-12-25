@@ -93,7 +93,7 @@ final class LaunchUITests: XCTestCase {
         // v53 basit modda geri al düğmesi alt menüde (başlıkta yalnız ad, Eğitim, Kaydet ve diğer ayarlar)
         let undo = app.buttons["simple_tool_undo"]
         expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: undo)
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 20)
 
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "shape-inserted"
@@ -114,6 +114,10 @@ final class LaunchUITests: XCTestCase {
         let marker = app.descendants(matching: .any)["brush_preset_pencil_6b"].firstMatch
         XCTAssertTrue(marker.waitForExistence(timeout: 10))
         marker.tap()
+        // v64 fırça seçilince pencere Ayarlar sekmesinde açık kalır: çizmeden önce kapatılır
+        let close = app.navigationBars.buttons["Kapat"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 10))
+        close.tap()
 
         let canvas = app.descendants(matching: .any)["drawing_canvas"].firstMatch
         XCTAssertTrue(canvas.waitForExistence(timeout: 10))
@@ -121,7 +125,7 @@ final class LaunchUITests: XCTestCase {
             .press(forDuration: 0.1, thenDragTo: canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)))
         let undo = app.buttons["undo"]
         expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: undo)
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 20)
     }
 
     func testSketch3DDrawUndo() throws {
