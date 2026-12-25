@@ -1,5 +1,6 @@
 # Stüdyo videolarının anlatımı (film.py). "= örnek.adım|8 dilde ad"; altında her söz için "@başlangıç" ve 8 dilde metin (tr en zh ja ko ru ar hi).
 # Başlangıç: adımın başı (@), adımdaki n'inci araç işareti (@lasso#2, sondan: #-1) ya da betikteki beat() (@beat#1).
+# "~ örnek|8 dilde ad" sayfadaki adı, "! örnek|…" tanıtımı değiştirir.
 # {ad}: uygulamadaki düğmenin o dildeki adı (film.py NAMES).
 ! art-lighthouse|Kement dolgu, fırçalar, gradyan ve ışık katmanıyla adım adım boyanan bir gece manzarası.|A night landscape painted step by step with lasso fill, brushes, a gradient and a light layer.|用套索填充、画笔、渐变和光照图层一步步画出的夜景。|なげなわ塗り、ブラシ、グラデーション、光レイヤーで順を追って描く夜の風景です。|올가미 채우기, 브러시, 그라디언트, 빛 레이어로 차근차근 그리는 밤 풍경입니다.|Ночной пейзаж, шаг за шагом нарисованный заливкой лассо, кистями, градиентом и слоем света.|منظر ليلي يُرسم خطوة بخطوة بالتعبئة بالحبل والفرش والتدرّج وطبقة الضوء.|लैसो भराव, ब्रश, ग्रेडिएंट और रोशनी परत से क़दम-दर-क़दम बना रात का दृश्य।
 = art-lighthouse.sky|Gökyüzü|Sky|天空|空|하늘|Небо|السماء|आसमान
@@ -73,7 +74,7 @@ Ay ışığını {ink} ile çiz: ayın tam altından başlayıp aşağı indikç
 Draw the moonlight with {ink}: short horizontal lines that start right under the moon and get longer as they go down. Switch to light blue and scatter thinner ripples.
 用“{ink}”画月光：从月亮正下方开始的短横线，越往下越长。换成浅蓝色，再点缀一些更细的波纹。
 月明かりは{ink}で描きます。月の真下から短い横線を並べ、下へいくほど長くします。色を水色に変えて、細いさざ波を散らします。
-달빛은 {ink}로 그립니다. 달 바로 아래에서 시작해 내려갈수록 길어지는 짧은 가로선입니다. 색을 하늘색으로 바꿔 더 가는 잔물결을 흩뿌립니다.
+달빛은 {ink}으로 그립니다. 달 바로 아래에서 시작해 내려갈수록 길어지는 짧은 가로선입니다. 색을 하늘색으로 바꿔 더 가는 잔물결을 흩뿌립니다.
 Лунную дорожку рисуйте инструментом «{ink}»: короткие горизонтальные линии прямо под луной, которые книзу становятся длиннее. Смените цвет на голубой и добавьте тонкую рябь.
 ارسم ضوء القمر بـ{ink}: خطوط أفقية قصيرة تبدأ تحت القمر مباشرة وتطول كلما نزلت. ثم اختر الأزرق الفاتح وانثر تموّجات أرفع.
 चाँदनी {ink} से बनाएँ: चाँद के ठीक नीचे से शुरू होती छोटी आड़ी रेखाएँ, जो नीचे जाते-जाते लंबी होती हैं। फिर हल्का नीला चुनें और पतली लहरें बिखेरें।
@@ -110,7 +111,7 @@ Now add small triangles with the same tool. Use lighter tones on the left faces 
 Lay down the grass as a green {lasso} shape, then flick short, quick strokes over it with {ink} to bring out the blades.
 先用绿色的“{lasso}”铺出草地，再用“{ink}”快速甩出短线，画出一根根草叶。
 緑の{lasso}で草地を置き、その上に{ink}で短く素早い線をはねて、草の葉を一本ずつ描きます。
-초록색 {lasso} 도형으로 풀밭을 깔고, 그 위에 {ink}로 짧고 빠른 선을 튕겨 풀잎을 하나하나 살립니다.
+초록색 {lasso} 도형으로 풀밭을 깔고, 그 위에 {ink}으로 짧고 빠른 선을 튕겨 풀잎을 하나하나 살립니다.
 Траву положите зелёной формой «{lasso}», а поверх инструментом «{ink}» набросайте короткие быстрые штрихи — отдельные травинки.
 ضع العشب شكلًا أخضر بأداة {lasso}، ثم أضف فوقه بـ{ink} خطوطًا قصيرة سريعة لتظهر الأعواد.
 हरी {lasso} आकृति से घास बिछाएँ, फिर {ink} से छोटी-तेज़ रेखाएँ खींचकर एक-एक तिनका उभारें।
@@ -185,7 +186,7 @@ Fırçayı küçültüp opaklığı artır ve aynı yoldan bir kez daha geç; k�
 Make the brush smaller, raise the opacity and go over the same path once more; the bright line of the foam appears. Add thin waves around it with {ink}.
 把画笔调小、不透明度调高，沿同样的路线再画一次，浪花的亮线就出现了。用“{ink}”在周围加上细波纹。
 ブラシを小さく、不透明度を高くして同じ道筋をもう一度なぞると、泡の明るい線が現れます。{ink}でまわりに細い波を加えます。
-브러시를 줄이고 불투명도를 높여 같은 길을 한 번 더 지나가면 거품의 밝은 선이 나타납니다. {ink}로 주변에 가는 물결을 더합니다.
+브러시를 줄이고 불투명도를 높여 같은 길을 한 번 더 지나가면 거품의 밝은 선이 나타납니다. {ink}으로 주변에 가는 물결을 더합니다.
 Уменьшите кисть, повысьте непрозрачность и пройдите тем же путём ещё раз: появится яркая линия пены. Инструментом «{ink}» добавьте вокруг тонкие волны.
 صغّر الفرشاة وارفع العتامة ومرّ على المسار نفسه مرة أخرى؛ يظهر الخط الساطع للرغوة. وأضف حوله موجات رفيعة بـ{ink}.
 ब्रश छोटा करें, अपारदर्शिता बढ़ाएँ और उसी रास्ते पर एक बार फिर चलें; झाग की चमकीली रेखा उभर आती है। {ink} से आसपास पतली लहरें जोड़ें।
@@ -194,7 +195,7 @@ Son olarak martılar: {ink} ile her kanat için bir kavis. İki kısa çizgi bir
 Finally the seagulls: one curve per wing with {ink}. Two short strokes make a bird, and the picture is complete.
 最后是海鸥：用“{ink}”每只翅膀画一条弧线。两笔就是一只鸟，画就完成了。
 最後にカモメです。{ink}で翼ごとに曲線を一本。短い二本の線で鳥になり、絵の完成です。
-마지막은 갈매기입니다. {ink}로 날개마다 곡선 하나씩. 짧은 두 선이 새 한 마리가 되고 그림이 완성됩니다.
+마지막은 갈매기입니다. {ink}으로 날개마다 곡선 하나씩. 짧은 두 선이 새 한 마리가 되고 그림이 완성됩니다.
 Напоследок чайки: по одной дуге на крыло инструментом «{ink}». Два коротких штриха — и птица готова, а с ней и рисунок.
 وأخيرًا النوارس: قوس واحد لكل جناح بـ{ink}. خطان قصيران يصنعان طائرًا، وتكتمل اللوحة.
 आख़िर में समुद्री पक्षी: {ink} से हर पंख के लिए एक वक्र। दो छोटी रेखाएँ एक पक्षी बनाती हैं और चित्र पूरा हो जाता है।
@@ -455,3 +456,137 @@ Finally the bubbles: draw little circles with the thin white brush. Your picture
 И наконец пузырьки: тонкой белой кистью нарисуй маленькие кружочки. Рисунок готов — можешь сохранить его и показать семье.
 وأخيرًا الفقاعات: ارسم دوائر صغيرة بالفرشاة البيضاء الرفيعة. لوحتك جاهزة، يمكنك حفظها وعرضها على عائلتك.
 आख़िर में बुलबुले: पतले सफ़ेद ब्रश से छोटे-छोटे गोले बनाओ। तुम्हारा चित्र तैयार है; चाहो तो सहेजकर परिवार को दिखाओ।
+~ sketch3d|Kardan adam|Snowman|雪人|雪だるま|눈사람|Снеговик|رجل الثلج|हिममानव
+! sketch3d|Küre, silindir, halka ve koniyle kurulan, boyanan ve her yönden bakılan bir kardan adam.|A snowman built from a sphere, cylinder, ring and cone, then painted and viewed from every side.|用球体、圆柱、圆环和圆锥搭出雪人，涂上颜色，再从各个方向观看。|球、円柱、リング、円錐で雪だるまを組み立て、色を塗って、あらゆる方向から眺めます。|구, 원기둥, 고리, 원뿔로 눈사람을 만들고 칠한 뒤 모든 방향에서 살펴봅니다.|Снеговик из шара, цилиндра, кольца и конуса: собираем, раскрашиваем и осматриваем со всех сторон.|رجل ثلج يُبنى من كرة وأسطوانة وحلقة ومخروط، ثم يُلوَّن ويُشاهَد من كل الجهات.|गोले, बेलन, छल्ले और शंकु से बना हिममानव: जोड़ें, रंगें और हर ओर से देखें।
+= sketch3d.hat|Şapka|The hat|帽子|帽子|모자|Шляпа|القبعة|टोपी
+@
+{s_view} menüsünde {s_front} düğmesine dokun. Sahneye tam karşıdan bakınca parçaları üst üste dizmek kolaylaşır.
+Tap {s_front} in the {s_view} menu. Looking at the scene straight on makes it easy to stack the parts.
+在“{s_view}”菜单中点按“{s_front}”。从正前方看场景，更容易把部件叠起来。
+{s_view}メニューで{s_front}をタップします。正面から見ると、パーツを積み重ねやすくなります。
+{s_view} 메뉴에서 {s_front}을 누릅니다. 장면을 정면에서 보면 부품을 쌓기가 쉽습니다.
+В меню «{s_view}» нажмите «{s_front}». Когда смотришь на сцену прямо, детали легко ставить друг на друга.
+في قائمة {s_view} اضغط {s_front}. النظر إلى المشهد من الأمام مباشرة يسهّل رصّ الأجزاء.
+{s_view} मेनू में {s_front} पर टैप करें। दृश्य को ठीक सामने से देखने पर हिस्से एक-दूसरे पर रखना आसान होता है।
+@beat#1
+Yukarıdan başlayalım. {s_add} menüsünden {s_cylinder} ekle. {s_scale} seçiliyken üstünde aşağı doğru sürükle, küçülsün. {s_move} ile yukarı taşı.
+Let us start at the top. Add a {s_cylinder} from the {s_add} menu. With {s_scale} selected, drag down on it to make it smaller. Then lift it with {s_move}.
+从最上面开始。在“{s_add}”菜单添加“{s_cylinder}”。选中“{s_scale}”，在它上面向下拖动使其变小，再用“{s_move}”移到上方。
+上から始めましょう。{s_add}メニューで{s_cylinder}を追加します。{s_scale}を選んで上で下へドラッグすると小さくなります。{s_move}で上へ運びます。
+위에서부터 시작합니다. {s_add} 메뉴에서 {s_cylinder}을 추가합니다. {s_scale}을 고르고 그 위에서 아래로 끌면 작아집니다. {s_move}으로 위로 옮깁니다.
+Начнём сверху. В меню «{s_add}» добавьте «{s_cylinder}». Выберите «{s_scale}» и потяните по нему вниз, чтобы уменьшить. Затем поднимите инструментом «{s_move}».
+لنبدأ من الأعلى. أضف {s_cylinder} من قائمة {s_add}. ومع اختيار {s_scale} اسحب فوقها إلى الأسفل لتصغر، ثم ارفعها بـ{s_move}.
+ऊपर से शुरू करते हैं। {s_add} मेनू से {s_cylinder} जोड़ें। {s_scale} चुनकर उस पर नीचे की ओर खींचें, वह छोटा हो जाएगा। फिर {s_move} से ऊपर ले जाएँ।
+@beat#2
+Şapkanın kenarı bir {s_torus}. Aynı iki aracı kullan: önce {s_scale}, sonra {s_move} ile silindirin altına yerleştir.
+The brim of the hat is a {s_torus}. Use the same two tools: first {s_scale}, then {s_move} to place it under the cylinder.
+帽檐是一个“{s_torus}”。用同样的两个工具：先“{s_scale}”，再用“{s_move}”放到圆柱下面。
+帽子のつばは{s_torus}です。同じ二つのツールで、{s_scale}してから{s_move}で円柱の下に置きます。
+모자 챙은 {s_torus}입니다. 같은 두 도구를 씁니다. 먼저 {s_scale}, 그다음 {s_move}으로 원기둥 아래에 놓습니다.
+Поля шляпы — это «{s_torus}». Те же два инструмента: сначала «{s_scale}», затем «{s_move}», чтобы поставить под цилиндр.
+حافة القبعة {s_torus}. استخدم الأداتين نفسيهما: {s_scale} أولًا ثم {s_move} لوضعها تحت الأسطوانة.
+टोपी का किनारा एक {s_torus} है। वही दो टूल इस्तेमाल करें: पहले {s_scale}, फिर {s_move} से उसे बेलन के नीचे रखें।
+= sketch3d.head|Baş ve burun|Head and nose|头和鼻子|頭と鼻|머리와 코|Голова и нос|الرأس والأنف|सिर और नाक
+@
+Baş için {s_add} menüsünden {s_sphere} seç. Küçült ve şapkanın altına taşı.
+For the head, choose {s_sphere} in the {s_add} menu. Make it smaller and move it under the hat.
+头部在“{s_add}”菜单中选择“{s_sphere}”。缩小后移到帽子下面。
+頭は{s_add}メニューの{s_sphere}です。小さくして、帽子の下へ移します。
+머리는 {s_add} 메뉴에서 {s_sphere}를 고릅니다. 작게 해서 모자 아래로 옮깁니다.
+Для головы выберите «{s_sphere}» в меню «{s_add}». Уменьшите и переместите под шляпу.
+للرأس اختر {s_sphere} من قائمة {s_add}. صغّرها وانقلها تحت القبعة.
+सिर के लिए {s_add} मेनू से {s_sphere} चुनें। छोटा करें और टोपी के नीचे ले जाएँ।
+@beat#1
+Burun küçük bir {s_cone}. {s_rotate} aracında X eksenini seç ve yana sürükle; koninin ucu yukarıdan öne döner.
+The nose is a small {s_cone}. In {s_rotate}, choose the X axis and drag sideways; the tip turns from up to forward.
+鼻子是一个小“{s_cone}”。在“{s_rotate}”中选择 X 轴并向旁边拖动，尖端就从上转向前方。
+鼻は小さな{s_cone}です。{s_rotate}でX軸を選んで横へドラッグすると、先が上から前へ向きます。
+코는 작은 {s_cone}입니다. {s_rotate}에서 X축을 고르고 옆으로 끌면 뾰족한 끝이 위에서 앞으로 돌아갑니다.
+Нос — маленький «{s_cone}». В «{s_rotate}» выберите ось X и потяните в сторону: остриё повернётся вперёд.
+الأنف {s_cone} صغير. في {s_rotate} اختر المحور X واسحب جانبًا؛ يدور الرأس المدبب من الأعلى إلى الأمام.
+नाक एक छोटा {s_cone} है। {s_rotate} में X अक्ष चुनें और बगल में खींचें; नोक ऊपर से आगे की ओर घूम जाती है।
+@beat#2
+Öne ne kadar çıktığını görmek için {s_view} › {s_side} ile yandan bak. {s_plane} menüsünde de {s_side} seçince parça öne ve arkaya taşınabilir. Burnu yüzün önüne koy, sonra boş yerde sürükleyip sahneyi yeniden öne çevir.
+To see how far forward it sits, look from the side with {s_view} › {s_side}. Choose {s_side} in the {s_plane} menu too, and parts move forward and back. Put the nose in front of the face, then drag on an empty spot to turn the scene to the front again.
+想看它伸出多少，就用“{s_view}”›“{s_side}”从侧面看。在“{s_plane}”菜单中也选“{s_side}”，部件就能前后移动。把鼻子放到脸的前面，然后在空白处拖动，把场景转回正面。
+どれだけ前に出るかは、{s_view} › {s_side}で横から見ます。{s_plane}メニューでも{s_side}を選ぶと、パーツを前後に動かせます。鼻を顔の前に置き、何もない所をドラッグして正面に戻します。
+얼마나 앞으로 나오는지 보려면 {s_view} › {s_side}으로 옆에서 봅니다. {s_plane} 메뉴에서도 {s_side}을 고르면 부품을 앞뒤로 옮길 수 있습니다. 코를 얼굴 앞에 놓고 빈 곳을 끌어 장면을 다시 앞으로 돌립니다.
+Чтобы видеть, насколько он выступает, посмотрите сбоку: «{s_view}» › «{s_side}». Выберите «{s_side}» и в меню «{s_plane}» — детали будут двигаться вперёд и назад. Поставьте нос перед лицом, затем потяните по пустому месту и верните сцену лицом к себе.
+لترى مقدار بروزه انظر من الجانب عبر {s_view} › {s_side}. واختر {s_side} في قائمة {s_plane} أيضًا لتتحرك الأجزاء إلى الأمام والخلف. ضع الأنف أمام الوجه، ثم اسحب في مكان فارغ لتعيد المشهد إلى الأمام.
+वह कितना आगे निकला है, यह देखने के लिए {s_view} › {s_side} से बगल से देखें। {s_plane} मेनू में भी {s_side} चुनें, तब हिस्से आगे-पीछे खिसकते हैं। नाक को चेहरे के आगे रखें, फिर खाली जगह पर खींचकर दृश्य को वापस सामने घुमाएँ।
+= sketch3d.body|Atkı ve gövde|Scarf and body|围巾和身体|マフラーと体|목도리와 몸|Шарф и туловище|الوشاح والجسم|मफ़लर और शरीर
+@
+Atkı da bir {s_torus}: küçült ve başın tam altına taşı.
+The scarf is a {s_torus} too: make it smaller and move it right under the head.
+围巾也是“{s_torus}”：缩小后移到头的正下方。
+マフラーも{s_torus}です。小さくして、頭のすぐ下へ移します。
+목도리도 {s_torus}입니다. 작게 해서 머리 바로 아래로 옮깁니다.
+Шарф — тоже «{s_torus}»: уменьшите и поставьте прямо под голову.
+الوشاح أيضًا {s_torus}: صغّره وانقله تحت الرأس مباشرة.
+मफ़लर भी एक {s_torus} है: छोटा करें और सिर के ठीक नीचे ले जाएँ।
+@beat#1
+Gövde için bir {s_sphere} daha ekle. Biraz küçült, atkının altına kaldır.
+Add another {s_sphere} for the body. Make it a little smaller and lift it under the scarf.
+再添加一个“{s_sphere}”做身体。稍微缩小，抬到围巾下面。
+体のために{s_sphere}をもう一つ追加します。少し小さくして、マフラーの下まで持ち上げます。
+몸통으로 {s_sphere}를 하나 더 추가합니다. 조금 줄여 목도리 아래까지 올립니다.
+Для туловища добавьте ещё одну фигуру «{s_sphere}». Немного уменьшите и поднимите под шарф.
+أضف {s_sphere} أخرى للجسم. صغّرها قليلًا وارفعها تحت الوشاح.
+शरीर के लिए एक और {s_sphere} जोड़ें। थोड़ा छोटा करें और मफ़लर के नीचे तक उठाएँ।
+@beat#2
+En alttaki en büyük küre. Küçülttükten sonra {s_ground} düğmesine dokun; küre havada kalmaz, tam zemine iner.
+The bottom ball is the biggest. After resizing it, tap {s_ground}: the ball does not float, it lands exactly on the floor.
+最下面的球最大。调整大小后点按“{s_ground}”：球不会悬空，而是正好落在地面上。
+いちばん下の球が最も大きくなります。大きさを決めたら{s_ground}をタップすると、宙に浮かず床にぴったり降ります。
+맨 아래 구가 가장 큽니다. 크기를 맞춘 뒤 {s_ground}를 누르면 공중에 뜨지 않고 바닥에 딱 내려앉습니다.
+Нижний шар самый большой. После изменения размера нажмите «{s_ground}»: шар не повиснет в воздухе, а встанет точно на пол.
+الكرة السفلى هي الأكبر. بعد ضبط حجمها اضغط {s_ground}: لن تبقى معلّقة بل تستقر على الأرض تمامًا.
+सबसे नीचे का गोला सबसे बड़ा है। आकार ठीक करने के बाद {s_ground} पर टैप करें: गोला हवा में नहीं रहता, ठीक ज़मीन पर उतरता है।
+= sketch3d.paint|Renkler|Colours|上色|色|색|Цвета|الألوان|रंग
+@
+{s_draw} menüsünde {s_paint} aracını seç. {s_opt_paint} içinden {s_fill} anahtarını aç: artık bir parçaya dokununca tamamı boyanır.
+Choose {s_paint} in the {s_draw} menu. Turn on {s_fill} in {s_opt_paint}: now a tap paints the whole part.
+在“{s_draw}”菜单选择“{s_paint}”。在“{s_opt_paint}”中打开“{s_fill}”：现在点一下就能给整个部件上色。
+{s_draw}メニューで{s_paint}を選びます。{s_opt_paint}で{s_fill}をオンにすると、タップしたパーツ全体が塗られます。
+{s_draw} 메뉴에서 {s_paint}를 고릅니다. {s_opt_paint}에서 {s_fill}를 켜면 이제 한 번 눌러 부품 전체를 칠할 수 있습니다.
+В меню «{s_draw}» выберите «{s_paint}». В окне «{s_opt_paint}» включите «{s_fill}»: теперь касание закрашивает деталь целиком.
+في قائمة {s_draw} اختر {s_paint}. ومن {s_opt_paint} فعّل {s_fill}: الآن تلوّن الضغطة الجزء كله.
+{s_draw} मेनू में {s_paint} चुनें। {s_opt_paint} में {s_fill} चालू करें: अब एक टैप से पूरा हिस्सा रंग जाता है।
+@beat#1
+{s_color} düğmesinden siyahı seç ve şapkanın iki parçasına dokun. Kırmızıyla atkıya, turuncuyla buruna dokun.
+Pick black in {s_color} and tap both parts of the hat. Then red for the scarf and orange for the nose.
+在“{s_color}”中选黑色，点按帽子的两个部件。再用红色点围巾，用橙色点鼻子。
+{s_color}で黒を選び、帽子の二つのパーツをタップします。赤でマフラー、オレンジで鼻をタップします。
+{s_color}에서 검정을 골라 모자의 두 부품을 누릅니다. 빨강으로 목도리를, 주황으로 코를 누릅니다.
+В «{s_color}» выберите чёрный и нажмите на обе части шляпы. Затем красным — на шарф, оранжевым — на нос.
+من {s_color} اختر الأسود واضغط جزأي القبعة. ثم بالأحمر على الوشاح وبالبرتقالي على الأنف.
+{s_color} से काला चुनें और टोपी के दोनों हिस्सों पर टैप करें। फिर लाल से मफ़लर और नारंगी से नाक पर टैप करें।
+= sketch3d.face|Yüz, düğmeler ve kollar|Face, buttons and arms|脸、纽扣和手臂|顔、ボタン、腕|얼굴, 단추, 팔|Лицо, пуговицы и руки|الوجه والأزرار والذراعان|चेहरा, बटन और बाँहें
+@
+{s_fill} anahtarını kapat; {s_paint} şimdi fırça gibi yüzeye çizer. Siyahla gözlere, düğmelere birer nokta koy ve gülen bir ağız çiz.
+Turn {s_fill} off; {s_paint} now draws on the surface like a brush. Put black dots for the eyes and buttons, then draw a smile.
+关闭“{s_fill}”，“{s_paint}”就像画笔一样在表面作画。用黑色点出眼睛和纽扣，再画一个微笑。
+{s_fill}をオフにすると、{s_paint}は筆のように表面に描けます。黒で目とボタンに点を置き、笑った口を描きます。
+{s_fill}를 끄면 {s_paint}가 붓처럼 표면에 그립니다. 검정으로 눈과 단추에 점을 찍고 웃는 입을 그립니다.
+Выключите «{s_fill}»: теперь «{s_paint}» рисует по поверхности, как кисть. Чёрным поставьте точки глаз и пуговиц и нарисуйте улыбку.
+أوقف {s_fill}؛ يرسم {s_paint} الآن على السطح مثل الفرشاة. ضع نقاطًا سوداء للعينين والأزرار ثم ارسم ابتسامة.
+{s_fill} बंद करें; अब {s_paint} सतह पर ब्रश की तरह बनाता है। काले से आँखों और बटनों पर बिंदु रखें और मुस्कान बनाएँ।
+@beat#1
+Kollar için {s_pen} fırçasına geç ve kahverengiyi seç. Çizgiler {s_plane} üzerinde havada durur; gövdeden dışa doğru birer dal çiz.
+For the arms, switch to the {s_pen} brush and pick brown. Its lines float in the air on the {s_plane}; draw a twig out from each side of the body.
+画手臂时换成“{s_pen}”画笔，选棕色。线条会停在“{s_plane}”上的空中；从身体两侧各画一根树枝。
+腕は{s_pen}に持ち替えて茶色を選びます。線は{s_plane}の上で空中に残ります。体の両側から枝を一本ずつ描きます。
+팔은 {s_pen} 브러시로 바꾸고 갈색을 고릅니다. 선은 {s_plane} 위 공중에 떠 있습니다. 몸 양쪽에서 가지를 하나씩 그립니다.
+Для рук возьмите кисть «{s_pen}» и коричневый цвет. Линии висят в воздухе там, где стоит «{s_plane}»; нарисуйте по веточке с каждой стороны.
+للذراعين انتقل إلى فرشاة {s_pen} واختر البني. تبقى الخطوط في الهواء على {s_plane}؛ ارسم غصنًا من كل جانب من الجسم.
+बाँहों के लिए {s_pen} ब्रश लें और भूरा चुनें। रेखाएँ {s_plane} पर हवा में टिकती हैं; शरीर के दोनों ओर एक-एक टहनी बनाएँ।
+= sketch3d.look|Her yönden bak|Look around it|环绕观看|ぐるりと眺める|둘러보기|Осмотр со всех сторон|انظر من كل الجهات|हर ओर से देखें
+@
+{s_view} menüsünden {s_iso} seç, sonra boş yerde sürükleyerek kardan adamın çevresinde dön. Hazır olunca kaydet; istersen resim, dönen video ya da 3B model olarak da dışa aktarabilirsin.
+Choose {s_iso} in the {s_view} menu, then drag on an empty spot to circle the snowman. Save it when you are done; you can also export it as a picture, a turntable video or a 3D model.
+在“{s_view}”菜单选择“{s_iso}”，然后在空白处拖动，绕着雪人看一圈。完成后保存；还可以导出为图片、旋转视频或 3D 模型。
+{s_view}メニューで{s_iso}を選び、何もない所をドラッグして雪だるまのまわりを回ります。できたら保存しましょう。画像、回転動画、3Dモデルとしても書き出せます。
+{s_view} 메뉴에서 {s_iso}을 고르고 빈 곳을 끌어 눈사람 둘레를 돌아봅니다. 다 되면 저장하세요. 이미지, 회전 동영상, 3D 모델로도 내보낼 수 있습니다.
+В меню «{s_view}» выберите «{s_iso}», затем тяните по пустому месту и обойдите снеговика кругом. Готово — сохраните; можно также экспортировать рисунок, вращающееся видео или 3D-модель.
+من قائمة {s_view} اختر {s_iso} ثم اسحب في مكان فارغ لتدور حول رجل الثلج. احفظه عند الانتهاء؛ ويمكنك أيضًا تصديره صورةً أو فيديو دوّارًا أو نموذجًا ثلاثي الأبعاد.
+{s_view} मेनू से {s_iso} चुनें, फिर खाली जगह पर खींचकर हिममानव के चारों ओर घूमें। तैयार होने पर सहेजें; चाहें तो चित्र, घूमता वीडियो या 3D मॉडल के रूप में भी निर्यात करें।

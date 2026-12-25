@@ -329,7 +329,7 @@ internal object PendulumModel : ParamModel(
 
     override fun draw(b: VectorBuilder, lb: Lb, v: ParamValues): Unit = with(b) {
         val l = LS * v.f("L") * scale(v); val amp = v.f("theta")
-        hatch(PX - 0.15f, PY, PX + 0.15f, PY, side = -1f, gap = 0.05f, len = 0.04f)
+        hatch(PX - 0.09f, PY, PX + 0.09f, PY, side = -1f, gap = 0.045f, len = 0.04f) // sağdaki değer satırlarına değmesin
         if (amp > 0.5f) arc(PX, PY, l, l, 90f - amp, 2 * amp).dotted().width(0.9f)
         line(PX, PY, PX, PY + l + BR + 0.03f).dashed().width(0.7f)
         fun bob(phi: Float): P = P(PX + l * sin(Math.toRadians(phi.toDouble())).toFloat(), PY + l * cos(Math.toRadians(phi.toDouble())).toFloat())

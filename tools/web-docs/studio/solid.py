@@ -41,16 +41,36 @@ class Solid(Studio):
     def move(self, to, dx=0): y, h = self.parts[self.cur]; self.xf('move'); self.drag(CX, self.py(y), dx, -UNIT * (to - y)); self.hold(.3); self.parts[self.cur] = (to, h)
 
 
+def _dab(self, color, *at):
+    self.note('s_paint'); self.op('tap', tag='sketch3d_color_' + color)
+    for x, y in at: self.op('swipe', p=[x, self.py(y), x + 1, self.py(y)], s=.1); self.hold(.3)
+
+
+def _size(self, px): self.op('tap', tag='sketch3d_opt_size'); self.hold(.2); self.op('slide', slider=True, x0=.5, x1=PAD + (1 - 2 * PAD) * (px - 1) / 79 - .02); self.op('tap', tag='sketch3d_draw_option_close')
+
+
+Solid.dab, Solid.size = _dab, _size
+
+
 def snowman(lang='tr', part=99):
     v = Solid('sketch3d', lang); v.op('rec', dir=OUT(v))
-    v.step('hat'); v.view('front'); v.beat(); v.add('cylinder'); v.scale(.27); v.move(1.45); v.beat(); v.add('torus'); v.scale(.44); v.move(1.33)
+    v.step('hat'); v.view('front'); v.beat(); v.add('cylinder'); v.scale(.27); v.move(1.42); v.beat(); v.add('torus'); v.scale(.44); v.move(1.33)
     v.step('head'); v.add('sphere'); v.scale(.42); v.move(1.13)
     v.beat(); v.add('cone'); v.scale(.15); v.xf('rotate'); v.op('tap', text='X'); v.hold(.2); v.drag(CX, v.py(.5), 180, 0); v.hold(.4)
-    v.beat(); v.view('side'); v.plane('side'); v.hold(.3); v.move(1.12, -.26 * UNIT); v.hold(.5); v.op('shot', file='b.jpg')
+    v.beat(); v.view('side'); v.plane('side'); v.go('select'); v.op('xy', x=CX, y=v.py(.5) + 14); v.hold(.3); v.op('shot', file='e.jpg'); v.move(1.12, -.26 * UNIT); v.hold(.5); v.op('shot', file='b.jpg')
     v.go('select'); v.orbit(-90); v.plane('front'); v.hold(.4); v.op('shot', file='c.jpg')
     v.step('body'); v.add('torus'); v.scale(.42); v.move(.95); v.beat(); v.add('sphere'); v.scale(.56); v.move(.75); v.beat(); v.add('sphere'); v.scale(.74); v.op('tap', text=('Zemine oturt', 'Drop to ground')[v.i]); v.hold(.5); v.op('shot', file='d.jpg'); v.parts[v.cur] = (.37, .37)
     v.view('front'); v.op('shot', file='a.jpg')
-    v.go('draw'); v.op('tap', tag='sketch3d_paint'); v.hold(.3); v.op('tap', tag='sketch3d_opt_paint'); v.op('tap', tag='sketch3d_paint_fill'); v.hold(.3); v.op('tap', tag='sketch3d_draw_option_close'); v.hold(.3); v.op('tap', tag='sketch3d_opt_color'); v.hold(.4); v.op('shot', file='e.jpg'); v.op('tree')
+    v.step('paint'); v.go('draw'); v.note('s_paint'); v.op('tap', tag='sketch3d_paint'); v.op('tap', tag='sketch3d_opt_paint'); v.hold(.3); v.op('tap', tag='sketch3d_paint_fill'); v.hold(.3); v.op('tap', tag='sketch3d_draw_option_close'); v.op('tap', tag='sketch3d_opt_color'); v.hold(.3)
+    v.beat(); v.dab('ff263238', (CX, 1.47), (CX, 1.33)); v.dab('ffe53935', (CX, .95)); v.dab('fffb8c00', (CX, 1.12)); v.op('shot', file='e.jpg')
+    v.step('face'); v.op('tap', tag='sketch3d_opt_paint'); v.hold(.3); v.op('tap', tag='sketch3d_paint_fill'); v.op('tap', tag='sketch3d_draw_option_close'); v.size(15); v.op('tap', tag='sketch3d_opt_color'); v.hold(.2)
+    v.dab('ff000000', (CX - 38, 1.2), (CX + 38, 1.2), (CX, .87), (CX, .76), (CX, .65))
+    v.op('tap', tag='sketch3d_draw_option_close'); v.size(8); v.op('swipe', p=[c for k in range(9) for c in (CX - 48 + 12 * k, v.py(1.05) + 16 * math.sin(math.pi * k / 8))], s=.7); v.hold(.3)
+    v.beat(); v.note('s_pen'); v.op('tap', tag='sketch3d_brush_pen'); v.size(12); v.op('tap', tag='sketch3d_opt_color'); v.op('tap', tag='sketch3d_color_ff8d6e63'); v.op('tap', tag='sketch3d_draw_option_close')
+    for d in (-1, 1):
+        for q in (((.22, .82), (.4, .93), (.6, 1.05)), ((.45, .96), (.47, 1.1)), ((.5, .99), (.64, .96))): v.op('swipe', p=[c for x, y in q for c in (CX + d * x * UNIT, v.py(y))], s=.5); v.hold(.15)
+    v.op('shot', file='f.jpg')
+    v.step('look'); v.view('iso'); v.hold(.6); v.go('select'); v.op('swipe', p=[300, 420, 560, 400], s=1.6); v.hold(.4); v.op('swipe', p=[1500, 420, 900, 470], s=2.4); v.hold(1); v.view('iso'); v.hold(1.5)
     v.op('done')
     return v
 

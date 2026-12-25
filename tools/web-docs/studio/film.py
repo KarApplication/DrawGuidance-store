@@ -44,14 +44,16 @@ def name(key, l): return re.sub(r' ?[(（].*[)）]', '', STR[l][KEYS[key]]).stri
 
 def load_texts():
     """{örnek: {'intro': {dil}, 'steps': {adım: {'title': {dil}, 'beats': [(başlangıç, {dil: metin})]}}}}"""
-    out = {}; step = None; rows = [r.rstrip('\n') for r in open(os.path.join(HERE, 'texts.txt'), encoding='utf8') if r.strip() and r[0] != '#']; i = 0
+    out = {}; names = {}; step = None; rows = [r.rstrip('\n') for r in open(os.path.join(HERE, 'texts.txt'), encoding='utf8') if r.strip() and r[0] != '#']; i = 0
     while i < len(rows):
         r = rows[i]
-        if r[0] == '!': k, *v = r[2:].split('|'); assert len(v) == 8, k; out[k] = {'intro': dict(zip(LANGS, v)), 'steps': {}}; i += 1
+        if r[0] == '~': k, *v = r[2:].split('|'); assert len(v) == 8, k; names[k] = dict(zip(LANGS, v)); i += 1
+        elif r[0] == '!': k, *v = r[2:].split('|'); assert len(v) == 8, k; out[k] = {'intro': dict(zip(LANGS, v)), 'steps': {}}; i += 1
         elif r[0] == '=': k, *v = r[2:].split('|'); assert len(v) == 8, k; ex, s = k.split('.'); step = out[ex]['steps'][s] = {'title': dict(zip(LANGS, v)), 'beats': []}; i += 1
         else:
             assert r[0] == '@', r; body = rows[i + 1:i + 9]; assert len(body) == 8 and not any(b[0] in '@=!' for b in body), (r, body[:1])
             step['beats'].append((r[1:].strip(), {l: re.sub(r'\{(\w+)\}', lambda m: name(m[1], l), b) for l, b in zip(LANGS, body)})); i += 9
+    for k, v in names.items(): out[k]['title'] = v
     return out
 
 
@@ -167,7 +169,7 @@ if __name__ == '__main__':
         for l in ('tr', 'en'):
             for i in range(len(steps)):
                 im = Image.open(f'{take(ex, l)}/step-{i + 1}.jpg').convert('RGB'); im = im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS); im.save(os.path.join(web, 'public/docs', l, f'{ex}-{i + 1}.webp'), quality=84, method=5)
-        e['intro'] = tx['intro']; e['steps'] = []
+        e['intro'] = tx['intro']; e['title'] = tx.get('title', e['title']); e['steps'] = []
         for i, s in enumerate(steps):
             st = tx['steps'][s['key']]; use = list(dict.fromkeys(ref[TOOL[t][2]] for t in s['tools'] if TOOL[t][2])) if s['tools'] else []
             e['steps'].append({'title': st['title'], 'text': {l: ('' if l in ('zh', 'ja') else ' ').join(b[l] for _, b in st['beats']) for l in LANGS}, 'shot': f'{ex}-{i + 1}', 'at': round(s['start'] / FPS, 1), 'tools': use})

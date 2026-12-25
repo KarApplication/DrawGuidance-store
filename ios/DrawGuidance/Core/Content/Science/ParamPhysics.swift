@@ -318,7 +318,7 @@ final class PendulumModel: ParamModel {
     override func draw(_ b: VectorBuilder, _ lb: Lb, _ v: ParamValues) {
         let PX = Self.PX, PY = Self.PY, BR = Self.BR
         let l = Self.LS * v.f("L") * scale(v), amp = v.f("theta")
-        b.hatch(PX - 0.15, PY, PX + 0.15, PY, side: -1, gap: 0.05, len: 0.04)
+        b.hatch(PX - 0.09, PY, PX + 0.09, PY, side: -1, gap: 0.045, len: 0.04) // sağdaki değer satırlarına değmesin
         if amp > 0.5 { b.arc(PX, PY, l, l, 90 - amp, 2 * amp).dotted().width(0.9) }
         b.line(PX, PY, PX, PY + l + BR + 0.03).dashed().width(0.7)
         func bob(_ phi: Float) -> P { P(PX + l * Float(sin(rad(Double(phi)))), PY + l * Float(cos(rad(Double(phi))))) }

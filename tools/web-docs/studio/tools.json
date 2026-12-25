@@ -1,1 +1,62 @@
-{}
+{
+ "s_view": [
+  "s_view",
+  "wb_sunny",
+  "fit"
+ ],
+ "s_plane": [
+  "s_plane",
+  "grid_on",
+  "plane-front"
+ ],
+ "s_cylinder": [
+  "s_cylinder",
+  "view_in_ar",
+  "cylinder"
+ ],
+ "s_sphere": [
+  "s_sphere",
+  "circle",
+  "sphere"
+ ],
+ "s_cone": [
+  "s_cone",
+  "change_history",
+  "cone"
+ ],
+ "s_torus": [
+  "s_torus",
+  "trip_origin",
+  "shape-annulus"
+ ],
+ "s_scale": [
+  "s_scale",
+  "zoom_out_map",
+  "xf-scale"
+ ],
+ "s_move": [
+  "s_move",
+  "open_with",
+  "xf-move"
+ ],
+ "s_rotate": [
+  "s_rotate",
+  "rotate_right",
+  "xf-rotate"
+ ],
+ "s_paint": [
+  "s_paint",
+  "format_paint",
+  "paint-model"
+ ],
+ "s_pen": [
+  "s_pen",
+  "edit",
+  "library"
+ ],
+ "s_color": [
+  "s_color",
+  "palette",
+  "color"
+ ]
+}

@@ -1,1 +1,22 @@
-{}
+{
+ "s_view": "sk3_mode_view",
+ "s_front": "sk3_plane_front",
+ "s_side": "sk3_plane_side",
+ "s_add": "sk3_mode_add",
+ "s_cylinder": "sk3_cylinder",
+ "s_sphere": "sk3_sphere",
+ "s_cone": "sk3_cone",
+ "s_torus": "shape_annulus",
+ "s_scale": "sk3_xf_scale",
+ "s_move": "sk3_xf_move",
+ "s_rotate": "sk3_xf_rotate",
+ "s_plane": "sk3_mode_plane",
+ "s_ground": "sk3_ground",
+ "s_draw": "sk3_mode_draw",
+ "s_paint": "v58_sk_paint_model",
+ "s_opt_paint": "v58_sk_paint_settings",
+ "s_fill": "v58_sk_paint_fill",
+ "s_color": "sk3_color",
+ "s_pen": "sk3_pen",
+ "s_iso": "sk3_iso"
+}

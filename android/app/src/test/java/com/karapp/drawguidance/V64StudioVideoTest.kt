@@ -107,7 +107,7 @@ class V64StudioVideoTest : V32EditorBase() {
                 roots[i].performTouchInput { down(p - Offset(b.left, b.top)); up() }; pressed = false; ticks(o.optInt("after", 5))
             }
             "swipe" -> { val p = points(o.getJSONArray("p")); draw(p, o.optDouble("s", .5), true) }
-            "shot" -> save(File(dir, o.optString("file", "shot.jpg")))
+            "shot" -> save(File(dir, o.optString("file", "shot.jpg")), o.optBoolean("pointer", true))
             "tree" -> tree(o.optString("in"), o.optBoolean("all"))
             "state" -> { val c = vm().canvas.value!!; log.append("mod=${vm().mode.value} çizim=${c.strokes.size} katman=${c.layers.map { it.name }} seçim=${vm().selectedIds.value.size} ölçek=${viewport().scale}\n"); c.strokes.takeLast(o.optInt("n", 3)).forEach { log.append("  ${it.brushType} ${it.shape?.kind} renk=${it.colorHex} boy=${it.sizePx} op=${it.opacity} dolgu=${it.shape?.style?.fillColorHex} grad=${it.shape?.style?.fillGradient?.colors} nokta=${it.points.size}\n") } }
             else -> error("bilinmeyen komut $op")
