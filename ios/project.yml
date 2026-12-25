@@ -42,7 +42,7 @@ packages:
 settings:
   base:
     MARKETING_VERSION: "1.17.1"
-    CURRENT_PROJECT_VERSION: "65"
+    CURRENT_PROJECT_VERSION: "66"
     SWIFT_VERSION: "5.0"
     # Apple Developer takım kimliği (gizli değil; imzalama ve freeRASP imza denetimi için)
     DEVELOPMENT_TEAM: "G3LKL7QH6D"

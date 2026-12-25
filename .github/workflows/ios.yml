@@ -40,7 +40,8 @@ concurrency:
 jobs:
   build-test:
     if: ${{ !inputs.signed }}
-    runs-on: macos-15-intel
+    # iOS 27 SDK (App Store Nisan 2027'den sonra ister, ITMS-90725); bu kalıp yalnız Apple işlemcili makinede var
+    runs-on: xcode-27
     timeout-minutes: 150
     defaults:
       run:
@@ -48,13 +49,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # v55 App Store yüklemesi iOS 26 SDK ister (Xcode 26+); kalıbın öntanımlısı 16.4
-      - name: Xcode 26 seç
+      # Kararlı en yeni Xcode 27: beta ve sürüm adayı (RC) App Store'da kabul edilmez. Onların kısa adları (Xcode_27.3.app)
+      # sembolik bağdır, bu yüzden yalnız gerçek klasörlere bakılır
+      - name: Xcode 27 seç
         run: |
-          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
-          if [ -z "$X" ]; then ls -d /Applications/Xcode*; echo "::error::Xcode 26 bulunamadı"; exit 1; fi
+          X=$(find /Applications -maxdepth 1 -type d -name 'Xcode_27*.app' | grep -E '/Xcode_27(\.[0-9]+)*\.app$' | sort -V | tail -1)
+          if [ -z "$X" ]; then ls -la /Applications | grep Xcode; echo "::error::Kararlı Xcode 27 bulunamadı"; exit 1; fi
           sudo xcode-select -s "$X"
           xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
 
       - name: Xcode sürümü
         run: xcodebuild -version
@@ -78,7 +81,7 @@ jobs:
 
       - name: XcodeGen kur ve projeyi üret
         run: |
-          # Homebrew Intel Mac için hazır paket vermiyor (kaynaktan derleme uzun sürer ve ağ hatasında durur): önce XcodeGen'in
+          # Homebrew ağ hatasında durabiliyor: önce XcodeGen'in
           # kendi yayınladığı ikili, çalışmazsa Homebrew (iki deneme)
           curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip \
             && unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP/xg" && "$RUNNER_TEMP/xg/xcodegen/bin/xcodegen" --version \
@@ -92,8 +95,8 @@ jobs:
           ID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
           d=json.load(sys.stdin)["devices"]
-          c=[(r,x) for r,l in d.items() if "iOS" in r for x in l if x["name"].startswith("iPhone")]
-          c.sort(key=lambda t:t[0]); print(c[-1][1]["udid"])')
+          c=[(x["name"]=="iPhone 17",r,x) for r,l in d.items() if "iOS" in r for x in l if x["name"].startswith("iPhone")]
+          c.sort(key=lambda t:t[:2]); print(c[-1][2]["udid"])')
           echo "udid=$ID" >> "$GITHUB_OUTPUT"
           xcrun simctl list devices | grep "$ID"
 
@@ -231,7 +234,8 @@ jobs:
   # sertifikası ve App Store profili alınır/oluşturulur (ios/tools/signing/asc_signing.py), elle imzalanır.
   release:
     if: ${{ inputs.signed }}
-    runs-on: macos-15-intel
+    # iOS 27 SDK (App Store Nisan 2027'den sonra ister, ITMS-90725); bu kalıp yalnız Apple işlemcili makinede var
+    runs-on: xcode-27
     timeout-minutes: 90
     defaults:
       run:
@@ -242,13 +246,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # v55 App Store yüklemesi iOS 26 SDK ister (Xcode 26+); kalıbın öntanımlısı 16.4
-      - name: Xcode 26 seç
+      # Kararlı en yeni Xcode 27: beta ve sürüm adayı (RC) App Store'da kabul edilmez. Onların kısa adları (Xcode_27.3.app)
+      # sembolik bağdır, bu yüzden yalnız gerçek klasörlere bakılır
+      - name: Xcode 27 seç
         run: |
-          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
-          if [ -z "$X" ]; then ls -d /Applications/Xcode*; echo "::error::Xcode 26 bulunamadı"; exit 1; fi
+          X=$(find /Applications -maxdepth 1 -type d -name 'Xcode_27*.app' | grep -E '/Xcode_27(\.[0-9]+)*\.app$' | sort -V | tail -1)
+          if [ -z "$X" ]; then ls -la /Applications | grep Xcode; echo "::error::Kararlı Xcode 27 bulunamadı"; exit 1; fi
           sudo xcode-select -s "$X"
           xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
 
       - name: Gizli değişkenler
         env:
