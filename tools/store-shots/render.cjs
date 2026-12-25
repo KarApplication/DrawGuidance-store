@@ -17,6 +17,7 @@ const TARGETS = [
   ["google-play/tablet-7", "tablet7", 1200, 1920, "tablet"],
   ["google-play/tablet-10", "tablet10", 1600, 2560, "tablet"],
   ["app-store/iphone-6.9", "iphone69", 1320, 2868, "iphone"],
+  ["app-store/iphone-6.3", "iphone63", 1206, 2622, "iphone"], // App Store Connect 6.1" / 6.3" alanı
   ["app-store/ipad-13", "ipad13", 2064, 2752, "ipad"],
 ];
 // Sahnenin zemin gradyanı, çizimin kendi renklerinden
