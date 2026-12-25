@@ -105,4 +105,17 @@ final class V59FinalTests: XCTestCase {
         }
         XCTAssertLessThan(diff / Double(full.count * 3), 2.0)
     }
+
+    /// Bırakılan ağın adresi yeni ağa verilince önbellek eski ağın doku koordinatlarını döndürmemeli (çizimde çöküyordu).
+    func testUvCacheFollowsTheMeshNotItsAddress() {
+        for i in 0..<400 {
+            autoreleasepool {
+                // Yüzleri 3 ve 4 köşeli ağlar sırayla yaratılıp hemen bırakılır: adresler yeniden kullanılır
+                let quad = i % 2 == 0
+                let pos: [Float] = quad ? [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0] : [0, 0, 0, 1, 0, 0, 0, 1, 0]
+                let part = Part("p", "p", Mesh(pos, [quad ? [0, 1, 2, 3] : [0, 1, 2]]), nil)
+                XCTAssertEqual(UvMapper.cached(part).map(\.count), [quad ? 8 : 6], "ağ \(i)")
+            }
+        }
+    }
 }

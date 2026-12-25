@@ -47,25 +47,29 @@ enum UvMapper {
         let mesh: ObjectIdentifier, uv: UvMode, sx: Float, sy: Float, sz: Float
     }
 
+    /// Anahtar ağın bellek adresidir; ağ bırakılınca aynı adres başka bir ağa verilebilir. Zayıf başvuru, kaydın gerçekten
+    /// bu ağa ait olduğunu doğrular (yoksa başka ağın koordinatlarıyla çizilip dizin taşmasıyla uygulama kapanıyordu).
+    private struct Entry { weak var mesh: Mesh?; let uv: [[Float]] }
+
     private static let lock = NSLock()
-    private static var cache: [Key: [[Float]]] = [:]
+    private static var cache: [Key: Entry] = [:]
     private static var order: [Key] = []
 
     /// Aynı ağ, eşleme ve ölçek için önbellekten (en çok 96 kayıt, en eski önce atılır).
     static func cached(_ part: Part) -> [[Float]] {
         let key = Key(mesh: ObjectIdentifier(part.mesh), uv: part.uv, sx: part.scale.x, sy: part.scale.y, sz: part.scale.z)
         lock.lock()
-        if let v = cache[key] {
+        if let v = cache[key], v.mesh === part.mesh {
             if let i = order.firstIndex(of: key) { order.remove(at: i) }
             order.append(key)
             lock.unlock()
-            return v
+            return v.uv
         }
         lock.unlock()
         let uv = compute(part)
         lock.lock()
         if cache[key] == nil { order.append(key) }
-        cache[key] = uv
+        cache[key] = Entry(mesh: part.mesh, uv: uv)
         while order.count > 96 { cache[order.removeFirst()] = nil }
         lock.unlock()
         return uv
