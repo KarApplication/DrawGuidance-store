@@ -35,4 +35,9 @@ final class V64TutorialTests: XCTestCase {
         XCTAssertEqual(TutorialV56.hatch(e, 10, 5).count, 6)
         XCTAssertEqual(Sketch3DView.INTRO_KEY, "sketch3d.intro_seen_v56")
     }
+
+    /// Seçim etiketinde ("Şekil 4") ham metin anahtarı görünmemeli: her eleman türünün adı çevrilmiş olmalı.
+    func testEveryElementTypeHasAName() {
+        for t in BrushType.allCases { XCTAssertNotEqual(L(t.titleKey), t.titleKey, t.rawValue) }
+    }
 }

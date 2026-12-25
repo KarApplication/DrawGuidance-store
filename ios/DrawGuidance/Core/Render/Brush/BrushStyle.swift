@@ -415,6 +415,12 @@ extension BrushType {
         case .FX_HEAL: return "v51_brush_heal"
         case .FX_MIXER: return "v51_brush_mixer"
         case .LASSO_FILL: return "v56_element_lasso_fill"
+        // Fırça olmayan elemanlar: seçim etiketinde ve listede adları görünür
+        case .SHAPE: return "element_shape"
+        case .DIAGRAM: return "element_diagram"
+        case .TEXT: return "element_text"
+        case .IMAGE: return "element_image"
+        case .FORMULA: return "element_formula"
         default: return "brush_" + rawValue.lowercased()
         }
     }
