@@ -78,7 +78,12 @@ jobs:
 
       - name: XcodeGen kur ve projeyi üret
         run: |
-          brew install xcodegen
+          # Homebrew Intel Mac için hazır paket vermiyor (kaynaktan derleme uzun sürer ve ağ hatasında durur): önce XcodeGen'in
+          # kendi yayınladığı ikili, çalışmazsa Homebrew (iki deneme)
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip \
+            && unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP/xg" && "$RUNNER_TEMP/xg/xcodegen/bin/xcodegen" --version \
+            && echo "$RUNNER_TEMP/xg/xcodegen/bin" >> "$GITHUB_PATH" && export PATH="$RUNNER_TEMP/xg/xcodegen/bin:$PATH" \
+            || brew install xcodegen || brew install xcodegen
           xcodegen generate
 
       - name: Simülatör seç
@@ -300,7 +305,7 @@ jobs:
 
       - name: XcodeGen (uygulama hedefi elle imzalı)
         run: |
-          brew install xcodegen
+          brew install xcodegen || brew install xcodegen
           python3 - <<'PY'
           import os
           p = "project.yml"; s = open(p).read()
