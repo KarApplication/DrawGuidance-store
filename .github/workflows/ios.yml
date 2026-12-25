@@ -205,6 +205,7 @@ jobs:
           mkdir -p build
           xcodebuild test -project DrawGuidance.xcodeproj -scheme DrawGuidance -clonedSourcePackagesDirPath build/spm \
             -IDEBuildingContinueBuildingAfterErrors=YES -testLanguage tr -testRegion TR \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 600 \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath build/TestResults.xcresult \
             ${{ inputs.ui_only && '-only-testing:DrawGuidanceUITests' || '' }} \
