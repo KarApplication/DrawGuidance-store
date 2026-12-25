@@ -25,6 +25,8 @@ final class LaunchUITests: XCTestCase {
         let submit = app.buttons["canvas_form_submit"]
         XCTAssertTrue(submit.waitForExistence(timeout: 5))
         submit.tap()
+        // Yavaş simülatörde tuvalin yüklenmesi yarım dakikayı bulabilir
+        XCTAssertTrue(app.descendants(matching: .any)["drawing_canvas"].firstMatch.waitForExistence(timeout: 60))
     }
 
     func testCreateCanvasDrawUndo() throws {
