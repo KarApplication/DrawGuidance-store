@@ -74,7 +74,7 @@
     <string name="image_size_line">%1$d×%2$d px · %3$s</string>
     <string name="images_title">Disimpen</string>
     <string name="images_count">%1$d berkas</string>
-    <string name="images_empty">Durung ana sing disimpen. Gunakake tombol Simpen kanggo nyimpen kéwargaan minangka PNG, JPEG, PDF utawa CBZ; kabeh sing sampeyan simpen dil فهرست ing kene.</string>
+    <string name="images_empty">Durung ana sing disimpen. Gunakake tombol Simpen kanggo nyimpen kanvas minangka PNG, JPEG, PDF, utawa CBZ; kabeh sing disimpen bakal katon ing kene.</string>
     <string name="delete_image">Busak gambar</string>
     <string name="delete_image_confirm">Gambar iki bakal dibusak salawas-lawase saka piranti.</string>
     <string name="close">Tutup</string>

@@ -853,7 +853,7 @@
     <string name="model3d_save_as">असे जतन करा</string>
     <string name="model3d_rename">नाव बदला</string>
     <string name="model3d_name">नाव</string>
-    <string name="model3d_fit">दृಶ್ಯानुसार बसवा</string>
+    <string name="model3d_fit">दृश्यामध्ये बसवा</string>
     <string name="model3d_exit_title">बदल जतन करायचे का?</string>
     <string name="model3d_exit_text">3D आकृतीमध्ये न जतन केलेले बदल आहेत.</string>
     <string name="model3d_discard">जतन करू नका</string>
@@ -871,7 +871,7 @@
     <string name="model3d_my_models">माझ्या 3D आकृत्या</string>
     <string name="model3d_list_empty">तुमच्याकडे अजून कोणतीही 3D आकृती नाही. \"नवीन 3D आकृती\" सह एक तयार करा.</string>
     <string name="model3d_delete_title">\"%1$s\" हटवायचे का?</string>
-    <string name="model3d_delete_text">3D आकृती माझ्या 3D आकृत्यांमधून हटवली जाते; कॅनव्हासमध्ये आधीच जोडलेल्या प्रतिμा राहतात.</string>
+    <string name="model3d_delete_text">3D आकार \'माझे 3D आकार\' मधून हटवला आहे; कॅनव्हासवर आधीच जोडलेल्या प्रती तशाच राहतील.</string>
     <string name="model3d_picker_hint">टॅप करा: कॅनव्हासमध्ये जोडा · पेन्सिल: 3D एडिटरमध्ये उघडा</string>
     <string name="model3d_inserting">3D आकृती तयार होत आहे…</string>
     <string name="add_model3d">3D आकृती जोडा</string>
@@ -1908,7 +1908,7 @@
     <string name="v40_comic_group_action">कृती</string>
     <string name="v40_comic_group_daily">दररोजच्या वापरासाठी</string>
     <string name="v40_theme_mode_title">थीम</string>
-    <string name="v40_theme_mode_light">हलka</string>
+    <string name="v40_theme_mode_light">हलका</string>
     <string name="v40_theme_mode_dark">गडद</string>
     <string name="v40_theme_mode_system">सिस्टम</string>
     <string name="v40_theme_high_contrast">उच्च कॉन्ट्रास्ट</string>
@@ -1965,7 +1965,7 @@
     <string name="v40_color_cmyk">CMYK (प्रिंट)</string>
     <string name="v40_cmyk_format">प्रिंट फाईल</string>
     <string name="v40_cmyk_black">काळा रंग निर्मिती</string>
-    <string name="v40_black_light">हलka</string>
+    <string name="v40_black_light">हलका</string>
     <string name="v40_black_medium">मध्यम</string>
     <string name="v40_black_heavy">भारी</string>
     <string name="v40_ink_limit">एकूण शाई मर्यादा</string>
@@ -3496,7 +3496,7 @@
     <string name="v56_sk_grp_edit">संपादित करा</string>
     <string name="v56_sk_grp_material">साहित्य</string>
     <string name="v56_sk_grp_style">शैली</string>
-    <string name="v56_sk_grp_light">हलka</string>
+    <string name="v56_sk_grp_light">हलका</string>
     <string name="v56_sk_grp_camera">कॅमेरा</string>
     <string name="v56_sk_grp_background">पार्श्वभूमी</string>
     <string name="v56_sk_menu_file">फाईल</string>

@@ -2463,7 +2463,7 @@
     <string name="v50_practice_group_subjects">Теми</string>
     <string name="v50_practice_stop">Край на упражнението</string>
     <string name="v50_practice_done">Готово</string>
-    <string name="v50_practice_hint">Ипucu</string>
+    <string name="v50_practice_hint">Подсказка</string>
     <string name="v50_practice_list">Списък</string>
     <string name="v50_practice_close">Затваряне</string>
     <string name="v50_practice_best">Най-добър: %1$d</string>

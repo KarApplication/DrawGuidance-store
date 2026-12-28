@@ -652,7 +652,7 @@
     <string name="region_fill_open">ބައިތަކަށް ކުލައެޅުން</string>
     <string name="ink_color">ކުލަ</string>
     <string name="ink_color_title">ކުރެހުމުގެ ކުލަ</string>
-    <string name="ink_thinner">ތުනී</string>
+    <string name="ink_thinner">ހިމަ</string>
     <string name="ink_thicker">ބޯ</string>
     <string name="ink_smooth">އޮމާން</string>
     <string name="ink_thinner_long">ތުނިކުރޭ</string>
@@ -2288,7 +2288,7 @@
     <string name="v45_kids_template">ސްޓެންސިލް</string>
     <string name="v45_kids_expand">ބޮޑުކުރޭ</string>
     <string name="v45_kids_brush_size">ބުރުހުގެ ސައިޒު</string>
-    <string name="v45_kids_size_thin">ތުනී</string>
+    <string name="v45_kids_size_thin">ހިމަ</string>
     <string name="v45_kids_size_medium">މެދުމިން</string>
     <string name="v45_kids_size_thick">ބޯ</string>
     <string name="v45_help_kids_pen">ގަލަމުން ކަރުދާހުގައި ބޭނުން އެއްޗެއް ކުރަހާ. \'ކުލަތައް\' އިން ކުލައާއި ބޯމިން ޚިޔާރުކުރޭ.</string>
@@ -3004,7 +3004,7 @@
     <string name="v53_sg_street_1p">މަގު (އެއް ނުކުތާ)</string>
     <string name="v53_sg_teapot">ސައިކުރާ</string>
     <string name="v53_sg_tower">ބުރުޒު</string>
-    <string name="v53_sg_umbrella">ކޮඩި</string>
+    <string name="v53_sg_umbrella">ކުޑަ</string>
     <string name="v53_sg_wine_glass">ތަށި</string>
     <string name="v54_image_err_suspicious">މި ފައިލަކީ ރައްކާތެރި ފޮޓޯއެއް ނޫން: މީގައި ކޯޑް ނުވަތަ އެހެން ފައިލެއް އެކުލެވިގެންވެއެވެ. އިތުރެއް ނުކުރެވުނެވެ.</string>
     <string name="v54_image_err_too_large">ފައިލް މާ ބޮޑު: %1$s. އެންމެ ބޮޑުވެވޭނީ 10 MB އެވެ.</string>

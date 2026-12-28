@@ -1700,7 +1700,7 @@
     <string name="tut_comic_ai3_text_v38">Ҳара ашарқәа ҳҭыхуеит: акопкоуп зегьы ицқьоу хьеччоу гәылганы иҟазҵо.</string>
     <string name="kids_challenge">Асахьаҭыхра амаҵзура</string>
     <string name="help_kids_challenge">Асахьаҭыхра амаҵзурақәа, еҭап-еҭапла. Иалага уакәыц; ақаӷьатә аҿы иҟоу ацәаҳәақәа рықәҭых ма асахьа аҿырԥштәы ԥшшәыла ихҩа, анаҩс Хыркәшоуп уакәыц. Убаллқәа акырӡа ирацәазар, анаҩстәи аеҭап аартхоит. Аҿиара аҿы аеҭапқәа зегь убарбоит.</string>
-    <string name="challenge_menu_idle">Асахьаҭыхра амаҵзурақәа, еҭап-еҭапла! Асахьа ҭых, аpoint-қәа еизга, аеҵәақәа га.</string>
+    <string name="challenge_menu_idle">Асахьаҭыхра амаҵзурақәа, еҭап-еҭапла! Асахьа ҭых, ароint-қәа еизга, аеҵәақәа га.</string>
     <string name="challenge_menu_running">Уара аеҭап %1$d аҿы уҟоуп: %2$s.</string>
     <string name="challenge_start">Алагара</string>
     <string name="challenge_stop">Аҿыхра</string>
@@ -1767,7 +1767,7 @@
     <string name="v39_sub_need_sign_in">Ур план аԥсахразы Google ала шәҭала.</string>
     <string name="v39_sub_store_unavailable">Ари аdevice аҟны Google Play ыҟаӡам.</string>
     <string name="v39_sub_restore">Аахәарақәа реиҭашьақәыргылара</string>
-    <string name="v39_sub_manage">Google Play аҟны аabonement аиҿкаара</string>
+    <string name="v39_sub_manage">Google Play аҟны ааbonement аиҿкаара</string>
     <string name="v39_sub_st_active">Активоуп</string>
     <string name="v39_sub_st_grace">Ашәара зааҟәыхеит (агәрагара аамҭа)</string>
     <string name="v39_sub_st_canceled">Аԥыхын (аамҭа нҵәаанӡа амч амоуп)</string>
@@ -1788,7 +1788,7 @@
     <string name="v39_sub_msg_nothing">Еиҭашьақәыргылатә аахәарақәа ыҟаӡам.</string>
     <string name="v39_sub_msg_restored">Аахәарақәа еиҭашьақәыргылоуп.</string>
     <string name="v39_sub_msg_refreshed">Abonement ҿыцхуп.</string>
-    <string name="v39_sub_msg_owned">Ари аabonement шәара шәоуп иамоу.</string>
+    <string name="v39_sub_msg_owned">Ари ааbonement шәара шәоуп иамоу.</string>
     <string name="v39_sub_msg_error">Иахьагхаит.</string>
     <string name="v39_settings_subscription">Аҭаҩра</string>
     <string name="v39_home_premium_title">Premium ала еҳа излаҟало</string>
@@ -2632,7 +2632,7 @@
     <string name="v51_share_visible">Иубарҭоуп · азааигәара иҟоу амыругақәа рыԥшаарацоит</string>
     <string name="v51_share_off">Иумбарҭоуп</string>
     <string name="v51_share_nearby_title">Ари аҳахь иҟоу амыругақәа</string>
-    <string name="v51_share_nearby_empty">Ари априложение заху, абри Wi-Fi аҳахь иҟоу амыругақәа ара автомaтла ицәырҵуеит.</string>
+    <string name="v51_share_nearby_empty">Ари априложение заху, абри Wi-Fi аҳахь иҟоу амыругақәа ара автоматла ицәырҵуеит.</string>
     <string name="v51_share_route_lan">Еицырзеиԥшу Wi-Fi аҳа</string>
     <string name="v51_share_connecting">Аимадара…</string>
     <string name="v51_share_connected">Иеимадоуп</string>

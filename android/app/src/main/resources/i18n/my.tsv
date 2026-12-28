@@ -41,8 +41,8 @@ Adım {0}	အဆင့် {0}
 Afrika 18	အာဖရိက ၁၈
 Ahtapot	ရေဘဝဲ
 Ahududu / böğürtlen	Raspberry / blackberry
-Ahır	โรงนา
-Ahır kapısı	โรงนา တံခါး
+Ahır	ကျီ
+Ahır kapısı	ကျီတံခါး
 Ahşap	သစ်သား
 Ahşap masa	သစ်သားစားပွဲ
 Ahşap sandalye (perspektif çalışması)	သစ်သားကုလားထိုင် (ရှုထောင့်လေ့လာမှု)
@@ -69,7 +69,7 @@ Altıgen ızgara	ခြောက်မြှောင့်ကွက်
 Altılı	ခြောက်ခုတွဲ
 Altın	ရွှေ
 Alyuvar	သွေးနီဥ
-Ambar	โรงนา
+Ambar	ကျီ
 Ambulans	လူနာတင်ယာဉ်
 Amonyak (NH₃)	အမိုးနီးယား (NH₃)
 Ampermetre (devre sembolü)	အမ်မီတာ (လျှပ်စစ်ပတ်လမ်း သင်္ကေတ)
@@ -1141,7 +1141,7 @@ Masaüstü\nODBC	Desktop\nODBC
 Mat	မတ် (Matte)
 Matematik	သင်္ချာ
 Matematik defteri	သင်္ချာမှတ်စုစာအုပ်
-Matris ve vektör	မက်ထရစ်နှင့် ဗেক্টরများ
+Matris ve vektör	မက်ထရစ်များနှင့် ဗက်တာများ
 Matris çarpımı	မက်ထရစ် မြှောက်ခြင်း
 Mavi	အပြာရောင်
 Mavi çerçeveli kart	အပြာရောင်ဘောင်ပါသော ကတ်
@@ -1377,7 +1377,7 @@ REPLİKA	ပုံတူ
 Radyan–derece dönüşümü	ရေဒီယန်-ဒီဂရီ ပြောင်းလဲခြင်း
 Rafları ve kitapları olan dolap	စင်များနှင့် စာအုပ်များပါသော ဗီရို
 Rampa	လျှောစောက်
-Raptiye	หมุด (หมุดปักกระดาน)
+Raptiye	ဖိထိုးပင်
 Rasyonel fonksiyon	အချိုးကျလုပ်ဆောင်ချက်
 Renk {0}	အရောင် {0}
 Reosta (devre sembolü)	ရီအိုစတတ် (လျှပ်စစ်ပတ်လမ်း သင်္ကေတ)
@@ -1722,13 +1722,13 @@ Varyans	ကွဲပြားမှု
 Vazo	ပန်းအိုး
 Vazo ve çiçekler	ပန်းအိုးနှင့် ပန်းများ
 Vektör	ဗက်တာ
-Vektör eşitliği	ဗেক্টর ညီမျှခြင်း
-Vektör toplama	ဗেক্টর ပေါင်းခြင်း
-Vektör toplamı	ဗেক্টর ပေါင်းလဒ်
-Vektörleştirme iptal edildi	ဗেক্টরပြုလုပ်ခြင်းကို ပယ်ဖျက်လိုက်သည်
-Vektörün skalerle çarpımı	ဗেক্টর၏ စကေလာမြှောက်ခြင်း
-Vektörün uzunluğu	ဗেক্টর၏ အလျား
-Vektörün uzunluğu (3B)	ဗেক্টর၏ အလျား (3D)
+Vektör eşitliği	ဗက်တာညီမျှခြင်း
+Vektör toplama	ဗက်တာပေါင်းခြင်း
+Vektör toplamı	ဗက်တာပေါင်းလဒ်
+Vektörleştirme iptal edildi	ဗက်တာပြောင်းလဲခြင်းကို ပယ်ဖျက်လိုက်သည်
+Vektörün skalerle çarpımı	ဗက်တာကို စကေလာဖြင့်မြှောက်ခြင်း
+Vektörün uzunluğu	ဗက်တာ၏ အလျား
+Vektörün uzunluğu (3B)	ဗက်တာ၏ အလျား (3D)
 Venn şeması (iki küme)	ဗန်းပုံစံ (အစုနှစ်ခု)
 Venn şeması (üç küme)	ဗန်းပုံစံ (အစုသုံးခု)
 Venüs	ဗီးနပ်စ်ဂြိုဟ်
@@ -1747,7 +1747,7 @@ Web sitesi\nstatik sayfalar	ဝဘ်ဆိုက်\nစာမျက်နှ�
 YAŞAM DÖNGÜSÜ	သက်တမ်းစက်ဝန်း
 Yakınsak mercek	အလင်းစုမှန်ဘီလူး
 Yamru yumru oval patates ve gözleri	မျက်လုံးပါသော အဖုအထစ်များရှိသည့် ဘဲဥပုံ အာလူး
-Yamuk alanı	စတုဂံ شبه (Trapezoid) ဧရိယာ
+Yamuk alanı	တြာပီဇီယမ်၏ ဧရိယာ
 Yamuk başlık, gövde ve taban	Trapezoid အရိပ်၊ ကိုယ်ထည်နှင့် အောက်ခြေ
 Yamuk gövde ve kavisli sap	Trapezoid ကိုယ်ထည်နှင့် ကွေးညွှတ်သော လက်ကိုင်
 Yamuk gövde, direk ve üçgen yelken	Trapezoid သင်္ဘောကိုယ်ထည်၊ တိုင်နှင့် တြိဂံရွက်
@@ -2357,7 +2357,7 @@ zırh	သံချပ်ကာ
 Çekirdek ve üç eğik yörünge	နျူကလိယနှင့် စောင်းနေသော ပတ်လမ်းသုံးခု
 Çekirdekçik	နျူကလိယအမြှေးပါး
 Çekiç	တူ
-Çekmeceli komodin	ថតပါသော ဗီရို
+Çekmeceli komodin	အံဆွဲပါ အလှပြင်စားပွဲ
 Çember	စက်ဝိုင်း
 Çember denklemi	စက်ဝိုင်းညီမျှခြင်း
 Çemberin bir eksen çevresinde dönmesiyle	စက်ဝိုင်းတစ်ခုကို ဝင်ရိုးတစ်ခုပတ်လည် လှည့်ခြင်းဖြင့် ဖြစ်ပေါ်လာသည်
@@ -2736,7 +2736,7 @@ Paten	စကိတ်စီးဖိနပ်
 Satranç tahtası	စစ်တုရင်ခုံ
 Zar	အန်စာတုံး
 Oyun kumandası	ဂိမ်းထိန်းချုပ်ကိရိယာ
-Piyano	ព្យာနို
+Piyano	စန္ဒရား
 Keman	တယော
 Boya paleti	ဆေးစပ်ပန်းကန်
 Boya tüpü	ဆေးပြွန်
@@ -2927,7 +2927,7 @@ Kemerli afiş	ခုံးသော ဘန်နာ
 Yatay parşömen	အလျားလိုက် စာလိပ်
 Dikey parşömen	ဒေါင်လိုက် စာလိပ်
 Flama	တြိဂံပုံ အလံငယ်
-Dalgalanan bayrak	โบกလက်နေသော အလံ
+Dalgalanan bayrak	လွှင့်ထူနေသောအလံ
 Ödül kurdelesi	ဆုတံဆိပ် ဖဲကြိုး
 Yer imi	စာညှပ်
 Etiket	တဂ် (Tag)
@@ -3667,7 +3667,7 @@ Elmas madde imi	စိန်ပုံစံ အမှတ်အသား
 Yazı satır kılavuzu	စာရေးသားခြင်း လမ်းညွှန်မျဉ်းများ
 Harf ızgarası	စာလုံး ဇယားကွက်
 Referans	ကိုးကားချက်
-Vektör {0}	ဗেক্টর {0}
+Vektör {0}	ဗက်တာ {0}
 Uzunluk {0} px · Açı {1}°	အလျား {0} px · ထောင့် {1}°
 Bir resim ekleyin; referans katmanına konur.	ပုံတစ်ပုံ ထည့်ပါ၊ ၎င်းသည် ကိုးကားချက် အလွှာပေါ်သို့ ရောက်သွားပါမည်။
 Parlaklık	တောက်ပမှု
@@ -4063,7 +4063,7 @@ Bileşke	ရလဒ်
 Bileşkenin açısı	ရလဒ်၏ ဦးတည်ချက်
 tam yansıma	အလင်းပြန်ခြင်း
 dairesel hareket	စက်ဝိုင်းပုံရွေ့လျားမှု
-vektör	ဗেক্টর
+vektör	ဗက်တာ
 bileşke	ရလဒ်
 Periyodik tablo	ဒြပ်စင်အလှည့်ကျဇယား
 Vurgu	မီးမောင်းထိုးပြရန်
@@ -5604,7 +5604,7 @@ Paladyum	ပယ်လာဒီယမ်
 Gümüş	ငွေ
 Kadmiyum	ကက်ဒီမီယမ်
 İndiyum	အင်ဒီယမ်
-Kalay	សំណ (သံဖြူ)
+Kalay	ခဲမဖြူ
 Antimon	အန်တီမိုနီ
 Tellür	တယ်လူရီယမ်
 İyot	အိုင်အိုဒင်း

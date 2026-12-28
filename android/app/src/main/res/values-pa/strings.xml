@@ -2248,7 +2248,7 @@
     <string name="v44_kids_lock_title">ਚਾਈਲਡ ਲੌਕ</string>
     <string name="v44_kids_lock_desc">ਜਦੋਂ ਚਾਲੂ ਹੁੰਦਾ ਹੈ, ਸਿਰਫ਼ ਬੱਚਿਆਂ ਦਾ ਡਰਾਇੰਗ ਮੋਡ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ; ਹੋਰ ਕੈਨਵਸ ਅਤੇ ਕੈਨਵਸ ਕਿਸਮਾਂ ਨਹੀਂ ਖੋਲ੍ਹੀਆਂ ਜਾ ਸਕਦੀਆਂ। ਇਹ 12 ਸਾਲ ਤੋਂ ਘੱਟ ਉਮਰ ਦੇ ਖਾਤਿਆਂ ਲਈ ਆਪਣੇ ਆਪ ਚਾਲੂ ਹੋ ਜਾਂਦਾ ਹੈ। ਇਸਨੂੰ ਬੰਦ ਕਰਨ ਲਈ ਇੱਕ ਪੇਰੈਂਟ PIN ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ।</string>
     <string name="v44_kids_lock_on">ਚਾਈਲਡ ਲੌਕ ਚਾਲੂ ਹੈ</string>
-    <string name="v44_kids_lock_on_text">ਸਿਰਫ਼ ਬੱਚਿਆਂ ਦੀ ਡਰਾਇੰਗ ਅਤੇ ਡਰਾਇੰਗ ਚੈਲੇਂਜ ਉਪਲਬਧ ਹਨ। ਇੱਕ ਮਾਤਾ-ਪિતા PIN ਨਾਲ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਲੌਕ ਨੂੰ ਬੰਦ ਕਰ ਸਕਦੇ ਹਨ।</string>
+    <string name="v44_kids_lock_on_text">ਸਿਰਫ਼ ਬੱਚਿਆਂ ਦੀ ਡਰਾਇੰਗ ਅਤੇ ਡਰਾਇੰਗ ਚੁਣੌਤੀ ਹੀ ਉਪਲਬਧ ਹਨ। ਮਾਪੇ PIN ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਲੌਕ ਨੂੰ ਬੰਦ ਕਰ ਸਕਦੇ ਹਨ।</string>
     <string name="v44_kids_lock_parent_pin">ਮਾਤਾ-ਪਿਤਾ: ਲੌਕ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਨ ਲਈ 4-ਅੰਕੀ PIN ਸੈੱਟ ਕਰੋ।</string>
     <string name="v44_pin_title_set">ਪੇਰੈਂਟ PIN ਸੈੱਟ ਕਰੋ</string>
     <string name="v44_pin_title_disable">ਚਾਈਲਡ ਲੌਕ ਬੰਦ ਕਰੋ</string>
@@ -2941,7 +2941,7 @@
     <string name="v53_tone_kakeami">ਕਾਕੇਮੀ</string>
     <string name="v53_tone_kakeami_use">ਬੰਡਲ ਸਟਰੋਕ: ਬੈਕਗ੍ਰਾਊਂਡ ਟੈਕਸਚਰ, ਤਣਾਅ</string>
     <string name="v53_tone_lines">ਲਾਈਨ ਟੋਨ</string>
-    <string name="v53_tone_lines_use">ਸਮਾਨਾਂਤਰ ਲਾਈਨਾਂ: ਛਾਂ, ਮੀਂह, ਗਤੀ</string>
+    <string name="v53_tone_lines_use">ਸਮਾਂਤਰ ਰੇਖਾਵਾਂ: ਸ਼ੇਡਿੰਗ, ਮੀਂਹ, ਗਤੀ</string>
     <string name="v53_tone_nawaami">ਰੱਸੇ ਦਾ ਜਾਲ</string>
     <string name="v53_tone_nawaami_use">ਚਿੰਤਾ, ਬੇਚੈਨੀ</string>
     <string name="v53_tone_night">ਰਾਤ</string>
@@ -2970,7 +2970,7 @@
     <string name="v53_tone_wood">ਲੱਕੜ</string>
     <string name="v53_tone_wood_use">ਫਰਸ਼, ਮੇਜ਼, ਦਰਵਾਜ਼ੇ</string>
     <string name="v53_tone_zigzag">ਜ਼ਿਗਜ਼ੈਗ</string>
-    <string name="v53_tone_zigzag_use">ऊर्जा, ਤਣਾਅ, ਬਿਜਲੀ</string>
+    <string name="v53_tone_zigzag_use">ਊਰਜਾ, ਤਣਾਅ, ਬਿਜਲੀ</string>
     <string name="v53_tones">ਸਕ੍ਰੀਨਟੋਨ</string>
     <string name="v53_tones_hint">ਸਕ੍ਰੀਨਟੋਨ ਛਾਂ, ਰੋਸ਼ਨੀ ਅਤੇ ਟੈਕਸਚਰ ਜੋੜਦੇ ਹਨ। ਕਿਸੇ ਚੁਣੀ ਗਈ ਸ਼ਕਲ ਜਾਂ ਪੈਨਲ \'ਤੇ ਲਾਗੂ ਕਰੋ, ਜਾਂ ਇੱਕ ਨਵਾਂ ਟੋਨਡ ਖੇਤਰ ਸ਼ਾਮਲ ਕਰੋ।</string>
     <string name="v53_ungroup">ਗਰੁੱਪ ਹਟਾਓ</string>
@@ -3023,7 +3023,7 @@
     <string name="v54_template_helper_hint">ਤੁਹਾਡੇ ਦੁਆਰਾ ਚੁਣੇ ਗਏ ਹੈਲਪਰ ਦੀਆਂ ਲਾਈਨਾਂ ਸ਼ਕਲ ਟੈਂਪਲੇਟ ਬਣ ਜਾਂਦੀਆਂ ਹਨ; ਟਰੇਸ ਕਰਨ ਲਈ ਉਹਨਾਂ ਦੇ ਨੇੜੇ ਡਰਾਅ ਕਰੋ।</string>
     <string name="v55_image_err_memory">ਇਹ ਚਿੱਤਰ ਇਸ ਡਿਵਾਈਸ ਦੀ ਮੈਮੋਰੀ (%1$s) ਲਈ ਬਹੁਤ ਵੱਡਾ ਹੈ। ਇਸਨੂੰ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਸੀ ਤਾਂ ਜੋ ਐਪ ਕ੍ਰੈਸ਼ ਨਾ ਹੋਵੇ; ਇੱਕ ਛੋਟੀ ਕਾਪੀ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="v55_image_err_pixels">ਪ੍ਰੋਸੈਸ ਕਰਨ ਲਈ ਰੈਜ਼ੋਲਿਊਸ਼ਨ ਬਹੁਤ ਵੱਧ ਹੈ (%1$d×%2$d, 1 ਗੀਗਾਪਿਕਸਲ ਤੋਂ ਵੱਧ)। ਇੱਕ ਛੋਟੀ ਕਾਪੀ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
-    <string name="v56_practice_reward_nofill">ਇਸ ਸਮੇਂ ਕੋਈ ਵਿਗਿਆਪਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਅਭਿਆਸ ਤੁਹਾਡੇ ਲਈ ਅਨਲੌਕ ਕਰ ਦਿੱਤਾ ਗਿਆ है।</string>
+    <string name="v56_practice_reward_nofill">ਇਸ ਵੇਲੇ ਕੋਈ ਵਿਗਿਆਪਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਤੁਹਾਡੇ ਲਈ ਅਭਿਆਸ ਅਨਲੌਕ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ।</string>
     <string name="v56_live_req_title">ਲਾਈਵ ਪ੍ਰਸਾਰਣ ਬੇਨਤੀ</string>
     <string name="v56_live_req_body">%1$s ਤੁਹਾਨੂੰ ਕੈਨਵਸ “%2$s” ਨੂੰ ਲਾਈਵ ਪ੍ਰਸਾਰਿਤ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ।</string>
     <string name="v56_live_rejected">ਪ੍ਰਸਾਰਣ ਰੱਦ ਕਰ ਦਿੱਤਾ ਗਿਆ ਸੀ</string>
@@ -4241,7 +4241,7 @@
     <string name="v64_mag_repel">ਪਰ੍ਹੇ ਹਟਾਉਂਦੇ ਹੋਏ ਦੋ ਮੈਗਨੇਟ</string>
     <string name="v64_mag_flip">ਪੋਲ ਬਦਲੋ</string>
     <string name="v64_circuit_closed">ਸਵਿੱਚ ਬੰਦ ਹੈ</string>
-    <string name="v64_note_out_of_scale">ਤਾਪਮਾਨ ਚੁਣੇ ਗਏ ਪੈמאਨੇ ਤੋਂ ਬਾਹਰ ਹੈ; ਕੋਈ ਹੋਰ ਪੈਮਾਨਾ ਚੁਣੋ।</string>
+    <string name="v64_note_out_of_scale">ਤਾਪਮਾਨ ਚੁਣੇ ਗਏ ਪੈਮਾਨੇ ਤੋਂ ਬਾਹਰ ਹੈ; ਕੋਈ ਹੋਰ ਪੈਮਾਨਾ ਚੁਣੋ।</string>
     <string name="v64_m3_formula">ਅਣੂ (ਫ਼ਾਰਮੂਲੇ ਤੋਂ)</string>
     <string name="v64_m3_formula_hint">ਫ਼ਾਰਮੂਲਾ ਜਾਂ ਨਾਮ: H2O, ਈਥਾਨੋਲ, C6H12O6</string>
     <string name="v64_m3_lattice">ਕ੍ਰਿਸਟਲ ਜਾਫਰੀ</string>
@@ -4269,7 +4269,7 @@
     <string name="v64_pa_loop">ਹਮੇਸ਼ਾ ਲਈ ਲੂਪ ਕਰੋ</string>
     <string name="v64_pa_clear">ਪਾਰਦਰਸ਼ੀ ਪਿਛੋਕੜ</string>
     <string name="v64_pa_quality">ਕੁਆਲਿਟੀ</string>
-    <string name="v64_pa_q_small">ਛੋਟੀ ਫ਼ाइल</string>
+    <string name="v64_pa_q_small">ਛੋਟੀ ਫ਼ਾਈਲ</string>
     <string name="v64_pa_q_balanced">ਸੰਤੁਲਿਤ</string>
     <string name="v64_pa_q_high">ਉੱਚ</string>
     <string name="v64_pa_target">ਵੱਧ ਤੋਂ ਵੱਧ ਫ਼ਾਈਲ ਆਕਾਰ</string>
@@ -4280,7 +4280,7 @@
     <string name="v64_pa_selection">ਸਿਰਫ਼ ਚੁਣਿਆ ਖੇਤਰ</string>
     <string name="v64_pa_estimating">ਆਕਾਰ ਦਾ ਅੰਦਾਜ਼ਾ ਲਗਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
     <string name="v64_pa_estimate">ਅੰਦਾਜ਼ਨ ਆਕਾਰ: %1$s (%2$d × %3$d, %4$s s)</string>
-    <string name="v64_pa_reduced">ਸੀਮਾ ਵਿੱਚ ਫਿੱਟ ਕਰਨ ਲਈ, ਲੰبی ਸਾਈਡ %2$d fps \'ਤੇ %1$d ਪਿਕਸਲ ਹੋਵੇਗੀ।</string>
+    <string name="v64_pa_reduced">ਸੀਮਾ ਅਨੁਸਾਰ ਫਿੱਟ ਕਰਨ ਲਈ, ਲੰਬਾ ਪਾਸਾ %2$d fps \'ਤੇ %1$d ਪਿਕਸਲ ਹੋਵੇਗਾ।</string>
     <string name="v64_pa_delay">ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="v64_pa_now">ਝੱਟ</string>
     <string name="v64_pa_delay_s">%1$d ਸਕਿੰਟ ਬਾਅਦ</string>
@@ -4305,14 +4305,14 @@
     <string name="v64_help_at_polyline">ਸਿੱਧੇ ਹਿੱਸਿਆਂ ਨਾਲ ਤੁਹਾਡੇ ਦੁਆਰਾ ਟੈਪ ਕੀਤੇ ਬਿੰਦੂਆਂ ਨੂੰ ਜੋੜਦਾ ਹੈ; ਸਿਰੇ ਖੁੱਲ੍ਹੇ ਰਹਿੰਦੇ ਹਨ।</string>
     <string name="v64_help_at_bezier">ਕੋਨੇ ਲਈ ਟੈਪ ਕਰੋ, ਕਰਵ ਪੁਆਇੰਟ ਲਈ ਖਿੱਚੋ; ਤਿਆਰ ਮਾਰਗ ਨੂੰ ਬਰਸ਼ ਨਾਲ ਪੇਂਟ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।</string>
     <string name="v64_help_at_freehand">ਤੁਹਾਡੇ ਵੱਲੋਂ ਮੁਫ਼ਤ ਹੱਥ ਨਾਲ ਖਿੱਚੇ ਗਏ ਮਾਰਗ ਨੂੰ ਮੁਲਾਇਮ ਕਰਦਾ ਹੈ ਅਤੇ ਇਸਨੂੰ ਸਰਗਰਮ ਬਰਸ਼ ਨਾਲ ਪੇਂਟ ਕਰਦਾ ਹੈ।</string>
-    <string name="v64_old_items">ਇਸ ਕੈਨਵਸ \'ਤੇ %1$d ਆਈਟਮਾਂ ਇਸ ਸੰਸਕਰਣ ਵਿੱਚ ਮੌਜੂਦ ਨਹੀਂ ਹਨ। ਪਲੇസ്‌ਹੋਲਡਰ ਦਿਖਾਏ ਗਏ ਹਨ ਅਤੇ ਅਸਲ ਡਾਟਾ ਰੱਖਿਆ ਗਿਆ ਹੈ।</string>
-    <string name="v64_open_partial">ਇਸ ਕੈਨਵਸ ਦਾ ਹિસ્ਸਾ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਪੜ੍ਹਨਯੋਗ ਹਿੱਸਾ ਖੁੱਲ੍ਹਾ ਹੈ ਅਤੇ ਅਸਲ ਫ਼ਾਈਲ ਦਾ ਬੈਕਅੱਪ ਤੁਹਾਡੀ ਡਿਵਾਈਸ \'ਤੇ ਲਿਆ ਗਿਆ ਹੈ।</string>
+    <string name="v64_old_items">ਇਸ ਕੈਨਵਸ \'ਤੇ %1$d ਆਈਟਮਾਂ ਇਸ ਵਰਜਨ ਵਿੱਚ ਮੌਜੂਦ ਨਹੀਂ ਹਨ। ਪਲੇਸਹੋਲਡਰ ਦਿਖਾਏ ਗਏ ਹਨ ਅਤੇ ਅਸਲ ਡੇਟਾ ਸੁਰੱਖਿਅਤ ਰੱਖਿਆ ਗਿਆ ਹੈ।</string>
+    <string name="v64_open_partial">ਇਸ ਕੈਨਵਸ ਦਾ ਕੁਝ ਹਿੱਸਾ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਪੜ੍ਹਨਯੋਗ ਹਿੱਸਾ ਖੁੱਲ੍ਹਾ ਹੈ ਅਤੇ ਤੁਹਾਡੀ ਡਿਵਾਈਸ \'ਤੇ ਅਸਲ ਫ਼ਾਈਲ ਦਾ ਬੈਕਅੱਪ ਲੈ ਲਿਆ ਗਿਆ ਹੈ।</string>
     <string name="v64_open_failed_title">ਕੈਨਵਸ ਨਹੀਂ ਖੋਲ੍ਹਿਆ ਜਾ ਸਕਿਆ</string>
     <string name="v64_open_newer">ਇਹ ਕੈਨਵਸ ਐਪ ਦੇ ਨਵੇਂ ਸੰਸਕਰਣ ਨਾਲ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ ਸੀ। ਇਸਨੂੰ ਖੋਲ੍ਹਣ ਲਈ ਐਪ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ। ਕੈਨਵਸ ਨੂੰ ਬਦਲਿਆ ਨਹੀਂ ਗਿਆ ਹੈ।</string>
     <string name="v64_open_unreadable">ਇਹ ਕੈਨਵਸ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਇਸਨੂੰ ਮਿਟਾਇਆ ਜਾਂ ਬਦਲਿਆ ਨਹੀਂ ਗਿਆ ਹੈ।</string>
     <string name="v64_help_kr_paint_layer">ਬਰਸ਼ ਸਟਰੋਕ ਲਈ ਇੱਕ ਪੇਂਟ ਪਰਤ ਜੋੜਦਾ ਹੈ। ਇਸ ਪਰਤ \'ਤੇ ਆਕਾਰ ਦੇ ਸਾਧਨ ਵੀ ਤੁਹਾਡੇ ਬਰਸ਼ ਨਾਲ ਖਿੱਚਦੇ ਹਨ।</string>
     <string name="v64_help_kr_colorize">ਬੰਦ ਖੇਤਰਾਂ ਦੇ ਅੰਦਰ ਛੋਟੇ ਰੰਗ ਦੇ ਨਿਸ਼ਾਨ ਖਿੱਚੋ, ਫਿਰ ਰੰਗਦਾਰ ਕਰੋ \'ਤੇ ਟੈਪ ਕਰੋ: ਹਰ ਖੇਤਰ ਆਪਣੇ ਖੁਦ ਦੇ ਰੰਗ ਨਾਲ ਭਰ ਜਾਂਦਾ ਹੈ।</string>
-    <string name="v64_help_kr_smart_patch">ਕਿਸੇ ਨੁਕਸ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਖਿੱਚੋ: ਅੰਦਰਲੇ ਸਟਰੋਕ ਹਟਾ ਦਿੱਤੇ ਜਾਂਦੇ ہیں ਅਤੇ ਖੇਤਰ ਆਲੇ-ਦੁਆਲੇ ਦੇ ਰੰਗਾਂ ਨਾਲ ਭਰ ਜਾਂਦਾ ਹੈ।</string>
+    <string name="v64_help_kr_smart_patch">ਕਿਸੇ ਨੁਕਸ ਦੇ ਦੁਆਲੇ ਡਰਾਅ ਕਰੋ: ਅੰਦਰਲੇ ਸਟ੍ਰੋਕ ਹਟਾ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ ਅਤੇ ਖੇਤਰ ਆਲੇ-ਦੁਆਲੇ ਦੇ ਰੰਗਾਂ ਨਾਲ ਭਰ ਜਾਂਦਾ ਹੈ।</string>
     <string name="v64_help_kr_measure">ਦੋ ਬਿੰਦੂਆਂ ਵਿਚਕਾਰ ਖਿੱਚੋ: ਲੰਬਾਈ ਅਤੇ ਕੋਣ ਕੈਨਵਸ \'ਤੇ ਦਿਖਾਈ ਦਿੰਦੇ ਹਨ।</string>
     <string name="v64_help_kr_reference">ਡਰਾਇੰਗ ਕਰਨ ਲਈ ਕੈਨਵਸ ਦੇ ਕੋਲ ਇੱਕ ਤਸਵੀਰ ਰੱਖਦਾ ਹੈ। ਇਹ ਡਰਾਇੰਗ ਦਾ ਹਿੱਸਾ ਨਹੀਂ ਹੈ ਅਤੇ ਨਿਰਯਾਤ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ।</string>
     <string name="v64_help_kr_sel_ellipse">ਅੰਡਾਕਾਰ ਖੇਤਰ ਚੁਣਨ ਲਈ ਖਿੱਚੋ।</string>

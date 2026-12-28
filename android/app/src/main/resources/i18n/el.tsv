@@ -153,7 +153,7 @@ Açık yeşil	Ανοιχτό πράσινο
 Açısal molekül (104,5°)	Γωνιακό μόριο (104,5°)
 Ağaç	Δέντρο
 Ağaç (yuvarlak taç)	Δέντρο (στρογγυλή κόμη)
-Ağaç ev	Δέντροσpito
+Ağaç ev	Δεντρόσπιτο
 Ağaç kabuğu	Φλοιός δέντρου
 Ağu 41	Αυγ 41
 Ağır kapaklı göz: düz üst kapak, alt kapak ve yarım iris	Μάτι με βαριά βλέφαρα: επίπεδο πάνω βλέφαρο, κάτω βλέφαρο και μισή ίριδα
@@ -750,7 +750,7 @@ G–C bağları	Δεσμοί G–C
 HIZLI KAZANÇ	ΓΡΗΓΟΡΗ ΝΙΚΗ
 Haftalık plan	Εβδομαδιαίος προγραμματιστής
 Halka tatlı (donut)	Λουκουμάς (ντόνατ)
-Halka zinciri	Αλυσίδα κρίkων
+Halka zinciri	Αλυσίδα κρίκων
 Halka, gövde, çapraz kol ve kıvrık uçlar	Κρίκος, άξονας, εγκάρσια ράβδος και κυρτά άκρα
 Halkalar	Δαχτυλίδια
 Halkalı gezegen (Satürn)	Πλανήτης με δακτυλίους (Κρόνος)
@@ -1185,7 +1185,7 @@ Muz	Μπανάνα
 MÜHENDİS	ΜΗΧΑΝΙΚΟΣ
 MÜHENDİSLİK	ΜΗΧΑΝΙΚΗ
 MÜŞTERİ	ΠΕΛΑΤΗΣ
-Möbius şeridi	Λωρίδα του Μόبيους
+Möbius şeridi	Λωρίδα του Möbius
 Mühendisler	Μηχανικοί
 Mühendislik kağıdı	Χαρτί μηχανικού
 Müzik	Μουσική
@@ -1319,7 +1319,7 @@ Patates	Πατάτα
 Pati izi	Αποτύπωμα πατούσας
 Patlama (BOOM)	Έκρηξη (ΜΠΑΜ)
 Patlıcan	Μελιτζάνα
-Pembe	Розовый
+Pembe	Ροζ
 Pembe yapışkan not	Ροζ αυτοκόλλητο σημείωμα
 Pencere	Παράθυρο
 Pencere (dört bölmeli)	Παράθυρο (τετράφυλλο)
@@ -1394,7 +1394,7 @@ Roket	Πυραυλικός
 SD kart/	Κάρτα SD/
 SONUÇ	ΑΠΟΤΕΛΕΣΜΑ
 SQL Server\nşirket içi	SQL Server\nεσωτερικής εγκατάστασης
-Saat	Роλόι
+Saat	Ρολόι
 Sabit makara	Σταθερή τροχαλία
 Sabit makara ve iki kütle	Σταθερή τροχαλία και δύο μάζες
 Sade	Απλό
@@ -1594,7 +1594,7 @@ Tek yüzlü yüzey	Μονόπλευρη επιφάνεια
 Teker	Τροχός
 Tekerlek	Τροχός
 Tekne	Βάρκα
-Tekne gövdesi, direk ve üçgen yelken	Κάрина, κατάρτι και τριγωνικό πανί βάρκας
+Tekne gövdesi, direk ve üçgen yelken	Κύτος σκάφους, ιστός και τριγωνικό πανί
 Teknoloji	Τεχνολογία
 Teleskop	Τηλεσκόπιο
 Televizyon	Τηλεόραση
@@ -1678,7 +1678,7 @@ Uygun EGL yapılandırması yok	Δεν υπάρχει κατάλληλη δια�
 Uyku (Zzz)	Ύπνος (Zzz)
 Uzaktan uçan kuş (iki kavis)	Πουλιά που πετούν στο βάθος (δύο τόξα)
 Uzay	Διάστημα
-Uzay istasyonu	Διαστηmικός σταθμός
+Uzay istasyonu	Διαστημικός σταθμός
 Uzun ağız, siper ve kabza	Μακριά λεπίδα, σταυρός και λαβή
 Uzun boyun, küçük baş, gövde ve benekler	Μακρύς λαιμός, μικρό κεφάλι, σώμα και βούλες
 Uzun boyunlu, kuyruklu dört ayaklı dinozor	Τετράποδος δεινόσαυρος με μακρύ λαιμό και ουρά
@@ -1984,7 +1984,7 @@ açılı	γωνιώδης
 açınım	ανάπτυγμα
 açıortay	διχοτόμος γωνίας
 ağaç	δέντρο
-ağaç ev	δέντροσpito
+ağaç ev	δεντρόσπιτο
 ağırlık	βάρος
 ağız	στόμα
 bahçe	κήπος
@@ -2051,7 +2051,7 @@ dosya çok büyük ({0} MB)	το αρχείο είναι πολύ μεγάλο (
 doğa	φύση
 doğum günü	γενέθλια
 duvar saati	ρολόι τοίχου
-duyu organı	αιisθητήριο όργανο
+duyu organı	αισθητήριο όργανο
 dörtgen	τετράπλευρο
 dükkan	κατάστημα
 dünya	γη
@@ -2693,7 +2693,7 @@ Gizli mektup	Μυστικό γράμμα
 Kilit	Λουκέτο
 Çelik kasa	Χρηματοκιβώτιο
 Kelepçe	Χειροπέδες
-Telsiz	Ασurmanτος
+Telsiz	Γουόκι-τόκι
 Güvenlik kamerası	Κάμερα ασφαλείας
 Robot	Ρομπότ
 Robot kolu	Ρομποτικός βραχίονας
@@ -2743,12 +2743,12 @@ Boya tüpü	Σωληνάριο χρώματος
 Şövale	Σωθέ
 Otomobil	Αυτοκίνητο
 Taksi	Ταξί
-Gemi	Пλοίο
+Gemi	Πλοίο
 Sokak lambası	Φανάρι δρόμου
 Çöp kutusu	Κάδος απορριμμάτων
 Sokak tabelası	Πινακίδα δρόμου
 Bariyer	Φράγμα
-Yangın musluğu	Πυροσβεστικός κρουunός
+Yangın musluğu	Πυροσβεστικός κρουνός
 Otomat	Αυτόματος πωλητής
 Reklam panosu	Διαφημιστική πινακίδα
 Aksiyon	Δράση
@@ -2964,9 +2964,9 @@ Oval konuşma balonu	Οβάλ επεξήγηση
 Fısıltı balonu	Επεξήγηση ψθιθύρου
 İki kuyruklu kutu	Επεξήγηση με δύο ουρές
 Yandan kuyruklu kutu	Επεξήγηση με πλαϊνή ουρά
-Çizgili açıklama	Γραmmική επεξήγηση
-Kırık çizgili açıklama	Επεξήγηση με σπασμένη γραmmή
-Vurgu çizgili açıklama	Επεξήγηση με γραmmή τόνισης
+Çizgili açıklama	Επεξήγηση με γραμμή
+Kırık çizgili açıklama	Επεξήγηση με τεθλασμένη γραμμή
+Vurgu çizgili açıklama	Επεξήγηση με γραμμή έμφασης
 Sağ oklu açıklama	Επεξήγηση με δεξιό βέλος
 Sol oklu açıklama	Επεξήγηση με αριστερό βέλος
 Aşağı oklu açıklama	Επεξήγηση με κάτω βέλος
@@ -2996,7 +2996,7 @@ Gözyaşı damlası	Δάκρυ
 16 köşeli yıldız	Αστέρι 16 ακτίνων
 24 köşeli yıldız	Αστέρι 24 ακτίνων
 32 köşeli yıldız	Αστέρι 32 ακτίνων
-Çizgiler ve oklar	Γραmmές και βέλη
+Çizgiler ve oklar	Γραμμές και βέλη
 Blok oklar	Block βέλη
 Yıldızlar ve patlamalar	Αστέρια και εκρήξεις
 Afişler ve kurdeleler	Banner και κορδέλες
@@ -3028,8 +3028,8 @@ F = m·a neyi anlatır?	Τι μας λέει ο τύπος F = m·a;
 Limanda bir hareket var.	Κάτι κινείται στο λιμάνι.
 Hemen geliyorum!	Είμαι καθ' οδόν!
 Şehrin çatılarında bir kovalamaca	Μια καταδίωξη στις στέγες της πόλης
-Düz çizgiler	Ευθείες γραmmές
-Işınsal çizgiler	Ακτινικές γραmmές
+Düz çizgiler	Ευθείες γραμμές
+Işınsal çizgiler	Ακτινικές γραμμές
 Elips tüneli	Σήραγγα έλλειψης
 Spiral	Σπείρα
 Dalga ritmi	Ρυθμός κύματος
@@ -4373,14 +4373,14 @@ Göz kusurları ve düzeltici mercek	Οφθαλμικές παθήσεις κα�
 Gözlüklü	Με γυαλιά
 Kusursuz göz	Φυσιολογικό μάτι
 Miyop	Μυωπία
-Hipermetrop	Υπερμετropia
+Hipermetrop	Υπερμετρωπία
 Kusurun derecesi	Βαθμός της πάθησης
 retina	αμφιβληστροειδής
 objektif	αντικειμενικός φακός
 Günlük kullanma süresi	Ημερήσιες ώρες χρήσης
 Hacim	Όγκος
 Halkanın yarıçapı	Ακτίνα του βρόχου
-Harcanan enerji	Κατανalωση ενέργειας
+Harcanan enerji	Καταναλωθείσα ενέργεια
 Hareket grafikleri	Γραφικές παραστάσεις κίνησης
 Hareketli yük	Κινούμενο φορτίο
 Hava direnci katsayısı	Συντελεστής αεροδυναμικής αντίστασης
@@ -4458,7 +4458,7 @@ Kütle merkezinin desteğe uzaklığı	Απόσταση του κέντρου μ
 Kılıfın kırılma indisi	Δείκτης διάθλασης της επένδυσης
 Kırılma	Διάθλαση
 Yansıma	Αντανάκλαση
-Olay	Фαινόμενο
+Olay	Φαινόμενο
 Kırınım ve çift yarıkta girişim	Περισθλάσεις και συμβολή διπλής σχισμής
 Levha alanı	Εμβαδόν οπλισμού
 Levhalar arası uzaklık	Απόσταση μεταξύ των πλακών
@@ -4668,7 +4668,7 @@ Kuvvetli asit	Ισχυρό οξύ
 Zayıf asit	Ασθενές οξύ
 Zayıf asidin molü	Mol ασθενούς οξέος
 Konjuge bazın molü	Mol συζugούς βάσης
-Tampon çözelti	Ρυθmιστικό διάλυμα
+Tampon çözelti	Ρυθμιστικό διάλυμα
 Titrasyon eğrisi	Καμπύλη ογκομέτρησης
 İndikatör	Δείκτης
 Evrensel indikatör	Καθολικός δείκτης

@@ -552,7 +552,7 @@
     <string name="vectorize_keep">Gcina isithombe futhi</string>
     <string name="vectorize_apply">Yenza i-vectorize</string>
     <string name="vectorize_running">Kuyenzeka i-vectorizing…</string>
-    <string name="mode_hint_pen">Thepha ukuze wengeze ikhoneni, hudula ukuze wengeze iphuzu eligobile; ukuthepha iphuzu lokuqala kuvalا umkhondo.</string>
+    <string name="mode_hint_pen">Thepha ukuze wengeze ikhona, hudula ukuze wengeze iphoyinti legophe; ukuthepha iphoyinti lokuqala kuvala indlela.</string>
     <string name="pen_finish">Qeda umkhondo</string>
     <string name="pen_undo">Susa iphuzu lokugcina</string>
     <string name="tab_layers">Ungqimba</string>
@@ -2788,7 +2788,7 @@
     <string name="v52_image_edit_choice_here">Hlela lapha</string>
     <string name="v52_image_edit_choice_here_hint">Amathuluzi okunqampuna, ukujikeleza, ukwenza i-vector namakhasi.</string>
     <string name="v52_tut_science">Izimo zesayensi nokubala</string>
-    <string name="v52_tut_science_text">Dweba ama-molecule, ama-athomu kanye nezinsimbi ezijikiswayo kusuka kumafomula; gcwalisa amaفomula ngamanani bese ubona umphumela.</string>
+    <string name="v52_tut_science_text">Dweba amamolekhuli, ama-athomu nezikhali ezicijile ngamafomula; gcwalisa amafomula ngamanani bese ubona umphumela.</string>
     <string name="v52_tut_molecule">I-molecule evela kufomula</string>
     <string name="v52_tut_molecule_text">Khetha i-Molecule ngaphansi kokuthi Faka isimo › Isayensi bese uthayipha ifomula yamakhemikhali (H2O, CO2, C2H5OH…). Isakhiwo siphinde sidwetshwe uma ifomula ishintsha.</string>
     <string name="v52_tut_atom">I-athomu ye-Bohr evela enombolweni yama-athomu</string>
@@ -2832,7 +2832,7 @@
     <string name="v53_group_n">Iqembu %1$d</string>
     <string name="v53_help_lines">Engeza isivinini, ukugxila nemigqa yokuqhuma; ngaphakathi kwephanini ekhethiwe uma ikhona.</string>
     <string name="v53_help_patterns">Engeza amaphethini amahlaya (izimbali, ukucwayiza, imigqa yosizi…) noma ugcwalise isimo esivaliwe esikhethiwe ngesinye sazo.</string>
-    <string name="v53_help_quick_text">Vula ibhokisi lephawu elisheshayo: thayipha ngebhodi키; uma uqedile kuba umbhalo ovamile bese kuvulwa ibhokisi elisha.</string>
+    <string name="v53_help_quick_text">Vula ibhokisi lenothi elisheshayo: thayipha ngekhibhodi; uma uqeda liba umbhalo ojwayelekile bese kuvuleka ibhokisi elisha.</string>
     <string name="v53_help_structure">Kubeka umhlahlandlela wesakhiwo (skeleton kanye nemigqa yobukhulu) yezinto eziphilayo nezinto ezise-tiyeleni ukuze ukwazi ukudweba phezulu.</string>
     <string name="v53_help_tones">Engeza i-screentone (amachashazi, imigqa, ukufukamela) noma umbala isimo esivaliwe esikhethiwe; ukuminyana, isilinganiso ne-engeli kungasethwa.</string>
     <string name="v53_hint_add">Khetha into engenhla noma uthinte utiyela.</string>

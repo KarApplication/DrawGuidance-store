@@ -368,7 +368,7 @@
     <string name="guide_remove">Dilemel</string>
     <string name="tool_subdivide">Isrannañ ar poentoù</string>
     <string name="mode_hint_diagram_edit">Stokit war ur bazenn pe ur bir · Riklit diwar an dornell +: lezit da gouezhañ war ur bazenn evit liammañ, lezit war ul lec\'h goullo evit krouiñ ur bazenn nevez</string>
-    <string name="mode_hint_diagram_link">Stokit war bord ar bazenn ma rank ar bir mont d叩 (kreiz: emgefreek) · stokit war ul lec\'h goullo evit ur bazenn nevez</string>
+    <string name="mode_hint_diagram_link">Pouezit war erien ar bazenn ma rank ar bir mont d\'he heul (kreiz: emgefreek) · pouezit war ul lec\'h goullo evit ur bazenn nevez</string>
     <string name="text_fill_color">Leuniañ (liv an destenn)</string>
     <string name="text_outline_color">Liv an dro-linenn</string>
     <string name="text_outline_width">Tevder an dro-linenn</string>
@@ -1057,7 +1057,7 @@
     <string name="text_format_more">Furmad an destenn</string>
     <string name="text_color_from_pen">An destenn nevez a gemer liv ar bluenn (al liv e panell ar Brousoù).</string>
     <string name="transfer_title_canvas">Treuzkas d\'an notennoù / bannoù-treset</string>
-    <string name="transfer_hint_canvas">Ouzhpennet e vez an dresadenn e-kreiz pajenn digor al leurenn a ziu運びzit; ne cheñch ket al leurenn-mañ.</string>
+    <string name="transfer_hint_canvas">Ouzhpennet e vez an dresadenn e kreiz pajenn digor ar steuñv dibabet ganeoc\'h; ne cheñch ket ar steuñv-mañ.</string>
     <string name="transfer_how">Penaos treuzkas</string>
     <string name="transfer_vector">Skeventel</string>
     <string name="transfer_image">Skeudenn</string>
@@ -2076,7 +2076,7 @@
     <string name="tut40_page_settings">Niverennoù pajennoù, talbenn ha diaz-pajenn</string>
     <string name="tut40_page_settings_text">⋮ → Arventennoù ar bajenn: ouzhpennit un niverenn, un talbenn hag un diaz-pajenn da bep pajenn. Dont a reont war wel ivez en ezporzhiadurioù skeudenn, PDF ha CBZ.</string>
     <string name="tut40_comic_export">PDF ha CBZ</string>
-    <string name="tut40_comic_export_text">Enrollet ho漫画 evel PDF pe CBZ diwar al lañser ⋮. Ur skeudenn disparti eo pep pajenn en ur CBZ hag e tigor el lennerien bannoù-treset. Gallout a rit ivez dibab an teuliad e-pad an enrollañ.</string>
+    <string name="tut40_comic_export_text">Enrollit ho bannoù-treset evel PDF pe CBZ adalek al lañser ⋮. En ur CBZ ez eo pep pajenn ur skeudenn distag hag a c\'haller digeriñ el lennerioù bannoù-treset. Gallout a rit ivez dibab an teuliad e-ser enrollañ.</string>
     <string name="tut40_notes_pdf">PDF ha lec\'h enrollañ</string>
     <string name="tut40_notes_pdf_text">⋮ → Enrollañ evel PDF: an holl bajennoù en ur restr hepken. Gallout a rit dibab ur PDF CMYK evit ar moullañ ha kempenn an teuliad gant Dibab al lec\'hiadur.</string>
     <string name="tut40_scrubber">Reder pajennoù</string>

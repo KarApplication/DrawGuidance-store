@@ -2949,7 +2949,7 @@
     <string name="v53_tone_plaid">Тӧрпӱжакан</string>
     <string name="v53_tone_plaid_use">Школ тувыр, платьй, кувер</string>
     <string name="v53_tone_polka">Шоҥга</string>
-    <string name="v53_tone_polka_use">Вургем, окнаваProcessed, кумылан шеҥгел</string>
+    <string name="v53_tone_polka_use">Вургем, окнаваРrocessed, кумылан шеҥгел</string>
     <string name="v53_tone_remove">Тоным кораҥдаш</string>
     <string name="v53_tone_sand">Ошма тон</string>
     <string name="v53_tone_sand_use">Шӱл текстӱра: пушкыдо ӱмыл, шӱлыш, пурак</string>
@@ -3018,7 +3018,7 @@
     <string name="v54_share_pair_title">Ушымо код</string>
     <string name="v54_share_pair_wrong">Йоҥылыш код; уэш аралалтыза.</string>
     <string name="v54_template_choose_canvas">Холст гыч ойыраш</string>
-    <string name="v54_template_choose_message">Шаблонлан нимо ок ойырMemory. Сӱретлыме полшышо-влак гыч але фигуро-влак гыч иктыжым ойырыза, але холстысо фигурылан темдалыза.</string>
+    <string name="v54_template_choose_message">Шаблонлан нимо ок ойырМеmory. Сӱретлыме полшышо-влак гыч але фигуро-влак гыч иктыжым ойырыза, але холстысо фигурылан темдалыза.</string>
     <string name="v54_template_choose_shapes">Фигуро-влак</string>
     <string name="v54_template_helper_hint">Ойырымо полшышын корныжо-влак фигурылан шаблон лийыт; тудын воктене сӱретлыза.</string>
     <string name="v55_image_err_memory">Тиде сӱрет тиде девайсын шарнымашыжлан пеш кугу (%1$s). Приложений кудалтыже манын, тудо ешаралтын огыл; изирак копийым тергыза.</string>

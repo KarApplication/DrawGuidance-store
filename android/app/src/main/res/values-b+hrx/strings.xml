@@ -2248,7 +2248,7 @@
     <string name="v44_kids_lock_title">Kinersperr</string>
     <string name="v44_kids_lock_desc">Wenn an, is nor der Kiner-Zeichenmodus sichtbar; annre Blätter un Blatttype kinne net ufgemacht weere. Geht automatisch an fer Konte unner 12. En Eltern-PIN weerd gebraucht fer auszuschalte.</string>
     <string name="v44_kids_lock_on">Kinersperr is an</string>
-    <string name="v44_kids_lock_on_text">Nor Kinerzeiche un die Zeichen-Challenge sin verfii符bar. En Elternteil kann die Sperr in de Einstellunge mit em PIN ausschalte.</string>
+    <string name="v44_kids_lock_on_text">Blos Kinnerzeechne un di Zeechne-Herausforderung sin verfichbar. En Eltetell konn di Sperr in de Inschtellunge mit em PIN ausmache.</string>
     <string name="v44_kids_lock_parent_pin">Eltern: setzet en 4-stelliche PIN fer die Sperr zu verwalte.</string>
     <string name="v44_pin_title_set">Eltern-PIN festsetze</string>
     <string name="v44_pin_title_disable">Kinersperr ausschalte</string>
@@ -4361,7 +4361,7 @@
     <string name="v64_tg_lesson">Formle, Graphe, Tabelle un Diagramme</string>
     <string name="v64_tg_lesson_s">Formle schreiwe un rechne, Funktione plottiere, Tabelle un ferdiche Diagramme beifüeche.</string>
     <string name="v64_tg_science_t">Schulforme</string>
-    <string name="v64_tg_science_s">Physik-, Chemie-, Biologie- un Mathe-Forme zeichne dorrich Werte einti际ppe.</string>
+    <string name="v64_tg_science_s">Zeechen Physik-, Chemie-, Biologie- un Mathe-Forme dorrich de Eingab von Werte.</string>
     <string name="v64_tg_pages">Seitelayout un PDF</string>
     <string name="v64_tg_pages_s">Neie Seite, Hinnergrund, Panels, Seitenzahle un PDF.</string>
     <string name="v64_help_add_graph">Füecht en Funktionsgraph, en Koordinatenfläch, orrer en Balke-, Linie- orrer Tortediagramm bei. Du kannst die Formel un Werte speter ännre.</string>

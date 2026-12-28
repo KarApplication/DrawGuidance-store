@@ -155,7 +155,7 @@
     <string name="command_no_gaps">Nta mwanya wo kuzuza wabonetse hagati y\'ibintu byatoranyijwe</string>
     <string name="canvas_kind_label">Ubwoko bwa kanva</string>
     <string name="canvas_kind_art">Igishushanyo cya vektori</string>
-    <string name="canvas_kind_art_hint">Ubur浏览 bwose bw\'ubugeni · amashusho y\'intambike n\'amahagarike</string>
+    <string name="canvas_kind_art_hint">Uburandiro bwose bw\'ubugeni · imiterere irambitse n\'ihagaze</string>
     <string name="canvas_kind_notes">Kwiga / Inyandiko</string>
     <string name="canvas_kind_notes_hint">Ibyiciro bimwe · amakaramu yo kwandika · amashusho yose, ibishushanyo n\'amasomo · impapuro</string>
     <string name="canvas_kind_badge_notes">Inyandiko</string>
@@ -181,7 +181,7 @@
     <string name="add_text">Ongeraho inyandiko</string>
     <string name="change_shape">Hindura ishusho</string>
     <string name="shape_picker_title">Ongeraho ishusho</string>
-    <string name="shape_picker_hint">Hitamo ishusho, hanyuma ukurure kuri kanva kugira ngo uyishushanye. Hifashishwa ubur浏览, ibara n\'umubyimba byatoranyijwe.</string>
+    <string name="shape_picker_hint">Hitamo ishusho, hanyuma ukurure ku rubaho rwo gushushanya kugira ngo uyishushanye. Uburandiro, ibara n\'ububyimbe byatoranijwe nibyo bikoreshwa.</string>
     <string name="text_settings">Igenamiterere ry\'inyandiko</string>
     <string name="text_settings_selected">Bikora ku nyandiko yatoranyijwe (%1$d)</string>
     <string name="text_settings_new">Ku nyandiko nshya</string>
@@ -691,7 +691,7 @@
     <string name="pen_mode_toggle">Uburyo bw\'ikaramu: hindura gushushanya n\'urutoki</string>
     <string name="stylus_title">Ikaramu ya taburete</string>
     <string name="stylus_status_attached">Icyinjiza cyemera ikaramu cyabonetse: %1$s</string>
-    <string name="stylus_status_bluetooth">Ikaramu ya Bluetooth yahuブリwe: %1$s</string>
+    <string name="stylus_status_bluetooth">Ikaramu ya Bluetooth yahujwe: %1$s</string>
     <string name="stylus_status_used">Ikaramu irimo gukoreshwa</string>
     <string name="stylus_status_none">Nta karamu yabonetse. Igaragara iyo ukoze kuri ecran n\'ikaramu; ikaramu isanzwe (capacitive) ikora nk\'urutoki.</string>
     <string name="stylus_finger_pans">Urutoki rukura mu gihe ushushanya n\'ikaramu</string>
@@ -1438,7 +1438,7 @@
     <string name="birth_month">Ukwezi</string>
     <string name="birth_year">Umwaka</string>
     <string name="sync_never">ntibirakorwa</string>
-    <string name="sync_now">H浦za ubu</string>
+    <string name="sync_now">Ihuze ubu</string>
     <string name="home_profile_cd">Umwirondoro: %1$s</string>
     <string name="edit_nodes">Hindura akadomo</string>
     <string name="edit_lines">Hindura umurongo</string>

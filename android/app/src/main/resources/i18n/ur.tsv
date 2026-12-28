@@ -45,7 +45,7 @@ Ahır	اناج کا گودام
 Ahır kapısı	گودام کا دروازہ
 Ahşap	لکڑی
 Ahşap masa	لکڑی کی میز
-Ahşap sandalye (perspektif çalışması)	لکڑی کی کرسی (پرسپেকٹیو مطالعہ)
+Ahşap sandalye (perspektif çalışması)	لکڑی کی کرسی (تناظر کا مطالعہ)
 Airflow\nzamanlayıcı	ایئر فلو\nشیڈولر
 Ajan düzeni	ایجنٹ آرکیسٹریشن
 Akciğerler ve soluk borusu	پھیپھڑے اور سانس کی نالی
@@ -305,7 +305,7 @@ Bitir	ختم کریں
 Bitki	پودا
 Bitki hücresi	پودے کا خلیہ
 Bitkiler	پودے
-Bitti	हो गया
+Bitti	مکمل
 Bitti · 2	مکمل · 2
 Biyoloji	حیاتیات
 Biyoloji & Tıp	حیاتیات اور طب
@@ -714,7 +714,7 @@ Göz (kapalı)	آنکھ (بند)
 Göz (kesit)	آنکھ (کٹاؤ)
 Göz (kirpikli)	آنکھ (پلکوں کے ساتھ)
 Göz (yarı kapalı)	آنکھ (نیم بند)
-Göz (yuvarlak)	آنکھ (गोल)
+Göz (yuvarlak)	آنکھ (گول)
 Göz (çekik)	آنکھ (اوپر کی طرف)
 Göz 1	آنکھ 1
 Göz 2	آنکھ 2
@@ -1008,11 +1008,11 @@ Krem kağıt	کریم رنگ کا کاغذ
 Kubbe	گنبد
 Kubbe baş ve dalgalı kollar	گنبد نما سر اور لہراتے بازو
 Kubbe başlı, alt kenarı dalgalı gövde ve gözler	اوپر سے گنبد نما جسم، نیچے سے لہراتا کنارہ، اور آنکھیں
-Kubbe kabuk ve altıgen desen	گম্বুজ نما خول اور مسدس پیٹرن
-Kubbe kabuk, baş, ayaklar ve kuyruk	گম্বুজ نما خول، سر، پاؤں، اور دم
-Kubbe ve sarkan dalgalı kollar	گম্বুজ اور لٹکتے ہوئے لہراتی صدفے
-Kubbeli somun ve üstündeki çizikler	اوپر کٹاؤ کے ساتھ گম্বুজ نما روٹی
-Kubbeli yapı	گম্বুজ نما عمارت
+Kubbe kabuk ve altıgen desen	گنبدی خول اور مسدس نمونہ
+Kubbe kabuk, baş, ayaklar ve kuyruk	گنبدی خول، سر، پاؤں اور دم
+Kubbe ve sarkan dalgalı kollar	گنبد اور لٹکتے ہوئے لہراتی خردل
+Kubbeli somun ve üstündeki çizikler	اوپر سے کٹی ہوئی گنبدی ڈبل روٹی
+Kubbeli yapı	گنبدی عمارت
 Kulak	کان
 Kulak (C)	کان (C)
 Kulak kepçesi ve iç kıvrım	بیرونی کان اور اندرونی خم
@@ -1564,7 +1564,7 @@ Tam değer (basamak)	مکمل قیمت (مرحلہ)
 Tam figür	مکمل شکل
 Tam yüz	مکمل چہرہ
 Taneli koçan ve iki yanında yapraklar	دونوں طرف پتوں کے ساتھ دانے دار چھلی
-Tanjant	ٹینجന്റ്
+Tanjant	ٹینجنٹ
 Tanım	تعریف
 Tasarruf -38	بچت -38
 Tasarım 2-5	ڈیزائن 2-5
@@ -1604,7 +1604,7 @@ Temel	بنیادی
 Temel orantı teoremi (Tales)	بنیادی تناسب کا تھیوریم (تھیلیس)
 Temel özdeşlik	بنیادی تشخص
 Temizlik	صفائی
-Tenis raketi	টেনিস ریکٹ / ٹینس ریکیٹ
+Tenis raketi	ٹینس ریکٹ
 Tepe noktasından inen iki kenar ve taban elipsi	چوٹی سے اترنے والے دو کنارے، اور بنیادی بیضوی
 Tepeler	ٹیلے
 Tepesi dar oval	اوپر سے تنگ بیضوی
@@ -1631,7 +1631,7 @@ Tonoz çatı	گنبد نما چھت
 Top	گیند
 Toplam formülü (kosinüs)	مجموعہ فارمولا (کوسائن)
 Toplam formülü (sinüs)	مجموعہ فارمولا (سائن)
-Toplam formülü (tanjant)	مجموعہ فارمولا (ٹینجന്റ്)
+Toplam formülü (tanjant)	مجموعے کا فارمولا (ٹینجنٹ)
 Toplamın karesi	مجموعے کا مربع
 Toplamın küpü	مجموعے کا کیوب
 Toplanma	مجموعہ
@@ -1743,7 +1743,7 @@ Vücut	جسم
 Vücut oranları (ayakta)	جسم کے تناسب (کھڑے ہوئے)
 Washi bantlı	واشی ٹیپ کے ساتھ
 Web sitesi\nHTTPS	ویب سائٹ\nHTTPS
-Web sitesi\nstatik sayfalar	ویب سائٹ\nاسٹेटिक صفحات
+Web sitesi\nstatik sayfalar	ویب سائٹ\nجامد صفحات
 YAŞAM DÖNGÜSÜ	لائف سائیکل
 Yakınsak mercek	مطارَد عدسہ
 Yamru yumru oval patates ve gözleri	آنکھوں والا گٹھلی دار بیضوی آلو
@@ -2569,8 +2569,8 @@ zırh	زرہ
 İnce uzun, ucu kıvrık biber ve sapı	مڑے ہوئے سرے اور ڈنڈی والی پتلی، لمبی مرچ
 İnce, ucu kıvrık uzun kuyruk	مڑے ہوئے سرے کے ساتھ لمبی، پتلی دم
 İnceleme · 2/3	جائزہ · 2/3
-İnek	गाय
-İnek yüzü	गाय کا چہرہ
+İnek	گائے
+İnek yüzü	گائے کا چہرہ
 İngiliz anahtarı	پانا (اسپینر)
 İnsan	لوگ
 İnsan (gövdeli)	فرد (جسم کے ساتھ)
@@ -2831,7 +2831,7 @@ El sallıyor	ہاتھ ہلا رہا ہے
 Kollar kavuşturmuş	بازو باندھے ہوئے
 Zıplıyor	کود رہا ہے
 Düşünüyor	سوچ رہا ہے
-Webtoon	ویب ٹুন
+Webtoon	ویب ٹون
 Türler	اقسام
 Tek büyük panel	ایک بڑا پینل
 İki panel (üst üste)	دو پینل (اوپر نیچے)
@@ -2958,7 +2958,7 @@ Sıralı erişimli depolama	ترتیب وار رسائی اسٹوریج
 Manyetik disk	مقناطیسی ڈسک
 Doğrudan erişimli depolama	براہ راست رسائی کا اسٹوریج
 Ekran	ڈسپلے
-Dikdörtgen konuşma kutusu	आयताकार कॉलआउट|Rectangular callout
+Dikdörtgen konuşma kutusu	مستطیل کال آؤٹ
 Yuvarlak köşeli konuşma kutusu	مستطیل کلاؤ آؤٹ
 Oval konuşma balonu	گول مستطیل کلاؤ آؤٹ
 Fısıltı balonu	بیضوی کلاؤ آؤٹ
@@ -3005,7 +3005,7 @@ Semboller ve çerçeveler	کلاؤ آؤٹس
 Yazar adı	علامتیں اور فریم
 Başlık	مصنف کا نام
 Üçgen (açılar ve kenarlar)	عنوان
-Çember (yarıçap)	ترکिकोण और भुजाएँ|Triangle (angles and sides)
+Çember (yarıçap)	دائرہ (رداس)
 Düzgün çokgen	دائرہ (ردیس)
 Parabol (y = ax² + bx + c)	باقاعدہ کثیر الاضلاع
 Nüfus büyümesi (lojistik)	پیرابولا (y = ax² + bx + c)
@@ -3043,13 +3043,13 @@ Lale motifi	بارہ کونوں والا ستارہ
 Rumi motifi	لالہ کا موٹیف
 Tek kaçış noktalı küp	رومی موٹیف
 İki kaçış noktalı kutu	ایک نقطہ گریز والے کیوبز
-Küre ve gölgesi	دو پوائنٹ پرسپেক্টিভ باکس|Two-point perspective box
+Küre ve gölgesi	کرہ اور اس کا سایہ
 Yüz oranları	چہرے کے تناسب
 Damarlı yaprak	کُرہ اور اس کا سایہ
 Kubbe silueti	رگوں والا پتا
 Alıştırmalar	مشق
 Temel alıştırmalar	بنیادی مشقیں
-Desenler ve motifler	گম্বুজ কা سائے|Dome silhouette
+Desenler ve motifler	پیٹرنز اور نقوش
 Hacim ve konular	پیٹرنز اور موٹیفس
 Alıştırma	مشق
 Alıştırma (ileri)	حجم اور مضامین
@@ -3086,7 +3086,7 @@ HATA KAYNAKLARI	غلطی کے ذرائع
 Hedef: ax² + bx + c = 0 denklemini çarpanlara ayırarak ve diskriminantla çözmek.	ورق عمل · نام: ______________ · تاریخ: ________
 FORMÜLLER	ہدف: فیکٹرنگ کے ذریعے اور ڈسکریمیننٹ کی مدد سے ax² + bx + c = 0 کو حل کریں۔
 Δ > 0: iki farklı kök   ·   Δ = 0: çakışık kök   ·   Δ < 0: gerçek kök yok	فارمولے
-ÇÖZÜMLÜ ÖRNEK	Δ > 0: دو مختلف جڑیں · Δ = 0: ڈبل جڑ · Δ < 0: کوئی حقیقی جڑ نہیں
+ÇÖZÜMLÜ ÖRNEK	حل شدہ مثال
 Ç = { 1, 3 }	S = { 1, 3 }
 Kökler, parabolün x eksenini kestiği noktalardır: x = 1 ve x = 3. Tepe noktası (2, −1).	حل شدہ مثال
 ALIŞTIRMALAR	جڑیں وہ ہیں جہاں پیرابولا x-محور کو کاٹتا ہے: x = 1 اور x = 3۔ راس (2, −1)۔
@@ -3343,7 +3343,7 @@ Deve	اونٹ
 Kanguru	کنگارو
 Eğik gövde, uzun ayaklar, kalın kuyruk, uzun kulaklar	جھکا ہوا جسم، لمبے پاؤں، موٹی دم اور لمبے کان
 Maymun	بندر
-Yuvarlak baş, kulaklar, gövde, uzun kollar ve kıvrık kuyruk	गोल سر، کان، جسم، لمبے بازو اور گھماؤ دار دم
+Yuvarlak baş, kulaklar, gövde, uzun kollar ve kıvrık kuyruk	گول سر، کان، جسم، لمبے بازو اور مڑی ہوئی دم
 Fare (yandan)	چوہا (سائیڈ ویو)
 Damla gövde, büyük kulak, bıyık ve ince kuyruk	قطرہ نما جسم، بڑا کان، مونچھیں اور پتلی دم
 Sincap	گلہری
@@ -3356,7 +3356,7 @@ Yuvarlak uçlu beş kollu yıldız	گول سروں والا پانچ کونوں 
 Deniz kabuğu	سیپ
 Yelpaze kabuk ve ışınsal çizgiler	پنکھے کی شکل کا خول اور پھیلتی ہوئی لکیریں
 Kaplumbağa (yandan)	کچھوا (سائیڈ ویو)
-Kubbe kabuk, baş, ayaklar ve kabuk desenleri	گম্বুজ نما خول، سر، پاؤں اور خول کا ڈیزائن
+Kubbe kabuk, baş, ayaklar ve kabuk desenleri	گنبدی خول، سر، پاؤں اور خول کا نمونہ
 Arı (çizgili)	شہد کی مکھی (دھاری دار)
 Çizgili oval gövde, iki kanat, iğne ve anten	دھاری دار بیضوی جسم، دو پر، ڈنگ اور مسحام
 Yusufçuk	یوسف چُھگ
@@ -3364,8 +3364,8 @@ Yusufçuk	یوسف چُھگ
 Böcek (altı bacaklı)	بھنور (چھ ٹانگیں)
 Oval kabuk, orta çizgi, baş, altı bacak	بیضوی خول، درمیانی لکیر، سر اور چھ ٹانگیں
 Ördek yavrusu (suda)	بدخ کا بچہ (پانی پر)
-Yuvarlak baş, gaga, gövde ve su çizgisi	गोल سر، چونچ، جسم اور پانی کی لکیر
-Köpek (oturan, önden)	कुत्ता (بیٹھا ہوا، سامنے سے)
+Yuvarlak baş, gaga, gövde ve su çizgisi	گول سر، چونچ، جسم اور پانی کی لکیر
+Köpek (oturan, önden)	کتا (بیٹھا ہوا، سامنے کا رخ)
 Baş, sarkık kulaklar, oturan gövde ve ön patiler	سر، لٹکتے ہوئے کان، بیٹھا ہوا جسم اور اگلے پنجے
 Kedi (uzanan)	بلی (لیٹی ہوئی)
 Uzun yatık gövde, kulaklı baş ve kuyruk	لمبا لیٹا ہوا جسم، کانوں والا سر اور دم
@@ -3423,7 +3423,7 @@ Uçları kalkık ince tekne ve kürek	اُٹھے ہوئے سروں والی پت
 Tramvay	ٹرام
 Raylı taşıt	ریل گاڑی
 Kutu vagon, pencereler, pantograf ve ray	ڈبے جیسی کار، کھڑکیاں، پینٹوگراف اور ریل
-Tren vagonu	ریل کا ڈब्बा
+Tren vagonu	ریل کا ڈبہ
 Dikdörtgen vagon, kapı, tekerlekler ve bağlantı	مستطیل ڈبہ، دروازہ، پہیے اور جوڑ
 Planör	گلائیڈر
 Çok uzun ince kanat ve ince gövde	بہت لمبا پتلا پر اور پتلا دھڑ
@@ -3441,10 +3441,10 @@ Kavanoz	مرتبان
 Kapaklı kavanoz ve etiket	ڈھکن والا مرتبان اور لیبل
 Hasır sepet	سرکنڈے کی ٹوکری
 Kulplu sepet ve örgü çizgileri	ہتھے اور بناوٹ کی لکیروں والی ٹوکری
-Karton kutu	گتے کا ڈब्बा
-Açık kapaklı kutu	کھلے ڈھکنوں والا ڈब्बा
+Karton kutu	گتے کا ڈبہ
+Açık kapaklı kutu	کھلے ڈھکن والا ڈبہ
 Sanat	فن
-Başparmak delikli palet ve boya lekeleri	انگوठे کے سوراخ اور رنگ کے دھبوں والا پیلیٹ
+Başparmak delikli palet ve boya lekeleri	انگوٹھے کے سوراخ اور رنگوں والی پیلیٹ
 Uzun sap, metal kısım ve kıl ucu	لمبا ہتھا، فیرول اور برش کی نوک
 Üç ayak, tuval ve tutucu	تین ٹانگیں، کینوس اور ہولڈر
 Klasör	فائل فولڈر
@@ -3454,7 +3454,7 @@ Silindir kap ve içinde kalemler	اندر قلموں والا سلنڈر کپ
 Spiralli defter	اسپرل نوٹ بک
 Dikdörtgen sayfa, spiral halkalar ve satırlar	مستطیل صفحہ، اسپرنگ والے حلقے اور لکیریں
 Hesap makinesi	کیلکولیٹر
-Ekranlı kutu ve tuş ızgarası	اسکرین اور بٹنوں کے گرڈ والا ڈब्बा
+Ekranlı kutu ve tuş ızgarası	اسکرین اور کی پیڈ والا ڈبہ
 Mühürlü mektup	مہر بند خط
 Zarf, kapak ve yuvarlak mühür	لفافہ، ڈھکن اور گول مہر
 Anahtarlık	چابی کا چھلا
@@ -3721,7 +3721,7 @@ Yerel kontrast	مقامی کنٹراسٹ
 Yüksek frekans güçlendirme	ہائی فریکوئنسی میں بہتری
 Ortalama çıkarma	اوسط کا اخراج
 Gürültü ekle	شور شامل کریں
-Gauss gürültüsü	گॉस کا شور
+Gauss gürültüsü	گاؤسیئن نوائز
 Düzgün gürültü	یکساں شور
 Tuz-biber gürültüsü	نمک اور کالی مرچ کا شور
 Film greni	فلم گرین
@@ -3729,7 +3729,7 @@ Kâğıt dokusu	کاغذ کی ساخت
 Tuval dokusu	کینوس کی ساخت
 Suluboya kâğıdı dokusu	واٹر کلر کاغذ کی ساخت
 Gürültü azaltma	شور میں کمی
-Gauss gürültü azaltma	گॉस شور میں کمی
+Gauss gürültü azaltma	گاؤسیئن نوائز میں کمی
 Medyan gürültü giderme	میڈین ڈی نوائز
 Dalgacık gürültü giderme	ویولیٹ ڈی نوائز
 Toz ve çizikler	دھول اور خراشیں
@@ -3777,7 +3777,7 @@ Gölge	ڈراپ شیڈو
 Dış parıltı	بیرونی چمک
 İç parıltı	اندرونی چمک
 Işıma (bloom)	بلوم
-Gauss parıltısı	گॉस چمک
+Gauss parıltısı	گاؤسیئن چمک
 Işık hüzmeleri	روشنی کی کرنیں
 Tanrı ışınları	خدا کی کرنیں
 Mercek parlaması	لینس فلیئر
@@ -3796,14 +3796,14 @@ Girdap	بھنور
 Sıkıştır	سکیڑیں
 Küreselleştir	گولائی دینا
 Bozma	مسخ کریں
-Yer değiştirme haritası	ڈسপ্লেسمنٹ میپ
+Yer değiştirme haritası	ڈسپلیسمنٹ میپ
 Perspektif dönüşüm	پرسپیکٹیو ٹرانسفارم
 Mercek bozulması	لینس کی خرابی
 Balık gözü	فش آئی
 Kutupsal koordinatlar	قطبی نقاط
 Kaleydoskop	کلیڈوسکوپ
 Döşe	Tile|ٹائل
-Dikişsiz döşeme	سیملیس ٹাইল
+Dikişsiz döşeme	ہموار ٹائل
 Kaydır (sarmalı)	آف سیٹ
 Eğ	شیئر
 Tümsek haritası	بمپ میپ
@@ -3857,8 +3857,8 @@ Frekans ayırma	فریکوئینسی علیحدگی
 Doku sentezi	ساخت کی ترکیب
 Desen üretme	پیٹرن جنریشن
 Fraktal üretme	فریکٹل جنریشن
-Küçük karolar	چھوٹی ٹাইলیں
-Renk ve ton	رنگ اور ٹোন
+Küçük karolar	چھوٹی ٹائلیں
+Renk ve ton	رنگ اور ٹون
 Bulanıklaştırma	دھندلاپن
 Keskinleştirme ve detay	تیز کرنا اور تفصیل
 Gürültü ve doku	شور اور ساخت
@@ -3889,14 +3889,14 @@ Dikey	عمودی
 Dikey %	عمودی %
 Dikey eğim	عمودی جھکاؤ
 Dilim	حصے
-Diyafram	اپার্চر بلیڈز
+Diyafram	اپرچر بلیڈز
 Durak	اسٹاپس
 Düzey	سطح
 Düzey sayısı	سطحیں
 Eflatun	مبینہ
 Eflatun–Yeşil	مبینہ–سبز
 Fırça boyu	برش کا سائز
-Fıçı / yastık	بیرل / پن কুشن
+Fıçı / yastık	بیرل / پن کشن
 Gama	گاما
 Genişlik	Width|چوڑائی
 Genlik	ایمپلیٹیوڈ
@@ -4523,8 +4523,8 @@ Son hız	حتمی رفتار
 Son konum	حتمی پوزیشن
 İlk basınç	ابتدائی دباؤ
 İlk boy, alan ya da hacim	ابتدائی لمبائی، رقبہ یا حجم
-İlk hacim	ابتdائی حجم
-İlk konum	ابتdائی مقام
+İlk hacim	ابتدائی حجم
+İlk konum	ابتدائی پوزیشن
 Yer değiştirme	جگہ بدلنا
 Önce	پہلے
 Sonra	بعد میں
@@ -4542,7 +4542,7 @@ Sıvı sütununun yüksekliği	مائع کے ستون کی اونچائی
 Sığa	گنجائش
 Taban alanı	بنیاد کا رقبہ
 Tabana etki eden kuvvet	بنیاد پر قوت
-Tahterevalli ve tork	جھूला اور ٹارک
+Tahterevalli ve tork	سیسا اور ٹارک
 Tam dalga (köprü)	پُل والا فل ویو
 Yarım dalga	ہاف ویو
 Taneciğin kütlesi	ذرے کی کمیت
@@ -4552,8 +4552,8 @@ Tek yarık	سنگل سلٹ
 Yarık	سلٹ
 Yarık genişliği	سلٹ کی چوڑائی
 Yarıklar arası uzaklık	سلٹ کے درمیان فاصلہ
-Tele uzaklık	तार سے فاصلہ
-Telin uzunluğu	तार کی لمبائی
+Tele uzaklık	تار سے فاصلہ
+Telin uzunluğu	تار کی لمبائی
 Tepe akımı	پیک کرنٹ
 Tepe gerilimi	پیک وولٹیج
 Toplam akım	کل کرنٹ
@@ -4641,8 +4641,8 @@ Analiz (ayrışma)	تحلیل (سڑنا)
 Sentez	ترکیب
 Yanma	جلنا
 Nötrleşme	غیر جانبدار کرنا
-Tekli yer değiştirme	سنگل ڈسপ্লেسمنٹ
-İkili yer değiştirme (çökelme)	ڈبل ڈسপ্লেسمنٹ (بارش)
+Tekli yer değiştirme	اکیلا تبادلہ
+İkili yer değiştirme (çökelme)	دوہرا تبادلہ (رسوب سازی)
 Apolar kovalent	غیر قطبی کوویلنٹ
 Polar kovalent	قطبی کوویلنٹ
 İyonik	آئونک
@@ -4708,7 +4708,7 @@ Renksiz	بے رنگ
 Isıtma	حرارت دینا
 Isıtılıyor	حرارت جاری ہے
 Isıt	حرارت دیں
-Soğut	ਠنڈا
+Soğut	ٹھنڈا
 Hacmi büyüt	حجم بڑھائیں
 Hacmi küçült	حجم کم کریں
 N₂ ekle	N₂ شامل کریں
@@ -4752,7 +4752,7 @@ Doymuş çözelti	سیر شدہ محلول
 Potasyum nitrat (KNO₃)	پوٹاشیم نائٹریٹ (KNO₃)
 Potasyum klorür (KCl)	پوٹاشیم کلورائیڈ (KCl)
 Yemek tuzu (NaCl)	کھانے کا نمک (NaCl)
-Karbondioksit gazı (CO₂)	کار্বন ڈائی آکسائیڈ گیس (CO₂)
+Karbondioksit gazı (CO₂)	کاربن ڈائی آکسائیڈ گیس (CO₂)
 Düşük sıcaklık	کم درجہ حرارت
 Yüksek sıcaklık	زیادہ درجہ حرارت
 Maxwell–Boltzmann dağılımı	میکسویل-بولتزمین تقسیم
@@ -5141,8 +5141,8 @@ Havuzcuk	رینل پیلس
 İdrar kanalı	پیشاب کی نالی
 Böbrek üstü bezi	ایڈرینل غدود
 Hipofiz	پیوٹویٹری غدود
-Tiroit	تھائرائয়েড
-Paratiroit	پیرا تھائرائয়েড
+Tiroit	تھائیرائیڈ
+Paratiroit	پیرا تھائیرائیڈ
 Timus	تھیمس
 Pankreas	لبلبہ
 Testis	ٹیسٹس
@@ -5150,7 +5150,7 @@ Endokrin bezler ve hormonlar	اینڈوکرائن غدود اور ہارمونز
 Vurgulanan bez	نمایاں غدود
 büyüme hormonu, TSH, ADH	گروتھ ہارمون، TSH، ADH
 tiroksin, kalsitonin	تھائرو آکسین، کیلسیٹونن
-parathormon	پیرا تھائرائয়েড ہارمون
+parathormon	پیرا تھائیرائیڈ ہارمون
 timosin	تھائموسن
 adrenalin, kortizol	ایڈرینالین، کارٹیسول
 insülin, glukagon	انسولین، گلوکاگون

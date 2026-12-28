@@ -3121,7 +3121,7 @@
     <string name="v56_help_texture_fill">Riempie a zona selezziunata cù a trama scelta in u culore di u pinneddu.</string>
     <string name="v56_transform">Trasfurmà</string>
     <string name="v56_tf_free">Gratuitu</string>
-    <string name="v56_tf_uniform">Uトーク</string>
+    <string name="v56_tf_uniform">Uniforme</string>
     <string name="v56_tf_distort">Distorce</string>
     <string name="v56_tf_warp">Sformà</string>
     <string name="v56_tf_advanced_mesh">Maglia avanzata</string>
@@ -4073,7 +4073,7 @@
     <string name="v64_fx_lens_invert">Inverte</string>
     <string name="v64_fx_lens_magnify">Ingrandà</string>
     <string name="v64_fx_lens_transparent">Trasparente</string>
-    <string name="v64_fx_fade_uniform">Uトーク</string>
+    <string name="v64_fx_fade_uniform">Uniforme</string>
     <string name="v64_fx_fade_linear">Lineare</string>
     <string name="v64_fx_fade_radial">Radiale</string>
     <string name="v64_fx_apply">Applicà</string>

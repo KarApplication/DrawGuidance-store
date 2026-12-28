@@ -1569,7 +1569,7 @@
     <string name="characters_empty">Tapali abantu bapalene ne fyo mulefwaya.</string>
     <string name="help_add_characters">Ilandikapo abantu ba fyakusekesha: imisango 15, ifinso 8, imyimikile 9; ukufwaya, ukusalulula no kumwenako.</string>
     <string name="add_templates">Ifipasho</string>
-    <string name="help_add_templates">Ifipimo fyapangwa kale ifya mabula ya fyakusekesha: amapanelo yalipangwa aya cine; aluleni ubukulu, ukukonkana no kulekanya, bikeni nelyo f型のuteni amapanelo.</string>
+    <string name="help_add_templates">Ifikope fya ma komiki ifyapekanya kale: amapanelo yapangwa yeka; aluleni ubukulu, ifyo yakonkana no kulekanya, lundeniko nelyo fumeniko amapanelo.</string>
     <string name="templates_title">Ifipasho</string>
     <string name="templates_hint">Saleni ifipimo kabili amapanelo yalabikwa pe bula. Aluleni ubukulu, ukukonkana no kulekanya mu ciputulwa ca Mapanelo.</string>
     <string name="templates_tab_pick">Ifipasho</string>

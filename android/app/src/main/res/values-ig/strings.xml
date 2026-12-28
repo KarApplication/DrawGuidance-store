@@ -146,7 +146,7 @@
     <string name="brush_cat_pattern">Ụkpụrụ</string>
     <string name="brush_cat_texture">Nhazi</string>
     <string name="brush_cat_halftone">Halftone</string>
-    <string name="brush_flow_label">Mgb урụ</string>
+    <string name="brush_flow_label">Mbugharị</string>
     <string name="brush_flow_hint">Agba a na-etinye na strok ọ bụla; na ọnụọgụ dị ala ọ na-agba ọchịchịrị ka strok na-agakọ</string>
     <string name="brush_strength_label">Ike strok</string>
     <string name="brush_strength_hint">Mkpụrụ: ọkpụrụkpụ strok, ọchịchịrị, na njupụta nhazi</string>
@@ -1235,7 +1235,7 @@
     <string name="tut_comic_p2">Ụdị Nhazi</string>
     <string name="tut_comic_p2_text">Ụdị nhazi peeji a kwadebere n\'otu mmetụ: eriri abụọ, ogige anọ, manga, webtoon… Anyị na-ahọrọ nnukwu ogige elu na obere ogige abụọ.</string>
     <string name="tut_comic_p3">Peni ink</string>
-    <string name="tut_comic_p3_text">Mkpịsị бэх na nke nwere ọnụ dị gịrịgịrị maka ahịrị mpụta nke komik; ahịrị na-adị gịrịgịrị site na nrụgide. Anyị na-ese dike anyị.</string>
+    <string name="tut_comic_p3_text">Inke na mkpịsị odee dị gịrịgịrị maka ahịrị mpụga akwụkwọ ọchị; ahịrị na-adị gịrịgịrị ka a pịrị ya aka. Anyị na-ese dike anyị.</string>
     <string name="tut_comic_p4">Ahịrị ọsọ na itinye uche</string>
     <string name="tut_comic_p4_text">Ahịrị ọsọ, ntinye uche, mgbawa, na mkpọtụ maka ngagharị na nkwusiri ike; a na-etinye ha n\'ime ogige ahọpụtara. Anyị na-agbakwunye ahịrị ntinye uche gburugburu dike ahụ.</string>
     <string name="tut_comic_text">Afụ ọnụ na ederede ụda mmetụta</string>
@@ -1325,7 +1325,7 @@
     <string name="help_graph_fill_under">Na-ete agba na mpaghara dị n\'okpuru eriri ngụkọta.</string>
     <string name="help_graph_key_points">Na-akara mkpọrọgwụ, elu, na ntụpọ njikọta.</string>
     <string name="help_image_vectorize">Na-atụgharị onyonyo ka ọ bụrụ ahịrị a pụrụ idezi (nwere ntọala nchọpụta ọnụ ọnụ).</string>
-    <string name="help_image_filter">Na-etinye nzacha komik na onyonyo ahụ (бэх, halftone, posterize…).</string>
+    <string name="help_image_filter">Na-etinye nza akwụkwọ ọchị na foto a (inke, halftone, posterize…).</string>
     <string name="help_bg_remove">Na-ewepụ okpuru onyonyo; metụ nlele anya aka iji tinye ma ọ bụ weghachi mpaghara.</string>
     <string name="help_image_effects">Na-etinye ọdịdị a kwadebere na mmezi dị ka nchapụta na ọdịiche na onyonyo ahụ.</string>
     <string name="help_diagram_theme">Na-agbanwe isiokwu agba nke eserese nhazi ahụ.</string>
@@ -3762,7 +3762,7 @@
     <string name="v59_filter_angle">Akụkụ</string>
     <string name="v59_filter_center_x">Ebe etiti (kwụ ọtọ)</string>
     <string name="v59_filter_center_y">Ebe etiti (vetikal)</string>
-    <string name="v59_filter_reseed">Gw паспор</string>
+    <string name="v59_filter_reseed">Gwakọta</string>
     <string name="v59_gm_title">Mapu gredianti</string>
     <string name="v59_gm_noir">Noir</string>
     <string name="v59_gm_sunset">Sunset</string>

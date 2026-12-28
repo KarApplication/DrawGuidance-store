@@ -340,9 +340,9 @@
     <string name="align_center">Вӑррипе</string>
     <string name="align_right">Сылфа</string>
     <string name="style_stroke_color">Йӗр тӗсӗ</string>
-    <string name="style_fill_color">Туsample тӗсӗ</string>
-    <string name="style_fill_none">Туsampleсӑр</string>
-    <string name="style_fill_on">Туsampleллӑ</string>
+    <string name="style_fill_color">Туллилетӳ тӗсӗ</string>
+    <string name="style_fill_none">Туллилетӳсӗр</string>
+    <string name="style_fill_on">Туллилетӳпе</string>
     <string name="style_stroke_width">Йӗр хулӑнӑшӗ</string>
     <string name="style_corner_radius">Кӗтес ҫавралӑшӗ</string>
     <string name="style_fill_opacity">Тултарӑш витӗр курӑмлӑхӗ</string>
@@ -498,7 +498,7 @@
     <string name="mode_image_edit">Ӳкерчӗке тӳрлет</string>
     <string name="mode_pen">Калам хатӗрӗ</string>
     <string name="shape_filled">Тултарнине хуш</string>
-    <string name="shape_fill_color">Туsample тӗсӗ</string>
+    <string name="shape_fill_color">Туллилетӳ тӗсӗ</string>
     <string name="add_formula">Формула хуш</string>
     <string name="add_pen">Калам хатӗрӗ (ҫул)</string>
     <string name="formula_picker_title">Формула хуш</string>
@@ -702,7 +702,7 @@
     <string name="stylus_tilt_hint">Стилуса таянтарсан кӑранташ, кӑмӑр тата пастель сарӑлаҫҫӗ тата ҫутӑлаҫҫӗ (таяну кӑтартакан стилуссем валли)</string>
     <string name="stylus_side_button">Аяккари тӳме — тӑрӑхлаткӑч</string>
     <string name="stylus_side_button_hint">Стилусӑн аяккари тӳмине пусса тӑрса мӗн ӳкернине пурне те тӑрӑхлатать; стилусӑн тӑрӑхлаткӑч вӗҫӗ яланах тӑрӑхлатать</string>
-    <string name="stylus_prediction">Куҫӑма умнaн курни</string>
+    <string name="stylus_prediction">Куҫӑма умнан курни</string>
     <string name="stylus_prediction_hint">Йӗр стилус вӗҫӗнчен юлмасӑр пытӑр тесе пӗр-ик миллисекунд умӑн шутласа вӑхӑтлӑха кӑтартать</string>
     <string name="stylus_low_latency">Юлмасӑр ӳкерни</string>
     <string name="stylus_low_latency_hint">Android 10 тата ҫӳлӗрех версисенче стилуспа тунӑ йӗрсем экрана кӗттермесӗр тухаҫҫӗ (вирлӗ мар киҫтӗсем валли)</string>
@@ -844,7 +844,7 @@
     <string name="order_forward">Малларах куҫар</string>
     <string name="order_backward">Каярах куҫар</string>
     <string name="order_front">Чи малла кӑлар</string>
-    <string name="order_back">Чи кая яphrase</string>
+    <string name="order_back">Каялла яр</string>
     <string name="order_title">Йӗрке (малта / кайра)</string>
     <string name="arrow_from_shape">Ҫак фигурӑран ҫӗнӗ сӑнӑ ӳкер</string>
     <string name="mode_hint_arrow_from">Сӑнӑ ӑҫта каймалли ҫӗре туртӑр е пусӑр · сӑнӑ фигурӑн хӗрринчен пуҫланать</string>
@@ -2758,7 +2758,7 @@
     <string name="v52_table_scope_all">Пурте</string>
     <string name="v52_table_scope_row">%1$d-мӗш йӗр</string>
     <string name="v52_table_scope_col">%1$s юпа</string>
-    <string name="v52_table_fill">Туsample тӗсӗ</string>
+    <string name="v52_table_fill">Туллилетӳ тӗсӗ</string>
     <string name="v52_table_text_color">Текст тӗсӗ</string>
     <string name="v52_table_border_color">Хӗррин тӗсӗ</string>
     <string name="v52_table_header_fill">Пуҫелӗк тӗсӗ</string>
@@ -3866,7 +3866,7 @@
     <string name="v59_bpc_MARKERS">Маркерсем</string>
     <string name="v59_bpc_PAINTING">Ӳкерни</string>
     <string name="v59_bp_title">Кисточка пуххисем</string>
-    <string name="v59_fill_gradient">Туsample / градиент</string>
+    <string name="v59_fill_gradient">Туллилетӳ / градиент</string>
     <string name="v59_anim_title">Анимаци пулӑшӑвӗ</string>
     <string name="v59_anim_hint">Кашни сий кадр пулать; умри тата малалли кадрсем вӑйсӑр курӑнаҫҫӗ.</string>
     <string name="v59_anim_frame">Кадр</string>

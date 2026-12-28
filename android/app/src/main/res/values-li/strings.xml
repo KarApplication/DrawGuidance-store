@@ -546,13 +546,13 @@
     <string name="image_vectorize">Vectorisere</string>
     <string name="mode_hint_image_edit">Sniej de aafbeelding biej, zèt ze óm nao \'ne vectorvorm of teiken e paad dräöverhaer mit de pen.</string>
     <string name="vectorize_title">Vectorisere</string>
-    <string name="vectorize_hint">De rendj van de aafbeelding waere herkènd en ómgezat nao bewirkbaar liene (gein vulling). De kins de puntje verplaatse mit Vorm bewirke, de b桿ging van de liene verangere en de vlake kleure mit Vlak völle.</string>
+    <string name="vectorize_hint">De renj van de aafbeilding weure gedetecteerd en ómgezat in bewirkbaar liene (gein vulling). Doe kans häör punte verplaatse mit Vorm bewirke, de bouter van de liene aanpasse en de gebejer kleure mit Gebeed völle.</string>
     <string name="vectorize_detail">Detail %1$d%%</string>
     <string name="vectorize_smooth">Vloiender make %1$d%%</string>
     <string name="vectorize_keep">Behawd ouch de aafbeelding</string>
     <string name="vectorize_apply">Vectorisere</string>
     <string name="vectorize_running">Aan \'t vectorisere…</string>
-    <string name="mode_hint_pen">Tik veur \'ne hook, sleip veur \'n b桿gpunkt; tik op \'t eësjte punkt óm \'t paad te sloete.</string>
+    <string name="mode_hint_pen">Tik veur \'nen hook toe te veuge, sleip veur \'n bögkpunt toe te veuge; tikke op \'t iëste punt sjlut \'t paad.</string>
     <string name="pen_finish">Paad aafsloete</string>
     <string name="pen_undo">Lètste punkt eweghaole</string>
     <string name="tab_layers">Laoge</string>
@@ -615,7 +615,7 @@
     <string name="mode_hint_vector_add">Tik op \'n lien: e punkt weurt dao toegeveug · tik op \'n laeg plek: vriej punkt</string>
     <string name="mode_hint_vector_connect">Tik op e punkt (of sleip vanaaf e punkt), den op \'n anger: \'n lien weurt tösje hen geteikend</string>
     <string name="mode_hint_vector_connect_next">Tik op \'t volgend punkt: de lien geit wiejer · tik weer op \'t beginpunkt: vaerdig</string>
-    <string name="mode_hint_vector_lines">Tik op \'n lien óm ze te selectere · middelste greep: b桿ging · eindgreep: helling</string>
+    <string name="mode_hint_vector_lines">Tik op \'n lien veur ze te selectere · middelste handjvaat: bógk · injhandjvaat: helling</string>
     <string name="vector_cut">Knippe</string>
     <string name="vector_delete">Wisse</string>
     <string name="edge_angle">Helling %1$d°</string>
@@ -624,7 +624,7 @@
     <string name="edge_horizontal">Horizontaal</string>
     <string name="edge_vertical">Verticaal</string>
     <string name="edge_straighten">Rèk make</string>
-    <string name="edge_handles_hint">Grepe: midde = b桿ging, eind = helling</string>
+    <string name="edge_handles_hint">Handjvater: midde = bógk, inj = helling</string>
     <string name="formula_next_slot">Volgend deil</string>
     <string name="formula_done">Formuul voltoeie</string>
     <string name="vectorize_min_length">Kórt liene eweghaole %1$d%%</string>
@@ -4148,7 +4148,7 @@
     <string name="v64_fx_no_target">Niks óm \'t effek op toe te passe</string>
     <string name="v64_fx_open">Kees effek</string>
     <string name="v64_table_grid_label">%1$d × %2$d</string>
-    <string name="v64_table_grid_hint">Sjlep of tik op \'t raster óm rieje en kelómme te keze. Gebroek de tスピellere hie-ónger veur \'n grótter tabel.</string>
+    <string name="v64_table_grid_hint">Drag or tap on the grid to choose rows and columns. Use the counters below for a larger table.</string>
     <string name="v64_table_row_remove">Lètste riej ewegdoon</string>
     <string name="v64_table_col_remove">Lètste kelóm ewegdoon</string>
     <string name="v64_kr_reference_hide">Referentie verberge</string>

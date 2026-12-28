@@ -1495,7 +1495,7 @@
     <string name="settings_tab_saving">Tomarkirin</string>
     <string name="settings_tab_connection">Girêdan</string>
     <string name="settings_tab_advanced">Pêşketî</string>
-    <string name="theme_palette_title">Rûk编写a rengan</string>
+    <string name="theme_palette_title">Mijara rengan</string>
     <string name="theme_palette_hint">Rengên sereke yên sepanê. Nivîs di her rûkê de tê xwendin.</string>
     <string name="theme_palette_lavender">Lavanta</string>
     <string name="theme_palette_ocean">Okyanûs</string>
@@ -2522,7 +2522,7 @@
     <string name="v51_practice_kind_copy">Bi nihêrtinê xêz bike</string>
     <string name="v51_practice_intro_copy">Li mînaka li quncikê binihêre û şiklê di çarçoveya bi xetên qetiyayî de xêz bike. Cih û mezinahî serbest in; hevsengî girîng e.</string>
     <string name="v51_practice_kind_timed">Xêzkirina bi demê re</string>
-    <string name="v51_practice_intro_timed">Berî ku dem biqede rêberê bişopîne. Dema ku tu xeta xwe ya yekem dikişînî hejmartin dest pê dike; زû qedandin xalên lezê qezenc dike.</string>
+    <string name="v51_practice_intro_timed">Berî ku dem biqede, rêberê bişopîne. Demjimêr bi xêza te ya yekem dest pê dike; zû qedandin puanên lezê dide te.</string>
     <string name="v51_practice_group_observe">Xêzkirina bi çavdêriyê</string>
     <string name="v51_practice_group_figures">Fîgur û portre</string>
     <string name="v51_practice_time_up">Dem qediya</string>
@@ -2714,7 +2714,7 @@
     <string name="v52_helpers_title">Kompozîsyon û dîtin</string>
     <string name="v52_helpers_short">Kompozîsyon</string>
     <string name="v52_helper_composition">Rêberê kompozîsyonê</string>
-    <string name="v52_helper_composition_hint">Mijara sereke deyne ser xetan û hevbڕînên wan; li ser kaxizê nayê tomarkirin.</string>
+    <string name="v52_helper_composition_hint">Mijara sereke deyne ser xêzan û xalên hevdubirîna wan; li ser kaxizê nayê tomarkirin.</string>
     <string name="v52_helper_none">Girtî</string>
     <string name="v52_helper_thirds">Rêzika sêyekan</string>
     <string name="v52_helper_golden">Rêjeya zêrîn</string>
@@ -3280,7 +3280,7 @@
     <string name="v56_repeat_mirror">Neynik</string>
     <string name="v56_repeat_step">Gav bi gav zêde bike</string>
     <string name="v56_repeat_count">Hejmar: %1$d</string>
-    <string name="v56_repeat_dx">水平 (Asoyî): %1$d</string>
+    <string name="v56_repeat_dx">Asoyî: %1$d</string>
     <string name="v56_repeat_dy">Stûnî: %1$d</string>
     <string name="v56_repeat_cols">Stûn: %1$d</string>
     <string name="v56_repeat_rows">Rêz: %1$d</string>

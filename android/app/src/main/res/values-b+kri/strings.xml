@@ -5,7 +5,7 @@
     <string name="canvas_list_title">Mi canvas dɛn</string>
     <string name="drawer_my_canvases">Mi canvas dɛn</string>
     <string name="drawer_settings">Sɛtin dɛn</string>
-    <string name="drawer_my_images">सेव dɛn</string>
+    <string name="drawer_my_images">Sevdin dɛn</string>
     <string name="new_canvas">Nyu canvas</string>
     <string name="empty_canvas_list">Yu nɔ gɛt kɔnvas yɛt. Tɔch “Nyu canvas” fɔ mek wan ɛn bigin.</string>
     <string name="canvas_count">Canvas dɛn: %1$d</string>
@@ -72,7 +72,7 @@
     <string name="image_saved_file_size_label">Fayl sayz</string>
     <string name="image_saved_location_label">Say we i de</string>
     <string name="image_size_line">%1$d×%2$d px · %3$s</string>
-    <string name="images_title">सेव dɛn</string>
+    <string name="images_title">Sevdin dɛn</string>
     <string name="images_count">%1$d fayl dɛn</string>
     <string name="images_empty">Natin nɔ sev yɛt. Yuz di Sev bɔtin fɔ sev canvas dɛn as PNG, JPEG, PDF ɔ CBZ; ɔl wetin yu sev de ya.</string>
     <string name="delete_image">Ires pikchɔ</string>
@@ -587,7 +587,7 @@
     <string name="autosave_hint">We i ɔf, yu kin sev di chenj dɛm wit Sev we de na di tɔp.</string>
     <string name="save_now">Sev</string>
     <string name="save_now_dirty">Sev (tin dɛm de we nɔ sev yet)</string>
-    <string name="saved_event">सेव dɛn</string>
+    <string name="saved_event">Sevdin dɛn</string>
     <string name="unsaved_title">Chenj dɛm we nɔ sev</string>
     <string name="unsaved_text">Sev insɛf dɔn ɔf. Yu want sev yu chenj dɛm bifo yu kɔmɔt?</string>
     <string name="unsaved_discard">Nɔ sev</string>
@@ -639,7 +639,7 @@
     <string name="vectorize_mode_lines_hint">Di midul pan dak layn dɛm de tɔn to wan gren layn (chakol, iŋk, skɛch dɛm).</string>
     <string name="vectorize_empty">Nɔ fɛn no layn na di pikchɔ; ingris di ditel.</string>
     <string name="tool_region_fill">Put kɔlɔ pan eria</string>
-    <string name="mode_hint_region_fill">Pik kɔlɔ ɛn tɔch wan eria we layn dɛm سراوند am; we yu tɔch eria we kɔlɔ dɔn de, i go chenj in kɔlɔ. Klia de kɔmɔt di eria in kɔlɔ.</string>
+    <string name="mode_hint_region_fill">Pik wan kɔlɔ ɛn tɔch wan eria we layn klos am; we yu tɔch eria we dɔn pɛnt, in kɔlɔ go chenj. Klia go pul di kɔlɔ kɔmɔt na di eria.</string>
     <string name="region_fill_clear">Klia</string>
     <string name="region_fill_custom">Ɔda kɔlɔ</string>
     <string name="region_open">Dis eria nɔ lɔk: tɔch ples we layn dɛm lɔk fayn.</string>

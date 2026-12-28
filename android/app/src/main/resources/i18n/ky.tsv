@@ -24,7 +24,7 @@
 3B eksen	3D октор
 3B model verisi değil	3D модель дайындары эмес
 3B modeller GLB'ye çevrilemedi	3D файлдарды GLB форматына которо алган жок
-3B şekil	3D фигуra
+3B şekil	3D фигура
 3B şekil tuvale uygulanamadı	3D фигураны кенепке колдоно алган жок
 3×3 matris	3×3 матрица
 4 · ÇÖZÜMLE	4 · ТАЛДОО
@@ -222,7 +222,7 @@ Bağlar	Байланыштар
 Bağlayıcı	Туташтыргыч
 Bağlı iki kutu	Туташкан эки куту
 Bağımsız olaylar	Көз карандысыз окуялар
-Bağırma balonu	Кыйкырык көбۈгү
+Bağırma balonu	Кыйкырык шарчасы
 Baş	Баш
 Baş bandı ve iki kulaklık	Баш боо жана эки кулакчын
 Baş dönmesi (sarmal)	Баш айлануу (спираль)
@@ -488,7 +488,7 @@ Dolmalık biber	Калемпир
 Domates	Помидор
 Domuz yüzü	Чочконун бет түзүлүшү
 Dondurma	Балмуздак
-Dondurma külahı	Балмуздак куוני
+Dondurma külahı	Балмуздак конусу
 Dosyada üçgen ağ bulunamadı	Файлдан үч бурчтуу тор табылган жок
 Doğa	Табият
 Doğa ve gökyüzü	Жаратылыш жана асман
@@ -636,7 +636,7 @@ Fen	Илим
 Figür	Фигура
 Fil	Пил
 Fil hortumu	Пилдин тумшугу
-Filtre uygulanamadı	Филтр колдоonлгон жок
+Filtre uygulanamadı	Филтр колдооnлгон жок
 Fincan ve tabak	Чөйчөк жана табакча
 Fizik	Физика
 Fizik · Kuvvet ve hareket	Физика · Күч жана кыймыл
@@ -752,7 +752,7 @@ Haftalık plan	Жумалык план
 Halka tatlı (donut)	Пончик
 Halka zinciri	Шакек чынжыры
 Halka, gövde, çapraz kol ve kıvrık uçlar	Шакек, вал, кайчылаш тилке жана ийри учтар
-Halkalar	Шүүrөлөр
+Halkalar	Шакекчелер
 Halkalı gezegen (Satürn)	Шүүrөлүү планета (Сатурн)
 Hap	Капсула
 Hap biçimli gövde, kule, periskop ve lomboz	Пил формасындагы дене, мунара, перископ жана иллюминатор
@@ -901,7 +901,7 @@ Karışım	Аралашма
 Kasa, kabin ve üç tekerlek	Жүк салуучу жай, кабина жана үч дөңгөлөк
 Kasa\nalüminyum	Корпус\nалюминий
 Kase biçimli fincan, kulp ve tabak	Чөйчөк сымал кружка, туткасы жана тарелкасы
-Kase biçimli hazne, ince sap ve taban	Чөйчөк сымал кружка, ичке сабы жана негиzi
+Kase biçimli hazne, ince sap ve taban	Чөйчөк сымал капкак, ичке сабак жана түп
 Kasırga (hortum)	Торнадо
 Katalog arama\nRPT-101 · 3p	Каталогдон издөө\nRPT-101 · 3p
 Katlı pasta ve üç mum	Кабаттуу торт жана үч шам
@@ -1294,7 +1294,7 @@ Pantolon	Шым
 Papatya	Бакдаана
 Papyon	Галстук-бабочка
 Parabol	Парабола
-Parabol (tepe noktası)	Парабола (теpe чекити)
+Parabol (tepe noktası)	Парабола (тере чекити)
 Parabolün tepe noktası	Параболанын төбө чекити
 Paralel ve meridyenler	Параллельдер жана меридиандар
 Paralel ışınlar odakta toplanır	Параллель нурлар фокуста кесилишет
@@ -1766,7 +1766,7 @@ Yandan sandalye: arkalık, oturak ve iki bacak	Капталынан карага
 Yandan spor ayakkabı ve taban	Капталынан караганда кеды жана таманы
 Yapay uydu	Жасалма спутник
 Yaprak	Жарак
-Yaprak (damarlı)	Жалбырак (дамarлуу)
+Yaprak (damarlı)	Жалбырак (тарамдуу)
 Yaprak, orta damar ve yan damarlar	Жалбырак, ортоңку тамыр жана каптал тамырлар
 Yapraklar	Жалбырактар
 Yapraklar 1	Жалбырактар 1
@@ -2377,7 +2377,7 @@ zırh	соот
 Çizgi grafiği	Сызыктуу диаграмма
 Çizgi roman	Чыгырма (комикс)
 Çizgi roman sayfası	Комикс барагы
-Çizgiden cisim oluşmadı: biraz daha uzun çizin	Штрихтен эч кандай объект түзүлгөн жок: бир аз узуunuраак тартыңыз
+Çizgiden cisim oluşmadı: biraz daha uzun çizin	Чийимден объект түзүлгөн жок: бир аз узунураак тартыңыз
 Çizgili kalıp, kabarık krema ve kiraz	Кырдуу каптал, жумшак глазурь жана алча
 Çizgili not	Сызыктуу нота
 Çizgili oval gövde, kanatlar ve iğne	Штрихтелген сүйрү дене, канаттар жана чагуучу
@@ -2426,7 +2426,7 @@ zırh	соот
 Önizleme	Алдын ала көрүү
 Ördek	Өрдөк
 Ördek gagası	Өрдөктүн тумшугу
-Örgü	Тоkuу
+Örgü	Токуу
 Örnek modeller eklenemedi	Үlgü үлгүлөрүн кошууга болбоду
 Örnekler	Үлгүлөр
 Örümcek	Жөргөмүш
@@ -2686,7 +2686,7 @@ Antik anahtar	Байыркы ачкыч
 Tılsım	Тұмар
 Ejderha yumurtası	Ажыдаардын жумурткасы
 Dürbün	Дүрбү
-Parmak izi	Мuska izi
+Parmak izi	Манжа изи
 Delil poşeti	Delil баштыгы
 Not defteri	Блокнот
 Gizli mektup	Жашыруун кат
@@ -2723,7 +2723,7 @@ Süt şişesi	Сүт бөтөлкөсү
 Kahve kupası	Кофе чынысы
 Kaya	Таш
 Yağmur damlası	Жамгыр тамчысы
-Pense	Кыசкыч
+Pense	Кычкач
 Testere	Араа
 Seyyar merdiven	Тепкич
 İp	Жип
@@ -3084,7 +3084,7 @@ HATA KAYNAKLARI	КАТА КӨЗДӨРҮ
 İkinci Dereceden Denklemler	Экинчи даражадагы теңдемелер
 Çalışma kâğıdı   ·   Ad: ______________   ·   Tarih: ________	Иш барагы   ·   Аты-жөнү: ______________   ·   Күнү: ________
 Hedef: ax² + bx + c = 0 denklemini çarpanlara ayırarak ve diskriminantla çözmek.	Максат: ax² + bx + c = 0 теңдемесин көбөйтүүчүлөргө ажыратуу жана дискриминант аркылуу чыгаруу.
-FORMÜLLER	ФОРМУЛԱЛАР
+FORMÜLLER	ФОРМУЛАЛАР
 Δ > 0: iki farklı kök   ·   Δ = 0: çakışık kök   ·   Δ < 0: gerçek kök yok	Δ > 0: эки ар башка тамыр   ·   Δ = 0: кош тамыр   ·   Δ < 0: реалдуу тамырлар жок
 ÇÖZÜMLÜ ÖRNEK	ЧӨЗҮЛГӨН МИСАЛ
 Ç = { 1, 3 }	S = { 1, 3 }
@@ -3402,7 +3402,7 @@ Batan güneş	Баткан күн
 Ufuk çizgisi, yarım güneş ve ışınlar	Горизонт сызыгы, жарым күн жана нурлар
 Rüzgâr	Шамал
 Ucu kıvrılan üç rüzgâr çizgisi	Учу тармал үч шамал сызыгы
-Kum tepeleri ve kaktüs	Кум төбөлөрү жана кaktus
+Kum tepeleri ve kaktüs	Кум дөбөлөрү жана кактус
 Dalgalı tepeler ve kollu kaktüs	Толкундуу кум төбөлөрү жана колдору бар кактус
 Kamp ateşi	Кемпир оту
 Ateş	От
@@ -3466,7 +3466,7 @@ El testeresi	Кол араа
 Dişli bıçak ve tutamak	Тиштүү жүз жана тутка
 Çapraz iki sap ve çene	Кайчылаш эки тутка жана жаактар
 Matkap	Бур
-Gövde, tutamak, uç	Корpus, тутка жана уч
+Gövde, tutamak, uç	Корпус, тутка жана уч
 Kulplu silindir kova ve damla	Тутқасы жана тамчысы бар цилиндr сымал чака
 Tencere	Казан
 Kapaklı tencere ve kulplar	Капкагы жана туткалары бар казан
@@ -3720,7 +3720,7 @@ Kenar güçlendirme	Четтерин күчөтүү
 Yerel kontrast	Жергиликтүү контраст
 Yüksek frekans güçlendirme	Жогорку жыштыкты күчөтүү
 Ortalama çıkarma	Орточо маанини алып салуу
-Gürültü ekle	Шуum кошуу
+Gürültü ekle	Ызы-чуу кошуу
 Gauss gürültüsü	Гаусс шуму
 Düzgün gürültü	Бир калыптагы шум
 Tuz-biber gürültüsü	Туз жана мурч шуму
@@ -3957,7 +3957,7 @@ Tane boyu	Данек өлчөмү
 Tarama aralığı	Штрихтер аралыгы
 Tek renk	Ак-кара
 Ters	Тескери кылуу
-Titreşim	Дитeрлөө
+Titreşim	Дитерлөө
 Tolerans	Ченем
 Ton aralığı	Тон диапазону
 Tram boyu	Экранын өлчөмү
@@ -4268,8 +4268,8 @@ Deliğin yüzeyden derinliği	Бетинен тешиктин тереңдиги
 Denge sıcaklığı	Тең салмактуулук температурасы
 Dengede	Тең салмактуу
 Depolanan enerji	Сакталган энергия
-Derin bölgedeki hız	Терең суudagy ылдамдык
-Sığ bölgedeki hız	Таяз суudagy ылдамдык
+Derin bölgedeki hız	Терең суудагы ылдамдык
+Sığ bölgedeki hız	Тайыз суудагы ылдамдык
 Destek ortada	Тирөөч ортодо
 Yük ortada	Жүк ортодо
 Kuvvet ortada	Күч ортодо
@@ -4920,7 +4920,7 @@ X'e bağlı çekinik	X хромосомасына байланышкан рец�
 Çekinik	Рецессивдүү
 Baskın	Доминанттуу
 Punnett karesi	Пуннетт торчосу
-Soyağacı	Сөйкө барак / Сoyağacı (Soyağacı)
+Soyağacı	Генеалогия
 Taşıyıcılar	Ташыгычтар
 Taşıyıcıları gizle	Ташыгычтарды жашыруу
 taşıyıcı	ташыгыч
@@ -4991,7 +4991,7 @@ Omurga	Омуртка
 Çene kemiği	Жак сөөгү
 Basamak sayısı	Даражалардын саны
 Baz sayısı 3'ün katı değil: sondaki bazlar okunmaz.	Нуклеотиддердин саны 3кө эселүү эмес: акыркылары окулбайт.
-Baz çifti	Антиген жуup / Базалык жуп
+Baz çifti	Негиздер жубу
 Bazın yeri	Антигендин орду
 Bazın yeri dizinin uzunluğundan büyük.	Бул орун тізмектин аягынан тышкары.
 Yeni baz	Жаңы антиген
@@ -5001,9 +5001,9 @@ Kodon üç harften oluşur ve yalnız A, U, G, C içerir. Örnek: AUG.	Кодо�
 DNA dizisinde yalnız A, T, G, C harfleri olabilir (en çok 30 baz). Hatalı harfler kırmızı.	DNA тізмеги A, T, G, C гана камтый алат (эң көп 30 нуклеотид). Туура эмес тамгалар кызыл.
 DNA dizisi	DNA тізмеги
 DNA eşlenmesi	DNA көбөйүшү
-DNA'dan ayrılma	DNAдан чыгуу
-DNA'nın girişi	DNAнын кириши
-Her DNA'da bir eski, bir yeni zincir	Ар бир DNAда бир эски жана бир жаңы тізмек болот
+DNA'dan ayrılma	DNАдан чыгуу
+DNA'nın girişi	DNАнын кириши
+Her DNA'da bir eski, bir yeni zincir	Ар бир DNАда бир эски жана бир жаңы тізмек болот
 Okazaki parçaları	Оказаки бөлүктөрү
 kesintisiz zincir	жетектөөчү тізмек
 helikaz	хеликаза
@@ -5035,9 +5035,9 @@ uyum	ылайыкташуу
 üreme	өсүү
 durağan	туруктуу
 ölüm	өлüm
-Başçık	Чоң казаan
+Başçık	Чоң казааn
 Sapçık	Сапча
-Taç yaprak	Таажы жаprак
+Taç yaprak	Желекче
 Çanak yaprak	Чөйчөк жапрак
 Dişicik tepesi	Энелик дөбөчөсү
 dişicik tepesi	энелик дөбөчөсү
@@ -5069,7 +5069,7 @@ Biyokütle	Биомасса
 Sayı	Сандар
 Ters piramit	Тескери пирамида
 Üreticilerdeki miktar	Өндүрүүчүлөрдөгү өлчөмү
-Üst basamağa geçen oran	Кийинki деңгээлге өткөн үлүш
+Üst basamağa geçen oran	Бөлүшүү кийинки деңгээлге өттү
 Bir basamaktan ötekine enerjinin genelde yaklaşık %10'u geçer; bu oran ondan çok uzak.	Көбүнчө энергиянын болжол менен 10% бир деңгээлден экинчисине өтөт; бул үлүш андан алда канча айырмаланат.
 Beyin sapı	Мээ сабы
 Beyincik	Мээче
@@ -5145,7 +5145,7 @@ Tiroit	Калкан сымал без
 Paratiroit	Калкан сымал бездин жанындагы без
 Timus	Тимус
 Pankreas	Панкреас
-Testis	Урук беzi
+Testis	Уруктук
 Endokrin bezler ve hormonlar	Эндокриндүү бездер жана гормондор
 Vurgulanan bez	Белгиленген без
 büyüme hormonu, TSH, ADH	өсүү гормону, TSH, ADH
@@ -5174,7 +5174,7 @@ Sert tabaka	Ак кабык
 Göz bebeği	Карачык
 Göz merceği	Линза
 Görme siniri	Көрүү нерви
-Kirpiksi cisim	Кирpик сымал тело
+Kirpiksi cisim	Киррик сымал тело
 Kornea	Кабыкча
 İris	Көз желеги
 Sarı benek	Сары так
@@ -5225,7 +5225,7 @@ Görüş alanının çapı	Көрүү талаасынын диаметри
 Hücrenin boyu	Клетканын узундугу
 Çap boyunca sığan hücre	Диаметр боюндагы клеткалар
 Mikroskopta büyütme ve ölçme	Микроскоптун чоңойтуусу жана өлчөө
-Işık mikroskobunda yaklaşık 1500 kattan sonra görüntü büyür ama yeni ayrıntı görünmez.	Жарык микроскоpунда 1500× ашкандан кийин сүрөт чоңойгону менен жаңы деталдарды көрсөтпөйт.
+Işık mikroskobunda yaklaşık 1500 kattan sonra görüntü büyür ama yeni ayrıntı görünmez.	Жарык микроскорунда 1500× ашкандан кийин сүрөт чоңойгону менен жаңы деталдарды көрсөтпөйт.
 Dış görünüm	Тышкы көрүнүшү
 Dış zar	Тышкы кабыкча
 İç zar	Ички кабыкча
@@ -5359,7 +5359,7 @@ epitel hücresi	эпителий клеткасы
 mikrovillus	микроворсинка
 lenf kılcalı	лимфа капилляры
 kan kılcalı	кан капилляры
-Biyoloji: hücre ve kalıtım	Биология: клетka жана тукум куучулук
+Biyoloji: hücre ve kalıtım	Биология: клетка жана тукум куучулук
 Biyoloji: ekoloji, bitki ve mikrop	Биология: экология, өсүмдүктөр жана микроорганизмдер
 Biyoloji: insan sistemleri	Биология: адамдын денесинин системалары
 Fotosentez daha hızlı: oksijen verilir	Фотосинтез тезирээк жүрөт: кычкылтек бөлүп чыгарылат

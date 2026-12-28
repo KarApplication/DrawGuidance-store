@@ -682,7 +682,7 @@ Grafik eğrileri	Grafik egrileri
 Grafik türleri\nRPT-131 · 5p	Grafik türleri\nRPT-131 · 5p
 Grafikler	Grafikler
 Granit	Granit
-Gri karakalem kağıdı	Boz k 特kâğıt
+Gri karakalem kağıdı	Boz kömür kâğıtı
 Grup	Zümlege al
 Gruplamak için en az iki parça seçin	Gruppalamaq içün eñ az eki parçanı saylañız
 GÖRSEL	VİZUAL
@@ -779,8 +779,8 @@ Haz 27	İyn 27
 Hazine haritası	Hazine haritası
 Hazine sandığı	Hazine sandığı
 Haziran	İyün
-Hazır çizimler	A健ır sızımlar
-Hazır şablon\nRPT-108 · 5p	A健ır şablon\nRPT-108 · 5s
+Hazır çizimler	Azır resimler
+Hazır şablon\nRPT-108 · 5p	Azır şablon\nRPT-108 · 5p
 Hedef tahtası	Nişan tahtası
 Hediye kutusu	Bahşış qutusı
 Helikopter	Vertolöt
@@ -1383,7 +1383,7 @@ Renk {0}	Renk {0}
 Reosta (devre sembolü)	Reostat (devre timsali)
 Resim kaydedilemedi	Resim saqlanamadı
 Resim vektörleştirilemedi	Resim vektorlaştırılalmadı
-Resim verisi yazılamadı	Resim verileri языlamadı
+Resim verisi yazılamadı	Resim verileri yazılıp olamadı
 Resimli hikaye kağıdı	Resimli ikâye kâğıtı
 Ribozomlar	Ribosomlar
 Robot kafası	Robot başı
@@ -2255,7 +2255,7 @@ taç	tac
 taç yaprak	tac yaprağı
 taş	taş
 taşıt	naqliye
-tek boynuzlu at	tek мüyüzli at
+tek boynuzlu at	birbuynuz
 teğet	toqunıcı
 top çubuk	top-tayaqçıq
 toplu taşıma	cemaat naqliyesi
@@ -3057,7 +3057,7 @@ Apple: Firebase'te Apple sağlayıcısı açık değil	Apple: Firebase içinde A
 Bu e-posta adresi Google hesabıyla kayıtlı; Google ile giriş yapın	Bu e-mail Google esabı ile qayd etildi; Google ile kiringiz
 Fizik · Dinamik · Ders notu	Fizika · Dinamika · Ders qaytları
 1. EYLEMSİZLİK YASASI	1. TURSUNLIK QANUNI
-Net kuvvet sıfırsa duran cisim durur, hareket eden cisim sabit hızla doğrusal hareketine devam eder.	Netice quvveti sıfır olsa, tınç tۇرğan cisim tınç qala, areketteki cisim ise tüz sızıq boyunca daimiy süratnen areketini devam ete.
+Net kuvvet sıfırsa duran cisim durur, hareket eden cisim sabit hızla doğrusal hareketine devam eder.	Net quvet sıfır olsa, tınç turğan cisim tınç qalır, areketteki cisim ise tüz sızıq boyunca sabitleşken tezliknen areketini devam ettirir.
 2. TEMEL YASA	2. ESAS QANUN
 Net kuvvet, kütle ile ivmenin çarpımına eşittir. Kuvvet ile ivme aynı yöndedir.	Netice quvveti kütle ile tezleşmeniñ çarpımına teñdir. Quvvet ve tezleşme bir yönde ola.
 3. ETKİ–TEPKİ YASASI	3. TESİR VE QARŞI TESİR QANUNI
@@ -3325,7 +3325,7 @@ At (yandan)	At (yandan körüniş)
 Tam hayvan	Tam ayvan
 Gövde, uzun boyun, baş, dört bacak ve kuyruk	Gevde, uzun boyun, baş, dört ayaq ve quyruq
 İnek (yandan)	Sıyır (yandan körüniş)
-Kutu gövde, lekeler, baş, boynuzlar ve bacaklar	Törtköl gevde, noqtalar, baş, мüyüzler ve ayaqlar
+Kutu gövde, lekeler, baş, boynuzlar ve bacaklar	Kutu kibi gövde, noqtalar, baş, buynuzlar ve ayaqlar
 Domuz (yandan)	Toñuz (yandan körüniş)
 Yuvarlak gövde, burun, kulak, kısa bacaklar, kıvrık kuyruk	Togalaq gevde, tumşuq, qulaq, qısqa ayaqlar ve buralğan quyruq
 Tavuk	Tavuq
@@ -3337,7 +3337,7 @@ Dik duran gövde, kıvrık gaga, uzun kuyruk ve dal	Tik gevde, qarmaq dimdik, uz
 Kartal (kanatlar açık)	Qartal (qanatları açıq)
 Geniş tüylü kanatlar, beyaz baş ve kuyruk	Keniş tüklü qanatlar, beyaz baş ve quyruq
 Geyik	Sığın
-İnce bacaklı gövde, boyun, dallı boynuzlar	İnce ayaqlı gevde, boyun ve budaqqlı мüyüzler
+İnce bacaklı gövde, boyun, dallı boynuzlar	İnce ayaqlı gövde, boyun ve budaq-budaq buynuzlar
 Deve	Deve
 İki hörgüç, uzun boyun ve bacaklar	Eki örgüç, uzun boyun ve ayaqlar
 Kanguru	Kenguru
@@ -3544,7 +3544,7 @@ Saat kulesi	Saat qullesi
 Uzun kule, saat kadranı ve sivri çatı	Yüksek qulle, tsiferblat ve süyri dam
 Ağaç gövdesi, platform, kulübe ve ip merdiven	Terek kütigi, platforma, kabaça ve ip narvan
 Dükkân	Dükân
-Tenteli dükkân, vitrin ve kapı	Kölgelikli, vitrinalı ve qapılı t突きkân
+Tenteli dükkân, vitrin ve kapı	Saçaqlı, vitrinalı ve qapılı dükân
 Çizgili konik çatı, bayrak ve giriş	Sızıqlı konus dam, bayraq ve kiriş
 Rüzgâr türbini	Yel turbinası
 İnce kule, göbek ve üç kanat	İnce qulle, vtulka ve üç qanat

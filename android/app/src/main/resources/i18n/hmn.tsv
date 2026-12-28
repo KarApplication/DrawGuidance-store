@@ -154,7 +154,7 @@ Açısal molekül (104,5°)	Molecule khoov (104.5°)
 Ağaç	Ntoo
 Ağaç (yuvarlak taç)	Tsob ntoo (taub hau kheej)
 Ağaç ev	Tsev saum ntoo
-Ağaç kabuğu	Tเปลือก ntoo
+Ağaç kabuğu	Tuv ntoo
 Ağu 41	Aug 41
 Ağır kapaklı göz: düz üst kapak, alt kapak ve yarım iris	Lub qhov muag tsaug zog: tawv muag saum tiaj, tawv muag qis, thiab ib nrab iris
 Ağırlık	Qhov hnyav
@@ -271,7 +271,7 @@ Beş loblu sivri akçaağaç yaprağı ve sapı	Nplooj maple tsib ceg taw qhia t
 Beş sivri uçlu taç	Kaus mom huab tais muaj tsib lub ntsiab
 Beş yapraklı çiçek, sap ve yaprak	Paj tsib nplooj, qia, thiab nplooj
 Beşgen prizma	Prism tsib ceg
-Beşik çatı	หลังคา Gable
+Beşik çatı	Vov tsev ob sab
 Beşik çatılı ev (iki nokta perspektifi)	Tsev vov tsev gable (ob qho kev pom)
 Beşik çatılı ev ve çatıda baca	Tsev vov tsev gable nrog lub qhov tso pa saum ru tsev
 Biber	Kua txob
@@ -314,7 +314,7 @@ Bohr atom modeli	Qauv atom Bohr
 Boru	Yeeb nkab
 Boynuz	Kub
 Boyun	Caj dab
-Boyuna dalga	Kคลื่น longitudinal
+Boyuna dalga	Nthwv dej ntev
 Bozuk GLB	GLB tsis zoo
 Bozuk GLB parçası	Tshooj GLB tsis zoo
 Bozuk bufferView	bufferView tsis zoo
@@ -594,7 +594,7 @@ Elma	Kua txob liab
 Elma ağacı	Tsob txiv duaj
 Elmas	Pob zeb diamond
 En az iki parça seçin (Parçalar panelinde kutucuklarla)	Xaiv yam tsawg ob ntu (siv cov npov hauv Ntu vaj huam sib luag)
-Enine dalga	Yคลo kab rov tav
+Enine dalga	Nthwv dej kab rov tav
 Erlenmeyer	Lub raj Erlenmeyer
 Eski portal\nelle darboğaz	Chaw qub\nqhov chaw txhaws
 Eski uygulamalar\nyönetim portalları	Cov app qub\nchaw tswj hwm
@@ -756,7 +756,7 @@ Halkalar	Cov nplhaib
 Halkalı gezegen (Satürn)	Ntiaj teb muaj nplhaib (Saturn)
 Hap	Tshuaj ntsiav
 Hap biçimli gövde, kule, periskop ve lomboz	Lub cev zoo li tshuaj ntsiav, pej thuam, periscope, thiab qhov rai puag ncig
-Hareket eden kolun izinde iç içe iki yay	Ob txoj kab nkhaus sib tซis tom qab ib txhais caj npab txav
+Hareket eden kolun izinde iç içe iki yay	Ob lub arc nyob hauv qab ntawm sab caj npab uas txav
 Hareketli makara (palanga)	Lub rooj zawj txav tau
 Harici .bin dosyası desteklenmiyor (GLB kullanın)	Tsis txhawb cov ntaub ntawv .bin sab nraud (siv GLB)
 Hasır örgü	Xov xyoob ntaub
@@ -984,7 +984,7 @@ Koni açınımı	Daim duab qhib ntawm lub khob khum
 Koni hacmi	Ntim ntawm lub khob khum
 Koni kesitleri	Cov seem txiav ntawm lub khob khum
 Konik cam şişe ve sıvı	Lub khob khum iav thiab kua tshuaj
-Konum iğnesi	Tusเข็ม qhia chaw
+Konum iğnesi	Koob qhia chaw
 Konuşma balonu	Npuas lus
 Koordinat düzlemi	Daim phiaj coordinate
 Koordinat ekseni	Kab coordinate
@@ -1052,12 +1052,12 @@ Kuş kanadı	Tis noog
 Kâse, iki kulp, ayak ve taban	Lub tais, ob lub tuav, tus kav, thiab lub hauv paus
 Kök formülü	Qauv zauv quadratic
 Kök formülü (Δ ile)	Qauv zauv quadratic (muaj Δ)
-Kökler toplamı ve çarpımı	Kev sib ntxiv thiab sib tคูณ ntawm cov cag
+Kökler toplamı ve çarpımı	Cov paus qhov txiaj ntsig ntxiv thiab muab faib
 Köpek	Aub
 Köpek (yandan)	Aub (saib sab xwb)
 Köpek kulağı (sarkık)	Pob ntseg aub (tswb)
 Köpek yüzü	Ntsej muag aub
-Köpekbalığı	Ntses tsฉลาม
+Köpekbalığı	Ntses shark
 Köprü	Tus choj
 Köşeli yuvarlak kaya	Pob zeb kaum puag ncig
 Kübik	Cubic
@@ -1115,7 +1115,7 @@ Liste	Cov npe
 Logaritma	Logarithm
 Logaritma tanımı	Lub ntsiab lus ntawm logarithm
 Logaritma: bölüm kuralı	Logarithm: txoj cai faib
-Logaritma: çarpım kuralı	Logarithm: txoj cai tคูณ
+Logaritma: çarpım kuralı	Logarithm: txoj cai muab faib
 Logaritma: üs kuralı	Logarithm: txoj cai fais fab
 Logaritmik fonksiyon	Kev ua haujlwm logarithmic
 Lokomotif, baca, kabin ve tekerlekler	Tsheb ciav hlau, kav tso pa, lub txee, thiab cov log
@@ -1619,7 +1619,7 @@ Ters fonksiyon	Kev ua haujlwm rov qab
 Ters matris (2×2)	Matrix rov qab (2×2)
 Ters orantı	Kev sib piv rov qab
 Ters üçgen külah, kafes çizgileri ve top	Lub khob khob peb ces kaum rov qab, cov kab waffle, thiab ib diav
-Testere dişi çatı	Vov tsevฟันเลื่อย
+Testere dişi çatı	Ru tsev hniav saws
 Tilki kuyruğu	Tsov tw
 Tilki yüzü	Ntsej muag tsov
 Titrek, dalgalı ağız çizgisi	Kab ncauj tshee tshee, nthwv dej
@@ -1701,10 +1701,10 @@ Uçan daire	Phaj ya
 Uçan daire (UFO)	Phaj ya (UFO)
 Uçan halı	Pam vov ya
 Uçan kuş	Noog ya
-Uçlar	Cov ntsia hlauแหลm
+Uçlar	Cov pos ntsuas
 Uçları kalkık tahta ve iki tekerlek	Daim phaj nrog ob sab kawg tsa thiab ob lub log
 Uçları kıvrık, iki yana açılan bıyık	Room txwv nrog cov lus xaus khoov, nthuav mus rau ob sab
-Uçları sivri, badem biçimli göz çerçevesi	Cov qauv qhov muag zoo li almond nrog cov ces kaumแหลm
+Uçları sivri, badem biçimli göz çerçevesi	Cov duab ncig ntawm qhov muag zoo li txiv ntoo almond nrog cov ces kaum ntse
 Uçları topuzlu iki anten	Ob lub kav hlau txais xov nrog lub taub hau kheej
 Uçları yuvarlak yatay kutu	Lub thawv kab rov tav nrog cov lus xaus puag ncig
 Uçtan uca 4000	Txij thaum pib mus txog thaum xaus 4000
@@ -1724,7 +1724,7 @@ Vazo ve çiçekler	Lub lauj kaub paj thiab paj
 Vektör	Vector
 Vektör eşitliği	Kev sib npaug ntawm vector
 Vektör toplama	Kev ntxiv vector
-Vektör toplamı	ผลรวม ntawm vector
+Vektör toplamı	Vector sib ntxiv
 Vektörleştirme iptal edildi	Kev hloov mus rau vector raug tso tseg
 Vektörün skalerle çarpımı	Kev muab scalar npaug rau vector
 Vektörün uzunluğu	Qhov ntev ntawm vector
@@ -1796,7 +1796,7 @@ Yassı, yuvarlak uçlu ördek gagası	Ncauj os tiaj, taub kheej
 Yatak	Txaj pw
 Yatay doğru ve eşit aralıklı çentikler	Kab rov tav nrog cov cim sib nrug sib npaug
 Yatay eksen üzerinde dalga	Vuag raws kab rov tav
-Yatay gövde ve sivri uç	Ncej kab rov tav thiab taubแหลm
+Yatay gövde ve sivri uç	Tus pas kab rov sau thiab qhov pait ntse
 Yatay kesir çizgisi, üstünde ve altında birer kutu	Kab feem kab rov tav nrog lub thawv saum thiab hauv qab
 Yatay sekiz (∞)	Tus lej yim kab rov tav (∞)
 Yatay şerit	Kab txaij kab rov tav
@@ -1861,13 +1861,13 @@ Yuvarlak gövde, baş, gaga, kanat ve bacaklar	Lub cev puag ncig, taub hau, qhov
 Yuvarlak gövde, emzik, kulp ve kapak	Lub cev puag ncig, qhov ncauj tso kua, tus tuav, thiab lub hau
 Yuvarlak gövde, gaga, kanat ve ayaklar	Lub cev puag ncig, qhov ncauj, tis, thiab taw
 Yuvarlak göz ve alt kısmında iris	Qhov muag puag ncig nrog lub ntsiab muag hauv qab
-Yuvarlak kabin, kuyruk, pervane ve kızaklar	Chav puag ncig,หาง, kiv cua, thiab cov khau daus
+Yuvarlak kabin, kuyruk, pervane ve kızaklar	Chav tsev puag ncig, tw, rotor, thiab taw
 Yuvarlak kabuk, orta çizgi, baş ve benekler	Plhaub puag ncig, kab nruab nrab, taub hau, thiab cov meej
 Yuvarlak kadran ve iki kayış	Lub ntsej muag teev puag ncig thiab ob txoj hlua
 Yuvarlak kadran, akrep ve yelkovan	Lub ntsej muag teev puag ncig, koob teev, thiab koob feeb
 Yuvarlak kafa, göz çukurları, burun ve dişler	Pob txha taub hau puag ncig, qhov muag, qhov ntswg, thiab hniav
 Yuvarlak kurabiye ve damla çikolatalar	Ncuav qab zib puag ncig nrog chocolate me me
-Yuvarlak kök, ince kuyruk ve yapraklar	Hauv paus puag ncig,หาง nyias, thiab nplooj
+Yuvarlak kök, ince kuyruk ve yapraklar	Cag puag ncig, tw me, thiab nplooj
 Yuvarlak köşeli dikdörtgen, ekran ve tuş	Plaub ceg kaum puag ncig, vijtsam, thiab khawm
 Yuvarlak masa	Rooj puag ncig
 Yuvarlak nar ve tepesinde taç	Txiv lws suav liab puag ncig nrog lub kaus mom saum
@@ -1887,8 +1887,8 @@ Yuvarlak yüz, iri gözler ve O biçimli ağız	Ntsej muag puag ncig, qhov muag 
 Yuvarlak üstlü gövde, cep ve askı	Lub cev nrog sab saum puag ncig, hnab ris, thiab hlua
 YÖNETİCİ	ADMIN
 YÜKLE	LOD
-Yön dizisi	ลำดับ kev taw qhia
-Yön tabelası	Cป้าย taw qhia
+Yön dizisi	Txheej txheem kev taw qhia
+Yön tabelası	Daim paib qhia kev
 Yönetici	Admin
 Yöneticiler	Cov Admin
 Yöntem	Txoj kev
@@ -1921,7 +1921,7 @@ Yırtık kenarlı kağıt	Ntawv npoo torn
 Zamanlanmış e-posta\nRPT-140 · 5p	Email teem sijhawm\nRPT-140 · 5p
 Zamansız hız denklemi	Qauv zauv kev ceev tsis cuam tshuam sijhawm
 Zar, çekirdek, çekirdekçik, mitokondriler ve ribozomlar	Membrane, nucleus, nucleolus, mitochondria, thiab ribosomes
-Zarf	Tซwv ntawv
+Zarf	Daim ntawv tso rau hnab
 Zayıf yönler	Cov ntsiab lus tsis muaj zog
 Zemin	Av
 Zikzak	Nkhaus nkhib
@@ -2024,7 +2024,7 @@ daire dilimi	feem voj voog
 dalga boyu	nthuav nthwv dej
 damıtma	kev rhaub lim
 dağ	roob
-deney tüpü	หลอด kuaj sim
+deney tüpü	raj kuaj
 deniz feneri	tsev teeb pom kev
 deniz kızı	ntxhais ntses
 deniz yıldızı	ntses hnub qub
@@ -2034,13 +2034,13 @@ desen verisi değil	tsis yog ntaub ntawv qauv
 destek ve hareket	kev txhawb thiab kev txav
 devre elemanı	feem fais fab
 değirmen	zeb
-değnek	ไม้ wand
+değnek	pas yees
 dik üçgen	peb kaum ncaj
 dikdörtgen	plaub fab xwm yeem ntev
 dikdörtgenler prizması	rectangular prism
 direnç	resistor
 dizüstü	lub laptop
-diş	ฟais
+diş	hniav
 diş eti	pos hniav
 dişicik	pistil
 dolaşım sistemi	kab ke ncig cov ntshav
@@ -2457,7 +2457,7 @@ zırh	ris tsho hlau
 Üstte geniş, altta iki kare	Ib lub thav duab dav saum thiab ob lub duab plaub ceg hauv qab
 Üstü dar, altı geniş armut ve sapı	Txiv pear nqaim saum thiab dav hauv qab, muaj qia
 Üstü kemerli pencere ve orta kayıt	Qhov rai saum khoov thiab kab faib nruab nrab
-Üstü sivri damla	Kua tee saumแหลm
+Üstü sivri damla	Yeej kua nrog sab saum ntse
 Üstü yarım daire kemerli kapı ve kolu	Qhov rooj saum khoov ib nrab, thiab nws qhov tuav
 Üstü çukur, yuvarlak elma, sap ve yaprak	Txiv apple kheej saum khawb me ntsis, qia, thiab nplooj
 Üzgün yüz	Ntsej muag tu siab
@@ -2542,12 +2542,12 @@ zırh	ris tsho hlau
 İki tekerlek, gövde ve gidon	Ob lub log, cev, thiab tuav
 İki tekerlek, üçgen kadro, sele ve gidon	Ob lub log, thav duab peb ceg, eeb, thiab tuav
 İki tepeli dağ, köşede güneş ve bulut	Roob ob lub ncov, nrog lub hnub thiab huab ntawm kaum
-İki ucu sivri oval limon	Txiv qaub oval nrog ob sabแหลm
-İki ucu sivri yatay ok	Xub kab rov tav nrog ob sabแหลm
+İki ucu sivri oval limon	Txiv qaub kheej kheej nrog ob sab ntse
+İki ucu sivri yatay ok	Xub kab rov sau nrog ob sab ntse
 İki uzun oval kulak	Ob lub pob ntseg oval ntev
 İki uç tel arasında zikzak	Kab zigzag nruab nrab ntawm ob txoj xaim kawg
 İki yamuk cam ve köprü	Ob lub iav trapezoid thiab tus choj
-İki yana kavisli, sivri boynuzlar	Kubแหลm khoov mus rau ob sab
+İki yana kavisli, sivri boynuzlar	Kub ntse khoov rau ob sab
 İki yanı çukur disk biçiminde kan hücresi	Chav ntshav zoo li lub phaj ob sab nkhaus
 İki yayla sınırlı mercek ve asal eksen	Iav tsom xam muab txwv los ntawm ob txoj kab khoov, thiab kab loj
 İki yuvarlak cam ve köprü	Ob lub iav kheej kheej thiab tus choj
@@ -2827,14 +2827,14 @@ Yürüyor	Taug kev
 Koşuyor	Tab tom khiav
 Oturuyor	Zaum
 El sallıyor	Co tes
-İşaret ediyor	Tช taw
-Kollar kavuşturmuş	Gก tes
+İşaret ediyor	Taw qhia
+Kollar kavuşturmuş	Paus tes
 Zıplıyor	Dhia
 Düşünüyor	Xav
 Webtoon	Webtoon
 Türler	Cov hom
 Tek büyük panel	Ib daim vaj loj
-İki panel (üst üste)	Ob daim vaj (tsซ ua ke)
+İki panel (üst üste)	Ob lub vaj huam sib luag (sau saum)
 İki panel (yan yana)	Ob daim vaj (nyob ib sab)
 Üç panel (şerit)	Peb daim vaj (kab tav)
 Üç panel (büyük üstte)	Peb daim vaj (loj saum toj)
@@ -2856,7 +2856,7 @@ Korku	Kev ntshai
 Öfkeli bağırma	Qw npau taws
 Kararlı	Tsaus ntuj nti
 Alaycı	Kwv yees siab
-Şok olmuş	ตก siab
+Şok olmuş	Poob siab
 Heyecanlı	Zoo siab heev
 Saldırıyor	Ntaus
 Yumruk atıyor	Xu nrig
@@ -3370,7 +3370,7 @@ Baş, sarkık kulaklar, oturan gövde ve ön patiler	Taub hau, pob ntseg dai, ce
 Kedi (uzanan)	Miv (pw)
 Uzun yatık gövde, kulaklı baş ve kuyruk	Cev pw ntev, taub hau muaj pob ntseg, thiab tw
 Çam ağacı (katlı)	Ntoo thuv (muaj theem)
-Üst üste üç üçgen kat ve gövde	Peb theem duab peb ceg tซซb thiab pob tw ntoo
+Üst üste üç üçgen kat ve gövde	Peb theem duab peb ceg sau saum thiab lub cev ntoo
 Söğüt ağacı	Ntoo willow
 Gövde, yuvarlak taç ve sarkan dallar	Pob tw ntoo, kauv ntoo kheej, thiab ceg ntoo rwb
 Yer seviyesinde kabarık yuvarlak çalı	Tsob ntoo me me kheej xua ntawm pem teb
@@ -3585,7 +3585,7 @@ Karalanmış koyu bulut ve şimşek	Huab tsaus muaj kab ntsuab thiab xob laim
 Karşılıklı konuşma	Kev sib tham
 İki konuşma balonu, kuyrukları karşılıklı	Ob lub npuas lus uas muaj tw tig sib ntsib
 Ölçekli tüp ve hazne	Kav ntsuas qhov ntau thiab lub qhov ntim
-Alarm (çalan saat)	Moos tswbปลุก (tswb nrov)
+Alarm (çalan saat)	Tswb (moos nrov)
 Zilli saat ve titreşim çizgileri	Moos muaj tswb thiab cov kab tshee
 Para kesesi	Lub hnab nyiaj
 Bağlı kese ve para simgesi	Hnab khi thiab cim nyiaj
@@ -3740,7 +3740,7 @@ Akrilik boya	Acrylic Duab
 Pastel	Xim pastel
 Kuru boya	Xaum Xim
 Karakalem eskiz	Xaum Sketch
-Kömür kalem	Pถam
+Kömür kalem	Kuv kua
 Mürekkep çizim	Xim Qhuav Duab
 Kalem ve mürekkep	Mem Zaum thiab Xim Qhuav
 Manga	Manga
@@ -4032,7 +4032,7 @@ b kenarı	Sab b
 c katsayısı	Tus lej c
 c kenarı	Sab c
 Çap	Txoj kab nruab nrab
-Çekilen ip	เชือก rub
+Çekilen ip	Txoj hlua raug rub
 Çevre	Kev ncig
 İlk hız	Kev ceev thaum pib
 İp uzunluğu	Qhov ntev ntawm txoj hlua
@@ -4190,7 +4190,7 @@ Açısal momentumun korunması	Kev txuag lub zog angular momentum
 Ağırlıkların toplamı	Tag nrho cov qhov hnyav
 Basit harmonik hareketin enerjisi	Zog ntawm kev txav harmonic yooj yim
 Basınç–hacim diyagramı	Daim duab qhia zog nias–ntim
-Batan hacim	Qhov ntim n効 qab dej
+Batan hacim	Qhov ntim nqus dej
 Batar	Raus dej
 Yüzer	Ntab dej
 Bağlama	Kev sib txuas
@@ -4278,7 +4278,7 @@ Değeri gizle	Zais tus nqi
 Okuma alıştırması	Kev xyaum nyeem ntawv
 Dielektrik katsayısı	Qhov dielectric tsis hloov
 Dik	Sawv ncaj
-Yatık	Tแp
+Yatık	Ca
 Dinamometre	Ntsuas zog ntawm kab noob qes
 Direnç devresi kurucu	Tus tsim lub voj voog resistor
 Dirençler (+ seri, // paralel)	Cov resistor (+ series, // parallel)
@@ -5303,7 +5303,7 @@ oksijenli solunumla ATP üretir	ua kom muaj ATP los ntawm kev ua pa aerobic
 protein sentezler	tsim cov protein
 madde taşır, protein ve yağ üretir	thauj cov khoom, tsim cov protein thiab lipid
 salgıları paketler	pob cov kua tso tawm
-hücre içi sindirim yapar	yย cov zaub mov hauv lub cell
+hücre içi sindirim yapar	yos zaub mov hauv lub cell
 fotosentezle besin üretir	tsim zaub mov los ntawm photosynthesis
 su ve madde depolar	khaws dej thiab cov khoom
 iğ ipliklerini oluşturur	tsim cov spindle fibre
@@ -5689,7 +5689,7 @@ Köşelerde ve merkezde atom: Fe, Na, W	Cov atom nyob ntawm cov kaum thiab hauv 
 Yüzey merkezli kübik (fcc)	Face-centred cubic (fcc)
 Köşelerde ve yüzlerde atom: Cu, Al, Au	Cov atom nyob ntawm cov kaum thiab cov ntsej muag: Cu, Al, Au
 Sıkı istifli altıgen (hcp)	Hexagonal close-packed (hcp)
-ABAB dizilen katmanlar: Mg, Zn, Ti	Cov txheej tซaws ABAB: Mg, Zn, Ti
+ABAB dizilen katmanlar: Mg, Zn, Ti	Cov txheej txheej sau ABAB: Mg, Zn, Ti
 Koordinasyon sayısı 6 : 6; birim hücrede 4 Na⁺ ve 4 Cl⁻	Tus naj npawb coordination 6 : 6; 4 Na⁺ thiab 4 Cl⁻ rau ib unit cell
 Koordinasyon sayısı 8 : 8; birim hücrede 1 Cs⁺ ve 1 Cl⁻	Tus naj npawb coordination 8 : 8; 1 Cs⁺ thiab 1 Cl⁻ rau ib unit cell
 Koordinasyon sayısı 4; birim hücrede 8 karbon; doluluk %34	Tus naj npawb coordination 4; 8 carbon rau ib unit cell; ntim 34%

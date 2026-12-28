@@ -716,7 +716,7 @@
     <string name="pdf_range_to">கடைசி பக்கம்</string>
     <string name="pdf_range_hint">1 முதல் %1$d வரை</string>
     <string name="pdf_paper">தாள் அளவு</string>
-    <string name="pdf_paper_canvas">கانவாஸ் விகிதம்</string>
+    <string name="pdf_paper_canvas">கேன்வாஸ் விகிதம்</string>
     <string name="pdf_orientation">திசை</string>
     <string name="pdf_orientation_auto">தானியங்கி</string>
     <string name="pdf_orientation_portrait">உருவப்படம்</string>
@@ -1327,7 +1327,7 @@
     <string name="help_image_vectorize">படத்தைத் திருத்தக்கூடிய கோடுகளாக மாற்றுகிறது (விளிம்பு கண்டறிதல் அமைப்புகளுடன்).</string>
     <string name="help_image_filter">படத்திற்கு காமிக்ஸ் வடிப்பான்களைப் பயன்படுத்துகிறது (மை, அரைநிறம், போஸ்டரைஸ்...).</string>
     <string name="help_bg_remove">படத்தின் பின்னணியை நீக்குகிறது; பகுதிகளைச் சேர்க்க அல்லது மீட்டெடுக்க முன்னோட்டத்தைத் தட்டவும்.</string>
-    <string name="help_image_effects">பிரகாசம் மற்றும் კონტრாஸ்ட் போன்ற தயாரான தோற்றங்களையும் சரிசெய்தல்களையும் படத்திற்குப் பயன்படுத்துகிறது.</string>
+    <string name="help_image_effects">பிரகாசம் மற்றும் மாறுபாடு போன்ற ஆயத்த தோற்றங்களையும் மாற்றங்களையும் படத்திற்குப் பயன்படுத்தும்.</string>
     <string name="help_diagram_theme">வரைபடத்தின் வண்ண தீமை மாற்றுகிறது.</string>
     <string name="help_diagram_add_step">வரைபடத்திற்கு புதிய படியைச் சேர்க்கிறது.</string>
     <string name="help_diagram_add_arrow">இரண்டு படிகளுக்கு இடையில் ஒரு அம்புக்குறியைச் சேர்க்கிறது: முதலில் தொடக்கப் படியைத் தட்டவும், பின்னர் இலக்கு படியைத் தட்டவும்.</string>
@@ -1340,7 +1340,7 @@
     <string name="help_zoom_fit">காகிதத்தை திரைக்குப் பொருத்துகிறது (பெரிதாக்குதலை மீட்டமைக்கிறது).</string>
     <string name="help_mode_draw">வரை: நீங்கள் தூரிகை மூலம் வரைகிறீர்கள்; மேல் மெனுவில் தூரிகை, அழிப்பான், பெயிண்ட் மற்றும் பேனல்கள் உள்ளன.</string>
     <string name="help_mode_select">தேர்ந்தெடு: கூறுகளைத் தட்டுவதன் மூலமோ அல்லது ஒரு சட்டகத்தை வரைவதன் மூலமோ தேர்ந்தெடுக்கவும்; தேர்வு மூலம் நீங்கள் நகலெடுக்கலாம், மறைக்கலாம் அல்லது நீக்கலாம்.</string>
-    <string name="help_mode_add">சேർ: வடிவங்கள், உரை, படங்கள், 3D வடிவங்கள் (மற்றும் கேன்வாஸ் வகையைப் பொறுத்து சூத்திரங்கள், வரைபடங்கள், பலூன்கள்...) ஆகியவற்றைச் சேர்க்கிறது.</string>
+    <string name="help_mode_add">சேர்: வடிவங்கள், உரை, படங்கள், 3D வடிவங்களைச் சேர்க்கும் (கேன்வாஸ் வகையைப் பொறுத்து சூத்திரங்கள், வரைபடங்கள், பலூன்கள்...).</string>
     <string name="help_mode_edit_pick">திருத்து: நீங்கள் தட்டும் உறுப்பின் எடிட்டரைத் திறக்கிறது; சுழற்று, அளவிடு, செதுக்கு.</string>
     <string name="help_mode_move">நகர்த்து: இழுப்பதன் மூலமோ அல்லது அச்சு பொத்தான்கள் மூலமோ தேர்வை நகர்த்துகிறீர்கள்.</string>
     <string name="help_mode_expand">விரிவாக்கு: காகிதத்தின் விளிம்புகளில் இருந்து பெரிதாக்குகிறது அல்லது அதன் அளவை உள்ளிட உங்களை அனுமதிக்கிறது.</string>
@@ -1361,7 +1361,7 @@
     <string name="help_ink_smooth">தேர்ந்தெடுக்கப்பட்ட வரைபடத்தில் உள்ள நடுக்கங்களை மெதுவாக்குகிறது.</string>
     <string name="help_ink_correct">தேர்ந்தெடுக்கப்பட்ட வரைபடத்தை நேர்த்தியான வடிவமாக அல்லது உரையாக மாற்றும் பரிந்துரையைக் கொண்டுவருகிறது.</string>
     <string name="help_ink_correct_multi">தேர்ந்தெடுக்கப்பட்ட அனைத்து வரைபடங்களுக்கும் திருத்தப் பரிந்துரையைக் கொண்டுவருகிறது; ஒரே தட்டலில் அனைத்தையும் சரிசெய்கிறது.</string>
-    <string name="help_formula_change">வேறൊരു தயாரிக்கப்பட்ட சூத்திரத்தைத் தேர்ந்தெடுக்கிறது.</string>
+    <string name="help_formula_change">வேறு ஒரு ஆயத்த சூத்திரத்தைத் தேர்ந்தெடுக்கும்.</string>
     <string name="help_pen_undo">பேனா பாதையின் கடைசிப் புள்ளியை நீக்குகிறது.</string>
     <string name="help_pen_finish">பேனா பாதையை முடித்து அதை கேன்வாஸில் சேர்க்கிறது.</string>
     <string name="help_rotate_minus">தேர்வை 15° இடதுபுறமாகச் சுழற்றுகிறது.</string>
@@ -1508,7 +1508,7 @@
     <string name="consent_create_account">கணக்கை உருவாக்கு</string>
     <string name="legal_close">முடிந்தது</string>
     <string name="simple_shape_edit">வடிவத்தைத் திருத்து</string>
-    <string name="help_simple_shape_edit">ஒரு வடிவத்தின் சில புள்ளிகளை இழுப்பதன் மூலம் அதை மாற்றியமைக்கவும். ஒரு வடிவம் தேர்ந்தெடுக்கப்பட்டிருந்தால் உடнே திறக்கும்; இல்லையெனில் ஒரு வடிவத்தைத் தட்டவும்.</string>
+    <string name="help_simple_shape_edit">ஒரு வடிவத்தின் சில புள்ளிகளை இழுத்து அதன் வடிவத்தை மாற்றவும். வடிவம் தேர்ந்தெடுக்கப்பட்டிருந்தால் உடனடியாகத் திறக்கும்; இல்லையெனில் ஒரு வடிவத்தைத் தட்டவும்.</string>
     <string name="vector_simplify">குறைந்த புள்ளிகள்</string>
     <string name="help_vector_simplify">வடிவத்தின் தோற்றத்தை மாற்றாமல் புள்ளிகளின் எண்ணிக்கையைக் குறைக்கிறது, இதனால் மற்றவற்றை எளிதாக இழுக்க முடியும்.</string>
     <string name="shape_search_hint">வடிவம் அல்லது பொருளின் பெயரைத் தட்டச்சு செய்யவும்</string>
@@ -1724,7 +1724,7 @@
     <string name="challenge_tip_next">குறிப்பு</string>
     <string name="challenge_mascot_cd">பெயிண்டி, ஒரு குறிப்புக்குத் தட்டவும்</string>
     <string name="challenge_passed_title">நிலை கடக்கப்பட்டது!</string>
-    <string name="challenge_failed_title">जवळजवळ आलात! (கிட்டத்தட்ட வந்துவிட்டீர்கள்!)</string>
+    <string name="challenge_failed_title">கிட்டத்தட்ட முடிந்தது!</string>
     <string name="challenge_passed_say">அருமையான வேலை! அடுத்த நிலை உங்களுக்காகக் காத்திருக்கிறது.</string>
     <string name="challenge_passed_say_3">அற்புதம்! நீங்கள் மூன்று நட்சத்திரங்களையும் பெற்றுவிட்டீர்கள்!</string>
     <string name="challenge_failed_say">இந்த நிலையைக் கடக்க உங்களுக்கு %1$d புள்ளிகள் தேவை. மீண்டும் முயற்சிக்கவும், இந்த முறை இன்னும் சிறப்பாக இருக்கும்!</string>
@@ -1766,7 +1766,7 @@
     <string name="v39_sub_upgrade">Premium-க்கு மேம்படுத்து</string>
     <string name="v39_sub_need_sign_in">உங்கள் திட்டத்தை மாற்ற Google மூலம் உள்நுழையவும்.</string>
     <string name="v39_sub_store_unavailable">இந்தச் சாதனத்தில் Google Play கிடைக்கவில்லை.</string>
-    <string name="v39_sub_restore">வாங்கляயை மீட்டமை</string>
+    <string name="v39_sub_restore">வாங்கியவைகளை மீட்டெடு</string>
     <string name="v39_sub_manage">Google Play-ல் சந்தாவை நிர்வகிக்கவும்</string>
     <string name="v39_sub_st_active">செயலில் உள்ளது</string>
     <string name="v39_sub_st_grace">கட்டணம் நிலுவையில் உள்ளது (அவகாசக் காலம்)</string>
@@ -1786,7 +1786,7 @@
     <string name="v39_sub_msg_verify_failed">வாங்குதலைச் சரிபார்க்க முடியவில்லை.</string>
     <string name="v39_sub_msg_offline">இணைய இணைப்பு இல்லை.</string>
     <string name="v39_sub_msg_nothing">மீட்டெடுக்க வாங்குதல்கள் எதுவும் இல்லை.</string>
-    <string name="v39_sub_msg_restored">வாங்கля மீட்டமைக்கப்பட்டன.</string>
+    <string name="v39_sub_msg_restored">வாங்கியவை மீட்டெடுக்கப்பட்டன.</string>
     <string name="v39_sub_msg_refreshed">சந்தா புதுப்பிக்கப்பட்டது.</string>
     <string name="v39_sub_msg_owned">இந்தச் சந்தா உங்களிடம் ஏற்கனவே உள்ளது.</string>
     <string name="v39_sub_msg_error">ஏதோ தவறாகிவிட்டது.</string>
@@ -1797,7 +1797,7 @@
     <string name="v39_home_premium_cta">திட்டங்களைக் காண்க</string>
     <string name="v39_challenge_title">சவாலை வரைக</string>
     <string name="v39_challenge_body_new">Boyacık உங்களுக்காகக் காத்திருக்கிறார்! வரைதல் சவாலைத் தொடங்கி நிலைகளைக் கடப்பது எப்படி?</string>
-    <string name="v39_challenge_continue">தொடரുക</string>
+    <string name="v39_challenge_continue">தொடரவும்</string>
     <string name="v39_challenge_resume">உங்கள் நிலையிலிருந்து தொடரவும் (%1$d)</string>
     <string name="sync_merged_title">ஒத்திசை</string>
     <string name="sync_last">கடைசி ஒத்திசைவு: %1$s</string>
@@ -2064,7 +2064,7 @@
     <string name="tut40_ruler_bar">வகை, அலகு மற்றும் அளவு</string>
     <string name="tut40_ruler_bar_text">அதன் வகையைத் தேர்ந்தெடுக்க ஆட்சியருக்கு அடுத்த பொத்தான்களைப் பயன்படுத்தவும்: நேரான ஆட்சியர், கோணமாக்கி, செங்கோட்டு முக்கோணம், திசைகாட்டி, நீள்வட்ட டெம்ப்ளேட் அல்லது பிரெஞ்சு வளைவு. மற்ற முனையில் உள்ள பொத்தான் அலகு (மிமீ, செமீ, இன்ச், பிக்சல்) மற்றும் அளவை (1:1, 1:2, 1:5…) மாற்றுகிறது; முடித்தல் என்பதும் அங்கேயும் உள்ளது.</string>
     <string name="tut40_ruler_draw">விளிம்பில் வரையவும்</string>
-    <string name="tut40_ruler_draw_text">ஆட்சியரின் விளிம்பிற்கு அருகில் வரையவும்: கோடு விளிம்பைப் பின்தொடர்ந்து 완벽மாக நேராக வெளிவருகிறது. நீங்கள் முடித்ததும், முடி என்பதைத் தட்டவும்.</string>
+    <string name="tut40_ruler_draw_text">அளவுகோலின் விளிம்பிற்கு அருகில் வரையவும்: கோடு விளிம்பைப் பின்பற்றி நேர்த்தியாக நேராக வரும். முடித்ததும், \'முடி\' என்பதைத் தட்டவும்.</string>
     <string name="tut40_template">வடிவ டெம்ப்ளேட்</string>
     <string name="tut40_template_text">Draw வரிசையில் Shape டெம்ப்ளேட் பொத்தானைத் தட்டவும்: கேன்வாஸில் உள்ள வடிவத்தைத் தட்டவும் அல்லது நூலகத்திலிருந்து ஒன்றைத் தேர்ந்தெடுக்கவும். டெம்ப்ளேட்டின் விளிம்பிற்கு அருகில் வரைவதன் மூலம் வடிவ நகலெடுக்கவும். நாம் ஒரு நட்சத்திரத்தை வரைகிறோம்.</string>
     <string name="tut40_save">சேமி: CMYK மற்றும் இருப்பிடம்</string>
@@ -2084,7 +2084,7 @@
     <string name="tut40_diagram_bg">பின்னணியுடன் அல்லது பின்னணி இல்லாமல் வரைபடங்கள்</string>
     <string name="tut40_diagram_bg_text">வரைபடத்தைச் சேர்க்கும்போது, ​​அதன் பெட்டிகளை நிரப்பப்பட்டதாக அல்லது வெளிப்படையானதாக மாற்ற பின்னணி விருப்பத்தைப் பயன்படுத்தவும்; ஒரு வெளிப்படையான வரைபடம் காகிதத்தின் கோிகளை மறைக்காது. ஒவ்வொன்றிலும் ஒன்றைச் சேர்க்கிறோம்.</string>
     <string name="tut40_single">ஒற்றை-ஸ்ட்ரோக் பரிந்துரை</string>
-    <string name="tut40_single_text">பெரியதாக இருந்தால் ஒரு ஒற்றை ஸ்ட்ரோக் கூட பரிந்துரை বেলூனைப் பெறும். பலூனைத் தட்டவும் மற்றும் ஸ்ட்ரோக் சுத்தமாக மாறும். நாங்கள் ஒரு பெரிய வட்டத்தை வரைகிறோம்.</string>
+    <string name="tut40_single_text">ஒற்றைக் கோடாக இருந்தாலும், அது போதுமான அளவு பெரியதாக இருந்தால் பரிந்துரை பலூன் தோன்றும். பலூனைத் தட்டினால் கோடு நேர்த்தியாக மாறும். நாம் ஒரு பெரிய வட்டத்தை வரைகிறோம்.</string>
     <string name="tut40_hint_single">ஒற்றை-ஸ்ட்ரோக் பரிந்துரை: அதைத் தட்டவும் மற்றும் ஸ்ட்ரோக் சுத்தமாக மாறும்.</string>
     <string name="tut40_art_b3_text">முதலில் நீங்கள் பெயிண்ட் செய்ய விரும்பும் உறுப்பைத் தேர்ந்தெடுக்கவும், பின்னர் பெயிண்ட் வாளியைக் கொண்டு அதன் உள்ளே நிரப்பவும்; எதுவும் தேர்ந்தெடுக்கப்படவில்லை என்றால் அது காகிதத்தை வர்ணம் தீட்டுகிறது. திட நிறம் அல்லது சாய்வு. நாம் வானத்திற்கு சூரிய அஸ்தமன சாய்வைக் கொடுக்கிறோம்.</string>
     <string name="tut40_art_a5_text">தேர்வை இழுக்கவும் அல்லது அம்பு பொத்தான்களுடன் 1-10 பிக்சல்களால் அதைத் தள்ளவும்; ஒரு உறுப்பை 5 விநாடிகள் வைத்திருப்பதும் நகர்வை இயக்குகிறது. மலர்களின் பின்னால் உள்ள இடத்திற்கு சூரியனைக் கீழே இறக்குகிறோம்.</string>
@@ -2958,10 +2958,10 @@
     <string name="v53_tone_skin">தோல் டோன்</string>
     <string name="v53_tone_skin_use">மெல்லிய புள்ளிகள்: முகம் மற்றும் தோல் நிழல்</string>
     <string name="v53_tone_sky">வானம் கிரேடியன்ட்</string>
-    <string name="v53_tone_sky_use">கீழே மங்கлаகும் புள்ளிகள்: வானம், ஒளி குறைவு</string>
+    <string name="v53_tone_sky_use">கீழ்நோக்கி மங்கும் புள்ளிகள்: வானம், ஒளி குறைவு</string>
     <string name="v53_tone_soft_shadow">மென்மையான நிழல்</string>
     <string name="v53_tone_soft_shadow_use">30% புள்ளிகள்: உடைகள் மற்றும் பொருள் நிழல்கள்</string>
-    <string name="v53_tone_sparkle">மಿನுமினுப்புகள்</string>
+    <string name="v53_tone_sparkle">மின்னல்கள்</string>
     <string name="v53_tone_sparkle_use">பாராட்டுகள், மகிழ்ச்சி, அழகு (கிராசிரா)</string>
     <string name="v53_tone_stars">நட்சத்திரங்கள்</string>
     <string name="v53_tone_stars_use">இரவு, மேஜிக், கனவுகள்</string>
@@ -2972,7 +2972,7 @@
     <string name="v53_tone_zigzag">ஜிக்ஜாக்</string>
     <string name="v53_tone_zigzag_use">ஆற்றல், பதற்றம், மின்சாரம்</string>
     <string name="v53_tones">திரை டோன்கள்</string>
-    <string name="v53_tones_hint">திரை டோன்கள் நிழல், ஒளி மற்றும் அமைப்பைச் சேர்க்கின்றன. தேர்ந்தெடுக்கப்பட்ட வடிவம் அல்லது பேனலில் প্রয়োগ කරන්න, அல்லது புதிய டோன் பகுதியைச் செருகவும்.</string>
+    <string name="v53_tones_hint">ஸ்கிரீண்டோன்கள் நிழல், ஒளி மற்றும் அமைப்பைச் சேர்க்கின்றன. தேர்ந்தெடுக்கப்பட்ட வடிவம் அல்லது பேனலுக்குப் பயன்படுத்தவும், அல்லது புதிய டோன் பகுதியைச் செருகவும்.</string>
     <string name="v53_ungroup">குழுவை நீக்கு</string>
     <string name="v53_sg_airplane">விமானம்</string>
     <string name="v53_sg_backpack">முதுக்குப் பை</string>
@@ -3443,7 +3443,7 @@
     <string name="v56_tut_blend_t">அடுக்கு முறைகள்</string>
     <string name="v56_tut_blend_b">அடுக்குகள் குழுவில் ஒரு அடுக்கின் கலவை முறையைத் தேர்ந்தெடுக்கவும். பெருக்கல் அடுக்கில் உள்ள நிழல் அதற்குப் கீழே உள்ள வண்ணங்களை இருட்டடிக்கும்.</string>
     <string name="sk3_intro_title">3D வரைபடத்திற்கு உங்களை வரவேற்கிறோம்</string>
-    <string name="sk3_intro_draw">வரை: பேனா அல்லது விரலால் தெரியும் தளத்தில் வரையவும். இரண்டு விரல்கள் காட்சியைச் சுழற்றும்; விரைவான இரண்டு விரல் தட்டுதல் செயல்தவிርக்கும்.</string>
+    <string name="sk3_intro_draw">வரை: பேனா அல்லது விரலால் புலப்படும் தளத்தில் வரையவும். இரண்டு விரல்களால் காட்சியை சுழற்றலாம்; இரண்டு விரல்களால் வேகமாகத் தட்டினால் செயல்தவிர்க்கப்படும்.</string>
     <string name="sk3_intro_plane">தளம்: முன், பக்க அல்லது மேல் என்பதைத் தேர்ந்தெடுக்கவும், அல்லது தளத்தை அங்கு பொருத்த முகப்பு அல்லது கோட்டு முனையைத் தட்டவும்.</string>
     <string name="sk3_intro_shape">தேர்ந்தெடு மற்றும் சேர்: கோடுகள் மற்றும் திடப் பொருட்களை நகர்த்தி சுழற்றுங்கள், உதவி கனசதுரங்கள், உருளைகள் மற்றும் கோளங்களைச் சேர்க்கவும். நிரப்புதல் கருவி மூடிய கோடுகளுக்கு வண்ணம் தீட்டுகிறது.</string>
     <string name="sk3_intro_view">காட்சி: டூன் அல்லது கோடுகள் மட்டும், ஒளி மற்றும் பின்னணியைத் தேர்ந்தெடுக்கவும். மெனுவிலிருந்து படத்தை சேமிக்கவும், சுழலும் வீடியோ அல்லது கான்வாஸில் சேர்க்கவும்.</string>
@@ -3729,7 +3729,7 @@
     <string name="v59_privacy_options_hint">விளம்பரங்களுக்கு நீங்கள் அளித்த ஒப்புதலை மதிப்பாய்வு செய்யவும் அல்லது மாற்றவும்.</string>
     <string name="v59_shape_new">புதியது</string>
     <string name="v59_account_save_changes">மாற்றங்களைச் சேமி</string>
-    <string name="v59_account_discard">நتபடுத்து</string>
+    <string name="v59_account_discard">நிராகரி</string>
     <string name="v59_account_unsaved_badge">சேமிக்கப்படாத மாற்றங்கள் உள்ளன</string>
     <string name="v59_account_unsaved_title">சேமிக்கப்படாத மாற்றங்கள்</string>
     <string name="v59_account_unsaved_text">கணக்கு விவரங்களில் நீங்கள் செய்த மாற்றங்கள் சேமிக்கப்படவில்லை. வெளியேறும் முன் அவற்றைச் சேமிக்க விரும்புகிறீர்களா?</string>
@@ -3779,7 +3779,7 @@
     <string name="v59_mask_done">முகமூடி முடிந்தது</string>
     <string name="v59_mask_off">முகமூடி முடக்கப்பட்டுள்ளது</string>
     <string name="v59_mask_delete">முகமூடியை நீக்கு</string>
-    <string name="v59_mask_hint">முகமூடியைத் திருத்துகிறது: கருப்பு மறைக்கிறது, வெள்ளை வெளிப்படுத்துகிறது, சாம்பல் அரை-স্বচ্ছமாக மாற்றுகிறது. அழிப்பான் மறைக்கப்பட்ட பகுதிகளைத் திரும்பக் கொண்டுவருகிறது.</string>
+    <string name="v59_mask_hint">மாஸ்க்கைத் திருத்துதல்: கருப்பு மறைக்கும், வெள்ளை காட்டும், சாம்பல் பகுதி ஒளிபுகும் தன்மையாக்கும். அழிப்பான் மறைக்கப்பட்ட பகுதிகளை மீண்டும் கொண்டுவரும்.</string>
     <string name="v59_mask_badge">முகமூடி</string>
     <string name="v59_tl_tab">நேர இடைவெளி</string>
     <string name="v59_tl_hint">திறந்த பக்கம் எவ்வாறு வரையப்பட்டது என்பதைத் தொடக்கம் முதல் முடிவு வரை வீடியோவாகப் பதிவு செய்கிறது (வழிகாட்டிகள் நீங்கலாக). முடிக்கப்பட்ட படம் இறுதியில் 2 வினாடிகளுக்கு அப்படியே இருக்கும்.</string>
@@ -3858,7 +3858,7 @@
     <string name="v59_bp_pt_palette_knife">பலேட் கத்தி</string>
     <string name="v59_bp_pt_thick_oil">தடித்த எண்ணெய்</string>
     <string name="v59_bp_pt_thick_rake">தடித்த ரேக்</string>
-    <string name="v59_bp_pt_thin_hairs">மெல்லிய முடികൾ</string>
+    <string name="v59_bp_pt_thin_hairs">மெல்லிய முடிகள்</string>
     <string name="v59_bp_pt_velocity_splatter">வேகச் சிதறல்</string>
     <string name="v59_bpc_PENCILS">பென்சில்கள்</string>
     <string name="v59_bpc_INKING">மை தீட்டுதல்</string>
@@ -4040,7 +4040,7 @@
     <string name="v64_vt_join_need">இணைக்க திறந்த பாதைகளைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="v64_fx_title">வெக்டர் விளைவுகள்</string>
     <string name="v64_fx_blend">கலப்பு</string>
-    <string name="v64_fx_contour">轮廓</string>
+    <string name="v64_fx_contour">விளிம்புக் கோடு</string>
     <string name="v64_fx_push_pull">தள்ளி இழுத்தல்</string>
     <string name="v64_fx_zipper">ஜிப்பர்</string>
     <string name="v64_fx_twister">சுழல்வி</string>
@@ -4159,7 +4159,7 @@
     <string name="v64_fx_clear_live">விளைவுகளை அகற்று</string>
     <string name="v64_sci_syntax">இந்த எழுத்துருவைப் படிக்க முடியாது</string>
     <string name="v64_sci_unknown_symbol">\"%1$s\" ஒரு உறுப்பு அல்ல</string>
-    <string name="v64_sci_unsupported_element">এখানে %1$s சதுர அடைப்புக்குறிகளுக்குள் எழுதப்பட வேண்டும்</string>
+    <string name="v64_sci_unsupported_element">இங்கு %1$s சதுர அடைப்புக்குறிக்குள் எழுதப்பட வேண்டும்</string>
     <string name="v64_sci_too_large">மூலக்கூறு வரைவதற்கு மிகவும் பெரியது</string>
     <string name="v64_sci_charge">அயனியின் மின்னூட்டம் கட்டமைப்போடு பொருந்தவில்லை</string>
     <string name="v64_sci_unknown_name">இந்தப் பெயர் அடையாளம் காணப்படவில்லை</string>
@@ -4221,7 +4221,7 @@
     <string name="v64_mol_groups">செயல்பாட்டுக் குழுக்கள்</string>
     <string name="v64_mol_geometry">வடிவவியல் மற்றும் கோணம்</string>
     <string name="v64_mol_polarity">துருவமுனைப்பு (δ)</string>
-    <string name="v64_mol_composition">শחוז રચனை</string>
+    <string name="v64_mol_composition">சதவீத இயைபு</string>
     <string name="v64_mol_newman">நியூமன்</string>
     <string name="v64_mol_fischer">பிபிஷர்</string>
     <string name="v64_mol_haworth">ஹாவொர்த்</string>
@@ -4267,7 +4267,7 @@
     <string name="v64_pa_fps">கட்டக வீதம்</string>
     <string name="v64_pa_fps_n">%1$d fps</string>
     <string name="v64_pa_loop">எப்போதும் சுழலச் செய்</string>
-    <string name="v64_pa_clear">স্বচ্ছ பின்னணி</string>
+    <string name="v64_pa_clear">வெளிப்படையான பின்னணி</string>
     <string name="v64_pa_quality">தரம்</string>
     <string name="v64_pa_q_small">சிறிய கோப்பு</string>
     <string name="v64_pa_q_balanced">சமநிலையான</string>

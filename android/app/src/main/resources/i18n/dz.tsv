@@ -57,7 +57,7 @@ Akış şeması	རྒྱུན་རིམ་དཔེ་རིས།
 Alet	ལག་ཆས།
 Alt eğimi dik, üst eğimi yatık kırık çatı	འོག་ཕྱོགས་གཟར་དྲགས་དང་ གོང་ཕྱོགས་གདལ་བའི་ཐོག་ཁེབས་ཆག་པོ།
 Alt kol	ལག་ངར།
-Alt koni	འོག་གི་ཟུར་གསུམ་錐དབྱིབས།
+Alt koni	འོག་གི་ཟུར་གསུམ་སྦུབས་གཟུགས།
 Alt ve üst tabanı farklı yarıçaplı	མཐའ་སྐོར་ཚད་མ་འདྲ་བའི་འོག་དང་གོང་གི་གཞི།
 Altyapı\nAndroid · JVM	གཞི་རྟེན་མཁོ་ཆས།\nAndroid · JVM
 Altı kollu, uçları çatallı kar tanesi	རྩེ་མོ་ཁ་གྱེས་པའི་ཡན་ལག་དྲུག་ལྡན་ཁངས་མེ།
@@ -1296,8 +1296,8 @@ Papyon	ལྕེ་འཕྱང་དཀྱིས་ཐག
 Parabol	པེ་ར་བོ་ལ།
 Parabol (tepe noktası)	པེ་ར་བོ་ལ་ (རྩེ་མོ)
 Parabolün tepe noktası	པེ་ར་བོ་ལའི་རྩེ་མོ
-Paralel ve meridyenler	ཐིག་ས متوازི་དང་གཞུང་ཐིག
-Paralel ışınlar odakta toplanır	ཐིག་ས متوازི་ཚུ་ འདུ་གནས་ཁར་འཛོམས་ཨིན
+Paralel ve meridyenler	ཐིག་མཉམ་དང་ གཞུང་ཐིག
+Paralel ışınlar odakta toplanır	ཐིག་མཉམ་འོད་ཟེར་ཚུ་ འདུ་གནས་ཁར་འཛོམས་ཨིན།
 Parke taşı	རྡོ་ཧྲིལ་རྡོ
 Parlak yüzeyde dört bölmeli pencere yansıması	འོད་ཅན་གྱི་ངོས་ལུ་ སྒོ་སྒྲིག་ཁང་མིག་བཞི་ཅན་གྱི་གཟུགས་བརྙན
 Parlama (lucaflect)	འོད་འཚེར (lucaflect)
@@ -1712,7 +1712,7 @@ Uçtan uca test	མཐའ་ལས་མཐའ་ཚུན་བརྟག་ཞ�
 Uçurtma	བྱ་འཕིར།
 Uçuşan ter damlaları (plewd)	འཕུར་ལྡིང་རྔུལ་ནག་ཐིགས་པ
 Uğur böceği	བཀྲ་ཤིས་འབུབ
-V biçimli kurdele ve yuvarlak madalya	V-དབྱིབས་ཀྱི་དར་གボンདང་རྟགས་མ་ཟླུམ་པོ
+V biçimli kurdele ve yuvarlak madalya	V-དབྱིབས་ལྡན་པའི་ལན་བུ་དང་ སྒོར་སྒོར་རྟགས་མ།
 VERİ	གནས་སྡུད
 VERİ PLATFORMU	གནས་སྡུད་གདན་ཁྲི
 VUUUŞ	ཧུའུཤ
@@ -2365,7 +2365,7 @@ zırh	ཁྲབ|
 Çemberin çevresi	སྒོར་ཐིག་མཐའ་འཁོར|
 Çenede sivri sakal	ཀོས་ཀོར་རྒྱ་རྩེ་རྣོ་བ|
 Çeneyi saran U biçimli sakal	ཀོས་ཀོ་བསྐོར་བའི་ U དབྱིབས་རྒྱ་རྩེ|
-Çift koni ve eğik düzlem (elips)	ཟུར་གསུམ་錐གཉིས་དང་གསེག་ངོས (སྒོ་ང་དབྱིབས)|
+Çift koni ve eğik düzlem (elips)	ཟུར་གསུམ་སྦུབས་གཟུགས་ཉིས་ལྡབ་དང་གསེག་སྙོམས་ངོས། (སྒོང་དབྱིབས)
 Çift nota	ཟུང་སྦྲགས་རོལ་དབྱངས|
 Çift taraflı eşitsizlik	ཕྱོགས་གཉིས་མཉམ་མེད|
 Çift yönlü ok	མདའ་རྩེ་གཉིས་ལྡན|
@@ -2444,7 +2444,7 @@ zırh	ཁྲབ|
 Üssün üssü	དབང་ཐོག་དབང་ཚད
 Üst ekmek, marul, köfte ve alt ekmek	སྟེང་གི་བག་ལེབ ལོ་འདབ ཤ་གཟེར དང་འོག་གི་བག་ལེབ
 Üst kol	ལག་ངར་གོང་མ
-Üst koni	སྟེང་གི་ཟུར་གསུམ་錐གཟུགས
+Üst koni	སྟེང་གི་ཟུར་གསུམ་སྦུབས་གཟུགས།
 Üst yarısı camlı kapı, cam bölmeleri ve kol	སྟེང་ཕྱེད་ཤེལ་སྒོ་ཅན་གྱི་སྒོ་དང་ ཤེལ་དུམ་ ལག་བཟུང
 Üst üste dört kitap	བརྩེགས་ཡོད་པའི་དེབ་བཞི
 Üst üste iki-üç kartopu, havuç burun ve düğmeler	བརྩེགས་ཡོད་པའི་ཁངས་རིལ་གཉིས་སམ་གསུམ ལ་ཕུག་དམར་པོའི་སྣ་དང་ ཨེབ་རྟགས
@@ -3510,7 +3510,7 @@ Armut gövde, uzun sap, perdeler	ལི་དབྱིབས་གཟུགས�
 Zil ve baget	རོལ་མོ་དང་རྔ་དབྱུག
 Ayaklı zil ve çapraz bagetler	སྟེགས་ཁའི་རོལ་མོ་དང་རྒྱ་གྲམ་རྔ་དབྱུག
 Hoparlör	སྐད་སྦོམ་གཏང་འཕྲུལ
-Kutu, büyük ve küçük koni	སྒམ་དང་ ཟུར་གསུམ་錐གཟུགས་ཆེ་ཆུང
+Kutu, büyük ve küçük koni	སྒྲོམ་དང་ ཟུར་གསུམ་སྦུབས་གཟུགས་ཆེ་ཆུང་།
 Voleybol topu	བོ་ལི་བཱོལ
 Daire ve kavisli üç dilim	སྒོར་ཐིག་དང་འཁྱོག་པའི་ངོས་གསུམ
 Amerikan futbolu topu	ཨ་མེ་རི་ཀཱན་ཕུཊ་བཱོལ
@@ -5164,7 +5164,7 @@ strese ve tehlikeye hazırlar	སེམས་ངལ་དང་ཉེན་ཁ�
 kan şekerini düzenler	ཁྲག་ནང་གི་ཀ་ར་ཚད་འཛིན་འབདཝ་ཨིན།
 dişi üreme sistemini düzenler	ཨམ་སྲུའི་སྐྱེ་འཕེལ་ལམ་ལུགས་ཚད་འཛིན་འབདཝ་ཨིན།
 erkek üreme sistemini düzenler	ཕོ་སྐྱེས་ཀྱི་སྐྱེ་འཕེལ་ལམ་ལུགས་ཚད་འཛིན་འབདཝ་ཨིན།
-Büyük oluk	འخدུར་ཆེན་པོ།
+Büyük oluk	ཀོང་ཆེན།
 Hidrojen bağları	ཧའི་ཌོ་ཇཱན་མཐུད་ལམ།
 Şeker–fosfat omurgası	ཀ་ར་-ཕོས་ཕེཊ་གི་རྐང་ཚིགས།
 CO₂ derişimi	CO₂ གར་ཚད།

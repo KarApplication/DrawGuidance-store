@@ -390,7 +390,7 @@
     <string name="save_location_hint">Локацијата и стандардната резолуција може да се смени во Поставки.</string>
     <string name="image_saved_more">Вкупно зачувани слики: %1$d (по една на страница)</string>
     <string name="export_section_title">Зачувување слики</string>
-    <string name="export_section_description">Паcката каде што се зачувуваат сликите, плус стандардната резолуција и формат на дијалогот за зачувување.</string>
+    <string name="export_section_description">Паската каде што се зачувуваат сликите, плус стандардната резолуција и формат на дијалогот за зачувување.</string>
     <string name="export_location_label">Папка за зачувување</string>
     <string name="export_album_label">Албум во галеријата (Pictures/…)</string>
     <string name="export_album_saved">Албумот е зачуван</string>
@@ -639,7 +639,7 @@
     <string name="vectorize_mode_lines_hint">Центарот на темните линии станува една линија (јаглен, мастило, скици).</string>
     <string name="vectorize_empty">Не се пронајдени линии на сликата; зголемете ги деталите.</string>
     <string name="tool_region_fill">Пополни област</string>
-    <string name="mode_hint_region_fill">Изберете боја и допрете област затворена со линии; со допирање на обоена област се менува нејзината боја. Исчисти ја брише бојата на областa.</string>
+    <string name="mode_hint_region_fill">Изберете боја и допрете област затворена со линии; со допирање на обоена област се менува нејзината боја. Исчисти ја брише бојата на областа.</string>
     <string name="region_fill_clear">Исчисти</string>
     <string name="region_fill_custom">Друга боја</string>
     <string name="region_open">Оваа област не е затворена: допрете точка затворена со линии.</string>
@@ -904,7 +904,7 @@
     <string name="model3d_image_fit">Вклопи во модел</string>
     <string name="model3d_image_current">Тековен приказ</string>
     <string name="model3d_image_format">Формат</string>
-    <string name="model3d_image_smooth">Антиалиasing</string>
+    <string name="model3d_image_smooth">Антиалиаsing</string>
     <string name="model3d_image_smooth_low">Ниско</string>
     <string name="model3d_image_smooth_mid">Средно</string>
     <string name="model3d_image_smooth_high">Висока</string>
@@ -2914,7 +2914,7 @@
     <string name="v53_text_section">Текст</string>
     <string name="v53_text_size">Големина на текст</string>
     <string name="v53_thicker">Задебели</string>
-    <string name="v53_thinner">Понаisувај</string>
+    <string name="v53_thinner">Потенко</string>
     <string name="v53_tone_angle">Агол</string>
     <string name="v53_tone_apply">Примени на изборот</string>
     <string name="v53_tone_apply_hint">Кога е избран панел или затворена форма, „Примени на изборот“ ја исполнува со тонот.</string>
@@ -3002,7 +3002,7 @@
     <string name="v53_sg_ship">Брод</string>
     <string name="v53_sg_sofa">Канапе</string>
     <string name="v53_sg_street_1p">Улица (една точка)</string>
-    <string name="v53_sg_teapot">Чajник</string>
+    <string name="v53_sg_teapot">Чајник</string>
     <string name="v53_sg_tower">Кула</string>
     <string name="v53_sg_umbrella">Чадр</string>
     <string name="v53_sg_wine_glass">Чаша со стебленце</string>
@@ -4027,7 +4027,7 @@
     <string name="v64_vt_join">Спој на агли</string>
     <string name="v64_vt_size">Големина</string>
     <string name="v64_vt_strength">Јачина</string>
-    <string name="v64_vt_invert_width">Понаisувај</string>
+    <string name="v64_vt_invert_width">Потенко</string>
     <string name="v64_vt_invert_twirl">Обратно</string>
     <string name="v64_vt_close_polygon">Затвори и избери</string>
     <string name="v64_vt_undo_point">Отстрани ја последната точка</string>

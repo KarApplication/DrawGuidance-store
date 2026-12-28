@@ -1621,7 +1621,7 @@
     <string name="storage_exports">ꯑꯦꯛꯁꯄꯣꯔ꯭ꯇꯁꯤꯡ</string>
     <string name="storage_cache">ꯀꯦꯁ</string>
     <string name="storage_limit">ꯀꯦꯁꯀꯤ ꯄꯨꯡꯐꯝ</string>
-    <string name="storage_limit_hint">ꯂꯤꯃꯤꯠ ꯍꯦꯟꯈ꯭ꯔꯕꯗꯤ,  আꯍꯥꯟꯕ ꯀꯦꯁ ꯐꯥꯏꯜꯁꯤꯡ ꯂꯧꯊꯣꯛꯀꯅꯤ꯫ ꯀꯦꯟꯚꯥꯁ ꯑꯃꯁꯨꯡ ꯑꯦꯛꯁꯄꯣꯔꯠꯁꯤꯡ ꯀꯩꯗꯧꯉꯩꯗꯁꯨ ꯂꯧꯊꯣꯛꯂꯣꯏ꯫</string>
+    <string name="storage_limit_hint">ꯂꯤꯃꯤꯠ ꯍꯦꯟꯒꯠꯂꯀꯄꯥ ꯃꯇꯃꯗꯥ, ꯈ꯭ꯕꯥꯏꯗꯒꯤ ꯑꯔꯤꯕꯥ ꯀꯦꯁ ꯐꯥꯏꯂꯁꯤꯡ ꯂꯧꯊꯣꯛꯀꯅꯤ꯫ ꯀꯦꯅꯚꯥꯁꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯑꯦꯛꯁꯄꯣꯔ꯭ꯇꯁꯤꯡ ꯀꯩꯗꯧꯉꯩꯗꯁꯨ ꯂꯧꯊꯣꯛꯀꯅꯤ ꯍꯥꯌꯕꯥ ꯅꯠꯇꯦ꯫</string>
     <string name="limit_unlimited">ꯂꯤꯃꯤꯠ ꯂꯩꯇꯕ</string>
     <string name="limit_mb">%1$d MB</string>
     <string name="limit_gb">%1$d GB</string>

@@ -1427,7 +1427,7 @@
     <string name="account_google_info">Taarifa kutoka Google</string>
     <string name="account_email">Barua pepe</string>
     <string name="account_email_verified">Imethibitishwa</string>
-    <string name="account_email_unverified">Hai যাচাই imethibitishwa</string>
+    <string name="account_email_unverified">Haijathibitishwa</string>
     <string name="account_created">Akaunti imeundwa</string>
     <string name="account_refresh">Sasisha taarifa kutoka Google</string>
     <string name="birth_date_title">Tarehe yako ya kuzaliwa</string>
@@ -1602,7 +1602,7 @@
     <string name="err_details">Maelezo</string>
     <string name="err_policy_hint">Unaweza kubadilisha hili katika Mipangilio → Ya juu → Ripoti za hitilafu.</string>
     <string name="reports_title">Ripoti za hitilafu</string>
-    <string name="reports_hint">Ripoti za kiufundi zinatumമ്മwa kwa msanidi programu kunapotokea ajali na makosa; michoro na taarifa za kibinafsi hazitumwi.</string>
+    <string name="reports_hint">Ripoti za kiufundi hutumwa kwa msanidi programu hitilafu na matatizo yanapotokea; michoro na maelezo ya kibinafsi hayatumiwi.</string>
     <string name="reports_ask">Uliza kila wakati</string>
     <string name="reports_auto">Tuma kiotomatiki</string>
     <string name="reports_never">Usitume</string>

@@ -327,7 +327,7 @@
     <string name="guide_grid">Reticolo</string>
     <string name="guide_ruled">A rîghe</string>
     <string name="guide_dots">A pónti</string>
-    <string name="guide_isometric">I穉omètrico</string>
+    <string name="guide_isometric">Izometrico</string>
     <string name="guide_p1">Prospetîva a 1 pónto</string>
     <string name="guide_p2">Prospetîva a 2 pónti</string>
     <string name="guide_p3">Prospetîva a 3 pónti</string>
@@ -3399,7 +3399,7 @@
     <string name="sk3_ambient">Lûxe ambientâle</string>
     <string name="sk3_grid">Grixélla de tæra</string>
     <string name="sk3_perspective">Prospetîva</string>
-    <string name="sk3_iso">I穉omètrico</string>
+    <string name="sk3_iso">Izometrico</string>
     <string name="sk3_layers">Livélli</string>
     <string name="sk3_add_layer">Azzonzi libbro</string>
     <string name="sk3_layer_to">Spòsta a seleçión chi</string>
@@ -3562,7 +3562,7 @@
     <string name="v58_sk_sym_mirrored">Spegiòu</string>
     <string name="v58_sk_assist">Ascistensa a-o diségno</string>
     <string name="v58_sk_assist_grid">Reticolo</string>
-    <string name="v58_sk_assist_iso">I穉omètrico</string>
+    <string name="v58_sk_assist_iso">Izometrico</string>
     <string name="v58_sk_assist_hint">L\'ascistensa a s\'aplica a-o livél atîvo: i træti se ciàpan driti a l\'asciö ciù vixìn.</string>
     <string name="v58_sk_surface_draw">Diségna in scê superfìcce</string>
     <string name="v58_sk_light_studio">Stùdio de lùxe</string>

@@ -546,7 +546,7 @@
     <string name="image_vectorize">Векторлаштыру</string>
     <string name="mode_hint_image_edit">Рәсемне кисеп алыгыз, векторлы формага әйләндерегез яки каләм белән аның өстеннән сызык сызыгыз.</string>
     <string name="vectorize_title">Векторлаштыру</string>
-    <string name="vectorize_hint">Рәсемнең читләре табыла һәм үзгәртеп була торган сызыкларга әйләнә (тутырусыз). Аларның нокталарын «Формaны үзгәртү» белән күчерергә, сызыкларның бөгелешен үзгәртергә һәм «Мәйданны тутыру» белән урыннарны буярга мөмкин.</string>
+    <string name="vectorize_hint">Рәсемнең читләре табыла һәм үзгәртеп була торган сызыкларга әйләнә (тутырусыз). Аларның нокталарын «Форманы үзгәртү» белән күчерергә, сызыкларның бөгелешен үзгәртергә һәм «Мәйданны тутыру» белән урыннарны буярга мөмкин.</string>
     <string name="vectorize_detail">Детальләр %1$d%%</string>
     <string name="vectorize_smooth">Шөрепләү %1$d%%</string>
     <string name="vectorize_keep">Рәсемне дә калдырырга</string>
@@ -604,8 +604,8 @@
     <string name="selected_items_subtitle">Сайланган элементлар</string>
     <string name="delete_selected">Сайланганны бетерү</string>
     <string name="delete_selected_title">Сайланган элементлар бетерелсенме (%1$d)?</string>
-    <string name="delete_selected_canvases_text">Канвалар (%1$d) һәм папкалар (%2$d), шул исәптән алар эчендәге канвалар (%3$d) һəрвакытка бетереләчәк.</string>
-    <string name="delete_selected_images_text">Рәсемнәр (%1$d) һәм папкалар (%2$d), шул исәптән алар эчендәге рәсемнәр (%3$d) һəрвакытка бетереләчәк.</string>
+    <string name="delete_selected_canvases_text">Канвалар (%1$d) һәм папкалар (%2$d), шул исәптән алар эчендәге канвалар (%3$d) һәрвакытка бетереләчәк.</string>
+    <string name="delete_selected_images_text">Рәсемнәр (%1$d) һәм папкалар (%2$d), шул исәптән алар эчендәге рәсемнәр (%3$d) һәрвакытка бетереләчәк.</string>
     <string name="editor_settings_title">Сызгыч экраны</string>
     <string name="tool_nodes">Нокталар</string>
     <string name="tool_add_node">Нокта өстәү</string>
@@ -1254,7 +1254,7 @@
     <string name="tool_node_move">Күчерү / сайлау</string>
     <string name="page_limit_reached">Бит чигенә җитте (%1$d)</string>
     <string name="page_limit_hint">Максималь %1$d бит</string>
-    <string name="search_canvases_hint">Тuvallрдә эзләү</string>
+    <string name="search_canvases_hint">Киндерләрдән эзләү</string>
     <string name="search_in_folder_hint">Бу папкада эзләү</string>
     <string name="search_models_hint">3B формаларда эзләү</string>
     <string name="search_clear">Эзләүне чистарту</string>
@@ -1322,7 +1322,7 @@
     <string name="help_graph_points_more">Күчтәге нокталар (бүленешләр) санын арттыра.</string>
     <string name="help_graph_numbers">Күчтәге саннарны күрсәтә яки яшерә.</string>
     <string name="help_graph_grid">График челтәрен күрсәтә яки яшерә.</string>
-    <string name="help_graph_fill_under">Функция графикасы астындагы мәйданны буйыy.</string>
+    <string name="help_graph_fill_under">Функция графикасы астындагы мәйданны буйыу.</string>
     <string name="help_graph_key_points">Тамырларны, очларны һәм кисешү нокталарын билгели.</string>
     <string name="help_image_vectorize">Рәсемне үзгәртеп була торган сызыкларга әйләндерә (читтән тану көйләүләре белән).</string>
     <string name="help_image_filter">Рәсемгә комикс фильтрларын куллана (сыя, ярымтоник, плакатлаштыру…).</string>
@@ -1593,7 +1593,7 @@
     <string name="account_sign_out_hint">Бу җайланмада сине чыгара. Акаунт һәм рәсемнәр бетерелми; шул ук акаунт белән кире керә аласыз.</string>
     <string name="account_danger_zone">Куркыныч зона</string>
     <string name="err_title_crash">Кушымта көтелмәгәндә ябылды</string>
-    <string name="err_title_error">Нindiдер хата килеп чыкты</string>
+    <string name="err_title_error">Ніndідер хата килеп чыкты</string>
     <string name="err_title_user">Проблема турында хәбәр итү</string>
     <string name="err_text">Бу хатаның техник детальләрен төзүчегә җибәрергәме? Сезнең рәсемнәр һәм шәхси мәгълүматлар җибәрелми.</string>
     <string name="err_text_user">Проблеманы кыскача тасвирлагыз; соңгы эшчәнлегегезнең техник эзе беркетелгән. Сезнең рәсемнәр һәм шәхси мәгълүматлар җибәрелми.</string>
@@ -1616,7 +1616,7 @@
     <string name="storage_hint">Кушымта бу җайланмада куллана торган урын</string>
     <string name="storage_total">Барлыгы: %1$s</string>
     <string name="storage_measuring">Иҫәпләнә…</string>
-    <string name="storage_drawings">Тuvallər häm räsemnär</string>
+    <string name="storage_drawings">Киндерләр һәм сурәтләр</string>
     <string name="storage_catalog">Каталог һәм нейрочелтәрләр</string>
     <string name="storage_exports">Экспортланганнар</string>
     <string name="storage_cache">Кэш</string>
@@ -2367,7 +2367,7 @@
     <string name="v46_template_section">Үрнәк</string>
     <string name="v46_template_blank">Буш</string>
     <string name="v46_template_blank_hint">Буш кәгазь: аста зурлыкны, кәгазьне һәм битләр санын сайлагыз.</string>
-    <string name="v46_template_selected_hint">%1$s Үрнәкнең зурлыгы, кәгазе һәм битләре кулланыла; теләсә nəне үзгәртеп дәвам итегез.</string>
+    <string name="v46_template_selected_hint">%1$s Үрнәкнең зурлыгы, кәгазе һәм битләре кулланыла; теләсә nәне үзгәртеп дәвам итегез.</string>
     <string name="v46_tut_art">Нәрсә яңа (v46)</string>
     <string name="v46_tut_art_text">Ике өлешле өске меню, буш урындагы өстәү менюсы һәм сайланган элемент почмагандагы сайлау менюсы.</string>
     <string name="v46_tut_split">Ике өлешле өске меню</string>
@@ -2469,7 +2469,7 @@
     <string name="v50_practice_best">Иң яхшысы: %1$d</string>
     <string name="v50_practice_hints_used">%1$d ишарә(ләр) кулланылды (−%2$d очко)</string>
     <string name="v50_practice_passed">Бик әйбәт!</string>
-    <string name="v50_practice_failed">Берaz тагын тырышып карагыз</string>
+    <string name="v50_practice_failed">Тагын бераз тырышып карагыз</string>
     <string name="v50_practice_next">Киләсе</string>
     <string name="v50_practice_retry">Кабатлау</string>
     <string name="v50_practice_level">%1$d / %2$d</string>
@@ -3208,7 +3208,7 @@
     <string name="v56_ca_reset">Сызып ташлау</string>
     <string name="v56_ca_apply">Куллану</string>
     <string name="v56_layer_colors">Катлам төсләре · %1$s</string>
-    <string name="v56_layer_colors_locked">Бу катлам бифəlнгән. Төсләрне үзгәртү өчен аны ачыгыз.</string>
+    <string name="v56_layer_colors_locked">Бу катлам бифәlнгән. Төсләрне үзгәртү өчен аны ачыгыз.</string>
     <string name="v56_color_adjust">Төс көйләүләре</string>
     <string name="v56_help_color_adjust">Сайланган элементларның төсләрен Төс тоны/Туендылык, Төс балансы һәм Кәкреләр ярдәмендә үзгәртә. Рәсемнәр пиксель буенча эшкәртелә.</string>
     <string name="v56_layer_pick">Сайлау</string>
@@ -3469,7 +3469,7 @@
     <string name="v56_tab_brushes">Фылчалар</string>
     <string name="v56_tab_brush_settings">Көйләүләр</string>
     <string name="v56_redirect_title">Киңәйтелгән сызуда үзгәртергә</string>
-    <string name="v56_redirect_body">Бу форманы үзгәртү өчен киңәйтелгән сызуга күчәргәме? Тәмамлагач, бу кәсепкә кире кайту өчен сул як аاستтагы Артка төймәсен кулланыгыз.</string>
+    <string name="v56_redirect_body">Бу фигураны үзгәртү өчен киңәйтелгән рәсем ясауга күчәргәме? Тәмамлагач, бу киндергә кире кайту өчен аста сул яктагы «Кире» төймәсен кулланыгыз.</string>
     <string name="v56_redirect_go">Күчү</string>
     <string name="v56_back_to_source">Кире кайтырга</string>
     <string name="v56_back_unsaved_title">Сакланмаган</string>
@@ -3711,7 +3711,7 @@
     <string name="v59_sk_project_photo">Фотосурәтне модельгә төшерү</string>
     <string name="v59_sk_project_hint">Фотосурәт камера карашыннан модельнең күренгән өлешләренә буяла.</string>
     <string name="v59_sk_project_x">Ятма торыш</string>
-    <string name="v59_sk_project_y">Тik торыш</string>
+    <string name="v59_sk_project_y">Вертикаль урын</string>
     <string name="v59_sk_project_scale">Зурлык</string>
     <string name="v59_sk_project_rotation">Борылыш</string>
     <string name="v59_sk_project_skew">Кыеклау</string>

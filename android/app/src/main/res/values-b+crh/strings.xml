@@ -96,7 +96,7 @@
     <string name="mode_expand">Kenişlet</string>
     <string name="mode_hint_select">Bas: unsurnı sayla · Çift bas: saylamnı lâğu et · Süyre: varaqlap baq</string>
     <string name="mode_hint_move">Saylanğan unsurlarnı keten üzerinde süyreñiz</string>
-    <string name="mode_hint_rotate">İstegen b градусqa aylandırmaq içün süyreñiz (15°-lik adımlarğa yapışa)</string>
+    <string name="mode_hint_rotate">İstenilgen köçke çevirmek içün süyrekleñiz (15°-lik adımlarğa yapışa)</string>
     <string name="mode_hint_scale">Künc: nisbetli · Kenar: bir yönelişte · İçeride süyrev: merkezden</string>
     <string name="mode_hint_expand">Kâğıtnıñ ölçüsini deñiştirmek içün kenarlarını ya da künclerini süyreñiz</string>
     <string name="mode_hint_need_selection">Unsurnı saylamaq içün üstüne basıñız (ya da Saylav usulını qullanıñız)</string>
@@ -150,7 +150,7 @@
     <string name="brush_flow_hint">Er sürgüde qoyulğan boya; alçaq qıymetlerde sızıqlar üst-üstüne tüşkende qoyulaşa</string>
     <string name="brush_strength_label">Çızım küçü</string>
     <string name="brush_strength_hint">Basqı: sızıq qalınlığı, qaranğılığı ve toquma sıqlığı</string>
-    <string name="command_gaps_filled">Tolдуrılğan boşluqlar: %1$d</string>
+    <string name="command_gaps_filled">Toladurılğan boşluqlar: %1$d</string>
     <string name="command_needs_selection">Evelâ boşluqlarını toldurmaq istegen sızıqlarnı saylañız</string>
     <string name="command_no_gaps">Saylanğan unsurlar arasında toldurılacaq boşluq tapılmadı</string>
     <string name="canvas_kind_label">Keten türü</string>
@@ -662,7 +662,7 @@
     <string name="formula_write">Formulanı yaz</string>
     <string name="group_selection">Zümlege al</string>
     <string name="no_correction">Bu sızım içün tüzetme tapılmadı.</string>
-    <string name="move_nudge_left">Solğa t座位ürt</string>
+    <string name="move_nudge_left">Solğa azıraq süyrekleñiz</string>
     <string name="move_nudge_right">Sağğa türt</string>
     <string name="move_nudge_up">Yuqarı türt</string>
     <string name="move_nudge_down">Aşağı türt</string>
@@ -1419,7 +1419,7 @@
     <string name="account_error_cancelled">Kiriş lâğu etildi.</string>
     <string name="account_error_no_account">Bu cihazda Google esaabı tapılmadı. Sazlamalarda Google esaabını qoşıñız ve kene baqıñız.</string>
     <string name="account_error_not_configured">Bu versiyada Google kirişi sazlanmağan (google-services.json yoq).</string>
-    <string name="account_error_network">Bağlantı meselesi: kiriş yapılmadı. İnternet bağlantıñıznı teşk语法kerip kene baqıñız.</string>
+    <string name="account_error_network">Bağlantı problemi: oturım açılmadı. İnternet bağlantıñıznı teşkiriñiz ve kene deñeñiz.</string>
     <string name="account_error_failed">Kiriş yapılmadı. Lütfen, kene baqıñız.</string>
     <string name="account_offline">İnternet bağlantısı yoq: esaap sazlamaları kene online olğanıñızda qullanıla bilir.</string>
     <string name="account_given_name">Adı</string>
@@ -1699,7 +1699,7 @@
     <string name="tut_ai_more_text_v38">⋮ menüsinden bu kenevir içün Suniy Zekânı açıp ya da qapata bilirsiñiz; metin, şekil ve sızıq teklifleri ayrı-ayrı açıla bilir. Teklifler cihazıñızda çalışa ve olarnı qabul etkeniñiz sayın saña uyğunlaşa.</string>
     <string name="tut_comic_ai3_text_v38">Biz qaburçıqlar sızamız: bir dögme olarnıñ episini temiz tögereklerge çevire.</string>
     <string name="kids_challenge">Sızuv Vazifesi</string>
-    <string name="help_kids_challenge">Seviye-seviye sızuv vazifeleri. Başlağa basıñız; kâğıttaki kезik sızıqlar üstünden sızıñız ya da resimni misal tüslernende boyañız, soñra Bitti dögmesine basıñız. Balıñız yeterli olsa, nevbetteki seviye açılır. İlerleme bütün seviyelerni köstere.</string>
+    <string name="help_kids_challenge">Seviye-seviye resim vazifeleri. «Başla»ğa basıñız; kâğıttaki sızıqlı sızıqlar üstünden sızıñız ya da resimni numünedeki tüslerge boyañız, soñra «Bitti»ge basıñız. Balıñız yetse, nevbetteki seviye açılır. «İlerleme» bütün seviyelerni köstere.</string>
     <string name="challenge_menu_idle">Seviye-seviye sızuv vazifeleri! Qayd etilgen resimni sızıñız, ballar toplañız ve yıldızlar qazanıñız.</string>
     <string name="challenge_menu_running">Şu anda %1$d seviyesindesiñiz: %2$s.</string>
     <string name="challenge_start">Başla</string>
@@ -1710,7 +1710,7 @@
     <string name="challenge_kind_trace">Sız</string>
     <string name="challenge_kind_paint">Boya</string>
     <string name="challenge_kind_build">Yerleştir ve boya</string>
-    <string name="challenge_intro_trace">Seviye %1$d: %2$s! Fırçanen kezik sızıqlar üstünden sızıñız. Bitiрgeniñizde, yuqarıdaki Bitti dögmesine basıñız.</string>
+    <string name="challenge_intro_trace">Seviye %1$d: %2$s! Fırçanen sızıqlı sızıqlar üstünden sızıñız. Bitirgeniñizde, yuqarıdaki «Bitti»ge basıñız.</string>
     <string name="challenge_intro_paint">Seviye %1$d: %2$s! Resimni noqtalarnıñ tüslernende boyamaq içün boya çelegini qullanıñız. Bitirgeniñizde Bitti dögmesine basıñız.</string>
     <string name="challenge_intro_build">Seviye %1$d: %2$s! Şekil qoş tübünden resimni tapıñız, onı kezik sızıq üstüne qoyuñız ve noqtalarnıñ tüslernende boyañız.</string>
     <string name="challenge_tip_eraser">Sızıqtan tışqa çıqtıñızmı? Sızğıçnı alıñız ve artıq qısmını siliñiz.</string>
@@ -2834,7 +2834,7 @@
     <string name="v53_help_patterns">Komiks nıqışlarını qoyar (çiçekler, parıltılar, qaranlıq sızıqları…) yaki saylanğan qapalı şekilni biri ile toldurır.</string>
     <string name="v53_help_quick_text">Tez qayd qutusını açar: klaviatura ile yazıñız; bitkende sade metin olur ve yañı qutu açılır.</string>
     <string name="v53_help_structure">Canlılar ve şeyler içün keten üstüne qurulış qavavuzını (qanqa ve nisbet sızıqları) qoyar, üstünden sızıp olursıñız.</string>
-    <string name="v53_help_tones">Skrinton (noqtalar, sızıqlar, sızıqlav) qoyar yaki saylanğan qapalı şekilni tonlar; sıqlıq, miqyas ve mücüye sazлана bilir.</string>
+    <string name="v53_help_tones">Skrinton (noqtalar, sızıqlar, ştrixler) qoşa ya da saylanğan qapalı şekilni tonlay; sıqlıq, miqyas ve köç sazlanabilir.</string>
     <string name="v53_hint_add">Yuqarıdan bir unsur saylañız yaki ketenge basıñız.</string>
     <string name="v53_hint_area_select">Saylamaq içün saanıñ etrafını sızıñız.</string>
     <string name="v53_hint_crop">Qırpmanı sazlamaq içün kenarlarnı süyrekleñiz.</string>

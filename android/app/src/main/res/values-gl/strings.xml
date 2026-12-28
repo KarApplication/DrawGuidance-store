@@ -2366,7 +2366,7 @@
     <string name="v45_formula_not_computed">Non se puido calcular: %1$s</string>
     <string name="v46_template_section">Modelo</string>
     <string name="v46_template_blank">En branco</string>
-    <string name="v46_template_blank_hint">画布 en branco: elixe o tamaño, o papel e o número de páxinas a continuación.</string>
+    <string name="v46_template_blank_hint">Lenzo en branco: escolle o tamaño, o papel e o número de páxinas embaixo.</string>
     <string name="v46_template_selected_hint">%1$s Utilízanse o tamaño, o papel e as páxinas do modelo; cambia o que queiras e continúa.</string>
     <string name="v46_tut_art">Novidades (v46)</string>
     <string name="v46_tut_art_text">O menú superior de dúas partes, o menú de engadir nun punto baleiro e o menú de selección na esquina do elemento seleccionado.</string>

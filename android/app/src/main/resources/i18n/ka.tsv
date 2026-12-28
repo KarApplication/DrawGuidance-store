@@ -167,7 +167,7 @@ Ağız (öpücük)	პირი (კოცნა)
 Ağız (üzgün)	პირი (მოწყენილი)
 Ağız (şaşkın, dalgalı)	პირი (გაკვირვებული, ტალღოვანი)
 AŞAMA	ეტაპი
-Aşağı daralan bardak ve eğik pipet	ძირისკენ შევიწროებული ჭიქა, დახრილი საწشفით
+Aşağı daralan bardak ve eğik pipet	ქვემოთ დავიწროებული ჭიქა დახრილი საწრუპით
 Aşağı daralan dönen çizgiler	ქვემოთ მიმართულებით შევიწროებული გრეხილი ხაზები
 Aşağı daralan kova ve sap	ქვემოთკენ შევიწროებული ვედრო სახელურით
 Aşağı daralan üzüm taneleri ve sap	ქვემოთკენ შევიწროებული ყურძენი ღეროთი
@@ -427,7 +427,7 @@ Davul	დოლი
 Dağ manzarası	მთის პეიზაჟი
 Dağ ve güneş	მთა და მზე
 Dağlar	მთები
-Defter sayfası	מחברת გვერდი
+Defter sayfası	რვეულის გვერდი
 Delik açılıyor…	ხვრელის გაბურღვა…
 Deney	ექსპერიმენტი
 Deney tüpü	სატესტო მილი
@@ -538,7 +538,7 @@ Düzgün onikiyüzlü	წესიერი დოდეკაედრი
 Düzgün sekizyüzlü	წესიერი ოქტაედრი
 Düzgün yirmiyüzlü	წესიერი ითოსაედრი
 Düzgün üçgen prizma	წესიერი სამკუთხა პრიზმა
-Düzlem	სიბრطყე
+Düzlem	სიბრტყე
 Düzlem parçayı kesmiyor	სიბრტყე არ ჭრის დეტალს
 Düğüm	კვანძი
 Düğüm ve sivri uçlu uzun kravat	კვანძი და გრძელი ჰალსტუხი წვერწაწვეტებული ბოლოთი
@@ -935,7 +935,7 @@ Kemerli kutu, bayrak ve direk	თაღოვანი ყუთი, დრო�
 Kemerli taş köprü, yol ve kemer	თაღოვანი ქვის ხიდი, გზა და თაღი
 Kemikli, alt kenarı fistolu yarasa kanadı	ღამურის ფრთა ძვლოვანი ნეკნებით და ტალღოვანი ქვედა კიდით
 Kenarsız çizgili	ხაზებიანი, მინდვრების გარეშე
-Kesen düzlem	მკვეთი სიბრطყე
+Kesen düzlem	მკვეთი სიბრტყე
 Kesik koni	მოკვეთილი კონუსი
 Kesik piramit	მოკვეთილი პირობითი
 Kesik çizgili	წყვეტილი ხაზები
@@ -948,7 +948,7 @@ Kesir	წილადი
 Kesir (daire dilimi)	წილადი (წრის სექტორი)
 Kesir çizgisi	წილადის ხაზი
 Kesişen iki daire	ორი გადამკვეთი წრე
-Kesişen çizgilerle tek hamlede çizilen beş köşeli yıldız	ერთ შტრიხად გადაკვეთილი ხაზებით დახატული ხუთწንიანი ვარსკვლავი
+Kesişen çizgilerle tek hamlede çizilen beş köşeli yıldız	ერთი მოსმით, გადამკვეთი ხაზებით დახატული ხუთქიმიანი ვარსკვლავი
 Kesişen üç daire	სამი გადამკვეთი წრე
 Kesişim alınıyor…	მიმდინარეობს გადაკვეთა…
 Kesmek için halka oluşturan en az üç nokta seçin	ამოსაჭრელად აირჩიეთ რგოლის წარმომქმნელი მინიმუმ სამი წერტილი
@@ -986,7 +986,7 @@ Koni kesitleri	კონუსური კვეთები
 Konik cam şişe ve sıvı	კონუსური მინის კოლბა და სითხე
 Konum iğnesi	მდებარეობის ნიშნული
 Konuşma balonu	საუბრის ბუშტი
-Koordinat düzlemi	კორდინატთა სიბრطყე
+Koordinat düzlemi	საკოორდინატო სიბრტყე
 Koordinat ekseni	კორდინატთა ღერძი
 Koordinat sistemi	კორდინატთა სისტემა
 Korsan	მეკობრე
@@ -1091,9 +1091,9 @@ Kır evi	აგარაკი
 Kırma çatı	კონუსური სახურავი
 Kırmızı	წითელი
 Kırmızı tel	წითელი მავთული
-Kırtasiye	საკнцеლარო ნივთები
+Kırtasiye	საკანცელარიო ნივთები
 Kırık kalp	გატეხილი გული
-Kısa kollu tişört ve yaka	მოკლემარکვიანი მაისური და საყელო
+Kısa kollu tişört ve yaka	მოკლესახელოებიანი მაისური და საყელო
 Kısa sol kol ve uzun sağ kol (✓)	მოკლე მარცხენა მკლავი და გრძელი მარჯვენა მკლავი (✓)
 Kısa çubuk ve iki ucta ağırlıklar	მოკლე შტანგა სიმძიმით ორივე ბოლოზე
 Kısmi integrasyon	ნაწილობითი ინტეგრება
@@ -1261,7 +1261,7 @@ Ortam	გარემო
 Ortası sivri süslü parantez ({)	ხვეული ფრჩხილი წვეტიანი შუათანით ({)
 Ortası yukarı kavisli kaş	შუაში ზემოთ აზიდული წარბი
 Ortasında oluk bulunan yuvarlak şeftali ve yaprak	მრგვალი ატამი შუაში ღარით და ფოთოლით
-Ortasından zikzakla ayrılmış kalp	זיგზაგით შუაზე გაყოფილი გული
+Ortasından zikzakla ayrılmış kalp	შუაზე ზიგზაგით გაყოფილი გული
 Otobüs	ავტობუსი
 Otopark\n1 kat	პარკინგი\n1 სართული
 Oturak	სავარძელი
@@ -1448,7 +1448,7 @@ Sebze	ბოსტნეული
 Sebze ve meyve	ბოსტნეული და ხილი
 Sebzeler	ბოსტნეული
 Sekiz biçimli gövde, ses deliği ve uzun sap	რვის ფორმის სხეული, ხმის ხვრელი და გრძელი კისერი
-Sekiz eşkenar üçgen yüz (oktahedron)	რვა ტოლგვერდა სამკუთხა წახნაგი (ოქتاედრი)
+Sekiz eşkenar üçgen yüz (oktahedron)	რვა ტოლგვერდა სამკუთხა წახნაგი (ოქტაედრი)
 Sekizgen levha ve direk	რვაკუთხა ნიშანი და ბოძი
 Sekizyüzlü	ოქტაედრი
 Sembol	სიმბოლო
@@ -1624,7 +1624,7 @@ Tilki kuyruğu	მელას კუდი
 Tilki yüzü	მელას სახე
 Titrek, dalgalı ağız çizgisi	აკანკალებული, ტალღოვანი პირის ხაზი
 Titreme çizgileri (agitron)	აკანკალებული ხაზები (აგიტრონი)
-Titreyen nesnenin iki yanında zikzaklı çizgiler	זיგზაგისებრი ხაზები კანკალით მოცული ობიექტის ორივე მხარეს
+Titreyen nesnenin iki yanında zikzaklı çizgiler	ზიგზაგური ხაზები მორყეული ობიექტის ორივე მხარეს
 Tişört	მაისური
 Tohum	თესლი
 Tonoz çatı	კამაროვანი სახურავი
@@ -1672,7 +1672,7 @@ Uyarı üçgeni	გასაფრთხილებელი სამკუთ
 Uyarıyla durur	ჩერდება გაფრთხილებით
 Uygula\niş çıkar	შესრულება\nსამუშაოს გამოშვება
 Uygulama 5-10	დანერგვა 5-10
-Uygulama\nKotlin · Compose	ಅಪ್ಲიკაცია\nKotlin · Compose
+Uygulama\nKotlin · Compose	აპლიკაცია\nKotlin · Compose
 Uygulamanın 3B modeli değil	არ არის აპლიკაციის 3D მოდელი
 Uygun EGL yapılandırması yok	არ არის შესაფერისი EGL კონფიგურაცია
 Uyku (Zzz)	ძილი (Zzz)
@@ -2118,8 +2118,8 @@ kafatası	თავის ქალა
 kaktüs	კაქტუსი
 kalın kenarlı mercek	გამსხვილებელი ლინზა
 kalıtım	მემკვიდრეობითობა
-kamçı	შوطი
-kamış	ლוף
+kamçı	შოლტი
+kamış	ლერწამი
 kan pulcuğu	თრომბოციტი
 kanlı ay	სისხლიანი მთვარე
 kapanmayan mutlak değer	დაუხურავი აბსოლუტური მნიშვნელობა
@@ -2221,7 +2221,7 @@ satırlar	სტრიქონები
 saç	თმა
 sağ	მარჯვენა
 sağlıklı	ჯანსაღი
-sekizyüzlü	ოკتاედრი
+sekizyüzlü	ოქტაედრი
 serçe	ბეღურა
 sevimli canavar	საყვარელი მონსტრი
 sevimli hayalet	საყვარელი მოლანდება
@@ -2237,7 +2237,7 @@ son dördün	ბოლო მეოთხედი
 soğan	ხახვი
 soğutucu	კონდენსატორი
 süper kahraman	სუპერგმირი
-sürtünme	חיכוך (חיכוך) / חיכוך -> חיכוך // ხახუნი
+sürtünme	ხახუნი
 sürüngen	ქვეწარმავალი
 süs	დეკორაცია
 süt	რძე
@@ -2365,7 +2365,7 @@ zırh	ჯავშანი
 Çemberin çevresi	წრეწირის სიგრძე
 Çenede sivri sakal	წვეტიანი წვერი ნიკაპზე
 Çeneyi saran U biçimli sakal	U-ს ფორმის წვერი, რომელიც ეკვრის ნიკაპს
-Çift koni ve eğik düzlem (elips)	ორმაგი კონუსი და დახრილი სიბრطყე (ელისფსი)
+Çift koni ve eğik düzlem (elips)	ორმაგი კონუსი და დახრილი სიბრტყე (ელიფსი)
 Çift nota	შეწყვილებული ნოტები
 Çift taraflı eşitsizlik	ორმხრივი უტოლობა
 Çift yönlü ok	ორმხრივი ისარი
@@ -2511,7 +2511,7 @@ zırh	ჯავშანი
 çöl	უდაბნო
 çözelti	ხსნარი
 ödeme	გადახდა
-ölçü balonu	საზომი კოლبا
+ölçü balonu	საზომი კოლბა
 ölçüm	გაზომვა
 önden	წინა ხედი
 örgü	ბადე
@@ -2545,7 +2545,7 @@ zırh	ჯავშანი
 İki ucu sivri oval limon	წვეტიანი ბოლოების მქონე ოვალური ლიმონი
 İki ucu sivri yatay ok	ჰორიზონტალური ისარი წვეტიანი ბოლოებით
 İki uzun oval kulak	ორი გრძელი ოვალური ყური
-İki uç tel arasında zikzak	זיგზაგი ორ ბოლო სადენს შორის
+İki uç tel arasında zikzak	ზიგზაგი ორ მომჭერ მავთულს შორის
 İki yamuk cam ve köprü	ორი ტრაპეციული ლინზა და ხიდი
 İki yana kavisli, sivri boynuzlar	ორივე მხარეს მოხრილი წვეტიანი რქები
 İki yanı çukur disk biçiminde kan hücresi	ორგანაკვეთიანი დისკის ფორმის სისხლის უჯრედი
@@ -2596,7 +2596,7 @@ zırh	ჯავშანი
 İçe aktarılıyor…	მიმდინარეობს იმპორტი…
 İçe kavisli dört uçlu yıldız	ოთხწვერა ვარსკვლავი შიგნით შეხრილი გვერდებით
 İçi boş blok ok	ღრუ ბლოკური ისარი
-İçi dolu	დolguli (Filled) -> დolguli // დolguli არ არის ქართული. გამოყენებული იყოს: შევსებული
+İçi dolu	შევსებული
 İçten dışa dönen sarmal	შეგიცვლილი სპირალი შიგნიდან გარეთ
 İŞLEME	მუშავდება
 İş	მუშაობა
@@ -2688,19 +2688,19 @@ Ejderha yumurtası	დრაკონის კვერცხი
 Dürbün	დურბინდი
 Parmak izi	თითის ანაბეჭდი
 Delil poşeti	მტკიცებულების ტომარა
-Not defteri	מחברת
+Not defteri	ბლოკნოტი
 Gizli mektup	საიდუმლო წერილი
 Kilit	ძელაკიანი საკეტი
 Çelik kasa	სეიფი
-Kelepçe	χειροπέδες
-Telsiz	рация
+Kelepçe	ბორკილები
+Telsiz	რაცია
 Güvenlik kamerası	უსაფრთხოების კამერა
 Robot	რობოტი
 Robot kolu	რობოტის ხელი
-Drone	դრონი
+Drone	დრონი
 Hologram ekranı	ჰოლოგრამის ეკრანი
 Enerji çekirdeği	ენერგიის ბირთვი
-Lazer silahı	לייזר იარაღი
+Lazer silahı	ლაზერული იარაღი
 Uzay kaskı	კოსმოსური მუზარადი
 Jetpack	ჯეტპაკი
 Bilgisayar terminali	კომპიუტერის ტერმინალი
@@ -2823,10 +2823,10 @@ Korkmuş	შეშინებული
 Düşünceli	ჩაფიქრებული
 Utangaç	მორიდებული
 Ayakta	დგას
-Yürüyor	სيرავს
+Yürüyor	სიარული
 Koşuyor	მუშაობს
 Oturuyor	ზის
-El sallıyor	ხელს აkნევს
+El sallıyor	ხელის დაქნევა
 İşaret ediyor	უთითებს
 Kollar kavuşturmuş	ხელები გადაჯვარედინებული აქვს
 Zıplıyor	ხტის
@@ -2904,8 +2904,8 @@ Yukarı-aşağı blok ok	ზედა-ქვედა ბლოკის ის�
 Dört yönlü ok	ოთხმხრივი ისარი
 Çentikli ok	ნაკვეთიანი ისარი
 Çizgili ok	ზოლებიანი ისარი
-Köşeli şerit ok	შეвроნი
-Beşgen ok	חუთკუთხა ისარი
+Köşeli şerit ok	შევრონი
+Beşgen ok	ხუთკუთხა ისარი
 Bükülmüş ok	მოხრილი ისარი
 U dönüşlü ok	U-მოხვევის ისარი
 Kavisli blok ok	ნახევრადკმელი ბლოკის ისარი
@@ -2971,7 +2971,7 @@ Sağ oklu açıklama	მარჯვენა ისრიანი შენი
 Sol oklu açıklama	მარცხენა ისრიანი შენიშვნა
 Aşağı oklu açıklama	ქვემოთ მიმართული ისრიანი შენიშვნა
 Yukarı oklu açıklama	ზემოთ მიმართული ისრიანი შენიშვნა
-Dört oklu açıklama	ოთხisრიანი შენიშვნა
+Dört oklu açıklama	ოთხისრიანი გამონათქვამი
 Not kâğıdı	საკანცელარიო ქაღალდი
 Çarpı	გამრავლება
 Bölü	დაყოფა
@@ -3151,7 +3151,7 @@ adet	რაოდენობა
 Ürün	პროდუქტი
 fiyat	ფასი
 verir	ანიჭებს
-Varlık	ישות
+Varlık	ობიექტი
 eşit(o): Bool	equals(o): Bool
 arayüz»	ინტერფეისი»
 Depo	საცავი
@@ -3431,7 +3431,7 @@ Zeplin	საჰაერო ხომალდი
 Uzun balon gövde, kuyruk yüzgeçleri ve kabin	გრძელი ბურთისებრი სხეული, კუდის ფარფლები და გონდოლა
 Uzay mekiği	კოსმოსური შატლი
 Sivri burun, gövde, delta kanatlar	წვეტიანი ცხვირი, სხეული და დელტასებრი ფრთები
-Bilekli ayakkabı ve dört küçük tekerlek	ყονჩიანი ჩექმა და ოთხი პატარა ბორბალი
+Bilekli ayakkabı ve dört küçük tekerlek	კოჭამდე ჩექმა და ოთხი პატარა ბორბალი
 Taban, eklemli kol ve koni başlık	საძირკველი, სახსროვანი მკლავი და კონუსური აბაჟური
 Çay bardağı ve tabağı	ჩაის ჭიქა და ლამბაქი
 İnce belli bardak ve altında tabak	ტიტას ფორმის ჭიქა ქვემოთ ლამბაქით
@@ -3865,13 +3865,13 @@ Gürültü ve doku	ხმაური და ტექსტურა
 Sanatsal efektler	მხატვრული
 Kenar ve kontur	კიდეები და კონტურები
 Deformasyon ve geometrik	დამახინჯება და გეომეტრია
-Işık ve gölge	სათاوე და ჩრდილი
+Işık ve gölge	სინათლე და ჩრდილი
 Kabartma ve yüzey	რელიეფი და ზედაპირი
 Piksel ve renk paleti	პიქსელი და პალიტრა
 Morfolojik ve şekil işleme	მორფოლოგია
 Özel görüntü işleme	სპეციალური
 Adet	რაოდენობა
-Alt eşik	დაბალი ზگვარი
+Alt eşik	ქვედა ზღვარი
 Aralık	დაშორება
 Açıklık	სიკაშკაშე
 Bant	ზოლები
@@ -3883,7 +3883,7 @@ Camgöbeği–Kırmızı	ციანი–წითელი
 Dalga boyu	ტალღის სიგრძე
 Damla sayısı	წვეთების რაოდენობა
 Derinlik	სიღრმე
-Derz	ფуга (ნაკერი)
+Derz	ღარტაფი
 Detay	დეტალი
 Dikey	ვერტიკალური
 Dikey %	ვერტიკალური %
@@ -3897,7 +3897,7 @@ Eflatun	მაგენტა
 Eflatun–Yeşil	მაგენტა–მწვანე
 Fırça boyu	ფუნჯის ზომა
 Fıçı / yastık	კასრი / ბალიში
-Gama	გاما
+Gama	გამა
 Genişlik	სიგანე
 Genlik	ამპლიტუდა
 Giriş beyazı	შემავალი თეთრი
@@ -3924,7 +3924,7 @@ Kaydırma	გადატანა
 Kaydırma X	გადახრა X
 Kaydırma Y	გადახრა Y
 Kaynak ton	საწყისი ტონი
-Kenar eşiği	კიდის ზگვარი
+Kenar eşiği	კიდის ზღვარი
 Kenar koyuluğu	კიდის სიბნელე
 Kontur sayısı	კონტურები
 Kırmızı ← K	წითელი ← წ
@@ -3978,11 +3978,11 @@ Yumuşaklık	რბილობა
 Yumuşatma	დარბილება
 Yön	მიმართულება
 Çizgi aralığı	ხაზების ინტერვალი
-Çıkış beyazı	გამόvალი თეთრი
-Çıkış siyahı	გამόvალი შავი
+Çıkış beyazı	გამომავალი თეთრი
+Çıkış siyahı	გამომავალი შავი
 Ölçek	მასშტაბირება
 Örtüşme	გადაფარვა
-Üst eşik	მაღალი ზگვარი
+Üst eşik	ზედა ზღვარი
 {0} renk palete eklendi	პალიტრას დაემატა ფერი: {0}
 A açısı	კუთხე A
 Alan	ფართობი
@@ -4014,13 +4014,13 @@ Normal kuvvet	ნორმალური ძალა
 Odak uzaklığı	ფოკუსური მანძილი
 Periyot	პერიოდი
 Sürtünme katsayısı	ახახუნების კოეფიციენტი
-Sürtünme kuvveti	חיכוکی ძალა
+Sürtünme kuvveti	ხახუნის ძალა
 Taşıma kapasitesi	გატარების უნარი
 Uygulanan kuvvet	მიმართული ძალა
 Uzama	გაჭიმვა
 Uçuş süresi	ფრენის დრო
 Yay kuvveti	ზამბარის ძალა
-Yay sabiti	ზinbarის მhumi
+Yay sabiti	ზამბარის სიხისტე
 Yer çekimi ivmesi	თავისუფალი ვარდნის აჩქარება
 Yük kolu	დატვირთვის მხარი
 Yükselme	აწევა
@@ -4084,7 +4084,7 @@ Yansıma açısı	არეკვლის კუთხე
 Tepe açısı	წვერის კუთხე
 Prizmanın kırılma indisi	პრიზმის გარდატეხის მაჩვენებელი
 Renklerin ayrılması (abartılı)	ფერთა დაშლა (გაჭარბებული)
-Çıkış açısı	გამόvlas kuxhe
+Çıkış açısı	გამოსვლის კუთხე
 Sapma açısı	გადახრის კუთხე
 Düzen	განლაგება
 Kutupları değiştir	შეცვალეთ პოლუსები
@@ -4346,8 +4346,8 @@ Filtre (0 filtresiz)	ფილტრი (0 = არცერთი)
 Fotoelektrik olay	ფოტოელექტრული ეფექტი
 Foton enerjisi	ფოტონის ენერგია
 Fışkırma hızı	გადმოსროლის სიჩქარე
-Gelen ışığın şiddeti	შემომავალი ს光的 ინტენსივობა
-Geçen ışığın şiddeti	გადაცემული ს光的 ინტენსივობა
+Gelen ışığın şiddeti	დაცემული სინათლის ინტენსივობა
+Geçen ışığın şiddeti	გატარებული სინათლის ინტენსივობა
 Gemideki süre	დრო ხომალდზე
 Geminin durgun boyu	ხომალდის უძრაობის სიგრძე
 Genleşme türü	გაფართოების ტიპი
@@ -4399,7 +4399,7 @@ Isının yayılması	სითბოს გადაცემა
 İletim	თბოგამტარობა
 Konveksiyon	კონვექცია
 Işıma	გამოსხივება
-Yayılma yolu	გاضemის გზა
+Yayılma yolu	გადაცემის გზა
 Işığın frekansı	სინათლის სიხშირე
 Jeneratör	გენერატორი
 Kabın şekli	ჭურჭლის ფორმა
@@ -4430,7 +4430,7 @@ Kepler yasaları	კეპლერის კანონები
 Yarı büyük eksen	ნახევარმთავარი ღერძი
 Yıldızın kütlesi	ვარსკვლავის მასა
 Kütle çekim yasası	მსოფლიო მიზიდულობის კანონი
-Merkezler arası uzaklık	מרცმებს შორის მანძილი -> ცენტრებს შორის მანძილი
+Merkezler arası uzaklık	ცენტრებს შორის მანძილი
 Kesit alanı	განივი კვეთის ფართობი
 Kinetik sürtünme katsayısı	კინეტიკური ხახუნის კოეფიციენტი
 Statik sürtünme katsayısı	უძრაობის ხახუნის კოეფიციენტი
@@ -4469,7 +4469,7 @@ Manyetik alan	მაგნიტური ველი
 Manyetik kuvvet	მაგნიტური ძალა
 Neye etki ediyor	მოქმედებს
 Mercekler arası uzaklık	მანძილს ლინზებს შორის
-Mikroskobun ışın yolu	სხივის სارბენი მიკროსკოპში
+Mikroskobun ışın yolu	სხივის სვლა მიკროსკოპში
 Teleskop (iki mercekli sistem)	ტელესკოპი (ორლინზიანი სისტემა)
 Mol sayısı	მოლების რაოდენობა
 Mıknatısın yeri	მაგნიტის მდებარეობა
@@ -4582,9 +4582,9 @@ erime	დნობა
 kaynama	დუღილი
 Çubuğun uzaklığı	მანძილი ღერძამდე
 Çubuğun yükü	ღერძის მუხტი
-Çukur ayna	ჩקლორი სარკე
+Çukur ayna	ჩაზნექილი სარკე
 Tümsek ayna	ამოზნექილი სარკე
-Çukur ve tümsek ayna	ჩקლორი და ამოზნექილი სარკეები
+Çukur ve tümsek ayna	ჩაზნექილი და ამოზნექილი სარკეები
 Ölçeğin sonu	სკალის ბოლო
 Ölçülen uzunluk	გაზომილი სიგრძე
 İdeal gaz ve piston	იდეალური აირი და დგუში
@@ -4705,7 +4705,7 @@ Laboratuvar kabı ve hacim okuma	ლაბორატორიული ჭუ�
 Sıvının hacmi	სითხის მოცულობა
 Sıvının rengi	სითხის ფერი
 Renksiz	უფერო
-Isıtma	חימום ⟦חימום⟧ (გაცხელება)
+Isıtma	გათბობა
 Isıtılıyor	გაცხელება ჩართულია
 Isıt	გაცხელება
 Soğut	ცივი
@@ -4909,8 +4909,8 @@ Baba genotipi	მამის გენოტიპი
 Anne ve babanın genotipi aynı karakterler için yazılmalı (aynı harfler, aynı sırada).	ორივე მშობლის გენოტიპი მითითებული უნდა იყოს იგივე ნიშნებისთვის (იგივე ასოები, იგივე თანმიმდევრობა).
 Genotip okunamadı: her karakterin iki aleli olmalı ve aynı harfle yazılmalı. Örnek: Aa ya da AaBb.	გენოტიპი ვერ იკითხება: თითოეულ ნიშანს სჭირდება ორი ალელი, რომლებიც დაწერილია ერთი და იგივე ასოთი. მაგალითად: Aa ან AaBb.
 X'e bağlı kalıtımda annenin iki, babanın bir aleli vardır. Örnek: anne Aa, baba A.	X-შეჭიდული მემკვიდრეობისას დედას აქვს ორი ალელი, ხოლო მამას – ერთი. მაგალითად: დედა Aa, მამა A.
-Genotip oranı	გენotipური შეотноება
-Fenotip oranı	ფენოტიპური შეотноება
+Genotip oranı	გენოტიპის თანაფარდობა
+Fenotip oranı	ფენოტიპის თანაფარდობა
 Kalıtım	მემკვიდრეობითობა
 Tam baskınlık	სრული დომინანტობა
 Eksik baskınlık	არასრული დომინანტობა
@@ -5280,7 +5280,7 @@ Sitoplazma	Sitoplazma
 Hücre duvarı	Uchradis kedeli
 Halkasal DNA	Rkaliani DNA
 Kamçı	Kamchi
-Pilus	პιλუსი
+Pilus	პილუსი
 Plazmit	პლაზმიდი
 Kan pulcuğu	თრომბოციტი
 Lenfosit	ლიმფოციტი
@@ -5363,7 +5363,7 @@ Biyoloji: hücre ve kalıtım	ბიოლოგია: უჯრედი დ�
 Biyoloji: ekoloji, bitki ve mikrop	ბიოლოგია: ეკოლოგია, მცენარეები და მიკრობები
 Biyoloji: insan sistemleri	ბიოლოგია: ადამიანის სხეულის სისტემები
 Fotosentez daha hızlı: oksijen verilir	ფოტოსინთეზი უფრო სწრაფია: გამოიყოფა ჟანგბადი
-Solunum daha hızlı: oksijen alınır	სუნთქვა უფრო სწრაფია: შეводится ჟანგბადი
+Solunum daha hızlı: oksijen alınır	სუნთქვა აჩქარებულია: ჟანგბადი შეიწოვება
 Fotosentez hızı	ფოტოსინთეზის სიჩქარე
 Fotosentez ve solunum	ფოტოსინთეზი და სუნთქვა
 fotosentez	ფოტოსინთეზი

@@ -960,7 +960,7 @@
     <string name="text_shadow_none">Юҡ</string>
     <string name="text_shadow_soft">Йомшаҡ</string>
     <string name="text_gradient">Градиент ҡойоу</string>
-    <string name="text_caps">БАШ ХӘРEФТӘР</string>
+    <string name="text_caps">БАШ ХӘРЕФТӘР</string>
     <string name="text_letter_spacing">Хәреф араһы</string>
     <string name="image_filter">Фильтр</string>
     <string name="image_filter_hint">Рәсемгә комикс күренеше бирә; Кире алыу баштағы рәсемде кире ҡайтара.</string>
@@ -2423,7 +2423,7 @@
     <string name="v48_tut_title">Яңы менюлар</string>
     <string name="v48_tut_summary">Һуңғы версияла үҙгәргән менюлар менән танышығыҙ.</string>
     <string name="v48_tut_modes_t">Дүрт режим</string>
-    <string name="v48_tut_modes_b">Режимдар менюһы хәҙер: Һайлау, Һүрәт төшөрөү, Өҫтәү, Төҙәтеү. Борғос 技术, Масштаблау һәм Киҫеү Төҙәтеү аҫтында урынлашҡан.</string>
+    <string name="v48_tut_modes_b">Режимдар менюһы хәҙер: Һайлау, Һүрәт төшөрөү, Өҫтәү, Үҙгәртеү. Бороу, Масштаблау һәм Ҡырҡыу «Үҙгәртеү» бүлегендә урынлашҡан.</string>
     <string name="v48_tut_props_t">Үҙенсәлектәр</string>
     <string name="v48_tut_props_b">Элекке \"Бумала көйләүҙәре\" хәҙер \"Үҙенсәлектәр\": ул һайланған ҡоралдың көйләүҙәрен күрһәтә. Ул бумала, юйғыс, перо йәки текст ҡоралы өсөн асыла.</string>
     <string name="v48_tut_move_t">Күсереү һәм Киңәйтеү</string>
@@ -4211,7 +4211,7 @@
     <string name="v64_note_total_reflection">Тулы эске сағылыу: төшөү мөйөшө сикке мөйөштән ҙурыраҡ, шуға күрә икенсе мөхиткә яҡтылыҡ үтмәй.</string>
     <string name="v64_note_no_slide">μ ≥ tanθ: ышҡылыу көсө етәрлек, блок шыумай.</string>
     <string name="v64_pt_kind">Элемент төрө</string>
-    <string name="v64_pt_en">Электрスティрәклелек</string>
+    <string name="v64_pt_en">Электр тиҫкәрелеге</string>
     <string name="v64_iso_next">Башҡа төҙөлөш (%1$d/%2$d)</string>
     <string name="v64_mol_lewis">Льюис төҙөлөшө</string>
     <string name="v64_mol_wedge">Шына-һыҙыҡ</string>

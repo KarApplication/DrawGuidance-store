@@ -754,7 +754,7 @@
     <string name="brush_spacing_hint">Fad idir stampaí scuaibe (i gcoibhneas le tiús na scuaibe)</string>
     <string name="brush_default">Réamhshocrú</string>
     <string name="brush_speed_label">Luas líníochta</string>
-    <string name="brush_speed_hint">Cé chomh tapa agus a ghکنn an dúch suas leis an bpeann: ag luachanna íseal leanann an líne do mhéar le moill agus go réidh</string>
+    <string name="brush_speed_hint">Cé chomh tapa a thagann an dúch suas leis an bpeann: ag luachanna ísle leanann an líne do mhéar le moill agus go réidh</string>
     <string name="brush_speed_instant">Meandarach</string>
     <string name="brush_stabilizer_label">Cobhsú</string>
     <string name="brush_stabilizer_hint">Réitíonn sé línte crithiceacha, zigi-zaga (don scuab seo)</string>
@@ -1814,7 +1814,7 @@
     <string name="v40_signin_account_text">Níorbh fhéidir linn logáil isteach leis an gcuntas Google seo (níor aimsíodh é, díchumasaíochtaí nó diúltú). Is féidir leat triail a bhaint as cuntas eile.</string>
     <string name="v40_signin_other_account">Bain triail as cuntas eile</string>
     <string name="v40_signin_server_title">Níl an freastalaí ar fáil</string>
-    <string name="v40_signin_server_text">Tá tú ar líne,但 ní féidir teacht ar an tseirbhís logála isteach faoi láthair. Bain triail eile as go luath, le do thoil.</string>
+    <string name="v40_signin_server_text">Tá tú ar líne, ach ní féidir teacht ar an tseirbhís logála isteach faoi láthair. Bain triail eile as ar ball, le do thoil.</string>
     <string name="v40_signin_unknown_title">Níorbh fhéidir logáil isteach</string>
     <string name="v40_signin_unknown_text">Tharla rud gan choinne. Bain triail eile as; má tharlaíonn sé arís is arís, cuir in iúl dúinn ó na Socruithe.</string>
     <string name="v40_signin_required_title">Logáil isteach de dhíth</string>
@@ -2336,7 +2336,7 @@
     <string name="v45_param_no_match">Ní oireann an fhoirmle don chruth seo</string>
     <string name="v45_math_empty">Tá an fhoirmle folamh</string>
     <string name="v45_math_unexpected">“%1$s” gan choinne (carachtar %2$d)</string>
-    <string name="v45_math_parenthesis">Lúibín gan chπέ (carachtar %1$d)</string>
+    <string name="v45_math_parenthesis">Lúibín gan mheaitseáil (carachtar %1$d)</string>
     <string name="v45_math_missing">Oibreán ar iarraidh (carachtar %1$d)</string>
     <string name="v45_math_unknown">Ainm anaithnid: %1$s</string>
     <string name="v45_math_arguments">Líon mícheart argóintí do %1$s</string>
@@ -3450,7 +3450,7 @@
     <string name="sk3_intro_next">Ar aghaidh</string>
     <string name="sk3_intro_done">Tosaigh</string>
     <string name="sk3_intro_menu">Conas é a úsáid</string>
-    <string name="v56_help_symmetry">Líníocht scátháin: tá gach líne le feiceáil ar an taobh eile den ais freisin. Roghnaigh an ais agus líon na gስrann sa phainéal.</string>
+    <string name="v56_help_symmetry">Líníocht scátháin: taispeántar gach líne ar an taobh eile den ais freisin. Roghnaigh an ais agus líon na ngathanna sa phainéal.</string>
     <string name="v56_help_light_layer">Cuireann sé ciseal nua leis i mód Scáileáin ar a bharr; gealaíonn cibé rud a phéinteálann tú air an pictiúr.</string>
     <string name="v56_help_shadow_layer">Cuireann sé ciseal nua leis i mód Iolraithe ar a bharr; scáthaíonn cibé rud a phéinteálann tú air an pictiúr.</string>
     <string name="v56_help_glitter_brush">Roghnaíonn sé an scuab glitter: scaipeann sé poncanna súilíneacha ar fud na líne.</string>

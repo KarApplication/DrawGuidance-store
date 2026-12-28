@@ -1956,10 +1956,10 @@
     <string name="bg_transform_reset">Tandika busha</string>
     <string name="v40_location_pick">Toorana ahu kiriterekwa</string>
     <string name="v40_location_default">Eky\'omuringo: %1$s</string>
-    <string name="v40_location_folder">Toorana fフーda…</string>
+    <string name="v40_location_folder">Toorana folda…</string>
     <string name="v40_location_save_as">Biika nka…</string>
-    <string name="v40_location_hint">Fフーda egi neijukwa ahabw\'ebirikukurataho; “Biika nka” nekuza kukubuuza eiziina n\'omwanya.</string>
-    <string name="v40_location_failed">Tihabaireho obusingye bw\'okutaaha omu fフーda</string>
+    <string name="v40_location_hint">Folda eyatooranwa neijukwa ahabw\'okubiika kw\'obwanyima; “Biika nka” nekubuuza eiziina ry\'efayiro n\'omwanya.</string>
+    <string name="v40_location_failed">Tihabaasika kutunga rukusa rwa folda</string>
     <string name="v40_color_mode">Omuringo gw\'erangi</string>
     <string name="v40_color_rgb">RGB (akashashani)</string>
     <string name="v40_color_cmyk">CMYK (okuteera)</string>

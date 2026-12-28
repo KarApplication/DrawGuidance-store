@@ -2917,7 +2917,7 @@
     <string name="v53_thinner">Yochepa</string>
     <string name="v53_tone_angle">Ngodya</string>
     <string name="v53_tone_apply">Ikani pa zosankhidwa</string>
-    <string name="v53_tone_apply_hint">Mukasankha gawo kapena chojambula chotseka, \"Ikani pa zosankhidwa\" imadzaza ndi t砥ni.</string>
+    <string name="v53_tone_apply_hint">Mukasankha gawo kapena chojambula chotsekeka, \"Ikani pa zosankhidwa\" imadzaza ndi mtunduwo.</string>
     <string name="v53_tone_brick">Njerwa</string>
     <string name="v53_tone_brick_use">Makoma, misewu, nyumba</string>
     <string name="v53_tone_bubbles">Thovu</string>
@@ -4029,7 +4029,7 @@
     <string name="v64_vt_strength">Mphamvu</string>
     <string name="v64_vt_invert_width">Yochepa</string>
     <string name="v64_vt_invert_twirl">Bwezera mmbuyo</string>
-    <string name="v64_vt_close_polygon">Tsek страны ndi kusankha</string>
+    <string name="v64_vt_close_polygon">Tsekani ndikusankha</string>
     <string name="v64_vt_undo_point">Chotsani mfundo yomaliza</string>
     <string name="v64_vt_stop">Lekani chida</string>
     <string name="v64_vt_hint_brush">Kokani pamwamba pa zojambula za vekitala zosankhidwa (zojambula zonse za vekitala patsambali ngati palibe chosankhidwa). Kukoka kulikonse ndi sitepe imodzi yobwezeretsa.</string>

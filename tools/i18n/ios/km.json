@@ -10,7 +10,7 @@
 "home.new_simple": "ថ្មី (សាមញ្ញ)",
 "ios.inbox.update_required_text": "កំណែនេះលែងត្រូវគាំទ្រទៀតហើយ។ សូមធ្វើបច្ចុប្បន្នភាពពី App Store ដើម្បីបន្ត។",
 "ios.inbox.update_text": "ធ្វើបច្ចុប្បន្នភាពពី App Store ដើម្បីមើលអ្វីដែលថ្មី។",
-"ios.privacy.options": "ជម្រើសความเป็นส่วนตัว",
+"ios.privacy.options": "ជម្រើសឯកជនភាព",
 "ios.settings.title": "ការកំណត់",
 "ios.signin.not_configured": "ការចូលគណនីមិនទាន់ត្រូវបានកំណត់រចនាសម្ព័ន្ធក្នុងកំណែនេះទេ (បាត់ GoogleService-Info.plist)។",
 "ios.signin.title": "គណនី",

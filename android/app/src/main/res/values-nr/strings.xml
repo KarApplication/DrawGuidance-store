@@ -2421,7 +2421,7 @@
     <string name="v46_tut_kids_brush_text">Gadangisa umunwe wakho ngePende! Nawuthoma ngaphakathi kwesakhiwo, ipende ihlala ngaphakathi.</string>
     <string name="v47_properties_empty">Ithulusi eli alinamasethingi. Amasethingi avela lapha lokha nakukhethwe ibhratjhi, icimi, ipeni namkha ithulusi lomtlolo.</string>
     <string name="v48_tut_title">Iimenu ezitjha</string>
-    <string name="v48_tut_summary">Hlangana neemenu ezitjhugululweko enguqulweni yakat性をsi.</string>
+    <string name="v48_tut_summary">Hlangana namamenyu atjhugulukileko enguqulweni yamva nje.</string>
     <string name="v48_tut_modes_t">Iimo ezine</string>
     <string name="v48_tut_modes_b">Imenyu yemo nje seyiyi-Khetha, Dweba, Faka, Hlela. Zombeleza, Linganisa bese Usike kuhlala ngaphasi kokuHlela.</string>
     <string name="v48_tut_props_t">Izinto eziyihloko</string>
@@ -2507,8 +2507,8 @@
     <string name="tut51_notes_add_text">Imenyu ye-Ngezelela, amafomula, amadayagramu, iimtsjho neemfidlangala, amaphaneli, iimfidlangala zamafomula nezakhi.</string>
     <string name="tut51_select_guides">Ukukhetha, ukususa nerula</string>
     <string name="tut51_select_guides_text">Imenyu yemodi, Izakhi, Susa begodu Khulisa, gandelela-ubambe ukususa nokudweba ngerula.</string>
-    <string name="tut51_comic_pages">Amaphaneli, iimf模板 namakhasi</string>
-    <string name="tut51_comic_pages_text">Iimf模板 zamaphaneli, ipeni leyinki, imida yesipidi, ikhava, iinomboro zamakhasi, i-PDF ne-CBZ.</string>
+    <string name="tut51_comic_pages">Amaphaneli, iinthempuleyithi namakhasi</string>
+    <string name="tut51_comic_pages_text">Iinthempuleyithi zamaphaneli, ipeni le-inki, imida yejubane, isigubungelo, iinomboro zamakhasi, i-PDF ne-CBZ.</string>
     <string name="tut51_comic_cast">Abalingisi, iindawo, amabhaluni nemiphumela</string>
     <string name="tut51_comic_cast_text">Abalingisi abalungileko, iimfendlalelo zeendawo, amabhaluni wokukhuluma, amabhokisi wemibhalo nemiphumela yokuzwakalako.</string>
     <string name="tut51_simple_draw">Ukudweba nokupenda</string>
@@ -4352,7 +4352,7 @@
     <string name="v64_tg_panels_s">Ukuhleleka okulungileko, amakhasi amatjha, isivalo, iinomboro zamakhasi nokuthumela ngaphandle.</string>
     <string name="v64_tg_cast">Abadlali, iindawo nezinto</string>
     <string name="v64_tg_cast_s">Yakha indawo ngabadlali abalungisiweko, ingemuva nezinto zokudlala.</string>
-    <string name="v64_tg_balloon">Amabhaluni, amat力を nemithelela</string>
+    <string name="v64_tg_balloon">Amabhaluni, umtlolo nemiphumela</string>
     <string name="v64_tg_balloon_s">Amabhaluni wokukhuluma, amatheksthi nemithelela yomsindo.</string>
     <string name="v64_tg_tones">Amathoni, amaphetheni nemida yokutjheja</string>
     <string name="v64_tg_tones_s">Faka ummoya ngama-screentones, amaphetheni, imida yokutjheja, ukukhanya nomthunzi.</string>
@@ -4365,7 +4365,7 @@
     <string name="v64_tg_pages">Ukuhlelwa kwekhasi ne-PDF</string>
     <string name="v64_tg_pages_s">Amakhasi amatjha, ingemuva, amaphaneli, iinomboro zamakhasi ne-PDF.</string>
     <string name="v64_help_add_graph">Yengeza igrafu yomsebenzi, indawo ye-coordinate, namkha itjhadi leembha, lomuda namkha lephayi. Ungatjhugulula ifomula namanani ngokukhamba kwesikhathi.</string>
-    <string name="v66_lang_search">Rhw पौधा amamalimi</string>
+    <string name="v66_lang_search">Rhubhulula amalimi</string>
     <string name="v66_lang_none">Alikho ilimi elifana nokurhululileko.</string>
     <string name="v66_lang_ready">Kudawunilodiwe</string>
     <string name="v66_lang_missing">Akukadawunilodwa</string>

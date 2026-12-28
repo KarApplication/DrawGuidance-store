@@ -1401,7 +1401,7 @@
     <string name="mode_paint">Pictura figurarum</string>
     <string name="mode_hint_paint">Tange intra figuram: pars quam tangis color selecto pingitur.</string>
     <string name="paint_miss">Nulla figura hic ad pingendum est. Tange partem clausam figurae.</string>
-    <string name="simple_paint_background">Pictura背景 (background) / Arka plan (Arka plan pictura)</string>
+    <string name="simple_paint_background">Pictura scaenae</string>
     <string name="help_mode_paint">Pictura figurarum: tange intra figuram et pars quam tangis color selecto pingitur. Elige colorem ex ordine infra.</string>
     <string name="help_simple_paint_background">Colorem chartae (fundi) mutat.</string>
     <string name="account_title">Ratio</string>
@@ -1590,7 +1590,7 @@
     <string name="templates_add_end">Adde tabulam in fine</string>
     <string name="templates_edit_panel">Edere tabulam</string>
     <string name="account_session_title">Sessio</string>
-    <string name="account_sign_out_hint">Te ex hocデバイス eximit. Ratio tua et schedia non delentur; eadem ratione redire potes.</string>
+    <string name="account_sign_out_hint">Te ex hoc instrumento eicit. Ratio tua picturaeque non delentur; eadem ratione rursus inire potes.</string>
     <string name="account_danger_zone">Zona periculosa</string>
     <string name="err_title_crash">Applicatio inopinate clausa est</string>
     <string name="err_title_error">Aliquid male evenit</string>

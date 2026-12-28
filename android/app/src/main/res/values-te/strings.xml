@@ -131,7 +131,7 @@
     <string name="brush_stamp_heart">గుండె</string>
     <string name="brush_stamp_leaf">ఆకు</string>
     <string name="brush_pattern_dots">చుక్కల నమూనా</string>
-    <string name="brush_pattern_zigzag">జిగ్‌జಾಗ್</string>
+    <string name="brush_pattern_zigzag">జిగ్‌జాగ్</string>
     <string name="brush_pattern_hatch">హాచింగ్</string>
     <string name="brush_texture_sponge">స్పాంజ్</string>
     <string name="brush_texture_canvas">కాన్వాస్ ఆకృతి</string>
@@ -260,7 +260,7 @@
     <string name="shape_arc">చాపం</string>
     <string name="shape_annulus">రింగ్</string>
     <string name="shape_kite">గాలిపటం</string>
-    <string name="shape_right_trapezoid">లம்ப شبه منحرف / లம்ப ట్రెపీజియం</string>
+    <string name="shape_right_trapezoid">లంబ సమలంబ చతుర్భుజం</string>
     <string name="shape_triangle_height">ఎత్తుతో కూడిన త్రిభుజం</string>
     <string name="shape_cross">ప్లస్</string>
     <string name="shape_arrow_block">బ్లాక్ బాణం</string>
@@ -684,7 +684,7 @@
     <string name="canvas_size_height">ఎత్తు (px)</string>
     <string name="canvas_size_anchor">యాంకర్ పాయింట్</string>
     <string name="canvas_size_anchor_cell">యాంకర్: నిలువు వరుస %1$d, అడ్డు వరుస %2$d</string>
-    <string name="canvas_size_hint">64–8192 px. పెద్దదిగా చేయడం వల్ల ఎంచుకున్న యాంకర్ నుండి కాగితం బయտకు విస్తరిస్తుంది; చిన్నదిగా చేయడం వల్ల వ్యతిరేక అంచుల నుండి క్రాప్ అవుతుంది.</string>
+    <string name="canvas_size_hint">64–8192 px. పరిమాణం పెంచితే ఎంచుకున్న యాంకర్ నుండి కాగితం వెలుపలికి విస్తరిస్తుంది; తగ్గించినప్పుడు ఎదురుగా ఉన్న అంచుల నుండి కత్తిరించబడుతుంది.</string>
     <string name="fill_gaps">ఖాళీలను పూరించు</string>
     <string name="pen_mode_finger_pans">పెన్ మోడ్: వేలు పాన్ చేస్తుంది</string>
     <string name="pen_mode_finger_draws">పెన్ మోడ్: వేలు కూడా గీస్తుంది</string>
@@ -694,18 +694,18 @@
     <string name="stylus_status_bluetooth">బ్లూటూత్ స్టైలస్ కనెక్ట్ చేయబడింది: %1$s</string>
     <string name="stylus_status_used">ఉపయోగంలో ఉన్న స్టైలస్</string>
     <string name="stylus_status_none">స్టైలస్ కనుగొనబడలేదు. మీరు స్క్రీన్‌ను స్టైలస్‌తో తాకినప్పుడు ఇది గుర్తించబడుతుంది; నిష్క్రియ (కెపాసిటివ్) స్టైలస్‌లు వేలిలా పనిచేస్తాయి.</string>
-    <string name="stylus_finger_pans">స్టైలస్‌తో గీస్తున్నప్పుడు వేలు పాನ್ చేస్తుంది</string>
+    <string name="stylus_finger_pans">స్టైలస్‌తో గీస్తున్నప్పుడు వేలితో జరపవచ్చు</string>
     <string name="stylus_finger_pans_hint">స్టైలస్‌ను ఉపయోగించినప్పుడు, వేళ్లు మరియు అరచేతి గీయవు; ఒక వేలు పాన్ చేస్తుంది, రెండు వేళ్లు జూమ్ చేస్తాయి</string>
     <string name="stylus_pressure">పీడన సున్నితత్వం</string>
     <string name="stylus_pressure_hint">మీరు ఎంత గట్టిగా నొక్కితే, గీత అంత మందంగా ఉంటుంది; పెన్సిల్, బొగ్గు, పాస్టెల్ మరియు మృదువైన బ్రష్‌లు ముదురుగా మారతాయి</string>
     <string name="stylus_tilt">టిల్ట్ షేడింగ్</string>
-    <string name="stylus_tilt_hint">స్టైలస్ వంచినప్పుడు, పెన్సిల్, బొగ్గు మరియు పాస్టెల్ వెడల్పుగా మరియు తేలికగా మರುತ್ತವೆ (టిల్ట్‌ను నివేదించే స్టైలస్‌ల కోసం)</string>
+    <string name="stylus_tilt_hint">స్టైలస్‌ను వంచినప్పుడు పెన్సిల్, బొగ్గు, పాస్టెల్ వెడల్పుగా మరియి తేలికపాటి రంగులోకి మారుతాయి (టిల్ట్ సపోర్ట్ చేసే స్టైలస్‌ల కోసం)</string>
     <string name="stylus_side_button">ఎరేసర్‌గా సైడ్ బటన్</string>
     <string name="stylus_side_button_hint">స్టైలస్ సైడ్ బటన్‌ను పట్టుకుని ఉన్నప్పుడు మీరు ఎక్కడ గీసినా అది చెరిపివేయబడుతుంది; స్టైలస్ ఎరేసర్ ముగింపు ఎల్లప్పుడూ చెరిపివేస్తుంది</string>
     <string name="stylus_prediction">మోషన్ ప్రిడిక్షన్</string>
-    <string name="stylus_prediction_hint">గీత స్టైలస్ చివర వెనుకబడి ఉండకుండా ఉండటానికి, కొన్ని మిలిసెకండ్ల ముందుగానే అంచనా వేయப்பட்டு తాత్కాలికంగా చూపబడుతుంది</string>
+    <string name="stylus_prediction_hint">గీత స్టైలస్ కొన కంటే వెనుకబడి ఉండకుండా ఉండేందుకు, కొన్ని మిల్లీసెకన్లు ముందుగానే అంచనా వేసి తాత్కాలికంగా చూపబడుతుంది</string>
     <string name="stylus_low_latency">తక్కువ-లేటెన్సీ డ్రాయింగ్</string>
-    <string name="stylus_low_latency_hint">Android 10 మరియు అంతకంటే ఎక్కువ ఉన్న వాటిలో, స్టైలస్‌తో గీసిన గీతలు వేచి ఉండకుండా స్క్రీన్‌పై గీయబడతాయి (अपैक బ్రష్‌ల కోసం)</string>
+    <string name="stylus_low_latency_hint">Android 10 మరియు అంతకంటే ఎక్కువ వెర్షన్‌లలో, స్టైలస్‌తో గీసిన గీతలు ఆలస్యం లేకుండా నేరుగా స్క్రీన్‌పై పడతాయి (అపారదర్శక బ్రష్‌లకు)</string>
     <string name="stylus_low_latency_unsupported">ఈ పరికరంలో మద్దతు లేదు (Android 10 లేదా అంతకంటే ఎక్కువ అవసరం)</string>
     <string name="pdf_options_title">PDFగా సేవ్ చేయి</string>
     <string name="pdf_pages">పేజీలు</string>
@@ -717,7 +717,7 @@
     <string name="pdf_range_hint">1 నుండి %1$d వరకు</string>
     <string name="pdf_paper">కాగితం పరిమాణం</string>
     <string name="pdf_paper_canvas">కాన్వాస్ నిష్పత్తి</string>
-    <string name="pdf_orientation">अभिमुखता (ఓరియంటేషన్)</string>
+    <string name="pdf_orientation">ఓరియంటేషన్</string>
     <string name="pdf_orientation_auto">ఆటో</string>
     <string name="pdf_orientation_portrait">పోర్ట్రెయిట్</string>
     <string name="pdf_orientation_landscape">ల్యాండ్‌స్కేప్</string>
@@ -728,14 +728,14 @@
     <string name="pdf_quality">నాణ్యత</string>
     <string name="pdf_quality_sharp">తీక్షణమైన (వెక్టార్)</string>
     <string name="pdf_quality_image">చిత్రం</string>
-    <string name="pdf_quality_sharp_hint">టెక్స్ట్, ఆకారాలు మరియు సూత్రాలు ఏ జూమ్‌లోనైనా მკვეთრად ఉంటాయు, మరియు ఫైల్ చిన్నదిగా ఉంటుంది. ఎరేసర్ ఉపయోగించిన పేజీలు చిత్రాలుగా వ్రాయబడతాయి.</string>
+    <string name="pdf_quality_sharp_hint">టెక్స్ట్, ఆకారాలు మరియు ఫార్ములాలు ఎంత జూమ్ చేసినా స్పష్టంగా ఉంటాయి మరియు ఫైల్ పరిమాణం తక్కువగా ఉంటుంది. ఎరేజర్ ఉపయోగించిన పేజీలు ఇమేజ్‌లుగా సేవ్ అవుతాయి.</string>
     <string name="pdf_quality_image_hint">అన్ని పేజీలు స్క్రీన్‌పై కనిపించే విధంగా చిత్రాలుగా వ్రాయబడతాయి.</string>
     <string name="pdf_resolution">చిత్ర రిజల్యూషన్</string>
     <string name="pdf_resolution_standard">ప్రామాణిక</string>
     <string name="pdf_resolution_high">అధిక</string>
     <string name="pdf_resolution_max">చాలా ఎక్కువ</string>
     <string name="pdf_background">నేపథ్య రంగు</string>
-    <string name="pdf_background_hint">ಆಫ್‌లో ఉన్నప్పుడు: తెల్లని కాగితం (ప్రింటింగ్ కోసం)</string>
+    <string name="pdf_background_hint">ఆఫ్‌లో ఉన్నప్పుడు: తెల్ల కాగితం (ప్రింటింగ్ కోసం)</string>
     <string name="pdf_guides">గైడ్ లైన్స్</string>
     <string name="pdf_page_numbers">పేజీ సంఖ్యలు</string>
     <string name="pdf_page_numbers_hint">పేజీ దిగువన, “2 / 5” లాగా</string>
@@ -743,7 +743,7 @@
     <string name="pdf_save">PDF సేవ్ చేయి</string>
     <string name="suggestions_setting">డ్రాయింగ్ సూచనలు</string>
     <string name="suggestions_setting_hint">మీరు గీయడం ఆపినప్పుడు సవరణలను సూచిస్తుంది</string>
-    <string name="suggestions_off_event">డ్రాయింగ్ సూచనలు ఆಫ್ చేయబడ్డాయి (⋮ మెను నుండి ఆన్ చేయవచ్చు)</string>
+    <string name="suggestions_off_event">డ్రాయింగ్ సూచనలు ఆఫ్‌లో ఉన్నాయి (⋮ మెనూ నుండి ఆన్ చేయవచ్చు)</string>
     <string name="swipe_undone">రద్దు చేయబడింది</string>
     <string name="swipe_redone">పునరావృతం చేయబడింది</string>
     <string name="swipe_nothing_to_undo">రద్దు చేయడానికి ఏమీ లేదు</string>
@@ -757,7 +757,7 @@
     <string name="brush_speed_hint">ఇంక్ పెన్‌ను ఎంత త్వరగా అందుకుంటుంది: తక్కువ విలువల్లో గీత మీ వేలిని లాగ్‌తో మరియు సజావుగా అనుసరిస్తుంది</string>
     <string name="brush_speed_instant">క్షణంలో</string>
     <string name="brush_stabilizer_label">స్టెబిలైజేషన్</string>
-    <string name="brush_stabilizer_hint">వణుకుతున్న, జిగ్‌జಾಗ್ గీతలను సున్నితం చేస్తుంది (ఈ బ్రష్ కోసం)</string>
+    <string name="brush_stabilizer_hint">వణుకుగా ఉన్న, జిగ్‌జాగ్ గీతలను సరిచేసి నునుపుగా చేస్తుంది (ఈ బ్రష్ కోసం)</string>
     <string name="brush_stabilizer_strength">స్టెబిలైజేషన్ బలం</string>
     <string name="brush_tilt_title">పెన్ టిల్ట్</string>
     <string name="brush_tilt_hint">టిల్ట్ నివేదించే టాబ్లెట్ స్టైలస్‌ల కోసం (సెట్టింగ్‌లు → టాబ్లెట్ స్టైలస్ → టిల్ట్ షేడింగ్ ఆన్)</string>
@@ -769,7 +769,7 @@
     <string name="brush_nib_follow_hint">మీరు పెన్‌ను వంచిన దిశ ప్రకారం ఫ్లాట్ నిబ్ తిరుగుతుంది (దిశను నివేదించే స్టైలస్‌ల కోసం)</string>
     <string name="brush_3d_title">3B సెట్టింగ్‌లు</string>
     <string name="brush_3d_light">కాంతి దిశ</string>
-    <string name="brush_3d_relief">రిಲೀఫ్</string>
+    <string name="brush_3d_relief">రిలీఫ్</string>
     <string name="brush_3d_gloss">మెరుపు</string>
     <string name="brush_3d_material">మెటీరియల్</string>
     <string name="brush_3d_matte">మాట్టే</string>
@@ -892,7 +892,7 @@
     <string name="model3d_detail_mid">మధ్యస్థం (5,000 త్రిభుజాలు)</string>
     <string name="model3d_detail_high">ఎక్కువ (12,000 త్రిభుజాలు)</string>
     <string name="model3d_export_image">చిత్రంగా ఎగుమతి చేయి</string>
-    <string name="model3d_image_size">పరిమాణం (అత్యంత పొడവാటి వైపు)</string>
+    <string name="model3d_image_size">పరిమాణం (అత్యంత పొడవైన వైపు)</string>
     <string name="model3d_image_limit">ఈ పరికరంలో గరిష్టంగా %d px</string>
     <string name="model3d_image_aspect">కారక నిష్పత్తి</string>
     <string name="model3d_image_square">చతురస్రం</string>
@@ -1104,7 +1104,7 @@
     <string name="image_tool_reset">రీసెట్</string>
     <string name="adj_brightness">ప్రకాశం</string>
     <string name="adj_contrast">కాంట్రాస్ట్</string>
-    <string name="adj_saturation">संतृप्ति (సంతృప్తి)</string>
+    <string name="adj_saturation">సాచురేషన్</string>
     <string name="adj_warmth">వెచ్చదనం</string>
     <string name="adj_tint">రంగు ఛాయ (టింట్)</string>
     <string name="adj_blur">బ్లర్</string>
@@ -1202,7 +1202,7 @@
     <string name="tut_art_basics">డ్రాయింగ్ సాధనాలు</string>
     <string name="tut_art_basics_text">బ్రష్, బ్రష్ సెట్టింగ్‌లు, పెయింట్ బకెట్, ఎరేజర్, పెన్ టూల్, అన్డు మరియు లేయర్‌లతో కూడిన సూర్యాస్తమయ దృశ్యం.</string>
     <string name="tut_art_b1">బ్రష్</string>
-    <string name="tut_art_b1_text">పెన్సిల్, ఇంక్, మార్కర్, چارکول, పాస్టెల్, సాఫ్ట్ బ్రష్ మరియు టెక్చర్‌లు ఇక్కడ ఎంపిక చేయబడతాయి. మొదట మేము ఇంక్ పెన్‌తో పర్వతాలు మరియు కొండలరూపాలను గీస్తాము; ప్రెజర్ చివర్లలో గీతను సన్నగా చేస్తుంది.</string>
+    <string name="tut_art_b1_text">పెన్సిల్, ఇంక్, మార్కర్, బొగ్గు, పాస్టెల్, సాఫ్ట్ బ్రష్ మరియు టెక్స్చర్‌లు ఇక్కడ ఎంచుకోవచ్చు. ముందుగా ఇంక్ పెన్‌తో పర్వతాలు, కొండల రూపురేఖలను గీస్తాము; ప్రెజర్ వల్ల చివర్లలో గీత సన్నబడుతుంది.</string>
     <string name="tut_art_b2">గుణాలు: బ్రష్ సెట్టింగ్‌లు</string>
     <string name="tut_art_b2_text">మందకం, అపారదర్శకత, ప్రవాహం మరియు స్ట్రోక్ స్టెబిలైజేషన్. మేము విస్తృతమైన, అర్ధ-పారదర్శక మార్కర్‌తో పర్వతాలు మరియు కొండలను పొరలవారీగా పెయింట్ చేస్తాము.</string>
     <string name="tut_art_b3">పెయింట్ బకెట్</string>
@@ -2024,7 +2024,7 @@
     <string name="v40_ruler">సెట్లర్</string>
     <string name="v40_template">ఆకారపు టెంప్లేట్</string>
     <string name="v40_ruler_finish">ముగించు</string>
-    <string name="v40_ruler_straight">നേరుగా ఉండే സെట్లర్</string>
+    <string name="v40_ruler_straight">స్ట్రెయిట్ స్కేలు</string>
     <string name="v40_ruler_protractor">కోణమాపకం</string>
     <string name="v40_ruler_set45">సెట్ స్క్వేర్ 45°</string>
     <string name="v40_ruler_set30">సెట్ స్క్వేర్ 30°/60°</string>
@@ -2372,14 +2372,14 @@
     <string name="v46_tut_art_text">రెండు భాగాల టాప్ మెను, ఖాళీ ప్రదేశంలో యాడ్ మెను మరియు ఎంచుకున్న అంశం మూలలో సెలెక్ట్ మెను.</string>
     <string name="v46_tut_split">రెండు భాగాల టాప్ మెను</string>
     <string name="v46_tut_split_text">టూల్స్ రెండు భాగాలుగా ఉంటాయి: పోర్ట్రైట్‌లో పేర్చబడి ఉంటాయి, ల్యాండ్‌స్కేప్‌లో పక్కపక్కనే ఉంటాయి. మీరు మోడ్‌ను మార్చినప్పుడు (డ్రా, యాడ్, సెలెక్ట్…) రెండు భాగాలు ఆ మోడ్ టూల్స్‌ను చూపుతాయి.</string>
-    <string name="v46_tut_addmenu">சேర్చేందుకు ఖాళీ ప్రదేశంలో నొక్కండి</string>
+    <string name="v46_tut_addmenu">జోడించడానికి ఖాళీ ప్రదేశంలో ట్యాప్ చేయండి</string>
     <string name="v46_tut_addmenu_text">యాడ్ మోడ్‌లో, ఖాళీ ప్రదేశంలో నొక్కడం వల్ల అక్కడే నిలువుగా ఉండే యాడ్ మెను ఓపెన్ అవుతుంది: ఆకారం, టెక్స్ట్, ఫార్ములా, డైగ్రామ్… మీరు నొక్కిన చోట ఐటెమ్ జోడించబడుతుంది.</string>
     <string name="v46_tut_selmenu">ఎంపిక మెనూ</string>
     <string name="v46_tut_selmenu_text">మీరు ఒక అంశాన్ని ఎంచుకున్నప్పుడు, దాని మూలలో పారదర్శక మెను కనిపిస్తుంది: కదుపు, స్కేల్, కాపీ, తొలగించు మరియు ఎడిట్.</string>
     <string name="v46_tut_scale">స్కేల్ మరియు కాపీ</string>
     <string name="v46_tut_scale_text">స్కేల్ ఎంపికను పెద్దదిగా లేదా చిన్నదిగా చేస్తుంది; కాపీ దాని పక్కన ఒక కాపీని ఉంచుతుంది. ఇక్కడ సూర్యుడు కుంచించుకుపోతాడు మరియు పక్షులు గుణించబడతాయి.</string>
     <string name="v46_tut_edit">సవరించు</string>
-    <string name="v46_tut_edit_text">ఎడిట్ అనేది ఐటెమ్ రకం కోసం చర్యలను తెరుస్తుంది: ఆకారం, రంగు మరియు ఫిల్ ಅನ್ನು సవరించండి, ముందుకు తీసుకురండి లేదా వెనుకకు పంపండి, దాచండి. సైన్స్ ఆకారాలు తమ విలువలను ఇక్కడ చూపుతాయి.</string>
+    <string name="v46_tut_edit_text">\'ఎడిట్\' ఆ ఐటెమ్ రకానికి తగిన చర్యలను తెరుస్తుంది: ఆకారాన్ని మార్చడం, రంగు మరియు ఫిల్, ముందుకు తేవడం లేదా వెనక్కి పంపడం, దాచడం. సైన్స్ ఆకారాల విలువలు ఇక్కడ కనిపిస్తాయి.</string>
     <string name="v46_tut_notes">కొత్తవి ఏమిటి (v46)</string>
     <string name="v46_tut_notes_text">యాడ్ ప్యానెల్‌లు మరియు మీరు విలువలను టైప్ చేసినప్పుడు రీడ్రా చేసే ఫిజిక్స్ మరియు ఎలిమెంట్ ఆకారాలతో కూడిన కార్నెల్ పేజీ.</string>
     <string name="v46_tut_panels">ప్యానెల్‌లను జోడించండి</string>
@@ -2455,7 +2455,7 @@
     <string name="v50_practice_kind_mirror">సౌష్టవాన్ని పూర్తి చేయండి</string>
     <string name="v50_practice_intro_trace">మొండి, విచ్ఛిన్నం కాని స్ట్రోక్‌లతో డాట్ చేయబడిన రేఖలపై వెళ్ళండి.</string>
     <string name="v50_practice_intro_fade">గైడ్ కొన్ని సెకన్ల పాటు కనిపిస్తుంది. ఆకారాన్ని గుర్తుంచుకోండి, ఆపై గైడ్ లేకుండా గీయండి.</string>
-    <string name="v50_practice_intro_mirror">ఎడమ ნახევარი மற்றும் సౌష్టవ అక్షం ఇవ్వబడ్డాయి. మొత్తం ఆకారాన్ని గీయండి.</string>
+    <string name="v50_practice_intro_mirror">ఎడమ సగం మరియు సౌష్టవ అక్షం ఇవ్వబడ్డాయి. పూర్తి ఆకారాన్ని గీయండి.</string>
     <string name="v50_practice_group_basics">ప్రాథమిక డ్రిల్స్</string>
     <string name="v50_practice_group_patterns">నమూనాలు</string>
     <string name="v50_practice_group_volume">పరిమాణం మరియు దృక్పథం</string>
@@ -2498,7 +2498,7 @@
     <string name="tut51_draw">డ్రాయింగ్ టూల్స్ మరియు సేవ్ చేయడం</string>
     <string name="tut51_draw_text">బ్రష్, ఫిల్, ఎరేజర్, పెన్, అన్‌డు, లేయర్‌లు, బ్యాక్‌గ్రౌండ్ మరియు సేవింగ్.</string>
     <string name="tut51_edit">జోడించడం, ఎంచుకోవడం మరియు సవరించడం</string>
-    <string name="tut51_edit_text">ఆకారాలు మరియు టెక్స్ట్ జోడించండి; ఎంచుకోండి, తరలించండి, స్కేல் చేయండి, కాపీ చేయండి మరియు సవరించండి; మోడ్ మెను.</string>
+    <string name="tut51_edit_text">ఆకారాలు మరియు టెక్స్ట్‌ని జోడించండి; ఎంచుకోండి, జరపండి, పరిమాణం మార్చండి, కాపీ చేయండి మరియు ఎడిట్ చేయండి; మోడ్ మెనూ.</string>
     <string name="tut51_guides">రూలర్ మరియు షేప్ స్టెన్సిల్</string>
     <string name="tut51_guides_text">రూలర్‌ను తిప్పండి మరియు పరిమాణం మార్చండి, రకం, యూనిట్ మరియు స్కేల్‌ను ఎంచుకోండి, దాని అంచు వెంబడి మరియు స్టెన్సిల్‌తో గీయండి.</string>
     <string name="tut51_notes_write">టెక్స్ట్, పెన్‌లు మరియు పేజీలు</string>
@@ -2582,7 +2582,7 @@
     <string name="v51_pen_direction">దిశ</string>
     <string name="v51_pen_distance">దూరం</string>
     <string name="v51_pen_time">సమయం</string>
-    <string name="v51_pen_barrel">బ್ಯಾರೆల్ పీడనం</string>
+    <string name="v51_pen_barrel">బ్యారెల్ ప్రెజర్</string>
     <string name="v51_pen_hint">పీడనం, వంపు మరియు బ్యారెల్ సెట్టింగ్‌లకు పెన్ అవసరం; వేగం, దిశ, దూరం మరియు సమయం వేలితో కూడా పనిచేస్తాయి.</string>
     <string name="v51_pen_rotation_hint">బ్యారెల్ రోల్‌ను రిపోర్ట్ చేసే పెన్‌లపై (ఉదా. Apple Pencil Pro)</string>
     <string name="v51_pen_barrel_hint">పెన్ సైడ్ బటన్ లేదా స్క్వీజ్ (సైడ్ బటన్ ఎరేజ్ చేయడానికి సెట్ చేయనప్పుడు)</string>
@@ -2590,7 +2590,7 @@
     <string name="v51_tip_square">చతురస్రం</string>
     <string name="v51_tip_flat">చదునైన</string>
     <string name="v51_tip_chisel">చీసెల్</string>
-    <string name="v51_tip_bristle">બ్రిస్ట్ల్</string>
+    <string name="v51_tip_bristle">బ్రిసిల్</string>
     <string name="v51_tip_sponge">స్పాంజ్</string>
     <string name="v51_tip_splatter">స్ప్లాటర్</string>
     <string name="v51_tip_cloud">మేఘం</string>
@@ -2798,7 +2798,7 @@
     <string name="v52_tut_calc">ఫార్ములాలతో లెక్కించడం</string>
     <string name="v52_tut_calc_text">ఫార్ములాను జోడించు కింద ఒక ఫార్ములాను ఎంచుకుని దాని పెట్టెల్లో విలువలను టైప్ చేయండి (r = 3, m = 4, a = 3): ఫలితం స్వయంచాలకంగా చివరిలో జోడించబడుతుంది.</string>
     <string name="v52_tut_calc_edit">విలువను మార్చండి, ఫలితం అప్‌డేట్ అవుతుంది</string>
-    <string name="v52_tut_calc_edit_text">ఫార్ములాను నొக்கி విలువను మార్చండి (r = 5, m = 6): ఫలితం వెంటనే మళ్లీ లెక్కించబడుతుంది.</string>
+    <string name="v52_tut_calc_edit_text">ఫార్ములాపై ట్యాప్ చేసి విలువను మార్చండి (r = 5, m = 6): ఫలితం వెంటనే మళ్లీ లెక్కించబడుతుంది.</string>
     <string name="v52_share_err_server">షేరింగ్ సర్వర్‌ను ప్రారంభించలేకపోయింది</string>
     <string name="v52_share_err_visible">నెట్‌వర్క్‌లో కనిపించేలా చేయలేకపోయింది</string>
     <string name="v52_share_err_discover">నెట్‌వర్క్‌లోని పరికరాల కోసం శోధించలేకపోయింది</string>
@@ -2875,7 +2875,7 @@
     <string name="v53_sg_bird">పక్షి</string>
     <string name="v53_sg_book">పుస్తకం</string>
     <string name="v53_sg_bottle">సీసా</string>
-    <string name="v53_sg_box">పెట్టె (రెండు-बिందువుల దృక్పథం)</string>
+    <string name="v53_sg_box">బాక్స్ (రెండు పాయింట్ల పర్స్పెక్టివ్)</string>
     <string name="v53_sg_car">కారు</string>
     <string name="v53_sg_cat">పిల్లి (కూర్చున్నది)</string>
     <string name="v53_sg_chair">కుర్చీ</string>
@@ -2914,7 +2914,7 @@
     <string name="v53_text_section">టెక్స్ట్</string>
     <string name="v53_text_size">టెక్స్ట్ పరిమాణం</string>
     <string name="v53_thicker">మందంగా చేయి</string>
-    <string name="v53_thinner">సموندی</string>
+    <string name="v53_thinner">సన్నగా చేయి</string>
     <string name="v53_tone_angle">కోణం</string>
     <string name="v53_tone_apply">ఎంచుకున్న దానికి వర్తించు</string>
     <string name="v53_tone_apply_hint">ఒక ప్యానెల్ లేదా క్లోజ్డ్ షేప్ ఎంచుకున్నప్పుడు, \"ఎంచుకున్న దానికి వర్తించు\" దానిని టోన్‌తో నింపుతుంది.</string>
@@ -2948,7 +2948,7 @@
     <string name="v53_tone_night_use">ముదురు టోన్: రాత్రి ఆకాశం, చీకటి గదులు</string>
     <string name="v53_tone_plaid">ప్లాైడ్</string>
     <string name="v53_tone_plaid_use">పాఠశాల స్కర్ట్లు, చొక్కాలు, దుప్పట్లు</string>
-    <string name="v53_tone_polka">పోಲ್కా చుక్కలు</string>
+    <string name="v53_tone_polka">పోల్కా డాట్స్</string>
     <string name="v53_tone_polka_use">బట్టలు, తెరలు, ఉల్లాసమైన నేపథ్యాలు</string>
     <string name="v53_tone_remove">టోన్‌ను తీసివేయి</string>
     <string name="v53_tone_sand">ఇసుక టోన్</string>
@@ -2969,7 +2969,7 @@
     <string name="v53_tone_stripes_use">బట్టలు, జెండాలు, tánések</string>
     <string name="v53_tone_wood">చెక్క</string>
     <string name="v53_tone_wood_use">అంతస్తులు, బల్లలు, తలుపులు</string>
-    <string name="v53_tone_zigzag">జిగ్‌జಾಗ್</string>
+    <string name="v53_tone_zigzag">జిగ్‌జాగ్</string>
     <string name="v53_tone_zigzag_use">శక్తి, ఉద్రిక్తత, విద్యుత్</string>
     <string name="v53_tones">స్క్రీన్‌టోన్‌లు</string>
     <string name="v53_tones_hint">స్క్రీన్‌టోన్‌లు షేడింగ్, కాంతి మరియు ఆకృతిని జోడిస్తాయి. ఎంచుకున్న ఆకృతికి లేదా ప్యానెల్‌కు వర్తింపజేయండి లేదా కొత్త టోన్ ఉన్న ప్రాంతాన్ని చొప్పించండి.</string>
@@ -3037,7 +3037,7 @@
     <string name="v56_layer_blend">బ్లెండ్ మోడ్</string>
     <string name="v56_layer_alpha_lock">ఆల్ఫా లాక్</string>
     <string name="v56_layer_clip">క్రిందిదానికి క్లిప్ చేయి</string>
-    <string name="v56_layer_clip_hint">క్రింది లేయర్ పెయింట్ చేయబడిన చోట మాత్రమే కనిపിക്കും</string>
+    <string name="v56_layer_clip_hint">దిగువ పొరపై రంగు వేసిన చోట మాత్రమే కనిపిస్తుంది</string>
     <string name="v56_blend_normal">సాధారణ</string>
     <string name="v56_blend_multiply">గుణించు</string>
     <string name="v56_blend_screen">స్క్రీన్</string>
@@ -3051,7 +3051,7 @@
     <string name="v56_blend_difference">డిఫరెన్స్</string>
     <string name="v56_blend_exclusion">ఎక్స్‌క్లూజన్</string>
     <string name="v56_blend_hue">హ్యూ</string>
-    <string name="v56_blend_saturation">संतृप्ति (సంతృప్తి)</string>
+    <string name="v56_blend_saturation">సాచురేషన్</string>
     <string name="v56_blend_color">రంగు</string>
     <string name="v56_blend_luminosity">ల్యూమినోసిటీ</string>
     <string name="v56_blend_add">జోడించు</string>
@@ -3194,7 +3194,7 @@
     <string name="v56_ca_balance">కలర్ బ్యాలెన్స్</string>
     <string name="v56_ca_curves">కర్వ్స్</string>
     <string name="v56_ca_hue">హ్యూ</string>
-    <string name="v56_ca_saturation">संतृप्ति (సంతృప్తి)</string>
+    <string name="v56_ca_saturation">సాచురేషన్</string>
     <string name="v56_ca_lightness">లైట్‌నెస్</string>
     <string name="v56_ca_colorize">కలరైజ్</string>
     <string name="v56_ca_shadows">నీడలు</string>
@@ -3529,7 +3529,7 @@
     <string name="v57_verify_ok">మీ ఇమెయిల్ చిరునామా ధృవీకరించబడింది.</string>
     <string name="v57_verify_still">మీ ఇమెయిల్ ఇంకా ధృవీకరించబడలేదు. లింక్‌ను నొక్కి, మళ్లీ ప్రయత్నించండి.</string>
     <string name="v57_verify_required">ముందుగా మీ ఇమెయిల్ చిరునామాను ధృవీకరించండి (సెట్టింగ్‌లు › ఖాతా సెట్టింగ్‌లు).</string>
-    <string name="v57_err_wrong_password">தவறான மின்னஞ்சல் அல்லது கடவுச்சொல்.</string>
+    <string name="v57_err_wrong_password">తప్పుడు ఇమెయిల్ లేదా పాస్‌వర్డ్.</string>
     <string name="v57_err_email_in_use">ఈ ఇమెయిల్‌తో ఇప్పటికే ఖాతా ఉంది. \"సైన్ ఇన్\" ట్యాబ్‌ను ఉపయోగించండి లేదా Google లేదా Appleతో సైన్ ఇన్ చేయండి.</string>
     <string name="v57_err_too_many">చాలా ప్రయత్నాలు జరిగాయి; కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.</string>
     <string name="v57_err_email_disabled">ఇమెయిల్ సైన్-ఇన్ ఇంకా ప్రారంభించబడలేదు.</string>
@@ -3579,7 +3579,7 @@
     <string name="v58_sk_light_remove">లైట్‌ను తొలగించండి</string>
     <string name="v58_sk_light_intensity">తీవ్రత</string>
     <string name="v58_sk_light_hue">హ్యూ</string>
-    <string name="v58_sk_light_sat">संतृप्ति (సంతృప్తి)</string>
+    <string name="v58_sk_light_sat">సాచురేషన్</string>
     <string name="v58_sk_exposure">ఎక్స్‌పోజర్</string>
     <string name="v58_sk_light_pad_hint">లైట్‌ను ఉంచడానికి లాగండి</string>
     <string name="v58_sk_layer_opacity">లేయర్ ఒపాసిటీ</string>
@@ -3718,7 +3718,7 @@
     <string name="v59_sk_apply">వర్తింపజేయి</string>
     <string name="v59_sk_texture_adjust">టెక్స్చర్ సర్దుబాట్లు</string>
     <string name="v59_sk_adj_hue">హ్యూ</string>
-    <string name="v59_sk_adj_saturation">संतृप्ति (సంతృప్తి)</string>
+    <string name="v59_sk_adj_saturation">సాచురేషన్</string>
     <string name="v59_sk_adj_lightness">లైట్‌నెస్</string>
     <string name="v59_sk_adj_balance">రంగు సమతుల్యత (మిడ్‌టోన్‌లు)</string>
     <string name="v59_sk_adj_curve">కర్వ్</string>
@@ -3901,7 +3901,7 @@
     <string name="v59_dual_sponge">స్పాంజ్</string>
     <string name="v59_dual_splatter">స్ప్లాటర్</string>
     <string name="v59_dual_cloud">మేఘం</string>
-    <string name="v59_dual_bristle">બ్రిస్ట్ల్</string>
+    <string name="v59_dual_bristle">బ్రిసిల్</string>
     <string name="v59_brush_search">బ్రష్‌లను శోధించండి</string>
     <string name="v59_brush_search_none">సరిపోలే బ్రష్‌లు లేవు</string>
     <string name="v59_brush_personal">నా బ్రష్‌లు</string>
@@ -4027,7 +4027,7 @@
     <string name="v64_vt_join">జాయిన్</string>
     <string name="v64_vt_size">పరిమాణం</string>
     <string name="v64_vt_strength">బలం</string>
-    <string name="v64_vt_invert_width">సموندی</string>
+    <string name="v64_vt_invert_width">సన్నగా చేయి</string>
     <string name="v64_vt_invert_twirl">రివర్స్</string>
     <string name="v64_vt_close_polygon">క్లోజ్ చేసి ఎంచుకోండి</string>
     <string name="v64_vt_undo_point">చివరి పాయింట్‌ను తొలగించు</string>
@@ -4040,7 +4040,7 @@
     <string name="v64_vt_join_need">కలపడానికి తెరిచిన మార్గాలను ఎంచుకోండి.</string>
     <string name="v64_fx_title">వెక్టార్ ప్రభావాలు</string>
     <string name="v64_fx_blend">బ్లెండ్</string>
-    <string name="v64_fx_contour">კონტური</string>
+    <string name="v64_fx_contour">కాంటూర్</string>
     <string name="v64_fx_push_pull">పుష్ మరియు పుల్</string>
     <string name="v64_fx_zipper">జిప్పర్</string>
     <string name="v64_fx_twister">ట్విస్టర్</string>
@@ -4099,7 +4099,7 @@
     <string name="v64_tf_h">ఎత్తు</string>
     <string name="v64_tf_keep_ratio">అనుపాతాలను ఉంచండి</string>
     <string name="v64_tf_rotate">తిప్పు (Rotate)</string>
-    <string name="v64_tf_align_hint">ఒక একক ఆబ్జెక్ట్ పేజీకి సమలేఖనం అవుతుంది; అనేక ఆబ్జెక్ట్‌లు ఎంపికకు సమలేఖనం అవుతాయి.</string>
+    <string name="v64_tf_align_hint">ఒకే వస్తువు పేజీకి సమలేఖనం అవుతుంది; బహుళ వస్తువులు ఎంపికకు సమలేఖనం అవుతాయి.</string>
     <string name="v64_at_line">గీత</string>
     <string name="v64_at_ellipse">దీర్ఘవృత్తం</string>
     <string name="v64_at_rect">దీర్ఘచతురస్రం</string>
@@ -4171,7 +4171,7 @@
     <string name="v64_sci_why_large">ఈ అణువు %1$s భారీ అణువులను కలిగి ఉంది; గరిష్టంగా %2$s గీయవచ్చు.</string>
     <string name="v64_sci_why_ionic">లోహాలను కలిగి ఉన్న లవణాలు ఒక అణువుగా గీయబడవు; చుక్క ద్వారా వేరు చేయబడిన అయాన్లను వ్రాయండి: [Na+].[Cl-]</string>
     <string name="v64_sci_why_pair">ప్రతి ప్రారంభ బ్రాకెట్ మరియు రింగ్ నంబర్‌కు సరిపోలేది అవసరం.</string>
-    <string name="v64_sci_why_name">ఇది ज्ञात అణువుల జాబితాలో లేదు. మీరు సూత్రం (C2H6O) లేదా SMILES (CCO) కూడా టైప్ చేయవచ్చు.</string>
+    <string name="v64_sci_why_name">ఇది తెలిసిన అణువుల జాబితాలో లేదు. మీరు ఫార్ములా (C2H6O) లేదా SMILES (CCO) కూడా టైప్ చేయవచ్చు.</string>
     <string name="v64_sci_why">ఎందుకు?</string>
     <string name="v64_sci_try">దీన్ని ప్రయత్నించండి:</string>
     <string name="v64_sci_note_isomer">పరమాణు సూత్రం నుండి ఒక ఉదాహరణ నిర్మాణం గీయబడింది; ఇతర ఐసోమర్లు ఉండవచ్చు.</string>
@@ -4179,7 +4179,7 @@
     <string name="v64_sci_note_large">పెద్ద అణువు: అస్థిపంజర వీక్షణ చదవడానికి సులభంగా ఉంటుంది.</string>
     <string name="v64_sci_note_approx">కొన్ని మూలకాల వేలెన్స్ మరియు పరిమాణం సుమారుగా ఉంటాయి.</string>
     <string name="v64_sci_support_title">ఏమి మద్దతు ఉంది?</string>
-    <string name="v64_sci_support_body">ఇన్‌పుట్: ज्ञात పేరు (ఇథనాల్, కెఫిన్), పరమాణు సూత్రం (C2H6O), కండెన్సెడ్ సూత్రం (CH3CH2OH) లేదా SMILES (CCO, c1ccccc1). మూలకాలు: అన్ని 118 మూలకాలు; SMILESలో, B, C, N, O, P, S, F, Cl, Br, I కాకుండా ఇతర మూలకాలు చతురస్రాకార క్రాకెట్లలో ([Na+]) వెళ్తాయి. పరిమితి: 120 భారీ అణువులు. చైరల్ మరియు సిస్/ట్రాన్స్ గుర్తులు చదవబడతాయి కానీ గీయబడవు.</string>
+    <string name="v64_sci_support_body">ఇన్‌పుట్: తెలిసిన పేరు (ఇథనాల్, కెఫిన్), పరమాణు ఫార్ములా (C2H6O), సంక్షిప్త ఫార్ములా (CH3CH2OH) లేదా SMILES (CCO, c1ccccc1). మూలకాలు: మొత్తం 118 మూలకాలు; SMILES లో, B, C, N, O, P, S, F, Cl, Br, I కాకుండా ఇతర మూలకాలు చతురస్ర బ్రాకెట్లలో ఉంటాయి ([Na+]). పరిమితి: 120 భారీ పరమాణువులు. కైరల్ మరియు సిస్/ట్రాన్స్ గుర్తులు చదవబడతాయి కానీ గీయబడవు.</string>
     <string name="v64_sci_close">మూసివేయి</string>
     <string name="v64_param_help">%1$s గురించి</string>
     <string name="v64_param_help_range">%1$s కోసం చెల్లుబాటు అయ్యే పరిధి: %2$s – %3$s %4$s</string>

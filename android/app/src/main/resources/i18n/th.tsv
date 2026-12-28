@@ -528,7 +528,7 @@ Düz aynada yansıma	การสะท้อนในกระจกเงา
 Düz dam ve üstünde korkuluk çizgisi	หลังคาราบพร้อมราวกันตกด้านบน
 Düz tabanlı, kabarık bulut	เมฆปุยฐานแบน
 Düz çatı (korkuluklu)	หลังคาราบ (มีกำแพงกันตก)
-Düzensiz, derin dişli patlama yıldızı	ดาวระเบิดไม่สمط่าพร้อมมุมลึก
+Düzensiz, derin dişli patlama yıldızı	ดาวกระจายแบบไม่สม่ำเสมอปลายแหลมลึก
 Düzgün altıgen prizma	ปริซึม 6 เหลี่ยมด้านเท่า
 Düzgün altıgen tabanlı dik prizma	ปริซึมตรงฐาน 6 เหลี่ยมด้านเท่า
 Düzgün beşgen tabanlı dik prizma	ปริซึมตรงฐาน 5 เหลี่ยมด้านเท่า
@@ -1369,7 +1369,7 @@ Profil\nAPP-7 · ali	โปรไฟล์\nAPP-7 · ali
 Profilden burun: sırt, uç ve kanat	จมูกด้านข้าง: สันจมูก, ปลายจมูก และปีกจมูก
 Proteinler	โปรตีน
 Protonlar	โปรตอน
-Puantiye	ลายจุดโพลكاดอต
+Puantiye	ลายจุด
 Pusula	วงเวียน
 Pötikare	ลายตารางสก็อต
 Pürüzlü şapka ve oval meşe palamudu	หมวกผิวขรุขระและลูกโอ๊กทรงรี
@@ -1461,7 +1461,7 @@ Sevimli hayalet	ผีน้อยน่ารัก
 Sevimli uzaylı	เอเลี่ยนน่ารัก
 Seçenek A	ตัวเลือก A
 Seçenek B	ตัวเลือก B
-Seçili noktalar şekli ikiye ayıran kapalı bir halka oluşturmuyor	จุดที่เลือกไม่形成วงปิดที่แบ่งรูปร่างออกเป็นสองส่วน
+Seçili noktalar şekli ikiye ayıran kapalı bir halka oluşturmuyor	จุดที่เลือกไม่ได้สร้างเป็นวงปิดที่แบ่งรูปทรงออกเป็นสองส่วน
 Sihirli değnek	ไม้กายสิทธิ์
 Sihirli lamba	ตะเกียงวิเศษ
 Sihirli nesneler	วัตถุวิเศษ
@@ -3110,7 +3110,7 @@ Pazartesi 10.00 · Konu: test sonuçları	วันจันทร์ 10:00 · �
 Fotosentez · Zihin Haritası	การสังเคราะห์ด้วยแสง · แผนผังความคิด
 Biyoloji · Canlılarda enerji dönüşümleri	ชีววิทยา · การเปลี่ยนรูปพลังงานในสิ่งมีชีวิต
 TEPKİME	ปฏิกิริยา
-(ışık ve klorofil varlığında, kloroplastta)	(ในที่มีแสงและคลอロphyll, ในคลอโรพลาสต์)
+(ışık ve klorofil varlığında, kloroplastta)	(เมื่อมีแสงและคลอโรฟิลล์ ในคลอโรพลาสต์)
 ANAHTAR KAVRAMLAR	แนวคิดสำคัญ
 • Klorofil: ışığı soğuran yeşil pigment\n• Kloroplast: fotosentezin yapıldığı organel\n• Stoma: gaz alışverişini sağlayan gözenek\n• ATP: hücrenin enerji taşıyıcısı	• คลอโรฟิลล์: เม็ดสีสีเขียวที่ดูด 2 แสง\n• คลอโรพลาสต์: ออร์แกเนลล์ที่เกิดการสังเคราะห์ด้วยแสง\n• ปากใบ: รูสำหรับแลกเปลี่ยนก๊าซ\n• ATP: ตัวพาพลังงานของเซลล์
 Su Döngüsü	วัฏจักรของน้ำ
@@ -3720,7 +3720,7 @@ Kenar güçlendirme	เพิ่มความคมชัดของขอบ
 Yerel kontrast	คอนทราสต์เฉพาะจุด
 Yüksek frekans güçlendirme	เพิ่มความถี่สูง
 Ortalama çıkarma	การลบค่าเฉลี่ย
-Gürültü ekle	เพิ่มnoise
+Gürültü ekle	เพิ่มจุดรบกวน
 Gauss gürültüsü	เกาสส์เซียนnoise
 Düzgün gürültü	ยูนิฟอร์มnoise
 Tuz-biber gürültüsü	ซอลท์แอนด์เพปเปอร์noise
@@ -4470,7 +4470,7 @@ Manyetik kuvvet	แรงแม่เหล็ก
 Neye etki ediyor	กระทำต่อ
 Mercekler arası uzaklık	ระยะห่างระหว่างเลนส์
 Mikroskobun ışın yolu	ทางเดินของแสงในกล้องจุลทรรศน์
-Teleskop (iki mercekli sistem)	กล้องโทรסקอปร (ระบบสองเลนส์)
+Teleskop (iki mercekli sistem)	กล้องโทรทรรศน์ (ระบบเลนส์คู่)
 Mol sayısı	จำนวนโมล
 Mıknatısın yeri	ตำแหน่งของแม่เหล็ก
 Objektifin odak uzaklığı	ความยาวโฟกัสของเลนส์วัตถุ
@@ -5079,7 +5079,7 @@ Tutunma	การเกาะติด
 Hücrenin patlaması	การแตกของเซลล์
 Konak DNA'sına katılma	การรวมเข้ากับ DNA ของโฮสต์
 Litik	ไลติก
-Lizojenik	ไล소เจนิค
+Lizojenik	ไลโซเจนิก
 Litik döngünün evresi	ระยะของวัฏจักรไลติก
 Lizojenik döngünün evresi	ระยะของวัฏจักรไลโซเจนิค
 Litik döngü başlar	วัฏจักรไลติกเริ่มต้นขึ้น
@@ -5407,7 +5407,7 @@ polen tüpü	หลอดละอองเรณู
 yumurta hücresi	เซลล์ไข่
 polar çekirdekler	โพลาร์นิวคลีไอ
 zigot	ไซโกต
-endosperm	เอน도สเปิร์ม
+endosperm	เอนโดสเปิร์ม
 Stoma	ปากใบ
 stoma	ปากใบ
 stoma açıklığı	รูเปิดของปากใบ

@@ -546,7 +546,7 @@
     <string name="image_vectorize">Fectorio</string>
     <string name="mode_hint_image_edit">Prisio\'r ddelwedd, ei trosi\'n siâp fector, neu dynnu llwybr drosti gyda\'r been.</string>
     <string name="vectorize_title">Fectorio</string>
-    <string name="vectorize_hint">Canfyddir ymylon y ddelwedd a\'هم droi\'n liniau y gellir eu golygu (dim lliw llenwi). Gallwch symud eu pwyntiau gyda Golygu siâp, newid crymedd y lliniau, a lliwio\'r ardaloedd gyda Llenwi ardal.</string>
+    <string name="vectorize_hint">Caiff ymylon y ddelwedd eu canfod a\'u troi\'n linellau y gellir eu golygu (dim llanw). Gallwch symud eu pwyntiau gyda Golygu siâp, newid crymedd y llinellau, a lliwio\'r ardaloedd gyda Llenwi ardal.</string>
     <string name="vectorize_detail">Manylion %1$d%%</string>
     <string name="vectorize_smooth">Llyfnu %1$d%%</string>
     <string name="vectorize_keep">Cadw\'r ddelwedd hefyd</string>
@@ -1285,7 +1285,7 @@
     <string name="help_move_step_name">Cam cynnig y botymau saeth; tapiwch i newid rhwng 1 a 10 picsel.</string>
     <string name="help_canvas_size_title">Maint y papur; tapiwch i roi\'r lled a\'r uchder fel niferoedd.</string>
     <string name="help_pen_mode_toggle">Yn dewis p\'un a gall bys dynnu tra byddwch chi\'n defnyddio pin (pan fo i ffwrdd, mae\'r bys yn symud y golygfa).</string>
-    <string name="help_add_shape">Yn ychwanegu siâp: dewiswch y siâp yn y dewiswr a llusgwch ar y cynfas i\' عرضه.</string>
+    <string name="help_add_shape">Ychwanegu siâp: dewiswch y siâp yn y dewisydd a llusgwch ar y cynfas i\'w osod.</string>
     <string name="help_add_formula">Yn ychwanegu fformiwla barod; rydych chi\'n golygu ei chyfernodau yn union ar y fformiwla.</string>
     <string name="help_add_text">Yn ychwanegu testun: tapiwch y cynfas a theipiwch.</string>
     <string name="help_add_diagram">Yn ychwanegu diagram (llif, dolen, llinell amser…); mae ei gamau\'n cael eu golygu wedyn.</string>
@@ -1301,7 +1301,7 @@
     <string name="help_mode_scale">Yn ehangu neu\'n crebachu\'r elfen a ddewiswyd: llusgwch neu ddefnyddiwch y botymau ±10%.</string>
     <string name="help_crop">Cnydio: gosodwch yr ardal gyda\'r dolenni a\'i chymhwyso gyda Chnydio (y papur os nad oes dim wedi\'i ddewis, neu\'r elfen fel arall).</string>
     <string name="help_tool_nodes">Yn dangos pwyntiau\'r siâp: llusgwch nhw i symud. Mae\'r panel isod hefyd yn cynnwys ychwanegu pwyntiau a thynnu llinellau.</string>
-    <string name="help_tool_node_move">Tapiwch bwynt i\'w ddewis a llusgwch i\'ه symud; gellir dewis sawl pwynt.</string>
+    <string name="help_tool_node_move">Tapiwch bwynt i\'w ddewis a llusgwch i\'w symud; gellir dewis sawl pwynt.</string>
     <string name="help_tool_add_node">Mae tapio ar linell yn ychwanegu pwynt yno; mae tapio gofod gwag yn gosod pwynt newydd.</string>
     <string name="help_tool_connect">Tapiwch ddau bwynt yn eu tro i dynnu llinell rhyyntynt; mae\'r lluniadu\'n parhau o\'r pwynt olaf.</string>
     <string name="help_tool_lines">Yn dewis llinellau\'r siâp: rydych chi\'n newid eu llethr a\'u crwmdwr neu\'n eu gwneud yn syth.</string>
@@ -1400,7 +1400,7 @@
     <string name="formula_cat_simple">Fformiwlâu sylfaenol</string>
     <string name="mode_paint">Lliwio siapiau</string>
     <string name="mode_hint_paint">Tapio y tu mewn i siâp: caiff y rhan rydych chi\'n ei dapio ei lliwio â\'r lliw a ddewiswyd.</string>
-    <string name="paint_miss">Nid oes siâp i\'それで lliwio yma. Tapiwch ran gaeedig o siâp.</string>
+    <string name="paint_miss">Nid oes siâp i\'w beintio yma. Tapiwch ran gaeedig o siâp.</string>
     <string name="simple_paint_background">Lliwio cefndir</string>
     <string name="help_mode_paint">Lliwio siapiau: tapio y tu mewn i siâp a chaiff y rhan rydych chi\'n ei dapio ei lliwio â\'r lliw a ddewiswyd. Dewiswch y lliw o\'r rhes isod.</string>
     <string name="help_simple_paint_background">Yn newid lliw y papur (cefndir).</string>
@@ -1451,7 +1451,7 @@
     <string name="help_vectorize_direct_edges">Yn troi ffiniau lliw a disgleirdeb (ymylon) y ddelwedd yn linellau y gellir eu golygu. Mae\'r gosodiadau yn y ddalen isod.</string>
     <string name="help_vectorize_direct_lines">Yn troi llinellau (llinellau canol) y ddelwedd yn linellau y gellir eu golygu; ar gyfer lluniau pensil a thynn. Mae\'r gosodiadau yn y ddalen isod.</string>
     <string name="account_personal_title">Gwybodaeth bersonol</string>
-    <string name="account_google_info_hint">Daw\'r wybodaeth hon o\'ich cyfrif Google; i\' അവളുടെ newid, golygwch eich cyfrif Google a thapiwch \"Adnewyddu o Google\".</string>
+    <string name="account_google_info_hint">Daw\'r wybodaeth hon o\'ch cyfrif Google; i\'w newid, golygwch eich cyfrif Google a thapiwch \"Adnewyddu o Google\".</string>
     <string name="account_photo">Llun proffil</string>
     <string name="account_photo_google">Llun proffil Google</string>
     <string name="account_photo_none">Dim llun (llythrennau cyntaf)</string>
@@ -2060,7 +2060,7 @@
     <string name="tut40_bg">Symud y cefndir</string>
     <string name="tut40_bg_text">Ar ôl dewis llun gyda botwm y Cefndir, tapiwch Symud / ailfeintio: llusgwch y llun, a\'li feintio â dau fys neu wrth ei gorneli.</string>
     <string name="tut40_ruler">Pren mesur</string>
-    <string name="tut40_ruler_text">Tapiwch botwm y Rheolwr yn y rhes Dylunio. Cylchdroi ef gyda\'r handlen ar un pen a\'i ymestyn gyda\'r llall; llusgwch y corff i\' ಅದನ್ನು symud. Dangosir yr anggl a\'r hyd yn y bar ar y gwaelod.</string>
+    <string name="tut40_ruler_text">Tapiwch y botwm Pren Mesur yn y rhes Lluniadu. Cylchdrowch ef gyda\'r ddolen ar un pen a\'i ymestyn gyda\'r llall; llusgwch y corff i\'w symud. Dangosir yr ongl a\'r hyd yn y bar ar y gwaelod.</string>
     <string name="tut40_ruler_bar">Math, uned a graddfa</string>
     <string name="tut40_ruler_bar_text">Defnyddiwch y botymau wr the bwlch y rheolwr i ddewis ei fath: rheolwr syth, protractur, sgwâr set, cwmpas, templed elips neu grwm Ffrengig. Mae\'r botwm ar y pen arall yn newid yr uned (mm, cm, modfedd, picsel) a\'r raddfa (1:1, 1:2, 1:5…); Mae Gorffen yno hefyd.</string>
     <string name="tut40_ruler_draw">Llunio ar hyd yr ymyl</string>
@@ -2157,7 +2157,7 @@
     <string name="v41_sub_faq_cancel_a">Google Play → Taliadau a thandysgrifiadau → Tanysgrifiadau. Os byddwch chi\'n canslo, mae Premium yn para tan ddiwedd y cyfnod.</string>
     <string name="v41_sub_faq_devices_q">A yw\'n gweithio ar fy nyffeisiau eraill?</string>
     <string name="v41_sub_faq_devices_a">Ydy. Mae Premium yn weithredol ar bob dyfais lle rydych chi\'n mewngofnodi gyda\'r un cyfrif Google.</string>
-    <string name="v41_sub_faq_free_q">Beth sy\'n digwydd i\' నాకు dyluniadau os af yn ôl i Rhad?</string>
+    <string name="v41_sub_faq_free_q">Beth fydd yn digwydd i fy lluniadau os af yn ôl i Ddim Codipen?</string>
     <string name="v41_sub_faq_free_a">Ni ddileir dim. Dim ond offer ac eitemau Premium sy\'n cloi eto; mae\'r hyn y gwnaethoch chi ei ychwanegu eisoes yn aros yn eich dyluniadau.</string>
     <string name="v41_sub_manage_title">Rheoli</string>
     <string name="v41_sub_f_modes">Pob modd: dylunio, nodiadau, comig, 3D a phlant</string>
@@ -2387,7 +2387,7 @@
     <string name="v46_tut_titles">Teitl a chwestiynau</string>
     <string name="v46_tut_titles_text">Ysgrifennwch y teitl yn ardal y nodiadau a\'r cwestiynau y byddwch chi\'n eu gofyn i chi\'ch hun yn y golofn chwith. Wrth adolygu, cuddiwch y nodiadau a edrychwch ar y cwestiynau yn unig.</string>
     <string name="v46_tut_param">Siâp a dynnwyd o fformiwla</string>
-    <string name="v46_tut_param_text">Daw diagram corff rhydd, pwli, lifer a siapiau elfen gyda\' അവരുടെ fformiwlâu: cyfrifir grymoedd, hyd saethau a chanlyniadau o\'r gwerthoedd.</string>
+    <string name="v46_tut_param_text">Daw diagram corff rhydd, pwlïau, lifer a siapiau elfennau gyda\'u fformiwlâu: cyfrifir grymoedd, hydoedd saethau a chanlyniadau o\'r gwerthoedd.</string>
     <string name="v46_tut_values">Teipiwch werth, mae\'r siâp yn newid</string>
     <string name="v46_tut_values_text">Teipiwch werth newydd ym maes fformiwla\'r siâp (e.e. F = 40, α = 30°) ac ail-dynnir y siâp; mae fformiwla\'r gornel a\'r canlyniadau\'n diweddaru hefyd.</string>
     <string name="v46_tut_element">Siapiau elfen</string>
@@ -2690,7 +2690,7 @@
     <string name="v52_vector_fine_nodes">Pwyntiau manwl</string>
     <string name="v52_share_send_title">Rhannu cynfas</string>
     <string name="v52_share_live_title">Darllediad cynfas byw</string>
-    <string name="v52_share_send_how">Rhaid i\'的效果 dyfais fod ar yr un rhwydwaith Wi-Fi. Tra bod yr ap ar agor, maent yn dod o hyd i\'i gilydd yn awtomatig; gallwch anfon cynfas neu ddelwedd at ddyfais.</string>
+    <string name="v52_share_send_how">Rhaid i\'r ddau ddyfais fod ar yr un rhwydwaith Wi-Fi. Tra bod yr ap ar agor, maent yn canfod ei gilydd yn awtomatig; gallwch anfon cynfas neu ddelwedd i ddyfais.</string>
     <string name="v52_share_live_how">Rhaid i\'r ddwy ddyfais fod ar yr un rhwydwaith Wi-Fi. Pan ddechreuwch ddarllediad, mae pob newid ar y cynfas a ddewiswyd yn ymddangos yn fyw ar y ddyfais arall.</string>
     <string name="v52_share_send_hint">Anfon cynfasau a delweddau i ddyfeisiau ar yr un Wi-Fi (Android, iPhone, iPad)</string>
     <string name="v52_share_send_open">Agor tudalen rannu</string>
@@ -3520,7 +3520,7 @@
     <string name="v57_reset_sent">Anfonwyd dolen ailosod cyfrinair at %1$s. Gwiriwch eich mewnflwch (a\'ch ffolder sbam).</string>
     <string name="v57_email_submit_sign_in">Mewngofnodi</string>
     <string name="v57_email_submit_create">Creu cyfrif</string>
-    <string name="v57_create_hint">Pan fydd eich cyfrif wedi\'u greu, anfonir dolen wirio i\' നിങ്ങളുടെ e-bost. Storir eich cyfrinair yn Google Firebase yn unig ac ni fydd byth yn cyrraedd ein gweinydd.</string>
+    <string name="v57_create_hint">Pan gaiff eich cyfrif ei greu, anfonir dolen ddilysu i\'ch e-bost. Cedwir eich cyfrinair yn Google Firebase yn unig ac nid yw byth yn cyrraedd ein gweinydd.</string>
     <string name="v57_verify_sent">Anfonwyd e-bost dilysu; gwiriwch eich mewnflwch.</string>
     <string name="v57_verify_title">Dilyswch eich e-bost</string>
     <string name="v57_verify_text">I brynu tanysgrifiad, rhaid dilysu eich cyfeiriad e-bost. Tapiwch y ddolen yn yr e-bost, yna tapiwch \"Rwyf wedi dilysu\".</string>

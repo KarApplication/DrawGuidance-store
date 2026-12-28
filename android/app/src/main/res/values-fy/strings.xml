@@ -1219,7 +1219,7 @@
     <string name="tut_art_a1">Tafoegmodus</string>
     <string name="tut_art_a1_text">Foarmen, tekst, help- en perspektyflinen, 3D-foarmen en ôfbyldings steane yn dit menu. Kies gewoan in item en tik of sleep op it doek.</string>
     <string name="tut_art_a2">Klearmakke foarmen</string>
-    <string name="tut_art_a2_text">Hûnderten fektorfoarmen: lânskippen, bisten, gebouwen, pylken, diagrammen… Feroarje de grutte troch te slepen; se kinne kleurferrin en râne成熟kleuren krije. Wy foegje de sinne, bergen, wolken en dinnebeammen ta.</string>
+    <string name="tut_art_a2_text">Hûnderten fektoarfoarmen: lânskippen, bisten, gebouwen, pylken, diagrammen… Feroarje de grutte troch te slepen; se nimme kleurferrin en rânekleuren oan. Wy foegje de sinne, bergen, wolken en dinnebeammen ta.</string>
     <string name="tut_art_a3">Tekst</string>
     <string name="tut_art_a3_text">Tik op it doek en typ: 30+ lettertypen, fet en skean, râne, skaad, tekstfak. Wy foegje in titel ta oan it lânskip.</string>
     <string name="tut_art_a4">Selektearje</string>
@@ -2419,7 +2419,7 @@
     <string name="v46_tut_s_eyedrop_text">Tik mei de pipet op in kleur yn \'e tekening; de kwast nimt dy kleur oer.</string>
     <string name="v46_tut_kids_brush">Fervekwast</string>
     <string name="v46_tut_kids_brush_text">Beweegje jo finger mei Ferve! As jo begjinne binnen in foarm, bliuwt de ferve derbinnen.</string>
-    <string name="v47_properties_empty">Dit wurktúch hat gjin ynstellings. Ynstellings ferskine hjir as de kwast, de gom, de pinne of it tekstw和服务úch selektearre is.</string>
+    <string name="v47_properties_empty">Dit ark hat gjin ynstellings. Ynstellings ferskine hjir as de kwast, it gom, de pinne of it tekstark selektearre is.</string>
     <string name="v48_tut_title">Nije menu\'s</string>
     <string name="v48_tut_summary">Sjoch wat der feroare is oan de menu\'s yn de nijste ferzje.</string>
     <string name="v48_tut_modes_t">Fjouwer modi</string>
@@ -3538,7 +3538,7 @@
     <string name="v58_sk_charcoal">Koal</string>
     <string name="v58_sk_gouache">Gûasje</string>
     <string name="v58_sk_watercolor">Akwarel</string>
-    <string name="v58_sk_spray">Spuitbリス</string>
+    <string name="v58_sk_spray">Spuitbus</string>
     <string name="v58_sk_calligraphy">Kalligrafypinne</string>
     <string name="v58_sk_brush_settings">Kwastynstellings</string>
     <string name="v58_sk_streamline">Stabilisaasje</string>

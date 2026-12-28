@@ -4207,7 +4207,7 @@
     <string name="v64_eq_charge">Tšatši</string>
     <string name="v64_eq_why_no_arrow">Arola diriti le ditšweletšwa ka lerumo: CH4 + 2O2 -&gt; CO2 + 2H2O. Šomiša &lt;=&gt; bakeng sa tekatekano.</string>
     <string name="v64_eq_why_unbalanced">Pabalelo ya boima: palo ya diatomo tša motheo o mongwe le o mongwe le palomoka ya ditšatši di swanetše go lekanela mahlakoreng ka bobedi. Kgwatha tšhišinyo go ngwala dikhoefišente tše di lekaneditšwego.</string>
-    <string name="v64_eq_why_cannot">Motheo ka lehlakoreng le lengwe ga o gona go le lengwe, goba dilo tše ga di b広いe karogano e tee. Lekola difomula le mahlakore ka bobedi.</string>
+    <string name="v64_eq_why_cannot">Elemente go lehlakore le lengwe e a hlaelela go le lengwe, goba dilo tše ga di bobe karabelo e tee. Hlahloba difomula le mahlakore ka bobedi.</string>
     <string name="v64_note_total_reflection">Ponetšo-gare e feletšego: khutlo ya go tsena e feta khutlo e kotsi, ka gona ga go seetša se se tsenago sehlopheng sa bobedi.</string>
     <string name="v64_note_no_slide">μ ≥ tanθ: kgohlano e lekanego, phaphathi ga e thelele.</string>
     <string name="v64_pt_kind">Mohuta wa motheo</string>

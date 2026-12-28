@@ -3018,7 +3018,7 @@
     <string name="v54_share_pair_title">Kode ya kukanga</string>
     <string name="v54_share_pair_wrong">Kode ya kukanga me konda mbote; meka diaka.</string>
     <string name="v54_template_choose_canvas">Sola na tableau</string>
-    <string name="v54_template_choose_message">Kima mosi ve me solama sambu na mod样le. Sola mosi ya bisadilu ya kusadisa to baforme, to finika forme mosi na zulu ya tableau.</string>
+    <string name="v54_template_choose_message">Ata kima mosi ve me solama sambu na kifuani. Sola kima mosi ya kusadisa na kusonika to bifuanisu, to simba kifuanisu mosi na kizunga ya kusonikila.</string>
     <string name="v54_template_choose_shapes">Bifwanisu</string>
     <string name="v54_template_helper_hint">Mains ya kisadilu yina nge me sola ke kuma modele ya forme; sonika pene-pene na yo sambu na kulanda.</string>
     <string name="v55_image_err_memory">Foto yai me luta nene sambu na memware ya apareyi yai (%1$s). Yo me kotaka ve sambu programe kubeba ve; meka ti kopi ya fioti.</string>
@@ -3056,7 +3056,7 @@
     <string name="v56_blend_luminosity">Kungenga</string>
     <string name="v56_blend_add">Yika</string>
     <string name="v56_select_all">Pona nionso</string>
-    <string name="v56_select_invert">Balula k系统的pona</string>
+    <string name="v56_select_invert">Balula bansola</string>
     <string name="v56_paint_inside">Pakola na kati ya kitini ya kupona</string>
     <string name="v56_clip_mask_make">Sala maski ya kukata</string>
     <string name="v56_clip_mask_release">Katula maski ya kukata</string>
@@ -3750,7 +3750,7 @@
     <string name="v59_account_current_password">Mot de passe ya bubu yai</string>
     <string name="v59_account_password_hint">Bika bisika ya mot de passe ya mpa ya mpamba sambu na kubumba mot de passe na nge. Kusoba email to mot de passe ke lombaka mot de passe na nge ya bubu yai.</string>
     <string name="v59_account_current_password_required">Kota mot de passe na nge ya bubu yai sambu na kusoba email to mot de passe na nge.</string>
-    <string name="v59_account_saved_email_pending">Me bumbama. Lien ya k验证 me tindama na adresi ya email na nge ya mpa; email na nge ta soba ntangu nge ta kangula yo.</string>
+    <string name="v59_account_saved_email_pending">Me bumbama. Lien ya lukatula me tindama na adresi na nge ya sika ya email; email na nge ta soba ntangu nge ta kangula yo.</string>
     <string name="v59_filters_title">Bafiltre</string>
     <string name="v59_filter_motion_blur">Kuvutula ya kunikana</string>
     <string name="v59_filter_perspective_blur">Kuvutula ya perspective</string>

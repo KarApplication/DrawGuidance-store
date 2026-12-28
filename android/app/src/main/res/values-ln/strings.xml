@@ -3957,7 +3957,7 @@
     <string name="v59b_brush_pick_image">Pona elili</string>
     <string name="v59b_brush_saved">Ebakisami na biblioteke ya baborose na yo</string>
     <string name="v59b_verify_prompt_title">Talá imeli na yo</string>
-    <string name="v59b_verify_prompt_text">%1$s e验证ami naino te. Na baparametre ya konte okoki kotinda email ya b验证e mpe kufina na lien na yango. Esengeli mpo na ba abònema mpe kozongisa konte.</string>
+    <string name="v59b_verify_prompt_text">%1$s endimami naino te. Na ba paramètre ya compte okoki kotinda e-mail ya pondimisi mpe kofina na lien na yango. Esengeli mpo na ba abonnement mpe kozongisa compte.</string>
     <string name="v59b_verify_prompt_open">Kende na baparametre ya konte</string>
     <string name="v59b_verify_prompt_later">Tika nsima</string>
     <string name="v59b_sk_video_photos">Bakisa mpe na Bafoto</string>

@@ -2067,7 +2067,7 @@ fırlatma	लाँच
 fırın	बेकरी
 gaz basıncı	वायूदाब
 gelme açısı	आपतन कोन
-genleşme	विरളन
+genleşme	विरलन
 gerilim ölçer	व्होल्टेज मीटर
 giriş	लॉगिन
 giriş düzeyi	प्रवेश स्तर
@@ -2109,7 +2109,7 @@ ilk dördün	पहिले चतुर्थक
 ince kenarlı mercek	बहिर्गोल लेन्स
 indikatör	दर्शक
 iyonik bağ	आयनिक बंध
-iç merkez	अंतormen केंद्र
+iç merkez	अंतर्मध्य
 iç teğet çember	अंतर्वर्तुळ
 iç çekirdek	अंतरंग क्रोड
 içecek	पेये
@@ -2686,7 +2686,7 @@ Antik anahtar	प्राचीन चावी
 Tılsım	ताबीज
 Ejderha yumurtası	ड्रॅगनचे अंडे
 Dürbün	दुर्बीण
-Parmak izi	बोटांचे ठسके
+Parmak izi	बोटाचा ठसा
 Delil poşeti	पुराव्याची पिशवी
 Not defteri	वही
 Gizli mektup	गुप्त पत्र
@@ -2789,7 +2789,7 @@ Sokak	रस्ता
 Gece şehri	रात्रीचे शहर
 Neon sokak	नॉन रस्ता
 Laboratuvar	प्रयोगशाळा
-Uzay gemisi	अंतराळยาน
+Uzay gemisi	अंतराळयान
 Yabancı gezegen	परग्रह
 Büyülü orman	जादुई जंगल
 Mağara	गुहा
@@ -3318,7 +3318,7 @@ Katman kilitli	स्तर लॉक केलेला आहे
 Katman gizli	स्तर लपलेला आहे
 Ekran kartı çizimi açılamadı; yazılımla çiziliyor	GPU रेखाचित्र सुरू होऊ शकले नाही; सॉफ्टवेअर रेखाचित्र वापरत आहे
 Yeni 3B çizim	नवीन 3D ड्रॉइंग
-Doldurmak için kapalı bir çizginin içine dokunun ya da bir alan çizin	बंद ओळीच्या आत टॅप करा किंवा भरण्यासाठी क्षेत्र绘制 करा
+Doldurmak için kapalı bir çizginin içine dokunun ya da bir alan çizin	रंग भरण्यासाठी बंद रेषेच्या आत टॅप करा किंवा क्षेत्र काढा
 Video kaydedilemedi	व्हिडिओ जतन केला जाऊ शकला नाही
 Dolgu	फिल
 At (yandan)	घोडा (बाजूकडील दृश्य)
@@ -3861,10 +3861,10 @@ Küçük karolar	लहान टाईल्स
 Renk ve ton	रंग आणि टन
 Bulanıklaştırma	ब्लर
 Keskinleştirme ve detay	तीक्ष्ण करा आणि तपशील
-Gürültü ve doku	घat & पोत (Noise & Texture)
+Gürültü ve doku	नॉइझ आणि टेक्सचर
 Sanatsal efektler	कलात्मक
-Kenar ve kontur	कlata & कan (Edges & Contours)
-Deformasyon ve geometrik	vikrat & bhuமிti (Distort & Geometry)
+Kenar ve kontur	कडे आणि बाह्यरेषा
+Deformasyon ve geometrik	विरूपण आणि भूमिती
 Işık ve gölge	prakas & saaya (Light & Shadow)
 Kabartma ve yüzey	ubhat & pRshthbhag (Emboss & Surface)
 Piksel ve renk paleti	piksal & rang palet (Pixel & Palette)
@@ -3886,7 +3886,7 @@ Derinlik	खोली
 Derz	grout (Grout)
 Detay	tapshil (Detail)
 Dikey	उभे (Vertical)
-Dikey %	Vertical %
+Dikey %	उभे %
 Dikey eğim	ubha kala (Vertical tilt)
 Dilim	khand (Segments)
 Diyafram	aperture blades (Aperture blades)
@@ -3911,7 +3911,7 @@ Görünüm	देखावा
 Hedef	लक्ष्य
 Hedef ton	lakshya rang (Target hue)
 Hücre boyu	sel akaar (Cell size)
-Işık	हलka
+Işık	हलका
 Işık X	prakas X (Light X)
 Işık Y	prakas Y (Light Y)
 Işık açısı	प्रकाशाचा कोन
@@ -3930,7 +3930,7 @@ Kontur sayısı	kontur (Contours)
 Kırmızı ← K	lal ← R (Red ← R)
 Kırmızı ← M	lal ← B (Red ← B)
 Kırmızı ← Y	lal ← G (Red ← G)
-Kırpma %	Clip %
+Kırpma %	क्लिप %
 Lif	kan regha (Grain lines)
 Matris	matris (Matrix)
 Mavi ← K	niwata ← R (Blue ← R)
@@ -3967,13 +3967,13 @@ Uzunluk	लांबी
 Yakınlık	झूम
 Yarıçap	trijya (Radius)
 Yatay	आडवे (Horizontal)
-Yatay %	Horizontal %
+Yatay %	आडवे %
 Yatay eğim	adwa kala (Horizontal tilt)
 Yeşil ← K	hiwa ← R (Green ← R)
 Yeşil ← M	hiwa ← B (Green ← B)
 Yeşil ← Y	hiwa ← G (Green ← G)
 Yoğunluk	तीव्रता
-Yoğunluk %	Density %
+Yoğunluk %	घनता %
 Yumuşaklık	मऊपणा
 Yumuşatma	mulasayi (Smoothing)
 Yön	दिशा

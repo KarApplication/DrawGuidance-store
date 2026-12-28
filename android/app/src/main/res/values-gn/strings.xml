@@ -115,7 +115,7 @@
     <string name="image_err_format">Mba\'e ndojejapokuaáiva. PNG, JPEG térã WEBP ta\'anga añoite ikatu oñemoĩnge.</string>
     <string name="image_err_unreadable">Ndaikatúi oñemoñe\'ẽ ta\'anga; marandurenda ikatu oñembyai.</string>
     <string name="image_err_too_small">Ta\'anga imichĩeterei (%1$d×%2$d). Opaite yke oguerekova\'erã 16 px sa\'ive g̃uarã.</string>
-    <string name="image_err_detail">Image is too detailed (detail %1$d%%, limit %%30). Choose a simpler drawing, logo, or sketch.</string>
+    <string name="image_err_detail">Ta\'anga hetaiteve mba\'e he\'i (%1$d%%, pe hekoveva %%30). Eiporavo peteĩ ta\'anga, logo térã ta\'angamimi hasy\'ỹvéva.</string>
     <string name="image_warn_detail">Ta\'anga heta mba\'e oguereko (mbarete %1$d%%). Mba\'e ikatu imbeguereve ha oipuruve tenda.</string>
     <string name="image_warn_downscale">Ta\'anga ha\'e %1$d×%2$d; oñemomichĩta %3$d×%4$d-pe oñeñongatu hag̃ua tenda.</string>
     <string name="erased_removed">Mba\'e\'apopy oñemboguepáva ojepe\'a tysýigui ha marandurenda oñeñongatúvagui: %1$d</string>

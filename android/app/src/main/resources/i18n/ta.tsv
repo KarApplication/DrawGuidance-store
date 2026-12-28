@@ -123,7 +123,7 @@ At	குதிரை
 Ataç	பேப்பர் கிளிப்
 Ataçlı not	பேப்பர் கிளிப்புடன் கூடிய குறிப்பு
 Ateş / alev	நெருப்பு / சுவாலை
-Atkı	மடித்தونی
+Atkı	ஸ்கார்ஃப்
 Atom modeli	அணு மாதிரி
 Avokado (kesik)	அவகேடோ (பாதியாக வெட்டப்பட்டது)
 Avrupa 9	ஐரோப்பா 9
@@ -142,7 +142,7 @@ Ayı yüzü	கரடி முகம்
 Ayırma hunisi	பிரிப்பு புனல்
 Azot	நைட்ரஜன்
 Açı	கோணம்
-Açık ağız ve sarkan dil	झولતી நாக்குடன் திறந்த வாய்
+Açık ağız ve sarkan dil	தொங்கும் நாக்குடன் திறந்த வாய்
 Açık ağızlı baş ve uzun sap	திறந்த தாடைக் தலை மற்றும் நீண்ட கைப்பிடி
 Açık gülen ağız (D biçimi)	சிரிக்கும் திறந்த வாய் (D வடிவம்)
 Açık kabuk ve içinde sıralı taneler	வரிசையாக பட்டாமணிகளுடன் திறந்த காய்ப்பகுதி
@@ -527,7 +527,7 @@ Dünya'nın katmanları	பூமியின் அடுக்குகள்
 Düz aynada yansıma	தளக் கண்ணாடியில் பிரதிபலிப்பு
 Düz dam ve üstünde korkuluk çizgisi	மேலே கைப்பிடி வரியுடன் கூடிய தட்டையான கூரை
 Düz tabanlı, kabarık bulut	தட்டையான அடிப்பகுதியைக் கொண்ட பஞ்சுபோன்ற மேகம்
-Düz çatı (korkuluklu)	தட்டையான கூரை (парапет உடன்)
+Düz çatı (korkuluklu)	தட்டையான கூரை (கைப்பிடிச் சுவருடன்)
 Düzensiz, derin dişli patlama yıldızı	ஆழமான புள்ளிகளுடன் கூடிய ஒழுங்கற்ற வெடிப்பு விண்மீன்
 Düzgün altıgen prizma	ஒழுங்கான அறுங்கோணப் பட்டகம்
 Düzgün altıgen tabanlı dik prizma	ஒழுங்கான அறுங்கோண அடிப்பகுதியைக் கொண்ட செங்கோணப் பட்டகம்
@@ -631,7 +631,7 @@ Faktöriyel	காரணியம்
 Far	முகப்பு விளக்கு
 Fare	சுட்டி
 Farklı uzunlukta dört paralel yatay çizgi	வெவ்வேறு நீளங்களைக் கொண்ட நான்கு இணை கிடைமட்ட கோடுகள்
-Farkın karesi	വ്യത്യാസത്തിന്റെ വർഗ്ഗം
+Farkın karesi	வித்தியாசத்தின் வர்க்கம்
 Fen	அறிவியல்
 Figür	உருவம்
 Fil	யானை
@@ -685,8 +685,8 @@ Granit	கிரானைட்
 Gri karakalem kağıdı	சாம்பல் நிற கரிகால் காகிதம்
 Grup	குழுவாக்கு
 Gruplamak için en az iki parça seçin	குழுவாக்க குறைந்தபட்சம் இரண்டு பகுதிகளைத் தேர்ந்தெடுக்கவும்
-GÖRSEL	দৃশ্যம்
-GÖRÜNÜRLÜK	দৃশ্যমানতা
+GÖRSEL	காட்சி
+GÖRÜNÜRLÜK	தெரிவுநிலை
 GÜM!	பூம்!
 Göbek, beş taç yaprak, sap, yaprak ve saksı	மையம், ஐந்து இதழ்கள், தண்டு, இலை மற்றும் தொட்டி
 Gökdelen	வானுயர்ந்த கட்டிடம்
@@ -745,7 +745,7 @@ Gür, uç kısmı ayrılmış kabarık kuyruk	ஒரு தனித்துவ
 Güven 9 7	நம்பிக்கை 9 7
 Güzel yazı (dört çizgi)	கையெழுத்து (நான்கு கோடுகள்)
 Güç	சக்தி
-Güçlü yönler	חוזקות
+Güçlü yönler	பலம்
 G–C bağları	G–C பிணைப்புகள்
 HIZLI KAZANÇ	விரைவான வெற்றி
 Haftalık plan	வாராந்திர திட்டமிடுபவர்
@@ -760,7 +760,7 @@ Hareket eden kolun izinde iç içe iki yay	நகரும் கையின்
 Hareketli makara (palanga)	நகரும் கப்பி (பிளாக் மற்றும் டேக்கிள்)
 Harici .bin dosyası desteklenmiyor (GLB kullanın)	வெளிப்புற .bin கோப்புகள் ஆதரிக்கப்படவில்லை (GLB ஐப் பயன்படுத்தவும்)
 Hasır örgü	கூடை நெசவு
-Hat ızgarası (田)	காலிগ্রাফி கட்டம் (田)
+Hat ızgarası (田)	காலிகிராபி கட்டம் (田)
 Hatayı düzeltir	பிழையைச் சரிசெய்கிறது
 Hava	வானிலை
 Hava taşıtı	விமான வாகனம்
@@ -1008,7 +1008,7 @@ Krem kağıt	கிரீம் நிற காகிதம்
 Kubbe	குவிமாடம்
 Kubbe baş ve dalgalı kollar	குவிமாடம் போன்ற தலை மற்றும் அலை அலையான கைகள்
 Kubbe başlı, alt kenarı dalgalı gövde ve gözler	குவிமாடம் போன்ற மேல் பகுதி, அலை அலையான கீழ் விளிம்பு மற்றும் கண்களைக் கொண்ட உடல்
-Kubbe kabuk ve altıgen desen	குவிமாட ஓடு மற்றும் அறbகோண வடிவம்
+Kubbe kabuk ve altıgen desen	குவிந்த ஓடு மற்றும் அறுகோண வடிவம்
 Kubbe kabuk, baş, ayaklar ve kuyruk	குவிமாட ஓடு, தலை, கால்கள் மற்றும் வால்
 Kubbe ve sarkan dalgalı kollar	குவிமாடம் மற்றும் தொங்கும் அலை அலையான உணர்கொம்புகள்
 Kubbeli somun ve üstündeki çizikler	மேலே கீறல்களுடன் கூடிய குவிமாட ரொட்டி
@@ -1039,7 +1039,7 @@ Kutu, kurdele ve fiyonk	பெட்டி, நாடா மற்றும் �
 Kutup Yıldızı	துருவ நட்சத்திரம்
 Kutupsal ızgara	துருவ கட்டகம்
 Kuvvet kuralı	அடுக்கு விதி
-Kuvvet uygulanır	விசை প্রয়োগப்படுகிறது
+Kuvvet uygulanır	விசை பயன்படுத்தப்படுகிறது
 Kuyruk	வால்
 Kuyruklu yıldız	வால்வெள்ளி
 Kuzey (N)	வடக்கு (N)
@@ -1467,7 +1467,7 @@ Sihirli lamba	மாய விளக்கு
 Sihirli nesneler	மாயப் பொருட்கள்
 Silgi bir çizime değmedi	அழிப்பான் எந்த வரைபடத்தையும் தொடவில்லை
 Silindir	உருளை
-Silindir (r ve h)	உsளை (r மற்றும் h)
+Silindir (r ve h)	உருளை (r மற்றும் h)
 Silindir (çizim)	உருளை (வரைபடம்)
 Silindir açınımı	உருளை வலை
 Silindir bardak ve yan kulp	பக்க கைப்பிடியுடன் கூடிய உருளை குவளை
@@ -2255,7 +2255,7 @@ taç	கிரீடம்
 taç yaprak	இதழ்
 taş	கல்
 taşıt	வாகனம்
-tek boynuzlu at	חד-קרן (யுனிகார்ன்)
+tek boynuzlu at	யூனிகார்ன்
 teğet	தொடுகோடு
 top çubuk	பந்து மற்றும் குச்சி
 toplu taşıma	பொதுப் போக்குவரத்து
@@ -2347,7 +2347,7 @@ zırh	கவச உடை
 Çatal	முட்கரண்டி
 Çatal (V) biçimli balık kuyruğu	முட்கரண்டி (V) வடிவ மீன் வால்
 Çatı	கூரை
-Çatı arasındaki üçgen pencere	கூரையിലെ முக்கோண ஜன்னல்
+Çatı arasındaki üçgen pencere	கூரையில் உள்ள முக்கோண ஜன்னல்
 Çatı penceresi (üçgen)	டார்மர் ஜன்னல் (முக்கோணம்)
 Çatılı ev	கூரையுடன் கூடிய வீடு
 Çaydanlık	தேநீர் பாத்திரம்
@@ -2378,7 +2378,7 @@ zırh	கவச உடை
 Çizgi roman	காமிக்
 Çizgi roman sayfası	காமிக் பக்கம்
 Çizgiden cisim oluşmadı: biraz daha uzun çizin	ஸ்ட்ரோக்கிலிருந்து எந்தப் பொருளும் உருவாக்கப்படவில்லை: கொஞ்சம் நீளமாக வரையவும்
-Çizgili kalıp, kabarık krema ve kiraz	வரм்பு லைனர், பஞ்சுபோன்ற ஐசிங் மற்றும் ஒரு செர்ரி
+Çizgili kalıp, kabarık krema ve kiraz	வரிப்பள்ளங்கள் கொண்ட லைனர், பஞ்சுபோன்ற கிரீம் மற்றும் ஒரு செர்ரி
 Çizgili not	கோடிட்ட குறிப்பு
 Çizgili oval gövde, kanatlar ve iğne	கோடிட்ட நீள்வட்ட உடல், இறக்கைகள் மற்றும் ஸ்டிங்கர்
 Çizgili, yelpaze biçimli yüzgeç	கோடிட்ட, விசிறி வடிவ துடுப்பு
@@ -3123,7 +3123,7 @@ Tarih: __.__.____ – __.__.____	தேதி: __.__.____ – __.__.____
 OKUL	பள்ளி
 ☐ Matematik ödevi\n☐ Fen deney raporu\n☐ Kitap okuma (her gün 30 dakika)\n☐ Yabancı dil kelime tekrarı	☐ கணித வீட்டுப்பாடம்\n☐ அறிவியல் ஆய்வக அறிக்கை\n☐ படித்தல் (ஒவ்வொரு நாளும் 30 நிமிடங்கள்)\n☐ வெளிநாட்டு மொழி சொற்களஞ்சிய மீள்பார்வை
 EV	வீடு
-☐ Odayı toplamak\n☐ Bitkileri sulamak\n☐ Çantayı hazırlamak	☐ அறையை நேا்படுத்துங்கள்\n☐ செடிகளுக்குத் தண்ணீர் ஊற்றுங்கள்\n☐ பள்ளிப் பையைத் தயாரிக்கவும்
+☐ Odayı toplamak\n☐ Bitkileri sulamak\n☐ Çantayı hazırlamak	☐ அறையை ஒழுங்குபடுத்து\n☐ செடிகளுக்குத் தண்ணீர் ஊற்று\n☐ பள்ளிப் பையை எடுத்துவை
 KENDİM İÇİN	எனக்காக
 ☐ Spor ya da yürüyüş\n☐ Resim çizmek\n☐ Erken uyumak	☐ விளையாட்டு அல்லது நடைபயிற்சி\n☐ வரைதல்\n☐ சீக்கிரம் தூங்கச் செல்லுதல்
 En önemli üç iş: ______________________	முதல் மூன்று பணிகள்: ______________________
@@ -3212,11 +3212,11 @@ sonuçlar	முடிவுகள்
 yöntem güncellenir	முறை புதுப்பிக்கப்பட்டது
 Ortak hafıza	பகிர்ந்த நினைவகம்
 tek kayıt, her tur	ஒரு பதிவு, ஒவ்வொரு சுற்று
-db-istemci	db-கி라이언트
+db-istemci	db-கிளையன்ட்
 TOPLAMA	சேகரிப்பு
 YAYIN	வெளியிடுதல்
 Anket sistemi	கணக்கெடுப்பு அமைப்பு
-Eski uygulamalar	പഴைய செயலிகள்
+Eski uygulamalar	பழைய பயன்பாடுகள்
 yönetim portalları	நிர்வாகப் போர்ட்டல்கள்
 Nüfus kaydı	மக்கள் தொகை பதிவு
 dış kaynak	வெளி மூலங்கள்
@@ -3428,7 +3428,7 @@ Dikdörtgen vagon, kapı, tekerlekler ve bağlantı	செவ்வகப் ப
 Planör	கிளைடர் (இயந்திரமற்ற விமானம்)
 Çok uzun ince kanat ve ince gövde	மிக நீண்ட மெல்லிய இறக்கை மற்றும் மெல்லிய உடற்பகுதி
 Zeplin	செயற்கை காற்றுக்கப்பல்
-Uzun balon gövde, kuyruk yüzgeçleri ve kabin	நீண்ட বেলூன் உடல், வால் துடுப்புகள் மற்றும் கோண்டோலா
+Uzun balon gövde, kuyruk yüzgeçleri ve kabin	நீண்ட பலூன் உடல், வால் துடுப்புகள் மற்றும் கூண்டு
 Uzay mekiği	விண்வெளி ஓடம்
 Sivri burun, gövde, delta kanatlar	கூர்மையான மூக்கு, உடல் மற்றும் டெல்டா இறக்கைகள்
 Bilekli ayakkabı ve dört küçük tekerlek	கணுக்கால் பூட்ஸ் மற்றும் நான்கு சிறிய சக்கரங்கள்
@@ -3634,7 +3634,7 @@ Sözümü tutmaya geldim.	என் வாக்கைக் காப்பா�
 Eski dostum… rakibim.	என் பழைய நண்பனே… என் எதிரியே.
 Kılıcını çek!	உன் வாளை எடு!
 Bu hız… nasıl?!	இந்த வேகம்… எப்படி?!
-Yıllarca bu anı bekledim.	இந்த நிமிடம்为了 பல ஆண்டுகள் காத்திருந்தேன்.
+Yıllarca bu anı bekledim.	இந்தத் தருணத்திற்காக நான் பல வருடங்கள் காத்திருந்தேன்.
 Berabere… bu seferlik.	இந்த முறை… சமம்.
 Devam edecek…	தொடரும்…
 Dede, eskiden okula nasıl giderdin?	தாத்தா, அப்பொழுது நீங்கள் எப்படி பள்ளிக்குச் சென்றீர்கள்?
@@ -4482,8 +4482,8 @@ Ses üstü (duyulmaz)	மீயொலி (கேட்காது)
 Ses dalgası	ஒலி அலை
 Sesin hızı	ஒலியின் வேகம்
 Ortalama güç	சராசரி திறன்
-Palanga	கپی (பாலிங்கி) அமைப்பு
-Makara sayısı	கپیகளின் எண்ணிக்கை
+Palanga	கப்பிகோர்ப்பு
+Makara sayısı	கப்பிகளின் எண்ணிக்கை
 Çekme kuvveti	இழுக்கும் விசை
 Paralel	பக்க இணைப்பு
 Seri	தொடர் இணைப்பு
@@ -4509,7 +4509,7 @@ Soldaki tork	இடதுபுற திருப்புவிசை
 Soldaki uzaklık	இடதுபுற தூரம்
 Soldaki üst sıvının yüksekliği	இடதுபுற மேல் திரவத்தின் உயரம்
 Üst sıvının yoğunluğu	மேல் திரவத்தின் அடர்த்தி
-Serbest düşme	თავისუფალი ვარდნა
+Serbest düşme	தடையற்ற வீழ்ச்சி
 Yere çarpma hızı	மோதும் வேகம்
 Yükseklik	உயரம்
 Sigorta	உருகி (பியூஸ்)
@@ -5147,7 +5147,7 @@ Timus	தைமஸ்
 Pankreas	கணையம்
 Testis	விந்தகம்
 Endokrin bezler ve hormonlar	நாளமில்லா சுரப்பிகள் மற்றும் ஹார்மோன்கள்
-Vurgulanan bez	হাইলাইট করা சுரப்பி
+Vurgulanan bez	ஹைலைட் செய்யப்பட்ட சுரப்பி
 büyüme hormonu, TSH, ADH	வளர்ச்சி ஹார்மோன், TSH, ADH
 tiroksin, kalsitonin	தைராக்சின், கால்சிடோனின்
 parathormon	பாரா தைராய்டு ஹார்மோன்
@@ -5159,7 +5159,7 @@ testosteron	டெஸ்டோஸ்டிரோன்
 büyümeyi ve öteki bezleri yönetir	வளர்ச்சி மற்றும் பிற சுரப்பிகளைக் கட்டுப்படுத்துகிறது
 metabolizma hızını ayarlar	வதை, வளர்சிதை மாற்ற விகிதத்தை அமைக்கிறது
 kandaki kalsiyumu artırır	இரத்த கால்சியத்தை அதிகரிக்கிறது
-T lenfositleri olgunlaştırır	டி லிம்போசைட்டுகளை மு숙ச் செய்கிறது
+T lenfositleri olgunlaştırır	T லிம்போசைட்டுகளை முதிர்ச்சியடையச் செய்கிறது
 strese ve tehlikeye hazırlar	அழுத்தம் மற்றும் ஆபத்திற்குத் தயார்படுத்துகிறது
 kan şekerini düzenler	இரத்த சர்க்கரையை ஒழுங்குபடுத்துகிறது
 dişi üreme sistemini düzenler	பெண் இனப்பெருக்க மண்டலத்தை ஒழுங்குபடுத்துகிறது
@@ -5283,7 +5283,7 @@ Kamçı	ஃபிளாக்கெலம்
 Pilus	பிலஸ்
 Plazmit	பிளாஸ்மிட்
 Kan pulcuğu	இரத்த தட்டுக்கள்
-Lenfosit	நிணநீர்க்கlom (லிம்போசைட்)
+Lenfosit	லிம்போசைட்
 Kromozom	குரோமோசோம்
 Kromozom, gen ve alel	குரோமோசோம், மரபணு மற்றும் அல்லீல்
 Gen	மரபணு (ஜீன்)
@@ -5292,7 +5292,7 @@ Eşlenmiş (iki kromatitli)	நகலெடுக்கப்பட்ட (இ�
 homolog kromozomlar	ஒத்த குரோமோசோம்கள்
 anneden	தாயிடமிருந்து
 babadan	தந்தையிடமிருந்து
-krossing over	குறுக்காக மாறுதல் (கிராッシング ஓவர்)
+krossing over	குறுக்கேற்றம்
 Organeller ve görevleri	உறுப்புச்சிறியுருக்களும் அவற்றின் செயல்பாடுகளும்
 Görev tablosu	செயல்பாட்டு அட்டவணை
 Eşleştirme	பொருத்துதல்
@@ -5313,8 +5313,8 @@ Etiketleri gizle	லேபிள்களை மறை
 Etiket dili	லேபிள் மொழி
 Etiket yazı boyu	லேபிள் உரை அளவு
 Uygulama dili	பயன்பாட்டு மொழி
-Vurgulanan bölüm	হাইlight செய்யப்பட்ட பகுதி
-Vurgulanan olay	হাইlight செய்யப்பட்ட செயல்முறை
+Vurgulanan bölüm	ஹைலைட் செய்யப்பட்ட பகுதி
+Vurgulanan olay	ஹைலைட் செய்யப்பட்ட செயல்முறை
 Seçilenler	தேர்ந்தெடுக்கப்பட்டது
 Hepsi	அனைத்தும்
 Hiçbiri	எதுவுமில்லை
@@ -5423,7 +5423,7 @@ epidermis	மேல்தோல்
 alt epidermis	கீழ் மேல்தோல்
 palizat doku	பாலிசேட் திசு
 sünger doku	ஸ்பாஞ்சி திசு (நுண் துளைத் திசு)
-parankima	பாரங்கைமா (மென்பنைய திசு)
+parankima	பாரன்கைமா
 ksilem	சைலம் (நீர்க்கடத்து திசு)
 floem	ளோயம் (உணவுக் கடத்து திசு)
 ksilem: su ve mineral	சைலம்: நீர் மற்றும் தாதுக்கள்

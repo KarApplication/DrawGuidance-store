@@ -1426,8 +1426,8 @@
     <string name="account_family_name">نام کلوارݢ</string>
     <string name="account_google_info">معلومات دري Google</string>
     <string name="account_email">ايمل</string>
-    <string name="account_email_verified">دسahkan</string>
-    <string name="account_email_unverified">بلوم دسahkan</string>
+    <string name="account_email_verified">دصحکن</string>
+    <string name="account_email_unverified">بلوم دصحکن</string>
     <string name="account_created">اکاءون دچيفتا</string>
     <string name="account_refresh">سݢرکن معلومات دري Google</string>
     <string name="birth_date_title">تاريخ لاهير اندا</string>
@@ -1628,7 +1628,7 @@
     <string name="storage_clear_cache">كوسوڠكن سيمنان</string>
     <string name="storage_compact">كوسوڠكن رواڠ</string>
     <string name="storage_freed">%1$s دكوسوڠكن</string>
-    <string name="sync_network">رangkaian</string>
+    <string name="sync_network">رڠکايئن</string>
     <string name="sync_network_any">Wi-Fi دان داتا مبيليت</string>
     <string name="sync_network_wifi">Wi-Fi سهاج</string>
     <string name="sync_down_limit">حاد ترون موات هارين</string>
@@ -2487,7 +2487,7 @@
     <string name="v50_tut_pick_b">بوک تمڤلت بنتوق دان کتوق ݢاريسن: لوکيسن منجادي ستينسيل لوسينار. ڤينده دان اوبه ساءيزڽ مڠݢوناکن ڤمݢڠ.</string>
     <string name="v50_tut_trace_t">لوکيس دڠن ستينسيل</string>
     <string name="v50_tut_trace_b">لوکيس برهمڤيرن تڤي ستينسيل: ڤينا اندا مڠيکوتڽ دان ݢاريسن ککل کنتيک. کتوق کونچي سوڤايا ستينسيل ککل د تمڤتڽ.</string>
-    <string name="v50_tut_lib_t">ستنسيل دري ڤperpustakaan</string>
+    <string name="v50_tut_lib_t">ستنسيل دري ڤوستاك</string>
     <string name="v50_tut_lib_b">کتوق \"دري ڤperpustakaan\" دان ڤيليه بنتوق: کوچيڠ، بينتڠ، هاتي دان باڽق لاݢي. کتوق سلساي اونتوق کمبالي کلوکيسن بياسا.</string>
     <string name="v50_tut_kids_title">لوکيس دڠن ستنسيل</string>
     <string name="v50_tut_kids_summary">ڤيليه بنتوق دان لوکيس مڠيکوت تيڤيڽ.</string>

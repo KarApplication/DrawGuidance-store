@@ -1179,7 +1179,7 @@
     <string name="tut_menu">Embeera y\'okuyiga</string>
     <string name="tut_offer_title_art">Tukusanyukidde mu mbeera y\'okukuba</string>
     <string name="tut_offer_title_notes">Tukusanyukidde mu mbeera y\'okuwandiika ebirowoozo</string>
-    <string name="tut_offer_title_comic">Tukusanyukidde mu mbeera ya kk漫画</string>
+    <string name="tut_offer_title_comic">Tukusanyukidde mu mbeera y\'ebitontome</string>
     <string name="tut_offer_text">Bikozesebwa ki by\'oyagala okuyiga? Buli kikozesebwa mu kibiina ky\'olonze kinnyonnyolwa mu kabbuku akaggulawo wansi awo, era ekifaananyi ekikugu kikolebwa mutendera ku mutendera mu kifo ky\'okukubira ng\'okozesa ekikozesebwa ekyo.</string>
     <string name="tut_offer_note">Okusomesa kukolera ku lupapula olwereere; bwe kuggwa oba ng\'osazizzaamu, kano yo esigala nga bwe yabadde. Osobola okukiggulawo nate essaawa yonna n\'Embeera y\'okuyiga mu menyu ya ⋮.</string>
     <string name="tut_offer_later">Si kati</string>
@@ -1194,7 +1194,7 @@
     <string name="tut_replay">Ddamu omutendera guno</string>
     <string name="tut_finished">Okusomesebwa kuwedde: %s</string>
     <string name="tut_settings_reset">Ddamu okuwa amagezi g\'okusomesebwa</string>
-    <string name="tut_settings_reset_hint">Eteeso ly\'okusomesebwa eriragibwa omulundi gwo ogusooka okuyingira mu mbeera z\'okukuba, okuwandiika ebirowoozo, ne kk漫画 lijja kuddamu okulabika</string>
+    <string name="tut_settings_reset_hint">Eteeka ly\'okusomesebwa eriragibwa omulundi ogusooka ng\'oyingidde mu mbeera z\'okukuba ebifaananyi, okuwandiika ebirowoozo, n\'ebitontome lijja kuddamu okulabika</string>
     <string name="tut_settings_reset_done">Ebiteeso by\'okusomesebwa bizziddwawo</string>
     <string name="tut_hint_template">Eteeso ly\'ekifaananyi: bwe kinyigibwa, enkoloboze ennungi ezikubiddwa n\'ekisenso kye kimu ziddira ekifaananyi kyo mu kifo.</string>
     <string name="tut_ai_more">AI eya kano</string>

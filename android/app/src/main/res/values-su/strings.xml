@@ -1200,9 +1200,9 @@
     <string name="tut_ai_more">AI kanvas</string>
     <string name="tut_ai_select">Saran dina pamilihan</string>
     <string name="tut_art_basics">Alat ngagambar</string>
-    <string name="tut_art_basics_text">Pamandangan panon poé surup nganggo sikat, setélan sikat, timba cet, pamupus, alat péْن, undo, sareng lapis.</string>
+    <string name="tut_art_basics_text">Pemandangan surup panonpoé maké kuas, setélan kuas, émbér cét, pamupus, pakakas péna, bolay, jeung lapisan.</string>
     <string name="tut_art_b1">Sikat</string>
-    <string name="tut_art_b1_text">Potlot, tinta, spidol, arang, pastel, sikat lemes, sareng tékstur dipilih di dieu. Mimiti urang ngagambar outline pagunungan sareng pasir nganggo péْن tinta; tekanan ngajantenkeun garis ipis di tungtungna.</string>
+    <string name="tut_art_b1_text">Pénsils, mangsi, spidol, areng, pastél, kuas lemes, jeung tékstur dipilih di dieu. Mimitina urang gambar gurat luar gunung jeung pasir maké péna mangsi; tekenan ngaleutikan garis dina tungtungna.</string>
     <string name="tut_art_b2">Pasipatan: setélan sikat</string>
     <string name="tut_art_b2_text">Kandel, opasitas, aliran, sareng stabilisasi goresan. Urang ngecet pagunungan sareng pasir lapis per lapis nganggo spidol lebar satengah transparan.</string>
     <string name="tut_art_b3">Ember cet</string>
@@ -1230,7 +1230,7 @@
     <string name="tut_art_ai">Saran AI</string>
     <string name="tut_art_ai3">Pangenalan témplat</string>
     <string name="tut_comic_panels">Panel sareng ngagambar</string>
-    <string name="tut_comic_panels_text">Tata letak panel, pahlawan anu digambar nganggo péْن tinta, sareng garis fokus.</string>
+    <string name="tut_comic_panels_text">Tata perenah panél, pahlawan nu digambar maké péna mangsi, jeung garis fokus.</string>
     <string name="tut_comic_p1">Menu tambah</string>
     <string name="tut_comic_p2">Citakan</string>
     <string name="tut_comic_p2_text">Citakan kaca siap pakai kalayan sakali ketok: dua lajur, opat panel, manga, webtoon… Urang milih panel luhur nu gedé jeung dua panel leutik.</string>
@@ -3168,7 +3168,7 @@
     <string name="v56_tf_duplicate">Ngarobah jeung duplikat</string>
     <string name="v56_tf_lock_ratio">Konci proporsi</string>
     <string name="v56_object_menu">Obyek</string>
-    <string name="v56_align_title">Nyaluyukeun jeung ngadسٹribusikeun</string>
+    <string name="v56_align_title">Luyukeun jeung sebar</string>
     <string name="v56_align_ref_paper">Ka kertas</string>
     <string name="v56_align_ref_selection">Pikeun pilihan</string>
     <string name="v56_align_ref_key">Pikeun obyék konci</string>

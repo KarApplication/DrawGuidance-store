@@ -229,7 +229,7 @@
     <string name="shape_mountains">Tog‘lar</string>
     <string name="shape_hills">Tepaliklar</string>
     <string name="shape_waves">To‘lqinlar</string>
-    <string name="shape_tree">Dрахт</string>
+    <string name="shape_tree">Daraxt</string>
     <string name="shape_pine">Qoraqarag‘ay</string>
     <string name="shape_flower">Gul</string>
     <string name="shape_leaf">Barg</string>
@@ -2880,7 +2880,7 @@
     <string name="v53_sg_cat">Mushuk (o\'tirgan)</string>
     <string name="v53_sg_chair">Stul</string>
     <string name="v53_sg_cone">Koni</string>
-    <string name="v53_sg_cup">Fنجan</string>
+    <string name="v53_sg_cup">Finjon</string>
     <string name="v53_sg_cylinder">Silindr</string>
     <string name="v53_sg_dog">It (yondan)</string>
     <string name="v53_sg_face_front">Yuz (old tomondan)</string>
@@ -2897,7 +2897,7 @@
     <string name="v53_sg_shoe">Oyoq kiyim</string>
     <string name="v53_sg_sphere">Shar</string>
     <string name="v53_sg_table">Jadval</string>
-    <string name="v53_sg_tree">Dрахт</string>
+    <string name="v53_sg_tree">Daraxt</string>
     <string name="v53_sg_vase">Vaza</string>
     <string name="v53_smooth">Chiziqni tekislash</string>
     <string name="v53_struct_flip">Aynalantirish</string>

@@ -2191,7 +2191,7 @@
     <string name="v42_text_path_missed">Там немає контуру: торкніться одного з підсвічених контурів</string>
     <string name="v42_text_path_below">Розмістити текст під контуром</string>
     <string name="v42_text_path_above">Розмістити текст над контуром</string>
-    <string name="v42_text_path_reverse">Зينути напрямок тексту у зворотному напрямку</string>
+    <string name="v42_text_path_reverse">Змінити напрямок тексту</string>
     <string name="v42_text_path_detach">Відкріпити текст від контуру</string>
     <string name="v42_saved_tab_default">Папка за замовчуванням</string>
     <string name="v42_saved_tab_other">Інші місця</string>

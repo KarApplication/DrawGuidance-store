@@ -2761,7 +2761,7 @@
     <string name="v52_table_fill">Maris ti uneg</string>
     <string name="v52_table_text_color">Kolor ti teksto</string>
     <string name="v52_table_border_color">Kualay ti bordura</string>
-    <string name="v52_table_header_fill">K独特 ti paulo</string>
+    <string name="v52_table_header_fill">Kolor ti paulo</string>
     <string name="v52_table_header_text">Kolor ti teksto ti paulo</string>
     <string name="v52_table_zebra_fill">Kolor ti maikadua a row</string>
     <string name="v52_table_bg">Bbackground ti selda</string>

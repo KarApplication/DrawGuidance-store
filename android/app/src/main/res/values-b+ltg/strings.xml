@@ -1362,7 +1362,7 @@
     <string name="help_ink_correct">Pīduovoj puorveiduot atlasātuo zeimiejumu par teiru formu voi tekstu.</string>
     <string name="help_ink_correct_multi">Pīduovoj lobuojumu vīnmār vysim atlasātajim zeimiejumim; ar vīnu pīskīrīni izloboj vysus.</string>
     <string name="help_formula_change">Izavielej cytu gotovu formulu.</string>
-    <string name="help_pen_undo">Iz адресoj pūspēdejū spalvas ceļa punktu.</string>
+    <string name="help_pen_undo">Iztrash pīdiejū viersyuna punktu.</string>
     <string name="help_pen_finish">Pabeidz spalvas ceļu i pīvīnoi tū audaklam.</string>
     <string name="help_rotate_minus">Pagrīž atlasātū par 15° pa kreisi.</string>
     <string name="help_rotate_plus">Pagrīž atlasātū par 15° pa lobu.</string>
@@ -1372,7 +1372,7 @@
     <string name="help_guide_remove">Nūjem vadeklu voi perspektivys leinijis.</string>
     <string name="help_page_add">Pīvīnoi jaunu lopu aiz atvārtuos lopys (leidz 1000 lopom komiksūs, 200 pīzeimēs).</string>
     <string name="help_page_duplicate">Dublej atlasātuo lopu ar tuos saturu.</string>
-    <string name="help_page_delete">Iz адресoj atlasātuo lopu (pādejū lopu navar izdzēst).</string>
+    <string name="help_page_delete">Iztrash atlasietū lopu (pādejū lopu navar iztreit).</string>
     <string name="help_save_now">Saglobov audaklu niule (kod automātyskuo saglobuošona ir izslēgta).</string>
     <string name="help_editor_more">Vaira opceju: PDF, automātyskuo saglobuošona, īsacejumi, AI, pamuoceiba.</string>
     <string name="help_save_as_image">Saglobov audaklu kai attālu (izavielej formatu, izmāru i lopu).</string>
@@ -1792,7 +1792,7 @@
     <string name="v39_sub_msg_error">Kūmys nūtyka na tai.</string>
     <string name="v39_settings_subscription">Abonēšona</string>
     <string name="v39_home_premium_title">Dori vaira ar Premium</string>
-    <string name="v39_home_premium_body">Uzloboj sovu kontu, kab byutu bez reklamom, ar jaunom funkcネジom i objektim.</string>
+    <string name="v39_home_premium_body">Uzloboj sovu kontu, kab byutu bez reklamom, dabōtu jaunys funkcejis i objektus.</string>
     <string name="v39_home_premium_sign_in">Īsaraksteitīs</string>
     <string name="v39_home_premium_cta">Vērtīs planus</string>
     <string name="v39_challenge_title">Zeimiešonys izapruove</string>
@@ -1824,7 +1824,7 @@
     <string name="v40_err_repeats">Itei klaida itamā sesejā nūtyka %1$d reizis.</string>
     <string name="v40_err_sign_in_hint">Tev juoīsaraksta, kab par itū paziņuotu.</string>
     <string name="v40_fb_title">Atsauksmis</string>
-    <string name="v40_fb_hint">Pasoki, kū tu dūmoj par kotru režimu i tuo funkcネジom.</string>
+    <string name="v40_fb_hint">Pastuosti, kū dūmoj par kotru režimu i juo funkcejom.</string>
     <string name="v40_fb_open">Syuteit atsauksmi</string>
     <string name="v40_fb_sent">Paceitīs! Tova atsauksme nūsyuteita (ka esi bezsaiteņā, tei nūīs, kod byusi atpakaļ tiessaitē).</string>
     <string name="v40_fb_pick_mode">Režims</string>
@@ -2892,7 +2892,7 @@
     <string name="v53_sg_human_front">Cylvāks (nu prīškas, 8 golvys)</string>
     <string name="v53_sg_human_side">Cylvāks (nu suona)</string>
     <string name="v53_sg_lamp">Lampa</string>
-    <string name="v53_sg_phone">打ちTelefons</string>
+    <string name="v53_sg_phone">Talruns</string>
     <string name="v53_sg_pyramid">Piramida</string>
     <string name="v53_sg_shoe">Kurpe</string>
     <string name="v53_sg_sphere">Lūde</string>
@@ -3988,7 +3988,7 @@
     <string name="v64_size_tabloid">Tabloid (300 dpi)</string>
     <string name="v64_size_web">Web (1920 × 1080)</string>
     <string name="v64_size_web_small">Web mozs (1366 × 768)</string>
-    <string name="v64_size_phone">打ちTelefons</string>
+    <string name="v64_size_phone">Talruns</string>
     <string name="v64_size_tablet">Planšets</string>
     <string name="v64_size_postcard">Postkarte</string>
     <string name="v64_size_business_card">Vizitkarte</string>

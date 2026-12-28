@@ -65,7 +65,7 @@
     <string name="move_done">Тайёр</string>
     <string name="save_as_image">Захира ҳамчун тасвир</string>
     <string name="image_saved">Тасвир захира шуд: %1$s</string>
-    <string name="image_save_failed">Тасвир захира نشд</string>
+    <string name="image_save_failed">Тасвир сабт нашуд</string>
     <string name="image_saved_title">Тасвир захира шуд</string>
     <string name="image_saved_dimensions_label">Андоза</string>
     <string name="image_saved_dimensions">%1$d × %2$d пиксел</string>
@@ -259,7 +259,7 @@
     <string name="shape_sector">Сектор</string>
     <string name="shape_arc">Ёй</string>
     <string name="shape_annulus">Ҳалқа</string>
-    <string name="shape_kite">Зmrak</string>
+    <string name="shape_kite">Бодбарак</string>
     <string name="shape_right_trapezoid">Trapeziumi росткунҷа</string>
     <string name="shape_triangle_height">Секунҷа бо баландӣ</string>
     <string name="shape_cross">Плюс</string>
@@ -622,7 +622,7 @@
     <string name="edge_turn_less">Нишебкуниро 15° кам кардан</string>
     <string name="edge_turn_more">Зиёд кардани нишебӣ ба 15°</string>
     <string name="edge_horizontal">Афқӣ</string>
-    <string name="edge_vertical">А عمودی (Амудӣ)</string>
+    <string name="edge_vertical">Амудӣ</string>
     <string name="edge_straighten">Рост кардан</string>
     <string name="edge_handles_hint">Дастакҳо: миёна = хамворӣ, охир = нишебӣ</string>
     <string name="formula_next_slot">Қисми навбатӣ</string>
@@ -911,7 +911,7 @@
     <string name="model3d_image_save">Захира дар Захирашудаҳо</string>
     <string name="model3d_image_share">Мубодила</string>
     <string name="model3d_image_saved">Тасвир захира шуд (Захирашудаҳо)</string>
-    <string name="model3d_image_failed">Тасвир захира نشд</string>
+    <string name="model3d_image_failed">Тасвир сабт нашуд</string>
     <string name="model3d_image_jpeg_bg">JPEG наметавонад шаффоф бошад: заминаи сафед истифода мешавад</string>
     <string name="model3d_add_title">Илова кардани шакли 3B</string>
     <string name="model3d_add_button">Илова кардани шакли 3B</string>
@@ -1181,7 +1181,7 @@
     <string name="tut_offer_title_notes">Хуш омадед ба реҷаи ёддоштбардорӣ</string>
     <string name="tut_offer_title_comic">Хуш омадед ба реҷаи ҳаҷвӣ</string>
     <string name="tut_offer_text">Кадом абзорҳоро омӯхтан мехоҳед? Ҳар як абзор дар гурӯҳи интихобкардаи шумо дар қуттие, ки рост дар зери он кушода мешавад, муаррифӣ мешавад ва расми касбӣ қадам ба қадам дар майдони расмкашӣ бо он абзор кашида мешавад.</string>
-    <string name="tut_offer_note">Омӯзиш дар саҳифаи холӣ сурат мегирад; ҳангоми ба охир расидан ё бекор кардани шумо, рони шумо бетағйир мемонад. Шумо метавонед онро дар вақти دلхоҳ бо реҷаи Омӯзиш дар менюи ⋮ аз нав кушоед.</string>
+    <string name="tut_offer_note">Дарси омӯзишӣ дар саҳифаи холӣ оғоз мешавад; пас аз анҷом ё бекор кардан, рони рассомии шумо бетағйир мемонад. Шумо метавонед онро ҳар вақт аз менюи ⋮ тавассути «Ҳолати дарсӣ» дубора боз кунед.</string>
     <string name="tut_offer_later">Ҳоло не</string>
     <string name="tut_offer_start_cd">Оғози омӯзиш: %s</string>
     <string name="tut_steps">%d қадам</string>
@@ -2480,7 +2480,7 @@
     <string name="v50_tut_image_t">Илова кардани тасвир</string>
     <string name="v50_tut_image_b">Илова кардани тасвир: акс, эскиз ё расми омода. Дар ин ҷо мо чойникро истифода мебарем.</string>
     <string name="v50_tut_vec_t">Тасвирро вектори кунед</string>
-    <string name="v50_tut_vec_b">Тасвирро интихоб кунед ва «Веktorкунии худкор»-ро дар зери Таҳрир ламс кунед. Кӯҳҳои он ба хатҳои векторӣ бо нуқтаҳои таҳриршаванда мубаддал мешаванд.</string>
+    <string name="v50_tut_vec_b">Тасвирро интихоб кунед ва дар бахши «Таҳрир» тугмаи «Векторикунонии худкор»-ро пахш кунед. Канораҳои он ба хатҳои вектории дорои нуқтаҳои таҳриршаванда табдил меёбанд.</string>
     <string name="v50_tut_types_t">Се намуд, танзими нозук</string>
     <string name="v50_tut_types_b">«Веktorкунии канорҳо» контурҳоро нигоҳ медорад, «Веktorкунии хатҳо» хатҳои марказии эскизро пайгирӣ мекунад. Тафсилот ва ҳамворкунӣ дар варақаи зер аст. Тасвирро нест кунед ва танҳо хатҳо боқӣ мемонанд.</string>
     <string name="v50_tut_pick_t">Онро трафарет созед</string>
@@ -2752,9 +2752,9 @@
     <string name="v52_table_preset_orange">Норанҷӣ</string>
     <string name="v52_table_preset_purple">Бунафш</string>
     <string name="v52_table_preset_minimal">Минималӣ</string>
-    <string name="v52_table_insert">Ҷadvalni درج кардан</string>
-    <string name="v52_table_edit">Таҳрири ҷadval</string>
-    <string name="v52_table_edit_hint">Барои ворид кардани матн ба ҳуҷayra зер кунед. Барои тағйир додани танзимоти сатр ё сутун рақами сатр ё ҳарфи сутунро зер кунед.</string>
+    <string name="v52_table_insert">Илова кардани ҷадвал</string>
+    <string name="v52_table_edit">Таҳрири ҷаdval</string>
+    <string name="v52_table_edit_hint">Барои ворид кардани матн ба ҳуҷауra зер кунед. Барои тағйир додани танзимоти сатр ё сутун рақами сатр ё ҳарфи сутунро зер кунед.</string>
     <string name="v52_table_scope_all">Ҳама</string>
     <string name="v52_table_scope_row">Сатри %1$d</string>
     <string name="v52_table_scope_col">Сутуни %1$s</string>
@@ -2764,7 +2764,7 @@
     <string name="v52_table_header_fill">Ранги сарлавҳа</string>
     <string name="v52_table_header_text">Ранги матни сарлавҳа</string>
     <string name="v52_table_zebra_fill">Ранги банду баст</string>
-    <string name="v52_table_bg">Заминаи ҳуҷayra</string>
+    <string name="v52_table_bg">Паснамои чашмак</string>
     <string name="v52_table_bold">Матни ғафс</string>
     <string name="v52_table_align">Мувофиқсозӣ</string>
     <string name="v52_table_align_l">Чап</string>
@@ -2805,7 +2805,7 @@
     <string name="v52_share_err_no_device">Дастгоҳ ёфт нашуд</string>
     <string name="v52_share_err_no_canvas">Боркаш ёфт нашуд</string>
     <string name="v52_share_err_image">Тасвир хонда нашуд</string>
-    <string name="v52_help_table">Ҷадвалро илова мекунад: сатрҳо ва сутунҳо, сарлавҳа, марзҳо ва мавзӯъҳои омода. Пас аз он ҳар як ҳуҷayra, сатр ва сутунро таҳрир кардан мумкин аст.</string>
+    <string name="v52_help_table">Ҷадвалро илова мекунад: сатрҳо ва сутунҳо, сарлавҳа, марзҳо ва мавзӯъҳои омода. Пас аз он ҳар як ҳуҷауra, сатр ва сутунро таҳрир кардан мумкин аст.</string>
     <string name="v53_add_sfx">Эффекти садоӣ</string>
     <string name="v53_balloon_hint">Як фурӯзонро интихоб кунед ва мустақиман дар он нависед.</string>
     <string name="v53_balloon_speakers">Суханронон</string>
@@ -2916,7 +2916,7 @@
     <string name="v53_thicker">Ғафстар</string>
     <string name="v53_thinner">Бориккунанда</string>
     <string name="v53_tone_angle">Кунҷ</string>
-    <string name="v53_tone_apply">Тasbiқ ба интихоб</string>
+    <string name="v53_tone_apply">Таsbіқ ба интихоб</string>
     <string name="v53_tone_apply_hint">Бо интихоб кардани панел ё шакли пӯшида, \"Тасбиқ ба интихоб\" онро бо тон пур мекунад.</string>
     <string name="v53_tone_brick">Хишт</string>
     <string name="v53_tone_brick_use">Деворҳо, кӯчаҳо, биноҳо</string>
@@ -3223,7 +3223,7 @@
     <string name="v56_glitter_brush">Мӯқалами дурахшон</string>
     <string name="v56_symmetry">Симетрия</string>
     <string name="v56_sym_off">Хомӯш</string>
-    <string name="v56_sym_vertical">А عمودی (Амудӣ)</string>
+    <string name="v56_sym_vertical">Амудӣ</string>
     <string name="v56_sym_horizontal">Афқӣ</string>
     <string name="v56_sym_quad">Чоргона</string>
     <string name="v56_sym_radial">Радиалӣ</string>
@@ -4111,9 +4111,9 @@
     <string name="v64_at_dynamic_hint">Бо мӯқалами динамикӣ хатҳо ҳангоми босуръат кашидан борик ва ҳангоми суст кашидан ғафс мешаванд.</string>
     <string name="v64_help_vector_tools">Тағйири шакли мӯқаламҳо, қалами векторӣ, доираи каҷӣ, камандон ва пайваст кардани роҳҳо.</string>
     <string name="v64_help_artistic">Хат, эллипс, росткунҷа, бисёркунҷа, хати бисёркунҷа, қавси Безье, роҳи озод ва мӯқалами динамикӣ.</string>
-    <string name="v64_bucket_hint">Рангеро интихоб кунед, сипас элементҳоро барои ранг кардан ламс кунед. Элементи ламсшуда аввал интихоб шуда, баъд ранг карда мешавад; расми бо қалам басташуда дарунаш пур карда мешавад. Барои ранг кардани па زمینه ҷои холиро ламс кунед.</string>
+    <string name="v64_bucket_hint">Рангро интихоб карда, баъд рӯи элементе, ки ранг кардан мехоҳед, пахш кунед. Аввал элемент интихоб ва сипас ранг мешавад; дохили расми сарбастаи қаламӣ пур карда мешавад. Барои ранг кардани паснамо, ба ҷойи холӣ пахш кунед.</string>
     <string name="v64_gradient_tool">Градиент</string>
-    <string name="v64_gradient_hint">Градиентро танзим кунед, сипас шакл ё расми басташударо барои татбиқи он ламс кунед. Барои татбиқ ба па زمینه ҷои холиро ламс кунед.</string>
+    <string name="v64_gradient_hint">Градиентро танзим кунед, сипас барои татбиқи он ба шакл ё расми сарбаста пахш кунед. Барои татбиқ ба паснамо, ба ҷойи холӣ пахш кунед.</string>
     <string name="v64_bucket_start">Оғози рангкунӣ</string>
     <string name="v64_brush_color">Ранги мӯқалам</string>
     <string name="v64_grad_presets">Градиентҳои тайёр</string>
@@ -4238,7 +4238,7 @@
     <string name="v64_eq_note_no_net">Реаксияи соф вуҷуд надорад: ҳамон ионҳо дар ҳарду тараф мавҷуданд.</string>
     <string name="v64_mag_one">Як магнит</string>
     <string name="v64_mag_attract">Ду магнити ҷазбкунанда</string>
-    <string name="v64_mag_repel">Ду магнити دفعкунанда</string>
+    <string name="v64_mag_repel">Ду оҳанрабои ҳамдигарро телакунанда</string>
     <string name="v64_mag_flip">Қутбҳоро иваз кунед</string>
     <string name="v64_circuit_closed">Калит пӯшида аст</string>
     <string name="v64_note_out_of_scale">Ҳарорат аз миқёси интихобшуда берун аст; миқёси дигарро интихоб кунед.</string>
@@ -4247,7 +4247,7 @@
     <string name="v64_m3_lattice">Шабакаи кристаллӣ</string>
     <string name="v64_m3_cells">Шумораи ҳуҷраҳо</string>
     <string name="v64_m3_large">Ин молекула барои модели 3D хеле калон аст (аксаран %1$d атом).</string>
-    <string name="v64_m3_ring_note">Ҳалқаҳои сершуда бо майдони оддии қувва печонида шуданд; кунҷҳо ва масофаҳо тақриبӣ мебошанд.</string>
+    <string name="v64_m3_ring_note">Ҳалқаҳои сершуда бо майдони қувваи оддӣ қат карда шуданд; кунҷҳо ва масофаҳо тақрибианд.</string>
     <string name="v64_show_units">Намуд ва воҳидҳо</string>
     <string name="v64_show_arrows">Тирчаҳо</string>
     <string name="v64_show_names">Нишонҳо</string>
@@ -4291,7 +4291,7 @@
     <string name="v64_pa_failed">Аниматсияро захира карда натавонист</string>
     <string name="v64_pa_cancelled">Захиракунӣ қатъ карда шуд</string>
     <string name="v64_lessons_switch">Шаклҳо ва формулаҳои дарси пешрафта</string>
-    <string name="v64_lessons_hint">Ҳангоми хомӯш будан, танҳо шаклҳо ва формулаҳои барои сатҳи мактаби миёна зарурӣ нишон дода мешаванд. Шаклҳо дар рони расмӣ нигоҳ дошта мешаванд ва шумо метавонед инро дар вақти دلхоҳ иваз кунед.</string>
+    <string name="v64_lessons_hint">Ҳангоми хомӯш будан, танҳо шаклҳо ва формулаҳое, ки барои сатҳи мактаби миёна лозиманд, намоиш дода мешаванд. Шаклҳои рӯи рони рассомӣ нигоҳ дошта мешаванд ва шумо метавонед инро дилхоҳ вақт иваз кунед.</string>
     <string name="v64_help_brush_color">Ранги мӯйқаламро интихоб мекунад; рангҳои омода, чархи рангҳо ва рангҳои захиракардаи шумо дар як равзана ҳастанд.</string>
     <string name="v64_help_vt_circle">Барои кашидани доираи комил кашед.</string>
     <string name="v64_help_vt_reshape">Афзорҳое, ки хатҳои векториро мисли мӯйқалам тағйир медиҳанд: паҳно, таҳриф, печутоб, пӯшиш, варам, ҳамворкунӣ.</string>

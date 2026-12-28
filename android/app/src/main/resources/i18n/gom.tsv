@@ -538,7 +538,7 @@ Düzgün onikiyüzlü	नेमीत डोडेकाहेड्रॉन
 Düzgün sekizyüzlü	नेमीत ऑक्टाहेड्रॉन
 Düzgün yirmiyüzlü	नेमीत आयकोसाहेड्रॉन
 Düzgün üçgen prizma	नेमीत त्रिकोणी प्रिझम
-Düzlem	सपाट面 (Plane)
+Düzlem	सपाट प्रतल
 Düzlem parçayı kesmiyor	प्रतल भागाक कापना
 Düğüm	गांठ
 Düğüm ve sivri uçlu uzun kravat	गांठ आनी तेंगशी टोक आशिल्ली लांब टाय
@@ -772,7 +772,7 @@ Hayvan	जनावर
 Hayvan bıyıkları	जनावराच्यो मिश्यो
 Hayvan hücresi	प्राणी पेशी
 Hayvan uzvu	जनावराचो भाग
-Hayvan yüzü	जनावराचो चrecord
+Hayvan yüzü	जनावराचें तोंड
 Hayvanlar	जनावरां
 Haz 210	जून 210
 Haz 27	जून 27
@@ -926,7 +926,7 @@ Kedi	मांजर
 Kedi (oturan)	माजर (बशिल्लें)
 Kedi kulağı	मांजराचो कान
 Kedi kuyruğu	मांजराची शेंपडी
-Kedi yüzü	मांजराचो चrecord
+Kedi yüzü	मांजराचें तोंड
 Kek	केक
 Kek (cupcake)	कपकेक
 Kelebek	सुकणें
@@ -3545,7 +3545,7 @@ Uzun kule, saat kadranı ve sivri çatı	उंच मनोरो, घड्य
 Ağaç gövdesi, platform, kulübe ve ip merdiven	झाडाचें खोड, मंच, कूड आनी दोऱ्यांची शिडी
 Dükkân	दुकान
 Tenteli dükkân, vitrin ve kapı	मांडव, प्रदर्शन जनेल आनी दार आशिल्लें दुकान
-Çizgili konik çatı, bayrak ve giriş	ಪಟ್ಟ्यांचें शंकू पाखें, बावटो आनी प्रवेसदार
+Çizgili konik çatı, bayrak ve giriş	पट्ट्यांचें शंक्वाकार पाखें, बावटो आनी प्रवेशद्वार
 Rüzgâr türbini	वाऱ्याचें पाखें
 İnce kule, göbek ve üç kanat	बारीक मनोरो, केंद्र आनी तीन पाखां
 Ejderha	ड्रॅगन

@@ -3709,7 +3709,7 @@
     <string name="v59_sk_channel_value">Valor</string>
     <string name="v59_sk_uv_view">Afichar la textura 2D</string>
     <string name="v59_sk_project_photo">Projectar la fòto sul modèl</string>
-    <string name="v59_sk_project_hint">La fòto es pintada sus las partidas visiblas del modèl dempuèi lo punt de vista de la飛行camèra.</string>
+    <string name="v59_sk_project_hint">La fòto es pintada sus las partidas visiblas del modèl dempuèi la vista de la camera.</string>
     <string name="v59_sk_project_x">Posicion orizontala</string>
     <string name="v59_sk_project_y">Posicion verticala</string>
     <string name="v59_sk_project_scale">Talha</string>
@@ -4110,7 +4110,7 @@
     <string name="v64_at_dynamic">Pincèl dinamic</string>
     <string name="v64_at_dynamic_hint">Amb lo pincèl dinamic, los traits venon mai fins quand son dessenhats rapidament e mai espesses quand son dessenhats lentament.</string>
     <string name="v64_help_vector_tools">Pincèls de remodelatge, gredon vectorial, cercle de corbadura, laces e joncion de camins.</string>
-    <string name="v64_help_artistic">Linha, elli健全pse, rectangle, poligòn, polilinha, corba de Bezier, camin de manfranca e pincèl dinamic.</string>
+    <string name="v64_help_artistic">Linha, ellipsa, rectangle, poligòn, polilinha, corba de Bezier, traçat a man liura e brossa dinamica.</string>
     <string name="v64_bucket_hint">Causissètz una color, puèi picatz sus l\'element de pénher. L\'element picat es seleccionat d\'en primièr, puèi pench; un dessenh tancat es complit a l\'interior. Picatz sus un espaci void per pénher lo fons.</string>
     <string name="v64_gradient_tool">Degradat</string>
     <string name="v64_gradient_hint">Configuratz lo degradat, puèi picatz sus la forma o lo dessenh tancat per l\'aplicar. Picatz sus un espaci void per l\'aplicar al fons.</string>

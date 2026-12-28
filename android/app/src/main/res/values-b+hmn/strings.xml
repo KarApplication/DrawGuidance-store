@@ -122,7 +122,7 @@
     <string name="brush_ink_pen">Cwjpentxhuam number</string>
     <string name="brush_fineliner">Cwjpentxhuam txuj ci</string>
     <string name="brush_calligraphy">Tshuaj sau ntawv zoo nkauj</string>
-    <string name="brush_charcoal">Pถam</string>
+    <string name="brush_charcoal">Kuv kua</string>
     <string name="brush_flat">Txhuam tiaj</string>
     <string name="brush_hard_round">Txhuam tawv</string>
     <string name="brush_soft_round">Txhuam muag</string>
@@ -228,7 +228,7 @@
     <string name="shape_cloud">Huab</string>
     <string name="shape_mountains">Toj roob</string>
     <string name="shape_hills">Toj siab</string>
-    <string name="shape_waves">Yคล nthwv dej</string>
+    <string name="shape_waves">Cov nthwv dej</string>
     <string name="shape_tree">Ntoo</string>
     <string name="shape_pine">Ntoo thuv</string>
     <string name="shape_flower">Paj</string>
@@ -467,7 +467,7 @@
     <string name="images_section_week">Lub lim tiam no</string>
     <string name="images_section_month">Lub hlis no</string>
     <string name="images_section_older">Qub dua</string>
-    <string name="canvas_sort_recent">พuam hloov tsis ntev los no</string>
+    <string name="canvas_sort_recent">Kho tsis ntev los no</string>
     <string name="canvas_sort_newest">Tshiab tshaj plaws</string>
     <string name="brush_dot_pen">Kab teev me</string>
     <string name="brush_3d">Txhuam 3D</string>
@@ -636,7 +636,7 @@
     <string name="vectorize_mode_lines">Cov kab ntawm daim duab kos</string>
     <string name="vectorize_mode_auto_hint">Xaiv raws li daim duab: cov npoo rau cov duab yees, cov ntsiab kab nruab nrab rau cov duab cwj mem/number mem.</string>
     <string name="vectorize_mode_edges_hint">Cov npoo uas xim thiab teeb hloov pauv (duab yees, duab muaj xim).</string>
-    <string name="vectorize_mode_lines_hint">Qhov nruab nrab ntawm cov kab tsaus yuav dhau los ua ib txoj kab xwb (pถob hluav ncaig, number mem, duab kos kab xwb).</string>
+    <string name="vectorize_mode_lines_hint">Qhov nruab nrab ntawm cov kab tsaus yuav dhau ua ib txoj kab xwb (kuv kua, kua number, kos duab).</string>
     <string name="vectorize_empty">Tsis pom kab hauv daim duab; nce qib kev nthuav dav ntxiv.</string>
     <string name="tool_region_fill">Xim thaj tsam</string>
     <string name="mode_hint_region_fill">Xaiv ib hom xim thiab kov ib thaj tsam uas raug kaw nrog cov kab; kov thaj tsam uas pleev xim lawm yuav hloov nws cov xim. Qhov Tshem tawm yuav muab thaj tsam ntawd cov xim tshem tawm.</string>
@@ -1235,7 +1235,7 @@
     <string name="tut_comic_p2">Cov Qauv</string>
     <string name="tut_comic_p2_text">Cov qauv nplooj ntawv npaj txhij tsuas kov ib zaug: ob ntu, plaub ntu, manga, webtoon… Peb xaiv ib ntu loj saum toj thiab ob ntu me.</string>
     <string name="tut_comic_p3">Cwjpentxhuam number</string>
-    <string name="tut_comic_p3_text">Tหม tus mem kua thiab mem ntsis me rau cov duab comic; kab yuav nqaim thaum nias me zog. Peb kos peb tus phab ej.</string>
+    <string name="tut_comic_p3_text">Kua mem thiab tus cwj mem taub me rau cov kab sab nraud ntawm cov duab comic; kab yuav me zuj zus thaum nias. Peb kos peb tus phab ej.</string>
     <string name="tut_comic_p4">Kab nrawm thiab kab tsom xam</string>
     <string name="tut_comic_p4_text">Cov kab ceev, tsom ntsoov, tawg paj, thiab tshee rau kev txav thiab qhia meej; lawv nyob hauv ntu uas xaiv. Peb ntxiv kab tsom ntsoov ncig tus phab ej.</string>
     <string name="tut_comic_text">Npuas lus thiab ntawv suab</string>
@@ -1260,8 +1260,8 @@
     <string name="search_clear">Tshem qhov nrhiav</string>
     <string name="search_no_result">Tsis muaj txiaj ntsig phim “%1$s”</string>
     <string name="tool_help_box_cd">Kev piav qhia txog cuab yeej</string>
-    <string name="tool_help_fallback">%1$s: siv los ntawm kev kov. Niasค้าง cia kom pom nws txoj haujlwm hauv lub thawv no.</string>
-    <string name="tool_help_hint">Niasค้าง cia: nws ua dab tsi?</string>
+    <string name="tool_help_fallback">%1$s: siv los ntawm kais. Nias cia seb nws ua dab tsi hauv lub thawv no.</string>
+    <string name="tool_help_hint">Nias cia: nws ua dab tsi?</string>
     <string name="move_step_name">Kauj ruam</string>
     <string name="help_undo">Rov thim qhov kev ua dhau los.</string>
     <string name="help_redo">Rov ua qhov koj nyuam qhuav thim.</string>
@@ -1967,7 +1967,7 @@
     <string name="v40_cmyk_black">Kev tsim xim dub</string>
     <string name="v40_black_light">Kev kaj</string>
     <string name="v40_black_medium">Nruab nrab</string>
-    <string name="v40_black_heavy">หนa / Tuab</string>
+    <string name="v40_black_heavy">Hnyav</string>
     <string name="v40_ink_limit">Kev txwv number case tag nrho</string>
     <string name="v40_ink_none">Tsis muaj kev txwv</string>
     <string name="v40_ink_value">%1$d%%</string>
@@ -2588,7 +2588,7 @@
     <string name="v51_pen_barrel_hint">Khawm ntawm sab cwj mem lossis nyem (thaum lub pob sab tsis tau teeb tsa kom lwv)</string>
     <string name="v51_tip_round">Kheej</string>
     <string name="v51_tip_square">Duab plaub fab sib npaug</string>
-    <string name="v51_tip_flat">Tแp</string>
+    <string name="v51_tip_flat">Ca</string>
     <string name="v51_tip_chisel">Chisel</string>
     <string name="v51_tip_bristle">Pob plaub</string>
     <string name="v51_tip_sponge">Tshuaj ntxuav</string>
@@ -2674,8 +2674,8 @@
     <string name="v51_share_live_edit">Kho</string>
     <string name="v51_share_settings_title">Chaw teeb tsa kev muab faib</string>
     <string name="v51_share_ask">Tshawb xyuas ua ntej yuav txais</string>
-    <string name="v51_share_folder">Muab cov ntaub kos duab tau txais tso rau hauv fซldas “Muab faib”</string>
-    <string name="v51_share_folder_hint">Cov ntaub kos duab tau txais yuav muab tso rau hauv lawv tus kheej daim fซldas hauv Kuv cov ntaub kos duab</string>
+    <string name="v51_share_folder">Muab cov canvas tau txais tso rau hauv ib daim nplaub tshev \"Koom\"</string>
+    <string name="v51_share_folder_hint">Cov canvas tau txais yuav sau tseg rau hauv lawv tus kheej daim nplaub tshev hauv Kuv cov canvas</string>
     <string name="v51_share_smooth">Kev tshaj tawm tsis daig</string>
     <string name="v51_share_smooth_hint">Kev tshaj tawm hloov tshiab ntau zaus; tua tawm yog Wi-Fi qeeb</string>
     <string name="v51_share_shared_badge">Muab faib lawm · %1$s</string>
@@ -2837,12 +2837,12 @@
     <string name="v53_help_tones">Ntxiv ib lub screentone (cov dots, kab, hatching) lossis kho xim rau cov duab kaw uas xaiv; qhov ceev, qhov loj thiab lub kaum tuaj yeem teeb tsa tau.</string>
     <string name="v53_hint_add">Xaiv ib yam khoom saum toj lossis nias daim ntaub kos duab.</string>
     <string name="v53_hint_area_select">Kos ib ncig ntawm thaj chaw kom xaiv nws.</string>
-    <string name="v53_hint_crop">Lลv cov npoo kom teeb qhov txiav.</string>
+    <string name="v53_hint_crop">Luv cov npoo kom teem caij txiav.</string>
     <string name="v53_hint_diagram">Nias lossis rub kom tso daim duab qhia.</string>
     <string name="v53_hint_diagram_edit">Nias ib feem ntawm daim duab qhia kom kho nws.</string>
     <string name="v53_hint_edit_pick">Nias lub ntsiab lus koj xav kho.</string>
     <string name="v53_hint_edit_tool">Nias cov duab kom kho nrog cov cuab yeej no.</string>
-    <string name="v53_hint_expand">Lลv cov npoo kom ua rau daim ntawv loj dua.</string>
+    <string name="v53_hint_expand">Luv cov npoo kom nthuav daim ntawv loj dua.</string>
     <string name="v53_hint_eyedropper">Nias daim ntaub kos duab kom xaiv ib yam xim.</string>
     <string name="v53_hint_formula">Nias daim ntaub kos duab kom tso tus qauv.</string>
     <string name="v53_hint_guide">Kho cov lus qhia, ces nias Ua tiav.</string>
@@ -3107,7 +3107,7 @@
     <string name="v56_grain_moving_hint">Qhib: qauv duab raug txuas rau canvas thiab tus txhuam zawv hla nws. Kaw: qauv duab pib nrog txhua kab.</string>
     <string name="v56_tex_paper">Ntawv</string>
     <string name="v56_tex_canvas">Daim ntaub canvas</string>
-    <string name="v56_tex_charcoal">Pถam</string>
+    <string name="v56_tex_charcoal">Kuv kua</string>
     <string name="v56_tex_noise">Xuab zeb</string>
     <string name="v56_tex_dots">Cov me nyuam xim</string>
     <string name="v56_tex_hatch">Kab sib tshuam</string>
@@ -3162,7 +3162,7 @@
     <string name="v56_tf_rotate90">Tig 90°</string>
     <string name="v56_tf_shear">Shear/Skew</string>
     <string name="v56_tf_pivot">Qhov chaw siv</string>
-    <string name="v56_tf_pivot_hint">Lลv lub crosshair ntawm canvas rau ib qho chaw dawb.</string>
+    <string name="v56_tf_pivot_hint">Luv lub hom phiaj ntawm lub canvas rau ib qho chaw dawb do.</string>
     <string name="v56_tf_each">Hloov pauv txhua yam</string>
     <string name="v56_tf_repeat">Hloov pauv dua</string>
     <string name="v56_tf_duplicate">Hloov pauv thiab luam dua</string>
@@ -3204,7 +3204,7 @@
     <string name="v56_ca_magenta_green">Magenta – Ntsuab</string>
     <string name="v56_ca_yellow_blue">Daj – Xiav</string>
     <string name="v56_ca_preserve">Khaws kev ci ntsa iab</string>
-    <string name="v56_ca_curve_hint">Lลv cov ntsiab lus nce los sis nqis.</string>
+    <string name="v56_ca_curve_hint">Luv cov chaw mus rau saum toj lossis hauv qab.</string>
     <string name="v56_ca_reset">Pib dua tshiab</string>
     <string name="v56_ca_apply">Siv</string>
     <string name="v56_layer_colors">Txheej xim · %1$s</string>
@@ -3535,7 +3535,7 @@
     <string name="v57_err_email_disabled">Kev nkag mus nrog email tseem tsis tau qhib.</string>
     <string name="v57_delete_password">Sau koj lo lus zais dua txhawm rau rho tawm koj tus account</string>
     <string name="v58_sk_graphite">Mem qhuav</string>
-    <string name="v58_sk_charcoal">Pถam</string>
+    <string name="v58_sk_charcoal">Kuv kua</string>
     <string name="v58_sk_gouache">Gouache</string>
     <string name="v58_sk_watercolor">Xim dej</string>
     <string name="v58_sk_spray">Tshuaj tsuag</string>
@@ -3550,7 +3550,7 @@
     <string name="v58_sk_color_jitter">Xim jitter</string>
     <string name="v58_sk_fall_off">Ua plooj zuj zus</string>
     <string name="v58_sk_speed_size">Ceev → nyias dua</string>
-    <string name="v58_sk_facing_plane">Pแb rau saum phab</string>
+    <string name="v58_sk_facing_plane">Pw tiaj rau saum npoo</string>
     <string name="v58_sk_more">Chaw kho ntxiv</string>
     <string name="v58_sk_reset">Pib dua tshiab</string>
     <string name="v58_sk_guides">Cov kab taw qhia</string>
@@ -3622,7 +3622,7 @@
     <string name="v59_sk_grain_none">Tsis muaj</string>
     <string name="v59_sk_grain_paper">Ntawv</string>
     <string name="v59_sk_grain_canvas">Daim ntaub kos duab</string>
-    <string name="v59_sk_grain_charcoal">Pถam</string>
+    <string name="v59_sk_grain_charcoal">Kuv kua</string>
     <string name="v59_sk_grain_noise">Xuab zeb</string>
     <string name="v59_sk_grain_dots">Cov me nyuam xim</string>
     <string name="v59_sk_grain_hatch">Kab sib tshuam</string>
@@ -3831,7 +3831,7 @@
     <string name="v59_bp_cal_soft_taper">Nqaim Mos</string>
     <string name="v59_bp_cal_chalk">Ntawv Ntsa Nplaum</string>
     <string name="v59_bp_cal_raised">Nug Nto</string>
-    <string name="v59_bp_cal_right_slant">Kเอv Sab Xis</string>
+    <string name="v59_bp_cal_right_slant">Qaij rau sab xis</string>
     <string name="v59_bp_mk_dry_ink">Marker Mem Qhuav</string>
     <string name="v59_bp_mk_broad">Marker Dav</string>
     <string name="v59_bp_mk_blazed">Marker Ci</string>
@@ -4032,7 +4032,7 @@
     <string name="v64_vt_close_polygon">Kaw thiab xaiv</string>
     <string name="v64_vt_undo_point">Tshem tawm qhov taw tes kawg</string>
     <string name="v64_vt_stop">Tso cuab yeej tseg</string>
-    <string name="v64_vt_hint_brush">Lล rau saum cov duab vector uas xaiv (txhua daim duab vector ntawm nplooj ntawv yog tsis muaj dab tsi xaiv). Txhua qhov kev rub yog ib kauj ruam thim rov qab.</string>
+    <string name="v64_vt_hint_brush">Luv hla cov duab vector uas xaiv tseg (tag nrho cov duab vector hauv nplooj ntawv yog tsis muaj dab tsi xaiv). Txhua zaus luv yog ib kauj ruam rov qab.</string>
     <string name="v64_vt_hint_pencil">Kos dawb do: txoj kab yuav raug ua kom du thiab yooj yim dua. Pib ntawm qhov kawg ntawm txoj kab qhib kom txuas ntxiv nws.</string>
     <string name="v64_vt_hint_circle">Kais peb lub ntsiab lus: lub voj voog yuav hla dhau tag nrho peb qho. Tom qab ob lub ntsiab lus, rub lub thib peb los saib ua ntej.</string>
     <string name="v64_vt_hint_poly">Kais cov ces; kais thawj lub ntsiab lus kom kaw lub lasso thiab xaiv yam nyob sab hauv.</string>
@@ -4051,7 +4051,7 @@
     <string name="v64_fx_bevel">Kaum txiav</string>
     <string name="v64_fx_lens">Tsom iav</string>
     <string name="v64_fx_transparency">Kev pom tsis meej</string>
-    <string name="v64_fx_envelope">Tซwv ntawv</string>
+    <string name="v64_fx_envelope">Daim ntawv tso rau hnab</string>
     <string name="v64_fx_perspective">Perspective</string>
     <string name="v64_fx_powerclip">PowerClip (tso rau hauv)</string>
     <string name="v64_fx_powerclip_release">Tso PowerClip tawm</string>

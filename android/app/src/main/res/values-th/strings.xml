@@ -2538,7 +2538,7 @@
     <string name="v51_practice_reward_later">ไว้ข้างหลัง</string>
     <string name="v51_practice_reward_badge">ปลดล็อกด้วยโฆษณา</string>
     <string name="v51_brush_acrylic">อะคริลิก</string>
-    <string name="v51_brush_oil">สีน้ำ油</string>
+    <string name="v51_brush_oil">สีน้ำมัน</string>
     <string name="v51_brush_cloud">เมฆ / ควัน</string>
     <string name="v51_brush_blur">ความเบลอ</string>
     <string name="v51_brush_sharpen">ทำให้คมชัด</string>
@@ -2948,7 +2948,7 @@
     <string name="v53_tone_night_use">โทนสีมืด: ท้องฟ้ายามค่ำคืน ห้องมืด</string>
     <string name="v53_tone_plaid">ผ้าลายตาราง</string>
     <string name="v53_tone_plaid_use">กระโปรงนักเรียน เสื้อเชิ้ต ผ้าห่ม</string>
-    <string name="v53_tone_polka">ลายจุดโพลكاดอต</string>
+    <string name="v53_tone_polka">ลายจุด</string>
     <string name="v53_tone_polka_use">เสื้อผ้า ผ้าม่าน พื้นหลังที่สดใส</string>
     <string name="v53_tone_remove">ลบโทน</string>
     <string name="v53_tone_sand">โทนสีทราย</string>
@@ -3865,7 +3865,7 @@
     <string name="v59_bpc_CALLIGRAPHY">การคัดลายมือ</string>
     <string name="v59_bpc_MARKERS">มาร์กเกอร์</string>
     <string name="v59_bpc_PAINTING">การวาดภาพ</string>
-    <string name="v59_bp_title">พريเซ็ตแปรง</string>
+    <string name="v59_bp_title">พรีเซ็ตแปรง</string>
     <string name="v59_fill_gradient">เติม / ไล่ระดับสี</string>
     <string name="v59_anim_title">ตัวช่วยสร้างแอนิเมชัน</string>
     <string name="v59_anim_hint">แต่ละเลเยอร์จะกลายเป็นหนึ่งเฟรม เฟรมก่อนหน้าและถัดไปจะแสดงแบบจางๆ</string>

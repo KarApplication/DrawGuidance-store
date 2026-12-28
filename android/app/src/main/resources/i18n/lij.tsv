@@ -445,7 +445,7 @@ Deri	Cêuxo
 Derleme 2000	Build 2000
 Desen	Motîvo
 Devre	Circùito
-Devrik matris	Màtrice tras转向ta
+Devrik matris	Matrice trasposta
 Dik kesişen iki eksen ve uçlarında oklar	Doî àssi perpendicolâri ch'incroxan con frécce in scê pónti
 Dik kesişen iki çizgi	Doê lìnie perpendicolâri ch'incroxan
 Dik üçgen	Triàngolo retàngolo
@@ -951,7 +951,7 @@ Kesişen iki daire	Doi çèrci ch'agruman
 Kesişen çizgilerle tek hamlede çizilen beş köşeli yıldız	Stélla a çìnque pónte dizegnâ a 'n trâto con lìnie ch'incroxan
 Kesişen üç daire	Trèi çèrci ch'agruman
 Kesişim alınıyor…	Interseçión in córso…
-Kesmek için halka oluşturan en az üç nokta seçin	Seleçiónn-a筛选 a-o mànco trèi pónti ch'fàn 'n anéllo da tagiâ
+Kesmek için halka oluşturan en az üç nokta seçin	Selezion-a aomanco tréi ponti ch'arvërsan un anello pe tagiâ
 Keten	Lìn
 Keçi sakalı	Pìso
 Kilit gövdesi, U biçimli halka ve anahtar deliği	Còrpo da ciavêa, àrco a U e pertûzo da ciâve
@@ -1687,7 +1687,7 @@ Uzun dolap, iki kapak ve kulplar	Èrmou èrto, dôe pòrte e màneghe
 Uzun ekmek, sosis ve hardal çizgisi	Panìtto lóngo, sâsìssa e 'na riga de senâvra
 Uzun gövde ve iki yana yukarı kalkan kollar	Còrpo èrto e dôe bràssa sciù da-i doî lâti
 Uzun gövde, kanatlar ve kuyruk	Fuzolêa lónga, âe e côa
-Uzun gövde, sıra pencereler ve iki tekerlek	Còrpo lóngo, fîa de barcoin e dôe转换为rêue
+Uzun gövde, sıra pencereler ve iki tekerlek	Corpo longo, riga de barcoin e doe reue
 Uzun kutu: ön dikdörtgen, üst ve yan yüz	Scàtoa lónga: retàngolo davànti, fàcce de d'âto e de lâto
 Uzun oturak, arkalık tahtası ve ayaklar	Bànca lónga, schienâle e gànbe
 Uzun oval gövde, beyaz göğüs, gaga ve kanatlar	Còrpo ovâle lóngo, pêto giànco, bècco e pìnn-e
@@ -3933,7 +3933,7 @@ Kırmızı ← Y	Rósso ← G
 Kırpma %	% de tàggio
 Lif	Lìnie da grann-a
 Matris	Matrice
-Mavi ← K	救援Blö ← R
+Mavi ← K	Blö ← R
 Mavi ← M	Blö ← B
 Mavi ← Y	Blö ← G
 Merkez X	Çèntro X
@@ -4824,7 +4824,7 @@ Kaynama noktası erime noktasından büyük olmalı.	O ponto de bogio o dev'êse
 Endotermik tepkimede aktivasyon enerjisi en az tepkime entalpisi kadardır; çizimde o değer kullanıldı.	Inte 'na reaçion endotèrmica l'energia d'ativaçion a l'é aomêno l'entalpia de reaçion; sto valô chi o l'é stæto deuviòu into disegno.
 Eklenen miktar tamponun kapasitesini aşıyor: pH artık korunmaz.	A quantitæ azonta a supera a capaçitæ tampon: o pH o no l'é ciù mantegnûo.
 İki yarı hücre aynı: gerilim oluşmaz. Farklı metal ya da farklı derişim seçin.	Tutte doe e semi-celle son pæge: nisciunn-a tenscion. Çerni un metallo ò 'na concentraçion diferenti.
-Sıvının hacmi kabın hacminden büyük: taşar.	O liquido o l'é ciù de quello che o reci積iente o pœu contegnî: o trabocca.
+Sıvının hacmi kabın hacminden büyük: taşar.	O liquido o l'é ciù de quello ch'o vaso o peu contegnî: o sccioppa feua.
 2n = 2	2n = 2
 2n = 4	2n = 4
 2n = 6	2n = 6
@@ -5780,7 +5780,7 @@ Kelime Defteri	Cadernecin de paròlle
 Dil: ________   ·   Ünite: ____   ·   Tarih: ________	Lengua: ________   ·   Unitæ: ____   ·   Dæta: ________
 KELİME	PARÒLLA
 ANLAM	SCIGNIFICÂTO
-ÖRNEK CÜMLE	F攥AZE D'EZENPIO
+ÖRNEK CÜMLE	FRASE D'Ezenpio
 yolculuk	'n viâgio
 meraklı	vegnî vègia de savéine de ciù
 geliştirmek	amiâ de megiorâ
@@ -5840,7 +5840,7 @@ Paraboloid	Paraboloîde
 su · M = 18,02 g/mol	ægoa · M = 18.02 g/mol
 karbon dioksit · M = 44,01 g/mol	anidrìde carbònica · M = 44.01 g/mol
 glikoz · M = 180,16 g/mol	glucòzio · M = 180.16 g/mol
-Kod dondurma · 14 Mart	Blòcco do còd鬆ice · 14 de Màrso
+Kod dondurma · 14 Mart	Blòcco do còdice · 14 de marso
 Test · 15–18 Mart	Test · 15–18 de Màrso
 Mağaza · 20 Mart	Negòçio · 20 de Màrso
 Yayın · 22 Mart	Lanso · 22 de Màrso

@@ -62,7 +62,7 @@
     <string name="action_recolor">دوبارہ رنگیں</string>
     <string name="action_move">منتقل کریں</string>
     <string name="action_delete_elements">منتخب کردہ حذف کریں</string>
-    <string name="move_done">हो गया</string>
+    <string name="move_done">مکمل</string>
     <string name="save_as_image">تصویر کے طور پر محفوظ کریں</string>
     <string name="image_saved">تصویر محفوظ ہو گئی: %1$s</string>
     <string name="image_save_failed">تصویر محفوظ نہیں ہو سکی</string>
@@ -463,7 +463,7 @@
     <string name="images_view_list">فہرست کا منظر</string>
     <string name="images_view_grid">گیلری کا منظر</string>
     <string name="images_section_today">آج</string>
-    <string name="images_section_yesterday">कल</string>
+    <string name="images_section_yesterday">کل</string>
     <string name="images_section_week">اس ہفتے</string>
     <string name="images_section_month">اس مہینے</string>
     <string name="images_section_older">پرانا</string>
@@ -481,7 +481,7 @@
     <string name="diagram_funnel">قیف</string>
     <string name="diagram_fishbone">فش بون</string>
     <string name="diagram_concept_map">کانسیپٹ میپ</string>
-    <string name="diagram_tree">کلاسیفیکیشن ٹ্রি</string>
+    <string name="diagram_tree">درجہ بندی کا درخت</string>
     <string name="diagram_kwl">جانیں-چاہتے ہیں-سیکھیں</string>
     <string name="diagram_steps">مراحل</string>
     <string name="diagram_hub">وجہ اور اثر</string>
@@ -809,11 +809,11 @@
     <string name="shape_solid_cube">مکعب (3D)</string>
     <string name="shape_solid_box">بکس (3D)</string>
     <string name="shape_solid_cylinder">سلنڈر (3D)</string>
-    <string name="shape_solid_cone">مcon (3D)| مخروط (تین ڈی)</string>
+    <string name="shape_solid_cone">مخروط (3D)</string>
     <string name="shape_solid_sphere">Sphere (3D)|قُطر (تین ڈی)</string>
     <string name="shape_solid_dome">Dome (3D)|گنبد (تین ڈی)</string>
     <string name="shape_solid_pyramid">Pyramid (3D)|ہرم (تین ڈی)</string>
-    <string name="shape_solid_prism">Triangular prism (3D)|त्रिकोणीय प्रिज्म (تین ڈی)</string>
+    <string name="shape_solid_prism">مثلثی منشور (3D)</string>
     <string name="shape_solid_hex_prism">Hexagonal prism (3D)|مسدس منشور (تین ڈی)</string>
     <string name="template_apply_cd">ٹیمپلیٹ کے ساتھ تبدیل کریں: %1$s</string>
     <string name="template_solid">%1$s (سایہ دار)</string>
@@ -873,7 +873,7 @@
     <string name="model3d_delete_title">کیا \"%1$s\" کو حذف کریں؟</string>
     <string name="model3d_delete_text">The 3D shape is deleted from My 3D shapes; copies already added to canvases remain.|تھری ڈی شکل میری تھری ڈی اشکال سے حذف کر دی گئی ہے؛ کینوس میں پہلے سے شامل نقول باقی ہیں۔</string>
     <string name="model3d_picker_hint">Tap: add to canvas · pencil: open in the 3D editor|تھپتھپائیں: کینوس میں شامل کریں · پنسل: تھری ڈی ایڈیٹر میں کھولیں</string>
-    <string name="model3d_inserting">Preparing 3D shape…|تھری ڈی شکل تیار کی جا रही है…</string>
+    <string name="model3d_inserting">3D شکل تیار کی جا رہی ہے…</string>
     <string name="add_model3d">Add 3D shape|تھری ڈی شکل شامل کریں</string>
     <string name="drawer_models3d">3D Drawing|تھری ڈی ڈرائنگ</string>
     <string name="text_suggest_title">Text suggestion:|متن کی تجاویز:</string>
@@ -1094,9 +1094,9 @@
     <string name="shown_done">دوبارہ دکھائے گئے عناصر: %1$d۔</string>
     <string name="ai_canvas_setting">AI (یہ کینوس)</string>
     <string name="ai_canvas_on_hint">ڈرائنگ، انتخاب، اور 3D تجاویز آن ہیں</string>
-    <string name="ai_canvas_off_hint">اس کینवास پر کوئی تجویز نہیں ہے</string>
-    <string name="ai_canvas_on_done">اس کینवास کے لیے اے آئی (AI) آن ہے۔</string>
-    <string name="ai_canvas_off_done">اس کینवास پر اے آئی (AI) آف ہے۔ آپ اسے ⋮ مینو سے آن کر سکتے ہیں۔</string>
+    <string name="ai_canvas_off_hint">اس کینوس پر کوئی تجاویز نہیں ہیں</string>
+    <string name="ai_canvas_on_done">اس کینوس کے لیے AI آن کر دیا گیا۔</string>
+    <string name="ai_canvas_off_done">اس کینوس پر AI بند ہے۔ آپ اسے ⋮ مینو سے آن کر سکتے ہیں۔</string>
     <string name="image_effects">Effects|اثرات</string>
     <string name="image_effects_title">تصویر کے اثرات</string>
     <string name="image_effects_looks">ظاہری شکل</string>
@@ -1117,7 +1117,7 @@
     <string name="look_sepia">سیپیا</string>
     <string name="look_invert">منفی</string>
     <string name="look_vintage">پرانی تصویر</string>
-    <string name="look_cool">ਠنڈا</string>
+    <string name="look_cool">ٹھنڈا</string>
     <string name="look_warm">گرم</string>
     <string name="look_noir">فلم نوآر</string>
     <string name="look_vivid">چمکدار</string>
@@ -1186,7 +1186,7 @@
     <string name="tut_offer_start_cd">ٹیوٹوریل شروع کریں: %s</string>
     <string name="tut_steps">%d مراحل</string>
     <string name="tut_ai_badge">پیداواری ذہانت (AI)</string>
-    <string name="tut_done_badge">हो गया</string>
+    <string name="tut_done_badge">مکمل</string>
     <string name="tut_step_of">%1$d / %2$d</string>
     <string name="tut_cancel">ٹیوٹوریل منسوخ کریں</string>
     <string name="tut_next">اگلا مرحلہ</string>
@@ -1217,7 +1217,7 @@
     <string name="tut_art_add">شکلیں، متن، اور تدوین</string>
     <string name="tut_art_add_text">تیار شدہ شکلوں، متن، منتخب کریں، منتقل کریں، اور ایڈٹ کے ساتھ ایک ویکٹر منظر۔</string>
     <string name="tut_art_a1">شامل کرنے کا موڈ</string>
-    <string name="tut_art_a1_text">شکلیں، متن، گائیڈ اور پرسپেকٹیو لائنز، تھری ڈی (3D) شکلیں، اور تصاویر اس مینو میں ہیں۔ بس ایک آئ템 چنیں اور کینواس پر ٹیپ کریں یا گھسیٹیں۔</string>
+    <string name="tut_art_a1_text">اشکال، متن، رہنمائی اور تناظر کی لکیریں، 3D اشکال اور تصاویر اس مینو میں ہیں۔ بس کوئی چیز منتخب کریں اور کینوس پر ٹیپ کریں یا گھسیٹیں۔</string>
     <string name="tut_art_a2">تیار شدہ شکلیں</string>
     <string name="tut_art_a2_text">سینکڑوں ویکٹر شکلیں: مناظر، جانور، عمارات، تیر، چارٹس… گھسیٹ کر ان کا سائز تبدیل کریں؛ ان پر گریڈینٹ فل اور بارڈر کے رنگ آتے ہیں۔ ہم سورج، پہاڑ، بادل، اور صنوبر کے درخت شامل کرتے ہیں۔</string>
     <string name="tut_art_a3">تحریر</string>
@@ -1506,7 +1506,7 @@
     <string name="consent_kvkk_text">میں نے %1$s کو پڑھ لیا ہے اور سمجھ گیا/گئی ہوں کہ میرا ذاتی ڈیٹا کیسے پروسیس کیا جاتا ہے۔</string>
     <string name="consent_required">اپنا اکاؤنٹ بنانے کے لیے دونوں متن قبول کریں۔ پڑھنے کے لیے عنوان پر ٹیپ کریں۔</string>
     <string name="consent_create_account">اکاؤنٹ بنائیں</string>
-    <string name="legal_close">हो गया</string>
+    <string name="legal_close">مکمل</string>
     <string name="simple_shape_edit">شکل میں ترمیم کریں</string>
     <string name="help_simple_shape_edit">کسی شکل کے چند پوائنٹس کو کھینچ کر اس کی شکل تبدیل کریں۔ اگر کوئی شکل منتخب ہو تو فوراً کھل جاتا ہے؛ ورنہ کسی شکل پر ٹیپ کریں۔</string>
     <string name="vector_simplify">کم پوائنٹس</string>
@@ -1706,7 +1706,7 @@
     <string name="challenge_stop">موڈ بند کریں</string>
     <string name="challenge_progress">پیشرفت</string>
     <string name="challenge_level_of">سطح %1$d / %2$d</string>
-    <string name="challenge_finish">हो गया</string>
+    <string name="challenge_finish">مکمل</string>
     <string name="challenge_kind_trace">ڈرائنگ کریں</string>
     <string name="challenge_kind_paint">رنگیں</string>
     <string name="challenge_kind_build">رکھیں اور رنگیں</string>
@@ -1763,7 +1763,7 @@
     <string name="v39_sub_renew_off">خودکار تجدید بند ہے</string>
     <string name="v39_sub_free_price">مفت</string>
     <string name="v39_sub_per_month">-%1$s/ماہ</string>
-    <string name="v39_sub_upgrade">پریمیم پر اپ گریড کریں</string>
+    <string name="v39_sub_upgrade">Premium پر اپ گریڈ کریں</string>
     <string name="v39_sub_need_sign_in">اپنا پلان تبدیل کرنے کے لیے گوگل سے سائن ان کریں۔</string>
     <string name="v39_sub_store_unavailable">اس ڈیوائس پر گوگل پلے دستیاب نہیں ہے۔</string>
     <string name="v39_sub_restore">خریداری بحال کریں</string>
@@ -1898,7 +1898,7 @@
     <string name="v40_sub_play_hint">خودکار تجدید، منسوخی اور دوبارہ شروع کرنے کا انتظام گوگل پلے میں کیا جاتا ہے؛ ایپس انہیں تبدیل نہیں کر سکتیں۔</string>
     <string name="v40_sub_manage_auto_renew">گوگل پلے میں خودکار تجدید کا نظم کریں</string>
     <string name="v40_sub_cancel_or_resume">سبسکرپشن منسوخ / دوبارہ شروع کریں</string>
-    <string name="v40_comic_chars_hint">ایک اسٹائل اور تھیম منتخب کریں، ایک کردار کو تھپتھپائیں، پھر پیج میں شامل کرنے کے لیے کسی متغیر کو تھپتھپائیں۔</string>
+    <string name="v40_comic_chars_hint">ایک انداز اور تھیم منتخب کریں، کسی کردار پر ٹیپ کریں، پھر صفحے پر شامل کرنے کے لیے اس کے کسی روپ پر ٹیپ کریں۔</string>
     <string name="v40_comic_style">اسٹائل</string>
     <string name="v40_comic_theme">تھیم</string>
     <string name="v40_comic_style_manga">مانگا</string>
@@ -1942,7 +1942,7 @@
     <string name="v40_size_comic_page">کامک کا صفحہ</string>
     <string name="v40_size_us_comic">US کامک</string>
     <string name="v40_size_manga_b5">مانگا (B5)</string>
-    <string name="v40_size_webtoon">ویب ٹুন</string>
+    <string name="v40_size_webtoon">ویب ٹون</string>
     <string name="v40_size_custom">حسب ضرورت</string>
     <string name="v40_size_width">چوڑائی (%1$s)</string>
     <string name="v40_size_height">اونچائی (%1$s)</string>
@@ -2000,7 +2000,7 @@
     <string name="v40_size_medium">Medium|درمیانہ</string>
     <string name="v40_size_large">بڑا</string>
     <string name="v40_page_settings_hint">ہر صفحے پر دکھایا جاتا ہے اور تصویر، PDF اور CBZ ایکسپورٹ میں شامل کیا جاتا ہے۔</string>
-    <string name="v40_done">हो गया</string>
+    <string name="v40_done">مکمل</string>
     <string name="v40_diagram_bg">Background|پس منظر</string>
     <string name="v40_diagram_bg_filled">پس منظر کے ساتھ</string>
     <string name="v40_diagram_bg_clear">پس منظر کے بغیر (شفاف)</string>
@@ -2025,7 +2025,7 @@
     <string name="v40_template">شکل کا سانچہ</string>
     <string name="v40_ruler_finish">ختم کریں</string>
     <string name="v40_ruler_straight">سیدھی پٹڑی</string>
-    <string name="v40_ruler_protractor">চাঁদ (प्रोट्रैक्टर) / پروٹریکٹر</string>
+    <string name="v40_ruler_protractor">چاندہ</string>
     <string name="v40_ruler_set45">سیٹ اسکوائر 45°</string>
     <string name="v40_ruler_set30">سیٹ اسکوائر 30°/60°</string>
     <string name="v40_ruler_compass">پرگار</string>
@@ -2462,7 +2462,7 @@
     <string name="v50_practice_group_motifs">جیومیٹری اور موٹف</string>
     <string name="v50_practice_group_subjects">موضوعات</string>
     <string name="v50_practice_stop">مشق ختم کریں</string>
-    <string name="v50_practice_done">हो गया</string>
+    <string name="v50_practice_done">مکمل</string>
     <string name="v50_practice_hint">اشارہ</string>
     <string name="v50_practice_list">فہرست</string>
     <string name="v50_practice_close">بند کریں</string>
@@ -2670,7 +2670,7 @@
     <string name="v51_share_live_badge">لائیو</string>
     <string name="v51_share_live_ended">براڈکاسٹ ختم ہو چکا ہے۔ کینویس میرے کینویس میں محفوظ ہے۔</string>
     <string name="v51_share_live_title">لائیو براڈکاسٹ</string>
-    <string name="v51_share_live_waiting">براڈکاسٹ کا انتظار کیا جا रहा ہے…</string>
+    <string name="v51_share_live_waiting">نشریات کا انتظار ہے…</string>
     <string name="v51_share_live_edit">ترمیم کریں</string>
     <string name="v51_share_settings_title">شیئر کی ترتیبات</string>
     <string name="v51_share_ask">وصول کرنے سے پہلے تصدیق کریں</string>
@@ -2817,7 +2817,7 @@
     <string name="v53_cancel">منسوخ کریں</string>
     <string name="v53_change">تبدیل کریں</string>
     <string name="v53_corner">کونے کا رداس</string>
-    <string name="v53_done">हो गया</string>
+    <string name="v53_done">مکمل</string>
     <string name="v53_edit_selected">منتخب کردہ میں ترمیم کریں</string>
     <string name="v53_effects_hint">ایکشن، جادو اور جذبات کے اثرات۔</string>
     <string name="v53_fill_on">بھرے ہوئے</string>
@@ -2914,7 +2914,7 @@
     <string name="v53_text_section">تحریر</string>
     <string name="v53_text_size">متن کا سائز</string>
     <string name="v53_thicker">موٹا کریں</string>
-    <string name="v53_thinner">پatla</string>
+    <string name="v53_thinner">باریک</string>
     <string name="v53_tone_angle">زاویہ</string>
     <string name="v53_tone_apply">منتخب پر لاگو کریں</string>
     <string name="v53_tone_apply_hint">کسی پینل یا بند شکل کے منتخب ہونے پر، \"منتخب پر لاگو کریں\" اسے ٹون سے بھر دیتا ہے۔</string>
@@ -2983,7 +2983,7 @@
     <string name="v53_sg_camera">کیمرہ</string>
     <string name="v53_sg_cat_walk">بلی (چلتی ہوئی)</string>
     <string name="v53_sg_clock">گھڑی</string>
-    <string name="v53_sg_cow">गाय</string>
+    <string name="v53_sg_cow">گائے</string>
     <string name="v53_sg_cylinder_lying">لیٹا ہوا سلنڈر</string>
     <string name="v53_sg_dog_sit">کتا (بیٹھا ہوا)</string>
     <string name="v53_sg_dragon">ڈریگن</string>
@@ -3007,7 +3007,7 @@
     <string name="v53_sg_umbrella">چھتری</string>
     <string name="v53_sg_wine_glass">ڈنڈے والا گلاس</string>
     <string name="v54_image_err_suspicious">یہ فائل محفوظ تصویر نہیں ہے: اس میں کوڈ یا دوسری فائل موجود ہے۔ اسے شامل نہیں کیا گیا۔</string>
-    <string name="v54_image_err_too_large">فाइल بہت بڑی ہے: %1$s۔ زیادہ سے زیادہ 10 MB ہے۔</string>
+    <string name="v54_image_err_too_large">فائل بہت بڑی ہے: %1$s۔ زیادہ سے زیادہ حد 10 MB ہے۔</string>
     <string name="v54_image_warn_near_limit">فائل 10 MB کی حد کے قریب ہے (%1$s)۔</string>
     <string name="v54_share_pair_connect">جڑیں</string>
     <string name="v54_share_pair_enter">%1$s پر دکھایا گیا 6 ہندسوں کا جفت سازی کا کوڈ درج کریں۔</string>
@@ -3136,7 +3136,7 @@
     <string name="v56_tf_rotate45">45° گھمائیں</string>
     <string name="v56_tf_fit">کینوس پر فٹ کریں</string>
     <string name="v56_tf_reset">ری سیٹ کریں</string>
-    <string name="v56_tf_done">हो गया</string>
+    <string name="v56_tf_done">مکمل</string>
     <string name="v56_tf_filter">انٹروپولیشن: %1$s</string>
     <string name="v56_tf_nearest">قریبی پڑوسی</string>
     <string name="v56_tf_bilinear">بائی لینیئر</string>
@@ -3208,7 +3208,7 @@
     <string name="v56_ca_reset">ری سیٹ کریں</string>
     <string name="v56_ca_apply">لاگو کریں</string>
     <string name="v56_layer_colors">لیئر کے رنگ · %1$s</string>
-    <string name="v56_layer_colors_locked">تतह مقفل ہے۔ رنگوں کو ایڈجسٹ کرنے کے لیے اسے غیر مقفل کریں۔</string>
+    <string name="v56_layer_colors_locked">لیئر مقفل ہے۔ رنگوں کو ایڈجسٹ کرنے کے لیے اسے انلاک کریں۔</string>
     <string name="v56_color_adjust">رنگ کی ترمیم</string>
     <string name="v56_help_color_adjust">ہیو/سیچوریشن، کلر بیلنس اور کروز کے ساتھ منتخب عناصر کے رنگ تبدیل کرتا ہے۔ تصاویر کو پکسل بہ پکسل پروسیس کیا جاتا ہے۔</string>
     <string name="v56_layer_pick">منتخب کریں</string>
@@ -3265,7 +3265,7 @@
     <string name="v56_none">کوئی نہیں</string>
     <string name="v56_pattern_fill">پیٹرن فل</string>
     <string name="v56_pattern_scale">Pattern scale|پیٹرن کا پیمانہ</string>
-    <string name="v56_free_gradient">فری فارম گریڈینٹ</string>
+    <string name="v56_free_gradient">آزاد شکل کا تدریج</string>
     <string name="v56_extra_fills">اضافی فلز</string>
     <string name="v56_extra_strokes">اضافی اسٹروکس</string>
     <string name="v56_add">شامل کریں</string>
@@ -3334,7 +3334,7 @@
     <string name="v56_fx_size">سائز · %1$d px</string>
     <string name="v56_fx_detail">تفصیل · %1$d</string>
     <string name="v56_knife_hint">نائف آن: شکلوں کو تقسیم کرنے کے لیے ان کے آر پار ایک لکیر کھینچیں جہاں سے یہ گزرتی ہے۔</string>
-    <string name="v56_done">हो गया</string>
+    <string name="v56_done">مکمل</string>
     <string name="v56_builder_hint">علاقوں کو ضم کرنے کے لیے ان پر ٹیپ کریں؛ حذف کرنے کے لیے ڈبل ٹیپ کریں۔ دوسرے علاقے الگ شکلیں رہیں گے۔</string>
     <string name="v56_builder_apply">لاگو کریں (%1$d ملاپ، %2$d حذف)</string>
     <string name="v56_node_corner">کونے کا نوڈ</string>
@@ -4027,7 +4027,7 @@
     <string name="v64_vt_join">جوڑ</string>
     <string name="v64_vt_size">سائز</string>
     <string name="v64_vt_strength">طاقت</string>
-    <string name="v64_vt_invert_width">پatla</string>
+    <string name="v64_vt_invert_width">باریک</string>
     <string name="v64_vt_invert_twirl">الٹ دیں</string>
     <string name="v64_vt_close_polygon">بند کریں اور منتخب کریں</string>
     <string name="v64_vt_undo_point">آخری پوائنٹ ہٹائیں</string>
@@ -4035,9 +4035,9 @@
     <string name="v64_vt_hint_brush">منتخب کردہ ویکٹر ڈرائنگز پر ڈریگ کریں (اگر کچھ منتخب نہیں ہے تو صفحہ پر موجود تمام ویکٹر ڈرائنگز پر)۔ ہر ڈریگ ایک ان ڈو (undo) مرحلہ ہے۔</string>
     <string name="v64_vt_hint_pencil">آزادانہ ڈرائنگ کریں: پاتھ کو ہموار اور سادہ بنایا جاتا ہے۔ کسی کھلے پاتھ کو بڑھانے کے لیے اس کے آخر سے شروع کریں۔</string>
     <string name="v64_vt_hint_circle">تین پوائنٹس پر ٹیپ کریں: دائرہ تینوں پوائنٹس سے گزرتا ہے۔ دو پوائنٹس کے بعد، پیش نظارہ کے لیے تیسرے کو ڈریگ کریں۔</string>
-    <string name="v64_vt_hint_poly">کوनों کو تھپتھپائیں؛ لاسو کو بند کرنے اور اندر موجود چیز کو منتخب کرنے کے لیے پہلے پوائنٹ کو تھپتھپائیں۔</string>
+    <string name="v64_vt_hint_poly">کونوں پر ٹیپ کریں؛ لیسو بند کرنے اور اندر کی چیزیں منتخب کرنے کے لیے پہلے نقطے پر ٹیپ کریں۔</string>
     <string name="v64_vt_hint_enclose">گرد و پیش ڈرا کریں: صرف مکمل طور پر اندر موجود اشیاء منتخب ہوتی ہیں۔</string>
-    <string name="v64_vt_join_need">ملاਉਣ کے لیے کھلے راستے منتخب کریں۔</string>
+    <string name="v64_vt_join_need">جوڑنے کے لیے کھلے راستے منتخب کریں۔</string>
     <string name="v64_fx_title">ویکٹر اثرات</string>
     <string name="v64_fx_blend">بلینڈ</string>
     <string name="v64_fx_contour">کنٹور</string>
@@ -4171,7 +4171,7 @@
     <string name="v64_sci_why_large">اس مالیکیول میں %1$s ہیوی ایٹم ہیں؛ زیادہ سے زیادہ %2$s ڈرا کیے جا سکتے ہیں۔</string>
     <string name="v64_sci_why_ionic">دھاتوں پر مشتمل نمکیات کو ایک مالیکیول کے طور پر نہیں بنایا جاتا ہے؛ نقطہ سے الگ آئن لکھیں: [Na+].[Cl-]</string>
     <string name="v64_sci_why_pair">ہر کھلنے والے قوسین اور رنگ نمبر کے لیے ایک مماثل کی ضرورت ہوتی ہے۔</string>
-    <string name="v64_sci_why_name">یہ معلوم مالیکیولوں کی فہرست میں نہیں ہے۔ آپ فارمولა (C2H6O) یا SMILES (CCO) بھی ٹائپ کر سکتے ہیں۔</string>
+    <string name="v64_sci_why_name">یہ معلوم مالیکیولز کی فہرست میں نہیں ہے۔ آپ فارمولا (C2H6O) یا SMILES (CCO) بھی ٹائپ کر سکتے ہیں۔</string>
     <string name="v64_sci_why">کیوں؟</string>
     <string name="v64_sci_try">یہ آزمائیں:</string>
     <string name="v64_sci_note_isomer">مالیکیولر فارمولے سے ایک مثال کی ساخت تیار کی گئی تھی۔ دوسرے isomers موجود ہو سکتے ہیں۔</string>
@@ -4341,7 +4341,7 @@
     <string name="v64_tg_color">رنگ، پیٹرن اور اثرات</string>
     <string name="v64_tg_color_s">گریڈینٹ، پیٹرن، رنگ کی ایڈجسٹمنٹ، اثرات، منسلک کاپیاں اور اوپیسٹی ماسک۔</string>
     <string name="v64_tg_guides">رولرز، گائیڈز اور معاونین</string>
-    <string name="v64_tg_guides_s">رولر، شکل کا سنسل، گائیڈ اور پرسپেকٹیو لائنز، پیمائش اور ڈرائنگ ہیلپر۔</string>
+    <string name="v64_tg_guides_s">پیمانہ، شکل کا اسٹینسل، رہنمائی اور تناظر کی لکیریں، پیمائش اور ڈرائنگ کا معاون۔</string>
     <string name="v64_tg_insert">متن، تصاویر اور تھری ڈی کا اضافہ</string>
     <string name="v64_tg_insert_s">تیار شدہ شکلیں، متن، تصاویر اور تھری ڈی شکلیں شامل کریں۔</string>
     <string name="v64_tg_vector">ویکٹر پین</string>
@@ -4371,7 +4371,7 @@
     <string name="v66_lang_missing">ڈاؤن لوڈ نہیں کیا گیا</string>
     <string name="v66_lang_progress">ڈاؤن لوڈ ہو رہا ہے %1$s</string>
     <string name="v66_lang_queued">ڈاؤن لوڈ شروع ہو رہا ہے…</string>
-    <string name="v66_lang_failed_storage">पर्याप्त اسٹوریج نہیں ہے۔ کچھ جگہ خالی کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="v66_lang_failed_storage">اسٹوریج ناکافی ہے۔ کچھ جگہ خالی کریں اور دوبارہ کوشش کریں۔</string>
     <string name="v66_lang_failed_other">زبان کا پیک ابھی ڈاؤن لوڈ نہیں ہو سکتا۔ دوبارہ کوشش کرنے کے لیے تھپتھپائیں۔</string>
     <string name="v66_lang_continue_english">فی الحال انگریزی میں جاری رکھیں</string>
 </resources>

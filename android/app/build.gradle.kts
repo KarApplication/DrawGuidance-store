@@ -41,7 +41,7 @@ android {
         // v59 son teslim (boyut): kütüphanelerin (Play hizmetleri, Firebase, AppCompat…) uygulamada olmayan 70+ dildeki
         // metinleri pakete girmez; yalnız uygulamanın dilleri (AppLanguage). v66: tools/i18n/generate.py yazar.
         // <diller>
-        // 161 dil
+        // 192 dil
         resourceConfigurations += listOf("tr", "en", "zh", "ja", "ru", "ko", "hi", "kk", "ar", "ab", "b+ace", "b+ach", "af", "sq")
         resourceConfigurations += listOf("b+alz", "am", "hy", "as", "b+awa", "ay", "az", "b+ban", "bm", "ba", "eu", "b+btx", "b+bts", "b+bbc")
         resourceConfigurations += listOf("be", "b+bem", "bn", "b+bew", "b+bho", "b+bik", "bs", "br", "bg", "my", "b+bua", "b+yue", "ca", "b+ceb")
@@ -51,9 +51,11 @@ android {
         resourceConfigurations += listOf("ig", "b+ilo", "in", "ga", "it", "jv", "kn", "b+pam", "km", "b+cgg", "rw", "b+ktu", "b+gom", "b+kri")
         resourceConfigurations += listOf("ku", "b+ckb", "ky", "lo", "b+ltg", "la", "lv", "b+lij", "li", "ln", "lt", "b+lmo", "b+luo", "lb")
         resourceConfigurations += listOf("mk", "b+mai", "b+mak", "mg", "ms", "b+ms+Arab", "ml", "mt", "mi", "mr", "b+chm", "b+mni+Mtei", "b+min", "b+lus")
-        resourceConfigurations += listOf("mn", "nr", "ne", "b+nso", "nb", "b+nus", "oc", "or", "fa", "pl", "pt", "pt-rPT", "pa", "ro")
-        resourceConfigurations += listOf("sr", "si", "sk", "sl", "so", "es", "su", "sw", "sv", "tg", "ta", "tt", "te", "th")
-        resourceConfigurations += listOf("uk", "ur", "uz", "vi", "cy", "yo", "zu")
+        resourceConfigurations += listOf("mn", "nr", "b+new", "ne", "b+nso", "nb", "b+nus", "oc", "or", "om", "b+pag", "b+pap", "ps", "fa")
+        resourceConfigurations += listOf("pl", "pt", "pt-rPT", "pa", "b+pa+Arab", "qu", "b+rom", "ro", "rn", "sm", "sg", "sa", "gd", "sr")
+        resourceConfigurations += listOf("st", "b+crs", "b+shn", "sn", "b+scn", "b+szl", "sd", "si", "sk", "sl", "so", "es", "su", "sw")
+        resourceConfigurations += listOf("ss", "sv", "tg", "ta", "tt", "te", "b+tet", "th", "ti", "ts", "tn", "tk", "ak", "uk")
+        resourceConfigurations += listOf("ur", "ug", "uz", "vi", "cy", "xh", "ji", "yo", "b+yua", "zu")
         // </diller>
         resourceConfigurations += listOf("zh-rCN", "zh-rTW", "zh-rHK")
         targetSdk = 36

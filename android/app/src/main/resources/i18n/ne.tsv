@@ -1411,10 +1411,10 @@ Sallanma yayları (swalloop)	स्विंग आर्क (स्वालू
 Salyangoz	शंखे किरा
 Samanyolu	आकाशगंगा
 Sandalye	कुर्सी
-Sandalye (yandan)	कुर्सी (छेουको दृश्य)
+Sandalye (yandan)	कुर्सी (छेउको दृश्य)
 Sandalye (önden)	कुर्सी (अगाडिको दृश्य)
 Sap	डन्ठल
-Sap, tutamak ve sivri uçlu kürek	हन्डल, ग्रिप रिखिएको चुच्चो ब्लेड भएको σpavel
+Sap, tutamak ve sivri uçlu kürek	ह्यान्डल, समात्ने ठाउँ र चुच्चो भएको बेल्चा
 Sapı ve yaprağıyla elma	डन्ठल र पातसहितको स्याउ
 Sarmal	सर्पिल
 Sarmal desenli yuvarlak şeker ve çubuk	सर्पिल ढाँचा र लट्ठी भएको गोलो क्यान्डी
@@ -2904,7 +2904,7 @@ Yukarı-aşağı blok ok	माथि-तल ब्लक तीर
 Dört yönlü ok	चार दिशाको तीर
 Çentikli ok	खाप परेको तीर
 Çizgili ok	धर्के तीर
-Köşeli şerit ok	शेভ্রोन
+Köşeli şerit ok	शेभ्रन
 Beşgen ok	पञ्चभुज तीर
 Bükülmüş ok	बङ्गिएको तीर
 U dönüşlü ok	U-टर्न तीर
@@ -4439,7 +4439,7 @@ Orta koldaki akım	बीचको साखामा प्रवाहित �
 Orta koldaki direnç	बीचको साखामा रहेको प्रतिरोधक
 Kollar açıkken uzaklık	हात फिँजाउँदाको दूरी
 Kollar kapalıyken uzaklık	हात सङ्कुचन गर्दाको दूरी
-Kollektör direnci	कлекटर प्रतिरोधक
+Kollektör direnci	कलेक्टर रेसिस्टर
 Kolun uzunluğu	क्र्याङ्कको लम्बाइ
 Kondansatörlerin bağlanması	श्रृङ्खला र समान्तर क्यापेसिटरहरू
 Konumun genliğe oranı	आयामको अंशको रूपमा स्थिति
@@ -4453,7 +4453,7 @@ kâğıt	कागज
 Kâğıdı kaldır	कागज हटाउनुहोस्
 Kuvvet kazancı	यान्त्रिक लाभ
 Kuvvet–yol grafiği ve iş	बल-दूरी ग्राफ र कार्य
-Kütle merkezinin desteğe uzaklığı	पιβोटबाट पिण्डको केन्द्रको दूरी
+Kütle merkezinin desteğe uzaklığı	पिभोटबाट द्रव्यमान केन्द्रको दूरी
 Çekirdeğin kırılma indisi	कोरको अपवर्तनांक
 Kılıfın kırılma indisi	क्ल्याडिङको अपवर्तनांक
 Kırılma	अपवर्तन

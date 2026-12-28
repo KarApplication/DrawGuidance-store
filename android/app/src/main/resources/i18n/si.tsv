@@ -43,7 +43,7 @@ Ahtapot	අෂ්ටාංගිකයා
 Ahududu / böğürtlen	රාස්ප්බෙරි / බ්ලැක්බෙරි
 Ahır	ගව මඩුව
 Ahır kapısı	ගව මඩු දොර
-Ahşap	እንක
+Ahşap	ලී
 Ahşap masa	ලී මේසය
 Ahşap sandalye (perspektif çalışması)	ලී පුටුව (දෘෂ්ටි අධ්‍යයනය)
 Airflow\nzamanlayıcı	වායු ප්‍රවාහ\nකාලසටහන
@@ -420,7 +420,7 @@ Damla biçimli soğan, katman çizgileri ve kökler	කඳුළු බිංද
 Damıtma düzeneği	ආසවනය කිරීමේ සැකසුම
 Dar boyunlu şişe ve kapak	පටු බෙල්ලක් සහිත බෝතලය සහ පියන
 Dar boyunlu, geniş tabanlı deney şişesi	පටු බෙල්ලක් සහ පළල් පතුලක් සහිත විද්‍යාගාර ෆ්ලාස්කය
-Dar boyunlu, şişkin gövdeli vazo	පටු බෙල්ලක් සහ උಬ್ಬු ශරීරයක් සහිත බඳුන
+Dar boyunlu, şişkin gövdeli vazo	සිහින් බෙල්ලක් සහ නෙරා ගිය බඳක් සහිත බඳුන
 Dar çizgili	පටු ඉරි සහිත
 Davet	ආරාධනා කරන්න
 Davul	බෙරය
@@ -625,7 +625,7 @@ Eğim	බෑවුම
 Eğri altındaki alan	වක්‍රයක් යට ඇති වර්ගඵලය
 Eşkenar dörtgen (koşul)	දියමන්ති (කොන්දේසිය)
 Eşkenar üçgen tabanlı dik prizma	සමපාද ත්‍රිකෝණාකාර පාදමක් සහිත සෘජු ප්‍රිස්මය
-Eşyalar	వస్తువులు
+Eşyalar	වස්තු
 Fabrika çatısı gibi art arda dişler	කර්මාන්තශාලා වහලක් වැනි අනුක්‍රමික දත්
 Faktöriyel	කාරක
 Far	හෙඩ් ලයිට්
@@ -2140,7 +2140,7 @@ kiriş	ජ්‍යා
 kitaplık	පොත් රාක්කය
 kondansatör	ධාරිත්‍රකය
 korsan gemisi	මුහුදු කොල්ලකරුවන්ගේ නැව
-kovalent bağ	සමযෝජක බන්ධනය
+kovalent bağ	සහසංයුජ බන්ධනය
 koçan	ඉරිඟු කරල
 koşu	දිවීම
 kraliçe	රැජින
@@ -2357,7 +2357,7 @@ zırh	සන්නාහය
 Çekirdek ve üç eğik yörünge	න්‍යෂ්ටිය සහ ඇල වූ කක්ෂ තුනක්
 Çekirdekçik	න්‍යෂ්ටිකා
 Çekiç	මිටිය
-Çekmeceli komodin	ថ drawers සහිත ඇඳුම් ආයිත්තම් කට්ටලය
+Çekmeceli komodin	ලාච්චු සහිත කබඩ් එක
 Çember	කවය
 Çember denklemi	වෘත්තයක සමීකරණය
 Çemberin bir eksen çevresinde dönmesiyle	අක්ෂයක් වටා වෘත්තයක් භ්‍රමණය කිරීමෙන් සෑදේ
@@ -2467,7 +2467,7 @@ zırh	සන්නාහය
 Üç madde işareti ve yanlarında yazı çizgileri	ඒ අසල පෙළගැසුණු පෙළ සහිත උණ්ඩ තුනක්
 Üç panel	පුවරු තුනක්
 Üç parçalı gövde, bacaklar ve antenler	කොටස් තුනකින් යුත් ශරීරය, කකුල් සහ ඇන්ටනා
-Üç çekmeceli kutu ve kulplar	ថត තුනක් සහ හැන්ඩ්ල් සහිත පෙට්ටිය
+Üç çekmeceli kutu ve kulplar	ලාච්චු තුනක් සහ හැඬල සහිත පෙට්ටිය
 Üç şerit	තීරු තුනක්
 Üçgen alanı	ත්‍රිකෝණයක වර්ගඵලය
 Üçgen alanı (sinüslü)	ත්‍රිකෝණ වර්ගඵලය (සයින් භාවිතයෙන්)
@@ -2648,7 +2648,7 @@ Google: ağ hatası (7)	Google: ජාල දෝෂය (7)
 Google: yapılandırma hatası (10): uygulamanın SHA-1 parmak izi ya da OAuth istemcisi Firebase'te kayıtlı değil	Google: වින්‍යාස දෝෂය (10): යෙදුමේ SHA-1 ඇඟිලි සලකුණ හෝ OAuth සේවාලාභියා Firebase හි ලියාපදිංචි කර නොමැත
 Google: giriş başarısız (12500)	Google: පුරනය වීම අසාර්ථක විය (12500)
 Google: kimlik jetonu yok (web istemci kimliği)	Google: හැඳුනුම් ටෝකනයක් නොමැත (වෙබ් සේවාලාභී හැඳුනුම්පත)
-Nesneler	వస్తువులు
+Nesneler	වස්තු
 Günlük eşyalar	දෛනික භාණ්ඩ
 Mobilya ve ev	ගෘහ භාණ්ඩ සහ නිවස
 Yiyecek ve içecek	ආහාර සහ පාන
@@ -2958,7 +2958,7 @@ Sıralı erişimli depolama	අනුක්‍රමික ප්‍රවේශ
 Manyetik disk	චුම්බක තැටිය
 Doğrudan erişimli depolama	සෘජු ප්‍රවේශ ගබඩාව
 Ekran	දර්ශනය
-Dikdörtgen konuşma kutusu	আয়തുරස් හැඩැති කතා පෙට්ටිය
+Dikdörtgen konuşma kutusu	සෘජුකෝණාස්‍රාකාර කථා කොටුව
 Yuvarlak köşeli konuşma kutusu	වටකුරු කොන් සහිත ආයතචුරස් කතා පෙට්ටිය
 Oval konuşma balonu	ඕවලාකාර කතා බැලුම
 Fısıltı balonu	මුමුණන කතා පෙට්ටිය
@@ -2973,7 +2973,7 @@ Aşağı oklu açıklama	පහළ ඊතල කතා පෙට්ටිය
 Yukarı oklu açıklama	ඉහළ ඊතල කතා පෙට්ටිය
 Dört oklu açıklama	ඊතල හතරේ කතා පෙට්ටිය
 Not kâğıdı	සටහන් කඩදාසිය
-Çarpı	गुण කරන්න
+Çarpı	ගුණ කිරීම
 Bölü	බෙදන්න
 Eşittir	සමානයි
 Eşit değil	සමාන නොවේ
@@ -3000,7 +3000,7 @@ Gözyaşı damlası	කඳුළු බිංදුව
 Blok oklar	කොටු ඊතල
 Yıldızlar ve patlamalar	තරු සහ පුපුරායාම්
 Afişler ve kurdeleler	බැනර් සහ රිබන්
-Konuşma ve açıklama kutuları	කතා සහ විස්තර පෙти
+Konuşma ve açıklama kutuları	කථා සහ විස්තර කොටු
 Semboller ve çerçeveler	සංකේත සහ රාමු
 Yazar adı	කර්තෘගේ නම
 Başlık	මාතෘකාව
@@ -3041,7 +3041,7 @@ Sekiz kollu yıldız	අට-කොන් තරුව
 On iki kollu yıldız	දොළොස්-කොන් තරුව
 Lale motifi	තුලිප් මෝස්තරය
 Rumi motifi	රුමී මෝස්තරය
-Tek kaçış noktalı küp	එක්-ලක්ෂ්‍ය පර්යಾವලෝක ඝනක
+Tek kaçış noktalı küp	තනි අතුරුදහන් ලක්ෂ්‍ය පර්යාලෝක ඝනක
 İki kaçış noktalı kutu	දෙක-ලක්ෂ්‍ය පර්යාවලෝක පෙට්ටිය
 Küre ve gölgesi	ගෝලය සහ එහි සෙවනැල්ල
 Yüz oranları	මුහුණේ අනුපාත
@@ -3059,7 +3059,7 @@ Fizik · Dinamik · Ders notu	භෞතික විද්‍යාව · ගත
 1. EYLEMSİZLİK YASASI	1. ජඩතා නීතිය
 Net kuvvet sıfırsa duran cisim durur, hareket eden cisim sabit hızla doğrusal hareketine devam eder.	ශුද්ධ බලය ශුන්‍ය නම්, විවේකීව සිටින ශරීරයක් විවේකීව පවතින අතර චලනය වන ශරීරයක් නියත වේගයෙන් සරල රේඛාවක චලනය වීම දිගටම කරගෙන යයි.
 2. TEMEL YASA	2. මූලික නීතිය
-Net kuvvet, kütle ile ivmenin çarpımına eşittir. Kuvvet ile ivme aynı yöndedir.	ශුද්ධ බලය ස්ක량ය සහ ත්වරණය සංගුණකයට සමාන වේ. බලය සහ ත්වරණය එකම දිශාවට යොමු වේ.
+Net kuvvet, kütle ile ivmenin çarpımına eşittir. Kuvvet ile ivme aynı yöndedir.	සම්ප්‍රයුක්ත බලය ස්කන්ධය සහ ත්වරණයේ ගුණිතයට සමාන වේ. බලය සහ ත්වරණය එකම දිශාවකට යොමු වේ.
 3. ETKİ–TEPKİ YASASI	3. ක්‍රියා-ප්‍රතික්‍රියා නීතිය
 Bir cisim ötekine kuvvet uygularsa öteki de ona eşit büyüklükte ve zıt yönde kuvvet uygular. Kuvvetler farklı cisimlere etki ettiği için birbirini yok etmez.	එක් ශරීරයක් තවත් ශරීරයක් මත බලයක් යොදන්නේ නම්, අනෙක ප්‍රතිවිරුද්ධ දිශාවට සමාන ප්‍රමාණයේ බලයක් යොදයි. බල ක්‍රියාත්මක වන්නේ විවිධ ශරීර මත බැවින්, ඒවා එකිනෙක අවලංගු නොවේ.
 ANAHTAR SORULAR	ප්‍රධාන ප්‍රශ්න
@@ -3070,7 +3070,7 @@ Sürtünme ivmeyi nasıl değiştirir?	ඝර්ෂණය ත්වරණය ව
 Etki ve tepki birbirini yok eder mi?	ක්‍රියාව සහ ප්‍රතික්‍රියාව එකිනෙක අවලංගු කරයිද?
 ÖZET	සාරාංශය
 Kuvvet hareketi değil, hareketteki değişimi (ivmeyi) belirler: a = F_net / m. Kuvvetler her zaman çiftler hâlinde oluşur; serbest cisim diyagramında yalnız cisme etki edenler çizilir.	බලය තීරණය කරන්නේ චලිතය නොව චලිතයේ වෙනසයි (ත්වරණය): a = F_net / m. බල නිතරම යුගල වශයෙන් පැමිණේ; නිදහස් ශරීර රූප සටහනකින් පෙන්වන්නේ ශරීරය මත ක්‍රියා කරන බල පමණි.
-Deney Raporu: Basit Sarkacın Periyodu	විද්‍යාගාර වාර්තාව: සරල අවලంబයක ආවර්තය
+Deney Raporu: Basit Sarkacın Periyodu	විද්‍යාගාර වාර්තාව: සරල අවලම්බයක ආවර්ත කාලය
 Amaç: Periyodun ip uzunluğuna bağlılığını ölçmek.   Hipotez: T, √L ile artar; kütleye bağlı değildir.	අරමුණ: ආවර්තය නූල් දිග මත රඳා පවතින ආකාරය මැනීම. උපකල්පනය: T, √L සමඟ වර්ධනය වන අතර ස්කන්ධය මත රඳා නොපවතී.
 Ad: ______________   ·   Sınıf: ______   ·   Tarih: ________	නම: ______________   ·   පංතිය: ______   ·   දිනය: ________
 MALZEMELER	ද්‍රව්‍ය
@@ -3081,10 +3081,10 @@ VERİLER	දත්ත
 Ölçülen periyotlar T = 2π√(L/g) ile uyumludur: uzunluk 4 katına çıkınca periyot 2 katına çıkar. Kütle değişince periyot değişmedi; hipotez doğrulandı.	මනින ලද ආවර්තයන් T = 2π√(L/g) සමඟ එකඟ වේ: දිග 4 ගුණයක් දිගු වූ විට, ආවර්තය දෙගුණ වේ. ස්කන්ධය වෙනස් කිරීමෙන් ආවර්තය වෙනස් නොවීය; උපකල්පනය තහවුරු වේ.
 HATA KAYNAKLARI	දෝෂ මූලාශ්‍ර
 • Kronometreyi başlatma ve durdurma gecikmesi\n• Büyük açılarda yaklaşımın bozulması\n• Hava direnci	• නැවතුම් ඔරලෝසුව ආරම්භ කිරීමේ සහ නැවැත්වීමේ ප්‍රමාදය\n• විශාල කෝණවලදී ආසන්න කිරීම බිඳ වැටේ\n• වායු ප්‍රතිරෝධය
-İkinci Dereceden Denklemler	द्विഘಾತ සමීකරණ
+İkinci Dereceden Denklemler	වර්ගජ සමීකරණ
 Çalışma kâğıdı   ·   Ad: ______________   ·   Tarih: ________	වැඩපත්‍රිකාව   ·   නම: ______________   ·   දිනය: ________
 Hedef: ax² + bx + c = 0 denklemini çarpanlara ayırarak ve diskriminantla çözmek.	ඉලක්කය: සාධක මගින් සහ විභේදකය සමඟ ax² + bx + c = 0 විසඳීම.
-FORMÜLLER	ಸೂත්‍ර
+FORMÜLLER	සූත්‍ර
 Δ > 0: iki farklı kök   ·   Δ = 0: çakışık kök   ·   Δ < 0: gerçek kök yok	Δ > 0: වෙනස් මූලයන් දෙකක්   ·   Δ = 0: ද්විත්ව මූලය   ·   Δ < 0: සැබෑ මූලයන් නොමැත
 ÇÖZÜMLÜ ÖRNEK	විසඳන ලද උදාහරණය
 Ç = { 1, 3 }	S = { 1, 3 }
@@ -3468,15 +3468,15 @@ Dişli bıçak ve tutamak	දත් සහිත තලය සහ හැන්�
 Matkap	විදුම් යන්ත්‍රය
 Gövde, tutamak, uç	දේහය, හැසිරවීම සහ බිට් එක
 Kulplu silindir kova ve damla	හැඬලයක් සහ බිංදුවක් සහිත සිලින්ඩරාකාර බාල්දිය
-Tencere	ឆ្នាំង
+Tencere	භාජනය
 Kapaklı tencere ve kulplar	පියන සහිත භාජනය සහ හැඬලි
 Dumanı tüten kupa	වාෂ්ප නිකුත් වන කෝප්පය
 Kulplu kupa ve dalgalı buhar	හැඬලයක් සහ රැලි සහිත වාෂ්ප සහිත කෝප්පය
 Yastık	කොට්ටය
 Köşeleri kabarık yastık	මුහුණත කෝණ සහිත කොට්ටය
-Oval çerçeveli ayna ve yansıma çizgileri	ඕවලාකාර රාමු කළ කನ್ನඩිය සහ පරාවර්තන රේখা
-Saksıda kaktüs	පෝච්චියක ඇති කקטස්
-Yuvarlak kaktüs gövdesi, dikenler ve saksı	වටකුරු කקטස් දේහය, කටු සහ පෝච්චිය
+Oval çerçeveli ayna ve yansıma çizgileri	ඕවලාකාර රාමුවක් සහිත කණ්ණාඩිය සහ පරාවර්තන රේඛා
+Saksıda kaktüs	පෝච්චියක ඇති පතොක් ගස
+Yuvarlak kaktüs gövdesi, dikenler ve saksı	වටකුරු පතොක් බඳ, කටු සහ පෝච්චිය
 Resim çerçevesi	පින්තූර රාමුව
 İç içe iki dikdörtgen ve dağ resmi	කැඩුණු සෘජුකෝණාස්‍ර දෙකක් සහ කඳු පින්තූරයක්
 Guguklu saat	කුකුළා ඔරලෝසුව
@@ -3503,16 +3503,16 @@ Beyaz tuşlar ve aradaki siyah tuşlar	ඒවා අතර කළු යතු�
 Sekiz biçimli gövde, sap ve teller	සංඛ්‍යා අටේ හැඩැති දේහය, බෙල්ල සහ නූල්
 Trompet	ට්‍රම්පටය
 Ağızlık, boru, valfler ve geniş ağız	මුව තැබීම, නළය, කපාට සහ සීනුව
-Flüt	புல்லாංကුළුව
+Flüt	පුල්ලිඟුව
 Uzun ince boru ve delikler	දිගු තුනී නළය සහ සිදුරු
 Bağlama (saz)	බාග්ලාමා (සස්)
 Armut gövde, uzun sap, perdeler	පෙයාර්ස් හැඩැති දේහය, දිගු බෙල්ල සහ ෆ්‍රෙට්ස්
 Zil ve baget	සිම්බල් සහ ඩ්‍රම් ස්ටික්ස්
 Ayaklı zil ve çapraz bagetler	ස්ටෑන්ඩ් එකක ඇති සිම්බල් සහ හරස් කළ ඩ්‍රම් ස්ටික්ස්
 Hoparlör	ස්පීකර් එක
-Kutu, büyük ve küçük koni	පෙට්ටිය, විශාල සහ කුඩා කෝನ್‌ එකක්
+Kutu, büyük ve küçük koni	පෙට්ටිය, විශාල සහ කුඩා කේතු
 Voleybol topu	වොලිබෝල්
-Daire ve kavisli üç dilim	រවුම් සහ වක්‍ර පැනල් තුනක්
+Daire ve kavisli üç dilim	කවය සහ වක්‍ර පැනල තුනක්
 Amerikan futbolu topu	ඇමරිකානු පාපන්දු
 Sivri uçlu oval top ve dikiş	තුඩ සහිත ඕවලාකාර පන්දුව සහ ලේස්
 Beyzbol sopası ve top	බේස්බෝල් බැට් එක සහ පන්දුව
@@ -3535,12 +3535,12 @@ Yapboz parçası	ප්‍රහේලිකා කොටස
 Çıkıntılı ve girintili kenarlı parça	දාරවල ටැබ් සහ හිස් තැන් ඇති කොටස
 Kırık çatılı ahır, büyük kapı ve çapraz	ගැම්බ්‍රල් වහලක්, විශාල දොරක් සහ හරස් වරහනක් සහිත අානඩුව
 Kuyu	ළිඳ
-Taş bilezik, çatı, makara ve kova	ගල් වළල්ල, වහලය, දواس රෝදය සහ බාල්දිය
-Taş kemer	ගල් τόන් එක
-Yarım daire kemer ve iki sütun	අර්ධ වෘත්තාකාර τόන් එක සහ කණු දෙකක්
+Taş bilezik, çatı, makara ve kova	ගල් වළල්ල, වහලය, කප්පිය සහ බාල්දිය
+Taş kemer	ගල් ආරුක්කුව
+Yarım daire kemer ve iki sütun	අර්ධ වෘත්තාකාර ආරුක්කුව සහ කුලුනු දෙක
 Antik sütun	පුරාණ කණුව
 Başlık, oluklu gövde ve kaide	ශීර්ෂය, රැලි සහිත දණ්ඩ සහ පාදය
-Saat kulesi	घڑی කුළුණ
+Saat kulesi	ඔරලෝසු කණුව
 Uzun kule, saat kadranı ve sivri çatı	උස කුළුණ, ඔරලෝසු මුහුණත සහ උල් වහලය
 Ağaç gövdesi, platform, kulübe ve ip merdiven	ගස් කඳ, වේදිකාව, පැල්පත සහ ලණු ඉණිමඟ
 Dükkân	සාප්පුව
@@ -3551,16 +3551,16 @@ Rüzgâr türbini	සුළං ටර්බයිනය
 Ejderha	මකරා
 Yaratık	සත්වයා
 Uzun boyunlu gövde, kanat, kuyruk ve sivri baş	දිගු බෙල්ලක් ඇති සිරුර, පියාපත්, වලිගය සහ උල් වූ හිස
-At gövdesi, alında sarmal boynuz ve yele	අශ්ව සිරුර, නළලේ सर्पिलाकार අං සහ මනමාලය
+At gövdesi, alında sarmal boynuz ve yele	අශ්ව ශරීරය, නළලේ ඇති සර්පිලාකාර අඟ සහ කේශරය
 Deniz kızı kuyruğu	මුහුදු කන්‍යා වලිගය
-Pullu kıvrık kuyruk ve yüzgeç	පරිש් කළ කරකැවෙන වලිගය සහ වරල්
+Pullu kıvrık kuyruk ve yüzgeç	කොරපොතු සහිත වක්‍ර වූ වලිගය සහ වරල
 Peri kanatları	සුරංගනා පියාපත්
 Dört ince, damarlı kanat	සිහින්, නහර සහිත පියාපත් හතරක්
 Büyü	මැජික්
 Çubuk, yıldız uç ve parıltılar	සේවය, තරු තුඩ සහ දිලිසෙන සුළු දෑ
-Yuvarlak şişe, dar boyun, mantar ve kabarcıklar	වටකුරු බෝතලය, පටු බෙල්ල, කෝක් ඇබය සහ φυσαλී
+Yuvarlak şişe, dar boyun, mantar ve kabarcıklar	වටකුරු බෝතලය, පටු බෙල්ල, කිරළ ඇබය සහ බුබුළු
 Küre, ayaklı kaide ve parıltı	ගෝලාකාරය, කකුල් සහිත ස්ථාවරය සහ දිලිසීම
-Macera	சாகசம்
+Macera	ත්‍රාසජනක ක්‍රියාව
 Kubbeli kapak, kilit ve metal şeritler	ගෝලාකාර පියන, අගුල සහ ලෝහ පටි
 Kıvrık uçlu parşömen, yol ve X	කරකැවෙන කෙළවර සහිත ලියවිල්ලක්, මාර්ගයක් සහ X ලකුණක්
 Cadı şapkası	මොක්කු තොප්පිය
@@ -3569,10 +3569,10 @@ Masal şatosu	සුරංගනා කතා කාසල්
 Sivri kuleli şato, kapı ve bayraklar	උල් කුළුණු, දොරටුව සහ කොඩි සහිත කාසලය
 Uzaylı	විදේශිකයා
 Büyük baş, iri gözler, antenler ve ince gövde	විශාල හිස, විශාල ඇස්, ඇන්ටෙනා සහ සිහින් සිරුර
-Tüylü yuvarlak gövde, tek göz, boynuzlar ve dişler	រោម සහිත රවුම් සිරුර, එක ඇසක්, අං සහ දත්
+Tüylü yuvarlak gövde, tek göz, boynuzlar ve dişler	ලොම් සහිත වටකුරු ශරීරය, තනි ඇස, අං සහ දත්
 Şövalye miğferi	සමරවර හිස්වැස්ම
 Kubbe miğfer, göz yarığı ve tüy	ගෝලාකාර හිස්වැස්ම, ඇස් රැලි සහ පිහාටු
-Yay ve ok	धनुष සහ ඊතලය
+Yay ve ok	දුන්න සහ ඊතලය
 Kavisli yay, gergin kiriş ve ok	වක්‍ර දුන්න, තද නූල සහ ඊතලය
 Fikir ampulü	අදහස් බල්බය
 Ampul ve çevresinde ışık çizgileri	විදුලි බල්බය සහ ඒ වටා ඇති ආලෝක රේඛා
@@ -3610,7 +3610,7 @@ Bozuk USDZ dosyası	දූෂිත USDZ ගොනුවක්
 Geçerli 3B model değil	වලංගු 3D ආකෘතියක් නොවේ
 Öne çıkanlar	විශේෂිත
 Üçler kuralı ızgarası	තුනෙන් එකක නීති ජාලය
-Altın spiral	ස්වර්ණමය સર્පිලය
+Altın spiral	රන්වන් සර්පිලය
 Tek kaçış noktalı perspektif	එක්-ලක්ෂ්‍ය පර්යේක්ක්‍ෂණය
 Figür iskeleti	රූප මිනික්කුව
 Baş oranları	හිසේ සමානුපාතිකයන්
@@ -3620,14 +3620,14 @@ Perspektifte daire	පර්යේක්ක්‍ෂණයේ වෘත්තය
 Silindir taslağı	සිලින්ඩර සටහන
 Çiçek taslağı	මල් සටහන
 Ağaç taslağı	ගස් සටහන
-Yağmur çizgileri	වැසි රේখা
+Yağmur çizgileri	වැහි රේඛා
 Akşam, liman. Çalınan veriler burada bir yerde…	සවස් කාලය, වරාය. සොරකම් කළ දත්ත කොහේ හරි මෙහි ඇත…
 Taze ayak izleri!	නැවුම් පා සටහන්!
-Dur! Polis!	නවතින්න! پولیس!
+Dur! Polis!	නවතින්න! පොලිසිය!
 Çatıya çıktı!	ඔහු වහලය මත ඇත!
 Bu kez kaçamaz.	මෙවර නම් පැන යා නොහැක.
 Veriler bu çantada!	දත්ත මෙම මල්ලේ ඇත!
-Dava kapandı.	കേసు අවසන්.
+Dava kapandı.	නඩුව අවසන්.
 Eski konak avlusu, şafak vakti…	පැරණි මන්දිරයේ අංගනය, අලුයම…
 Sonunda geldin, Aras.	ඔබ අවසානයේ පැමිණියා, අරාස්.
 Sözümü tutmaya geldim.	මම ආවේ මගේ පොරොන්දුව ඉටු කිරීමටයි.
@@ -3637,16 +3637,16 @@ Bu hız… nasıl?!	මෙම වේගය… කෙසේද?!
 Yıllarca bu anı bekledim.	මම මේ මොහොත වෙනුවෙන් වසර ගණනාවක් බලා සිටියෙමි.
 Berabere… bu seferlik.	සම සමයි… මේ වතාවට.
 Devam edecek…	ඉතිරි කොටස ළඟදීම…
-Dede, eskiden okula nasıl giderdin?	தாத்தா, ඔබ ඒ කාලේ පාසල් ගියේ කෙසේද?
+Dede, eskiden okula nasıl giderdin?	සීයේ, ඒ කාලේ ඔයා ඉස්කෝලේ ගියේ කොහොමද?
 Karda, iki saat yürüyerek!	පයින් පැය දෙකක්, හිම හරහා!
-Yazın da mı kar vardı?	ගිම්හාനයේදීත් හිම තිබුණාද?
+Yazın da mı kar vardı?	ග්‍රීෂ්ම කාලෙටත් හිම වැටුණද?
 Hikâye bu, evlat!	කතාව එයයි, ළමයෝ!
 Grup {0}	සමූහය {0}
 Logo ve amblem	ලාංඡනය සහ මුද්‍රාව
 Tipografi	මුද්‍රණ ශිල්පය
 Yuvarlak rozet	වටකුරු ලාංඡනය
 Kalkan amblem	කරුණා ලාංඡනය
-Altıgen amblem	षट्കോණ ලාංඡනය
+Altıgen amblem	ෂඩාස්‍ර ලාංඡනය
 Uygulama simgesi	App icon (යෙදුම් නිරූපකය)
 Defne dallı amblem	කැහි පිහාටු ලාංඡනය
 Monogram çerçevesi	මොනොග්‍රෑම් රාමුව
@@ -3672,7 +3672,7 @@ Uzunluk {0} px · Açı {1}°	දිග {0} px · කෝණය {1}°
 Bir resim ekleyin; referans katmanına konur.	රූපයක් එක් කරන්න; එය යොමු ස්ථරය වෙත යයි.
 Parlaklık	දිලිසෙන ස්වභාවය
 Kontrast	විරෝධතාව
-Otomatik kontrast	स्वयं კონට්‍රාස්ට්
+Otomatik kontrast	ස්වයංක්‍රීය පරස්පරතාව
 Pozlama	නිරාවරණය
 Gama düzeltme	ගමා නිවැරදි කිරීම
 Düzeyler	මට්ටම්
@@ -3686,7 +3686,7 @@ Renk tonu	වර්ණ ස්වරය
 Renkleri ters çevir	වර්ණ ප්‍රතිලෝම කරන්න
 Gri tonlama	අළු පරිමාණය
 Rengi sök	වර්ණ අඩු කිරීම
-Eşik	එළף
+Eşik	සීමකය
 Posterleştir	පෝස්ටර්කරණය
 Renklendir	වර්ණවත් කරන්න
 Gradyan haritası	අනුක්‍රමික සිතියම
@@ -3695,19 +3695,19 @@ Seçici renk	තෝරාගත් වර්ණය
 Kanal karıştırıcı	නාලිකා මිශ්‍රකය
 Renk aktarımı	වර්ණ මාරුව
 Rengi saydamlığa çevir	වර්ණය විනිවිදභාවයට
-Kutu bulanıklığı	പെട്ടി බොඳ කිරීම
+Kutu bulanıklığı	කොටු නොපැහැදිලි කිරීම
 Gauss bulanıklığı	ගවුසියන් බොඳ කිරීම
 Hareket bulanıklığı	චලන බොඳ කිරීම
 Dairesel bulanıklık	වෘත්තාකාර බොඳ කිරීම
 Yakınlaştırma bulanıklığı	විශාලනය බොඳ කිරීම
-Mercek bulanıklığı	עדਸަ බොඳ කිරීම
+Mercek bulanıklığı	කාච නොපැහැදිලි කිරීම
 Bokeh bulanıklığı	බොකේ බොඳ කිරීම
 Yüzey bulanıklığı	පෘෂ්ඨීය බොඳ කිරීම
 İki taraflı bulanıklık	ද්විපාර්ශ්වික බොඳ කිරීම
 Medyan bulanıklığı	මධ්‍යය බොඳ කිරීම
 Yönlü bulanıklık	දිශානුගත බොඳ කිරීම
 Açısal (dönme) bulanıklık	කෝණික බොඳ කිරීම
-Tilt-shift bulanıklığı	ටിൽට්-ෂිෆ්ට් බොඳ කිරීම
+Tilt-shift bulanıklığı	ටිල්ට්-ෂිෆ්ට් නොපැහැදිලි කිරීම
 Alan derinliği bulanıklığı	ක්ෂේත්‍ර ගැඹුර බොඳ කිරීම
 Akıllı bulanıklık	ස්මාර්ට් බොඳ කිරීම
 Keskinleştir	තියුණු කිරීම
@@ -3717,7 +3717,7 @@ Netlik	පැහැදිලි බව
 Doku güçlendirme	වයනය වැඩි දියුණු කිරීම
 Detay güçlendirme	විස්තර වැඩි දියුණු කිරීම
 Kenar güçlendirme	කොන් වැඩි දියුණු කිරීම
-Yerel kontrast	දේශීය კონට්‍රාස්ට්
+Yerel kontrast	ප්‍රාදේශීය ප්‍රභේදනය
 Yüksek frekans güçlendirme	ඉහළ සංඛ්‍යාත වැඩි දියුණු කිරීම
 Ortalama çıkarma	සාමාන්‍ය ඉවත් කිරීම
 Gürültü ekle	ශබ්දය එක් කරන්න
@@ -4269,7 +4269,7 @@ Denge sıcaklığı	සමතුලිත උෂ්ණත්වය
 Dengede	සමතුලිත
 Depolanan enerji	ගබඩා කර ඇති ශක්තිය
 Derin bölgedeki hız	ගැඹුරු ජලයේ වේගය
-Sığ bölgedeki hız	ตื้น ජලයේ වේගය
+Sığ bölgedeki hız	ගැඹුරු නොවන ජලයේ වේගය
 Destek ortada	ආධාරකය මැද පිහිටීම
 Yük ortada	බර මැද පිහිටීම
 Kuvvet ortada	බලය මැද පිහිටීම
@@ -4909,7 +4909,7 @@ Baba genotipi	පියාගේ ජානමය සැකැස්ම
 Anne ve babanın genotipi aynı karakterler için yazılmalı (aynı harfler, aynı sırada).	දෙමව්පියන් දෙදෙනාගේම ජානමය සැකැස්ම එකම ලක්ෂණ සඳහා (එකම අකුරු, එකම අනුපිළිවෙල) ලිවිය යුතුය.
 Genotip okunamadı: her karakterin iki aleli olmalı ve aynı harfle yazılmalı. Örnek: Aa ya da AaBb.	ජානමය සැකැස්ම කියවීමට නොහැකි විය: සෑම ලක්ෂණයකටම එකම අකුරකින් ලියන ලද ඇලීල දෙකක් අවශ්‍ය වේ. උදාහරණ: Aa හෝ AaBb.
 X'e bağlı kalıtımda annenin iki, babanın bir aleli vardır. Örnek: anne Aa, baba A.	X-සම්බන්ධිත උරුමයේදී මවට ඇලීල දෙකක් සහ පියාට එකක් ඇත. උදාහරණ: මව Aa, පියා A.
-Genotip oranı	ජනජ অনুপাতය
+Genotip oranı	ප්‍රවේණිදර්ශ අනුපාතය
 Fenotip oranı	phenotype අනුපාතය
 Kalıtım	පරම්පරාවෙන් පරම්පරාවට යෑම
 Tam baskınlık	සම්පූර්ණ ප්‍රමුඛතාව
@@ -4946,7 +4946,7 @@ ilk hastalık	පළමු රෝගය
 İkinci karşılaşma	දෙවන නිරාවරණය
 Yalnız ilk karşılaşma	පළමු නිරාවරණය පමණි
 Karşılaştırma	සැසඳීම
-birincil yanıt	प्राथमिक ප්‍රතිචාරය
+birincil yanıt	ප්‍රාථමික ප්‍රතිචාරය
 ikincil yanıt: hızlı ve güçlü	ද්විතියික ප්‍රතිචාරය: වේගවත් සහ ශක්තිමත්
 bellek hücreleri	මතක සෛල
 mikrop	ක්ෂුද්‍ර ජීවියා
@@ -4955,7 +4955,7 @@ gün	දවස්
 yıl	වසර
 Aort	මහා ධමනිය
 Apandis	උපපරිශිෂ්ටය
-Atım hacmi	ආඝಾತ පරිමාව
+Atım hacmi	විස්පන්ද පරිමාව
 Av–avcı ilişkisi	විලෝපික-ගොදුරු සම්බන්ධතාවය
 Av–avcı düzlemi	ගොදුරු-විලෝපික තලය
 Zamana göre	කාලයත් සමඟ
@@ -4979,7 +4979,7 @@ Bakteriyle bölünme	බැක්ටීරියාව සමඟ බෙදීම
 Baldır kemiği	ෆිබුලා
 Kaval kemiği	ටිබියා
 Uyluk kemiği	ෆෙමර්
-Diz kapağı	ဒူးකප්
+Diz kapağı	දණහිස් කටුව
 Leğen kemiği	ශ්‍රෝණිය
 Pazı kemiği	හියුමරස්
 Ön kol kemiği	අරය
@@ -5007,7 +5007,7 @@ Her DNA'da bir eski, bir yeni zincir	සෑම DNA එකකටම පැරණ�
 Okazaki parçaları	ඔකාසාකි ඛණ්ඩ
 kesintisiz zincir	ප්‍රමුඛ නූල
 helikaz	හෙලිකේස්
-RNA polimeraz	RNA πολυμεράση
+RNA polimeraz	RNA පොලිමරේස්
 Protein sentezi	ප්‍රෝටීන් සංස්ලේෂණය
 Transkripsiyon	ප්‍රතිලේඛනය
 transkripsiyon	ප්‍රතිලේඛනය
@@ -5439,7 +5439,7 @@ Taşıma	ප්‍රවාහනය
 Tek çenekli gövde	ඒකබීජපත්‍රී කඳ
 Çift çenekli gövde	ද්විබීජපත්‍රී කඳ
 terleme	පංචක්ෂය වීම
-buharlaşma	বাष्පීභවනය
+buharlaşma	වාෂ්පීභවනය
 yoğuşma	ඝනීභවනය
 yağış	වර්ෂාපතනය
 yüzey akışı	මතුපිට ජල ගැලීම
@@ -5500,7 +5500,7 @@ aktin	ඇක්ටින්
 miyozin	මයිසින්
 H bölgesi	H කලාපය
 Z çizgisi	Z රේඛාව
-kulak kepçesi	বাহ්‍ය කර්ණය
+kulak kepçesi	බාහිර කණ
 kulak yolu	කර්ණ නාලය
 kulak zarı	කර්ණ සරය
 çekiç	මිටිය
@@ -5514,7 +5514,7 @@ dermis	ඩර්මිසය
 kıl	හිසකෙස්
 yağ bezi	තෙල් ග්‍රන්ථිය
 ter bezi	දහඩිය ග්‍රන්ථිය
-kan damarları	රුධිර වාहिनी
+kan damarları	රුධිර වාහිනී
 yağ dokusu	මේද පටකය
 dokunma reseptörü	ස්පර්ශ ග්‍රාහකය
 basınç reseptörü	පීඩන ග්‍රාහකය

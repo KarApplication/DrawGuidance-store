@@ -2062,7 +2062,7 @@
     <string name="tut40_ruler">Lula</string>
     <string name="tut40_ruler_text">E kīkēkē i ke pihi Rula ma ka lālani Kaha Kiʻi. E wili iā ia me ka ʻau ma kekahi ʻaoʻao a e hoʻolōʻihi me kekahi ʻaoʻao; e kauō i ke kino e hōʻoni ai. Hōʻike ʻia ke kihi a me ka lōʻihi ma ka pae ma lalo.</string>
     <string name="tut40_ruler_bar">ʻAno, anakahi a me ke pālākiō</string>
-    <string name="tut40_ruler_bar_text">E hoʻohana i nā pihi ma ka ʻaoʻao o ka rula e koho i kona ʻano: rula pololei, ana huina, huinakolu ana, pōʻai ana, anakuhi ʻe唇pika a i ʻole piʻo Palani. Hoʻololi ke pihi ma kēlā ʻaoʻao i ke anakahi (mm, cm, ʻīniha, kiko kiʻi) a me ka pālākiō (1:1, 1:2, 1:5…); aia pū ʻo Oki ma laila.</string>
+    <string name="tut40_ruler_bar_text">E hoʻohana i nā pihi ma ka ʻaoʻao o ka lāʻau ana e koho ai i kona ʻano: he lāʻau ana pololei, he anakahi pōʻai, he huinakolu kaha kiʻi, he panana kaha pōʻai, he ana ʻelepisi, a i ʻole he ana piko Palani paha. Hoʻololi ke pihi ma kēlā kumu i ka hene ana (mm, cm, inch, pixel) a me ke kālākihi (1:1, 1:2, 1:5…); aia pū ma laila ʻo Hoʻopau.</string>
     <string name="tut40_ruler_draw">Kaha ma ka lihi</string>
     <string name="tut40_ruler_draw_text">E kaha kokoke i ka lihi o ka rula: e hahai ka laina i ka lihi a e puka pololei loa mai. A pau kāu hana, e kīkēkē iā Oki.</string>
     <string name="tut40_template">Kumu lauana kinona</string>
@@ -2939,7 +2939,7 @@
     <string name="v53_tone_hearts_use">Aloha, makemake nui</string>
     <string name="v53_tone_insert">Kāpili wahi</string>
     <string name="v53_tone_kakeami">Kakeami</string>
-    <string name="v53_tone_kakeami_use">Nā h گرaha pūpū: kumu honua, ʻeʻe</string>
+    <string name="v53_tone_kakeami_use">Nā kīkepa pūpū: hulu kuamoʻo, keʻehi</string>
     <string name="v53_tone_lines">Waihoʻoluʻu laina</string>
     <string name="v53_tone_lines_use">Nā laina kōkī: hoʻomalumalu, ua, neʻe</string>
     <string name="v53_tone_nawaami">Upena kaula</string>

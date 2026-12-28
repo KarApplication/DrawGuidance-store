@@ -2215,7 +2215,7 @@
     <string name="v43_eyedropper">Pipetta</string>
     <string name="v43_select_rect">Téglalap alakú kijelölés</string>
     <string name="v43_select_lasso">Szabadkézi kijelölés</string>
-    <string name="v43_harmonize">Illesztés a hát архівівhoz</string>
+    <string name="v43_harmonize">Igazítás a háttérhez</string>
     <string name="v43_harmonize_title">Objektum illesztése a háttérhez</string>
     <string name="v43_harmonize_hint">Az árnyékot, színt, fényt és a éleket a készüléke számítja ki a háttér alapján. Az eredeti kép megmarad, a hatást bármikor eltávolíthatja.</string>
     <string name="v43_opt_shadow">Árnyék</string>
@@ -3748,7 +3748,7 @@
     <string name="v59_account_new_password">Új jelszó</string>
     <string name="v59_account_confirm_password">Új jelszó (ismét)</string>
     <string name="v59_account_current_password">Jelenlegi jelszó</string>
-    <string name="v59_account_password_hint">Hagyja üresen az új jelszó mezőket a jelenlegi jelszó megtartásához. Az e-mail cím یا a jelszó módosításához meg kell adnia a jelenlegi jelszavát.</string>
+    <string name="v59_account_password_hint">Hagyd üresen az új jelszó mezőit a jelenlegi jelszavad megtartásához. Az e-mail-cím vagy a jelszó módosításához a jelenlegi jelszavadra lesz szükség.</string>
     <string name="v59_account_current_password_required">Adja meg jelenlegi jelszavát az e-mail cím vagy a jelszó módosításához.</string>
     <string name="v59_account_saved_email_pending">Mentve. Egy megerősítő hivatkozást küldtünk az új e-mail címére; az e-mail cím a megnyitásakor frissül.</string>
     <string name="v59_filters_title">Szűrők</string>

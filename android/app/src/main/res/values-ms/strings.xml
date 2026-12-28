@@ -3463,7 +3463,7 @@
     <string name="v56_grp_copy">Ganda</string>
     <string name="v56_grp_tool">Alat</string>
     <string name="v56_grp_distribute">Edar</string>
-    <string name="v56_texture_tool_hint">Cات tekstur seperti berus, atau tutup keseluruhan halaman lapisan aktif.</string>
+    <string name="v56_texture_tool_hint">Sapukan tekstur seperti berus, atau penuhi seluruh halaman pada lapisan aktif.</string>
     <string name="v56_texture_as_brush">Sebagai berus</string>
     <string name="v56_texture_fill_page">Tutup seluruh halaman</string>
     <string name="v56_tab_brushes">Berus</string>

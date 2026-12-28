@@ -4254,7 +4254,7 @@
     <string name="v64_show_values">Giá trị</string>
     <string name="v64_pa_tab">Hoạt ảnh</string>
     <string name="v64_pa_hint">Tất cả các hình chuyển động trên trang sẽ phát cùng nhau và được lưu thành một GIF hoặc video. Văn bản, hình vẽ và ảnh vẫn giữ nguyên.</string>
-    <string name="v64_pa_question">Baoمل gồm hoạt ảnh không?</string>
+    <string name="v64_pa_question">Bao gồm hoạt ảnh?</string>
     <string name="v64_pa_yes">Có, tất cả</string>
     <string name="v64_pa_no">Không</string>
     <string name="v64_pa_pick">Chọn</string>

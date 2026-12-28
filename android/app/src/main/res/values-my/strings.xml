@@ -214,7 +214,7 @@
     <string name="shape_equilateral_triangle">သမရိုးတြိဂံ</string>
     <string name="shape_diamond">စိန်ပုံစံ (Rhombus)</string>
     <string name="shape_parallelogram">အပြိုင်စတုဂံ</string>
-    <string name="shape_trapezoid">စတုဂံ شبه (Trapezoid)</string>
+    <string name="shape_trapezoid">တြာပီဇီယမ်</string>
     <string name="shape_pentagon">ပဉ္စဂံ</string>
     <string name="shape_hexagon">ဆဋ္ဌဂံ</string>
     <string name="shape_octagon">အဋ္ဌဂံ</string>
@@ -489,7 +489,7 @@
     <string name="box_parallelogram">အပြိုင်စတုဂံ</string>
     <string name="box_document">စာရွက်စာတမ်း</string>
     <string name="box_cloud">တိမ်</string>
-    <string name="box_trapezoid">စတုဂံ شبه (Trapezoid)</string>
+    <string name="box_trapezoid">တြာပီဇီယမ်</string>
     <string name="box_ellipse">ဘဲဥပုံ</string>
     <string name="box_triangle">တြိဂံ</string>
     <string name="box_chevron">မြှားခေါင်းပုံစံ (Chevron)</string>
@@ -2502,7 +2502,7 @@
     <string name="tut51_guides">ပေတံနှင့် ပုံစံခွက်</string>
     <string name="tut51_guides_text">ပေတံကို လှည့်ခြင်းနှင့် အရွယ်အစားပြောင်းခြင်း၊ အမျိုးအစား၊ ယူနစ်နှင့် အချိုးအစားကို ရွေးချယ်ခြင်း၊ ၎င်း၏အစွန်းတစ်လျှောက်နှင့် ပုံစံခွက်ဖြင့် ရေးဆွဲခြင်း။</string>
     <string name="tut51_notes_write">စာသား၊ ဘောပင်များနှင့် စာမျက်နှာများ</string>
-    <string name="tut51_notes_write_text">ခေါင်းစဉ်များ၊ မှတ်စုဘောပင်များ၊ ഹൈလိုက်တာ၊ စာမျက်နှာရွှေ့ကိရိယာ၊ စာမျက်နှာဆက်တင်များနှင့် PDF။</string>
+    <string name="tut51_notes_write_text">ခေါင်းစဉ်များ၊ မှတ်စုဘောပင်များ၊ ဟိုက်လိုက်တာ၊ စာမျက်နှာရွှေ့တံ၊ စာမျက်နှာဆက်တင်များနှင့် PDF။</string>
     <string name="tut51_notes_add">ဖော်မြူလာများ၊ ပုံကြမ်းများနှင့် ပုံစံများ</string>
     <string name="tut51_notes_add_text">Add မီနူး၊ ဖော်မြူလာများ၊ ပုံကြမ်းများ၊ မြှားများနှင့် ပုံစံများ၊ ပန်နယ်များ၊ ဖော်မြူလာဖြင့် မောင်းနှင်သော ပုံစံများနှင့် အစိတ်အပိုင်း ပုံစံများ။</string>
     <string name="tut51_select_guides">ရွေးချယ်ခြင်း၊ ရွှေ့ခြင်းနှင့် ပေတံ</string>
@@ -3087,8 +3087,8 @@
     <string name="v56_help_clip_copy">ရွေးချယ်ထားသော အစိတ်အပိုင်းများကို ကလစ်ဘုတ်သို့ ကူးယူသည်၊ အခြားစာမျက်နှာ သို့မဟုတ် ကင်းဗတ်တစ်ခုတွင် ကူးယူထည့်နိုင်သည်။</string>
     <string name="v56_quick_brush_a11y">အမြန်စုတ်တံရွေးချယ်မှု၊ လက်ရှိသုံးနေသည် - %1$s</string>
     <string name="v56_quick_inside_selection">ရွေးချယ်မှုအတွင်း</string>
-    <string name="v56_quick_pin">หมุด (Pin)</string>
-    <string name="v56_quick_unpin">หมุดကို ဖယ်ရှားရန်</string>
+    <string name="v56_quick_pin">ပင်ထိုးရန်</string>
+    <string name="v56_quick_unpin">ပင်ဖြုတ်ရန်</string>
     <string name="v56_quick_fav_full">စုတ်တံ ၆ ခုအထိ Pin လုပ်နိုင်သည်</string>
     <string name="v56_quick_size">အရွယ်အစား</string>
     <string name="v56_quick_opacity">အကြည်ဓာတ်</string>
@@ -3748,7 +3748,7 @@
     <string name="v59_account_new_password">စကားဝှက်အသစ်</string>
     <string name="v59_account_confirm_password">စကားဝှက်အသစ် (ထပ်မံဖြည့်သွင်းရန်)</string>
     <string name="v59_account_current_password">လက်ရှိစကားဝှက်</string>
-    <string name="v59_account_password_hint">စကားဝှက်ကို မပြောင်းလဲလိုပါက စကားဝှက်အသစ် နေရာများကို ಖਾਲီထားခဲ့ပါ။ အီးမေးလ် သို့မဟုတ် စကားဝှက်ကို ပြောင်းလဲရန် လက်ရှိစကားဝှက် လိုအပ်ပါသည်။</string>
+    <string name="v59_account_password_hint">စကားဝှက်အဟောင်းကို ဆက်သုံးရန် စကားဝှက်အသစ်ဖြည့်ရမည့်နေရာများကို အလွတ်ထားပါ။ အီးမေးလ် သို့မဟုတ် စကားဝှက်ကို ပြောင်းလဲပါက လက်ရှိစကားဝှက်ကို တောင်းပါမည်။</string>
     <string name="v59_account_current_password_required">အီးမေးလ် သို့မဟုတ် စကားဝှက်ကို ပြောင်းလဲရန် သင်၏ လက်ရှိစကားဝှက်ကို ရိုက်ထည့်ပါ။</string>
     <string name="v59_account_saved_email_pending">သိမ်းဆည်းပြီးပါပြီ။ သင်၏ အီးမေးလ်အသစ်သို့ အတည်ပြုလင့်ခ်တစ်ခု ပေးပို့လိုက်ပါပြီ။ ၎င်းကို ဖွင့်လိုက်သောအခါ သင်၏ အီးမေးလ်ပြောင်းလဲသွားပါမည်။</string>
     <string name="v59_filters_title">စစ်ထုတ်မှုများ</string>
@@ -3763,7 +3763,7 @@
     <string name="v59_filter_center_x">အလယ် (အလျားလိုက်)</string>
     <string name="v59_filter_center_y">အလယ် (ဒေါင်လိုက်)</string>
     <string name="v59_filter_reseed">ကျပန်းရောမွှေမည်</string>
-    <string name="v59_gm_title">အရောင်အدرက်မြေပုံ</string>
+    <string name="v59_gm_title">အရောင်ပြေးမြေပုံ</string>
     <string name="v59_gm_noir">Noir</string>
     <string name="v59_gm_sunset">နေဝင်ချိန်</string>
     <string name="v59_gm_ocean">သမုဒ္ဒရာ</string>

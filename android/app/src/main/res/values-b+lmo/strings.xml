@@ -101,7 +101,7 @@
     <string name="mode_hint_expand">Struscia i bordan o i canton del fœuj per cambiàgh la grandezza</string>
     <string name="mode_hint_need_selection">Toca un element per selessionàll (o dœuvra la modalità Selessiona)</string>
     <string name="zoom_fit">Adata</string>
-    <string name="zoom_fit_cd">Zoom %1$d%%, adata al广schermo</string>
+    <string name="zoom_fit_cd">Zoom %1$d%%, adata al scremo</string>
     <string name="stroke_count">Segn: %1$d</string>
     <string name="recolor_title">Cambia color</string>
     <string name="apply_button">Aplica</string>
@@ -970,7 +970,7 @@
     <string name="filter_pop">Pop art</string>
     <string name="guide_clear_all">Descancela i linie guida esistent</string>
     <string name="selection_suggest_setting">Sugeriment automategh a la selezzion</string>
-    <string name="selection_suggest_setting_hint">El mostra sugeriment quand te selezzi дорог un element</string>
+    <string name="selection_suggest_setting_hint">El mostra di sugeriment quand te seletioneet un element</string>
     <string name="selection_suggest_off_event">Sugeriment automategh a la selezzion disativad (te poeudet ativall in di Impostazzion)</string>
     <string name="template_vector">Forma: %s</string>
     <string name="suggest_move">Spòsta el bloch di sugeriment (strasina; dobi toch: torna a la posizzion automatica)</string>
@@ -1258,7 +1258,7 @@
     <string name="search_in_folder_hint">Cerca in questa cartella</string>
     <string name="search_models_hint">Cerca form 3D</string>
     <string name="search_clear">Pulisce la ricerca</string>
-    <string name="search_no_result">Nissun搜索 risurtad per “%1$s”</string>
+    <string name="search_no_result">Nissun resultad che \'l corispond a “%1$s”</string>
     <string name="tool_help_box_cd">Descrizion del strument</string>
     <string name="tool_help_fallback">%1$s: se dopera cont un toch. Schiscia e tegn carég per vedé cossa \'l fa in questo scannell.</string>
     <string name="tool_help_hint">Schiscia e tegn carég: cossa \'l fa?</string>
@@ -2514,7 +2514,7 @@
     <string name="tut51_simple_draw">Dissegnà e depenc</string>
     <string name="tut51_simple_draw_text">Pennell, forme, color e Proprietà; i dò part del menu de sora.</string>
     <string name="tut51_simple_edit">Selezionà, test e sfond</string>
-    <string name="tut51_simple_edit_text">I trii menu, seleziona e moeuv, selezion retangolar, cリンa de test, cunta-goss, sfond e salvatagg.</string>
+    <string name="tut51_simple_edit_text">I trii menu, seleziona e sposta, selession a retangol, casèla de test, cüntagoss, sfond e salvatagg.</string>
     <string name="tut51_simple_guides">Reghel, stamp e dissegnà d\'una figura</string>
     <string name="tut51_simple_guides_text">Reghel e stamp de forme; vetoriza \'na figura, trasformala ind un stamp e disegna con quell.</string>
     <string name="tut51_kids_more">Reghel, stampi e sfide</string>
@@ -3629,7 +3629,7 @@
     <string name="v59_sk_grain_drybrush">Pennell sech</string>
     <string name="v59_sk_grain_moving">In moviment</string>
     <string name="v59_sk_grain_plane">Fiss al pian</string>
-    <string name="v59_sk_grain_screen">El va adree al暮scherm</string>
+    <string name="v59_sk_grain_screen">El va adree al scremo</string>
     <string name="v59_sk_grain_scale">Scala de la grana</string>
     <string name="v59_sk_grain_depth">Profondità de la grana</string>
     <string name="v59_sk_sec_path">Percors del trat</string>

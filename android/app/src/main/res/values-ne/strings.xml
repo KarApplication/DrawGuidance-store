@@ -492,7 +492,7 @@
     <string name="box_trapezoid">समलम्ब चतुर्भुज</string>
     <string name="box_ellipse">दीर्घवृत्त</string>
     <string name="box_triangle">त्रिभुज</string>
-    <string name="box_chevron">शेভ্রोन</string>
+    <string name="box_chevron">शेभ्रन</string>
     <string name="diagram_theme">थिम</string>
     <string name="mode_formula">सूत्र</string>
     <string name="mode_image_edit">छवि सम्पादन गर्नुहोस्</string>
@@ -639,7 +639,7 @@
     <string name="vectorize_mode_lines_hint">गाढा रेखाहरूको केन्द्र एकल रेखा बन्छ (कोइला, मसी, स्केचहरू)।</string>
     <string name="vectorize_empty">तस्बिरमा कुनै रेखाहरू फेला परेनन्; विवरण बढाउनुहोस्।</string>
     <string name="tool_region_fill">क्षेत्र भर्नुहोस्</string>
-    <string name="mode_hint_region_fill">रङ छान्नुहोस् र रेखाहरूले घेरिएको क्षेत्रमा ट्याप गर्नुहोस्; βαरिएको क्षेत्रमा ट्याप गर्दा यसको रङ परिवर्तन हुन्छ। खाली गर्दा क्षेत्रको रङ हट्छ।</string>
+    <string name="mode_hint_region_fill">एउटा रङ रोज्नुहोस् र रेखाहरूले घेरिएको क्षेत्रमा ट्याप गर्नुहोस्; रङ लगाइएको क्षेत्रमा ट्याप गर्दा यसको रङ परिवर्तन हुन्छ। \'खाली गर्नुहोस्\' ले उक्त क्षेत्रको रङ हटाउँछ।</string>
     <string name="region_fill_clear">खाली गर्नुहोस्</string>
     <string name="region_fill_custom">अन्य रङ</string>
     <string name="region_open">यो क्षेत्र बन्द छैन: रेखाहरूले घेरिएको ठाउँमा ट्याप गर्नुहोस्।</string>
@@ -675,7 +675,7 @@
     <string name="position_x">X (px)</string>
     <string name="position_y">Y (px)</string>
     <string name="expand_left">बायाँबाट विस्तार गर्नुहोस्</string>
-    <string name="expand_right">दाاँyağs bata expand garnuhos</string>
+    <string name="expand_right">दायाँबाट फैलाउनुहोस्</string>
     <string name="expand_top">Mathi bata expand garnuhos</string>
     <string name="expand_bottom">Tala bata expand garnuhos</string>
     <string name="canvas_size_chip">%1$d × %2$d px</string>
@@ -1011,7 +1011,7 @@
     <string name="box_table">तालिका (Table)</string>
     <string name="box_group">क्षेत्र (Zone)</string>
     <string name="box_lane">स्विमलेन (Swimlane)</string>
-    <string name="box_column">στήλη (Column)</string>
+    <string name="box_column">स्तम्भ</string>
     <string name="box_card">कार्ड (Card)</string>
     <string name="box_dot">बिन्दु (Dot)</string>
     <string name="box_label">पाठ मात्र (Text only)</string>
@@ -1280,7 +1280,7 @@
     <string name="help_move_nudge_up">चयनलाई माथि सार्छ (चरण चिपमा भएको मात्राद्वारा: १ वा १० पिक्सेल)।</string>
     <string name="help_move_nudge_down">चयनलाई तल सार्छ (चरण चिपमा भएको मात्राद्वारा: १ वा १० पिक्सेल)।</string>
     <string name="help_move_nudge_right">चयनलाई दायाँतिर सार्छ (चरण चिपमा भएको मात्राद्वारा: १ वा १० पिक्सेल)।</string>
-    <string name="help_move_center">चयनलाई पृष्ठको ठ ακिक केन्द्रमा सार्छ।</string>
+    <string name="help_move_center">चयन गरिएको अंशलाई पृष्ठको ठीक बीचमा सार्छ।</string>
     <string name="help_move_position_title">चयनको स्थिति; संख्याको रूपमा सही स्थिति प्रविष्ट गर्न ट्याप गर्नुहोस्।</string>
     <string name="help_move_step_name">बाण बटनहरूको धक्का चरण; १ र १० पिक्सेल बीच स्विच गर्न ट्याप गर्नुहोस्।</string>
     <string name="help_canvas_size_title">कागजको आकार; चौडाइ र उचाइ संख्याको रूपमा प्रविष्ट गर्न ट्याप गर्नुहोस्।</string>
@@ -3127,7 +3127,7 @@
     <string name="v56_tf_advanced_mesh">उन्नत जाल (Advanced mesh)</string>
     <string name="v56_tf_snapping">स्न्यापिङ</string>
     <string name="v56_tf_magnets">चुम्बकीय</string>
-    <string name="v56_tf_magnets_hint">चलनलाई अक्षमा, घुमाइलाई १५° चरणहरूमा र मापनलाई ठ ακ्याट अनुपातमा लक गर्छ।</string>
+    <string name="v56_tf_magnets_hint">चलाउने कार्यलाई एउटा अक्षमा, घुमाउने कार्यलाई १५° को चरणमा र आकार परिवर्तनलाई निश्चित अनुपातमा सीमित गर्छ।</string>
     <string name="v56_tf_snap">गाइडहरूमा स्न्याप गर्नुहोस्</string>
     <string name="v56_tf_snap_distance">दूरी</string>
     <string name="v56_tf_snap_speed">गति</string>

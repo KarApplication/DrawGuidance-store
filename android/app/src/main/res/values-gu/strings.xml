@@ -112,7 +112,7 @@
     <string name="image_warning_title">છબી ઉમેરતા પહેલા</string>
     <string name="image_add_anyway">કોઈપણ રીતે ઉમેરો</string>
     <string name="image_added">છબી ઉમેરી (તરીકે સંગ્રહિત %1$s, મૂળ %2$s)</string>
-    <string name="image_err_format">અસમર્થિત 형식. માત્ર PNG, JPEG અથવા WEBP છબીઓ ઉમેરી શકાય છે.</string>
+    <string name="image_err_format">અસમર્થિત ફોર્મેટ. ફક્ત PNG, JPEG અથવા WEBP છબીઓ ઉમેરી શકાય છે.</string>
     <string name="image_err_unreadable">છબી વાંચી શકાઈ નથી; ફાઇલ દૂષિત હોઈ શકે છે.</string>
     <string name="image_err_too_small">છબી ખૂબ નાની છે (%1$d×%2$d). દરેક બાજુ ઓછામાં ઓછી 16 px હોવી જોઈએ.</string>
     <string name="image_err_detail">છબી ખૂબ વિગતવાર છે (વિગત %1$d%%, મર્યાદા %%30). સરળ ડ્રોઇંગ, લોગો અથવા સ્કેચ પસંદ કરો.</string>
@@ -130,7 +130,7 @@
     <string name="brush_stamp_star">તારો</string>
     <string name="brush_stamp_heart">હૃદય</string>
     <string name="brush_stamp_leaf">પાંદડું</string>
-    <string name="brush_pattern_dots">બindu પેટર્ન</string>
+    <string name="brush_pattern_dots">ડોટ પેટર્ન</string>
     <string name="brush_pattern_zigzag">જિગઝેગ</string>
     <string name="brush_pattern_hatch">હેચિંગ</string>
     <string name="brush_texture_sponge">સ્પંજ</string>
@@ -163,7 +163,7 @@
     <string name="brush_note_ballpoint">બોલપેન</string>
     <string name="brush_note_fountain">ફાઉન્ટેન પેન</string>
     <string name="brush_note_gel">જેલ પેન</string>
-    <string name="brush_note_fineliner">წვીણી અણીવાળી પેન</string>
+    <string name="brush_note_fineliner">ઝીણી અણીવાળી પેન</string>
     <string name="brush_note_felt">માર્કર પેન</string>
     <string name="brush_note_highlighter">હાઇલાઇટર</string>
     <string name="brush_cat_note_writing">લખવાની પેન</string>
@@ -259,12 +259,12 @@
     <string name="shape_sector">વર્તુળ ખંડ</string>
     <string name="shape_arc">ચાપ</string>
     <string name="shape_annulus">વલય</string>
-    <string name="shape_kite">पतंग</string>
+    <string name="shape_kite">પતંગ</string>
     <string name="shape_right_trapezoid">કાt-ખૂણો સમલંબ</string>
-    <string name="shape_triangle_height">ઊંચાઈ સાથેનો ત્રिकोण</string>
+    <string name="shape_triangle_height">ઊંચાઈ સાથે ત્રિકોણ</string>
     <string name="shape_cross">વત્તા</string>
     <string name="shape_arrow_block">બ્લોક તીર</string>
-    <string name="shape_butterfly">پતંગિયું</string>
+    <string name="shape_butterfly">પતંગિયું</string>
     <string name="shape_fish">માછલી</string>
     <string name="shape_palm">પામનું ઝાડ</string>
     <string name="shape_grass">ઘાસ</string>
@@ -600,7 +600,7 @@
     <string name="folder_here">અહીં</string>
     <string name="folder_up">ફોલ્ડર છોડો</string>
     <string name="move_to_folder">ફોલ્ડરમાં ખસેડો</string>
-    <string name="selected_items">પus Pas પસંદ કરેલ વસ્તુઓ: %1$d</string>
+    <string name="selected_items">પસંદ કરેલી આઇટમ: %1$d</string>
     <string name="selected_items_subtitle">પસંદ કરેલી વસ્તુઓ</string>
     <string name="delete_selected">પસંદ કરેલ કાઢી નાખો</string>
     <string name="delete_selected_title">પસંદ કરેલી વસ્તુઓ (%1$d) કાઢી નાખવી છે?</string>
@@ -671,7 +671,7 @@
     <string name="move_position_chip">X %1$d · Y %2$d</string>
     <string name="move_position_none">X — · Y —</string>
     <string name="move_position_title">સ્થાન</string>
-    <string name="move_position_hint">કાગળ પર પસંદગીના ઉપરના ડાબા ખૂણાનું સ્થાન (પิก્સેલમાં). કિંમતો દાખલ કરો અને \'લાગુ કરો\' પર ટેપ કરો.</string>
+    <string name="move_position_hint">કાગળ પર પસંદગીના ઉપરના ડાબા ખૂણાની સ્થિતિ (પિક્સેલમાં). મૂલ્યો દાખલ કરો અને \'લાગુ કરો\' પર ટૅપ કરો.</string>
     <string name="position_x">X (px)</string>
     <string name="position_y">Y (px)</string>
     <string name="expand_left">ડાબેથી વિસ્તૃત કરો</string>
@@ -1056,7 +1056,7 @@
     <string name="text_place_title">પૃષ્ઠ પર સ્થિતિ</string>
     <string name="text_format_more">લખાણનું ફોર્મેટ</string>
     <string name="text_color_from_pen">નવું લખાણ પેનનો રંગ લે છે (બ્રશ પેનલમાં રંગ).</string>
-    <string name="transfer_title_canvas">નોંધો / કૉમિક પર સ્થાनांतरિત કરો</string>
+    <string name="transfer_title_canvas">નોંધ / કોમિકમાં સ્થાનાંતરિત કરો</string>
     <string name="transfer_hint_canvas">ચિત્ર તમે પસંદ કરો છો તે કૅનવાસના ખુલ્લા પૃષ્ઠની મધ્યમાં ઉમેરવામાં આવે છે; આ કૅનવાસ બદલાતું નથી.</string>
     <string name="transfer_how">કેવી રીતે સ્થાનાંતરિત કરવું</string>
     <string name="transfer_vector">વેક્ટર</string>
@@ -1327,7 +1327,7 @@
     <string name="help_image_vectorize">છબીને સંપાદનયોગ્ય રેખાઓમાં રૂપાંતરિત કરે છે (એજ-ડિટેક્શન સેટિંગ્સ સાથે).</string>
     <string name="help_image_filter">છબી પર કૉમિક ફિલ્ટર્સ લાગુ કરે છે (ઇંક, હાફટોન, પોસ્ટરાઇઝ…).</string>
     <string name="help_bg_remove">છબીની પૃષ્ઠભૂમિ દૂર કરે છે; પ્રદેશો ઉમેરવા અથવા પુનઃસ્થાપિત કરવા માટે પૂર્વદર્શન પર ટૅપ કરો.</string>
-    <string name="help_image_effects">છબી પર તૈયાર દેખાવ અને તેજ અને વિપરીતતા જેવા समायोजन લાગુ કરે છે.</string>
+    <string name="help_image_effects">છબી પર તૈયાર લુક્સ અને બ્રાઇટનેસ તેમજ કૉન્ટ્રાસ્ટ જેવા એડજસ્ટમેન્ટ્સ લાગુ કરે છે.</string>
     <string name="help_diagram_theme">આકૃતિની રંગ થીમ બદલે છે.</string>
     <string name="help_diagram_add_step">આકૃતિમાં નવું પગલું ઉમેરે છે.</string>
     <string name="help_diagram_add_arrow">બે પગલાં વચ્ચે તીર ઉમેરે છે: પહેલા શરૂઆતનું પગલું ટૅપ કરો, પછી લક્ષ્ય પગલું.</string>
@@ -1464,7 +1464,7 @@
     <string name="account_delete_item_device">આ ડિવાઇસ પર તમારી ખાતાની માહિતી</string>
     <string name="account_delete_item_pending">તમારા ખાતા સાથે સંબંધિત પેન્ડિંગ સર્વર કાર્યો</string>
     <string name="account_delete_keeps">તમારા કેનવાસ, 3D આકારો અને ઇમેજ ડિવાઇસ પર રહે છે.</string>
-    <string name="account_delete_type">પુષ્ટિ કરવા માટે, નીચેનું લખાણ ακριβώς બરાબર ટાઈપ કરો:</string>
+    <string name="account_delete_type">પુષ્ટિ કરવા માટે, નીચેનો ટેક્સ્ટ બરાબર લખો:</string>
     <string name="account_delete_phrase">મારે મારું ખાતું કાઢી નાખવું છે</string>
     <string name="account_delete_input_label">પુષ્ટિ લખાણ</string>
     <string name="account_delete_mismatch">લખાણ મળતું આવતું નથી</string>
@@ -1549,7 +1549,7 @@
     <string name="balloon_text">બલૂન લખાણ</string>
     <string name="balloon_text_placeholder">અહીં લખાણ ટાઈપ કરો</string>
     <string name="balloon_text_hint">બલૂન ઉમેર્યા પછી કેનવાસ પર ટાઈપ કરવા માટે તેને ખાલી રાખો. દરેક ફોન્ટમાં ઉચ્ચારવાળા અક્ષરો શામેલ છે.</string>
-    <string name="balloon_text_auto">स्वचालित</string>
+    <string name="balloon_text_auto">સ્વચાલિત</string>
     <string name="balloon_align">ગોઠવણી</string>
     <string name="balloon_tail_direction">પૂંછડીની દિશા</string>
     <string name="balloon_tail_bottom_left">નીચે ડાબે</string>
@@ -1824,7 +1824,7 @@
     <string name="v40_err_repeats">આ સત્રમાં આ ભૂલ %1$d વખત થઈ છે.</string>
     <string name="v40_err_sign_in_hint">આની જાણ કરવા માટે તમારે સાઇન ઇન કરવું પડશે.</string>
     <string name="v40_fb_title">પ્રતિસાદ</string>
-    <string name="v40_fb_hint">प्रत्येक मोड और उसकी सुविधाओं के बारे में आप क्या सोचते हैं, हमें बताएं।</string>
+    <string name="v40_fb_hint">દરેક મોડ અને તેની સુવિધાઓ વિશે તમે શું વિચારો છો તે અમને જણાવો.</string>
     <string name="v40_fb_open">પ્રતિસાદ મોકલો</string>
     <string name="v40_fb_sent">આભાર! તમારો પ્રતિસાદ મોકલી દેવામાં આવ્યો છે (જો તમે ઑફલાઇન છો, તો તમે પાછા ઑનલાઇન આવશો ત્યારે તે મોકલાઈ જશે).</string>
     <string name="v40_fb_pick_mode">મોડ</string>
@@ -2119,7 +2119,7 @@
     <string name="tut40_hold_simple">ખસેડવા માટે પકડી રાખો</string>
     <string name="tut40_hold_simple_text">કોઈ વસ્તુને ખસેડવા માટે, તેના પર તમારી આંગળી 5 સેકન્ડ સુધી પકડી રાખો. જ્યારે વર્તુળ ભરાઈ જાય, ત્યારે ખેંચો.</string>
     <string name="tut40_sn_pages">પૃષ્ઠો</string>
-    <string name="tut40_sn_pages_text">પૃષ્ઠો ઉમેરો અને તળિયે પટ્ટી સાથે તેમની વચ્ચે 전환 કરો. પટ્ટી પર લાંબા સમય સુધી દબાવો અને પૃષ્ઠો ઝડપથી ફ્લિપ કરવા માટે સરકાવો.</string>
+    <string name="tut40_sn_pages_text">નીચેના બાર વડે પૃષ્ઠો ઉમેરો અને તેમની વચ્ચે સ્વિચ કરો. પૃષ્ઠોને ઝડપથી ફેરવવા માટે બારને લાંબા સમય સુધી દબાવી રાખો અને સ્લાઇડ કરો.</string>
     <string name="tut40_sn_pdf">PDF તરીકે સાચવો</string>
     <string name="tut40_sn_pdf_text">⋮ મેનુમાંથી તમારી નોંધોને PDF માં ફેરવો. પૃષ્ઠ સેટિંગ્સમાં તમે પૃષ્ઠ નંબરો, હેડર અને ફુટર ઉમેરી શકો છો, અને સાચવતી વખતે તમે ફોલ્ડર પસંદ કરી શકો છો.</string>
     <string name="tut40_kids_ruler">ફૂટલ (પટ્ટી)</string>
@@ -2249,7 +2249,7 @@
     <string name="v44_kids_lock_desc">ચાલુ હોય ત્યારે, માત્ર બાળકો માટેનો ડ્રોઇંગ મોડ જ દેખાય છે; અન્ય કેનવાસ અને કેનવાસના પ્રકારો ખોલી શકાતા નથી. તે 12 વર્ષથી ઓછી ઉંમરના ખાતાઓ માટે આપમેળે ચાલુ થાય છે. તેને બંધ કરવા માટે પેરેન્ટ પિન જરૂરી છે.</string>
     <string name="v44_kids_lock_on">ચાઇલ્ડ લૉક ચાલુ છે</string>
     <string name="v44_kids_lock_on_text">માત્ર બાળકોનું ડ્રોઇંગ અને ડ્રોઇંગ ચેલેન્જ ઉપલબ્ધ છે. પિન વડે સેટિંગ્સમાં માતા-પિતા લૉક બંધ કરી શકે છે.</string>
-    <string name="v44_kids_lock_parent_pin">માતા-પિતા: લૉક管理 કરવા માટે 4-અંકનો પિન સેટ કરો.</string>
+    <string name="v44_kids_lock_parent_pin">વાલી: લૉક મેનેજ કરવા માટે 4-અંકનો PIN સેટ કરો.</string>
     <string name="v44_pin_title_set">પિતૃ પિન સેટ કરો</string>
     <string name="v44_pin_title_disable">ચાઇલ્ડ લૉક બંધ કરો</string>
     <string name="v44_pin_title_change">પિન બદલો</string>
@@ -2336,8 +2336,8 @@
     <string name="v45_param_no_match">સૂત્ર આ આકારમાં ફિટ બેસતું નથી</string>
     <string name="v45_math_empty">સૂત્ર ખાલી છે</string>
     <string name="v45_math_unexpected">અનપેક્ષિત “%1$s” (અક્ષર %2$d)</string>
-    <string name="v45_math_parenthesis">મેળ ન ખાતો કૌસ (अक्षर %1$d)</string>
-    <string name="v45_math_missing">ખોટતી ઓપરેન્ડ (अक्षर %1$d)</string>
+    <string name="v45_math_parenthesis">અસંગત કૌંસ (અક્ષર %1$d)</string>
+    <string name="v45_math_missing">ઓપરન્ડ ખૂટે છે (અક્ષર %1$d)</string>
     <string name="v45_math_unknown">અજ્ઞાત નામ: %1$s</string>
     <string name="v45_math_arguments">%1$s માટે દલીલોની ખોટી સંખ્યા</string>
     <string name="v45_math_div_zero">શૂન્ય દ્વારા વિભાજન: પરિણામ અનિશ્ચિત છે</string>
@@ -2627,7 +2627,7 @@
     <string name="v51_temp_image_save">નોંધમાં સાચવો</string>
     <string name="v51_share_this_device">આ ઉપકરણ</string>
     <string name="v51_share_device_name">ઉપકરણનું નામ</string>
-    <string name="v51_share_device_name_hint">অন্য ઉપકરણો તમને આ નામથી જુએ છે</string>
+    <string name="v51_share_device_name_hint">અન્ય ઉપકરણો તમને આ નામથી જુએ છે</string>
     <string name="v51_share_rename">નામ બદલો</string>
     <string name="v51_share_visible">દૃશ્યમાન · નજીકના ઉપકરણો શોધી રહ્યા છીએ</string>
     <string name="v51_share_off">દૃશ્યમાન નથી</string>
@@ -2956,7 +2956,7 @@
     <string name="v53_tone_scale">માપ બદલો</string>
     <string name="v53_tone_settings">સેટિંગ્સ</string>
     <string name="v53_tone_skin">ત્વચાનો ટૉન</string>
-    <string name="v53_tone_skin_use">წვრილი ટપકાં: ચહેરો અને ત્વચા શેડિંગ</string>
+    <string name="v53_tone_skin_use">ઝીણા ટપકાં: ચહેરો અને ત્વચા શેડિંગ</string>
     <string name="v53_tone_sky">આકાશ ગ્રેડિયન્ટ</string>
     <string name="v53_tone_sky_use">નીચે તરફ ઝાંખા થતા ટપકાં: આકાશ, પ્રકાશ પતન</string>
     <string name="v53_tone_soft_shadow">નરમ પડછાયો</string>
@@ -2979,7 +2979,7 @@
     <string name="v53_sg_bicycle">સાયકલ</string>
     <string name="v53_sg_bird_fly">પક્ષી (ઉડતું)</string>
     <string name="v53_sg_box_1p">બૉક્સ (એક-બિંદુ)</string>
-    <string name="v53_sg_butterfly">پતંગિયું</string>
+    <string name="v53_sg_butterfly">પતંગિયું</string>
     <string name="v53_sg_camera">કૅમેરા</string>
     <string name="v53_sg_cat_walk">બિલાડી (ચાલી રહી છે)</string>
     <string name="v53_sg_clock">ઘડિયાળ</string>
@@ -3208,7 +3208,7 @@
     <string name="v56_ca_reset">રીસેટ કરો</string>
     <string name="v56_ca_apply">લાગુ કરો</string>
     <string name="v56_layer_colors">લેયરના રંગો · %1$s</string>
-    <string name="v56_layer_colors_locked">স্তর લૉક થયેલ છે. રંગો સમાયોજિત કરવા માટે તેને અનલૉક કરો.</string>
+    <string name="v56_layer_colors_locked">લેયર લૉક કરેલું છે. રંગો ગોઠવવા માટે તેને અનલૉક કરો.</string>
     <string name="v56_color_adjust">રંગ સમાયોજનો</string>
     <string name="v56_help_color_adjust">હ્યુ/સેચ્યુરેશન, કલર બેલેન્સ અને કર્વ્સ વડે પસંદ કરેલા તત્વોના રંગો બદલે છે. છબીઓ પિક્સલ દ્વારા પિક્સલ પ્રક્રિયા કરવામાં આવે છે.</string>
     <string name="v56_layer_pick">પસંદ કરો</string>
@@ -3359,7 +3359,7 @@
     <string name="v56_m3_my_drawings">મારા 3B રેખાચિત્રો</string>
     <string name="v56_m3_list_hint">તમારા 3B રેખાચિત્રો અહીં છે. કાઢી નાખવા માટે લાંબા સમય સુધી દબાવો.</string>
     <string name="v56_m3_new_drawing">નવું 3B રેખાચિત્ર</string>
-    <string name="v56_m3_list_empty">હji કોઈ 3D રેખાચ dibujo નથી. \"નવું 3D રેખાચિત્ર\" થી શરૂ કરો.</string>
+    <string name="v56_m3_list_empty">હજુ સુધી કોઈ 3D ડ્રોઇંગ નથી. \"નવું 3D ડ્રોઇંગ\" થી પ્રારંભ કરો.</string>
     <string name="sk3_title">3D ડ્રોઇંગ</string>
     <string name="sk3_mode_draw">ડોઇંગ કરો</string>
     <string name="sk3_mode_plane">પ્લેન</string>
@@ -3382,7 +3382,7 @@
     <string name="sk3_xf_move">ખસેડો</string>
     <string name="sk3_xf_rotate">ફેરવો</string>
     <string name="sk3_xf_scale">માપ બદલો</string>
-    <string name="sk3_flip">ઉલਟાવો</string>
+    <string name="sk3_flip">ફ્લિપ કરો</string>
     <string name="sk3_duplicate">ડુપ્લિકેટ</string>
     <string name="sk3_delete">કાઢી નાખો</string>
     <string name="sk3_select_all">બધા પસંદ કરો</string>
@@ -3550,7 +3550,7 @@
     <string name="v58_sk_color_jitter">રંગ જિટર</string>
     <string name="v58_sk_fall_off">આછું થવું</string>
     <string name="v58_sk_speed_size">ઝડપ → પાતળું</string>
-    <string name="v58_sk_facing_plane">સطح પર સપાટ</string>
+    <string name="v58_sk_facing_plane">સમતલ પર સપાટ</string>
     <string name="v58_sk_more">વધુ સેટિંગ્સ</string>
     <string name="v58_sk_reset">રીસેટ કરો</string>
     <string name="v58_sk_guides">માર્ગદર્શિકાઓ</string>
@@ -3643,7 +3643,7 @@
     <string name="v59_sk_sec_color">રંગ</string>
     <string name="v59_sk_tilt_color">બીજા રંગ તરફ નમો</string>
     <string name="v59_sk_second_color">બીજો રંગ</string>
-    <string name="v59_sk_second_auto">स्वचालित</string>
+    <string name="v59_sk_second_auto">સ્વચાલિત</string>
     <string name="v59_sk_sec_wet">ભીનું મિશ્રણ</string>
     <string name="v59_sk_wet_edge">ભીની ધાર</string>
     <string name="v59_sk_burnt_edge">બળેલી ધાર</string>
@@ -4163,7 +4163,7 @@
     <string name="v64_sci_too_large">અણુ દોરવા માટે ખૂબ મોટો છે</string>
     <string name="v64_sci_charge">આયનનો વીજભાર માળખા સાથે મેળ ખાતો નથી</string>
     <string name="v64_sci_unknown_name">આ નામ ઓળખાયું નથી</string>
-    <string name="v64_sci_why_syntax">આ કેરેક્ટરનો ઉપયોગ મોલેક્યુલર ફોર્મ્યુલા, કન્ડેન્स्ड ફોર્મ્યુલા અથવા SMILES માં થતો નથી.</string>
+    <string name="v64_sci_why_syntax">આ અક્ષર મોલેક્યુલર ફોર્મ્યુલા, કન્ડેન્સ્ડ ફોર્મ્યુલા અથવા SMILES માં વપરાતો નથી.</string>
     <string name="v64_sci_why_symbol">એલિમેન્ટ સંક્ષિપ્ત રૂપો કેપિટલ અક્ષરથી શરૂ થાય છે; બીજો અક્ષર, જો કોઈ હોય, તો નાનો હોય છે (Cl, Na, Fe).</string>
     <string name="v64_sci_why_bracket">SMILES માં, B, C, N, O, P, S, F, Cl, Br અને I સિવાયના તત્વો ચોરસ કૌંસમાં લખવામાં આવે છે: [Na], [Fe].</string>
     <string name="v64_sci_why_valence">%1$s અણુ %2$s બોન્ડ બનાવે છે; તે બનાવી શકે છે: %3$s.</string>
@@ -4176,10 +4176,10 @@
     <string name="v64_sci_try">આ પ્રયાસ કરો:</string>
     <string name="v64_sci_note_isomer">મોલેક્યુલર ફોર્મ્યુલામાંથી એક ઉદાહરણ માળખું દોરવામાં આવ્યું હતું; અન્ય આઇસોમર્સ હોઈ શકે છે.</string>
     <string name="v64_sci_note_stereo">કાઇરલ (@) અને સિસ/ટ્રાન્સ (/ \\) ચિહ્નો વાંચવામાં આવ્યા હતા પરંતુ ડ્રોઇંગમાં દેખાતા નથી.</string>
-    <string name="v64_sci_note_large">મોટો અણુ: σકેલેટલ દૃશ્ય વાંચવામાં સરળ છે.</string>
+    <string name="v64_sci_note_large">મોટો પરમાણુ: સ્કેલેટલ વ્યૂ વાંચવામાં વધુ સરળ છે.</string>
     <string name="v64_sci_note_approx">કેટલાક તત્વોની વેલેન્સ અને કદ આશરે છે.</string>
     <string name="v64_sci_support_title">શું સપોર્ટેડ છે?</string>
-    <string name="v64_sci_support_body">ઇનપુટ: જાણીતું નામ (ઇથેનોલ, કેફીન), મોલેક્યુલર ફોર્મ્યુલા (C2H6O), કન્ડેન્स्ड ફોર્મ્યુલા (CH3CH2OH) અથવા SMILES (CCO, c1ccccc1). તત્વો: બધા 118 તત્વો; SMILES માં, B, C, N, O, P, S, F, Cl, Br, I સિવાયના તત્વો ચોરસ કૌંસમાં જાય છે ([Na+]). મર્યાદા: 120 ભારે અણુઓ. કાઇરલ અને સિસ/ટ્રાન્સ ચિહ્નો વાંચવામાં આવે છે પરંતુ દોરવામાં આવતા નથી.</string>
+    <string name="v64_sci_support_body">ઇનપુટ: જાણીતું નામ (ethanol, caffeine), મોલેક્યુલર ફોર્મ્યુલા (C2H6O), કન્ડેન્સ્ડ ફોર્મ્યુલા (CH3CH2OH) અથવા SMILES (CCO, c1ccccc1). તત્વો: તમામ 118 તત્વો; SMILES માં B, C, N, O, P, S, F, Cl, Br, I સિવાયના તત્વો ચોરસ કૌંસમાં ([Na+]) આવે છે. મર્યાદા: 120 ભારે અણુઓ. ચાઇરલ અને cis/trans ચિહ્નો વંચાય છે પરંતુ દોરાતા નથી.</string>
     <string name="v64_sci_close">બંધ કરો</string>
     <string name="v64_param_help">%1$s વિશે</string>
     <string name="v64_param_help_range">%1$s માટે માન્ય શ્રેણી: %2$s – %3$s %4$s</string>
@@ -4263,7 +4263,7 @@
     <string name="v64_pa_none">એનિમેશન વગર પૃષ્ઠ પર કંઈપણ હલતું નથી. છબી અથવા PDF તરીકે સેવ કરવું વધુ યોગ્ય છે.</string>
     <string name="v64_pa_as_image">છબી તરીકે સાચવો</string>
     <string name="v64_pa_as_pdf">PDF તરીકે સાચવો</string>
-    <string name="v64_pa_auto">स्वचालित</string>
+    <string name="v64_pa_auto">સ્વચાલિત</string>
     <string name="v64_pa_fps">ફ્રેમ રેટ</string>
     <string name="v64_pa_fps_n">%1$d fps</string>
     <string name="v64_pa_loop">હંમેશા લૂપ કરો</string>

@@ -12,7 +12,7 @@
 "ios.inbox.update_text": "განაახლეთ App Store-იდან, რომ ნახოთ რა არის ახალი.",
 "ios.privacy.options": "კონფიდენციალურობის პარამეტრები",
 "ios.settings.title": "პარამეტრები",
-"ios.signin.not_configured": "შესვლა არ არის კონფიგურირებული ამ сборке-ში (აკლია GoogleService-Info.plist).",
+"ios.signin.not_configured": "შესვლა ამ ვერსიაში კონფიგურირებული არ არის (GoogleService-Info.plist აკლია).",
 "ios.signin.title": "ანგარიში",
 "ios.sub.cross_platform": "შედით სისტემაში, რომ გამოიყენოთ Premium Android-ზე იმავე ანგარიშით; Android-ზე შეძენილი Premium აქაც მუშაობს.",
 "ios.sub.from_play": "ეს გამოწერა შეძენილია Android-ზე Google Play-ს მეშვეობით; გააუქმეთ ან შეცვალეთ გადახდა იქ.",

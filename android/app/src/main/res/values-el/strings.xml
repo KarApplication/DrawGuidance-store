@@ -892,7 +892,7 @@
     <string name="model3d_detail_mid">Μεσαία (5.000 τρίγωνα)</string>
     <string name="model3d_detail_high">Υψηλή (12.000 τρίγωνα)</string>
     <string name="model3d_export_image">Εξαγωγή ως εικόνα</string>
-    <string name="model3d_image_size">Μέγεθος (μακrυτερη πλευρά)</string>
+    <string name="model3d_image_size">Μέγεθος (μεγαλύτερη πλευρά)</string>
     <string name="model3d_image_limit">Το πολύ %d px σε αυτή τη συσκευή</string>
     <string name="model3d_image_aspect">Αναλογία διαστάσεων</string>
     <string name="model3d_image_square">Τετράγωνο</string>
@@ -2561,7 +2561,7 @@
     <string name="v51_aspect">Αναλογία διαστάσεων</string>
     <string name="v51_angle">Γωνία</string>
     <string name="v51_rotation">Περιστροφή</string>
-    <string name="v51_roundness">Στρογγylότητα</string>
+    <string name="v51_roundness">Στρογγυλάδα</string>
     <string name="v51_tip_shape">Σχήμα μύτης</string>
     <string name="v51_edge">Αιχμηρότητα ακμών</string>
     <string name="v51_density">Πυκνότητα</string>
@@ -2705,7 +2705,7 @@
     <string name="v52_home_practice_simple_hint">Ασκήσεις σχεδίασης βήμα προς βήμα με καλλιτεχνική σχεδίαση</string>
     <string name="v52_home_practice_advanced_hint">Όλες οι ασκήσεις με προηγμένη σχεδίαση</string>
     <string name="v52_temp_shape_name">Επεξεργασία σχήματος (προσωρινή)</string>
-    <string name="v52_temp_shape_hint">Επεξεργάζεστε το σχήμα σε λειτουργία προηγμένης σχεδίασης. Πατήστε Αποθήκευση για να τοποθετήσετε τα πάντα σε αυτόν τον καμβά στη θέση του σχήματος στη σημείωσه‌ای σας· αποχωρήστε χωρίς αποθήκευση για να απορρίψετε τις αλλαγές.</string>
+    <string name="v52_temp_shape_hint">Επεξεργάζεστε το σχήμα σε προηγμένη λειτουργία σχεδίασης. Πατήστε Αποθήκευση για να αντικαταστήσετε το σχήμα στη σημείωσή σας με ό,τι υπάρχει σε αυτόν τον καμβά. Αποχωρήστε χωρίς αποθήκευση για απόρριψη των αλλαγών.</string>
     <string name="v52_temp_shape_save">Αποθήκευση και επιστροφή στη σημείωση</string>
     <string name="v52_temp_shape_saved">Το σχήμα εππέστρεψε στη σημείωση</string>
     <string name="v52_temp_edit_failed">Δεν ήταν δυνατό το άνοιγμα για επεξεργασία</string>
@@ -2722,11 +2722,11 @@
     <string name="v52_helper_center">Κεντράρισμα</string>
     <string name="v52_helper_preview">Έλεγχος προεπισκόπησης</string>
     <string name="v52_helper_preview_hint">Μια μικρή προεπισκόπηση στη γωνία: δείτε το σχέδιό σας με φρέσκια ματιά και εντοπίστε λάθη.</string>
-    <string name="v52_helper_mirror">Καθρεφtιζόμενη προβολή</string>
+    <string name="v52_helper_mirror">Κατοπτρική προβολή</string>
     <string name="v52_helper_mirror_hint">Μια οριζόντια αναστραμμένη προβολή κάνει τα σφάλματα αναλογίας και συμμετρίας να ξεχωρίζουν.</string>
     <string name="v52_helper_gray">Κλίμακα του γκρι (τόνοι)</string>
     <string name="v52_helper_gray_hint">Ελέγξτε την ισορροπία φωτεινών και σκοτεινών τόνων χωρίς χρώμα.</string>
-    <string name="v52_helper_preview_both">Καθρεφtισμένο · κλίμακα του γκρι</string>
+    <string name="v52_helper_preview_both">Κατοπτρική · κλίμακα του γκρι</string>
     <string name="v52_share_links_title">Κοινοποίηση και ζωντανή μετάδοση</string>
     <string name="v52_share_links_hint">Στείλτε καμβάδες σε συσκευές στο ίδιο Wi-Fi ή μεταδώστε ζωντανά καμβάδες σχεδίασης, σημειώσεων και κόμικς. Οι ρυθμίσεις βρίσκονται στην καρτέλα Σύνδεση.</string>
     <string name="v52_add_graph">Προσθήκη γραφήματος</string>
@@ -2934,7 +2934,7 @@
     <string name="v53_tone_glow">Λάμψη</string>
     <string name="v53_tone_glow_use">Ακτινικός τόνος με ανοιχτό κέντρο: φως, εστίαση, μαγεία</string>
     <string name="v53_tone_hatch">Σταυρωτή διαγράμμιση</string>
-    <string name="v53_tone_hatch_use">Διασταurούμενες γραμμές: βαθιά σκιά, κλασικό στυλ</string>
+    <string name="v53_tone_hatch_use">Διασταυρούμενες γραμμές: βαθιά σκίαση, κλασικό στιλ</string>
     <string name="v53_tone_hearts">Καρδιές</string>
     <string name="v53_tone_hearts_use">Αγάπη, έρωτας</string>
     <string name="v53_tone_insert">Εισαγωγή περιοχής</string>
@@ -2982,10 +2982,10 @@
     <string name="v53_sg_butterfly">Πεταλούδα</string>
     <string name="v53_sg_camera">Φωτογραφική μηχανή</string>
     <string name="v53_sg_cat_walk">Γάτα (σε κίνηση)</string>
-    <string name="v53_sg_clock">Роλόι</string>
+    <string name="v53_sg_clock">Ρολόι</string>
     <string name="v53_sg_cow">Αγελάδα</string>
     <string name="v53_sg_cylinder_lying">Ξαπλωμένος κύλινδρος</string>
-    <string name="v53_sg_dog_sit">Скоgos (καθιστός)</string>
+    <string name="v53_sg_dog_sit">Σκύλος (καθιστός)</string>
     <string name="v53_sg_dragon">Δράκος</string>
     <string name="v53_sg_elephant">Ελέφαντας</string>
     <string name="v53_sg_face_3q">Πρόσωπο (τριών τετάρτων)</string>
@@ -2999,13 +2999,13 @@
     <string name="v53_sg_laptop">Φορητός υπολογιστής</string>
     <string name="v53_sg_rabbit">Κουνέλι</string>
     <string name="v53_sg_rose">Τριαντάφυλλο</string>
-    <string name="v53_sg_ship">Пλοίο</string>
+    <string name="v53_sg_ship">Πλοίο</string>
     <string name="v53_sg_sofa">Καναπές</string>
     <string name="v53_sg_street_1p">Δρόμος (ένα σημείο φυγής)</string>
     <string name="v53_sg_teapot">Τσαγιέρα</string>
     <string name="v53_sg_tower">Πύργος</string>
     <string name="v53_sg_umbrella">Ομπρέλα</string>
-    <string name="v53_sg_wine_glass">Поτήρι με πόδι</string>
+    <string name="v53_sg_wine_glass">Ποτήρι με πόδι</string>
     <string name="v54_image_err_suspicious">Αυτό το αρχείο δεν είναι ασφαλής εικόνα: περιέχει κώδικα ή άλλο αρχείο. Δεν προστέθηκε.</string>
     <string name="v54_image_err_too_large">Το αρχείο είναι πολύ μεγάλο: %1$s. Το μέγιστο είναι 10 MB.</string>
     <string name="v54_image_warn_near_limit">Το αρχείο πλησιάζει το όριο των 10 MB (%1$s).</string>
@@ -3067,7 +3067,7 @@
     <string name="v56_wand_tolerance">Ανοχή %1$d%%</string>
     <string name="v56_area_title">Περιοχή επιλογής</string>
     <string name="v56_area_invert">Αντιστροφή</string>
-    <string name="v56_area_feather">Φτερώing %1$d px</string>
+    <string name="v56_area_feather">Απαλότητα %1$d px</string>
     <string name="v56_area_grow">Επέκταση</string>
     <string name="v56_area_shrink">Σύμπτυξη</string>
     <string name="v56_area_fill">Γέμισμα</string>
@@ -3097,7 +3097,7 @@
     <string name="v56_help_quick_all">Ανοίγει το παράθυρο πινέλων με όλα τα πινέλα.</string>
     <string name="v56_help_quick_color">Ανοίγει την παλέτα χρωμάτων· χρησιμοποιήστε το σταγονόμετρο για να επιλέξετε χρώμα από τον καμβά.</string>
     <string name="v56_help_quick_pin">Καρφιτσώνει το πινέλο στη γρήγορη λωρίδα (έως 6). Πατήστε για να επιλέξετε το πινέλο.</string>
-    <string name="v56_help_quick_unpin">Αφαιρεί το πινέλο από τα καρφιצωμένα. Πατήστε για να επιλέξετε το πινέλο.</string>
+    <string name="v56_help_quick_unpin">Αφαιρεί το πινέλο από τα καρφιτσωμένα. Πατήστε για να επιλέξετε το πινέλο.</string>
     <string name="v56_grain_title">Κόκκος</string>
     <string name="v56_grain_hint">Η πινελιά πολλαπλασιάζεται με την επιλεγμένη υφή, αφήνοντας κενά σαν δόντι χαρτιού.</string>
     <string name="v56_grain_none">Κανένα</string>
@@ -3616,7 +3616,7 @@
     <string name="v59_ex_layer_details">Λεπτομέρειες</string>
     <string name="v59_sk_sec_tip">Συμβουλή</string>
     <string name="v59_sk_hardness">Σκληρότητα άκρων</string>
-    <string name="v59_sk_roundness">Στρογγylότητα</string>
+    <string name="v59_sk_roundness">Στρογγυλάδα</string>
     <string name="v59_sk_tip_angle">Γωνία μύτης</string>
     <string name="v59_sk_sec_grain">Κόκκος</string>
     <string name="v59_sk_grain_none">Κανένα</string>
@@ -4032,7 +4032,7 @@
     <string name="v64_vt_close_polygon">Κλείσιμο και επιλογή</string>
     <string name="v64_vt_undo_point">Αφαίρεση τελευταίου σημείου</string>
     <string name="v64_vt_stop">Διακοπή εργαλείου</string>
-    <string name="v64_vt_hint_brush">Σύρετε πάνω στα επιλεγμένα διανυστικά σχέδια (όλα τα διανυστικά σχέдия στη σελίδα εάν δεν έχει επιλεγεί τίποτα). Κάθε σύρσιμο αποτελεί ένα βήμα αναίρεσης.</string>
+    <string name="v64_vt_hint_brush">Σύρετε πάνω από τα επιλεγμένα διανυσματικά σχέδια (όλα τα διανυσματικά σχέδια στη σελίδα εάν δεν έχει επιλεγεί τίποτα). Κάθε σύρσιμο αποτελεί ένα βήμα αναίρεσης.</string>
     <string name="v64_vt_hint_pencil">Ελεύθερη σχεδίαση: η διαδρομή εξομαλύνεται και απλοποιείται. Ξεκινήστε στο τέλος μιας ανοιχτής διαδρομής για να την επεκτείνετε.</string>
     <string name="v64_vt_hint_circle">Πατήστε τρία σημεία: ο κύκλος περνά και από τα τρία. Μετά από δύο σημεία, σύρετε το τρίτο για προεπισκόπηση.</string>
     <string name="v64_vt_hint_poly">Πατήστε τις γωνίες· πατήστε το πρώτο σημείο για να κλείσετε το λάσο και να επιλέξετε ό,τι βρίσκεται μέσα.</string>
@@ -4109,7 +4109,7 @@
     <string name="v64_at_freehand">Ελεύθερη διαδρομή</string>
     <string name="v64_at_dynamic">Δυναμικό πινέλο</string>
     <string name="v64_at_dynamic_hint">Με το δυναμικό πινέλο, οι γραμμές γίνονται λεπτότερες όταν σχεδιάζονται γρήγορα και παχύτερες όταν σχεδιάζονται αργά.</string>
-    <string name="v64_help_vector_tools">Πινέλα αναδιαμόρφωσης, διανυσματικό μολύβι, κύκλος καμπylότητας, λάσα και ένωση διαδρομών.</string>
+    <string name="v64_help_vector_tools">Πινέλα αναδιαμόρφωσης, διανυσματικό μολύβι, κύκλος καμπυλότητας, λάσο και ένωση μονοπατιών.</string>
     <string name="v64_help_artistic">Γραμμή, έλλειψη, ορθογώνιο, πολύγωνο, πολυγραμμή, καμπύλη Bézier, ελεύθερη διαδρομή και δυναμικό πινέλο.</string>
     <string name="v64_bucket_hint">Επιλέξτε ένα χρώμα και, στη συνέχεια, πατήστε το στοιχείο για να το χρωματίσετε. Το στοιχείο που πατάτε επιλέγεται πρώτα και μετά χρωματίζεται· ένα κλειστό σχέδιο με πένα γεμίζει στο εσωτερικό του. Πατήστε σε ένα κενό σημείο για να χρωματίσετε το φόντο.</string>
     <string name="v64_gradient_tool">Γραμμική διαβάθμιση</string>
