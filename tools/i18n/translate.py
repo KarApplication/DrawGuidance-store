@@ -25,6 +25,7 @@ import subprocess
 import sys
 import threading
 import time
+import unicodedata
 import xml.etree.ElementTree as ET
 
 import generate as G
@@ -65,6 +66,12 @@ def unesc(s):
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "\\'").replace('"', '\\"')
     return "\\" + s if s[:1] in "@?" else s
+
+
+def clean(s):
+    """Modelin eklediği kaçışlar atılır; tek kalan ters bölü çiftlenir (yoksa aapt "Invalid unicode escape" ile durur)."""
+    s = ANDROID_ESC.sub(r"\1", s)
+    return re.sub(r"\\\\|\\[nt]|\\", lambda m: m[0] if len(m[0]) > 1 else "\\\\", s)
 
 
 def xml_strings(d):
@@ -209,13 +216,55 @@ def prompt(lang):
         % (lang["english"], lang["name"], lang["tag"], ", written in " + note if note else ""))
 
 
-def parse(text, batch):
+ALPHABETS = {"HIRAGANA": "CJK", "KATAKANA": "CJK", "KATAKANA-HIRAGANA": "CJK"}
+
+
+def alphabet(c):
+    return ALPHABETS.get(n := unicodedata.name(c, "").split(" ")[0], n)
+
+
+HOMOGLYPH = dict(zip("aceopxyhiəAECOPXHBKMT", "асеорхуһіәАЕСОРХНВКМТ"))
+
+
+def tidy(lang, v):
+    """Kiril yazılı dilde sözcüğün içine Latin eşi yazılmış harf (ör. Buryatça "Загааhан") Kirile çevrilir."""
+    if alphabet(lang["name"][0]) != "CYRILLIC":
+        return v
+    return re.sub(r"(?<=[\u0400-\u04ff])[%s]|(?<!\\)[%s](?=[\u0400-\u04ff])" % (("".join(HOMOGLYPH),) * 2), lambda m: HOMOGLYPH[m[0]], v)
+
+
+def own_script(lang, k, v):
+    """Model az kaynaklı dillerde ara sıra başka alfabeden harf katar (ör. Laocaya Tayca). Dilin alfabesi kendi adından
+    bilinir; Latin yalnız ayrı sözcükse (marka, biçim adı) kabul edilir, kaynakta geçen harfler (formül) serbesttir."""
+    main = next(alphabet(c) for c in lang["name"] if c.isalpha() and alphabet(c) not in ("MODIFIER", ""))
+    before = ""
+    for c in v.replace("\\n", " "):
+        kind = alphabet(c) if c.isalpha() else ""
+        if kind in OTHER and kind != main and c not in k:
+            return False
+        if main != "LATIN" and {kind, before} == {main, "LATIN"} and "a" <= c <= "z" and c not in k and main != "CJK":
+            return False
+        before = kind
+    return True
+
+
+OTHER = set("""CJK HANGUL THAI LAO KHMER MYANMAR TIBETAN DEVANAGARI BENGALI GURMUKHI GUJARATI ORIYA TAMIL TELUGU KANNADA MALAYALAM SINHALA
+GEORGIAN ARMENIAN HEBREW ARABIC CYRILLIC GREEK ETHIOPIC THAANA MEETEI""".split())
+
+
+def valid(k, v, lang):
+    """Yer tutucular, satır sonları ve başıboş % işareti kaynaktaki gibi (yoksa biçimleme ya da aapt hata verir); alfabe doğru."""
+    return bool(v) and own_script(lang, k, v) and ph(v) == ph(k) and v.count("\\n") == k.count("\\n") and "\t" not in v and len(v) < len(k) * 6 + 60 and \
+        PH.sub("", v).count("%") <= PH.sub("", k).count("%")
+
+
+def parse(text, batch, lang):
     got = {}
     for line in text.replace("\r", "").split("\n"):
         m = re.match(r"\s*(\d+)\|(.*)$", line)
         if m and int(m[1]) < len(batch):
-            got[batch[int(m[1])]] = re.sub(r"\s*⟦.*?⟧\s*$", "", m[2]).strip()
-    return {k: v for k, v in got.items() if v and ph(v) == ph(k) and v.count("\\n") == k.count("\\n") and "\t" not in v and len(v) < len(k) * 6 + 60}
+            got[batch[int(m[1])]] = tidy(lang, re.sub(r"\s*⟦.*?⟧\s*$", "", m[2]).strip())
+    return {k: v for k, v in got.items() if valid(k, v, lang)}
 
 
 def ask(args, meter, lang, model, batch, src):
@@ -233,18 +282,21 @@ def ask(args, meter, lang, model, batch, src):
         text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought"))
     except (KeyError, IndexError):
         return {}
-    return parse(text, batch)
+    return parse(text, batch, lang)
 
 
 def language(args, meter, pool, lang, src):
     path = os.path.join(args.tm, lang["code"] + ".json")
     tm = json.load(open(path, encoding="utf8")) if os.path.exists(path) else {}
+    tm = {k: tidy(lang, v) for k, v in tm.items()}
+    tm = {k: v for k, v in tm.items() if k not in src or valid(k, v, lang)}
     lock = threading.Lock()
     for rnd in range(args.rounds):
         todo = [s for s in src if s not in tm]
         if not todo or meter.over:
             break
-        model = LITE if lang["code"] in MAJOR and rnd < 3 else FLASH
+        # Hafif modelin ilk turda beceremediği metinler güçlü modele gider
+        model = LITE if lang["code"] in MAJOR and rnd < 1 and len(todo) > len(src) * 0.2 else FLASH
         size = [args.batch, 60, 25, 10, 4][min(rnd, 4)]
         futures = [pool.submit(ask, args, meter, lang, model, todo[i:i + size], src) for i in range(0, len(todo), size)]
         for n, f in enumerate(cf.as_completed(futures)):
@@ -269,13 +321,14 @@ def write(args, lang, src):
     path = os.path.join(args.tm, lang["code"] + ".json")
     if not os.path.exists(path):
         return False
-    tm = json.load(open(path, encoding="utf8"))
+    tm = {k: tidy(lang, v) for k, v in json.load(open(path, encoding="utf8")).items()}
+    tm = {k: v for k, v in tm.items() if valid(k, v, lang)}
     left = [s for s in src if s not in tm]
     if len(left) > len(src) * 0.005:
         return False
 
     def t(s):
-        return tm.get(s, s)
+        return clean(tm.get(s, s))
     d = G.values_dir(lang)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "strings.xml"), "w", encoding="utf8") as f:

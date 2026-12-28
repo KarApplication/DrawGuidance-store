@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">किन?</string>
     <string name="v64_sci_try">यो प्रयास गर्नुहोस्:</string>
     <string name="v64_sci_note_isomer">आणविक सूत्रबाट एउटा उदाहरण संरचना कोरिएको थियो; अन्य आइसोमरहरू हुन सक्छन्।</string>
-    <string name="v64_sci_note_stereo">कायरल (@) र cis/trans (/ \) चिन्हहरू पढिएका थिए तर रेखाचित्रमा देखाइएका छैनन्।</string>
+    <string name="v64_sci_note_stereo">कायरल (@) र cis/trans (/ \\) चिन्हहरू पढिएका थिए तर रेखाचित्रमा देखाइएका छैनन्।</string>
     <string name="v64_sci_note_large">ठूलो अणु: स्केलेटल दृश्य पढ्न सजिलो हुन्छ।</string>
     <string name="v64_sci_note_approx">केही एलिमेन्टहरूको भ्यालेन्स र आकार अनुमानित छन्।</string>
     <string name="v64_sci_support_title">के समर्थित छ?</string>

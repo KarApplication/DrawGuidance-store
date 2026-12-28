@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">ເປັນຫຍັງ?</string>
     <string name="v64_sci_try">ລອງອັນນີ້:</string>
     <string name="v64_sci_note_isomer">ໂຄງສ້າງຕົວຢ່າງນຶ່ງຖືກວາດຈາກສູດໂມເລກຸນ; ອີໂຊເມີ (isomers) ອື່ນໆອາດຈະມີຢູ່.</string>
-    <string name="v64_sci_note_stereo">ເຄື່ອງໝາຍໄຄຣອໍ (@) ແລະ ຊິສ/ທ્રાສ (/ \) ໄດ້ຖືກອ່ານແຕ່ບໍ່ໄດ້ສະແດງຢູ່ໃນຮູບວາດ.</string>
+    <string name="v64_sci_note_stereo">ເຄື່ອງໝາຍໄຄຣອໍ (@) ແລະ ຊິສ/ທ્રાສ (/ \\) ໄດ້ຖືກອ່ານແຕ່ບໍ່ໄດ້ສະແດງຢູ່ໃນຮູບວາດ.</string>
     <string name="v64_sci_note_large">ໂມເລກຸນໃຫຍ່: ມຸມມອງໂຄງສ້າງກະດູກແມ່ນອ່ານງ່າຍກວ່າ.</string>
     <string name="v64_sci_note_approx">ຄ່າວາເລນ ແລະ ຂະໜາດຂອງບາງອົງປະກອບແມ່ນໂດຍປະມານ.</string>
     <string name="v64_sci_support_title">ຮອງຮັບຫຍັງແດ່?</string>

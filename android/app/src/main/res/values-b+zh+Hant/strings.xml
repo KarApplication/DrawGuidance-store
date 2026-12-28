@@ -4285,7 +4285,7 @@
     <string name="v64_pa_now">立即</string>
     <string name="v64_pa_delay_s">%1$d 秒後</string>
     <string name="v64_pa_save">儲存</string>
-    <string name="v64_pa_saved">已儲存至圖庫：%1$s（縮小 %2$d%）</string>
+    <string name="v64_pa_saved">Saved to the gallery: %1$s (%2$d percent smaller)</string>
     <string name="v64_pa_saved_n">已儲存 %1$d 個檔案至圖庫：%2$s</string>
     <string name="v64_pa_too_big">已儲存，但即使是最小設定也無法符合 %1$d MB 的限制 (%2$s)。請縮短持續時間或將頁面儲存為個別檔案。</string>
     <string name="v64_pa_failed">無法儲存動畫</string>

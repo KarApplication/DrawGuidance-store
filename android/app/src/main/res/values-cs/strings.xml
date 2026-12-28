@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Proč?</string>
     <string name="v64_sci_try">Zkuste toto:</string>
     <string name="v64_sci_note_isomer">Příklad struktury byl vykreslen z molekulárního vzorce; mohou existovat další izomery.</string>
-    <string name="v64_sci_note_stereo">Chirální (@) a cis/trans (/ \) značky byly přečteny, ale v kresbě nejsou zobrazeny.</string>
+    <string name="v64_sci_note_stereo">Chirální (@) a cis/trans (/ \\) značky byly přečteny, ale v kresbě nejsou zobrazeny.</string>
     <string name="v64_sci_note_large">Velká molekula: skeletální zobrazení je čitelnější.</string>
     <string name="v64_sci_note_approx">Valence a velikost některých prvků jsou přibližné.</string>
     <string name="v64_sci_support_title">Co je podporováno?</string>

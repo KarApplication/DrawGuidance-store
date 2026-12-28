@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Чому?</string>
     <string name="v64_sci_try">Спробуйте це:</string>
     <string name="v64_sci_note_isomer">Приклад структури був створений на основі молекулярної формули; можуть існувати інші ізомери.</string>
-    <string name="v64_sci_note_stereo">Хіральні (@) та цис/транс (/ \) позначки були прочитані, але не відображаються на малюнку.</string>
+    <string name="v64_sci_note_stereo">Хіральні (@) та цис/транс (/ \\) позначки були прочитані, але не відображаються на малюнку.</string>
     <string name="v64_sci_note_large">Велика молекула: скелетний вигляд легше читати.</string>
     <string name="v64_sci_note_approx">Валентність та розмір деяких елементів є приблизними.</string>
     <string name="v64_sci_support_title">Що підтримується?</string>

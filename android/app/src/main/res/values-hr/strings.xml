@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Zašto?</string>
     <string name="v64_sci_try">Pokušajte ovo:</string>
     <string name="v64_sci_note_isomer">Primjer strukture izveden je iz molekularne formule; mogu postojati i drugi izomeri.</string>
-    <string name="v64_sci_note_stereo">Kiralne (@) i cis/trans (/ \) oznake su pročitane, ali nisu prikazane na crtežu.</string>
+    <string name="v64_sci_note_stereo">Kiralne (@) i cis/trans (/ \\) oznake su pročitane, ali nisu prikazane na crtežu.</string>
     <string name="v64_sci_note_large">Velika molekula: skeletni prikaz je lakši za čitanje.</string>
     <string name="v64_sci_note_approx">Valencija i veličina nekih elemenata su približne.</string>
     <string name="v64_sci_support_title">Što je podržano?</string>

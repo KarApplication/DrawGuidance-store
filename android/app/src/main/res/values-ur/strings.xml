@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">کیوں؟</string>
     <string name="v64_sci_try">یہ آزمائیں:</string>
     <string name="v64_sci_note_isomer">مالیکیولر فارمولے سے ایک مثال کی ساخت تیار کی گئی تھی۔ دوسرے isomers موجود ہو سکتے ہیں۔</string>
-    <string name="v64_sci_note_stereo">چرال (@) اور سیس/ٹرانس (/ \) کے نشانات پڑھے گئے تھے لیکن ڈرائنگ میں نہیں دکھائے گئے ہیں۔</string>
+    <string name="v64_sci_note_stereo">چرال (@) اور سیس/ٹرانس (/ \\) کے نشانات پڑھے گئے تھے لیکن ڈرائنگ میں نہیں دکھائے گئے ہیں۔</string>
     <string name="v64_sci_note_large">بڑا مالیکیول: سکیلیٹل ویو پڑھنا آسان ہے۔</string>
     <string name="v64_sci_note_approx">کچھ عناصر کی قیمت اور سائز متوقع ہیں۔</string>
     <string name="v64_sci_support_title">کیا تعاون حاصل ہے؟</string>

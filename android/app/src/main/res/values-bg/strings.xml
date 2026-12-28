@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Защо?</string>
     <string name="v64_sci_try">Опитайте това:</string>
     <string name="v64_sci_note_isomer">Примерна структура беше начертана от молекулната формула; може да съществуват други изомери.</string>
-    <string name="v64_sci_note_stereo">Хирални (@) и цис/транс (/ \) маркери бяха прочетени, но не са показани в чертежа.</string>
+    <string name="v64_sci_note_stereo">Хирални (@) и цис/транс (/ \\) маркери бяха прочетени, но не са показани в чертежа.</string>
     <string name="v64_sci_note_large">Голяма молекула: скелетният изглед е по-лесен за четене.</string>
     <string name="v64_sci_note_approx">Валентността и размерът на някои елементи са приблизителни.</string>
     <string name="v64_sci_support_title">Какво се поддържа?</string>

@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">ဘာကြောင့်လဲ?</string>
     <string name="v64_sci_try">ဤသို့ စမ်းကြည့်ပါ-</string>
     <string name="v64_sci_note_isomer">နမူနာတည်ဆောက်ပုံတစ်ခုကို မော်လီကျူးဖော်မြူလာမှ ဆွဲယူထားခြင်းဖြစ်သည်၊ အခြား အိုင်ဆိုမာများ ရှိနိုင်ပါသည်။</string>
-    <string name="v64_sci_note_stereo">Chiral (@) နှင့် cis/trans (/ \) အမှတ်အသားများကို ဖတ်ရှုနိုင်သော်လည်း ပုံတွင် ပြသထားခြင်းမရှိပါ။</string>
+    <string name="v64_sci_note_stereo">Chiral (@) နှင့် cis/trans (/ \\) အမှတ်အသားများကို ဖတ်ရှုနိုင်သော်လည်း ပုံတွင် ပြသထားခြင်းမရှိပါ။</string>
     <string name="v64_sci_note_large">ကြီးမားသော မော်လီကျူး- အရိုးစုပုံစံဖြင့် ကြည့်ရှုခြင်းက ပို၍ဖတ်ရလွယ်ကူသည်။</string>
     <string name="v64_sci_note_approx">အချို့ဒြပ်စင်များ၏ ဓာတ်ပြုနိုင်စွမ်းနှင့် အရွယ်အစားမှာ ခန့်မှန်းခြေသာဖြစ်သည်။</string>
     <string name="v64_sci_support_title">ဘာတွေကို ပံ့ပိုးပေးသလဲ?</string>

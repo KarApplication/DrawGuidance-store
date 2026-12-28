@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Per què?</string>
     <string name="v64_sci_try">Prova això:</string>
     <string name="v64_sci_note_isomer">S\'ha dibuixat una estructura d\'exemple a partir de la fórmula molecular; poden existir altres isòmers.</string>
-    <string name="v64_sci_note_stereo">Les marques quirals (@) i cis/trans (/ \) s\'han llegit però no es mostren al dibuix.</string>
+    <string name="v64_sci_note_stereo">Les marques quirals (@) i cis/trans (/ \\) s\'han llegit però no es mostren al dibuix.</string>
     <string name="v64_sci_note_large">Molècula gran: la vista esquelètica és més fàcil de llegir.</string>
     <string name="v64_sci_note_approx">La valència i la mida d\'alguns elements són aproximades.</string>
     <string name="v64_sci_support_title">Què és compatible?</string>

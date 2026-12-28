@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">কেন?</string>
     <string name="v64_sci_try">এটি চেষ্টা করুন:</string>
     <string name="v64_sci_note_isomer">আণবিক সংকেত থেকে একটি উদাহরণ কাঠামো আঁকা হয়েছে; অন্যান্য আইসোমার থাকতে পারে।</string>
-    <string name="v64_sci_note_stereo">কাইরাল (@) এবং সিস/ট্রান্স (/ \) চিহ্নগুলো পড়া হয়েছে কিন্তু ড্রয়িংয়ে দেখানো হয়নি।</string>
+    <string name="v64_sci_note_stereo">কাইরাল (@) এবং সিস/ট্রান্স (/ \\) চিহ্নগুলো পড়া হয়েছে কিন্তু ড্রয়িংয়ে দেখানো হয়নি।</string>
     <string name="v64_sci_note_large">বড় অণু: কঙ্কাল দৃশ্যটি পড়া সহজ।</string>
     <string name="v64_sci_note_approx">কিছু এলিমেন্টের ভ্যালেন্স এবং আকার আনুমানিক।</string>
     <string name="v64_sci_support_title">কী কী সমর্থিত?</string>

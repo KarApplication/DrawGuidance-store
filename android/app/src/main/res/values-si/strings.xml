@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">ඇයි?</string>
     <string name="v64_sci_try">මෙය උත්සාහ කරන්න:</string>
     <string name="v64_sci_note_isomer">අණුක සූත්‍රයෙන් එක් උදාහරණ ව්‍යුහයක් අඳින ලදී; වෙනත් අයිසෝමර් පැවතිය හැක.</string>
-    <string name="v64_sci_note_stereo">චිරල් (@) සහ cis/trans (/ \) සලකුණු කියවන ලද නමුත් ඇඳීමේ පෙන්වා නැත.</string>
+    <string name="v64_sci_note_stereo">චිරල් (@) සහ cis/trans (/ \\) සලකුණු කියවන ලද නමුත් ඇඳීමේ පෙන්වා නැත.</string>
     <string name="v64_sci_note_large">විශාල අණුව: සැකිලි දර්ශනය කියවීමට පහසුය.</string>
     <string name="v64_sci_note_approx">සමහර මූලද්‍රව්‍යවල සංයුජතාව සහ ප්‍රමාණය ආසන්න වේ.</string>
     <string name="v64_sci_support_title">සහාය දක්වන්නේ මොනවාද?</string>

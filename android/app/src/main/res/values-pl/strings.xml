@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Dlaczego?</string>
     <string name="v64_sci_try">Spróbuj tego:</string>
     <string name="v64_sci_note_isomer">Przykładowa struktura została narysowana na podstawie wzoru cząsteczkowego; mogą istnieć inne izomery.</string>
-    <string name="v64_sci_note_stereo">Oznaczenia chiralności (@) oraz cis/trans (/ \) zostały odczytane, ale nie są pokazane na rysunku.</string>
+    <string name="v64_sci_note_stereo">Oznaczenia chiralności (@) oraz cis/trans (/ \\) zostały odczytane, ale nie są pokazane na rysunku.</string>
     <string name="v64_sci_note_large">Duża cząsteczka: widok szkieletowy jest łatwiejszy do odczytania.</string>
     <string name="v64_sci_note_approx">Wartościowość i rozmiar niektórych pierwiastków są przybliżone.</string>
     <string name="v64_sci_support_title">Co jest obsługiwane?</string>

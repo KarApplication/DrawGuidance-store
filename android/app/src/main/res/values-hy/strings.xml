@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Ինչո՞ւ:</string>
     <string name="v64_sci_try">Փորձեք սա՝</string>
     <string name="v64_sci_note_isomer">Օրինակելի կառուցվածքը գծվել է մոլեկուլային բանաձևից. կարող են գոյություն ունենալ այլ իզոմերներ:</string>
-    <string name="v64_sci_note_stereo">Քիրալ (@) և cis/trans (/ \) նշանները ընթերցվել են, բայց գծագրում չեն երևում:</string>
+    <string name="v64_sci_note_stereo">Քիրալ (@) և cis/trans (/ \\) նշանները ընթերցվել են, բայց գծագրում չեն երևում:</string>
     <string name="v64_sci_note_large">Մեծ մոլեկուլ. կմախքային տեսքն ավելի հեշտ է ընթերցվում:</string>
     <string name="v64_sci_note_approx">Որոշ տարրերի վալենտականությունը և չափը մոտավոր են:</string>
     <string name="v64_sci_support_title">Ի՞նչն է աջակցվում:</string>

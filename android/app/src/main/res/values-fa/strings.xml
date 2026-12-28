@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">چرا؟</string>
     <string name="v64_sci_try">این را امتحان کنید:</string>
     <string name="v64_sci_note_isomer">یک ساختار نمونه از فرمول مولکولی ترسیم شد؛ ممکن است ایزومرهای دیگری وجود داشته باشد.</string>
-    <string name="v64_sci_note_stereo">علائم کایرال (@) و سیس/ترانس (/ \) خوانده شدند اما در نقاشی نمایش داده نمی‌شوند.</string>
+    <string name="v64_sci_note_stereo">علائم کایرال (@) و سیس/ترانس (/ \\) خوانده شدند اما در نقاشی نمایش داده نمی‌شوند.</string>
     <string name="v64_sci_note_large">مولکول بزرگ: نمای اسکلتی خواندنش آسان‌تر است.</string>
     <string name="v64_sci_note_approx">ظرفیت و اندازه برخی عناصر تقریبی است.</string>
     <string name="v64_sci_support_title">چه چیزی پشتیبانی می‌شود؟</string>

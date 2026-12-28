@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Niyə?</string>
     <string name="v64_sci_try">Bunu sınayın:</string>
     <string name="v64_sci_note_isomer">Molekulyar düsturdan bir nümunə quruluş çəkilib; digər izomerlər mövcud ola bilər.</string>
-    <string name="v64_sci_note_stereo">Xiral (@) və cis/trans (/ \) işarələri oxundu, lakin çəkidə göstərilməyib.</string>
+    <string name="v64_sci_note_stereo">Xiral (@) və cis/trans (/ \\) işarələri oxundu, lakin çəkidə göstərilməyib.</string>
     <string name="v64_sci_note_large">Böyük molekul: skelet görünüşünü oxumaq daha asandır.</string>
     <string name="v64_sci_note_approx">Bəzi elementlərin valentliyi və ölçüsü təxminidir.</string>
     <string name="v64_sci_support_title">Nələr dəstəklənir?</string>

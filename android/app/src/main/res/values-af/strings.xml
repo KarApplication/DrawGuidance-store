@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Waarom?</string>
     <string name="v64_sci_try">Probeer dit:</string>
     <string name="v64_sci_note_isomer">Een voorbeeldstruktuur is uit die molekulêre formule geteken; ander isomere mag bestaan.</string>
-    <string name="v64_sci_note_stereo">Chirale (@) en cis/trans (/ \) merke is gelees, maar word nie in die tekening gewys nie.</string>
+    <string name="v64_sci_note_stereo">Chirale (@) en cis/trans (/ \\) merke is gelees, maar word nie in die tekening gewys nie.</string>
     <string name="v64_sci_note_large">Groot molekule: die skeletale aansig is makliker om te lees.</string>
     <string name="v64_sci_note_approx">Valensie en grootte van sommige elemente is benaderd.</string>
     <string name="v64_sci_support_title">Wat word ondersteun?</string>

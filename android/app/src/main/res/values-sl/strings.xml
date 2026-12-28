@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Zakaj?</string>
     <string name="v64_sci_try">Poskusite to:</string>
     <string name="v64_sci_note_isomer">Primer strukture je bil narisan iz molekulske formule; morda obstajajo drugi izomeri.</string>
-    <string name="v64_sci_note_stereo">Kiralne (@) in cis/trans (/ \) oznake so bile prebrane, vendar niso prikazane na risbi.</string>
+    <string name="v64_sci_note_stereo">Kiralne (@) in cis/trans (/ \\) oznake so bile prebrane, vendar niso prikazane na risbi.</string>
     <string name="v64_sci_note_large">Velika molekula: skeletni prikaz je lažje berljiv.</string>
     <string name="v64_sci_note_approx">Valenca in velikost nekaterih elementov sta približni.</string>
     <string name="v64_sci_support_title">Kaj je podprto?</string>

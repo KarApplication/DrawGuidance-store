@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Яагаад?</string>
     <string name="v64_sci_try">Үүнийг оролдоод үзээрэй:</string>
     <string name="v64_sci_note_isomer">Молекулын томьёоноос нэг жишээ бүтцийг зурсан; бусад изомерууд байж болно.</string>
-    <string name="v64_sci_note_stereo">Хирал (@) болон цис/транс (/ \) тэмдэглэгээг уншсан боловч зураг дээр харуулаагүй.</string>
+    <string name="v64_sci_note_stereo">Хирал (@) болон цис/транс (/ \\) тэмдэглэгээг уншсан боловч зураг дээр харуулаагүй.</string>
     <string name="v64_sci_note_large">Том молекул: араг ясан бүтэц нь уншихад хялбар.</string>
     <string name="v64_sci_note_approx">Зарим элементийн валент болон хэмжээ нь ойролцоо байна.</string>
     <string name="v64_sci_support_title">Юуг дэмждэг вэ?</string>

@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Warum?</string>
     <string name="v64_sci_try">Versuchen Sie dies:</string>
     <string name="v64_sci_note_isomer">Eine Beispielstruktur wurde aus der Summenformel gezeichnet; andere Isomere könnten existieren.</string>
-    <string name="v64_sci_note_stereo">Chirale (@) und cis/trans (/ \) Markierungen wurden gelesen, werden aber in der Zeichnung nicht angezeigt.</string>
+    <string name="v64_sci_note_stereo">Chirale (@) und cis/trans (/ \\) Markierungen wurden gelesen, werden aber in der Zeichnung nicht angezeigt.</string>
     <string name="v64_sci_note_large">Großes Molekül: Die Skelettansicht ist leichter zu lesen.</string>
     <string name="v64_sci_note_approx">Valenz und Größe einiger Elemente sind Näherungswerte.</string>
     <string name="v64_sci_support_title">Was wird unterstützt?</string>

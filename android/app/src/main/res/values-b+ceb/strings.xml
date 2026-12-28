@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Bakit?</string>
     <string name="v64_sci_try">Subukan ito:</string>
     <string name="v64_sci_note_isomer">Isang halimbawang structure ang iginuhit mula sa molecular formula; maaaring may iba pang isomers.</string>
-    <string name="v64_sci_note_stereo">Ang mga markang chiral (@) at cis/trans (/ \) ay nabasa pero hindi ipinapakita sa drawing.</string>
+    <string name="v64_sci_note_stereo">Ang mga markang chiral (@) at cis/trans (/ \\) ay nabasa pero hindi ipinapakita sa drawing.</string>
     <string name="v64_sci_note_large">Malaking molecule: mas madaling basahin ang skeletal view.</string>
     <string name="v64_sci_note_approx">Ang valence at laki ng ilang element ay pagtatantya lamang.</string>
     <string name="v64_sci_support_title">Ano ang suportado?</string>

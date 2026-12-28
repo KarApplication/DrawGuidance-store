@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">എന്തുകൊണ്ട്?</string>
     <string name="v64_sci_try">ഇത് പരീക്ഷിക്കുക:</string>
     <string name="v64_sci_note_isomer">തന്മാത്രാ സൂത്രവാക്യത്തിൽ നിന്ന് ഒരു ഉദാഹരണ ഘടന വരച്ചു; മറ്റ് ഐസോമറുകൾ ഉണ്ടാകാം.</string>
-    <string name="v64_sci_note_stereo">കൈറൽ (@), സിസ്/ട്രാൻസ് (/ \) അടയാളങ്ങൾ വായിച്ചുവെങ്കിലും ഡ്രോയിംഗിൽ കാണിക്കുന്നില്ല.</string>
+    <string name="v64_sci_note_stereo">കൈറൽ (@), സിസ്/ട്രാൻസ് (/ \\) അടയാളങ്ങൾ വായിച്ചുവെങ്കിലും ഡ്രോയിംഗിൽ കാണിക്കുന്നില്ല.</string>
     <string name="v64_sci_note_large">വലിയ തന്മാത്ര: സ്കെലിറ്റൽ വ്യൂ വായിക്കാൻ എളുപ്പമാണ്.</string>
     <string name="v64_sci_note_approx">ചില എലമെന്റുകളുടെ വാലൻസും വലിപ്പവും ഏകദേശമാണ്.</string>
     <string name="v64_sci_support_title">എന്തൊക്കെയാണ് പിന്തുണയ്ക്കുന്നത്?</string>

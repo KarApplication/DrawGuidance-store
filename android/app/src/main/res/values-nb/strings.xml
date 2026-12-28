@@ -4175,7 +4175,7 @@
     <string name="v64_sci_why">Hvorfor?</string>
     <string name="v64_sci_try">Prøv dette:</string>
     <string name="v64_sci_note_isomer">Én eksempelstruktur ble tegnet ut fra molekylformelen; andre isomerer kan eksistere.</string>
-    <string name="v64_sci_note_stereo">Kiralitets- (@) og cis/trans-merker (/ \) ble lest, men vises ikke i tegningen.</string>
+    <string name="v64_sci_note_stereo">Kiralitets- (@) og cis/trans-merker (/ \\) ble lest, men vises ikke i tegningen.</string>
     <string name="v64_sci_note_large">Stort molekyl: skjelettvisningen er lettere å lese.</string>
     <string name="v64_sci_note_approx">Valens og størrelse for enkelte elementer er omtrentlige.</string>
     <string name="v64_sci_support_title">Hva støttes?</string>
