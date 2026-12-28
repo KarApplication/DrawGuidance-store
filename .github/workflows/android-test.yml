@@ -1,0 +1,45 @@
+name: Android testleri (geçici)
+on:
+  push:
+    branches: [claude/v66-android-test]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [claude/v66-dil]
+    env:
+      DG_MAVEN_MIRROR: https://maven-central.storage-download.googleapis.com/maven2/
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ matrix.ref }}" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - working-directory: android
+        shell: bash --noprofile --norc {0}
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/mirror.gradle <<'G'
+          def fix = { repos -> repos.withType(MavenArtifactRepository).configureEach { if (it.url.toString().startsWith("https://repo.maven.apache.org")) it.url = uri("https://maven-central.storage-download.googleapis.com/maven2/") } }
+          beforeSettings { s -> fix(s.pluginManagement.repositories); fix(s.dependencyResolutionManagement.repositories) }
+          allprojects { tasks.withType(Test).configureEach { systemProperty "robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2"; systemProperty "robolectric.dependency.repo.id", "mirror" } }
+          G
+          chmod +x gradlew; set -f
+          L=""; [ "${{ matrix.ref }}" = claude/v66-dil ] && L="--tests *V66* --tests *V34* --tests *V64TemplateLanguage* --tests *V55DeviceSupport*"
+          ./gradlew :core:model:test --tests '*ContentCodecTest*' :core:content:test --tests '*V59ExampleTest*' :app:testDebugUnitTest --tests '*V50TraceTutorial*' --tests '*V40Security*' --tests '*V59K13ViewModel*' --tests '*V59K14aTest*' --tests '*V59K22*' $L --continue > ../test.log 2>&1
+          python3 - <<'P'
+          import glob,xml.etree.ElementTree as E
+          n=f=0
+          for p in glob.glob('**/build/test-results/**/*.xml',recursive=True):
+              r=E.parse(p).getroot(); n+=int(r.get('tests'))
+              for c in r.iter('testcase'):
+                  for x in list(c.iter('failure'))+list(c.iter('error')):
+                      f+=1; print('HATA',c.get('classname').split('.')[-1],c.get('name'),'|',(x.get('message') or '')[:300].replace('\n',' '))
+          print('TOPLAM',n,'hata',f)
+          P
+          grep -E "^e:|BUILD" ../test.log | head
