@@ -1,0 +1,21 @@
+name: SDK tanı
+on:
+  push:
+    branches: [claude/v66-sdk]
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: xcode-27
+    timeout-minutes: 10
+    steps:
+      - run: |
+          X=$(find /Applications -maxdepth 1 -type d -name 'Xcode_27*.app' | grep -E '/Xcode_27(\.[0-9]+)*\.app$' | sort -V | tail -1)
+          sudo xcode-select -s "$X"; xcodebuild -version
+          S=$(xcrun --sdk iphoneos --show-sdk-path)
+          echo "=== BackgroundAssets"; F=$(find "$S/System/Library/Frameworks/BackgroundAssets.framework" -name '*arm64*-apple-ios.swiftinterface' | head -1); echo "$F"; cat "$F"
+          echo "=== StoreDownloader"; for f in $(grep -rl "StoreDownloaderExtension" "$S/System/Library/Frameworks" --include='*arm64*-apple-ios.swiftinterface' | head -2); do echo "$f"; grep -n -B6 -A25 "StoreDownloaderExtension" "$f" | head -120; done
+          echo "=== header"; cat "$S/System/Library/Frameworks/BackgroundAssets.framework/Headers/BAAssetPackManifest.h" "$S/System/Library/Frameworks/BackgroundAssets.framework/Headers/BAAssetPackManager.h" "$S/System/Library/Frameworks/BackgroundAssets.framework/Headers/BAAssetPack.h" || true
+          echo "=== ba-package"; xcrun ba-package --help || true; xcrun ba-package template || true
+          xcrun altool --help 2>&1 | grep -i -A4 "asset\|background" | head -40 || true
+          echo "=== şablon"; T=$(find "$X" -type d -iname '*Background Download*' | head -3); echo "$T"; find "$X/Contents/Developer" -path '*Background Download*' -type f | head -20 | while read -r f; do echo "--- $f"; head -c 6000 "$f"; done
