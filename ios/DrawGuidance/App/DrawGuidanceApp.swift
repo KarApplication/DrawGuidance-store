@@ -34,6 +34,8 @@ struct DrawGuidanceApp: App {
     var body: some Scene {
         WindowGroup {
             HomeView()
+                // v66 uygulamanın dili: indirilen dile geçince ekranlar yeniden kurulur; eksik paket ilk açılışta iner
+                .modifier(LanguageHost())
                 .environmentObject(store)
                 .environmentObject(models3d)
                 .preferredColorScheme(ThemeMode(rawValue: theme)?.scheme)

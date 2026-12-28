@@ -28,7 +28,11 @@ class V59K22LanguagesTest {
     private val root = File("../..")
     private val ph = Regex("%(?:\\d+\\$)?[sdf@]|%%|\\{\\d+\\}")
 
-    private fun dirOf(code: String) = if (code == "tr") "values" else "values-$code"
+    /** v66 taban `values` İngilizce; öteki dillerin niteleyicisi katalogda (`tools/i18n/languages.json`). */
+    private val qualifiers = Json.parseToJsonElement(File(root, "tools/i18n/languages.json").readText()).jsonObject.getValue("languages").jsonArray
+        .map { it.jsonObject }.associate { it.getValue("code").jsonPrimitive.content to it.getValue("android").jsonPrimitive.content }
+
+    private fun dirOf(code: String) = qualifiers.getValue(code).let { if (it.isEmpty()) "values" else "values-$it" }
 
     private fun strings(dir: String): Map<String, String> {
         val out = HashMap<String, String>()
@@ -49,20 +53,31 @@ class V59K22LanguagesTest {
     @Test
     fun everyShippedLanguageHasAllKeysAndSamePlaceholders() {
         val base = strings("values")
-        val en = strings("values-en")
+        val tr = strings("values-tr")
         assertTrue(base.size > 4000)
         for (lang in AppLanguage.entries) {
             val have = strings(dirOf(lang.code))
             val missing = base.keys.filterNot { it in have }
             assertTrue("${lang.code}: eksik ${missing.size} anahtar, ör. ${missing.take(5)}", missing.isEmpty())
             val wrong = base.keys.filter { k ->
-                val ref = if (lang == AppLanguage.EN || lang == AppLanguage.TR) base.getValue(k) else en[k] ?: base.getValue(k)
+                val ref = if (lang == AppLanguage.TR) tr.getValue(k) else base.getValue(k)
                 placeholders(have.getValue(k)) != placeholders(ref)
             }
             assertTrue("${lang.code}: yer tutucusu farklı ${wrong.take(5)}", wrong.isEmpty())
             // Dil paketinin cihazda olup olmadığını gösteren işaret metni dilin kodu
             assertEquals(lang.code, have["v59_lang_marker"])
         }
+    }
+
+    /** v66 katalog 192 dil; uygulamadaki listeler `generate.py` çıktısı; metin tabloları dil bölmesine kaynak olarak girer. */
+    @Test
+    fun catalogAndGeneratedLists() {
+        assertEquals(192, qualifiers.size)
+        assertEquals("iki dil aynı klasörü kullanmamalı", 192, qualifiers.values.toSet().size)
+        AppLanguage.entries.forEach { assertTrue(it.code, it.code in qualifiers) }
+        val gradle = File("build.gradle.kts").readText()
+        AppLanguage.entries.filter { it != AppLanguage.EN }.forEach { assertTrue(it.code, gradle.contains("\"${qualifiers.getValue(it.code)}\"")) }
+        assertTrue(gradle.contains("excludes += \"/i18n/*.tsv\"") && gradle.contains("addGeneratedSourceDirectory(contentTables"))
     }
 
     @Test
@@ -77,7 +92,7 @@ class V59K22LanguagesTest {
         assertEquals(codes.size, codes.map(::code).toSet().size)
         assertTrue(codes.size >= 75)
         // Uygulamadaki diller katalogda "faz 0"
-        AppLanguage.entries.forEach { l -> assertTrue(l.code, codes.any { code(it) == l.code && phase(it) == 0 }) }
+        listOf("tr", "en", "zh", "ja", "ru", "ko", "hi", "kk", "ar").forEach { l -> assertTrue(l, codes.any { code(it) == l && phase(it) == 0 }) }
         // Sağdan sola diller işaretli; her dil en az bir mağazada
         val rtl = codes.filter { it.getValue("rtl").jsonPrimitive.boolean }.map(::code).toSet()
         assertEquals(setOf("ar", "he", "fa", "ur"), rtl)
@@ -99,5 +114,11 @@ class V59K22LanguagePacksTest {
     fun allBundledLanguagesAreInstalled() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         AppLanguage.entries.forEach { assertTrue(it.code, LanguagePacks.installed(context, it)) }
+        // v66 kod metinleri de her dilin kendi kaynağından gelir (paket yoksa İngilizceye düşerdi)
+        val en = com.karapp.drawguidance.i18n.I18n.load("en")
+        AppLanguage.entries.filter { it != AppLanguage.TR && it != AppLanguage.EN }.forEach { l ->
+            val table = com.karapp.drawguidance.i18n.I18n.load(l.code)
+            assertTrue("${l.code}: ${table.size}", table.size > 5000 && table.count { (k, v) -> en[k] != v } > table.size / 2)
+        }
     }
 }

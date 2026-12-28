@@ -182,8 +182,10 @@ internal fun languageBoxColor(ready: Boolean): Color = NeuTheme.colors.let { if 
 
 /** Dilin uygulamanın dilindeki adı; sistem bilmiyorsa İngilizcesi. */
 internal fun displayName(lang: AppLanguage, active: AppLanguage): String {
-    val name = lang.locale.getDisplayName(active.locale)
-    val known = name.isNotBlank() && !name.startsWith(lang.locale.language, ignoreCase = true) && !name.startsWith(lang.code, ignoreCase = true)
+    // Bölgesi ya da yazısı ayrı olan dillerde (pt-PT, zh-TW) o da yazılır
+    val name = if ('-' in lang.code) lang.locale.getDisplayName(active.locale) else lang.locale.getDisplayLanguage(active.locale)
+    val head = name.substringBefore(' ')
+    val known = head.isNotBlank() && !head.equals(lang.locale.language, ignoreCase = true) && !head.equals(lang.code.substringBefore('-'), ignoreCase = true)
     return if (known) name.replaceFirstChar { it.titlecase(active.locale) } else lang.english
 }
 

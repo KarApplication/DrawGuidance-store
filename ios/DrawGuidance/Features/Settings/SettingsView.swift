@@ -7,6 +7,7 @@ import UserMessagingPlatform
 struct SettingsView: View {
     @ObservedObject var prefs: EditorPrefsStore
     @ObservedObject var subscription: SubscriptionStore = .shared
+    @ObservedObject var languages: LanguagePacks = .shared
 
     enum Tab: Int, CaseIterable {
         case GENERAL, DRAWING, SAVING, ADVANCED
@@ -58,15 +59,14 @@ struct SettingsView: View {
             .accessibilityIdentifier("settings_subscription")
         }
         Section {
-            // iOS'ta uygulamanın dili sistem Ayarlar'ından seçilir (uygulama başına dil).
-            Button {
-                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
-            } label: {
-                LabeledContent(L("language_title"), value: Self.languageName(I18n.language))
+            // v66 dil uygulamanın içinden seçilir; indirilmemiş diller listeden indirilir
+            NavigationLink { LanguagePickerView() } label: {
+                LabeledContent(L("language_title"), value: languages.active.name)
             }
             .accessibilityIdentifier("settings_language")
         } header: { Text(L("language_title")) } footer: {
-            Text(L("language_auto_hint", Locale.current.localizedString(forRegionCode: Locale.current.region?.identifier ?? "") ?? ""))
+            Text(languages.chosen ? L("language_chosen_hint")
+                 : L("language_auto_hint", Locale.current.localizedString(forRegionCode: Locale.current.region?.identifier ?? "") ?? ""))
         }
         // v51 cihazlar arası paylaşım
         ShareSettingsSection()
@@ -79,10 +79,6 @@ struct SettingsView: View {
             .pickerStyle(.segmented)
             .accessibilityIdentifier("settings_theme")
         }
-    }
-
-    static func languageName(_ code: String) -> String {
-        Locale(identifier: code).localizedString(forLanguageCode: code)?.capitalized(with: Locale(identifier: code)) ?? code
     }
 
     // MARK: Çizim
@@ -166,7 +162,7 @@ struct SettingsView: View {
             }
         }
         Section {
-            LabeledContent(NSLocalizedString("ios.version", comment: ""),
+            LabeledContent(LS("ios.version"),
                            value: "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
         }
     }

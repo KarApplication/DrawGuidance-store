@@ -149,7 +149,8 @@ PROXY = re.match(r"https?://([^:/]+):(\d+)", os.environ.get("HTTPS_PROXY") or os
 
 def post(project, model, body):
     path = "/v1/projects/%s/locations/global/publishers/google/models/%s:generateContent" % (project, model)
-    for attempt in range(7):
+    attempt = busy = 0
+    while attempt < 7 and busy < 60:
         try:
             c = getattr(LOCAL, "c", None)
             if c is None:
@@ -167,10 +168,15 @@ def post(project, model, body):
             if r.status == 200:
                 return json.loads(data)
             if r.status in (400, 401, 403, 404):
-                raise SystemExit("Vertex %d: %s" % (r.status, data[:400].decode("utf8", "replace")))
+                raise RuntimeError("Vertex %d: %s" % (r.status, data[:400].decode("utf8", "replace")))
+            if r.status == 429:  # esnek kuyruk dolu: ücret yok, sıra beklenir
+                busy += 1
+                time.sleep(8 + random.random() * 25)
+                continue
         except (OSError, http.client.HTTPException):
             LOCAL.c = None
-        time.sleep(min(60, 2 ** attempt * 2) * (0.6 + random.random()))
+        attempt += 1
+        time.sleep(min(60, 2 ** attempt) * (0.6 + random.random()))
     return None
 
 
@@ -291,12 +297,17 @@ def main():
         done = [l["code"] for l in langs if write(args, l, src)]
         print("yazıldı: %d dil" % len(done))
         return
-    # Önce büyük diller
-    langs.sort(key=lambda l: l["code"] not in MAJOR)
     meter = Meter(os.path.join(args.tm, "_harcama.json"), args.budget)
     print("%d metin, %d dil, harcanan %.2f $, sınır %.0f $" % (len(src), len(langs), meter.spent, args.budget), flush=True)
-    with cf.ThreadPoolExecutor(args.parallel) as pool, cf.ThreadPoolExecutor(args.at_once) as outer:
-        left = list(outer.map(lambda l: language(args, meter, pool, l, src), langs))
+
+    def group(items, parallel, at_once):
+        with cf.ThreadPoolExecutor(parallel) as pool, cf.ThreadPoolExecutor(at_once) as outer:
+            return list(outer.map(lambda l: language(args, meter, pool, l, src), items))
+    # İki modelin kotası ayrı: büyük diller (hafif model) ve az kaynaklılar (güçlü model) aynı anda, kendi hızlarında
+    with cf.ThreadPoolExecutor(2) as both:
+        major = both.submit(group, [l for l in langs if l["code"] in MAJOR], args.parallel, args.at_once)
+        minor = both.submit(group, [l for l in langs if l["code"] not in MAJOR], args.parallel, args.at_once)
+        left = major.result() + minor.result()
     print("bitti: tam %d/%d dil, %d istek (%d esnek kuyrukta), %.2f $" % (sum(1 for x in left if x == 0), len(langs), meter.calls, meter.flex, meter.spent))
     if meter.over:
         print("BÜTÇE SINIRI: durduruldu")

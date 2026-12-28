@@ -266,7 +266,7 @@ final class Model3DRepository: ObservableObject {
         let key = Sketch3Example.NAME_KEY
         var known: Set<String> = [id]
         // v59 K22 her dilin tablosu sıkıştırılmış pakette
-        for loc in Bundle.main.localizations { if let v = AndroidStrings.table(for: loc)[key] { known.insert(v) } }
+        for loc in AndroidStrings.languages() { if let v = AndroidStrings.table(for: loc)[key] { known.insert(v) } }
         return known.contains(stored) ? L(key) : stored
     }
 

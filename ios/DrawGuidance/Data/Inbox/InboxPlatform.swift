@@ -95,7 +95,7 @@ final class LocalInboxNotifier: NSObject, InboxNotifier, UNUserNotificationCente
 
     func appUpdate(title: String?, message: String?) async -> Bool {
         let t = title.map { "\(L("v40_notif_update_title")) (\($0))" } ?? L("v40_notif_update_title")
-        return await post(id: Self.UPDATE_ID, title: t, body: message?.isEmpty == false ? message! : NSLocalizedString("ios.inbox.update_text", comment: ""))
+        return await post(id: Self.UPDATE_ID, title: t, body: message?.isEmpty == false ? message! : LS("ios.inbox.update_text"))
     }
 
     private func post(id: String, title: String, body: String) async -> Bool {

@@ -56,7 +56,7 @@ struct AccountSection: View {
     @ViewBuilder private var signedOut: some View {
         Text(L("account_signin_text")).font(.subheadline).foregroundStyle(.secondary)
         if !account.available {
-            Text(NSLocalizedString("ios.signin.not_configured", comment: "")).font(.footnote).foregroundStyle(.red)
+            Text(LS("ios.signin.not_configured")).font(.footnote).foregroundStyle(.red)
         }
         // Apple'ın kendi düğmesi (App Store kuralı 4.8: Google ile giriş varsa Apple ile giriş de sunulmalı)
         Button {

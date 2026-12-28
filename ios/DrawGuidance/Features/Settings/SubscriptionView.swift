@@ -17,7 +17,7 @@ struct SubscriptionView: View {
                     if let e = store.expiresAt { Text(L("v39_sub_expiry", e.formatted(date: .abbreviated, time: .omitted))) }
                     Text(store.willRenew ? L("v39_sub_renew_on") : L("v39_sub_renew_off")).foregroundStyle(.secondary)
                     if store.managedOnGooglePlay {
-                        Text(NSLocalizedString("ios.sub.from_play", comment: "")).foregroundStyle(.secondary)
+                        Text(LS("ios.sub.from_play")).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -41,28 +41,28 @@ struct SubscriptionView: View {
                     .disabled(store.busy)
                     .accessibilityIdentifier("sub_upgrade")
                 } else if store.managedOnGooglePlay {
-                    Button(NSLocalizedString("ios.sub.manage_play", comment: "")) {
+                    Button(LS("ios.sub.manage_play")) {
                         openURL(URL(string: "https://play.google.com/store/account/subscriptions")!)
                     }
                     .accessibilityIdentifier("sub_manage_play")
                 } else {
-                    Button(NSLocalizedString("ios.sub.manage", comment: "")) { manageOpen = true }
+                    Button(LS("ios.sub.manage")) { manageOpen = true }
                         .accessibilityIdentifier("sub_manage")
                 }
-                Button(NSLocalizedString("ios.sub.restore", comment: "")) { Task { await store.restore() } }
+                Button(LS("ios.sub.restore")) { Task { await store.restore() } }
                     .accessibilityIdentifier("sub_restore")
             }
             if let text = messageText {
                 Section { Text(text).foregroundStyle(.secondary) }
             }
             Section {
-                Text(NSLocalizedString("ios.sub.cross_platform", comment: "")).font(.footnote).foregroundStyle(.secondary)
-                Text(NSLocalizedString("ios.sub.legal", comment: "")).font(.footnote).foregroundStyle(.secondary)
+                Text(LS("ios.sub.cross_platform")).font(.footnote).foregroundStyle(.secondary)
+                Text(LS("ios.sub.legal")).font(.footnote).foregroundStyle(.secondary)
                 // App Store 3.1.2: abonelik sayfasında kullanım koşulları (EULA) ve gizlilik politikası bağlantıları
-                Link(NSLocalizedString("ios.sub.terms", comment: ""),
+                Link(LS("ios.sub.terms"),
                      destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
                     .font(.footnote)
-                Link(NSLocalizedString("ios.sub.privacy", comment: ""), destination: Self.privacyUrl).font(.footnote)
+                Link(LS("ios.sub.privacy"), destination: Self.privacyUrl).font(.footnote)
             }
         }
         .navigationTitle(L("v39_sub_title"))
@@ -94,7 +94,7 @@ struct SubscriptionView: View {
     private var messageText: String? {
         switch store.message {
         case .none: return nil
-        case .storeUnavailable: return NSLocalizedString("ios.sub.store_unavailable", comment: "")
+        case .storeUnavailable: return LS("ios.sub.store_unavailable")
         case .productUnavailable: return L("v39_sub_msg_product")
         case .canceled: return L("v39_sub_msg_canceled")
         case .pending: return L("v39_sub_msg_pending")
@@ -102,9 +102,9 @@ struct SubscriptionView: View {
         case .failed: return L("v39_sub_msg_verify_failed")
         case .restored: return L("v39_sub_msg_restored")
         case .nothingToRestore: return L("v39_sub_msg_nothing")
-        case .linked: return NSLocalizedString("ios.sub.linked", comment: "")
+        case .linked: return LS("ios.sub.linked")
         case .serverUnavailable: return L("v39_sub_msg_server")
-        case .otherAccount: return NSLocalizedString("ios.sub.other_account", comment: "")
+        case .otherAccount: return LS("ios.sub.other_account")
         case .offline: return L("v39_sub_msg_offline")
         case .emailNotVerified: return L("v57_verify_required")
         }

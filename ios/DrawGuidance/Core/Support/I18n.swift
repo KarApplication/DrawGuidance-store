@@ -10,23 +10,15 @@ enum I18n {
 
     static var language: String { lock.lock(); defer { lock.unlock() }; return _language }
 
-    /// Uygulamanın dili: tercih edilen ilk desteklenen dil (yoksa Türkçe).
-    static func systemLanguage() -> String {
-        let supported = ["tr", "en", "zh", "ja", "ru", "ko", "ar", "hi", "kk"]
-        // v57 madde 2: Ayarlar'da uygulamaya özel seçilen dil (Bundle'ın seçtiği yerelleştirme) önce; böylece kod
-        // içindeki adlar (örnek çizimler, alıştırmalar, şekiller) arayüz metinleriyle aynı dilde olur
-        for id in Bundle.main.preferredLocalizations + Locale.preferredLanguages {
-            let code = String(id.lowercased().prefix { $0 != "-" && $0 != "_" })
-            if supported.contains(code) { return code }
-        }
-        return DEFAULT
-    }
+    /// Uygulamanın dili: arayüz metinleriyle aynı (`AndroidStrings.language`), böylece kod içindeki adlar (örnek çizimler,
+    /// alıştırmalar, şekiller) da aynı dilde olur.
+    static func systemLanguage() -> String { AppLanguage.by(pack: AndroidStrings.language)?.code ?? "en" }
 
     static func setLanguage(_ code: String) {
-        let c = code.lowercased()
+        let c = AppLanguage.by(code)?.code ?? code.lowercased()
         MoleculeNames.language = c // v64 K13 molekül adları
         SciLang.look = label // v64 K13 organ etiketleri
-        SciLang.decimal = ["tr", "ru", "kk"].contains(c) ? "," : "."
+        SciLang.decimal = AppLanguage.by(c)?.locale.decimalSeparator == "," ? "," : "."
         // v56 K10: dilin tablosunda olmayan metin Türkçe kalmasın diye İngilizce tablo alta serilir
         let t: [String: String] = c == DEFAULT ? [:] : (c == "en" ? load(c) : load("en").merging(load(c)) { _, new in new })
         lock.lock(); _language = c; table = t; lock.unlock()
@@ -54,6 +46,8 @@ enum I18n {
             text = t
         } else if let url = bundle.url(forResource: "i18n-\(code)", withExtension: "tsv"), let t = try? String(contentsOf: url, encoding: .utf8) {
             text = t
+        } else if let f = LanguagePackStore.file(AppLanguage.by(code)?.pack ?? code) {
+            text = f.table
         } else { return [:] }
         var map = [String: String](minimumCapacity: 8192)
         text.enumerateLines { line, _ in

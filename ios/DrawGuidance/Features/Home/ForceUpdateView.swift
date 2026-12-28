@@ -25,7 +25,7 @@ struct ForceUpdateView: View {
             VStack(spacing: 16) {
                 Image(systemName: "arrow.down.app.fill").font(.system(size: 44)).foregroundStyle(Color.accentColor)
                 Text(L("v40_update_required_title")).font(.title3.weight(.semibold)).multilineTextAlignment(.center)
-                Text(message ?? NSLocalizedString("ios.inbox.update_required_text", comment: ""))
+                Text(message ?? LS("ios.inbox.update_required_text"))
                     .font(.body).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 Button {
                     openURL(Self.storeURL)

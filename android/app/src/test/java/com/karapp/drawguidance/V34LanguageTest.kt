@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.karapp.drawguidance.content.model3d.Catalog3D
@@ -44,20 +45,25 @@ class V34LanguageDetectTest {
         assertEquals(AppLanguage.KO, AppLanguage.detect("ko", "KR"))
         assertEquals(AppLanguage.AR, AppLanguage.detect("ar", "EG"))
         assertEquals(AppLanguage.HI, AppLanguage.detect("hi", "IN"))
-        assertEquals(AppLanguage.HI, AppLanguage.detect("ta", "IN"))
         assertEquals(AppLanguage.KK, AppLanguage.detect("kk", "KZ"))
-        assertEquals(AppLanguage.KK, AppLanguage.detect("de", "KZ"))
-        // Dil desteklenmiyor: ülkeye göre
-        assertEquals(AppLanguage.TR, AppLanguage.detect("de", "TR"))
-        assertEquals(AppLanguage.JA, AppLanguage.detect("fr", "JP"))
-        assertEquals(AppLanguage.AR, AppLanguage.detect("fa", "AE"))
-        assertEquals(AppLanguage.KK, AppLanguage.detect("uk", "KZ"))
+        // Dil desteklenmiyor ("qaa": özel kullanım kodu): ülkeye göre
+        assertEquals(AppLanguage.HI, AppLanguage.detect("qaa", "IN"))
+        assertEquals(AppLanguage.TR, AppLanguage.detect("qaa", "TR"))
+        assertEquals(AppLanguage.JA, AppLanguage.detect("qaa", "JP"))
+        assertEquals(AppLanguage.AR, AppLanguage.detect("qaa", "AE"))
+        assertEquals(AppLanguage.KK, AppLanguage.detect("qaa", "KZ"))
         // SIM/şebeke ülkesi de bakılır
-        assertEquals(AppLanguage.KO, AppLanguage.detect("es", "", "kr"))
+        assertEquals(AppLanguage.KO, AppLanguage.detect("qaa", "", "kr"))
         // Hiçbiri eşleşmez: İngilizce
-        assertEquals(AppLanguage.EN, AppLanguage.detect("de", "DE"))
-        assertEquals(AppLanguage.EN, AppLanguage.detect("es", "MX", null))
+        assertEquals(AppLanguage.EN, AppLanguage.detect("qaa", "DE"))
+        assertEquals(AppLanguage.EN, AppLanguage.detect("qaa", "MX", null))
         assertEquals(AppLanguage.EN, AppLanguage.detect(null))
+        // v66 yazı/bölge ve eski kodlar: kendi dili varsa o, yoksa dilin ana biçimi
+        assertEquals(AppLanguage.byCode("zh-TW") ?: AppLanguage.ZH, AppLanguage.match("zh-Hant-HK"))
+        assertEquals(AppLanguage.ZH, AppLanguage.match("zh-Hans-SG"))
+        assertEquals(AppLanguage.byCode("pt-PT") ?: AppLanguage.byCode("pt"), AppLanguage.match("pt_PT"))
+        assertEquals(AppLanguage.byCode("he"), AppLanguage.match("iw-IL"))
+        assertEquals(AppLanguage.AR, AppLanguage.match("ar-EG"))
     }
 }
 
@@ -130,13 +136,14 @@ class V34LanguageUiTest : V33EditorBase() {
         compose.onAllNodesWithText("Ayarlar").onFirst().performClick()
         waitFor { exists("language_card") }
         compose.onNodeWithTag("language_card").performScrollTo()
-        // v36 dil seçimi açılan kutu: dokununca 7 dil listelenir
+        // v66 dil seçme penceresi: dokununca bütün diller listelenir (hepsi bu derlemede kurulu)
         assertTrue(compose.onAllNodes(hasTestTag("language_current") and hasText("Türkçe", substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
         compose.onNodeWithTag("language_select").performClick()
         waitFor { exists("language_menu") }
-        AppLanguage.entries.forEach { assertTrue(it.code, exists("language_${it.code}")) }
+        AppLanguage.entries.forEach { compose.onNodeWithTag("language_list").performScrollToNode(hasTestTag("language_${it.code}")) }
         shot("v34-language-card")
         // İngilizce seçilir → onay → yeniden açılış İngilizce
+        compose.onNodeWithTag("language_list").performScrollToNode(hasTestTag("language_en"))
         compose.onNodeWithTag("language_en").performClick()
         waitFor { exists("language_confirm") }
         compose.onNodeWithTag("language_confirm").performClick()
@@ -145,7 +152,7 @@ class V34LanguageUiTest : V33EditorBase() {
         assertFalse(row.auto)
         assertEquals("en", I18n.language)
         assertEquals("en", LanguageManager.current(ApplicationProvider.getApplicationContext()).code)
-        assertEquals("English", compose.activity.resources.configuration.locales[0].displayLanguage)
+        assertEquals("en", compose.activity.resources.configuration.locales[0].language)
         // Koddaki içerik adları da çevrilir (hazır şekil adı)
         assertNotEquals("Ok (sağa)", I18n.tr("Ok (sağa)"))
         shot("v34-settings-english")
@@ -153,6 +160,7 @@ class V34LanguageUiTest : V33EditorBase() {
         compose.onNodeWithTag("language_card").performScrollTo()
         compose.onNodeWithTag("language_select").performClick()
         waitFor { exists("language_menu") }
+        compose.onNodeWithTag("language_list").performScrollToNode(hasTestTag("language_ar"))
         compose.onNodeWithTag("language_ar").performClick()
         waitFor { exists("language_confirm") }
         compose.onNodeWithTag("language_confirm").performClick()
