@@ -4,7 +4,7 @@
     <string name="v66_lang_search">Тіл іздеу</string>
     <string name="v66_lang_none">Іздеуге сай тіл жоқ.</string>
     <string name="v66_lang_ready">Жүктелген</string>
-    <string name="v66_lang_missing">Жүктелмеген, жүктеу үшін түртіңіз</string>
+    <string name="v66_lang_missing">Жүктелмеген</string>
     <string name="v66_lang_progress">Жүктелуде %1$s</string>
     <string name="v66_lang_queued">Жүктеу басталуда…</string>
     <string name="v66_lang_failed_storage">Құрылғыда орын жеткіліксіз. Орын босатып, қайта көріңіз.</string>

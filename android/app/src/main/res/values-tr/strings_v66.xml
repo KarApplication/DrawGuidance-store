@@ -4,7 +4,7 @@
     <string name="v66_lang_search">Dil ara</string>
     <string name="v66_lang_none">Bu aramaya uyan dil yok.</string>
     <string name="v66_lang_ready">İndirildi</string>
-    <string name="v66_lang_missing">İndirilmedi, indirmek için dokunun</string>
+    <string name="v66_lang_missing">İndirilmedi</string>
     <string name="v66_lang_progress">İndiriliyor %1$s</string>
     <string name="v66_lang_queued">İndirme başlıyor…</string>
     <string name="v66_lang_failed_storage">Cihazda yeterli yer yok. Yer açıp yeniden deneyin.</string>

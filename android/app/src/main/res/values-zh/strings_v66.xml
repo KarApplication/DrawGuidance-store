@@ -4,7 +4,7 @@
     <string name="v66_lang_search">搜索语言</string>
     <string name="v66_lang_none">没有符合搜索的语言。</string>
     <string name="v66_lang_ready">已下载</string>
-    <string name="v66_lang_missing">未下载，点按即可下载</string>
+    <string name="v66_lang_missing">未下载</string>
     <string name="v66_lang_progress">正在下载 %1$s</string>
     <string name="v66_lang_queued">即将开始下载…</string>
     <string name="v66_lang_failed_storage">存储空间不足。请清理空间后重试。</string>

@@ -78,10 +78,10 @@ final class LaunchUITests: XCTestCase {
         let ja = app.buttons["language_ja"]
         XCTAssertTrue(ja.waitForExistence(timeout: 5))
         XCTAssertFalse(tr.exists)
-        XCTAssertEqual(ja.value as? String, "İndirilmedi, indirmek için dokunun")
+        XCTAssertEqual(ja.value as? String, "İndirilmedi")
         ja.tap()
         // Paket yayımlandıysa iner, yayımlanmadıysa hata görünür: iki durumda da satır "İndirilmedi"de kalmaz
-        expectation(for: NSPredicate(format: "value != %@", "İndirilmedi, indirmek için dokunun"), evaluatedWith: ja)
+        expectation(for: NSPredicate(format: "value != %@", "İndirilmedi"), evaluatedWith: ja)
         waitForExpectations(timeout: 10)
         sleep(3)
         attach(app, "dil-indirme")

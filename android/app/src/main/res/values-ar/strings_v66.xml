@@ -4,7 +4,7 @@
     <string name="v66_lang_search">البحث عن لغة</string>
     <string name="v66_lang_none">لا توجد لغة تطابق البحث.</string>
     <string name="v66_lang_ready">تم التنزيل</string>
-    <string name="v66_lang_missing">لم يتم التنزيل، المس للتنزيل</string>
+    <string name="v66_lang_missing">لم يتم التنزيل</string>
     <string name="v66_lang_progress">جارٍ التنزيل %1$s</string>
     <string name="v66_lang_queued">يبدأ التنزيل…</string>
     <string name="v66_lang_failed_storage">لا توجد مساحة كافية. أفرغ بعض المساحة ثم أعد المحاولة.</string>

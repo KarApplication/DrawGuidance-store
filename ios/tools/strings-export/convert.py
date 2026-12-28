@@ -148,8 +148,9 @@ def main(out):
         if code in store or code in BUNDLED or code in OLD:
             lproj.append(name)
             p = os.path.join(RESOURCES, name + ".lproj", "InfoPlist.strings")
-            info = strings_file(p)
-            info.update({k: ios.get(k, v) for k, v in info_en.items() if k not in info})
+            made = os.path.join(G.H, "ios", code + ".json")  # çeviri aracının çıktısı; eski 9 dilinki elle yazılmış dosyada
+            info = json.load(open(made, encoding="utf8")) if os.path.exists(made) else strings_file(p)
+            info = {k: info.get(k, v) for k, v in info_en.items()}
             info["CFBundleDisplayName"] = strings["app_name"]
             write(p, ("/* ios/tools/strings-export/convert.py tamamlar */\n" + "".join('"%s" = "%s";\n' % (k, ios_escape(info[k])) for k in sorted(info))).encode("utf8"))
     write(os.path.join(RESOURCES, "Lang", "packs.json"), (json.dumps({"v": VERSION, "packs": packs}, indent=1, sort_keys=True) + "\n").encode("utf8"))

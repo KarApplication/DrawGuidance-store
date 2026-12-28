@@ -1,4 +1,4 @@
 /* ios/tools/strings-export/convert.py tamamlar */
 "CFBundleDisplayName" = "DrawGuidance";
-"NSLocalNetworkUsageDescription" = "To share canvases and images and broadcast live with devices on the same Wi-Fi network.";
-"NSPhotoLibraryAddUsageDescription" = "To save your drawings to your photo library.";
+"NSLocalNetworkUsageDescription" = "За споделяне на платна и изображения и излъчване на живо с устройства в една и съща Wi-Fi мрежа.";
+"NSPhotoLibraryAddUsageDescription" = "За да запазвате вашите рисунки в галерията си със снимки.";

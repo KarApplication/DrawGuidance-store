@@ -4,7 +4,7 @@
     <string name="v66_lang_search">Search languages</string>
     <string name="v66_lang_none">No language matches your search.</string>
     <string name="v66_lang_ready">Downloaded</string>
-    <string name="v66_lang_missing">Not downloaded, tap to download</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Downloading %1$s</string>
     <string name="v66_lang_queued">Starting download…</string>
     <string name="v66_lang_failed_storage">Not enough storage. Free up some space and try again.</string>

@@ -14,6 +14,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextClearance
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -186,10 +187,16 @@ class V66LanguagePickerUiTest {
         File(dir, "$name.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    private fun state(l: AppLanguage) = compose.onNodeWithTag("language_state_${l.code}", useUnmergedTree = true)
+    /** Dil sayısı ekrana sığmaz: satır önce görünür alana getirilir. */
+    private fun row(l: AppLanguage) = compose.run {
+        onNodeWithTag("language_list").performScrollToNode(hasTestTag("language_${l.code}"))
+        onNodeWithTag("language_${l.code}")
+    }
+
+    private fun state(l: AppLanguage) = row(l).let { compose.onNodeWithTag("language_state_${l.code}", useUnmergedTree = true) }
         .fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)!!.joinToString("") { it.text }
 
-    private fun ring(l: AppLanguage) = compose.onAllNodes(
+    private fun ring(l: AppLanguage) = row(l).let { compose }.onAllNodes(
         hasAnyAncestor(hasTestTag("language_mark_${l.code}")) and androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo),
         useUnmergedTree = true,
     ).fetchSemanticsNodes().firstOrNull()?.config?.getOrNull(SemanticsProperties.ProgressBarRangeInfo)
@@ -208,13 +215,13 @@ class V66LanguagePickerUiTest {
         assertEquals(null, ring(AppLanguage.EN))
         assertEquals(null, ring(AppLanguage.ZH))
         // İnen dil seçilemez
-        compose.onNodeWithTag("language_ja").assertIsNotEnabled().performClick()
+        row(AppLanguage.JA).assertIsNotEnabled().performClick()
         assertTrue(selected.isEmpty() && downloaded.isEmpty())
         // Kurulu dil seçilir, kurulu olmayan indirilir, başarısız yeniden denenir
-        compose.onNodeWithTag("language_en").assertIsEnabled().performClick()
+        row(AppLanguage.EN).assertIsEnabled().performClick()
         assertEquals(listOf(AppLanguage.EN), selected)
-        compose.onNodeWithTag("language_zh").performClick()
-        compose.onNodeWithTag("language_ko").performClick()
+        row(AppLanguage.ZH).performClick()
+        row(AppLanguage.KO).performClick()
         assertEquals(listOf(AppLanguage.ZH, AppLanguage.KO), downloaded)
         assertEquals(listOf(AppLanguage.EN), selected)
         // İndirme ilerler, biter: halka kalkar, satır etkinleşir ve seçilir
@@ -224,7 +231,7 @@ class V66LanguagePickerUiTest {
         states.value = states.value + (AppLanguage.JA to LanguagePackState.Installed)
         compose.waitForIdle()
         assertEquals(null, ring(AppLanguage.JA))
-        compose.onNodeWithTag("language_ja").assertIsEnabled().performClick()
+        row(AppLanguage.JA).assertIsEnabled().performClick()
         assertEquals(listOf(AppLanguage.EN, AppLanguage.JA), selected)
     }
 
