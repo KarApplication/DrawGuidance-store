@@ -65,8 +65,11 @@ class V59K14aTest {
             val xml = File("src/main/res/$d/strings_v59.xml").readText()
             keys.forEach { k -> assertTrue("$d: $k", "name=\"$k\"" in xml) }
         }
-        // v64: iOS metinleri aynı kaynaktan sıkıştırılmış tek dosyaya yazılır (Lang/<dil>.strings.lzfse); her dil bulunur
-        listOf("tr", "en", "ar", "hi", "ja", "kk", "ko", "ru", "zh-Hans").forEach { l -> assertTrue("ios: $l", File("../../ios/DrawGuidance/Resources/Lang/$l.strings.lzfse").length() > 10_000) }
+        // iOS metinleri aynı kaynaktan: Türkçe ve İngilizce uygulamanın içinde, öteki diller indirilen paket (packs.json)
+        val lang = File("../../ios/DrawGuidance/Resources/Lang")
+        listOf("tr", "en").forEach { l -> assertTrue("ios: $l", File(lang, "$l.strings.lzfse").length() > 10_000) }
+        val packs = File(lang, "packs.json").readText()
+        listOf("ar", "hi", "ja", "kk", "ko", "ru", "zh-Hans").forEach { l -> assertTrue("ios: $l", "\"$l\"" in packs) }
     }
 
     @Test

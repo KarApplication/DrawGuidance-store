@@ -30,10 +30,10 @@ import xml.etree.ElementTree as ET
 import generate as G
 
 HOST = "aiplatform.googleapis.com"
-# 3.1 Flash-Lite daha ucuz (0,25/1,50) ama kotası sık doluyor (429); 3.5 Flash-Lite aynı sınıfta ve ayrı kotada
-LITE, FLASH = "gemini-3.5-flash-lite", "gemini-3.8-flash"
+# 3.1 Flash-Lite daha ucuz (0,25/1,50) ama kotası sık doluyor (429); 3.5 Flash-Lite aynı sınıfta ve ayrı kotada: doluysa ötekine geçilir
+LITE, LITE2, FLASH = "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"
 # 1M belirteç başına $ (girdi, çıktı), standart; esnek kuyrukta (Flex) yarısı. 3.8 Flash 31 Aralık 2026'ya kadar indirimli.
-PRICE = {LITE: (0.30, 2.50), FLASH: (0.75, 3.75) if time.time() < 1798750800 else (1.50, 7.50)}
+PRICE = {LITE: (0.30, 2.50), LITE2: (0.25, 1.50), FLASH: (0.75, 3.75) if time.time() < 1798750800 else (1.50, 7.50)}
 # Büyük ve orta diller hafif modelle; kalanlar (az kaynaklı) güçlü modelle
 MAJOR = set("""af sq am ar hy az eu be bn bs bg yue ca ceb zh zh-TW hr cs da nl en eo et fil fi fr fr-CA gl ka de el gu ha ht he
 hi hu is id ga it ja jv kn kk km ko ky lo la lv lt lb mk mg ms ml mt mr mn my ne nb pa fa pl pt pt-PT ro ru sr si sk sl so es
@@ -136,7 +136,7 @@ class Token:
 
     def get(self):
         with self.lock:
-            if time.time() - self.at > 2400:
+            if time.time() - self.at > 240:
                 self.value = subprocess.run(os.environ["DG_TOKEN_CMD"], shell=True, check=True, capture_output=True, text=True).stdout.strip()
                 self.at = time.time()
             return self.value
@@ -144,14 +144,14 @@ class Token:
 
 TOKEN = Token()
 LOCAL = threading.local()
+BUSY = collections.Counter()
 CTX = ssl.create_default_context()
 PROXY = re.match(r"https?://([^:/]+):(\d+)", os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or "")
 
 
 def post(project, model, body):
-    path = "/v1/projects/%s/locations/global/publishers/google/models/%s:generateContent" % (project, model)
     attempt = busy = 0
-    while attempt < 7 and busy < 60:
+    while attempt < 7 and busy < 150:
         try:
             c = getattr(LOCAL, "c", None)
             if c is None:
@@ -161,18 +161,26 @@ def post(project, model, body):
                 else:
                     c = http.client.HTTPSConnection(HOST, timeout=620, context=CTX)
                 LOCAL.c = c
+            path = "/v1/projects/%s/locations/global/publishers/google/models/%s:generateContent" % (project, model)
             c.request("POST", path, json.dumps(body), {
                 "Authorization": "Bearer " + TOKEN.get(), "Content-Type": "application/json", "X-Server-Timeout": "600",
                 "X-Vertex-AI-LLM-Request-Type": "shared", "X-Vertex-AI-LLM-Shared-Request-Type": "flex"})
             r = c.getresponse()
             data = r.read()
             if r.status == 200:
-                return json.loads(data)
+                return model, json.loads(data)
+            if r.status == 401 and attempt < 5:  # belirtecin süresi doldu: yenisi alınır
+                TOKEN.at = 0
+                attempt += 1
+                time.sleep(3)
+                continue
             if r.status in (400, 401, 403, 404):
                 raise RuntimeError("Vertex %d: %s" % (r.status, data[:400].decode("utf8", "replace")))
             if r.status == 429:  # esnek kuyruk dolu: ücret yok, sıra beklenir
                 busy += 1
-                time.sleep(8 + random.random() * 25)
+                BUSY[model] += 1
+                model = {LITE: LITE2, LITE2: LITE}.get(model, model)
+                time.sleep(4 + random.random() * 16)
                 continue
         except (OSError, http.client.HTTPException):
             LOCAL.c = None
@@ -215,6 +223,7 @@ def ask(args, meter, lang, model, batch, src):
     r = post(args.project, model, body)
     if not r:
         return {}
+    model, r = r
     meter.add(model, r.get("usageMetadata", {}))
     try:
         text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought"))
@@ -242,7 +251,7 @@ def language(args, meter, pool, lang, src):
                     save(path, tm)
         save(path, tm)
     left = sum(1 for s in src if s not in tm)
-    print("%s %s: kalan %d/%d, harcanan %.2f $" % (time.strftime("%H:%M"), lang["code"], left, len(src), meter.spent), flush=True)
+    print("%s %s: kalan %d/%d, harcanan %.2f $, kuyruk dolu: %s" % (time.strftime("%H:%M"), lang["code"], left, len(src), meter.spent, dict(BUSY)), flush=True)
     return left
 
 

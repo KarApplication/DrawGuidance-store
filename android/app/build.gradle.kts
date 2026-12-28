@@ -41,8 +41,13 @@ android {
         // v59 son teslim (boyut): kütüphanelerin (Play hizmetleri, Firebase, AppCompat…) uygulamada olmayan 70+ dildeki
         // metinleri pakete girmez; yalnız uygulamanın dilleri (AppLanguage). v66: tools/i18n/generate.py yazar.
         // <diller>
-        // 9 dil
-        resourceConfigurations += listOf("tr", "en", "zh", "ja", "ru", "ko", "hi", "kk", "ar")
+        // 82 dil
+        resourceConfigurations += listOf("tr", "en", "zh", "ja", "ru", "ko", "hi", "kk", "ar", "ab", "b+ace", "b+ach", "af", "sq")
+        resourceConfigurations += listOf("b+alz", "am", "hy", "as", "b+awa", "ay", "az", "b+ban", "bm", "ba", "eu", "b+btx", "b+bts", "b+bbc")
+        resourceConfigurations += listOf("be", "b+bem", "bn", "b+bew", "b+bho", "b+bik", "bs", "br", "bg", "my", "b+bua", "b+yue", "ca", "b+ceb")
+        resourceConfigurations += listOf("b+zh+Hant", "hr", "cs", "da", "b+dov", "nl", "eo", "et", "b+fil", "fi", "fr", "fr-rCA", "gl", "ka")
+        resourceConfigurations += listOf("de", "el", "gu", "ht", "ha", "iw", "hu", "is", "in", "ga", "it", "jv", "kn", "km")
+        resourceConfigurations += listOf("ky", "lo", "la", "lv", "lt", "lb", "mk", "mg", "ms", "ml", "mt", "ne")
         // </diller>
         resourceConfigurations += listOf("zh-rCN", "zh-rTW", "zh-rHK")
         targetSdk = 36
