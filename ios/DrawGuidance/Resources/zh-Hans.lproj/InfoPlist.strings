@@ -1,2 +1,4 @@
-/* v51 cihazlar arası paylaşım */
+/* ios/tools/strings-export/convert.py tamamlar */
+"CFBundleDisplayName" = "绘画向导";
 "NSLocalNetworkUsageDescription" = "用于与同一 Wi-Fi 网络中的设备共享画布和图片并进行直播。";
+"NSPhotoLibraryAddUsageDescription" = "用于将您的画作保存到相册。";

@@ -1,0 +1,33 @@
+{
+ "packs": {
+  "ar": {
+   "sha": "c26f3439245e29f9e5480e9a39de9b5ec3bc93621bedd4bb2d3a843859edf2b7",
+   "size": 178368
+  },
+  "hi": {
+   "sha": "7b3e6dfa0c8cbe1ec002e52fb71b02678295826481315a705daf27466beb375e",
+   "size": 204376
+  },
+  "ja": {
+   "sha": "824388053ee9026105efd840fc730fd61878ce13abe6c6c126ea0182c08dc16e",
+   "size": 171755
+  },
+  "kk": {
+   "sha": "f71d806db03156b8f251c834147261134b9f159e7d037906d476f841d6daf657",
+   "size": 196135
+  },
+  "ko": {
+   "sha": "bca8a5cb0684276f9d290c4d820c79f95ea3c3fd67ba537c3d1e487e4c8cff00",
+   "size": 165614
+  },
+  "ru": {
+   "sha": "369e88f0e230045ef39d796a413d4a4f59554a5eace8a754296c16bede0ffb4d",
+   "size": 202810
+  },
+  "zh-Hans": {
+   "sha": "4bb0efe9dfc4ba78f48401629f89e5dd42aa9df80760c7ded7afe3d240ea9a23",
+   "size": 162135
+  }
+ },
+ "v": 1
+}

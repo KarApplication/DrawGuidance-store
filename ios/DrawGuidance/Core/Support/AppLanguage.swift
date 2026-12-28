@@ -19,6 +19,15 @@ struct AppLanguage: Hashable, Identifiable {
 
     static let all: [AppLanguage] = [
         // <diller>
+        AppLanguage(code: "tr", name: "Türkçe", english: "Turkish", tag: "tr-TR", pack: "tr", rtl: false),
+        AppLanguage(code: "en", name: "English", english: "English", tag: "en-US", pack: "en", rtl: false),
+        AppLanguage(code: "zh", name: "中文（简体）", english: "Chinese (Simplified)", tag: "zh-CN", pack: "zh-Hans", rtl: false),
+        AppLanguage(code: "ja", name: "日本語", english: "Japanese", tag: "ja-JP", pack: "ja", rtl: false),
+        AppLanguage(code: "ru", name: "Русский", english: "Russian", tag: "ru-RU", pack: "ru", rtl: false),
+        AppLanguage(code: "ko", name: "한국어", english: "Korean", tag: "ko-KR", pack: "ko", rtl: false),
+        AppLanguage(code: "hi", name: "हिन्दी", english: "Hindi", tag: "hi-IN", pack: "hi", rtl: false),
+        AppLanguage(code: "kk", name: "Қазақша", english: "Kazakh", tag: "kk-KZ", pack: "kk", rtl: false),
+        AppLanguage(code: "ar", name: "العربية", english: "Arabic", tag: "ar", pack: "ar", rtl: true),
         // </diller>
     ]
 

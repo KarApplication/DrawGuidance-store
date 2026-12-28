@@ -4,6 +4,10 @@ import XCTest
 /// v59 K22 (C17) iOS dil paketleri: her dilin tablosu sıkıştırılmış (LZFSE) pakette, bütün anahtarlar ve yer tutucular
 /// tam; koddaki metinlerin tabloları da sıkıştırılmış; `.lproj` klasörlerinde düz Android tablosu kalmadı.
 final class V59K22Tests: XCTestCase {
+    /// v66: Türkçe ve İngilizce uygulamada, öteki diller inen pakette.
+    override func setUpWithError() throws { try LangFixtures.install() }
+    override func tearDown() { LangFixtures.emptyStore() }
+
     private let langs = ["tr", "en", "ar", "ja", "ko", "ru", "zh-Hans", "hi", "kk"]
 
     private func placeholders(_ s: String) -> [String] {
@@ -16,12 +20,13 @@ final class V59K22Tests: XCTestCase {
         let en = AndroidStrings.table(for: "en")
         XCTAssertGreaterThan(base.count, 4000)
         for lang in langs {
-            let url = try XCTUnwrap(AndroidStrings.packURL(lang + ".strings", "lzfse", folder: "Lang"), lang)
+            let url = AndroidStrings.packURL(lang + ".strings", "lzfse", folder: "Lang") ?? LanguagePackStore.url(lang)
             let size = try XCTUnwrap(try url.resourceValues(forKeys: [.fileSizeKey]).fileSize)
             let t = AndroidStrings.table(for: lang)
             XCTAssertEqual(Set(t.keys).intersection(base.keys).count, base.count, lang)
             // Sıkıştırma: dosya açılmış halinden en az 2 kat küçük
-            let raw = t.reduce(0) { $0 + $1.key.utf8.count + $1.value.utf8.count }
+            let table = LanguagePackStore.file(lang)?.table.utf8.count ?? 0
+            let raw = table + t.reduce(0) { $0 + $1.key.utf8.count + $1.value.utf8.count }
             XCTAssertLessThan(size * 2, raw, lang)
             let marker = lang == "zh-Hans" ? "zh" : lang
             XCTAssertEqual(t["v59_lang_marker"], marker)

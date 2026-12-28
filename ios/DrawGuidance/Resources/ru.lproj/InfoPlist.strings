@@ -1,2 +1,4 @@
-/* v51 cihazlar arası paylaşım */
+/* ios/tools/strings-export/convert.py tamamlar */
+"CFBundleDisplayName" = "Гид рисования";
 "NSLocalNetworkUsageDescription" = "Чтобы делиться холстами и изображениями и вести трансляцию с устройствами в той же сети Wi-Fi.";
+"NSPhotoLibraryAddUsageDescription" = "Чтобы сохранять ваши рисунки в фотоплёнку.";

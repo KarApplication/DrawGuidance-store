@@ -30,9 +30,10 @@ import xml.etree.ElementTree as ET
 import generate as G
 
 HOST = "aiplatform.googleapis.com"
-LITE, FLASH = "gemini-3.1-flash-lite", "gemini-3.8-flash"
+# 3.1 Flash-Lite daha ucuz (0,25/1,50) ama kotası sık doluyor (429); 3.5 Flash-Lite aynı sınıfta ve ayrı kotada
+LITE, FLASH = "gemini-3.5-flash-lite", "gemini-3.8-flash"
 # 1M belirteç başına $ (girdi, çıktı), standart; esnek kuyrukta (Flex) yarısı. 3.8 Flash 31 Aralık 2026'ya kadar indirimli.
-PRICE = {LITE: (0.25, 1.50), FLASH: (0.75, 3.75) if time.time() < 1798750800 else (1.50, 7.50)}
+PRICE = {LITE: (0.30, 2.50), FLASH: (0.75, 3.75) if time.time() < 1798750800 else (1.50, 7.50)}
 # Büyük ve orta diller hafif modelle; kalanlar (az kaynaklı) güçlü modelle
 MAJOR = set("""af sq am ar hy az eu be bn bs bg yue ca ceb zh zh-TW hr cs da nl en eo et fil fi fr fr-CA gl ka de el gu ha ht he
 hi hu is id ga it ja jv kn kk km ko ky lo la lv lt lb mk mg ms ml mt mr mn my ne nb pa fa pl pt pt-PT ro ru sr si sk sl so es

@@ -28,6 +28,10 @@ on:
         description: "v53 yalnız birim ve arayüz testleri (Release derleme, .ipa ve açılış tanısı atlanır)"
         type: boolean
         default: false
+      apple_packs:
+        description: "v66 Apple'ın barındırdığı dil paketleri: indirme eklentisiyle derle (imzalı derleme için Apple hesabında uygulama grubu ve eklenti kimliği gerekir)"
+        type: boolean
+        default: false
       diag_args:
         description: "Hızlı denetimde uygulamaya verilecek ek açılış argümanları (ör. -dgPanel ELEMENTS)"
         type: string
@@ -36,6 +40,9 @@ on:
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  DG_APPLE_PACKS: ${{ inputs.apple_packs && 'true' || 'false' }}
 
 jobs:
   build-test:
@@ -87,6 +94,7 @@ jobs:
             && unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP/xg" && "$RUNNER_TEMP/xg/xcodegen/bin/xcodegen" --version \
             && echo "$RUNNER_TEMP/xg/xcodegen/bin" >> "$GITHUB_PATH" && export PATH="$RUNNER_TEMP/xg/xcodegen/bin:$PATH" \
             || brew install xcodegen || brew install xcodegen
+          [ "$DG_APPLE_PACKS" = true ] && bash tools/lang-packs/enable.sh
           xcodegen generate
 
       - name: Simülatör seç
@@ -307,6 +315,7 @@ jobs:
       - name: XcodeGen (uygulama hedefi elle imzalı)
         run: |
           brew install xcodegen || brew install xcodegen
+          [ "$DG_APPLE_PACKS" = true ] && bash tools/lang-packs/enable.sh
           python3 - <<'PY'
           import os
           p = "project.yml"; s = open(p).read()

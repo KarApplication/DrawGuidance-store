@@ -1,0 +1,24 @@
+# v66 Apple'ın barındırdığı dil paketleri (Background Assets) için indirme eklentisi. Yalnız DG_APPLE_PACKS=true iken
+# project.yml'e eklenir (tools/lang-packs/enable.sh): eklentinin kimliği, uygulama grubu ve profili Apple hesabında
+# tanımlanmadan imzalı derleme yapılamaz.
+targets:
+  DrawGuidance:
+    dependencies:
+      - target: LangPackDownloader
+        embed: true
+        codeSign: true
+  LangPackDownloader:
+    type: extensionkit-extension
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: LangPackDownloader
+      - path: DrawGuidance/Core/Support/AppLanguage.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.karapp.drawguidance.langpacks
+        PRODUCT_NAME: LangPackDownloader
+        INFOPLIST_FILE: LangPackDownloader/Info.plist
+        CODE_SIGN_ENTITLEMENTS: LangPackDownloader/LangPackDownloader.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES

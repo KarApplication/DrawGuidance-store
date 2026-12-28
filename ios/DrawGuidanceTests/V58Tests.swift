@@ -98,6 +98,8 @@ final class V58Tests: XCTestCase {
 
     /// v58 mod adları: gelişmiş resim "Vektörel Çizim", basit resim "Çizim" (Android ile aynı metinler, 9 dil).
     func testModeNames() throws {
+        try LangFixtures.install()
+        defer { LangFixtures.emptyStore() }
         let expected: [String: (String, String)] = [
             // v64 K15: basit resim modu "Sanatsal Çizim"
             "tr": ("Vektörel Çizim", "Sanatsal Çizim"), "en": ("Vector Drawing", "Artistic Drawing"), "ar": ("رسم متجهي", "الرسم الفني"),

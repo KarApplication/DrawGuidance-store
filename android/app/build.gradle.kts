@@ -47,8 +47,8 @@ android {
         resourceConfigurations += listOf("zh-rCN", "zh-rTW", "zh-rHK")
         targetSdk = 36
         // v39 Play'e yükleme: her yüklemede versionCode artmalı
-        versionCode = 65
-        versionName = "1.17.1"
+        versionCode = 67
+        versionName = "1.18.0"
 
         // Emülatör/gerçek cihazda backend'e ulaşmak için:
         // - Emülatör (AVD) için host makine 10.0.2.2 üzerinden erişilir.

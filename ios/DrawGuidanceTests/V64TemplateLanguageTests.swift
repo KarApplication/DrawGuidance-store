@@ -3,6 +3,9 @@ import XCTest
 
 /// Hazır şablonların yazıları, şekil ve diyagram etiketleri etkin dilde açılır (Android `V64TemplateLanguageTest`).
 final class V64TemplateLanguageTests: XCTestCase {
+    override func setUpWithError() throws { try LangFixtures.install() }
+    override func tearDown() { LangFixtures.emptyStore() }
+
     /// Belgede Türkçe saklanan ilk katmanın adı her dilde çevrilerek gösterilir.
     func testDefaultLayerNameFollowsTheLanguage() {
         let old = I18n.language

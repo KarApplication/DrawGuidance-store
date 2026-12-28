@@ -1,2 +1,4 @@
-/* v51 cihazlar arası paylaşım */
+/* ios/tools/strings-export/convert.py tamamlar */
+"CFBundleDisplayName" = "DrawGuidance";
 "NSLocalNetworkUsageDescription" = "एक ही Wi-Fi नेटवर्क के डिवाइसों के साथ कैनवस और चित्र साझा करने और लाइव प्रसारण के लिए।";
+"NSPhotoLibraryAddUsageDescription" = "आपके चित्रों को फ़ोटो लाइब्रेरी में सहेजने के लिए।";

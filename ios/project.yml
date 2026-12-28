@@ -1,10 +1,15 @@
 name: DrawGuidance
+include:
+  # v66 Apple'ın barındırdığı dil paketleri (iOS 26+); kapalıyken dil paketleri web sitesinden iner
+  - path: apple-packs.yml
+    enable: ${DG_APPLE_PACKS}
 options:
   bundleIdPrefix: com.karapp
   deploymentTarget:
     # v55 geniş cihaz desteği: iOS 16 (iPhone 8 / X, iPad 5. nesil). iOS 15 planı: claude/v55-plan-cihaz-destegi.md C2
     iOS: "16.0"
-  developmentLanguage: tr
+  # v66 bilinmeyen dilde İngilizce (Türkçe ayrı .lproj)
+  developmentLanguage: en
 packages:
   TalsecRuntime:
     url: https://github.com/talsec/Free-RASP-iOS
@@ -41,8 +46,8 @@ packages:
     exactVersion: 8.0.0
 settings:
   base:
-    MARKETING_VERSION: "1.17.1"
-    CURRENT_PROJECT_VERSION: "66"
+    MARKETING_VERSION: "1.18.0"
+    CURRENT_PROJECT_VERSION: "67"
     SWIFT_VERSION: "5.0"
     # Apple Developer takım kimliği (gizli değil; imzalama ve freeRASP imza denetimi için)
     DEVELOPMENT_TEAM: "G3LKL7QH6D"

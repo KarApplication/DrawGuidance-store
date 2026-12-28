@@ -1,2 +1,4 @@
-/* v51 cihazlar arası paylaşım */
+/* ios/tools/strings-export/convert.py tamamlar */
+"CFBundleDisplayName" = "お絵かきガイド";
 "NSLocalNetworkUsageDescription" = "同じ Wi-Fi ネットワーク上のデバイスとキャンバスや画像を共有し、ライブ配信するために使用します。";
+"NSPhotoLibraryAddUsageDescription" = "描いた絵を写真ライブラリに保存するために使用します。";
