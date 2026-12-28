@@ -290,10 +290,10 @@ abstract class V50StoreShotsBase : V32EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = StoreShotsApp::class, qualifiers = "w393dp-h852dp-xxhdpi")
+@Config(sdk = [34], application = StoreShotsApp::class, qualifiers = "tr-w393dp-h852dp-xxhdpi")
 class V50StorePhoneShotsTest : V50StoreShotsBase() { override val device = "phone" }
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = StoreShotsApp::class, qualifiers = "w834dp-h1194dp-xhdpi")
+@Config(sdk = [34], application = StoreShotsApp::class, qualifiers = "tr-w834dp-h1194dp-xhdpi")
 class V50StoreTabletShotsTest : V50StoreShotsBase() { override val device = "tablet" }

@@ -35,7 +35,7 @@ import org.robolectric.annotation.GraphicsMode
 /** v59 son teslim (madde 3, 4, 6, 7): hızlı fırça uç simgeleri, 3B renk seçici, gömülü örnek modeller, fırça kategorileri. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w1280dp-h800dp-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w1280dp-h800dp-xhdpi")
 class V59FinalUiTest : V33EditorBase() {
     private fun repo() = GlobalContext.get().get<CanvasRepository>()
 

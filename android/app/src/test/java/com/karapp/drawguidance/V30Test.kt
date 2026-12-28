@@ -45,7 +45,7 @@ abstract class V30EditorBase : V29EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V30TextColorTest : V30EditorBase() {
     @Test
     fun brushPanelColorChangesEditedTextFirstTime() {
@@ -101,7 +101,7 @@ class V30TextColorTest : V30EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V30HideTest : V30EditorBase() {
     @Test
     fun hideChosenSelectedElementsAndShowAgain() {
@@ -163,7 +163,7 @@ class V30HideTest : V30EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V30AiTest : V30EditorBase() {
     @Test
     fun canvasAiSettingGatesSuggestions() {
@@ -205,7 +205,7 @@ class V30AiTest : V30EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V30ImageToolsTest : V30EditorBase() {
     private fun image() = canvas().strokes.single { it.brushType == BrushType.IMAGE }
 
@@ -377,7 +377,7 @@ class HomeTestApp : TestDrawGuidanceApp() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = HomeTestApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = HomeTestApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V30HomeTest : V30EditorBase() {
     @Test
     fun welcomeThenHomeAndResumeLeftCanvas() {
@@ -432,7 +432,7 @@ class V30HomeTest : V30EditorBase() {
 /** v30 görsel kontrol (DG_SHOTS verilince): Ana sayfa ve karşılama ekranı resimleri. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = HomeTestApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = HomeTestApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V30HomeShotsTest : V30EditorBase() {
     private fun homeShot(name: String) = shot(name.removeSuffix(".png"))
 

@@ -155,7 +155,7 @@ abstract class V37KidsBase : V33EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V37KidsPaintTest : V37KidsBase() {
     /** Menüdeki araçlar soldan sağa (menü kaydırılabilir: konumlar ekran dışında da sıralıdır). */
     private fun toolOrder(): List<String> =
@@ -273,7 +273,7 @@ class V37KidsPaintTest : V37KidsBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V37KidsMascotTest : V37KidsBase() {
     @Test
     fun toggleStaysOnAndPersists() {
@@ -386,7 +386,7 @@ class V37KidsMascotTest : V37KidsBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V37KidsTutorialTest : V32EditorBase() {
     private fun openKids(name: String) {
         waitForText("Henüz bir tuvaliniz yok", substring = true)
@@ -467,7 +467,7 @@ class V37KidsTutorialTest : V32EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = HomeNoWelcomeApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = HomeNoWelcomeApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V37KidsHomeTest : V33EditorBase() {
     @Before fun reset() = TestAccount.reset()
     @After fun resetAfter() = TestAccount.reset()

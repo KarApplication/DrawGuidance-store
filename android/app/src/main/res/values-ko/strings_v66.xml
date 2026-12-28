@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v66 dil paketlerinin indirme durumu -->
+<resources>
+    <string name="v66_lang_search">언어 검색</string>
+    <string name="v66_lang_none">검색과 일치하는 언어가 없습니다.</string>
+    <string name="v66_lang_ready">다운로드됨</string>
+    <string name="v66_lang_missing">다운로드 안 됨, 탭하여 다운로드</string>
+    <string name="v66_lang_progress">다운로드 중 %1$s</string>
+    <string name="v66_lang_queued">다운로드 시작 중…</string>
+    <string name="v66_lang_failed_storage">저장 공간이 부족합니다. 공간을 확보한 뒤 다시 시도하세요.</string>
+    <string name="v66_lang_failed_other">지금은 언어 팩을 다운로드할 수 없습니다. 탭하여 다시 시도하세요.</string>
+    <string name="v66_lang_continue_english">우선 영어로 계속</string>
+</resources>

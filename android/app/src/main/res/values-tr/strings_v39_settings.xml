@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v39: ayarlar sadeleştirme, otomatik günlük eşitleme -->
+    <string name="sync_merged_title">Eşitleme</string>
+    <string name="sync_last">Son eşitleme: %1$s</string>
+</resources>

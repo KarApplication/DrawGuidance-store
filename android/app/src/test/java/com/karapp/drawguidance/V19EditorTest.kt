@@ -52,7 +52,7 @@ abstract class V19EditorBase : V18EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V19PictureCanvasTest : V19EditorBase() {
     @Test
     fun noFormulaInContextMenuAndLayersInTopRow() {
@@ -92,7 +92,7 @@ class V19PictureCanvasTest : V19EditorBase() {
 /** v19 dar ekran: üst satıra sığmayan düğmelere (Katmanlar) satır kaydırılarak ulaşılır. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w330dp-h700dp-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w330dp-h700dp-xhdpi")
 class V19NarrowRowTest : V19EditorBase() {
     @Test
     fun topRowScrollsToReachLayers() {
@@ -119,7 +119,7 @@ class V19NarrowRowTest : V19EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V19PdfSheetTest : V19EditorBase() {
 
     private fun line(id: String, y: Float) =

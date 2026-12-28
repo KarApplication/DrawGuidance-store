@@ -85,7 +85,7 @@ abstract class V32EditorBase : V31EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V32OfferTest : V32EditorBase() {
     @Test
     fun offeredOnceAndOnRequest() {
@@ -113,7 +113,7 @@ class V32OfferTest : V32EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V32ArtBasicsTest : V32EditorBase() {
     @Test
     fun stepsBelowToolsAndCanvasRestored() {
@@ -174,7 +174,7 @@ class V32ArtBasicsTest : V32EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V32CancelTest : V32EditorBase() {
     @Test
     fun cancelRestoresDrawingAndHistory() {
@@ -213,7 +213,7 @@ class V32CancelTest : V32EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V32ArtAiTest : V32EditorBase() {
     @Test
     fun aiSuggestionsAreShownAndApplied() {
@@ -263,7 +263,7 @@ class V32ArtAiTest : V32EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TutorialTestApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V32NotesComicTest : V32EditorBase() {
     // v51 not alma tek mod: gelişmiş not alma eğitimleri (notes_ai, notes_formula) basit not eğitimleriyle değişti
 

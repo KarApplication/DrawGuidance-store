@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v63: katman kaynaştırma/düzleştirme, katman opaklığı, Renk düğmesi -->
 <resources>
-    <string name="v63_layer_pick_all">Tümünü seç</string>
-    <string name="v63_layer_pick_none">Seçimi kaldır</string>
-    <string name="v63_layer_flatten">Görüntüyü düzleştir</string>
-    <string name="v63_layer_fuse">Kaynaştır (%1$d)</string>
-    <string name="v63_layer_fuse_hint">Birleştir: katmanlar tek katmanda toplanır. Kaynaştır: karışım modları ve opaklıklar uygulanıp tek resim katmanı olur.</string>
-    <string name="v63_layer_fuse_title">Katmanları kaynaştır</string>
-    <string name="v63_layer_fuse_text">Seçili katmanlar karışım modları ve opaklıklarıyla tek bir resim katmanına dönüşür. Vektör düzenleme kalkar; geri alabilirsin.</string>
-    <string name="v63_layer_opacity_short">Opaklık %%%1$d</string>
-    <string name="v63_color">Renk</string>
-    <string name="v63_color_title">Renk seç</string>
-    <string name="v63_color_draw">Çizim rengi</string>
-    <string name="v63_color_bg">Arka plan rengi</string>
-    <string name="v63_color_draw_hint">Fırça ve yeni şekiller bu rengi kullanır.</string>
-    <string name="v63_color_bg_hint">Kâğıdın (arka planın) rengi değişir.</string>
+    <string name="v63_layer_pick_all">Select all</string>
+    <string name="v63_layer_pick_none">Clear selection</string>
+    <string name="v63_layer_flatten">Flatten image</string>
+    <string name="v63_layer_fuse">Fuse (%1$d)</string>
+    <string name="v63_layer_fuse_hint">Merge: layers are combined into one layer. Fuse: blend modes and opacities are applied and the result becomes one image layer.</string>
+    <string name="v63_layer_fuse_title">Fuse layers</string>
+    <string name="v63_layer_fuse_text">The selected layers become a single image layer with their blend modes and opacities applied. Vector editing is lost; you can undo.</string>
+    <string name="v63_layer_opacity_short">Opacity %1$d%%</string>
+    <string name="v63_color">Color</string>
+    <string name="v63_color_title">Pick a color</string>
+    <string name="v63_color_draw">Drawing color</string>
+    <string name="v63_color_bg">Background color</string>
+    <string name="v63_color_draw_hint">The brush and new shapes use this color.</string>
+    <string name="v63_color_bg_hint">Changes the color of the paper (background).</string>
 </resources>

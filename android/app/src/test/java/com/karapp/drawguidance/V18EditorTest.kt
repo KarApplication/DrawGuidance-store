@@ -113,7 +113,7 @@ abstract class V18EditorBase : V17EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V18TopRowTest : V18EditorBase() {
     @Test
     fun topRowDependsOnModeAndCommandBarIsGone() {
@@ -170,7 +170,7 @@ class V18TopRowTest : V18EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V18MoveTest : V18EditorBase() {
     @Test
     fun moveRowShowsPositionAndNudges() {
@@ -215,7 +215,7 @@ class V18MoveTest : V18EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V18ExpandTest : V18EditorBase() {
     @Test
     fun expandRowShowsSizeAndGrowsSides() {
@@ -262,7 +262,7 @@ class V18ExpandTest : V18EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V18GraphTest : V18EditorBase() {
     @Test
     fun patternChangesFormulaAndGraphFollowsPaper() {

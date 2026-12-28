@@ -79,7 +79,7 @@ abstract class V64DocsBase : V33EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = DocsApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = DocsApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V64DocsCapture : V64DocsBase() {
     private fun inventory(kind: CanvasKind) {
         assumeTrue(System.getenv("DG_DOCS") != null)
@@ -110,7 +110,7 @@ class V64DocsCapture : V64DocsBase() {
 /** 3B çizim ekranının araç listesi ve görüntüleri: her mod, yüzeye boyama ve üst menü. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = DocsApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = DocsApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V64Docs3DCapture : V64DocsBase() {
     private val lines = ArrayList<String>()
 

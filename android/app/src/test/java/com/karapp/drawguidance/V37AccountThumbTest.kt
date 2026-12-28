@@ -92,7 +92,7 @@ class V37ThumbTest {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = HomeNoWelcomeApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = HomeNoWelcomeApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V37AccountSignOutTest : V33EditorBase() {
     private inline fun <reified T : Any> koin(): T = GlobalContext.get().get()
     private lateinit var server: FakeUserServer

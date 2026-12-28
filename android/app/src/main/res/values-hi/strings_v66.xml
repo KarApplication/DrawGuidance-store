@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v66 dil paketlerinin indirme durumu -->
+<resources>
+    <string name="v66_lang_search">भाषा खोजें</string>
+    <string name="v66_lang_none">खोज से मेल खाती कोई भाषा नहीं है।</string>
+    <string name="v66_lang_ready">डाउनलोड हो चुकी है</string>
+    <string name="v66_lang_missing">डाउनलोड नहीं हुई, डाउनलोड के लिए टैप करें</string>
+    <string name="v66_lang_progress">डाउनलोड हो रही है %1$s</string>
+    <string name="v66_lang_queued">डाउनलोड शुरू हो रहा है…</string>
+    <string name="v66_lang_failed_storage">पर्याप्त स्टोरेज नहीं है। जगह खाली करके फिर कोशिश करें।</string>
+    <string name="v66_lang_failed_other">भाषा पैक अभी डाउनलोड नहीं हो पा रहा है। फिर कोशिश करने के लिए टैप करें।</string>
+    <string name="v66_lang_continue_english">अभी अंग्रेज़ी में जारी रखें</string>
+</resources>

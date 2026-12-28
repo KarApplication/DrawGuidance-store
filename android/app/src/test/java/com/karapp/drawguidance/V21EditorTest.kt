@@ -72,7 +72,7 @@ abstract class V21EditorBase : V20EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V21VectorEditButtonTest : V21EditorBase() {
     @Test
     fun vectorEditButtonOpensShapeEditing() {
@@ -112,7 +112,7 @@ class V21VectorEditButtonTest : V21EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V21InkCorrectionButtonTest : V21EditorBase() {
     @Test
     fun correctionShownOnlyWhenSuggestionsOn() {
@@ -144,7 +144,7 @@ class V21InkCorrectionButtonTest : V21EditorBase() {
 /** v21 (4): Ayarlarda kalem tanıma görünür ve değiştirilebilir; fırça panelindeki kalem (eğim) ayarları buna göre. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V21StylusRecognitionTest : V21EditorBase() {
     @Test
     fun recognitionControlsPenSettings() {
@@ -184,7 +184,7 @@ class V21StylusRecognitionTest : V21EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V21TemplateSuggestionTest : V21EditorBase() {
     @Test
     fun houseIsReplacedByTemplate() {

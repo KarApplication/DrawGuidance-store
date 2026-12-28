@@ -7,22 +7,47 @@ import android.os.Build
 import android.telephony.TelephonyManager
 import java.util.Locale
 
-/** v34 uygulamanın dilleri (Türkçe varsayılan). [nativeName] dil seçicide dilin kendi adıyla yazılır. */
-enum class AppLanguage(val code: String, val nativeName: String, val locale: Locale, val rtl: Boolean = false) {
-    TR("tr", "Türkçe", Locale("tr", "TR")),
-    EN("en", "English", Locale("en", "US")),
-    ZH("zh", "中文（简体）", Locale("zh", "CN")),
-    JA("ja", "日本語", Locale("ja", "JP")),
-    RU("ru", "Русский", Locale("ru", "RU")),
-    KO("ko", "한국어", Locale("ko", "KR")),
-    HI("hi", "हिन्दी", Locale("hi", "IN")),
-    KK("kk", "Қазақша", Locale("kk", "KZ")),
-    AR("ar", "العربية", Locale("ar"), rtl = true);
+/**
+ * v34 uygulamanın dilleri. [nativeName] dil seçicide dilin kendi adı, [english] İngilizce adı (aramada ve sistemin adını
+ * bilmediği dillerde). v66: girdiler `tools/i18n/languages.json` kataloğundan `generate.py` ile yazılır; yalnız çevirisi
+ * tam olan diller bulunur. Elle düzenlemeyin.
+ */
+enum class AppLanguage(val code: String, val nativeName: String, val english: String, tag: String, val rtl: Boolean = false) {
+    // <diller>
+    TR("tr", "Türkçe", "Turkish", "tr-TR"),
+    EN("en", "English", "English", "en-US"),
+    ZH("zh", "中文（简体）", "Chinese (Simplified)", "zh-CN"),
+    JA("ja", "日本語", "Japanese", "ja-JP"),
+    RU("ru", "Русский", "Russian", "ru-RU"),
+    KO("ko", "한국어", "Korean", "ko-KR"),
+    HI("hi", "हिन्दी", "Hindi", "hi-IN"),
+    KK("kk", "Қазақша", "Kazakh", "kk-KZ"),
+    AR("ar", "العربية", "Arabic", "ar", rtl = true);
+    // </diller>
+
+    val locale: Locale = Locale.forLanguageTag(tag)
 
     companion object {
-        fun of(code: String?): AppLanguage = entries.firstOrNull { it.code == code?.lowercase(Locale.ROOT) } ?: TR
+        fun of(code: String?): AppLanguage = byCode(code) ?: TR
 
-        fun byCode(code: String?): AppLanguage? = entries.firstOrNull { it.code == code?.lowercase(Locale.ROOT) }
+        fun byCode(code: String?): AppLanguage? = entries.firstOrNull { it.code.equals(code, ignoreCase = true) }
+
+        /** Aynı dilin sistemde kullanılan öteki kodları (eski ISO kodları ve kapsayan diller). */
+        private val ALIASES = mapOf(
+            "iw" to "he", "in" to "id", "ji" to "yi", "jw" to "jv", "tl" to "fil", "no" to "nb", "nn" to "nb", "tw" to "ak",
+            "sh" to "sr", "prs" to "fa", "arb" to "ar", "cmn" to "zh",
+        )
+
+        /** v66 yerel ayar etiketinin (`pt-PT`, `zh-Hant-TW`, `iw`) uygulamadaki dili: önce yazı/bölge, sonra dilin kendisi. */
+        fun match(tag: String?): AppLanguage? {
+            val parts = tag?.replace('_', '-')?.split('-')?.filter { it.isNotBlank() }.orEmpty()
+            val lang = parts.firstOrNull()?.lowercase(Locale.ROOT)?.let { ALIASES[it] ?: it } ?: return null
+            val rest = parts.drop(1)
+            fun has(vararg s: String) = rest.any { r -> s.any { it.equals(r, ignoreCase = true) } }
+            if (lang == "zh" && !has("Hans") && has("Hant", "TW", "HK", "MO")) byCode("zh-TW")?.let { return it }
+            for (r in rest) byCode("$lang-$r")?.let { return it }
+            return byCode(lang)
+        }
 
         /** Ülkeden dil (sistem dili desteklenmiyorsa). */
         private val COUNTRIES: Map<String, AppLanguage> = buildMap {
@@ -43,8 +68,7 @@ enum class AppLanguage(val code: String, val nativeName: String, val locale: Loc
          * ülkesinin dili; ikisi de eşleşmezse İngilizce.
          */
         fun detect(systemLanguage: String?, vararg countries: String?): AppLanguage {
-            val lang = systemLanguage?.lowercase(Locale.ROOT)?.substringBefore('-')?.substringBefore('_')
-            byCode(lang)?.let { return it }
+            match(systemLanguage)?.let { return it }
             for (c in countries) {
                 val country = c?.trim()?.uppercase(Locale.ROOT)?.takeIf { it.length == 2 } ?: continue
                 COUNTRIES[country]?.let { return it }
@@ -89,7 +113,7 @@ object LanguageManager {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         prefs.getString(KEY_CODE, null)?.let { return AppLanguage.of(it) }
         val sys = systemLocale()
-        val detected = initialOverride?.let { AppLanguage.of(it) } ?: AppLanguage.detect(sys.language, sys.country, *simCountries(context).toTypedArray())
+        val detected = initialOverride?.let { AppLanguage.of(it) } ?: AppLanguage.detect(sys.toLanguageTag(), sys.country, *simCountries(context).toTypedArray())
         prefs.edit()
             .putString(KEY_CODE, detected.code).putBoolean(KEY_AUTO, true)
             .putString(KEY_SYS_LANG, sys.language).putString(KEY_SYS_COUNTRY, sys.country)
@@ -126,10 +150,18 @@ object LanguageManager {
     /** Bağlamın yapılandırmasına dil (ve sağdan sola yön) uygulanır; koddaki metin tablosu da seçilir. */
     fun wrap(base: Context): Context {
         val lang = current(base)
+        // v66 koddaki metinlerin tabloları dil bölmesinde (`raw-xx/i18n_content`); uygulamanın kendi bağlamından okunur
+        if (I18n.source == null) I18n.source = { code -> openContent(base, code) }
         I18n.setLanguage(lang.code)
         val config = Configuration(base.resources.configuration)
         config.setLocale(lang.locale)
         config.setLayoutDirection(lang.locale)
         return base.createConfigurationContext(config)
     }
+
+    /** Dilin kod metinleri tablosu (dil paketi cihazda yoksa Android taban tabloyu, İngilizceyi verir). */
+    private fun openContent(context: Context, code: String): java.io.InputStream? = runCatching {
+        val config = Configuration(context.resources.configuration).apply { setLocale(AppLanguage.of(code).locale) }
+        context.createConfigurationContext(config).resources.openRawResource(com.karapp.drawguidance.R.raw.i18n_content)
+    }.getOrNull()
 }

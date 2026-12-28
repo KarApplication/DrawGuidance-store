@@ -88,7 +88,7 @@ abstract class V24EditorBase : V23EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V24PageBackgroundTest : V24EditorBase() {
     @Test
     fun perPageBackgroundAndApplyAll() {
@@ -135,7 +135,7 @@ class V24PageBackgroundTest : V24EditorBase() {
 /** v24 (1): not tuvalinde yazı kutusuna verilen arka plan, yazı eklerken açılan düzenleme alanında da görünür. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V24InlineBoxBackgroundTest : V24EditorBase() {
     @Test
     fun editorShowsBoxBackground() {

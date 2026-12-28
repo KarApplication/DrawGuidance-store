@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v66 dil paketlerinin indirme durumu -->
+<resources>
+    <string name="v66_lang_search">言語を検索</string>
+    <string name="v66_lang_none">一致する言語がありません。</string>
+    <string name="v66_lang_ready">ダウンロード済み</string>
+    <string name="v66_lang_missing">未ダウンロード（タップしてダウンロード）</string>
+    <string name="v66_lang_progress">ダウンロード中 %1$s</string>
+    <string name="v66_lang_queued">ダウンロードを開始しています…</string>
+    <string name="v66_lang_failed_storage">空き容量が不足しています。容量を空けてからもう一度お試しください。</string>
+    <string name="v66_lang_failed_other">現在、言語パックをダウンロードできません。タップして再試行してください。</string>
+    <string name="v66_lang_continue_english">今は英語で続ける</string>
+</resources>

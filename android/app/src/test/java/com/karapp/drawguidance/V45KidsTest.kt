@@ -406,7 +406,7 @@ abstract class V45KidsBase : V38ChallengeBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45KidsBrushTest : V45KidsBase() {
     @Test
     fun brushPaintsOnlyInsideTheRegionWhereItStarted() {
@@ -658,7 +658,7 @@ class V45KidsBrushTest : V45KidsBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45KidsChallengeBrushTest : V45KidsBase() {
     @Test
     fun paintLevelPassesWithBrushAndMascotTipsBrush() {
@@ -751,7 +751,7 @@ class V45KidsChallengeBrushTest : V45KidsBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45KidsMenuTest : V45KidsBase() {
     private fun bounds(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
     private fun dp(px: Float) = px / compose.density.density
@@ -852,7 +852,7 @@ class V45KidsMenuTest : V45KidsBase() {
 /** Koyu tema ve yüksek karşıtlıkta çocuk menüsü: renkler okunur kalır, raf ve düğmeler çalışır. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45KidsDarkContrastTest : V45KidsBase() {
     @Test
     fun darkHighContrastTiles() {
@@ -948,32 +948,32 @@ abstract class V45KidsLayoutBase : V45KidsBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45KidsLayoutPhoneTest : V45KidsLayoutBase() { override val expectedTile = 64 }
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w891dp-h411dp-land-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w891dp-h411dp-land-xhdpi")
 class V45KidsLayoutPhoneLandTest : V45KidsLayoutBase() { override val expectedTile = 56 }
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w600dp-h960dp-port-hdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w600dp-h960dp-port-hdpi")
 class V45KidsLayoutTablet7Test : V45KidsLayoutBase() { override val expectedTile = 72 }
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w960dp-h600dp-land-hdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w960dp-h600dp-land-hdpi")
 class V45KidsLayoutTablet7LandTest : V45KidsLayoutBase() { override val expectedTile = 72 }
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w800dp-h1280dp-port-mdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w800dp-h1280dp-port-mdpi")
 class V45KidsLayoutTablet10Test : V45KidsLayoutBase() { override val expectedTile = 72 }
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w1280dp-h800dp-land-mdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w1280dp-h800dp-land-mdpi")
 class V45KidsLayoutTablet10LandTest : V45KidsLayoutBase() { override val expectedTile = 72 }
 
 /** v45 çocuk adları ve açıklamaları 7 dilde: gerçek çeviri, her adın açıklaması var. */

@@ -110,10 +110,10 @@ abstract class V64StoreShotsBase(private val device: String) : V32EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = StoreShotsApp::class, qualifiers = "w393dp-h852dp-xxhdpi")
+@Config(sdk = [34], application = StoreShotsApp::class, qualifiers = "tr-w393dp-h852dp-xxhdpi")
 class V64StorePhoneShotsTest : V64StoreShotsBase("phone")
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = StoreShotsApp::class, qualifiers = "w834dp-h1194dp-xhdpi")
+@Config(sdk = [34], application = StoreShotsApp::class, qualifiers = "tr-w834dp-h1194dp-xhdpi")
 class V64StoreTabletShotsTest : V64StoreShotsBase("tablet")

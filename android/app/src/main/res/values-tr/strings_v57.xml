@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v57 metinleri: e-posta ve şifreyle giriş, Huawei AppGallery -->
+<resources>
+    <string name="v57_sub_store_huawei">Premium abonelik AppGallery sürümünde henüz satın alınamıyor.</string>
+    <string name="v57_email_sign_in">E-posta ile giriş yap</string>
+    <string name="v57_email_title">E-posta ile giriş</string>
+    <string name="v57_email_tab_sign_in">Giriş yap</string>
+    <string name="v57_email_tab_create">Hesap oluştur</string>
+    <string name="v57_email_label">E-posta</string>
+    <string name="v57_password_label">Şifre</string>
+    <string name="v57_password_confirm">Şifre (tekrar)</string>
+    <string name="v57_password_show">Şifreyi göster</string>
+    <string name="v57_password_hide">Şifreyi gizle</string>
+    <string name="v57_password_rule">En az 8 karakter</string>
+    <string name="v57_password_mismatch">Şifreler aynı değil</string>
+    <string name="v57_email_invalid">Geçerli bir e-posta adresi yazın</string>
+    <string name="v57_forgot_password">Şifremi unuttum</string>
+    <string name="v57_reset_sent">Şifre sıfırlama bağlantısı %1$s adresine gönderildi. Gelen kutunu (ve gereksiz klasörünü) kontrol et.</string>
+    <string name="v57_email_submit_sign_in">Giriş yap</string>
+    <string name="v57_email_submit_create">Hesabı oluştur</string>
+    <string name="v57_create_hint">Hesap açılınca e-postana bir doğrulama bağlantısı gönderilir. Şifren yalnız Google Firebase\'te saklanır, sunucumuza gelmez.</string>
+    <string name="v57_verify_sent">Doğrulama e-postası gönderildi; gelen kutunu kontrol et.</string>
+    <string name="v57_verify_title">E-postanı doğrula</string>
+    <string name="v57_verify_text">Abonelik satın almak için e-posta adresinin doğrulanması gerekir. E-postadaki bağlantıya dokun, sonra \"Doğruladım\"a bas.</string>
+    <string name="v57_verify_resend">Yeniden gönder</string>
+    <string name="v57_verify_done">Doğruladım</string>
+    <string name="v57_verify_ok">E-posta adresin doğrulandı.</string>
+    <string name="v57_verify_still">E-posta henüz doğrulanmamış. Bağlantıya dokunduktan sonra tekrar dene.</string>
+    <string name="v57_verify_required">Bunun için önce e-posta adresini doğrulamalısın (Ayarlar › Hesap ayarları).</string>
+    <string name="v57_err_wrong_password">E-posta ya da şifre hatalı.</string>
+    <string name="v57_err_email_in_use">Bu e-postayla zaten bir hesap var. \"Giriş yap\" sekmesini kullan ya da Google veya Apple ile gir.</string>
+    <string name="v57_err_too_many">Çok fazla deneme yapıldı; biraz sonra tekrar dene.</string>
+    <string name="v57_err_email_disabled">E-posta ile giriş henüz açılmadı.</string>
+    <string name="v57_delete_password">Hesabını silmek için şifreni yeniden yaz</string>
+</resources>

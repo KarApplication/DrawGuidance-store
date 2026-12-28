@@ -62,6 +62,8 @@ class MainActivity : ComponentActivity() {
                     if (showWelcome) com.karapp.drawguidance.ui.components.WelcomeScreen(onDone = { showWelcome = false })
                     // v37 hata/çökme raporu penceresi (uygulamanın her yerinde)
                     if (!showWelcome) com.karapp.drawguidance.ui.components.ErrorReportHost()
+                    // v66 seçili dilin paketi cihazda yoksa (Play yalnız telefonun dilini indirir) indirilir
+                    if (!showWelcome) com.karapp.drawguidance.ui.screens.settings.LanguagePackHost()
                     // v40 zorunlu güncelleme ve (bir kez) bildirim izni açıklaması
                     if (!showWelcome) com.karapp.drawguidance.ui.screens.settings.ForceUpdateHost()
                     if (!showWelcome) com.karapp.drawguidance.ui.screens.settings.NotificationPermissionHost(app?.askNotificationPermission ?: true)

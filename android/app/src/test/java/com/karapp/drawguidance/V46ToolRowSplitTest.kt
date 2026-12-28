@@ -82,7 +82,7 @@ abstract class V46SplitBase : V45EditorBase() {
 /** Dikey telefon: üst menü iki satır alt alta, mod menüsü (Çiz/Ekle/Seç…) onların altında; mod değişince menü değişir. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V46PortraitSplitTest : V46SplitBase() {
     @Test
     fun advancedMenusStackAboveModeMenu() {
@@ -151,7 +151,7 @@ class V46PortraitSplitTest : V46SplitBase() {
 /** Yatay telefon: iki parça yan yana (aralarında ayraç). */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w891dp-h411dp-land-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w891dp-h411dp-land-xhdpi")
 class V46LandscapeSplitTest : V46SplitBase() {
     @Test
     fun partsSitSideBySide() {
@@ -183,7 +183,7 @@ class V46LandscapeSplitTest : V46SplitBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V46TutorialsTest : V32EditorBase() {
     private fun repo() = org.koin.core.context.GlobalContext.get().get<com.karapp.drawguidance.data.repository.CanvasRepository>()
 

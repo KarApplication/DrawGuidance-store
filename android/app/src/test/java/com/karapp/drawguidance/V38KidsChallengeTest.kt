@@ -315,7 +315,7 @@ abstract class V38ChallengeBase : V37KidsBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V38KidsChallengeTest : V38ChallengeBase() {
     @Test
     fun buttonMenuStartsAndStopsTheMode() {
@@ -584,7 +584,7 @@ class V38KidsChallengeTest : V38ChallengeBase() {
 /** v38 küçük telefonda (360×640) görev ekranları: kart, maskot ve pencerelerin düğmeleri ekrana sığar. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w360dp-h640dp-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w360dp-h640dp-xhdpi")
 class V38KidsChallengeSmallTest : V38ChallengeBase() {
     private fun bounds(tag: String): Rect = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
 

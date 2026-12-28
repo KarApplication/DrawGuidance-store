@@ -68,7 +68,7 @@ abstract class V31EditorBase : V30EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V31FixAllTest : V31EditorBase() {
     internal fun drawFive(): List<Offset> {
         val size = canvasSize()
@@ -158,7 +158,7 @@ class V31FixAllTest : V31EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V31BalloonPlacementTest : V31EditorBase() {
     private fun bounds(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
 
@@ -220,7 +220,7 @@ class V31BalloonPlacementTest : V31EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V31AutoGroupTest : V31EditorBase() {
     private fun waitIndex() {
         val repo = org.koin.core.context.GlobalContext.get().get<com.karapp.drawguidance.data.repository.ShapeTemplateRepository>()
@@ -309,7 +309,7 @@ class V31AutoGroupTest : V31EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = HomeTestApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = HomeTestApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V31WelcomeTest : V31EditorBase() {
     @Test
     fun logoAndTypedTitle() {

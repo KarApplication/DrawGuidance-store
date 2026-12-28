@@ -137,6 +137,15 @@ fun appModule(apiBaseUrl: String) = module {
     // v34 dil ayarı (veritabanı + açılış için ayar dosyası aynası)
     single { get<AppDatabase>().languageSettingsDao() }
     single { com.karapp.drawguidance.data.settings.LanguageRepository(androidContext(), get()) }
+    // v66 dil paketlerinin indirme durumu (Ayarlar'daki dil listesi ve açılıştaki eksik paket penceresi)
+    single {
+        val context = androidContext()
+        com.karapp.drawguidance.data.settings.LanguageDownloads(
+            scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + kotlinx.coroutines.Dispatchers.Default),
+            isInstalled = { com.karapp.drawguidance.i18n.LanguagePacks.installed(context, it) },
+            fetch = { lang, activity, progress -> com.karapp.drawguidance.i18n.LanguagePacks.download(context, lang, activity, progress) },
+        )
+    }
     // v37 eşitleme denetimi: yalnız Wi-Fi, durdur/başlat, günlük indirme/yükleme sınırları
     single { com.karapp.drawguidance.data.sync.SyncPolicy(androidContext(), get()) }
     single {

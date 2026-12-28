@@ -158,7 +158,7 @@ abstract class V45NotesComicUiBase : V33EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45NotesPanelsUiTest : V45NotesComicUiBase() {
 
     private fun panels(): List<Stroke> = strokes().filter(NotesPanels::isNotesPanel)
@@ -294,7 +294,7 @@ class V45NotesPanelsUiTest : V45NotesComicUiBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45SimpleNotesShapesUiTest : V45NotesComicUiBase() {
 
     private fun shapeEls(): List<Stroke> = strokes().filter { it.brushType == BrushType.SHAPE }
@@ -417,7 +417,7 @@ class V45SimpleNotesShapesUiTest : V45NotesComicUiBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45ComicCoverUiTest : V45NotesComicUiBase() {
 
     private val settings = PageSettings(

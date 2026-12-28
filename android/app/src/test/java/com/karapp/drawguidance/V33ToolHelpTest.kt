@@ -66,7 +66,7 @@ abstract class V33EditorBase : V31EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V33ToolHelpTest : V33EditorBase() {
     @Test
     fun tapShowsNameHoldShowsDescription() {
@@ -116,7 +116,7 @@ class V33ToolHelpTest : V33EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V33ShapeEditMenuTest : V33EditorBase() {
     @Test
     fun allShapeEditButtonsVisibleAndNodePanel() {
@@ -160,7 +160,7 @@ class V33ShapeEditMenuTest : V33EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V33ToolHelpCoverageTest : V33EditorBase() {
     private val containers = listOf("tool_row_draw", "tool_row_context", "mode_selector", "mode_bar", "page_strip", "node_tool_controls", "simple_tool_row")
 
@@ -255,7 +255,7 @@ class V33ToolHelpCoverageTest : V33EditorBase() {
 /** v33 çizgi roman Ekle satırındaki düğmelerin açıklamaları. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V33ToolHelpComicTest : V33EditorBase() {
     @Test
     fun comicAddRowDescribed() {

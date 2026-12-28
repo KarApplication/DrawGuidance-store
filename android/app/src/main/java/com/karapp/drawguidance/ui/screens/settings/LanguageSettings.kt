@@ -6,18 +6,10 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import com.karapp.drawguidance.ui.theme.NeuFieldShape
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.AlertDialog
@@ -25,6 +17,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,82 +29,70 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.karapp.drawguidance.MainActivity
 import com.karapp.drawguidance.R
+import com.karapp.drawguidance.data.settings.LanguageDownloads
+import com.karapp.drawguidance.data.settings.LanguagePackState
 import com.karapp.drawguidance.data.settings.LanguageRepository
 import com.karapp.drawguidance.i18n.AppLanguage
+import com.karapp.drawguidance.i18n.LanguagePacks
 import com.karapp.drawguidance.ui.components.NeuSurface
 import com.karapp.drawguidance.ui.i18n.Text
+import com.karapp.drawguidance.ui.theme.NeuFieldShape
 import com.karapp.drawguidance.ui.theme.NeuTheme
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 
 /**
- * v34 Ayarlar → Dil: yedi dil kendi adlarıyla; seçili dil işaretli. v36: açılır seçim kutusu. İlk açılışta dil sistemin dili ve ülkesine göre
+ * v34 Ayarlar → Dil: diller kendi adlarıyla; seçili dil işaretli. İlk açılışta dil sistemin dili ve ülkesine göre
  * kendiliğinden seçilir (kart bunu söyler). Dil değişince uygulama yeniden başlatılır ki bütün ekranlar, hazır
- * içerik adları ve logo yeni dile geçsin.
+ * içerik adları ve logo yeni dile geçsin. v66: diller aranabilir pencerede ([LanguagePickerSheet]); indirilmemiş dil
+ * önce satırında indirilir, sonra seçilir.
  */
 @Composable
-fun LanguageSettingsCard(repo: LanguageRepository = koinInject()) {
+fun LanguageSettingsCard(repo: LanguageRepository = koinInject(), downloads: LanguageDownloads = koinInject()) {
     val colors = NeuTheme.colors
     val settings by repo.settings.collectAsState(initial = null)
     val active = repo.active
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var pending by remember { mutableStateOf<AppLanguage?>(null) }
-    // v59 K22 dil paketi indirme penceresi
-    var downloading by remember { mutableStateOf<AppLanguage?>(null) }
-    var downloadProgress by remember { mutableStateOf(0f) }
-    var downloadFailed by remember { mutableStateOf(false) }
     var open by remember { mutableStateOf(false) }
-    // v36 dil, tasarıma uygun açılır seçim kutusundan seçilir (dil kendi adıyla, seçili dil işaretli)
+    LaunchedEffect(downloads) { downloads.refresh() }
     SettingsCard(Icons.Filled.Translate, stringResource(R.string.language_title), Modifier.testTag("language_card")) {
         val auto = settings?.auto ?: true
         val system = listOfNotNull(settings?.systemLanguage, settings?.systemCountry?.takeIf { it.isNotBlank() }).joinToString("-")
-        Box(Modifier.fillMaxWidth()) {
-            NeuSurface(
-                modifier = Modifier.fillMaxWidth().testTag("language_select"), shape = NeuFieldShape, elevation = 3.dp, inset = true,
-                onClick = { open = true },
+        NeuSurface(
+            modifier = Modifier.fillMaxWidth().testTag("language_select"), shape = NeuFieldShape, elevation = 3.dp, inset = true,
+            onClick = { open = true },
+        ) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        active.nativeName, translate = false, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold,
-                        color = colors.content, modifier = Modifier.weight(1f).testTag("language_current"),
-                    )
-                    Icon(if (open) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown, null, tint = colors.accent)
-                }
-            }
-            DropdownMenu(
-                expanded = open, onDismissRequest = { open = false },
-                modifier = Modifier.background(colors.background).testTag("language_menu"),
-            ) {
-                AppLanguage.entries.forEach { lang ->
-                    val selected = lang == active
-                    DropdownMenuItem(
-                        text = {
-                            Text(
-                                lang.nativeName, translate = false, style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                                color = if (selected) colors.accent else colors.content,
-                            )
-                        },
-                        trailingIcon = { if (selected) Icon(Icons.Filled.CheckCircle, null, tint = colors.accent, modifier = Modifier.size(20.dp)) },
-                        onClick = { open = false; if (!selected) pending = lang },
-                        modifier = Modifier.semantics { this.selected = selected }.testTag("language_${lang.code}"),
-                    )
-                }
+                Text(
+                    active.nativeName, translate = false, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold,
+                    color = colors.content, modifier = Modifier.weight(1f).testTag("language_current"),
+                )
+                Icon(Icons.Filled.ArrowDropDown, null, tint = colors.accent)
             }
         }
         Text(
             if (auto) stringResource(R.string.language_auto_hint, system.ifEmpty { "—" }) else stringResource(R.string.language_chosen_hint),
             style = MaterialTheme.typography.bodySmall, color = colors.contentMuted,
+        )
+    }
+    if (open) {
+        val states by downloads.states.collectAsState()
+        LanguagePickerSheet(
+            active = active, states = states, onDismiss = { open = false },
+            onDownload = { downloads.download(it, context.findActivity()) },
+            // Etkin dilin paketi şimdi indiyse metinlerin gelmesi için o da yeniden başlatılır
+            onSelect = { if (it != active || downloads.downloadedNow(it)) { open = false; pending = it } },
         )
     }
     pending?.let { lang ->
@@ -123,11 +104,9 @@ fun LanguageSettingsCard(repo: LanguageRepository = koinInject()) {
                 TextButton(
                     onClick = {
                         pending = null
-                        // v59 K22 dilin paketi cihazda yoksa (Play'den kurulan uygulamada dil bölmesi) önce indirilir
-                        if (!com.karapp.drawguidance.i18n.LanguagePacks.installed(context, lang)) { downloading = lang; return@TextButton }
                         scope.launch {
                             repo.select(lang)
-                            context.findActivity()?.let { AppRestarter.restart(it) }
+                            context.findActivity()?.let { LanguagePacks.activate(it); AppRestarter.restart(it) }
                         }
                     },
                     modifier = Modifier.testTag("language_confirm"),
@@ -136,39 +115,53 @@ fun LanguageSettingsCard(repo: LanguageRepository = koinInject()) {
             dismissButton = { TextButton(onClick = { pending = null }) { Text(stringResource(R.string.cancel_button)) } },
         )
     }
-    downloading?.let { lang ->
-        androidx.compose.runtime.LaunchedEffect(lang, downloadFailed) {
-            if (downloadFailed) return@LaunchedEffect
-            downloadProgress = 0f
-            val r = com.karapp.drawguidance.i18n.LanguagePacks.download(context, lang) { downloadProgress = it }
-            if (r is com.karapp.drawguidance.i18n.LanguagePacks.Result.Installed) {
-                downloading = null
-                repo.select(lang)
-                context.findActivity()?.let { a -> com.karapp.drawguidance.i18n.LanguagePacks.activate(a); AppRestarter.restart(a) }
-            } else downloadFailed = true
-        }
-        AlertDialog(
-            onDismissRequest = {},
-            modifier = Modifier.testTag("language_download"),
-            title = { Text(lang.nativeName, translate = false) },
-            text = {
-                androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
-                    if (downloadFailed) Text(stringResource(R.string.v59_lang_download_failed), modifier = Modifier.testTag("language_download_failed"))
-                    else {
-                        Text(stringResource(R.string.v59_lang_downloading, lang.nativeName))
-                        androidx.compose.material3.LinearProgressIndicator(progress = { downloadProgress }, modifier = Modifier.fillMaxWidth(), color = colors.accent)
-                    }
-                }
-            },
-            confirmButton = {
-                if (downloadFailed) TextButton(onClick = { downloadFailed = false }, modifier = Modifier.testTag("language_download_retry")) { Text(stringResource(R.string.v59_lang_download_retry)) }
-            },
-            dismissButton = { TextButton(onClick = { downloading = null; downloadFailed = false }) { Text(stringResource(R.string.cancel_button)) } },
-        )
-    }
 }
 
-private fun Context.findActivity(): Activity? {
+/**
+ * v66 seçili dilin paketi cihazda değilse (Play yalnız telefonun dilini indirir: ör. yedekten dönülen yeni telefon ya da
+ * telefonu başka dilde kullanan kullanıcı) açılışta indirilir ve uygulama o dille yeniden başlar. İndirme sürerken
+ * uygulama İngilizcedir; pencere kapatılırsa indirme sürer ve dil Ayarlar'dan açılır.
+ */
+@Composable
+fun LanguagePackHost(repo: LanguageRepository = koinInject(), downloads: LanguageDownloads = koinInject()) {
+    val context = LocalContext.current
+    val lang = repo.active
+    var open by remember { mutableStateOf(false) }
+    LaunchedEffect(lang) {
+        if (withContext(Dispatchers.Default) { LanguagePacks.installed(context.applicationContext, lang) } || downloads.downloadedNow(lang)) return@LaunchedEffect
+        open = true
+        downloads.download(lang, context.findActivity())
+    }
+    if (!open) return
+    val states by downloads.states.collectAsState()
+    val state = states[lang] ?: LanguagePackState.Downloading(null)
+    LaunchedEffect(state) {
+        if (state is LanguagePackState.Installed) context.findActivity()?.let { LanguagePacks.activate(it); AppRestarter.restart(it) }
+    }
+    AlertDialog(
+        onDismissRequest = {},
+        containerColor = NeuTheme.colors.background,
+        modifier = Modifier.testTag("language_pack_host"),
+        icon = { LanguageStateMark(state) },
+        title = { Text(lang.nativeName, translate = false) },
+        text = {
+            Text(
+                if (state is LanguagePackState.Failed) languageFailureText(state.reason) else stringResource(R.string.v59_lang_downloading, lang.nativeName),
+                modifier = Modifier.testTag("language_pack_text"),
+            )
+        },
+        confirmButton = {
+            if (state is LanguagePackState.Failed) TextButton(
+                onClick = { downloads.download(lang, context.findActivity()) }, modifier = Modifier.testTag("language_pack_retry"),
+            ) { Text(stringResource(R.string.v59_lang_download_retry)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { open = false }, modifier = Modifier.testTag("language_pack_later")) { Text(stringResource(R.string.v66_lang_continue_english)) }
+        },
+    )
+}
+
+internal fun Context.findActivity(): Activity? {
     var c: Context? = this
     while (c is ContextWrapper) {
         if (c is Activity) return c

@@ -215,7 +215,7 @@ class V56Sketch3DViewModelTest {
 /** v56 3B Çizim ekranı: mod çubuğu, araçlar, parmakla çizme ve dışa aktarma menüsü. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w1280dp-h800dp-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w1280dp-h800dp-xhdpi")
 class V56Sketch3DUiTest : V23EditorBase() {
 
     @Test

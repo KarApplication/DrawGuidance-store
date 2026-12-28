@@ -24,7 +24,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [24, 29, 34], application = HomeNoWelcomeApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [24, 29, 34], application = HomeNoWelcomeApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V41CompatTest : V33EditorBase() {
     private fun repo() = GlobalContext.get().get<CanvasRepository>()
 

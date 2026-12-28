@@ -137,28 +137,28 @@ abstract class WideLayoutTestBase : EditorTestBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w891dp-h411dp-land-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w891dp-h411dp-land-xhdpi")
 class LandscapePhoneLayoutTest : WideLayoutTestBase() {
     @Test fun landscapePhone() = wideFlow("land", landscape = true)
 }
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w1280dp-h800dp-xlarge-land-hdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w1280dp-h800dp-xlarge-land-hdpi")
 class TabletLandscapeLayoutTest : WideLayoutTestBase() {
     @Test fun tabletLandscape() = wideFlow("tablet", landscape = true)
 }
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w800dp-h1280dp-xlarge-port-hdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w800dp-h1280dp-xlarge-port-hdpi")
 class TabletPortraitLayoutTest : WideLayoutTestBase() {
     @Test fun tabletPortrait() = wideFlow("tabletport", landscape = false)
 }
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class PortraitPhoneLayoutTest : WideLayoutTestBase() {
     @Test
     fun portraitPhoneKeepsBottomBarAndHorizontalModes() {

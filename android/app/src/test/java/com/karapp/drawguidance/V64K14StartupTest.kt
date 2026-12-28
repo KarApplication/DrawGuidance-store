@@ -16,7 +16,7 @@ import java.io.File
 /** v64 K14 açılış ölçümü: ikincil işler ilk kareyi bekler; işaretler süreç başlangıcından sayılır. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V64K14StartupTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 

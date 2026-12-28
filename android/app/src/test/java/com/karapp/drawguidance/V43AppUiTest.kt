@@ -27,7 +27,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = V43UpdatesApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = V43UpdatesApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V43AppUiTest : V33EditorBase() {
     private fun dao() = GlobalContext.get().get<SyncEventDao>()
 

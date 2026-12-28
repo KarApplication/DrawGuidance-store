@@ -61,7 +61,7 @@ class V59K20RulesTest {
 }
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V59K20UiTest : V23EditorBase() {
     private inline fun <reified T : Any> koin(): T = GlobalContext.get().get()
 

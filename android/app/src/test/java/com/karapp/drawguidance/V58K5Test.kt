@@ -169,7 +169,7 @@ class V58GuidesViewModelTest {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w1280dp-h800dp-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w1280dp-h800dp-xhdpi")
 class V58GuidesUiTest : V23EditorBase() {
     @Test
     fun guidePanelSetsSymmetryAssistAndSurface() {

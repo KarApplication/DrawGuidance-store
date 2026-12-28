@@ -26,7 +26,7 @@ import kotlin.math.sin
 /** Döndür / Ölçekle modları (hareket ve hızlı düğmeler), geri alma, yakınlaştırma ve tuval genişletme. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class EditorTransformTest : EditorTestBase() {
 
     private fun extent(strokes: List<Stroke>): Pair<Float, Float> {

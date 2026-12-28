@@ -124,7 +124,7 @@ class V39SuggestLogicTest {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V39BucketAndSuggestTest : V37KidsBase() {
 
     private fun open(kind: CanvasKind, name: String, ai: Boolean = true) {

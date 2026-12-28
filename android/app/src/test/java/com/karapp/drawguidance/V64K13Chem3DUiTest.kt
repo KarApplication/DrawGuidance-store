@@ -19,7 +19,7 @@ import org.robolectric.annotation.GraphicsMode
 /** v64 K13 (kimya Madde 4): 3B şekil penceresinde formülden molekül ve kristal örgüsü. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V64K13Chem3DUiTest : V23EditorBase() {
     private fun field() = compose.onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("chem3d_formula")))
 

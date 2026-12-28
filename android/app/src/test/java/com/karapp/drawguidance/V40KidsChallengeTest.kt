@@ -216,7 +216,7 @@ class V40ChallengeHomeCardTest {
 /** v40 düzenleyicide Premium kilidi: Free planda 36–50 taçlı, dokununca "Premium gerekli"; sıra kilidi sürer. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V40KidsChallengePremiumTest : V38ChallengeBase() {
     @Before fun free() { TestAccount.entitlements.value = Entitlements.FREE }
     @After fun reset() { TestAccount.reset() }
@@ -296,7 +296,7 @@ class SuggestTestApp : TestDrawGuidanceApp() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = SuggestTestApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = SuggestTestApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V40KidsChallengeSuggestTest : V38ChallengeBase() {
     @After fun reset() { TestAccount.reset() }
 

@@ -135,7 +135,7 @@ class V36BalloonLogicTest {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V36BalloonTest : V33EditorBase() {
     private fun repo() = GlobalContext.get().get<CanvasRepository>()
 

@@ -100,7 +100,7 @@ class V59ExampleViewModelTest {
 /** v59 C7 arayüz: "3B çizim oluştur" penceresinde örnek yok; 3B Çizim ekranındaki ⋮ menüsünden açılır. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V59ExampleUiTest : V23EditorBase() {
     @Test
     fun createDialogHasNoSamplesAndMenuOpensTheExample() {

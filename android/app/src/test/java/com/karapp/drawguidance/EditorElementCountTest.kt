@@ -24,7 +24,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class EditorElementCountTest : EditorTestBase() {
 
     private fun elementRows(): Int = (1..20).count { n -> compose.onAllNodesWithText("Kalem $n").fetchSemanticsNodes().isNotEmpty() }

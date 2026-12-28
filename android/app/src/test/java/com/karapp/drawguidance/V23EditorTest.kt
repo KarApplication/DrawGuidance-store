@@ -142,7 +142,7 @@ abstract class V23EditorBase : V21EditorBase() {
 /** v23 (0), v24: Düzenle/Çiz menüsünden Arka plan: resim tuvalinde desen ve hazır resim seçilir, tuvale kaydedilir. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V23BackgroundTest : V24EditorBase() {
     @Test
     fun patternAndImageOnArtCanvas() {
@@ -174,7 +174,7 @@ class V23BackgroundTest : V24EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V23NotesTextBoxTest : V23EditorBase() {
 
     @Test
@@ -257,7 +257,7 @@ class V23NotesTextBoxTest : V23EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V23ContextArrowTest : V23EditorBase() {
     @Test
     fun twoFingerSelectsThenArrowFromShape() {
@@ -309,7 +309,7 @@ class V23ContextArrowTest : V23EditorBase() {
 /** v23 (6): elemanlar panelinde üst/alt sıra düğmeleri; katmanlar panelinde yukarı/aşağı düğmeleri. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V23OrderTest : V23EditorBase() {
     @Test
     fun bringToFrontAndLayerButtons() {
@@ -340,7 +340,7 @@ class V23OrderTest : V23EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 @Ignore("v56 K5: eski 3B şekil düzenleyici kaldırıldı; yerini 3B Çizim aldı (V56Sketch3D* testleri)")
 class V23Model3DEditorTest : V23EditorBase() {
     @Test
@@ -418,7 +418,7 @@ class V23Model3DEditorTest : V23EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V23Model3DCanvasTest : V23EditorBase() {
     @Test
     fun insertWithAngleThenChangeAngle() {
@@ -461,7 +461,7 @@ class V23Model3DCanvasTest : V23EditorBase() {
 /** v23 (2): tuvaldeki 3B çizim çubuğu kalktı; eski tuvalde açık kalmış 3B çizim açılışta kapanır. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V23No3dBarTest : V23EditorBase() {
     @Test
     fun legacyDraw3dTurnsOff() {

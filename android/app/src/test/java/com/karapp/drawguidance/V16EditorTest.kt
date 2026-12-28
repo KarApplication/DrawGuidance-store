@@ -62,7 +62,7 @@ abstract class V16EditorBase : EditorTestBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V16ModePolicyTest : V16EditorBase() {
     @Test
     fun everyFinishedJobGoesToViewModeAndPatternsAreGone() {
@@ -110,7 +110,7 @@ class V16ModePolicyTest : V16EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V16VectorUiTest : V16EditorBase() {
     @Test
     fun nodesLinesSlopeAndCut() {
@@ -205,7 +205,7 @@ class V16VectorUiTest : V16EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V16FormulaInlineTest : V16EditorBase() {
     @Test
     fun coefficientsAreEditedOnTheFormulaItself() {
@@ -253,7 +253,7 @@ class V16FormulaInlineTest : V16EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V16TextBarTest : V16EditorBase() {
     @Test
     fun textBarIsLowWideAndNeverCoversTheText() {

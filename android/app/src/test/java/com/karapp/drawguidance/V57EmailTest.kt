@@ -97,7 +97,7 @@ class V57EmailTest {
         val gradle = File("build.gradle.kts").readText()
         assertTrue(gradle.contains("if (dgStore == \"play\") implementation(libs.billing.ktx)"))
         // v57 metinleri 9 dilde
-        for (dir in listOf("values", "values-en", "values-zh", "values-ja", "values-ru", "values-ko", "values-hi", "values-ar", "values-kk")) {
+        for (dir in listOf("values-tr", "values", "values-zh", "values-ja", "values-ru", "values-ko", "values-hi", "values-ar", "values-kk")) {
             assertNotNull(dir, File("src/main/res/$dir/strings_v57.xml").takeIf { it.exists() })
         }
         assertTrue(File("src/main/java/com/karapp/drawguidance/security/TalsecGuard.kt").readText().contains("com.huawei.appmarket"))

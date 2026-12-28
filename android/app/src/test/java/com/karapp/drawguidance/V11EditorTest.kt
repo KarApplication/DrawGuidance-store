@@ -102,7 +102,7 @@ class V11FillRulesTest {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V11DiagramEdgeTest : EditorTestBase() {
 
     @Test
@@ -174,7 +174,7 @@ class V11DiagramEdgeTest : EditorTestBase() {
 /** Yazarken tuvalde başka yere dokunmak ya da modu değiştirmek yazılanı kaybetmez. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V11TextDraftTest : EditorTestBase() {
 
     @Test
@@ -204,7 +204,7 @@ class V11TextDraftTest : EditorTestBase() {
 /** Geri alma sayfayı da geri getirir: değişikliğin yapıldığı sayfaya dönülür. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V11PageUndoTest : EditorTestBase() {
 
     @Test

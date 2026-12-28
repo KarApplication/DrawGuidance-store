@@ -51,7 +51,7 @@ class V42SavedModelTest {
 /** v42 Kaydedilenler ekranı: başlık ve simge, iki sekme, PDF/CBZ belgeleri ve "Aç". */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V42SavedUiTest : V33EditorBase() {
 
     private fun file(name: String, bytes: ByteArray): File {

@@ -69,7 +69,7 @@ class V59K15LinksTest {
  * hesap), girişte çakışma → eski yöntemle giriş → onaylı bağlantı; kullanıcı kimliği (uid) ve çizimler aynı kalır.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V59K15LinkUiTest : V23EditorBase() {
     private inline fun <reified T : Any> koin(): T = GlobalContext.get().get()
 

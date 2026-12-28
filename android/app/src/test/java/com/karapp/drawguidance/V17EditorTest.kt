@@ -113,7 +113,7 @@ abstract class V17EditorBase : EditorTestBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V17ModesTest : V17EditorBase() {
     @Test
     fun selectMergedWithViewAddAndEditModesAndContextualTopMenu() {
@@ -206,7 +206,7 @@ class V17ModesTest : V17EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V17ContextMenuTest : V17EditorBase() {
     @Test
     fun twoFingerMenuDependsOnSelectionAndRegionFill() {
@@ -295,7 +295,7 @@ class V17ContextMenuTest : V17EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V17InkCorrectionTest : V17EditorBase() {
     @Test
     fun wobblyCircleIsSuggestedAsCircleAndAppliedOnConfirm() {
@@ -369,7 +369,7 @@ class V17InkCorrectionTest : V17EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V17VectorizeTest : V17EditorBase() {
     @Test
     fun imageAddedHereThenEdgesBecomeEditableLines() {

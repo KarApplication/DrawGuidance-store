@@ -54,7 +54,7 @@ import kotlin.math.sin
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = DocsApp::class, qualifiers = "w600dp-h840dp-xhdpi")
+@Config(sdk = [34], application = DocsApp::class, qualifiers = "tr-w600dp-h840dp-xhdpi")
 class V64ShowcaseTest : V32EditorBase() {
     private val lang: String get() = System.getenv("DG_DOCS_LANG") ?: "tr"
     private val scenes: File get() = File(System.getenv("DG_SHOWCASE") ?: ".")

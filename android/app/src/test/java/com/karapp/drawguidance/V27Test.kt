@@ -61,7 +61,7 @@ abstract class V27EditorBase : V24EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V27SelectionSuggestTest : V27EditorBase() {
 
     @Test
@@ -140,7 +140,7 @@ class V27SelectionSuggestTest : V27EditorBase() {
 /** v27 kılavuz: not tuvalinin Ekle menüsünde perspektif yok; kılavuz penceresinde mevcutları temizleme düğmesi. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V27GuideTest : V27EditorBase() {
     @Test
     fun notesHaveNoGuideToolsButOldGuidesCanBeRemoved() {
@@ -184,7 +184,7 @@ class V27GuideTest : V27EditorBase() {
 /** v27 çizgi roman tuvali: oluşturma, konuşma balonu ve panel düzeni eklenir. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V27ComicTest : V27EditorBase() {
     @Test
     fun comicCanvasAddsBalloonAndPanels() {

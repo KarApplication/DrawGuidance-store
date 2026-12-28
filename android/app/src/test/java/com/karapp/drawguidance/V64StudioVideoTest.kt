@@ -44,7 +44,7 @@ import kotlin.math.hypot
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = DocsApp::class, qualifiers = "w960dp-h820dp-land-xhdpi")
+@Config(sdk = [34], application = DocsApp::class, qualifiers = "tr-w960dp-h820dp-land-xhdpi")
 class V64StudioVideoTest : V32EditorBase() {
     private val dir: File get() = File(System.getenv("DG_STUDIO")!!)
     private var frames: File? = null

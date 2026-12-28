@@ -200,7 +200,7 @@ class V37StorageTest {
 /** v37 (5, 5.2) ayarlar arayüzü: Kaydetme → Depolama, Bağlantı → Eşitleme ayarları (öteki kartlarla aynı görünüm). */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V37StorageSyncUiTest : V33EditorBase() {
     private inline fun <reified T : Any> koin(): T = GlobalContext.get().get()
 

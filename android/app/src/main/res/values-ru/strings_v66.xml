@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v66 dil paketlerinin indirme durumu -->
+<resources>
+    <string name="v66_lang_search">Найти язык</string>
+    <string name="v66_lang_none">Такого языка нет в списке.</string>
+    <string name="v66_lang_ready">Загружен</string>
+    <string name="v66_lang_missing">Не загружен, коснитесь для загрузки</string>
+    <string name="v66_lang_progress">Загрузка %1$s</string>
+    <string name="v66_lang_queued">Загрузка начинается…</string>
+    <string name="v66_lang_failed_storage">Недостаточно места. Освободите место и повторите попытку.</string>
+    <string name="v66_lang_failed_other">Сейчас не удаётся загрузить языковой пакет. Коснитесь, чтобы повторить.</string>
+    <string name="v66_lang_continue_english">Пока продолжить на английском</string>
+</resources>

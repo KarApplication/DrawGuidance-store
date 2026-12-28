@@ -70,7 +70,7 @@ abstract class V38LabelsBase : V33EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w891dp-h411dp-land-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w891dp-h411dp-land-xhdpi")
 class V38LandscapeLabelsTest : V38LabelsBase() {
     @Test
     fun professionalTopMenuShowsNames() {
@@ -114,7 +114,7 @@ class V38LandscapeLabelsTest : V38LabelsBase() {
 /** v38 (2) dikey ekranda adlar yazmaz (yalnız seçili araç ya da dokunulan düğme adını gösterir, eskisi gibi). */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V38PortraitLabelsTest : V38LabelsBase() {
     @Test
     fun professionalHasNoPermanentNames() {
@@ -134,7 +134,7 @@ class V38PortraitLabelsTest : V38LabelsBase() {
 /** v38 (2) tablet yatay (geniş başlık satırı) da adlarıyla. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w1280dp-h800dp-land-mdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w1280dp-h800dp-land-mdpi")
 class V38TabletLandscapeLabelsTest : V38LabelsBase() {
     @Test
     fun tabletTopMenuShowsNames() {

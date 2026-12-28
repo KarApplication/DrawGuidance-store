@@ -166,7 +166,7 @@ private fun Sketch3DViewModel.viewModelScopeForTest() = kotlinx.coroutines.Corou
 /** v56 aşama 13 telefon düzeni: dar ekranda mod çubuğu, araç satırı, Görünüm stilleri, dolgu ve video penceresi. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w360dp-h740dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w360dp-h740dp-xxhdpi")
 class V56Sketch3DPhoneUiTest : V23EditorBase() {
 
     @Test

@@ -39,9 +39,12 @@ android {
         applicationId = "com.karapp.drawguidance"
         minSdk = 23
         // v59 son teslim (boyut): kütüphanelerin (Play hizmetleri, Firebase, AppCompat…) uygulamada olmayan 70+ dildeki
-        // metinleri pakete girmez; yalnız uygulamanın 9 dili (AppLanguage). Yeni dil eklenince buraya da eklenir.
-        @Suppress("DEPRECATION")
-        resourceConfigurations += listOf("tr", "en", "ar", "hi", "ja", "kk", "ko", "ru", "zh", "zh-rCN", "zh-rTW", "zh-rHK")
+        // metinleri pakete girmez; yalnız uygulamanın dilleri (AppLanguage). v66: tools/i18n/generate.py yazar.
+        // <diller>
+        // 9 dil
+        resourceConfigurations += listOf("tr", "en", "zh", "ja", "ru", "ko", "hi", "kk", "ar")
+        // </diller>
+        resourceConfigurations += listOf("zh-rCN", "zh-rTW", "zh-rHK")
         targetSdk = 36
         // v39 Play'e yükleme: her yüklemede versionCode artmalı
         versionCode = 65
@@ -148,9 +151,42 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            // v66 koddaki metinlerin tabloları kaynak olarak girer (raw-xx/i18n_content, aşağıdaki görev)
+            excludes += "/i18n/*.tsv"
         }
     }
 }
+
+/**
+ * v66 koddaki metinlerin tabloları (`src/main/resources/i18n/<dil>.tsv`) `raw-<dil>/i18n_content` kaynağı olur. Java kaynağı
+ * olarak kalsalar bütün diller AAB'nin taban parçasına girerdi; kaynak olunca Play yalnız telefonun dilini indirir.
+ */
+abstract class ContentTablesTask : DefaultTask() {
+    @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val tables: DirectoryProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val catalog: RegularFileProperty
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun run() {
+        val out = outputDir.get().asFile.apply { deleteRecursively(); mkdirs() }
+        val root = groovy.json.JsonSlurper().parse(catalog.get().asFile, "UTF-8") as Map<*, *>
+        for (l in root["languages"] as List<*>) {
+            val m = l as Map<*, *>
+            val table = tables.get().file("${m["code"]}.tsv").asFile.takeIf { it.exists() } ?: continue
+            val q = (m["android"] as String).let { if (it.isEmpty()) "raw" else "raw-$it" }
+            table.copyTo(out.resolve(q).apply { mkdirs() }.resolve("i18n_content.tsv"))
+        }
+    }
+}
+
+val contentTables = tasks.register<ContentTablesTask>("generateContentTables") {
+    tables.set(layout.projectDirectory.dir("src/main/resources/i18n"))
+    catalog.set(rootProject.layout.projectDirectory.file("../tools/i18n/languages.json"))
+}
+androidComponents.onVariants { v -> v.sources.res?.addGeneratedSourceDirectory(contentTables, ContentTablesTask::outputDir) }
 
 kotlin {
     compilerOptions {

@@ -104,7 +104,7 @@ class V59K10ViewModelTest {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w1280dp-h800dp-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w1280dp-h800dp-xhdpi")
 class V59K10UiTest : V23EditorBase() {
     /** Ayar listesi baştan aşağı kaydırılır (iç içe yatay satırdaki düğme görünene dek), sonra düğmeye dokunulur. */
     private fun tap(tag: String) {

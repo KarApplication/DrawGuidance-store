@@ -130,7 +130,7 @@ abstract class V20EditorBase : V19EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V20SuggestionsOffTest : V20EditorBase() {
     @Test
     fun turnOffFromChipAndBackOnFromMenu() {
@@ -183,7 +183,7 @@ class V20SuggestionsOffTest : V20EditorBase() {
 /** v20 üç parmakla sola kaydırma geri alır, sağa kaydırma yineler; tuval kaymaz, yeni çizgi oluşmaz. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V20ThreeFingerSwipeTest : V20EditorBase() {
     @Test
     fun swipeLeftUndoesRightRedoes() {
@@ -225,7 +225,7 @@ class V20ThreeFingerSwipeTest : V20EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V20BrushPanelTest : V20EditorBase() {
     @Test
     fun sizeSpacingAndStabilizer() {
@@ -296,7 +296,7 @@ class V20BrushPanelTest : V20EditorBase() {
 /** v20 3B fırça ayarları: ışık yönü, malzeme (Metal) ve gölge izde saklanır; fırça değişip dönünce hatırlanır. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V20Brush3DPanelTest : V20EditorBase() {
     @Test
     fun tubeSettingsPersistPerBrush() {

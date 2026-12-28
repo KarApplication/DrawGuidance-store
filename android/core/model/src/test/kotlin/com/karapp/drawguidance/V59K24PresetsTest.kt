@@ -39,7 +39,7 @@ class V59K24PresetsTest {
     @Test
     fun namesExistInEveryLanguage() {
         val res = File("../../app/src/main/res").takeIf { it.exists() } ?: File("../app/src/main/res")
-        for (dir in listOf("values", "values-en", "values-ar", "values-hi", "values-ja", "values-kk", "values-ko", "values-ru", "values-zh")) {
+        for (dir in listOf("values-tr", "values", "values-ar", "values-hi", "values-ja", "values-kk", "values-ko", "values-ru", "values-zh")) {
             val text = File(res, "$dir/strings_v59.xml").readText()
             BrushPresets2D.all.forEach { assertTrue("$dir ${it.nameKey}", text.contains("name=\"${it.nameKey}\"")) }
             BrushPresets2D.Category.entries.forEach { assertTrue("$dir ${it.name}", text.contains("name=\"v59_bpc_${it.name}\"")) }

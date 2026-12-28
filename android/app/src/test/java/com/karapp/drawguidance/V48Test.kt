@@ -110,7 +110,7 @@ class V48RulesTest {
 /** v48 dikey telefon: basit modda üç menü (adlar simgenin yanında), Taşı/Genişlet ayrı ve seçime göre etkin. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V48PortraitTest : V47MenuBase() {
     private fun ids(container: String): List<String> =
         compose.onAllNodes(hasAnyAncestor(hasTestTag(container)), useUnmergedTree = true).fetchSemanticsNodes()
@@ -161,7 +161,7 @@ class V48PortraitTest : V47MenuBase() {
 /** v48 yatay telefon: gelişmiş modlarda üstteki iki menü tek menü; efektler penceresinde yalnız resimli efektler ve odak çizgileri. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w891dp-h411dp-land-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w891dp-h411dp-land-xhdpi")
 class V48LandscapeTest : V47MenuBase() {
     @Test
     fun advancedTopMenusAreOneRow() {

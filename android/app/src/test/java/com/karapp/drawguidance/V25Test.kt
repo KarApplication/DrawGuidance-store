@@ -60,7 +60,7 @@ import kotlin.math.sin
 /** v25 (3): tuvalde Ekle menüsünde ayrı "3B şekil ekle": pencerede şekil seçilir, alttaki "3B şekil ekle" düğmesi ekler. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V25CanvasAdd3DTest : V23EditorBase() {
     @Test
     fun addMenuSelectThenAdd() {

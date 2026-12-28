@@ -97,7 +97,7 @@ abstract class V47MenuBase : V46SplitBase() {
 /** Dikey telefon: gelişmişte dört mod ve son grupta Elemanlar/Katmanlar/Özellikler; basit menü iki satır. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V47PortraitMenuTest : V47MenuBase() {
     @Test
     fun advancedModeMenuHasPanelGroup() {
@@ -186,7 +186,7 @@ class V47PortraitMenuTest : V47MenuBase() {
 /** Yatay telefon: Elemanlar/Katmanlar/Özellikler sağdaki rayda (açılır alanın solunda); basit menü tek satır. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w891dp-h411dp-land-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w891dp-h411dp-land-xhdpi")
 class V47LandscapeMenuTest : V47MenuBase() {
     @Test
     fun advancedRailBesidePanel() {

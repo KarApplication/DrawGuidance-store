@@ -28,7 +28,7 @@ import org.robolectric.annotation.GraphicsMode
 /** Resim olarak kaydetme tuval listesinden (kaydetme penceresiyle) yapılır; alt menüden Resimlerim'e geçilip silinir. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class CanvasImageExportTest : EditorTestBase() {
 
     private fun images() = runBlocking { GlobalContext.get().get<SavedImageDao>().observeAll().first() }

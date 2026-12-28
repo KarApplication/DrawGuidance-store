@@ -122,7 +122,7 @@ abstract class V64K4dPropsBase : V33EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w320dp-h568dp-port-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w320dp-h568dp-port-xhdpi")
 class V64K4dSmallPortraitTest : V64K4dPropsBase() {
     @Test fun propertiesReadable() = checkPropertiesReadable("Küçük dikey")
     @Test fun scrubHandle() = checkScrubHandle("Tutamaç")
@@ -130,7 +130,7 @@ class V64K4dSmallPortraitTest : V64K4dPropsBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w568dp-h320dp-land-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w568dp-h320dp-land-xhdpi")
 class V64K4dSmallLandscapeTest : V64K4dPropsBase() {
     @Test fun propertiesReadable() = checkPropertiesReadable("Küçük yatay")
 }

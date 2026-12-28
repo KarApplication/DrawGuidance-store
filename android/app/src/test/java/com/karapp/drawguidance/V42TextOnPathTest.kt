@@ -109,7 +109,7 @@ class V42TextOnPathModelTest {
 /** v42 yazı düzenleyicisindeki "Yol üzerinde yazı" düğmesi: kalem yolu çizilir, yazı yola yerleşir. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V42TextOnPathUiTest : V33EditorBase() {
 
     private fun penPathAt(y: Float) = compose.runOnIdle {

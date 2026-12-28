@@ -39,7 +39,7 @@ import java.io.File
 /** v59 K14a filtreler ve gradyan harita: Premium kuralları, metinler ve arayüz. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w1280dp-h800dp-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w1280dp-h800dp-xhdpi")
 class V59K14aTest {
     @get:Rule val compose = createComposeRule()
 
@@ -61,7 +61,7 @@ class V59K14aTest {
     fun stringsInAllLanguages() {
         val keys = listOf("v59_filters_title", "v59_filter_motion_blur", "v59_filter_glitch", "v59_gm_title", "v59_gm_strength") +
             ImageFilters.PRESETS.map { "v59_gm_${it.id}" }
-        listOf("values", "values-en", "values-ar", "values-hi", "values-ja", "values-kk", "values-ko", "values-ru", "values-zh").forEach { d ->
+        listOf("values-tr", "values", "values-ar", "values-hi", "values-ja", "values-kk", "values-ko", "values-ru", "values-zh").forEach { d ->
             val xml = File("src/main/res/$d/strings_v59.xml").readText()
             keys.forEach { k -> assertTrue("$d: $k", "name=\"$k\"" in xml) }
         }

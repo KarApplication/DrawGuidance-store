@@ -23,7 +23,7 @@ import org.robolectric.annotation.GraphicsMode
 /** v64: Tekrarla paneli Tamam'a basılmadan kapatılınca önizleme asılı kalmaz; Tamam'dan sonra kopyalar belgede kalır. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w1280dp-h800dp-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w1280dp-h800dp-xhdpi")
 class V64PreviewDismissTest : V33EditorBase() {
     private fun tap(tag: String) { waitFor { exists(tag) }; runCatching { compose.onNodeWithTag(tag).performScrollTo() }; compose.onNodeWithTag(tag).performClick() }
     private fun count() = vm().canvas.value!!.strokes.size

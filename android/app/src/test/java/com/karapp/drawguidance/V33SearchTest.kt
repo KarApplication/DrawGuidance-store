@@ -31,7 +31,7 @@ import org.robolectric.annotation.GraphicsMode
 /** v33 (4) Tuvallerim ve 3B Şekillerim'de başlıkta anlık arama (Türkçe harf farkları ve büyük/küçük harf gözetilmez). */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V33SearchTest : V33EditorBase() {
     private fun visible(name: String) = compose.onAllNodesWithText(name).fetchSemanticsNodes().isNotEmpty()
     /** Arama kutusuna yazar (kutu kapalıysa önce dokunup açar). */

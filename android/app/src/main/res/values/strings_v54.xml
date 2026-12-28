@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v54: tools/i18n-v53/strings_v54.py ile üretildi; elle değiştirmeyin -->
 <resources>
-    <string name="v53_sg_airplane">Uçak</string>
-    <string name="v53_sg_backpack">Sırt çantası</string>
-    <string name="v53_sg_bicycle">Bisiklet</string>
-    <string name="v53_sg_bird_fly">Kuş (uçan)</string>
-    <string name="v53_sg_box_1p">Kutu (tek kaçış noktası)</string>
-    <string name="v53_sg_butterfly">Kelebek</string>
-    <string name="v53_sg_camera">Fotoğraf makinesi</string>
-    <string name="v53_sg_cat_walk">Kedi (yürüyen)</string>
-    <string name="v53_sg_clock">Saat</string>
-    <string name="v53_sg_cow">İnek</string>
-    <string name="v53_sg_cylinder_lying">Yatık silindir</string>
-    <string name="v53_sg_dog_sit">Köpek (oturan)</string>
-    <string name="v53_sg_dragon">Ejderha</string>
-    <string name="v53_sg_elephant">Fil</string>
-    <string name="v53_sg_face_3q">Yüz (yarım yan)</string>
-    <string name="v53_sg_guitar">Gitar</string>
-    <string name="v53_sg_hand_open">Açık el</string>
-    <string name="v53_sg_headphones">Kulaklık</string>
-    <string name="v53_sg_house_2p">Ev (iki kaçış noktası)</string>
-    <string name="v53_sg_human_3q">İnsan (yarım yan)</string>
-    <string name="v53_sg_human_run">İnsan (koşan)</string>
-    <string name="v53_sg_human_sit">İnsan (oturan)</string>
-    <string name="v53_sg_laptop">Dizüstü bilgisayar</string>
-    <string name="v53_sg_rabbit">Tavşan</string>
-    <string name="v53_sg_rose">Gül</string>
-    <string name="v53_sg_ship">Gemi</string>
-    <string name="v53_sg_sofa">Kanepe</string>
-    <string name="v53_sg_street_1p">Sokak (tek kaçış noktası)</string>
-    <string name="v53_sg_teapot">Çaydanlık</string>
-    <string name="v53_sg_tower">Kule</string>
-    <string name="v53_sg_umbrella">Şemsiye</string>
-    <string name="v53_sg_wine_glass">Kadeh</string>
-    <string name="v54_image_err_suspicious">Bu dosya güvenli bir resim değil: içinde kod ya da başka bir dosya var. Eklenmedi.</string>
-    <string name="v54_image_err_too_large" formatted="true">Dosya çok büyük: %1$s. En fazla 10 MB olabilir.</string>
-    <string name="v54_image_warn_near_limit" formatted="true">Dosya 10 MB sınırına yakın (%1$s).</string>
-    <string name="v54_share_pair_connect">Bağlan</string>
-    <string name="v54_share_pair_enter" formatted="true">%1$s cihazının ekranındaki 6 haneli eşleşme şifresini gir.</string>
-    <string name="v54_share_pair_old">Karşı cihazdaki uygulama güncel değil; şifreli paylaşım için güncelleyin.</string>
-    <string name="v54_share_pair_renew">Eşleşme yenilenmeli; yeniden bağlan ve şifreyi gir.</string>
-    <string name="v54_share_pair_show" formatted="true">%1$s bağlanmak istiyor. Bu şifreyi o cihaza gir:</string>
-    <string name="v54_share_pair_show_note">Şifre yalnız bu bağlantı içindir; aktarım şifrelenir.</string>
-    <string name="v54_share_pair_title">Eşleşme şifresi</string>
-    <string name="v54_share_pair_wrong">Eşleşme şifresi yanlış; yeniden dene.</string>
-    <string name="v54_template_choose_canvas">Tuvalden seç</string>
-    <string name="v54_template_choose_message">Kalıp için seçili bir şekil ya da resim yok. Çizim yardımcılarından ya da şekillerden birini seç; istersen tuvaldeki bir şekle de dokunabilirsin.</string>
-    <string name="v54_template_choose_shapes">Şekiller</string>
-    <string name="v54_template_helper_hint">Seçtiğin çizim yardımcısının çizgileri şekil kalıbı olur; kenarına yakın çizerek izleyebilirsin.</string>
+    <string name="v53_sg_airplane">Airplane</string>
+    <string name="v53_sg_backpack">Backpack</string>
+    <string name="v53_sg_bicycle">Bicycle</string>
+    <string name="v53_sg_bird_fly">Bird (flying)</string>
+    <string name="v53_sg_box_1p">Box (one-point)</string>
+    <string name="v53_sg_butterfly">Butterfly</string>
+    <string name="v53_sg_camera">Camera</string>
+    <string name="v53_sg_cat_walk">Cat (walking)</string>
+    <string name="v53_sg_clock">Clock</string>
+    <string name="v53_sg_cow">Cow</string>
+    <string name="v53_sg_cylinder_lying">Lying cylinder</string>
+    <string name="v53_sg_dog_sit">Dog (sitting)</string>
+    <string name="v53_sg_dragon">Dragon</string>
+    <string name="v53_sg_elephant">Elephant</string>
+    <string name="v53_sg_face_3q">Face (three-quarter)</string>
+    <string name="v53_sg_guitar">Guitar</string>
+    <string name="v53_sg_hand_open">Open hand</string>
+    <string name="v53_sg_headphones">Headphones</string>
+    <string name="v53_sg_house_2p">House (two-point)</string>
+    <string name="v53_sg_human_3q">Human (three-quarter)</string>
+    <string name="v53_sg_human_run">Human (running)</string>
+    <string name="v53_sg_human_sit">Human (sitting)</string>
+    <string name="v53_sg_laptop">Laptop</string>
+    <string name="v53_sg_rabbit">Rabbit</string>
+    <string name="v53_sg_rose">Rose</string>
+    <string name="v53_sg_ship">Ship</string>
+    <string name="v53_sg_sofa">Sofa</string>
+    <string name="v53_sg_street_1p">Street (one-point)</string>
+    <string name="v53_sg_teapot">Teapot</string>
+    <string name="v53_sg_tower">Tower</string>
+    <string name="v53_sg_umbrella">Umbrella</string>
+    <string name="v53_sg_wine_glass">Stemmed glass</string>
+    <string name="v54_image_err_suspicious">This file is not a safe image: it contains code or another file. It was not added.</string>
+    <string name="v54_image_err_too_large" formatted="true">File is too large: %1$s. The maximum is 10 MB.</string>
+    <string name="v54_image_warn_near_limit" formatted="true">File is close to the 10 MB limit (%1$s).</string>
+    <string name="v54_share_pair_connect">Connect</string>
+    <string name="v54_share_pair_enter" formatted="true">Enter the 6-digit pairing code shown on %1$s.</string>
+    <string name="v54_share_pair_old">The app on the other device is out of date; update it for encrypted sharing.</string>
+    <string name="v54_share_pair_renew">Pairing must be renewed; connect again and enter the code.</string>
+    <string name="v54_share_pair_show" formatted="true">%1$s wants to connect. Enter this code on that device:</string>
+    <string name="v54_share_pair_show_note">The code is for this connection only; the transfer is encrypted.</string>
+    <string name="v54_share_pair_title">Pairing code</string>
+    <string name="v54_share_pair_wrong">Wrong pairing code; try again.</string>
+    <string name="v54_template_choose_canvas">Pick on canvas</string>
+    <string name="v54_template_choose_message">Nothing is selected for the template. Pick one of the drawing helpers or shapes, or tap a shape on the canvas.</string>
+    <string name="v54_template_choose_shapes">Shapes</string>
+    <string name="v54_template_helper_hint">The lines of the helper you pick become the shape template; draw near them to trace.</string>
 </resources>

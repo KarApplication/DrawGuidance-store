@@ -50,7 +50,7 @@ abstract class V15EditorBase : EditorTestBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V15ModePolicyTest : V15EditorBase() {
     @Test
     fun insertGoesToMoveEditGoesToSelectAndAddMenuRemembersLastItem() {
@@ -99,7 +99,7 @@ class V15ModePolicyTest : V15EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V15EraserTest : V15EditorBase() {
     @Test
     fun eraserErasesOnlyInkAndLeavesObjects() {
@@ -127,7 +127,7 @@ class V15EraserTest : V15EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V15LayersTest : V15EditorBase() {
     @Test
     fun layersAddHideLockAndPlaceNewElements() {
@@ -178,7 +178,7 @@ class V15LayersTest : V15EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V15FormulaTest : V15EditorBase() {
     @Test
     fun formulaIsInsertedAsTextAndSlotsAreEditable() {
@@ -217,7 +217,7 @@ class V15FormulaTest : V15EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V15AutosaveTest : V15EditorBase() {
     @Test
     fun autosaveOffKeepsChangesUntilSaveIsPressed() {
@@ -249,7 +249,7 @@ class V15AutosaveTest : V15EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V15GraphTest : V15EditorBase() {
     @Test
     fun graphToolIncreasesPatternAndPointsAndEditsNumbers() {

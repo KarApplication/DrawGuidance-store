@@ -101,7 +101,7 @@ class V33SimpleCatalogTest {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V33SimpleModeTest : V33EditorBase() {
     private fun repo() = GlobalContext.get().get<CanvasRepository>()
 
@@ -234,7 +234,7 @@ class V33SimpleModeTest : V33EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = HomeTestApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = HomeTestApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V33HomeChooserTest : V30EditorBase() {
     @Test
     fun simpleAndAdvancedGroups() {

@@ -24,7 +24,7 @@ import org.robolectric.annotation.GraphicsMode
 /** v64 K5–K7 efekt penceresi: Düzenle › Efektler, kategoriler ve efektler, önizleme, Uygula (izler resme çevrilir). */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V64EffectsUiTest : V33EditorBase() {
     @Test
     fun effectsWindowAppliesToActiveLayer() {

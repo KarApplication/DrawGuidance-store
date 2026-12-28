@@ -8,6 +8,7 @@ import java.util.Locale
  * metinler çevrilir.
  *
  * - Tablolar `resources/i18n/<dil>.tsv` dosyalarındadır: her satır `Türkçe<TAB>çeviri` (`\n` satır sonu, `\t` sekme).
+ *   v66: derlemede `raw-<dil>/i18n_content` kaynağı olarak pakete girer ki AAB'de dil bölmesine ayrılsın ([source]).
  * - [tr] Türkçe metnin karşılığını verir; tabloda yoksa metnin kendisi döner (kullanıcının yazdığı metinler değişmez).
  * - [trf] yer tutuculu kalıpları (`{0}`, `{1}` …) çevirip doldurur.
  * - Dil uygulama açılırken bir kez seçilir ([setLanguage]); dil değişince uygulama yeniden başlatılır.
@@ -15,8 +16,13 @@ import java.util.Locale
 object I18n {
     const val DEFAULT = "tr"
 
-    /** Ondalık virgül kullanan diller. */
-    private val COMMA = setOf("tr", "ru", "kk")
+    /** Dilin tablosunu açan kaynak ([LanguageManager.wrap] verir); yoksa sınıf yolundaki dosya (birim testleri). */
+    @Volatile
+    var source: ((String) -> java.io.InputStream?)? = null
+
+    /** Dil ondalık virgül mü kullanıyor. */
+    private fun comma(code: String): Boolean =
+        java.text.DecimalFormatSymbols.getInstance(AppLanguage.of(code).locale).decimalSeparator == ','
 
     @Volatile
     var language: String = DEFAULT
@@ -30,7 +36,7 @@ object I18n {
         val c = AppLanguage.of(code).code
         com.karapp.drawguidance.content.library.science.chem.MoleculeNames.language = c // v64 K13 molekül adları
         com.karapp.drawguidance.content.library.science.SciLang.look = ::label // v64 K13 organ etiketleri
-        com.karapp.drawguidance.content.library.science.SciLang.decimal = if (c in COMMA) ',' else '.'
+        com.karapp.drawguidance.content.library.science.SciLang.decimal = if (comma(c)) ',' else '.'
         if (c == language && (c == DEFAULT || table.isNotEmpty())) return
         // v56 K10: dilin tablosunda olmayan metin Türkçe kalmasın diye İngilizce tablo alta serilir
         table = when (c) {
@@ -52,7 +58,8 @@ object I18n {
 
     /** Dilin tablosu (testler ve kapsama denetimi için). */
     fun load(code: String): Map<String, String> {
-        val stream = I18n::class.java.getResourceAsStream("/i18n/$code.tsv") ?: return emptyMap()
+        if (code == DEFAULT) return emptyMap()
+        val stream = source?.invoke(code) ?: I18n::class.java.getResourceAsStream("/i18n/$code.tsv") ?: return emptyMap()
         val map = HashMap<String, String>(8192)
         stream.bufferedReader(Charsets.UTF_8).useLines { lines ->
             lines.forEach { line ->

@@ -34,7 +34,7 @@ class DocsApp : TestDrawGuidanceApp() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = DocsApp::class, qualifiers = "w411dp-h891dp-xhdpi")
+@Config(sdk = [34], application = DocsApp::class, qualifiers = "tr-w411dp-h891dp-xhdpi")
 class V64TutorialCatalogTest : V32EditorBase() {
     private val docs: File? get() = System.getenv("DG_DOCS")?.let(::File)
     private val lang: String get() = System.getenv("DG_DOCS_LANG") ?: "tr"

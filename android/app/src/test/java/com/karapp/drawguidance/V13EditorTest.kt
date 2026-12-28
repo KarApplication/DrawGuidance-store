@@ -45,7 +45,7 @@ import kotlin.math.abs
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V13DiagramDropTest : EditorTestBase() {
 
     private fun closeSheet(tag: String) {
@@ -126,7 +126,7 @@ class V13DiagramDropTest : EditorTestBase() {
 /** Not tuvalinde yazı: yazı tipi listeden seçilir; madde işaretli/numaralı liste ve başlık seviyeleri. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V13TextListsTest : EditorTestBase() {
 
     private fun field() = compose.onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("inline_text_editor")))
@@ -182,7 +182,7 @@ class V13TextListsTest : EditorTestBase() {
 /** Mod menüsünde İnceleme (fare imleci), üst menüde Kırp. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V13MenuTest : EditorTestBase() {
 
     @Test
@@ -207,7 +207,7 @@ class V13MenuTest : EditorTestBase() {
 /** v39 geliştirici ayarları kaldırıldı: Gelişmiş sekmesinde yalnız hata raporları var. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V13DeveloperLogsTest : EditorTestBase() {
 
     @Test

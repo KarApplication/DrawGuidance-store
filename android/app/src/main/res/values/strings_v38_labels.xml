@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- v38: yatay ekranda üst menüde düğmelerin altında yazan kısa adlar -->
-    <string name="label_more">Diğer</string>
-    <string name="label_save_image">Resmi kaydet</string>
+    <string name="label_more">More</string>
+    <string name="label_save_image">Save image</string>
 </resources>

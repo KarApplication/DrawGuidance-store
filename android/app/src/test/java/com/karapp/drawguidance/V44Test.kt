@@ -309,7 +309,7 @@ class V44RulesTest {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V44EditorTest : V38ChallengeBase() {
     private fun open(name: String, kind: CanvasKind, ai: Boolean = false) {
         waitForText("Henüz bir tuvaliniz yok", substring = true)
@@ -415,7 +415,7 @@ class V44EditorTest : V38ChallengeBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = HomeNoWelcomeApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = HomeNoWelcomeApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V44KidsLockUiTest : V33EditorBase() {
     private fun lock() = GlobalContext.get().get<KidsLockRepository>()
     private fun text(res: Int) = compose.activity.getString(res)

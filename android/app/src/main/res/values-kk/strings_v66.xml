@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v66 dil paketlerinin indirme durumu -->
+<resources>
+    <string name="v66_lang_search">Тіл іздеу</string>
+    <string name="v66_lang_none">Іздеуге сай тіл жоқ.</string>
+    <string name="v66_lang_ready">Жүктелген</string>
+    <string name="v66_lang_missing">Жүктелмеген, жүктеу үшін түртіңіз</string>
+    <string name="v66_lang_progress">Жүктелуде %1$s</string>
+    <string name="v66_lang_queued">Жүктеу басталуда…</string>
+    <string name="v66_lang_failed_storage">Құрылғыда орын жеткіліксіз. Орын босатып, қайта көріңіз.</string>
+    <string name="v66_lang_failed_other">Тіл бумасын қазір жүктеу мүмкін емес. Қайталау үшін түртіңіз.</string>
+    <string name="v66_lang_continue_english">Әзірге ағылшынша жалғастыру</string>
+</resources>

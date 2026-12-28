@@ -31,7 +31,7 @@ import java.io.File
 /** Resim görüntüleyicide WhatsApp / Instagram / Pinterest / diğer paylaşım (Android paylaşma niyeti, API yok). */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 abstract class ImageShareTestBase : EditorTestBase() {
 
     protected fun installShareTarget(pkg: String) {
@@ -61,7 +61,7 @@ abstract class ImageShareTestBase : EditorTestBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class ImageShareTest : ImageShareTestBase() {
     @Test
     fun sharesToWhatsappInstagramPinterestAndOtherApps() {
@@ -119,7 +119,7 @@ class ImageShareTest : ImageShareTestBase() {
 // Koin her test sınıfında temiz JVM ister (forkEvery = 1)
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class ImageShareMissingFileTest : ImageShareTestBase() {
     @Test
     fun missingFileIsReportedInsteadOfSharingNothing() {

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v66 dil paketlerinin indirme durumu -->
+<resources>
+    <string name="v66_lang_search">Search languages</string>
+    <string name="v66_lang_none">No language matches your search.</string>
+    <string name="v66_lang_ready">Downloaded</string>
+    <string name="v66_lang_missing">Not downloaded, tap to download</string>
+    <string name="v66_lang_progress">Downloading %1$s</string>
+    <string name="v66_lang_queued">Starting download…</string>
+    <string name="v66_lang_failed_storage">Not enough storage. Free up some space and try again.</string>
+    <string name="v66_lang_failed_other">The language pack can\'t be downloaded right now. Tap to try again.</string>
+    <string name="v66_lang_continue_english">Continue in English for now</string>
+</resources>

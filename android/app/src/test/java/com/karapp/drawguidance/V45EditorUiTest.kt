@@ -303,7 +303,7 @@ abstract class V45EditorBase : V38LabelsBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45PortraitLabelsTest : V45EditorBase() {
     private fun inlineLabel(name: String): SemanticsNode? =
         compose.onAllNodes(hasTestTag(INLINE_LABEL_PREFIX + name), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()
@@ -427,7 +427,7 @@ class V45PortraitLabelsTest : V45EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45ToolGroupsTest : V45EditorBase() {
     @Test
     fun advancedMenusGroupedByFour() {
@@ -512,7 +512,7 @@ class V45ToolGroupsTest : V45EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45CanvasMenusTest : V45EditorBase() {
     private fun assertNoOldMenus() {
         listOf("canvas_context_menu", "add_here_menu", "bg_transform_bar").forEach { assertFalse("$it kaldırıldı", exists(it)) }
@@ -762,7 +762,7 @@ class V45RtlMenuTest {
 /** v45 (13.1) tablette (dikey) pencereler ve üstteki iki menü sürüklenir, ekranda kalır, sıfırlanır, konum saklanır. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w800dp-h1280dp-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w800dp-h1280dp-xhdpi")
 class V45TabletPortraitWindowsTest : V45EditorBase() {
     @Test
     fun topMenusSidePanelAndSheetsDragWithinBounds() {
@@ -836,7 +836,7 @@ class V45TabletPortraitWindowsTest : V45EditorBase() {
 /** v45 (13.1) yatay tablette de üst menü ve mod rayı sürüklenir; ekranda kalır. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w1280dp-h800dp-land-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w1280dp-h800dp-land-xhdpi")
 class V45TabletLandscapeWindowsTest : V45EditorBase() {
     @Test
     fun menusDragInLandscape() {
@@ -879,7 +879,7 @@ class V45TabletLandscapeWindowsTest : V45EditorBase() {
 /** v45 (13.1) telefonlarda yerleşim değişmez: tutamak yok, pencereler alt sayfa, yan panel kenara yerleşir. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45PhoneLayoutTest : V45EditorBase() {
     @Test
     fun phonePortraitKeepsDockedLayout() {
@@ -895,7 +895,7 @@ class V45PhoneLayoutTest : V45EditorBase() {
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w891dp-h411dp-land-xhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w891dp-h411dp-land-xhdpi")
 class V45PhoneLandscapeLayoutTest : V45EditorBase() {
     @Test
     fun phoneLandscapeKeepsV43PanelDocking() {
@@ -924,7 +924,7 @@ class V45PhoneLandscapeLayoutTest : V45EditorBase() {
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], application = TestDrawGuidanceApp::class, qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class V45SharedFeaturesTest : V45EditorBase() {
     private fun openWithStrokes(name: String, kind: CanvasKind, strokes: List<com.karapp.drawguidance.data.model.Stroke>) {
         waitForText("Henüz bir tuvaliniz yok", substring = true)
