@@ -16,6 +16,7 @@ grubunu (group.com.karapp.drawguidance) kimliklere bağlamak API'de yok, bir kez
 import base64
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -35,6 +36,7 @@ PROFILE_NAME = "DrawGuidance App Store (CI)"
 APPLE_PACKS = os.environ.get("DG_APPLE_PACKS") == "true"
 EXT_BUNDLE = os.environ.get("EXT_BUNDLE_ID", "com.karapp.drawguidance.langpacks")
 APP_GROUP = "group.com.karapp.drawguidance"
+MISSING = []
 
 
 def token():
@@ -96,6 +98,9 @@ def main():
             raise SystemExit(f"App Groups yeni açıldı: developer.apple.com > Identifiers'ta {APP_GROUP} grubunu {BUNDLE} ve {EXT_BUNDLE} "
                              "kimliklerine bağlayıp işi yeniden çalıştırın")
         lines += profile(ext, cert_id, PROFILE_NAME + " dil paketleri", "extension", "EXT_PROFILE")
+        if MISSING:
+            raise SystemExit(f"{APP_GROUP} şu kimliklere bağlı değil: {', '.join(MISSING)}. developer.apple.com > Identifiers > kimlik > "
+                             "App Groups > Edit > grubu işaretle > Continue > Save")
     with open(os.path.join(OUT, "profile.env"), "w") as f:
         f.write(lines)
 
@@ -141,8 +146,10 @@ def profile(bundle, cert_id, name, file, prefix):
         print("Var olan App Store profili kullanılıyor:", name)
     a = chosen["attributes"]
     content = base64.b64decode(a["profileContent"])
+    groups = re.search(rb"<key>com.apple.security.application-groups</key>\s*<array>(.*?)</array>", content, re.S)
+    print("  uygulama grupları:", re.findall(r"<string>(.*?)</string>", groups[1].decode()) if groups else "yetki yok")
     if APPLE_PACKS and APP_GROUP.encode() not in content:
-        raise SystemExit(f"{name}: profilde {APP_GROUP} yok. developer.apple.com > Identifiers'ta grubu bu kimliğe bağlayın")
+        MISSING.append(bundle["attributes"]["identifier"])
     open(os.path.join(OUT, file + ".mobileprovision"), "wb").write(content)
     return f"{prefix}_UUID={a['uuid']}\n{prefix}_NAME={a['name']}\n"
 
