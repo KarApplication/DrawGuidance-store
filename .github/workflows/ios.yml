@@ -224,6 +224,7 @@ jobs:
           # Yapıt yüklenemezse de görülsün: test hatasındaki erişilebilirlik ağacı ve 3B çizim günlüğü
           sed -n '/DGTREE ----/,/DGTREE ----/p' build/test.log | cut -c1-220 | head -1500 || true
           grep "DG3D" build/test.log | head -40 || true
+          xcrun xcresulttool export attachments --path build/TestResults.xcresult --output-path build/diag/attachments > /dev/null 2>&1 || true
           grep -q "\*\* TEST SUCCEEDED \*\*" build/test.log
 
       - uses: actions/upload-artifact@v4

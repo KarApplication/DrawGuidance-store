@@ -25,12 +25,13 @@ enum LangFixtures {
 @MainActor
 final class V66LanguagePacksTests: XCTestCase {
     private var defaults: UserDefaults!
+    private let suite = "v66-" + UUID().uuidString
     private var strings = "", code = ""
 
     override func setUp() async throws {
         strings = AndroidStrings.language
         code = I18n.language
-        defaults = UserDefaults(suiteName: "v66-" + UUID().uuidString)
+        defaults = UserDefaults(suiteName: suite)
         LangFixtures.emptyStore()
     }
 
@@ -39,6 +40,7 @@ final class V66LanguagePacksTests: XCTestCase {
         I18n.setLanguage(code)
         StubProtocol.handler = nil
         LangFixtures.emptyStore()
+        defaults.removePersistentDomain(forName: suite)
     }
 
     private func wait(_ what: String, _ ok: () -> Bool) async throws {
@@ -136,7 +138,8 @@ final class V66LanguagePacksTests: XCTestCase {
         packs.select(ja)
         XCTAssertEqual(packs.active.code, "ja")
         XCTAssertTrue(packs.chosen)
-        XCTAssertEqual(defaults.stringArray(forKey: "AppleLanguages")?.first, "ja-JP")
+        // Koşucu dili -AppleLanguages ile verir ve o her okumada öne geçer: yazılan değere doğrudan bakılır
+        XCTAssertEqual((defaults.persistentDomain(forName: suite)?["AppleLanguages"] as? [String])?.first, "ja-JP")
         XCTAssertEqual(L("v59_lang_marker"), "ja")
         XCTAssertEqual(I18n.language, "ja")
         XCTAssertNotEqual(LS("ios.version"), "ios.version")

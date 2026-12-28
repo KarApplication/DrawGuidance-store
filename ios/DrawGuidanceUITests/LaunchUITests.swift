@@ -57,6 +57,43 @@ final class LaunchUITests: XCTestCase {
         add(shot)
     }
 
+    /// v66 Ayarlar › Dil: kurulu diller üstte, indirilmemiş dil durumuyla görünür, dokununca indirme başlar.
+    func testLanguagePickerShowsDownloadState() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(tr)", "-uiTesting"]
+        app.launch()
+        app.tabBars.buttons["Ayarlar"].tap()
+        let row = app.descendants(matching: .any)["settings_language"].firstMatch
+        for _ in 0..<6 where !row.isHittable { app.swipeUp() }
+        row.tap()
+        let tr = app.buttons["language_tr"], en = app.buttons["language_en"]
+        XCTAssertTrue(tr.waitForExistence(timeout: 10))
+        XCTAssertTrue(tr.isSelected)
+        XCTAssertEqual(tr.value as? String, "İndirildi")
+        XCTAssertEqual(en.value as? String, "İndirildi")
+        attach(app, "dil-listesi")
+        let search = app.searchFields.firstMatch
+        search.tap()
+        search.typeText("japon")
+        let ja = app.buttons["language_ja"]
+        XCTAssertTrue(ja.waitForExistence(timeout: 5))
+        XCTAssertFalse(tr.exists)
+        XCTAssertEqual(ja.value as? String, "İndirilmedi, indirmek için dokunun")
+        ja.tap()
+        // Paket yayımlandıysa iner, yayımlanmadıysa hata görünür: iki durumda da satır "İndirilmedi"de kalmaz
+        expectation(for: NSPredicate(format: "value != %@", "İndirilmedi, indirmek için dokunun"), evaluatedWith: ja)
+        waitForExpectations(timeout: 10)
+        sleep(3)
+        attach(app, "dil-indirme")
+    }
+
+    private func attach(_ app: XCUIApplication, _ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
     func testInsertLibraryShape() throws {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(tr)", "-uiTesting"]
