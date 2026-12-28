@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Пошук мов</string>
     <string name="v66_lang_none">Жодної мови за вашим запитом не знайдено.</string>
     <string name="v66_lang_ready">Завантажено</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Не завантажено</string>
     <string name="v66_lang_progress">Завантаження %1$s</string>
     <string name="v66_lang_queued">Початок завантаження…</string>
     <string name="v66_lang_failed_storage">Недостатньо пам\'яті. Звільніть трохи місця та спробуйте знову.</string>

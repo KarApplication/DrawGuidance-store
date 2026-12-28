@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Sök språk</string>
     <string name="v66_lang_none">Inga språk matchar din sökning.</string>
     <string name="v66_lang_ready">Nedladdat</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Inte nedladdad</string>
     <string name="v66_lang_progress">Laddar ner %1$s</string>
     <string name="v66_lang_queued">Startar nedladdning…</string>
     <string name="v66_lang_failed_storage">Inte tillräckligt med lagringsutrymme. Frigör lite utrymme och försök igen.</string>

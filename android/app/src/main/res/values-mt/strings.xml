@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Fittex lingwi</string>
     <string name="v66_lang_none">L-ebda lingwa ma taqbel mat-tfittxija tiegħek.</string>
     <string name="v66_lang_ready">Imniżżel</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Mhux niżżel</string>
     <string name="v66_lang_progress">Qed tniżżel %1$s</string>
     <string name="v66_lang_queued">Qed jibda t-tniżżil…</string>
     <string name="v66_lang_failed_storage">Mhux biżżejjed spazju. Illibera ftit spazju u erġa\' prova.</string>

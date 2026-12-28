@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Wyszukaj języki</string>
     <string name="v66_lang_none">Brak języków pasujących do wyszukiwania.</string>
     <string name="v66_lang_ready">Pobrano</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Nie pobrano</string>
     <string name="v66_lang_progress">Pobieranie %1$s</string>
     <string name="v66_lang_queued">Rozpoczynanie pobierania…</string>
     <string name="v66_lang_failed_storage">Za mało miejsca w pamięci. Zwolnij trochę miejsca i spróbuj ponownie.</string>

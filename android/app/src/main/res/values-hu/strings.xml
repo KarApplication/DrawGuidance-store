@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Nyelvek keresése</string>
     <string name="v66_lang_none">Egyetlen nyelv sem felel meg a keresésnek.</string>
     <string name="v66_lang_ready">Letöltve</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Nincs letöltve</string>
     <string name="v66_lang_progress">%1$s letöltése</string>
     <string name="v66_lang_queued">Letöltés indítása…</string>
     <string name="v66_lang_failed_storage">Nincs elég tárhely. Szabadítson fel egy kis helyet, és próbálja újra.</string>

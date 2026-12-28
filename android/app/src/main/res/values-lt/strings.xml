@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Ieškoti kalbų</string>
     <string name="v66_lang_none">Nėra jūsų paiešką atitinkančios kalbos.</string>
     <string name="v66_lang_ready">Atsisiųsta</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Neatsisiųsta</string>
     <string name="v66_lang_progress">Atsisiunčiama %1$s</string>
     <string name="v66_lang_queued">Pradedamas atsisiuntimas…</string>
     <string name="v66_lang_failed_storage">Nepakanka vietos saugykloje. Atlaisvinkite šiek tiek vietos ir bandykite dar kartą.</string>

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Milari basa</string>
     <string name="v66_lang_none">Taya basa nu cocog jeung pilarian anjeun.</string>
     <string name="v66_lang_ready">Geus diunduh</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Teu acan diunduh</string>
     <string name="v66_lang_progress">Nuju ngunduh %1$s</string>
     <string name="v66_lang_queued">Nuju ngamimitian unduhan…</string>
     <string name="v66_lang_failed_storage">Panyimpenan teu cukup. Kosongkeun sababaraha rohangan terus cobaan deui.</string>

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">ભાષાઓ શોધો</string>
     <string name="v66_lang_none">તમારી શોધ સાથે કોઈ ભાષા મેળ ખાતી નથી.</string>
     <string name="v66_lang_ready">ડાઉનલોડ કર્યું</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">ડાઉનલોડ કરેલ નથી</string>
     <string name="v66_lang_progress">%1$s ડાઉનલોડ થઈ રહ્યું છે</string>
     <string name="v66_lang_queued">ડાઉનલોડ શરૂ થઈ રહ્યું છે…</string>
     <string name="v66_lang_failed_storage">પૂરતી સ્ટોરેજ નથી. થોડી જગ્યા ખાલી કરો અને ફરી પ્રયાસ કરો.</string>

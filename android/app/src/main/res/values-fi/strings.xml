@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Hae kieliä</string>
     <string name="v66_lang_none">Hakua vastaavaa kieltä ei löytynyt.</string>
     <string name="v66_lang_ready">Ladattu</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Ei ladattu</string>
     <string name="v66_lang_progress">Ladataan %1$s</string>
     <string name="v66_lang_queued">Lataus alkaa…</string>
     <string name="v66_lang_failed_storage">Tallennustila ei riitä. Vapauta tilaa ja yritä uudelleen.</string>

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Tafuta lugha</string>
     <string name="v66_lang_none">Hakuna lugha inayolingana na utafutaji wako.</string>
     <string name="v66_lang_ready">Imepakuliwa</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Haijapakuliwa</string>
     <string name="v66_lang_progress">Inapakua %1$s</string>
     <string name="v66_lang_queued">Inaanza kupakua…</string>
     <string name="v66_lang_failed_storage">Hifadhi haitoshi. Futa nafasi kidogo na ujaribu tena.</string>

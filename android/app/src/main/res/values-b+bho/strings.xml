@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">भाषा खोजीं</string>
     <string name="v66_lang_none">रउआ खोज से कवनो भाषा नइखे मिलत।</string>
     <string name="v66_lang_ready">डाउनलोड भइल</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">डाउनलोड ना भइल</string>
     <string name="v66_lang_progress">%1$s डाउनलोड हो रहल बा</string>
     <string name="v66_lang_queued">डाउनलोड शुरू हो रहल बा…</string>
     <string name="v66_lang_failed_storage">जगह कम बा। कुछ जगह खाली करीं आ फेर से कोसिस करीं।</string>

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Căutare limbi</string>
     <string name="v66_lang_none">Nicio limbă nu corespunde căutării dvs.</string>
     <string name="v66_lang_ready">Descărcat</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Nedescărcat</string>
     <string name="v66_lang_progress">Se descarcă %1$s</string>
     <string name="v66_lang_queued">Descărcarea pornește…</string>
     <string name="v66_lang_failed_storage">Spațiu de stocare insuficient. Eliberați puțin spațiu și încercați din nou.</string>

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Meklēt valodas</string>
     <string name="v66_lang_none">Neviena valoda neatbilst tavam meklējumam.</string>
     <string name="v66_lang_ready">Lejupielādēts</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Nav lejupielādēts</string>
     <string name="v66_lang_progress">Lejupielādē %1$s</string>
     <string name="v66_lang_queued">Sāk lejupielādi…</string>
     <string name="v66_lang_failed_storage">Nepietiek vietas krātuvē. Atbrīvo vietu un mēģini vēlreiz.</string>

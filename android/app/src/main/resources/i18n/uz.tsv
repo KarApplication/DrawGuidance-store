@@ -3098,37 +3098,37 @@ GÜNDEM	KUN TARTIBI
 1. Geçen haftanın değerlendirmesi\n2. Yeni sürüm takvimi\n3. Kullanıcı geri bildirimleri\n4. Riskler ve engeller	1. O‘tgan haftani ko‘rib chiqish\n2. Yangi reliz jadvali\n3. Foydalanuvchi fikrlari\n4. Xatarlar va to‘siqlar
 NOTLAR	ESLATMALAR
 • Geri bildirimlerin çoğu arama hızıyla ilgili.\n• Ödeme ekranında iki hata bildirildi.\n• Test ortamı perşembeye hazır olacak.	• Ko‘pchilik fikrlar qidiruv tezligiga tegishli.\n7|• To‘lov ekranida ikkita xato haqida xabar berildi.\n8|• Sinov muhiti payshanbagacha tayyor bo‘ladi.
-KARARLAR	DECISIONS
-• Sürüm 20 Mart'ta mağazaya gönderilecek.\n• Arama iyileştirmesi bu sürüme alınacak.	• The release will be submitted to the store on March 20.\n• The search improvement goes into this release.
+KARARLAR	QARORLAR
+• Sürüm 20 Mart'ta mağazaya gönderilecek.\n• Arama iyileştirmesi bu sürüme alınacak.	• Yangi versiya 20-mart kuni doʻkonga taqdim etiladi.\n• Qidiruvni yaxshilash ushbu versiyaga kiritiladi.
 SÜRÜM TAKVİMİ	QARORLAR
-YAPILACAKLAR	TO DO
-☐ Sürüm notlarını yaz — Ayşe · 14 Mart\n☐ Test planını güncelle — Mert · 15 Mart\n☐ Ödeme hatalarını düzelt — Can · 16 Mart\n☐ Anket sonuçlarını özetle — Ece · 17 Mart	☐ Write release notes — Ayşe · Mar 14\n☐ Update the test plan — Mert · Mar 15\n☐ Fix the payment bugs — Can · Mar 16\n☐ Summarize the survey results — Ece · Mar 17
+YAPILACAKLAR	BAJARILISHI KERAK
+☐ Sürüm notlarını yaz — Ayşe · 14 Mart\n☐ Test planını güncelle — Mert · 15 Mart\n☐ Ödeme hatalarını düzelt — Can · 16 Mart\n☐ Anket sonuçlarını özetle — Ece · 17 Mart	☐ Reliz qaydlarini yozish — Ayşe · 14-mart\n☐ Sinov rejasini yangilash — Mert · 15-mart\n☐ Toʻlov xatolarini tuzatish — Can · 16-mart\n☐ Soʻrovnoma natijalarini sarhisob qilish — Ece · 17-mart
 AÇIK SORULAR	RELIZ JADVALI
-• Arama için ek sunucu gerekli mi?\n• Mağaza görselleri kimde?	• Do we need an extra server for search?\n• Who has the store screenshots?
-SONRAKİ TOPLANTI	NEXT MEETING
+• Arama için ek sunucu gerekli mi?\n• Mağaza görselleri kimde?	• Qidiruv uchun qoʻshimcha server kerakmi?\n• Doʻkon uchun skrinshotlar kimda bor?
+SONRAKİ TOPLANTI	KEYINGI YIGʻILISH
 Pazartesi 10.00 · Konu: test sonuçları	OCHIQ SAVollar
-Fotosentez · Zihin Haritası	Photosynthesis · Mind Map
+Fotosentez · Zihin Haritası	Fotosintez · Aql xaritasi
 Biyoloji · Canlılarda enerji dönüşümleri	KEYINGI YIG‘ILISH
 TEPKİME	Dushanba 10:00 · Mavzu: sinov natijalari
 (ışık ve klorofil varlığında, kloroplastta)	Fotosintez · Zamin xaritasi
 ANAHTAR KAVRAMLAR	Biologiya · Tirik organizmlarda energiyani o‘zgartirish
-• Klorofil: ışığı soğuran yeşil pigment\n• Kloroplast: fotosentezin yapıldığı organel\n• Stoma: gaz alışverişini sağlayan gözenek\n• ATP: hücrenin enerji taşıyıcısı	• Chlorophyll: the green pigment that absorbs light\n• Chloroplast: the organelle where photosynthesis happens\n• Stoma: the pore for gas exchange\n• ATP: the cell's energy carrier
+• Klorofil: ışığı soğuran yeşil pigment\n• Kloroplast: fotosentezin yapıldığı organel\n• Stoma: gaz alışverişini sağlayan gözenek\n• ATP: hücrenin enerji taşıyıcısı	• Xlorofill: yug‘ini yutuvchi yashil pigment\n• Xloroplast: fotosintez sodir bo‘ladigan organella\n• Og‘izcha: gaz almashinuvi teshigi\n• ATF: hujayraning energiya tashuvchisi
 Su Döngüsü	(yorug‘lik va xlorofill ishtirokida, xloroplastda)
 Fen bilimleri · Ders notu · Tarih: ________	ASOSIY TUSHUNCHALAR
 • Buharlaşma: Güneş'in ısıttığı su buhar olup havaya yükselir.\n• Yoğuşma: Yükselen buhar soğuyup küçük damlacıklara dönüşür, bulutlar oluşur.\n• Yağış: Damlacıklar büyüyüp ağırlaşınca yağmur, kar ya da dolu olarak düşer.\n• Toplanma: Su derelerde, göllerde, denizlerde ve yer altında birikir.	• Xlorofill: yorug‘likni yutuvchi yashil pigment\n• Xloroplast: fotosintez sodir bo‘ladigan organoid\n• Stoma: gaz almashinuvi teshigi\n• ATP: hujayraning energiya tashuvchisi
 Su, Güneş'ten aldığı enerjiyle sürekli yer değiştirir; miktarı değişmez, yalnız hâli (sıvı, gaz, katı) ve yeri değişir.	Suv aylanishi
 Soru: Bulutlar neden yüksekte oluşur?	Fan · Dars eslatmalari · Sana: ________
-Bu haftanın yapılacakları	This week's to-dos
+Bu haftanın yapılacakları	Shu haftadagi vazifalar
 Tarih: __.__.____ – __.__.____	Quyosh energiyasi ta'sirida suv harakatda davom etadi; uning miqdori o‘zgarmasdan qoladi, faqat holati (suyuq, gaz, qattiq) va joyi o‘zgaradi.
 OKUL	Savol: Nima uchun bulutlar balandda hosil bo‘ladi?
-☐ Matematik ödevi\n☐ Fen deney raporu\n☐ Kitap okuma (her gün 30 dakika)\n☐ Yabancı dil kelime tekrarı	☐ Math homework\n☐ Science lab report\n☐ Reading (30 minutes every day)\n☐ Foreign language vocabulary review
+☐ Matematik ödevi\n☐ Fen deney raporu\n☐ Kitap okuma (her gün 30 dakika)\n☐ Yabancı dil kelime tekrarı	☐ Matematika uy vazifasi\n☐ Tabiiy fanlar laboratoriya hisoboti\n☐ O‘qish (har kuni 30 daqiqa)\n☐ Xorijiy til lug‘atini takrorlash
 EV	Sana: __.__.____ – __.__.____
-☐ Odayı toplamak\n☐ Bitkileri sulamak\n☐ Çantayı hazırlamak	☐ Tidy the room\n☐ Water the plants\n☐ Pack the school bag
-KENDİM İÇİN	FOR MYSELF
-☐ Spor ya da yürüyüş\n☐ Resim çizmek\n☐ Erken uyumak	☐ Sports or a walk\n☐ Drawing\n☐ Going to bed early
-En önemli üç iş: ______________________	Top three tasks: ______________________
+☐ Odayı toplamak\n☐ Bitkileri sulamak\n☐ Çantayı hazırlamak	☐ Xonani tartibga solish\n☐ O‘simliklarni sug‘orish\n☐ Maktab sumkasini yig‘ish
+KENDİM İÇİN	OʻZIM UCHUN
+☐ Spor ya da yürüyüş\n☐ Resim çizmek\n☐ Erken uyumak	☐ Sport yoki sayr\n☐ Rasm chizish\n☐ Ertalab erta uxlashga yotish
+En önemli üç iş: ______________________	Eng muhim uchta vazifa: ______________________
 Haftalık Plan	O‘ZIM UCHUN
-PAZARTESİ	MONDAY
+PAZARTESİ	DUSHANBA
 SALI	Eng muhim uchta vazifa: ______________________
 ÇARŞAMBA	Haftalik reja
 PERŞEMBE	DUSHANBA

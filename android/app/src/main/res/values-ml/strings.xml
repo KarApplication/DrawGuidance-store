@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">ഭാഷകൾക്കായി തിരയുക</string>
     <string name="v66_lang_none">നിങ്ങളുടെ തിരയലുമായി പൊരുത്തപ്പെടുന്ന ഭാഷകളൊന്നുമില്ല.</string>
     <string name="v66_lang_ready">ഡൗൺലോഡ് ചെയ്തു</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">ഡൗൺലോഡ് ചെയ്തിട്ടില്ല</string>
     <string name="v66_lang_progress">%1$s ഡൗൺലോഡ് ചെയ്യുന്നു</string>
     <string name="v66_lang_queued">ഡൗൺലോഡ് ആരംഭിക്കുന്നു…</string>
     <string name="v66_lang_failed_storage">സ്റ്റോറേജ് തികയുന്നില്ല. കുറച്ച് സ്ഥലം ഒഴിഞ്ഞു നൽകി വീണ്ടും ശ്രമിക്കുക.</string>

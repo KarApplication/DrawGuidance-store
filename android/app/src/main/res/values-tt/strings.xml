@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Телләрне эзләү</string>
     <string name="v66_lang_none">Эзләү нәтиҗәсе буенча тел табылмады.</string>
     <string name="v66_lang_ready">Йөкләнде</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Йөкләнмәгән</string>
     <string name="v66_lang_progress">Йөкләнә: %1$s</string>
     <string name="v66_lang_queued">Йөкләү башлана…</string>
     <string name="v66_lang_failed_storage">Саклагычта урын җитми. Кирәкмәгән файлларны чистартып, кабатлап карагыз.</string>

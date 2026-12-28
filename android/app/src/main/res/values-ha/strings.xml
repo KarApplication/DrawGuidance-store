@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Bincika harsuna</string>
     <string name="v66_lang_none">Babu harshen da ya dace da bincikenka.</string>
     <string name="v66_lang_ready">An sauke</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Ba a sauke ba</string>
     <string name="v66_lang_progress">Ana sauke %1$s</string>
     <string name="v66_lang_queued">Ana fara saukewa…</string>
     <string name="v66_lang_failed_storage">Babu isasshen wuri a ajiyar waya. Ƙirƙiri wuri kuma a sake gwadawa.</string>

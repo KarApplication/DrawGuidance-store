@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Пошук моў</string>
     <string name="v66_lang_none">Няма моў, якія адпавядаюць вашаму пошуку.</string>
     <string name="v66_lang_ready">Загружана</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Не спампавана</string>
     <string name="v66_lang_progress">Загрузка %1$s</string>
     <string name="v66_lang_queued">Пачатак загрузкі…</string>
     <string name="v66_lang_failed_storage">Недастаткова месца ў сховішчы. Вызваліце месца і паспрабуйце зноў.</string>

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">جستجوی زبان‌ها</string>
     <string name="v66_lang_none">زبانی با جستجوی شما مطابقت ندارد.</string>
     <string name="v66_lang_ready">دانلود شد</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">بارگیری نشده</string>
     <string name="v66_lang_progress">در حال دانلود %1$s</string>
     <string name="v66_lang_queued">شروع دانلود…</string>
     <string name="v66_lang_failed_storage">حافظه کافی نیست. مقداری فضا آزاد کنید و دوباره تلاش کنید.</string>

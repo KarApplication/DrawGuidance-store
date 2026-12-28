@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Pangita og mga pinulongan</string>
     <string name="v66_lang_none">Walay pinulongan nga mohaom sa imong gipangita.</string>
     <string name="v66_lang_ready">Na-download na</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Wala ma-download</string>
     <string name="v66_lang_progress">Nag-download sa %1$s</string>
     <string name="v66_lang_queued">Nagsugod na ang pag-download…</string>
     <string name="v66_lang_failed_storage">Dili igo ang storage. Pagbakante og luna ug sulayi pag-usab.</string>

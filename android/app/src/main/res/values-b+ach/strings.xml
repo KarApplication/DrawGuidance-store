@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Yeny leb</string>
     <string name="v66_lang_none">Pekeb leb ma rwate ki yenyo mari.</string>
     <string name="v66_lang_ready">Kigamo woko</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Pe giketo piny</string>
     <string name="v66_lang_progress">Tye ka gamo %1$s</string>
     <string name="v66_lang_queued">Cako gamo…</string>
     <string name="v66_lang_failed_storage">Kabo kanoko. Wey kabedo manok ci item doki.</string>

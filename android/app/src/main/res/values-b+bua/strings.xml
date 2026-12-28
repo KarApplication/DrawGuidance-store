@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Хэлэ бэдэрхэ</string>
     <string name="v66_lang_none">Танай бэдэрэлгэдэ тохирохо хэлэн олдоогүй.</string>
     <string name="v66_lang_ready">Татажа абтаһан</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Татагдаагүй</string>
     <string name="v66_lang_progress">%1$s татагдажа байна</string>
     <string name="v66_lang_queued">Таталга эхилжэ байна…</string>
     <string name="v66_lang_failed_storage">Сүлөө зай дутагдалтай. Зай гаргаад дахин туршагты.</string>

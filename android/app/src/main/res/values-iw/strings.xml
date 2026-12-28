@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">חיפוש שפות</string>
     <string name="v66_lang_none">אין שפות התואמות לחיפוש שלך.</string>
     <string name="v66_lang_ready">הורד</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">לא הורד</string>
     <string name="v66_lang_progress">מוריד את %1$s</string>
     <string name="v66_lang_queued">מתחיל בהורדה…</string>
     <string name="v66_lang_failed_storage">אין מספיק אחסון. פנה מקום ונסה שוב.</string>

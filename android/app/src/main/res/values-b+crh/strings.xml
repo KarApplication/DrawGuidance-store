@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Tillerde qıdıruv</string>
     <string name="v66_lang_none">Qıdıruviñızğa uyğun kelgen til tapılmadı.</string>
     <string name="v66_lang_ready">Yüklendi</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Yüklenmedi</string>
     <string name="v66_lang_progress">%1$s yüklene</string>
     <string name="v66_lang_queued">Yükleme başlana…</string>
     <string name="v66_lang_failed_storage">Yeterli yer yoq. Biraz yer boşatıñız ve kene deñeñiz.</string>

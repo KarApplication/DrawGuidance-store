@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Serĉi lingvojn</string>
     <string name="v66_lang_none">Neniu lingvo kongruas kun via serĉo.</string>
     <string name="v66_lang_ready">Elŝutita</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Ne elŝutita</string>
     <string name="v66_lang_progress">Elŝutado de %1$s</string>
     <string name="v66_lang_queued">Komencante elŝuton…</string>
     <string name="v66_lang_failed_storage">Ne sufiĉas da konservejo. Liberigu iom da spaco kaj provu denove.</string>

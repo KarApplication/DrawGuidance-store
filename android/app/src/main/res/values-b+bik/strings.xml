@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Maghanap nin mga lenggwahe</string>
     <string name="v66_lang_none">Mayong lenggwahe na kapareho kan saimong hinahanap.</string>
     <string name="v66_lang_ready">Na-download na</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Dai na-download</string>
     <string name="v66_lang_progress">Pina-download an %1$s</string>
     <string name="v66_lang_queued">Nagpupuon an pag-download…</string>
     <string name="v66_lang_failed_storage">Kulang an espasyo sa memorya. Magbakante nin espasyo dangan probaran giraray.</string>

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Raadi luuqadaha</string>
     <string name="v66_lang_none">Ma jiro luuqad u dhiganta raadintaada.</string>
     <string name="v66_lang_ready">La soo dejiyey</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Lama soo dejin</string>
     <string name="v66_lang_progress">Soo dejinta %1$s</string>
     <string name="v66_lang_queued">Soo dejinta ayaa bilaabmaysa…</string>
     <string name="v66_lang_failed_storage">Kaydinta oo aan ku filnayn. Xorree meel bannaan oo isku day mar kale.</string>

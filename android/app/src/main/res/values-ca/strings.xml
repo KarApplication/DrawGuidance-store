@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Cerca idiomes</string>
     <string name="v66_lang_none">Cap idioma coincideix amb la teva cerca.</string>
     <string name="v66_lang_ready">Descarregat</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">No descarregat</string>
     <string name="v66_lang_progress">Descarregant %1$s</string>
     <string name="v66_lang_queued">Iniciant descàrrega…</string>
     <string name="v66_lang_failed_storage">No hi ha prou emmagatzematge. Allibera una mica d\'espai i torna-ho a provar.</string>

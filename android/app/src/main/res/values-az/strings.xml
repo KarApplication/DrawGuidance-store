@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Dil axtar</string>
     <string name="v66_lang_none">Axtarışınıza uyğun dil tapılmadı.</string>
     <string name="v66_lang_ready">Yüklənib</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">İndirilməyib</string>
     <string name="v66_lang_progress">%1$s yüklənir</string>
     <string name="v66_lang_queued">Yükləmə başlayır…</string>
     <string name="v66_lang_failed_storage">Yaddaş kifayət deyil. Bir az yer boşaldın və yenidən cəhd edin.</string>

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Talen zoeken</string>
     <string name="v66_lang_none">Geen taal komt overeen met je zoekopdracht.</string>
     <string name="v66_lang_ready">Gedownload</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Niet gedownload</string>
     <string name="v66_lang_progress">%1$s downloaden</string>
     <string name="v66_lang_queued">Downloaden starten…</string>
     <string name="v66_lang_failed_storage">Onvoldoende opslagruimte. Maak wat ruimte vrij en probeer het opnieuw.</string>

@@ -439,7 +439,7 @@ Deniz taşıtı	سمندری سواری
 Deniz yıldızı	اسٹار فش
 Denizaltı	آبدوز
 Denizanası	جیلی فش
-Depo\n2 kat	Warehouse\n2 floors
+Depo\n2 kat	گودام\n2 منزلیں
 Dereceli silindir	گریجویٹڈ سلنڈر
 Deri	چمڑا
 Derleme 2000	بلڈ 2000
@@ -3062,9 +3062,9 @@ Net kuvvet sıfırsa duran cisim durur, hareket eden cisim sabit hızla doğrusa
 Net kuvvet, kütle ile ivmenin çarpımına eşittir. Kuvvet ile ivme aynı yöndedir.	2. بنیادی قانون
 3. ETKİ–TEPKİ YASASI	خالص قوت، کمیت اور سرعت کے حاصل ضرب کے برابر ہوتی ہے۔ قوت اور سرعت ایک ہی سمت میں اشارہ کرتی ہیں۔
 Bir cisim ötekine kuvvet uygularsa öteki de ona eşit büyüklükte ve zıt yönde kuvvet uygular. Kuvvetler farklı cisimlere etki ettiği için birbirini yok etmez.	3. عمل اور ردعمل کا قانون
-ANAHTAR SORULAR	KEY QUESTIONS
-Konu: Dinamik\nTarih: ____	Topic: Dynamics\nDate: ____
-Cisim neden hareketini sürdürür?	Why does a body keep moving?
+ANAHTAR SORULAR	کلیدی سوالات
+Konu: Dinamik\nTarih: ____	موضوع: حرکیات\nتاریخ: ____
+Cisim neden hareketini sürdürür?	ایک جسم حرکت کیوں جاری رکھتا ہے؟
 F = m·a neyi anlatır? Birimler?	کوئی جسم اپنی حرکت جاری کیوں رکھتا ہے؟
 Sürtünme ivmeyi nasıl değiştirir?	F = m·a کیا بیان کرتا ہے؟ اکائیاں؟
 Etki ve tepki birbirini yok eder mi?	رگڑ سرعت کو کیسے تبدیل کرتی ہے؟
@@ -3074,14 +3074,14 @@ Deney Raporu: Basit Sarkacın Periyodu	قوت حرکت کا نہیں بلکہ ح
 Amaç: Periyodun ip uzunluğuna bağlılığını ölçmek.   Hipotez: T, √L ile artar; kütleye bağlı değildir.	لیب رپورٹ: سادہ پنڈولم کا دورانیہ
 Ad: ______________   ·   Sınıf: ______   ·   Tarih: ________	مقصد: پیمائش کریں کہ دورانیہ ڈور کی لمبائی پر کیسے منحصر ہے۔   فرضیہ: T، √L کے ساتھ بڑھتا ہے اور کمیت پر منحصر نہیں ہوتا۔
 MALZEMELER	نام: ______________ · کلاس: ______ · تاریخ: ________
-• Statif ve ip\n• 50 g ve 100 g kütle\n• Kronometre\n• Şerit metre	• Stand and string\n• 50 g and 100 g masses\n• Stopwatch\n• Tape measure
-YÖNTEM	METHOD
-1. İpi 20 cm uzunluğa ayarla.\n2. Kütleyi 10°'den küçük açıyla bırak.\n3. 10 tam salınımın süresini ölç, 10'a böl.\n4. Ölçümü 20 cm artırarak 100 cm'ye kadar tekrarla.\n5. Kütleyi değiştirip bir ölçümü yinele.	1. Set the string to 20 cm.\n2. Release the mass at an angle under 10°.\n3. Time 10 full swings and divide by 10.\n4. Repeat in 20 cm steps up to 100 cm.\n5. Change the mass and repeat one measurement.
+• Statif ve ip\n• 50 g ve 100 g kütle\n• Kronometre\n• Şerit metre	• اسٹینڈ اور ڈوری\n• 50 گرام اور 100 گرام کمیتیں\n• اسٹاپ واچ\n• ٹیپ پیمانہ
+YÖNTEM	طریقہ کار
+1. İpi 20 cm uzunluğa ayarla.\n2. Kütleyi 10°'den küçük açıyla bırak.\n3. 10 tam salınımın süresini ölç, 10'a böl.\n4. Ölçümü 20 cm artırarak 100 cm'ye kadar tekrarla.\n5. Kütleyi değiştirip bir ölçümü yinele.	1. ڈوری کو 20 سینٹی میٹر پر سیٹ کریں۔\n2. کمیت کو 10° سے کم زاویے پر چھوڑیں۔\n3. 10 مکمل جھولوں کا وقت نوٹ کریں اور 10 سے تقسیم کریں۔\n4. 20 سینٹی میٹر کے وقفوں سے 100 سینٹی میٹر تک دہرائیں۔\n5. کمیت تبدیل کریں اور ایک پیمائش دہرائیں۔
 VERİLER	ڈیٹا
-Ölçülen periyotlar T = 2π√(L/g) ile uyumludur: uzunluk 4 katına çıkınca periyot 2 katına çıkar. Kütle değişince periyot değişmedi; hipotez doğrulandı.	The measured periods agree with T = 2π√(L/g): when the length is 4 times longer, the period doubles. Changing the mass did not change the period; the hypothesis is confirmed.
-HATA KAYNAKLARI	SOURCES OF ERROR
-• Kronometreyi başlatma ve durdurma gecikmesi\n• Büyük açılarda yaklaşımın bozulması\n• Hava direnci	• Delay in starting and stopping the stopwatch\n• The approximation breaks down at large angles\n• Air resistance
-İkinci Dereceden Denklemler	Quadratic Equations
+Ölçülen periyotlar T = 2π√(L/g) ile uyumludur: uzunluk 4 katına çıkınca periyot 2 katına çıkar. Kütle değişince periyot değişmedi; hipotez doğrulandı.	پیمائش شدہ ادوار T = 2π√(L/g) سے مطابقت رکھتے ہیں: جب لمبائی 4 گنا زیادہ ہوتی ہے، تو دورانیہ دوگنا ہو جاتا ہے۔ کمیت تبدیل کرنے سے دورانیہ تبدیل نہیں ہوا؛ مفروضے کی تصدیق ہو گئی۔
+HATA KAYNAKLARI	غلطی کے ذرائع
+• Kronometreyi başlatma ve durdurma gecikmesi\n• Büyük açılarda yaklaşımın bozulması\n• Hava direnci	• اسٹاپ واچ شروع کرنے اور روکنے میں تاخیر\n• بڑے زاویوں پر تخمینہ درست نہیں رہتا\n• ہوا کی مزاحمت
+İkinci Dereceden Denklemler	دو درجی مساوات
 Çalışma kâğıdı   ·   Ad: ______________   ·   Tarih: ________	دو درجی مساوات
 Hedef: ax² + bx + c = 0 denklemini çarpanlara ayırarak ve diskriminantla çözmek.	ورق عمل · نام: ______________ · تاریخ: ________
 FORMÜLLER	ہدف: فیکٹرنگ کے ذریعے اور ڈسکریمیننٹ کی مدد سے ax² + bx + c = 0 کو حل کریں۔
@@ -3090,7 +3090,7 @@ FORMÜLLER	ہدف: فیکٹرنگ کے ذریعے اور ڈسکریمیننٹ ک
 Ç = { 1, 3 }	S = { 1, 3 }
 Kökler, parabolün x eksenini kestiği noktalardır: x = 1 ve x = 3. Tepe noktası (2, −1).	حل شدہ مثال
 ALIŞTIRMALAR	جڑیں وہ ہیں جہاں پیرابولا x-محور کو کاٹتا ہے: x = 1 اور x = 3۔ راس (2, −1)۔
-☐ x² − 5x + 6 = 0\n☐ 2x² + 3x − 2 = 0\n☐ x² + 6x + 9 = 0\n☐ x² + x + 1 = 0  (Δ < 0 ise?)	☐ x² − 5x + 6 = 0\n☐ 2x² + 3x − 2 = 0\n☐ x² + 6x + 9 = 0\n☐ x² + x + 1 = 0  (if Δ < 0?)
+☐ x² − 5x + 6 = 0\n☐ 2x² + 3x − 2 = 0\n☐ x² + 6x + 9 = 0\n☐ x² + x + 1 = 0  (Δ < 0 ise?)	☐ x² − 5x + 6 = 0\n☐ 2x² + 3x − 2 = 0\n☐ x² + 6x + 9 = 0\n☐ x² + x + 1 = 0 (اگر Δ < 0 ہو؟)
 Haftalık Ürün Toplantısı	ہفتہ وار پروڈکٹ میٹنگ
 Tarih: __.__.____   ·   Saat: 10.00–10.45   ·   Katılımcılar: Ayşe, Can, Ece, Mert	تاریخ: __.__.____   ·   وقت: 10:00–10:45   ·   شرکاء: Ayşe, Can, Ece, Mert
 Amaç: Sürüm takvimini kesinleştirmek ve geri bildirimleri önceliklendirmek.	مقصد: ریلیز کے شیڈول کو حتمی شکل دینا اور فیڈ بیک کو ترجیح دینا۔

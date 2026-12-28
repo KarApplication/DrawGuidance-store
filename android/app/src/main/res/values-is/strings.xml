@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Leita að tungumálum</string>
     <string name="v66_lang_none">Ekkert tungumál passar við leitina þína.</string>
     <string name="v66_lang_ready">Niðurhalað</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Ekki niðurhlaðið</string>
     <string name="v66_lang_progress">Hleður niður %1$s</string>
     <string name="v66_lang_queued">Hefur niðurhal…</string>
     <string name="v66_lang_failed_storage">Ekki næg geymsla. Losaðu um pláss og reyndu aftur.</string>

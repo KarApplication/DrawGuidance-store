@@ -815,8 +815,8 @@
     <string name="shape_solid_pyramid">Pyramid (3D)|ہرم (تین ڈی)</string>
     <string name="shape_solid_prism">Triangular prism (3D)|त्रिकोणीय प्रिज्म (تین ڈی)</string>
     <string name="shape_solid_hex_prism">Hexagonal prism (3D)|مسدس منشور (تین ڈی)</string>
-    <string name="template_apply_cd">Replace with template: %1$s</string>
-    <string name="template_solid">%1$s (shaded)</string>
+    <string name="template_apply_cd">ٹیمپلیٹ کے ساتھ تبدیل کریں: %1$s</string>
+    <string name="template_solid">%1$s (سایہ دار)</string>
     <string name="ink_correct_multi">Suggest multiple corrections|متعدد درستگیوں کی تجویز دیں</string>
     <string name="bg_title">Background|پس منظر</string>
     <string name="bg_color">Paper color|کاغذ کا رنگ</string>
@@ -849,7 +849,7 @@
     <string name="arrow_from_shape">Draw arrow from this shape|اس شکل سے تیر بنائیں</string>
     <string name="mode_hint_arrow_from">Drag or tap where the arrow should go · the arrow starts at the shape\'s edge|اس جگہ کو گھسیٹیں یا تھپتھپائیں جہاں تیر جانا چاہیے · تیر شکل کے کنارے سے شروع ہوتا ہے</string>
     <string name="model3d_save">محفوظ کریں</string>
-    <string name="model3d_saved">\"%1$s\" saved to My 3D shapes</string>
+    <string name="model3d_saved">\"%1$s\" کو My 3D shapes میں محفوظ کر لیا گیا</string>
     <string name="model3d_save_as">Save as|بطور محفوظ کریں</string>
     <string name="model3d_rename">نام تبدیل کریں</string>
     <string name="model3d_name">Name|نام</string>
@@ -870,7 +870,7 @@
     <string name="model3d_new">New 3D shape|نئی تھری ڈی شکل</string>
     <string name="model3d_my_models">My 3D shapes|میری تھری ڈی اشکال</string>
     <string name="model3d_list_empty">You don\'t have any 3D shapes yet. Create one with \"New 3D shape\".|آپ کے پاس ابھی تک کوئی تھری ڈی شکل نہیں ہے۔ \"نئی تھری ڈی شکل\" کے ساتھ ایک بنائیں۔</string>
-    <string name="model3d_delete_title">Delete \"%1$s\"?</string>
+    <string name="model3d_delete_title">کیا \"%1$s\" کو حذف کریں؟</string>
     <string name="model3d_delete_text">The 3D shape is deleted from My 3D shapes; copies already added to canvases remain.|تھری ڈی شکل میری تھری ڈی اشکال سے حذف کر دی گئی ہے؛ کینوس میں پہلے سے شامل نقول باقی ہیں۔</string>
     <string name="model3d_picker_hint">Tap: add to canvas · pencil: open in the 3D editor|تھپتھپائیں: کینوس میں شامل کریں · پنسل: تھری ڈی ایڈیٹر میں کھولیں</string>
     <string name="model3d_inserting">Preparing 3D shape…|تھری ڈی شکل تیار کی جا रही है…</string>
@@ -885,7 +885,7 @@
     <string name="shape_suggest_turn_off">Turn off shape suggestions|شکل کی تجاویز بند کریں</string>
     <string name="text_suggest_off_event">Text suggestions turned off (you can turn them on from the ⋮ menu)|متن کی تجاویز بند کر دی گئی ہیں (آپ انہیں ⋮ مینو سے آن کر سکتے ہیں)</string>
     <string name="shape_suggest_off_event">Shape suggestions turned off (you can turn them on from the ⋮ menu)|شکل کی تجاویز بند کر دی گئی ہیں (آپ انہیں ⋮ مینو سے آن کر سکتے ہیں)</string>
-    <string name="bg_page_only">Changes apply to this page only (page %1$d / %2$d)</string>
+    <string name="bg_page_only">تبدیلیاں صرف اس صفحے پر لاگو ہوتی ہیں (صفحہ %1$d / %2$d)</string>
     <string name="bg_apply_all">Apply to all pages|تمام صفحات پر لاگو کریں</string>
     <string name="model3d_panel_settings">سیٹنگز</string>
     <string name="model3d_detail_low">Low (2,000 triangles)|کم (2,000 مثلث)</string>
@@ -893,7 +893,7 @@
     <string name="model3d_detail_high">High (12,000 triangles)|زیادہ (12,000 مثلث)</string>
     <string name="model3d_export_image">Export as image|بطور تصویر برآمد کریں</string>
     <string name="model3d_image_size">Size (longest side)|سائز (سب سے لمبا کنارہ)</string>
-    <string name="model3d_image_limit">At most %d px on this device</string>
+    <string name="model3d_image_limit">اس ڈیوائس پر زیادہ سے زیادہ %d px</string>
     <string name="model3d_image_aspect">Aspect ratio|منظر کا تناسب</string>
     <string name="model3d_image_square">مربع</string>
     <string name="model3d_image_portrait">Portrait 3:4|پورٹریٹ 3:4</string>
@@ -916,11 +916,11 @@
     <string name="model3d_add_title">Add 3D shape|تھری ڈی شکل شامل کریں</string>
     <string name="model3d_add_button">Add 3D shape|تھری ڈی شکل شامل کریں</string>
     <string name="model3d_add_pick_hint">Tap a shape to select it, then press the \"Add 3D shape\" button below · pencil: open in the 3D editor|کسی شکل کو منتخب کرنے کے لیے اسے تھپتھپائیں، پھر نیچے دیے گئے \"تھری ڈی شکل شامل کریں\" کے بٹن کو دبائیں · پنسل: تھری ڈی ایڈیٹر میں کھولیں</string>
-    <string name="model3d_add_selected">Selected: %1$s</string>
+    <string name="model3d_add_selected">منتخب کردہ: %1$s</string>
     <string name="model3d_add_none">No shape selected yet|ابھی تک کوئی شکل منتخب نہیں کی گئی</string>
     <string name="glb_import_file">\"%1$s\" (%2$s)</string>
     <string name="glb_import_detail">Level of detail|تفصیل کی سطح</string>
-    <string name="glb_import_failed">Couldn\'t read the GLB file: %1$s</string>
+    <string name="glb_import_failed">GLB فائل نہیں پڑھی جا سکی: %1$s</string>
     <string name="canvas_kind_comic">Comic|کامک</string>
     <string name="canvas_kind_comic_hint">Image brushes · speech balloons, panels, sound-effect text, pages|تصویری برش · تقریر کے غبارے، پینل، آواز کے اثرات کا متن، صفحات</string>
     <string name="canvas_kind_badge_comic">Comic|کامک</string>
@@ -938,7 +938,7 @@
     <string name="balloon_hint">Tap a style: a balloon is added and you can type its text right away. Drag the tail tips on the canvas to point them at the speaker.|کسی اسٹائل کو تھپتھپائیں: ایک غبارہ شامل ہو جاتا ہے اور آپ فوراً اس کا متن ٹائپ کر سکتے ہیں۔ بولنے والے کی طرف اشارہ کرنے کے لیے کینوس پر دم کے سروں کو گھسیٹیں۔</string>
     <string name="balloon_speakers">Who it points to|یہ کس کی طرف اشارہ کرتا ہے</string>
     <string name="balloon_no_tail">No tail|کوئی دم نہیں</string>
-    <string name="balloon_people">People: %1$d</string>
+    <string name="balloon_people">افراد: %1$d</string>
     <string name="balloon_fill">Balloon color|غبارے کا رنگ</string>
     <string name="balloon_border">Border color|حاشیے کا رنگ</string>
     <string name="balloon_tail_hint">With the balloon selected in Select mode, drag the points at the tail tips.|منتخب کرنے کے موڈ میں غبارے کے منتخب ہونے پر، دم کے سروں پر موجود پوائنٹس کو گھسیٹیں۔</string>
@@ -2009,9 +2009,9 @@
     <string name="v40_header_hint">صفحے کے اوپر کا متن</string>
     <string name="v40_footer_hint">صفحے کے نیچے کا متن</string>
     <string name="v40_challenge_state_premium">Premium</string>
-    <string name="v40_challenge_premium_note">Levels %1$d–%2$d unlock with Premium</string>
+    <string name="v40_challenge_premium_note">لیولز %1$d–%2$d کو Premium کے ساتھ ان لاک کریں</string>
     <string name="v40_challenge_suggest_new">ہیلو! کیا آپ میرے ساتھ ڈرائنگ کویسٹ کھیلنا چاہتے ہیں؟ ہم لیول بہ لیول ڈرائنگ کریں گے اور ستارے جمع کریں گے!</string>
-    <string name="v40_challenge_suggest_resume">Welcome back! Shall we continue the drawing quest from level %1$d?</string>
+    <string name="v40_challenge_suggest_resume">خوش آمدید! کیا ہم لیول %1$d سے ڈرائنگ کا سفر جاری رکھیں؟</string>
     <string name="v40_challenge_suggest_premium">آپ نے تمام مفت لیولز پاس کر لیے ہیں! اگلے لیولز پریمیم کے ساتھ انلاک ہوتے ہیں۔</string>
     <string name="v40_challenge_suggest_start">شروع کریں</string>
     <string name="v40_challenge_suggest_cancel">منسوخ کریں</string>
@@ -3532,7 +3532,7 @@
     <string name="v57_err_wrong_password">غلط ای میل یا پاس ورڈ۔</string>
     <string name="v57_err_email_in_use">اس ای میل کے ساتھ ایک اکاؤنٹ پہلے سے موجود ہے۔ \"سائن ان\" ٹیب استعمال کریں، یا گوگل یا ایپل کے ساتھ سائن ان کریں۔</string>
     <string name="v57_err_too_many">بہت زیادہ کوششیں؛ تھوڑی دیر میں دوبارہ کوشش کریں۔</string>
-    <string name="v57_err_email_disabled">Email sign-in isn\'t enabled yet.</string>
+    <string name="v57_err_email_disabled">ای میل سائن ان ابھی فعال نہیں ہے۔</string>
     <string name="v57_delete_password">اپنا اکاؤنٹ حذف کرنے کے لیے اپنا پاس ورڈ دوبارہ درج کریں</string>
     <string name="v58_sk_graphite">گریفائٹ</string>
     <string name="v58_sk_charcoal">کوئلہ</string>
@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">زبانیں تلاش کریں</string>
     <string name="v66_lang_none">آپ کی تلاش سے کوئی زبان مطابقت نہیں رکھتی۔</string>
     <string name="v66_lang_ready">ڈاؤن لوڈ ہو گیا</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">ڈاؤن لوڈ نہیں کیا گیا</string>
     <string name="v66_lang_progress">ڈاؤن لوڈ ہو رہا ہے %1$s</string>
     <string name="v66_lang_queued">ڈاؤن لوڈ شروع ہو رہا ہے…</string>
     <string name="v66_lang_failed_storage">पर्याप्त اسٹوریج نہیں ہے۔ کچھ جگہ خالی کریں اور دوبارہ کوشش کریں۔</string>

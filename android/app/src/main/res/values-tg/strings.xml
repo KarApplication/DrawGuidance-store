@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Ҷустуҷӯи забонҳо</string>
     <string name="v66_lang_none">Ягон забон ба ҷустуҷӯи шумо мувофиқат намекунад.</string>
     <string name="v66_lang_ready">Боргирӣ шуд</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Боргирӣ нашудааст</string>
     <string name="v66_lang_progress">Боргирии %1$s</string>
     <string name="v66_lang_queued">Оғози боргирӣ…</string>
     <string name="v66_lang_failed_storage">Фазои холии кофӣ нест. Каме фазо холӣ кунед ва дубора кӯшиш кунед.</string>

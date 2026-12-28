@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Hľadať jazyky</string>
     <string name="v66_lang_none">Žiadny jazyk nezodpovedá vášmu vyhľadávaniu.</string>
     <string name="v66_lang_ready">Stiahnuté</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Stiahnuté: nie</string>
     <string name="v66_lang_progress">Sťahovanie %1$s</string>
     <string name="v66_lang_queued">Spúšťanie sťahovania…</string>
     <string name="v66_lang_failed_storage">Nedostatok úložného priestoru. Uvoľnite miesto a skúste to znova.</string>

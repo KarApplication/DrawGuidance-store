@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">ဘာသာစကား ရှာဖွေရန်</string>
     <string name="v66_lang_none">သင်ရှာဖွေသည့် ဘာသာစကား မရှိပါ။</string>
     <string name="v66_lang_ready">ဒေါင်းလုဒ်လုပ်ပြီးပြီ</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">မဒေါင်းရသေးပါ</string>
     <string name="v66_lang_progress">%1$s ကို ဒေါင်းလုဒ်လုပ်နေသည်</string>
     <string name="v66_lang_queued">ဒေါင်းလုဒ် စတင်နေသည်…</string>
     <string name="v66_lang_failed_storage">သိုလှောင်မှု မလုံလောက်ပါ။ နေရာအချို့ရှင်းလင်းပြီး ပြန်ကြိုးစားပါ။</string>

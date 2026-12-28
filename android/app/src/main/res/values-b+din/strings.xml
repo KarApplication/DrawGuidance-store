@@ -1367,8 +1367,8 @@
     <string name="help_rotate_minus">Wël wɛ̈t acï lɔc 15° ciɛlcam.</string>
     <string name="help_rotate_plus">Wël wɛ̈t acï lɔc 15° ciɛlcuëc.</string>
     <string name="help_rotate_90">Wël wɛ̈t acï lɔc 90°.</string>
-    <string name="help_scale_minus">Shrinks the selection by 10%.</string>
-    <string name="help_scale_plus">Enlarges the selection by 10%.</string>
+    <string name="help_scale_minus">Acï kuany kɔ̈u thiin ke 10%.</string>
+    <string name="help_scale_plus">Acï kuany kɔ̈u dït ke 10%.</string>
     <string name="help_guide_remove">Nyai kuer ke nyuuth ka kuer ke diic.</string>
     <string name="help_page_add">Juak apäm nyiic ciëën de apäm cï ŋaany (agut apääm 1000 në thura ke wel, 200 në gɔ̈t de wël).</string>
     <string name="help_page_duplicate">Juak apäm acï lɔc bë dɔ̈ŋ kekë kä kɔ̈k tɔ̈ thïn.</string>
@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Wïc thook</string>
     <string name="v66_lang_none">Cin thoŋ cï rot thöŋ kënë kë wïc yïn.</string>
     <string name="v66_lang_ready">Cï kuany piny</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Ken kɔ̈ɔ̈c piny</string>
     <string name="v66_lang_progress">Kuany piny %1$s</string>
     <string name="v66_lang_queued">Jɔɔk kuany piny…</string>
     <string name="v66_lang_failed_storage">Të tɔ̈ kën thöŋ. Lɔ̈ɔ̈ŋ të kɔ̈k piny ku them bɛ̈dɛ̈t.</string>

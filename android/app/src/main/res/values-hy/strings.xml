@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Լեզուների որոնում</string>
     <string name="v66_lang_none">Ոչ մի լեզու չի համապատասխանում ձեր որոնմանը:</string>
     <string name="v66_lang_ready">Ներբեռնված է</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Ներբեռնված չէ</string>
     <string name="v66_lang_progress">Ներբեռնվում է %1$s</string>
     <string name="v66_lang_queued">Ներբեռնումը սկսվում է…</string>
     <string name="v66_lang_failed_storage">Պահեստային տարածքը բավարար չէ: Ազատեք որոշակի տարածք և փորձեք կրկին:</string>

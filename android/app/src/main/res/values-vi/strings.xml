@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Tìm kiếm ngôn ngữ</string>
     <string name="v66_lang_none">Không tìm thấy ngôn ngữ phù hợp với tìm kiếm của bạn.</string>
     <string name="v66_lang_ready">Đã tải xuống</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Chưa tải xuống</string>
     <string name="v66_lang_progress">Đang tải xuống %1$s</string>
     <string name="v66_lang_queued">Đang bắt đầu tải xuống…</string>
     <string name="v66_lang_failed_storage">Không đủ bộ nhớ. Hãy giải phóng bớt dung lượng và thử lại.</string>

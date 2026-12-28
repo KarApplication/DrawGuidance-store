@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Пребарај јазици</string>
     <string name="v66_lang_none">Ниту еден јазик не се совпаѓа со вашето пребарување.</string>
     <string name="v66_lang_ready">Преземено</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Не е преземено</string>
     <string name="v66_lang_progress">Се презема %1$s</string>
     <string name="v66_lang_queued">Преземањето започнува…</string>
     <string name="v66_lang_failed_storage">Нема доволно простор. Ослободете малку простор и обидете се повторно.</string>

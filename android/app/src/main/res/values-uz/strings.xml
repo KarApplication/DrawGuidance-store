@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Tillarni qidirish</string>
     <string name="v66_lang_none">Qidiruvingizga mos til topilmadi.</string>
     <string name="v66_lang_ready">Yuklab olindi</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Yuklab olinmagan</string>
     <string name="v66_lang_progress">Yuklanmoqda %1$s</string>
     <string name="v66_lang_queued">Yuklash boshlanmoqda…</string>
     <string name="v66_lang_failed_storage">Xotira yetarli emas. Joy boʻshating va qaytadan urinib koʻring.</string>

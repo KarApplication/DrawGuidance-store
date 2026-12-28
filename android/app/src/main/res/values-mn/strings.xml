@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Хэл хайх</string>
     <string name="v66_lang_none">Таны хайлтад тохирох хэл олдсонгүй.</string>
     <string name="v66_lang_ready">Татаж авсан</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Татаж аваагүй байна</string>
     <string name="v66_lang_progress">%1$s татаж байна</string>
     <string name="v66_lang_queued">Татаж эхэлж байна…</string>
     <string name="v66_lang_failed_storage">Хадгалах зай хүрэлцээгүй байна. Зай чөлөөлөөд дахин оролдоно уу.</string>

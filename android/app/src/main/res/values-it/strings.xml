@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Cerca lingue</string>
     <string name="v66_lang_none">Nessuna lingua corrisponde alla ricerca.</string>
     <string name="v66_lang_ready">Scaricato</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Non scaricato</string>
     <string name="v66_lang_progress">Scaricamento di %1$s in corso</string>
     <string name="v66_lang_queued">Avvio del download…</string>
     <string name="v66_lang_failed_storage">Spazio di archiviazione insufficiente. Libera un po\' di spazio e riprova.</string>

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Sproochen sichen</string>
     <string name="v66_lang_none">Keng Sprooch entsprécht denger Sich.</string>
     <string name="v66_lang_ready">Erofgelueden</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Net erofgelueden</string>
     <string name="v66_lang_progress">Lued %1$s erof</string>
     <string name="v66_lang_queued">Download start…</string>
     <string name="v66_lang_failed_storage">Net genuch Späicherplatz. Maach e bësse Plaz fräi an probéier et nach eng Kéier.</string>

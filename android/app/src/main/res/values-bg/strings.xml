@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Търсене на езици</string>
     <string name="v66_lang_none">Няма език, съответстващ на вашето търсене.</string>
     <string name="v66_lang_ready">Изтеглено</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Не е изтеглено</string>
     <string name="v66_lang_progress">Изтегляне на %1$s</string>
     <string name="v66_lang_queued">Изтеглянето започва…</string>
     <string name="v66_lang_failed_storage">Няма достатъчно място за съхранение. Освободете малко място и опитайте отново.</string>

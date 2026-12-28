@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">ຄົ້ນຫາພາສາ</string>
     <string name="v66_lang_none">ບໍ່ມີພາສາທີ່ກົງກັບການຄົ້ນຫາຂອງທ່ານ.</string>
     <string name="v66_lang_ready">ດາວໂຫຼດແລ້ວ</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">ຍັງບໍ່ໄດ້ດາວໂຫລດ</string>
     <string name="v66_lang_progress">ກຳລັງດາວໂຫຼດ %1$s</string>
     <string name="v66_lang_queued">ກຳລັງເລີ່ມດາວໂຫຼດ…</string>
     <string name="v66_lang_failed_storage">ພື້ນທີ່ຈັດເກັບຂໍ້ມູນບໍ່ພຽງພໍ. ກະລຸນາລຶບພື້ນທີ່ບາງສ່ວນແລ້ວລອງໃໝ່ອີກຄັ້ງ.</string>

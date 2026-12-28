@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Mita bahsa</string>
     <string name="v66_lang_none">Hana bahsa nyang cocok ngön neu mita.</string>
     <string name="v66_lang_ready">Ka geupulot</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Gohlom geupatong</string>
     <string name="v66_lang_progress">Tengah geupulot %1$s</string>
     <string name="v66_lang_queued">Geupeuphôn pulot…</string>
     <string name="v66_lang_failed_storage">Ruweueng nyimpan kureueng. Peulapang bacut teuma cuba lom.</string>

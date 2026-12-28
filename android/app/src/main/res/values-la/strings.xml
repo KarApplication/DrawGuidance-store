@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Quaerere linguas</string>
     <string name="v66_lang_none">Nulla lingua investigationi tuae respondet.</string>
     <string name="v66_lang_ready">Demersum</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Non deiectum</string>
     <string name="v66_lang_progress">Demersio %1$s</string>
     <string name="v66_lang_queued">Demersio incipit…</string>
     <string name="v66_lang_failed_storage">Memoria insufficiens. Spatium aliquod libera et iterum conare.</string>

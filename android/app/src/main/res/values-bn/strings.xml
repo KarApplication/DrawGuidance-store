@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">ভাষা অনুসন্ধান করুন</string>
     <string name="v66_lang_none">আপনার অনুসন্ধানের সাথে কোনো ভাষা মিলছে না।</string>
     <string name="v66_lang_ready">ডাউনলোড করা হয়েছে</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">ডাউনলোড করা হয়নি</string>
     <string name="v66_lang_progress">ডাউনলোড হচ্ছে %1$s</string>
     <string name="v66_lang_queued">ডাউনলোড শুরু হচ্ছে…</string>
     <string name="v66_lang_failed_storage">পর্যাপ্ত স্টোরেজ নেই। কিছু জায়গা খালি করুন এবং আবার চেষ্টা করুন।</string>

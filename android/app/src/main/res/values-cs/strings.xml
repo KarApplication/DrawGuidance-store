@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Hledat jazyky</string>
     <string name="v66_lang_none">Žádný jazyk neodpovídá vašemu hledání.</string>
     <string name="v66_lang_ready">Staženo</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Nestaženo</string>
     <string name="v66_lang_progress">Stahuji %1$s</string>
     <string name="v66_lang_queued">Zahajování stahování…</string>
     <string name="v66_lang_failed_storage">Nedostatek úložného prostoru. Uvolněte místo a zkuste to znovu.</string>

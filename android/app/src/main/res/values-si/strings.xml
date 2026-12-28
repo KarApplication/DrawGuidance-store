@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">භාෂා සොයන්න</string>
     <string name="v66_lang_none">ඔබේ සෙවුමට ගැලපෙන භාෂාවක් නොමැත.</string>
     <string name="v66_lang_ready">බාගත කරන ලදී</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">භාගත කර නැත</string>
     <string name="v66_lang_progress">බාගත වෙමින් පවතී %1$s</string>
     <string name="v66_lang_queued">බාගත කිරීම ආරම්භ වේ…</string>
     <string name="v66_lang_failed_storage">ප්‍රමාණවත් ගබඩාවක් නොමැත. ඉඩ නිදහස් කර නැවත උත්සාහ කරන්න.</string>

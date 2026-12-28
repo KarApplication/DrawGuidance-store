@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Абызшәақәа рыԥшаара</string>
     <string name="v66_lang_none">Уаԥшаара иашьашәалоу абызшәа ыҟаӡам.</string>
     <string name="v66_lang_ready">Иҭагалоуп</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Иҭагалаӡам</string>
     <string name="v66_lang_progress">Иҭагалоит: %1$s</string>
     <string name="v66_lang_queued">Аҭагалара иалагеит…</string>
     <string name="v66_lang_failed_storage">Аҭыԥ амаӡам. Аҭыԥ аԥсахи нас даҽазны шәажәа.</string>

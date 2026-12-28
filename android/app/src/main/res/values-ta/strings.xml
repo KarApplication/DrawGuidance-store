@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">மொழிகளைத் தேடு</string>
     <string name="v66_lang_none">உங்கள் தேடலுக்கு எந்த மொழியும் பொருந்தவில்லை.</string>
     <string name="v66_lang_ready">பதிவிறக்கப்பட்டது</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">பதிவிறக்கப்படவில்லை</string>
     <string name="v66_lang_progress">பதிவிறக்கப்படுகிறது %1$s</string>
     <string name="v66_lang_queued">பதிவிறக்கம் தொடங்குகிறது…</string>
     <string name="v66_lang_failed_storage">போதுமான சேமிப்பகம் இல்லை. சிறிது இடத்தை விடுவித்து மீண்டும் முயற்சிக்கவும்.</string>

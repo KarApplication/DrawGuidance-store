@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">ค้นหาภาษา</string>
     <string name="v66_lang_none">ไม่มีภาษาที่ตรงกับการค้นหาของคุณ</string>
     <string name="v66_lang_ready">ดาวน์โหลดแล้ว</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">ยังไม่ได้ดาวน์โหลด</string>
     <string name="v66_lang_progress">กำลังดาวน์โหลด %1$s</string>
     <string name="v66_lang_queued">กำลังเริ่มดาวน์โหลด…</string>
     <string name="v66_lang_failed_storage">พื้นที่เก็บข้อมูลไม่เพียงพอ โปรดเคลียร์พื้นที่ว่างแล้วลองอีกครั้ง</string>

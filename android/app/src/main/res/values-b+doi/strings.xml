@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">भाशा खोजो</string>
     <string name="v66_lang_none">तुंदी खोज कन्नै कोई भाशा नेईं रलदी।</string>
     <string name="v66_lang_ready">डाउनलोड होई गेआ</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">डाउनलोड नेईं कीता</string>
     <string name="v66_lang_progress">%1$s डाउनलोड होआ करदा ऐ</string>
     <string name="v66_lang_queued">डाउनलोड शुरू होआ करदा ऐ…</string>
     <string name="v66_lang_failed_storage">जगह घट्ट ऐ। थोड़ी जगह खाली करो ते परतियै किशश करो।</string>

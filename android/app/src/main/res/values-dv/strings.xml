@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">ބަސްތައް ހޯދާ</string>
     <string name="v66_lang_none">ތިޔަ ހޯދާ ބަހެއް ނުފެނުނު.</string>
     <string name="v66_lang_ready">ޑައުންލޯޑްކުރެވިއްޖެ</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">ޑައުންލޯޑެއް ނުކުރޭ</string>
     <string name="v66_lang_progress">%1$s ޑައުންލޯޑްވަނީ</string>
     <string name="v66_lang_queued">ޑައުންލޯޑްވާން ފަށަނީ…</string>
     <string name="v66_lang_failed_storage">ޖާގަ ފުރިއްޖެ. ޖާގަ ހުސްކުރުމަށްފަހު އަލުން މަސައްކަތްކުރޭ.</string>

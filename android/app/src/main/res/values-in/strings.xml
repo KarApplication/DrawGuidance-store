@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Cari bahasa</string>
     <string name="v66_lang_none">Tidak ada bahasa yang cocok dengan pencarian Anda.</string>
     <string name="v66_lang_ready">Diunduh</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Belum diunduh</string>
     <string name="v66_lang_progress">Mengunduh %1$s</string>
     <string name="v66_lang_queued">Memulai unduhan…</string>
     <string name="v66_lang_failed_storage">Penyimpanan tidak cukup. Kosongkan sedikit ruang dan coba lagi.</string>

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">搜尋語言</string>
     <string name="v66_lang_none">沒有符合您搜尋的語言。</string>
     <string name="v66_lang_ready">已下載</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">未下載</string>
     <string name="v66_lang_progress">正在下載 %1$s</string>
     <string name="v66_lang_queued">正在開始下載…</string>
     <string name="v66_lang_failed_storage">儲存空間不足。請釋放一些空間後再試。</string>

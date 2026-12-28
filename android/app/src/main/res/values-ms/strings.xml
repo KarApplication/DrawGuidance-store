@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Cari bahasa</string>
     <string name="v66_lang_none">Tiada bahasa yang sepadan dengan carian anda.</string>
     <string name="v66_lang_ready">Dimuat turun</string>
-    <string name="v66_lang_missing">Not downloaded</string>
+    <string name="v66_lang_missing">Tidak dimuat turun</string>
     <string name="v66_lang_progress">Memuat turun %1$s</string>
     <string name="v66_lang_queued">Memulakan muat turun…</string>
     <string name="v66_lang_failed_storage">Storan tidak mencukupi. Kosongkan sedikit ruang dan cuba lagi.</string>
