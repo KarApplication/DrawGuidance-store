@@ -121,7 +121,7 @@ def main(out):
     english = strings_file(os.path.join(RESOURCES, "en.lproj", "Localizable.strings"))
     info_en = strings_file(os.path.join(RESOURCES, "en.lproj", "InfoPlist.strings"))
     store = {l["code"] for l in json.load(open(os.path.join(G.H, "store-languages.json"), encoding="utf8"))["languages"] if l["appStore"]}
-    keep, packs, lproj = set(), {}, []
+    keep, packs, lproj, total = set(), {}, [], 0
     for lang in langs:
         code, name = lang["code"], lang["ios"]
         strings = dict(base)
@@ -139,7 +139,8 @@ def main(out):
             raw = json.dumps({"v": VERSION, "code": code, "strings": strings, "table": table, "ios": ios}, ensure_ascii=False, sort_keys=True,
                              separators=(",", ":")).encode("utf8")
             sha, data = hashlib.sha256(raw).hexdigest(), liblzfse.compress(raw)
-            packs[name] = {"sha": sha, "size": len(data)}
+            packs[name] = {"sha": sha}
+            total += len(data)
             write(os.path.join(out, "%s-%s.dglang" % (name, sha[:12])), data)
             if code in OLD:
                 write(os.path.join(FIXTURES, name + ".dglang"), data)
@@ -162,7 +163,6 @@ def main(out):
     s = open(plist, encoding="utf8").read()
     s = re.sub(r"(<key>CFBundleLocalizations</key>\s*<array>).*?(</array>)", lambda m: m[1] + "".join("<string>%s</string>" % x for x in lproj) + m[2], s, flags=re.S)
     open(plist, "w", encoding="utf8").write(s)
-    total = sum(p["size"] for p in packs.values())
     print("%d dil: %d uygulamada, %d paket (ortalama %d KB, toplam %.1f MB) -> %s" %
           (len(langs), len(langs) - len(packs), len(packs), total / max(len(packs), 1) / 1024, total / 1e6, out))
 

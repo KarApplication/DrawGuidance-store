@@ -7,6 +7,10 @@ paket kimliği için bu sertifikayı içeren geçerli bir IOS_APP_STORE profili 
 
 Kullanım: asc_signing.py <çıkış klasörü>
 Ortam: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH (.p8), DIST_KEY_PATH (RSA PEM), BUNDLE_ID
+v66: DG_APPLE_PACKS=true iken dil paketi eklentisi (EXT_BUNDLE_ID) için de profil hazırlanır (extension.mobileprovision,
+EXT_PROFILE_UUID, EXT_PROFILE_NAME). Eklentinin paket kimliği yoksa oluşturulur ve ikisinde App Groups açılır; ama uygulama
+grubunu (group.com.karapp.drawguidance) kimliklere bağlamak API'de yok, bir kez geliştirici sitesinden yapılmalıdır.
+
 Çıktı: <çıkış>/dist.cer (DER), <çıkış>/profile.mobileprovision, <çıkış>/profile.env (PROFILE_UUID, PROFILE_NAME)
 """
 import base64
@@ -28,6 +32,9 @@ OUT = sys.argv[1]
 KEY_ID, ISSUER = os.environ["ASC_KEY_ID"], os.environ["ASC_ISSUER_ID"]
 BUNDLE = os.environ.get("BUNDLE_ID", "com.karapp.drawguidance")
 PROFILE_NAME = "DrawGuidance App Store (CI)"
+APPLE_PACKS = os.environ.get("DG_APPLE_PACKS") == "true"
+EXT_BUNDLE = os.environ.get("EXT_BUNDLE_ID", "com.karapp.drawguidance.langpacks")
+APP_GROUP = "group.com.karapp.drawguidance"
 
 
 def token():
@@ -78,38 +85,66 @@ def main():
         print("Yeni dağıtım sertifikası oluşturuldu:", res["data"]["attributes"].get("serialNumber"))
     open(os.path.join(OUT, "dist.cer"), "wb").write(cert_der)
 
-    # 2) Paket kimliği
-    ids = call("GET", f"/bundleIds?filter[identifier]={BUNDLE}&limit=20")
-    bundle = next((b for b in ids.get("data", []) if b["attributes"]["identifier"] == BUNDLE), None)
-    if bundle is None:
+    app = bundle_id(BUNDLE)
+    if app is None:
         raise SystemExit(f"{BUNDLE} paket kimliği Apple hesabında yok")
+    lines = profile(app, cert_id, PROFILE_NAME, "profile", "PROFILE")
+    if APPLE_PACKS:
+        ext = bundle_id(EXT_BUNDLE) or call("POST", "/bundleIds", {"data": {"type": "bundleIds", "attributes": {
+            "identifier": EXT_BUNDLE, "name": "DrawGuidance dil paketleri", "platform": "IOS"}}})["data"]
+        if any([app_groups(app), app_groups(ext)]):
+            raise SystemExit(f"App Groups yeni açıldı: developer.apple.com > Identifiers'ta {APP_GROUP} grubunu {BUNDLE} ve {EXT_BUNDLE} "
+                             "kimliklerine bağlayıp işi yeniden çalıştırın")
+        lines += profile(ext, cert_id, PROFILE_NAME + " dil paketleri", "extension", "EXT_PROFILE")
+    with open(os.path.join(OUT, "profile.env"), "w") as f:
+        f.write(lines)
 
-    # 3) Bu sertifikayı içeren geçerli App Store profili (yoksa eskiyi silip yenisi)
+
+def bundle_id(identifier):
+    ids = call("GET", f"/bundleIds?filter[identifier]={identifier}&limit=20")
+    return next((b for b in ids.get("data", []) if b["attributes"]["identifier"] == identifier), None)
+
+
+def app_groups(bundle):
+    """App Groups yetkisi kapalıysa açar; yeni açıldıysa True."""
+    caps = call("GET", f"/bundleIds/{bundle['id']}/bundleIdCapabilities")
+    if any(c["attributes"]["capabilityType"] == "APP_GROUPS" for c in caps.get("data", [])):
+        return False
+    call("POST", "/bundleIdCapabilities", {"data": {"type": "bundleIdCapabilities", "attributes": {"capabilityType": "APP_GROUPS", "settings": []},
+         "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle["id"]}}}}})
+    return True
+
+
+def profile(bundle, cert_id, name, file, prefix):
+    """Bu sertifikayı (ve gerekiyorsa uygulama grubunu) içeren geçerli App Store profili; yoksa eskiyi silip yenisi."""
     profiles = call("GET", f"/bundleIds/{bundle['id']}/profiles?limit=200")
     chosen = None
     for p in profiles.get("data", []):
         a = p["attributes"]
-        if a.get("profileType") != "IOS_APP_STORE" or a.get("name") != PROFILE_NAME:
+        if a.get("profileType") != "IOS_APP_STORE" or a.get("name") != name:
             continue
         rel = call("GET", f"/profiles/{p['id']}/certificates?limit=50")
         has_cert = any(c["id"] == cert_id for c in rel.get("data", []))
-        if a.get("profileState") == "ACTIVE" and has_cert:
+        has_group = not APPLE_PACKS or APP_GROUP.encode() in base64.b64decode(a.get("profileContent") or "")
+        if a.get("profileState") == "ACTIVE" and has_cert and has_group:
             chosen = p
             break
         call("DELETE", f"/profiles/{p['id']}")
     if chosen is None:
         res = call("POST", "/profiles", {"data": {"type": "profiles",
-            "attributes": {"name": PROFILE_NAME, "profileType": "IOS_APP_STORE"},
+            "attributes": {"name": name, "profileType": "IOS_APP_STORE"},
             "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle["id"]}},
                               "certificates": {"data": [{"type": "certificates", "id": cert_id}]}}}})
         chosen = res["data"]
-        print("Yeni App Store profili oluşturuldu")
+        print("Yeni App Store profili oluşturuldu:", name)
     else:
-        print("Var olan App Store profili kullanılıyor")
+        print("Var olan App Store profili kullanılıyor:", name)
     a = chosen["attributes"]
-    open(os.path.join(OUT, "profile.mobileprovision"), "wb").write(base64.b64decode(a["profileContent"]))
-    with open(os.path.join(OUT, "profile.env"), "w") as f:
-        f.write(f"PROFILE_UUID={a['uuid']}\nPROFILE_NAME={a['name']}\n")
+    content = base64.b64decode(a["profileContent"])
+    if APPLE_PACKS and APP_GROUP.encode() not in content:
+        raise SystemExit(f"{name}: profilde {APP_GROUP} yok. developer.apple.com > Identifiers'ta grubu bu kimliğe bağlayın")
+    open(os.path.join(OUT, file + ".mobileprovision"), "wb").write(content)
+    return f"{prefix}_UUID={a['uuid']}\n{prefix}_NAME={a['name']}\n"
 
 
 if __name__ == "__main__":

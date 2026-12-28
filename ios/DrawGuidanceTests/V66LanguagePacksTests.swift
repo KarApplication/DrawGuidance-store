@@ -161,7 +161,7 @@ final class V66LanguagePacksTests: XCTestCase {
         let sha = try XCTUnwrap(LanguagePackStore.decode(data)).sha
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [StubProtocol.self]
-        let web = WebLanguagePacks(index: LanguagePackIndex(v: 1, packs: ["ko": .init(sha: sha, size: data.count)]), session: URLSession(configuration: config))
+        let web = WebLanguagePacks(index: LanguagePackIndex(v: 1, packs: ["ko": .init(sha: sha)]), session: URLSession(configuration: config))
         var asked: URL?
         StubProtocol.handler = { r in asked = r.url; return (200, data) }
         let seen = Seen()

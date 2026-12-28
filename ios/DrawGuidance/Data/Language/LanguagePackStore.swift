@@ -12,9 +12,9 @@ struct LanguagePackFile: Codable {
     let ios: [String: String]
 }
 
-/// Uygulamayla gelen paket listesi (`packs.json`): her paketin içeriğinin SHA-256 özeti ve sıkıştırılmış boyutu.
+/// Uygulamayla gelen paket listesi (`packs.json`): her paketin (açılmış) içeriğinin SHA-256 özeti.
 struct LanguagePackIndex: Decodable {
-    struct Entry: Decodable { let sha: String; let size: Int }
+    struct Entry: Decodable { let sha: String }
     let v: Int
     let packs: [String: Entry]
 
