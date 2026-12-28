@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Pindahi sahap</string>
     <string name="v66_lang_none">Seng dong sahap na cocok bani pinindahanmu.</string>
     <string name="v66_lang_ready">Dob iunduh</string>
-    <string name="v66_lang_missing">Lang ope iunduh, jamah laho mangunduh</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Mangunduh %1$s</string>
     <string name="v66_lang_queued">Mamungka mangunduh…</string>
     <string name="v66_lang_failed_storage">Hurang ruang panyimpanan. Palumbang saotik ruang anjaha usahahon use.</string>

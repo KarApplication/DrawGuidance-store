@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Cuardaigh teangacha</string>
     <string name="v66_lang_none">Níl aon teanga ag teacht le do chuardach.</string>
     <string name="v66_lang_ready">Íoslódáilte</string>
-    <string name="v66_lang_missing">Gan íoslódáil, tapáil chun íoslódáil</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Ag íoslódáil %1$s</string>
     <string name="v66_lang_queued">Ag tosú an íoslódála…</string>
     <string name="v66_lang_failed_storage">Níl go leor stórála ann. Saor spás agus bain triail eile as.</string>

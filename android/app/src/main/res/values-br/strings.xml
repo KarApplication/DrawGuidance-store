@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Klask yezhoù</string>
     <string name="v66_lang_none">Yezh ebet o klotañ gant ho klask.</string>
     <string name="v66_lang_ready">Pellgarget</string>
-    <string name="v66_lang_missing">Ket pellgarget, stokit evit pellgargañ</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">O pellgargañ %1$s</string>
     <string name="v66_lang_queued">O kregiñ da bellgargañ…</string>
     <string name="v66_lang_failed_storage">N\'eus ket trawalc\'h a lec\'h enrollañ. Skouarzhit lec\'h ha klaskit en-dro.</string>

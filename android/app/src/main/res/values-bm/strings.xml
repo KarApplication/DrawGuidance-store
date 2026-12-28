@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Kanw ɲini</string>
     <string name="v66_lang_none">Kan si ma sɔrɔ i ka ɲinini na.</string>
     <string name="v66_lang_ready">Lajiginna</string>
-    <string name="v66_lang_missing">Ma jigin, digi a kan k\'a jigin</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">%1$s jiginni bɛ sen na</string>
     <string name="v66_lang_queued">Jiginni bɛ daminɛ…</string>
     <string name="v66_lang_failed_storage">Mara yɔrɔ ma wasa. Yɔrɔ dɔ lankolon ya k\'a ɲini tugun.</string>

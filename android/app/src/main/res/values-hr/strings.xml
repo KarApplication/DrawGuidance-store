@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Pretraži jezike</string>
     <string name="v66_lang_none">Nijedan jezik ne odgovara vašem pretraživanju.</string>
     <string name="v66_lang_ready">Preuzeto</string>
-    <string name="v66_lang_missing">Nije preuzeto, dodirnite za preuzimanje</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Preuzimanje %1$s</string>
     <string name="v66_lang_queued">Preuzimanje započinje…</string>
     <string name="v66_lang_failed_storage">Nema dovoljno prostora za pohranu. Oslobodite malo prostora i pokušajte ponovno.</string>

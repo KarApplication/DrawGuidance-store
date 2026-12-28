@@ -1,0 +1,4 @@
+/* ios/tools/strings-export/convert.py tamamlar */
+"CFBundleDisplayName" = "DrawGuidance";
+"NSLocalNetworkUsageDescription" = "कॅनव्हास आणि प्रतिमा शेअर करण्यासाठी आणि एकाच Wi-Fi नेटवर्कवरील उपकरणांसह थेट प्रक्षेपण करण्यासाठी.";
+"NSPhotoLibraryAddUsageDescription" = "तुमची रेखाचित्रे तुमच्या फोटो लायब्ररीमध्ये सेव्ह करण्यासाठी.";

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Maghanap ng mga wika</string>
     <string name="v66_lang_none">Walang wikang tugma sa iyong paghahanap.</string>
     <string name="v66_lang_ready">Na-download na</string>
-    <string name="v66_lang_missing">Hindi na-download, i-tap para i-download</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Dina-download ang %1$s</string>
     <string name="v66_lang_queued">Sinisimulan ang pag-download…</string>
     <string name="v66_lang_failed_storage">Hindi kasya sa storage. Magbakante ng espasyo at subukang muli.</string>

@@ -1,0 +1,4 @@
+/* ios/tools/strings-export/convert.py tamamlar */
+"CFBundleDisplayName" = "DrawGuidance";
+"NSLocalNetworkUsageDescription" = "Za skupno rabo platen in slik ter prenos v živo z napravami v istem omrežju Wi-Fi.";
+"NSPhotoLibraryAddUsageDescription" = "Za shranjevanje risb v vašo knjižnico fotografij.";

@@ -1,0 +1,4 @@
+/* ios/tools/strings-export/convert.py tamamlar */
+"CFBundleDisplayName" = "DrawGuidance";
+"NSLocalNetworkUsageDescription" = "Pentru a partaja planșe și imagini și a transmite live pe dispozitive din aceeași rețea Wi-Fi.";
+"NSPhotoLibraryAddUsageDescription" = "Pentru a salva desenele în biblioteca foto.";

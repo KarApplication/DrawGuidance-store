@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Tsvaga mitauro</string>
     <string name="v66_lang_none">Hakuna rurimi rwanoenderana nekutsvaga kwako.</string>
     <string name="v66_lang_ready">Zvadhaunirodhwa</string>
-    <string name="v66_lang_missing">Hazvina kudhaunirodhwa, baya kuti udhaunirodhe</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Kudhaunirodha %1$s</string>
     <string name="v66_lang_queued">Kutanga kudhaunirodha…</string>
     <string name="v66_lang_failed_storage">Nzvimbo yekuchengeta haikwani. Sunungura imwe nzvimbo woyedza zvakare.</string>

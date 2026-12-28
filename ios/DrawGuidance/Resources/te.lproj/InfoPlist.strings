@@ -1,0 +1,4 @@
+/* ios/tools/strings-export/convert.py tamamlar */
+"CFBundleDisplayName" = "DrawGuidance";
+"NSLocalNetworkUsageDescription" = "ఒకే Wi-Fi నెట్‌వర్క్‌లో ఉన్న పరికరాలతో కాన్వాస్‌లు మరియు చిత్రాలను పంచుకోవడానికి మరియు ప్రత్యక్ష ప్రసారం చేయడానికి.";
+"NSPhotoLibraryAddUsageDescription" = "మీ డ్రాయింగ్‌లను మీ ఫోటో లైబ్రరీలో సేవ్ చేయడానికి.";

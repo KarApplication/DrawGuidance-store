@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Телдәрҙе эҙләү</string>
     <string name="v66_lang_none">Эҙләүегеҙгә тап килгән тел юҡ.</string>
     <string name="v66_lang_ready">Йөкләнде</string>
-    <string name="v66_lang_missing">Йөкләнмәгән, йөкләү өсөн баҫығыҙ</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">%1$s йөкләнә</string>
     <string name="v66_lang_queued">Йөкләү башлана…</string>
     <string name="v66_lang_failed_storage">Урын етмәй. Бер аҙ урын бушатығыҙ һәм ҡабатлап ҡарағыҙ.</string>

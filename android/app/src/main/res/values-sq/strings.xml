@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Kërko gjuhë</string>
     <string name="v66_lang_none">Asnjë gjuhë nuk përputhet me kërkimin tuaj.</string>
     <string name="v66_lang_ready">I shkarkuar</string>
-    <string name="v66_lang_missing">Nuk është shkarkuar, trokit për të shkarkuar</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Duke shkarkuar %1$s</string>
     <string name="v66_lang_queued">Duke filluar shkarkimin…</string>
     <string name="v66_lang_failed_storage">Nuk ka hapësirë të mjaftueshme. Liro pak hapësirë dhe provo përsëri.</string>

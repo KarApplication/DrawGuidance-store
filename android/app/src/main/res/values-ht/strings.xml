@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Chèche lang</string>
     <string name="v66_lang_none">Pa gen lang ki matche ak rechèch ou an.</string>
     <string name="v66_lang_ready">Telechaje</string>
-    <string name="v66_lang_missing">Pa telechaje, tape pou telechaje</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Ap telechaje %1$s</string>
     <string name="v66_lang_queued">Telechajman an ap kòmanse…</string>
     <string name="v66_lang_failed_storage">Pa gen ase espas depo. Libere kèk espas epi eseye ankò.</string>

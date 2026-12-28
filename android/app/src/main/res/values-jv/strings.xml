@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Golek basa</string>
     <string name="v66_lang_none">Ora ana basa sing cocog karo telusuranmu.</string>
     <string name="v66_lang_ready">Didownload</string>
-    <string name="v66_lang_missing">Durung didownload, tutul kanggo ndownload</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Ndownload %1$s</string>
     <string name="v66_lang_queued">Miwiti ndownload…</string>
     <string name="v66_lang_failed_storage">Panyimpenan ora cukup. Luwarake sawetara papan lan coba maneh.</string>

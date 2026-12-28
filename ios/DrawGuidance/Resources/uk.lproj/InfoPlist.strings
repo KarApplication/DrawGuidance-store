@@ -1,0 +1,4 @@
+/* ios/tools/strings-export/convert.py tamamlar */
+"CFBundleDisplayName" = "DrawGuidance";
+"NSLocalNetworkUsageDescription" = "Для спільного використання полотен та зображень, а також для прямої трансляції на пристрої в одній мережі Wi-Fi.";
+"NSPhotoLibraryAddUsageDescription" = "Для збереження ваших малюнків у бібліотеку фотографій.";

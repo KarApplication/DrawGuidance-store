@@ -1070,7 +1070,7 @@
     <string name="transfer_working">Qed jittrasferixxi...</string>
     <string name="transfer_new">Kanvas %1$s ġdid</string>
     <string name="transfer_no_targets">M\'hemm l-ebda kanvas salvat ta\' dan it-tip; tista\' oħloq wieħed ġdid.</string>
-    <string name="transfer_page_of">page %1$d/%2$d</string>
+    <string name="transfer_page_of">paġna %1$d/%2$d</string>
     <string name="transfer_done">Itrasferit għall-kanvas \"%1$s\"</string>
     <string name="transfer_failed">Ma setgħetx tittrasferixxi</string>
     <string name="transfer_empty">Xejn x\'jittrasferixxi</string>
@@ -3913,7 +3913,7 @@
     <string name="v59_link_email_hint">Jekk ħloqt il-kont tiegħek b\'Google jew Apple, idħol bihom; tiġi offrut li żżid din il-password mal-kont tiegħek.</string>
     <string name="v59_link_offer_title">Tikkonnettja %1$s ma\' dan il-kont?</string>
     <string name="v59_link_offer_text">Xi ħadd għadu kif ipprova jidħol b\'%1$s u dan l-email diġà jappartjeni għal dan il-kont. Jekk tikkonnettjah, %1$s jidħol ukoll f\'dan il-kont. Tikkonnettjax jekk ma kontx int.</string>
-    <string name="v59_link_offer_no">Don\'t connect</string>
+    <string name="v59_link_offer_no">Tikkonnettjax</string>
     <string name="v59_link_done">Metodu ta\' dħul ikkonnettjat mal-kont tiegħek</string>
     <string name="v59_unlink_done">Metodu ta\' dħul imneħħi</string>
     <string name="v59_link_err_in_use">Dan il-kont huwa kkonnettjat ma\' utent ieħor. Neħħih minn hemm l-ewwel jew agħżel kont ieħor.</string>
@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Fittex lingwi</string>
     <string name="v66_lang_none">L-ebda lingwa ma taqbel mat-tfittxija tiegħek.</string>
     <string name="v66_lang_ready">Imniżżel</string>
-    <string name="v66_lang_missing">Mhux imniżżel, taptap biex tniżżel</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Qed tniżżel %1$s</string>
     <string name="v66_lang_queued">Qed jibda t-tniżżil…</string>
     <string name="v66_lang_failed_storage">Mhux biżżejjed spazju. Illibera ftit spazju u erġa\' prova.</string>

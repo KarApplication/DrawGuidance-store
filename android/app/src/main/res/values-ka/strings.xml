@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">ენების ძიება</string>
     <string name="v66_lang_none">ძიების შედეგად ენა ვერ მოიძებნა.</string>
     <string name="v66_lang_ready">ჩამოტვირთულია</string>
-    <string name="v66_lang_missing">არ არის ჩამოტვირთული, შეეხეთ ჩამოსატვირთად</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">მიმდინარეობს %1$s-ის ჩამოტვირთვა</string>
     <string name="v66_lang_queued">ჩამოტვირთვა იწყება…</string>
     <string name="v66_lang_failed_storage">არ არის საკმარისი მეხსიერება. გაათავისუფლეთ ადგილი და სცადეთ თავიდან.</string>

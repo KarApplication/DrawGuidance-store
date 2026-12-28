@@ -1,0 +1,4 @@
+/* ios/tools/strings-export/convert.py tamamlar */
+"CFBundleDisplayName" = "DrawGuidance";
+"NSLocalNetworkUsageDescription" = "För att dela dukar och bilder och sända live med enheter på samma Wi-Fi-nätverk.";
+"NSPhotoLibraryAddUsageDescription" = "För att spara dina teckningar i ditt fotobibliotek.";

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Soek tale</string>
     <string name="v66_lang_none">Geen taal stem ooreen met jou soektog nie.</string>
     <string name="v66_lang_ready">Afgeleai</string>
-    <string name="v66_lang_missing">Nie afgeleai nie, tik om af te laai</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Laai %1$s af</string>
     <string name="v66_lang_queued">Begin aflaai…</string>
     <string name="v66_lang_failed_storage">Nie genoeg stoorplek nie. Maak bietjie spasie vry en probeer weer.</string>

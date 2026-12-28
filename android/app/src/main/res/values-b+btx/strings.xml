@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Daram cakap</string>
     <string name="v66_lang_none">Lenga lit cakap si cocok ras si idaramindu.</string>
     <string name="v66_lang_ready">Nggo idownload</string>
-    <string name="v66_lang_missing">Lenga idownload, tekek guna ngedownload</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Ngedownload %1$s</string>
     <string name="v66_lang_queued">Mulai ngedownload…</string>
     <string name="v66_lang_failed_storage">Ruang simpan la cukup. Pehampa sitik ingan janah cubaken ka.</string>

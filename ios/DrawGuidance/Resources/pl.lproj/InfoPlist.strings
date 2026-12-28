@@ -1,0 +1,4 @@
+/* ios/tools/strings-export/convert.py tamamlar */
+"CFBundleDisplayName" = "DrawGuidance";
+"NSLocalNetworkUsageDescription" = "Aby udostępniać płótna i obrazy oraz transmitować na żywo na urządzenia w tej samej sieci Wi-Fi.";
+"NSPhotoLibraryAddUsageDescription" = "Aby zapisać rysunki w bibliotece zdjęć.";

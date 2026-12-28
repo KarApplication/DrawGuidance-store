@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Otsi keeli</string>
     <string name="v66_lang_none">Ükski keel ei vasta otsingule.</string>
     <string name="v66_lang_ready">Allalaaditud</string>
-    <string name="v66_lang_missing">Pole alla laaditud, puuduta allalaadimiseks</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Laaditakse alla: %1$s</string>
     <string name="v66_lang_queued">Allalaadimine algab…</string>
     <string name="v66_lang_failed_storage">Pole piisavalt salvestusruumi. Vabasta ruumi ja proovi uuesti.</string>

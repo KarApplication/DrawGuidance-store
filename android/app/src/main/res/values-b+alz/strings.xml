@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Yeny dhok</string>
     <string name="v66_lang_none">Dhok moko mbe ma romo kede yeny peri.</string>
     <string name="v66_lang_ready">Kigamo woko</string>
-    <string name="v66_lang_missing">Kigamo ungo, dii wek igam</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Tye kigamo %1$s</string>
     <string name="v66_lang_queued">Caku gamo…</string>
     <string name="v66_lang_failed_storage">Kabuuti mi gwoko jami tye manok. Wek kabedo kendo item kendo.</string>

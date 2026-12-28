@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Rereh basa</string>
     <string name="v66_lang_none">Nenten wenten basa sane manut ring pangrerehan.</string>
     <string name="v66_lang_ready">Kaunduh</string>
-    <string name="v66_lang_missing">Durung kaunduh, tutul anggen ngunduh</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Ngunduh %1$s</string>
     <string name="v66_lang_queued">Ngawit ngunduh…</string>
     <string name="v66_lang_failed_storage">Genah nyimpen nenten cukup. Luasang genah malih kidik raris kenten malih.</string>

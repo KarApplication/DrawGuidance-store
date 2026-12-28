@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Søg i sprog</string>
     <string name="v66_lang_none">Ingen sprog matcher din søgning.</string>
     <string name="v66_lang_ready">Downloadet</string>
-    <string name="v66_lang_missing">Ikke downloadet, tryk for at downloade</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Downloader %1$s</string>
     <string name="v66_lang_queued">Starter download…</string>
     <string name="v66_lang_failed_storage">Ikke nok lagerplads. Frigør plads og prøv igen.</string>

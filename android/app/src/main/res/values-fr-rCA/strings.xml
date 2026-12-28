@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Rechercher des langues</string>
     <string name="v66_lang_none">Aucune langue ne correspond à votre recherche.</string>
     <string name="v66_lang_ready">Téléchargé</string>
-    <string name="v66_lang_missing">Non téléchargé, touchez pour télécharger</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Téléchargement de %1$s</string>
     <string name="v66_lang_queued">Démarrage du téléchargement…</string>
     <string name="v66_lang_failed_storage">Espace de stockage insuffisant. Libérez de l\'espace et réessayez.</string>

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">ቋንቋዎችን ፈልግ</string>
     <string name="v66_lang_none">ከፍለጋዎ ጋር የሚዛመድ ቋንቋ የለም።</string>
     <string name="v66_lang_ready">ወርዷል</string>
-    <string name="v66_lang_missing">አልወረደም፣ ለማውረድ ይንኩ</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">በማውረድ ላይ %1$s</string>
     <string name="v66_lang_queued">ማውረድ በመጀመር ላይ…</string>
     <string name="v66_lang_failed_storage">በቂ ማከማቻ የለም። የተወሰነ ቦታ ያስለቅቁ እና እንደገና ይሞክሩ።</string>

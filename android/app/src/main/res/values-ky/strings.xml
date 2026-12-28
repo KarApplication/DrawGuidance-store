@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Тилдерди издөө</string>
     <string name="v66_lang_none">Издөөңүзгө эч кандай тил туура келбеди.</string>
     <string name="v66_lang_ready">Жүктөлүп алынды</string>
-    <string name="v66_lang_missing">Жүктөлүп алынган жок, жүктөп алуу үчүн басыңыз</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">%1$s жүктөлүүдө</string>
     <string name="v66_lang_queued">Жүктөө башталууда…</string>
     <string name="v66_lang_failed_storage">Эстутум жетишсиз. Бир аз бош орун бошотуп, кайра аракет кылыңыз.</string>

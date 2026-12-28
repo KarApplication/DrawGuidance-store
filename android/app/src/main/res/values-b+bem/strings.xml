@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Fwaya indimi</string>
     <string name="v66_lang_none">Tapali ululimi ululelingana no kufwaya kwenu.</string>
     <string name="v66_lang_ready">Kwalikopololwa</string>
-    <string name="v66_lang_missing">Tatakopololwa, tinikapo pa kukopolola</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Ukukopolola %1$s</string>
     <string name="v66_lang_queued">Ukutendeka ukukopolola…</string>
     <string name="v66_lang_failed_storage">Tekwete ubwikalo ubwingi. Fumyamo ifintu fimo kabili eseshamo.</string>

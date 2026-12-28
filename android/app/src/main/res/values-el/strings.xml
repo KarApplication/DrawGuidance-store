@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Αναζήτηση γλωσσών</string>
     <string name="v66_lang_none">Καμία γλώσσα δεν ταιριάζει στην αναζήτησή σας.</string>
     <string name="v66_lang_ready">Λήφθηκε</string>
-    <string name="v66_lang_missing">Δεν έχει ληφθεί, πατήστε για λήψη</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Λήψη του/της %1$s</string>
     <string name="v66_lang_queued">Έναρξη λήψης…</string>
     <string name="v66_lang_failed_storage">Ανεπαρκής αποθηκευτικός χώρος. Ελευθερώστε λίγο χώρο και δοκιμάστε ξανά.</string>

@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Sprachen suchen</string>
     <string name="v66_lang_none">Keine Sprache entspricht Ihrer Suche.</string>
     <string name="v66_lang_ready">Heruntergeladen</string>
-    <string name="v66_lang_missing">Nicht heruntergeladen, zum Herunterladen tippen</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Lade %1$s herunter</string>
     <string name="v66_lang_queued">Download startet…</string>
     <string name="v66_lang_failed_storage">Nicht genügend Speicherplatz. Geben Sie Speicherplatz frei und versuchen Sie es erneut.</string>

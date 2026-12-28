@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Bilatu hizkuntzak</string>
     <string name="v66_lang_none">Ez dago zure bilaketarekin bat datorren hizkuntzarik.</string>
     <string name="v66_lang_ready">Deskargatuta</string>
-    <string name="v66_lang_missing">Deskargatu gabe, sakatu deskargatzeko</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">%1$s deskargatzen</string>
     <string name="v66_lang_queued">Deskarga hasten…</string>
     <string name="v66_lang_failed_storage">Ez dago nahikoa biltegiratze-lekurik. Askatu leku pixka bat eta saiatu berriro.</string>

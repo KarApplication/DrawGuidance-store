@@ -4368,7 +4368,7 @@
     <string name="v66_lang_search">Lului hata</string>
     <string name="v66_lang_none">Ndang adong hata na cocok tu niluluim.</string>
     <string name="v66_lang_ready">Nungnga ditarik</string>
-    <string name="v66_lang_missing">Ndang ditarik dope, jama laho manarik</string>
+    <string name="v66_lang_missing">Not downloaded</string>
     <string name="v66_lang_progress">Manarik %1$s</string>
     <string name="v66_lang_queued">Mamungka manarik…</string>
     <string name="v66_lang_failed_storage">Ndang cukup inganan panyimpanon. Pasalpuhon deba jala ulahi muse.</string>
