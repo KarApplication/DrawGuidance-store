@@ -1,0 +1,62 @@
+name: Android öykünücü (geçici)
+on:
+  push:
+    branches: [claude/v66-android-emu]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - working-directory: android
+        run: |
+          mkdir -p ~/.gradle/init.d app/keystore
+          cat > ~/.gradle/init.d/mirror.gradle <<'G'
+          def fix = { repos -> repos.withType(MavenArtifactRepository).configureEach { if (it.url.toString().startsWith("https://repo.maven.apache.org")) it.url = uri("https://maven-central.storage-download.googleapis.com/maven2/") } }
+          beforeSettings { s -> fix(s.pluginManagement.repositories); fix(s.dependencyResolutionManagement.repositories) }
+          G
+          keytool -genkeypair -keystore app/keystore/debug.keystore -storepass android -keypass android -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -validity 1000
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest > b.log 2>&1 || { grep -E "^e:|wrong|BUILD|rror" b.log | head -40; exit 1; }
+          find app/build/outputs/apk -name "*.apk"
+      - uses: actions/upload-artifact@v4
+        with: { name: apks, path: "android/app/build/outputs/apk/**/*.apk", retention-days: 2 }
+  emu:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26, 30, 34]
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apks, path: apks }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - name: Sınama
+        shell: bash --noprofile --norc {0}
+        run: |
+          S=$ANDROID_HOME; A=${{ matrix.api }}; T=google_apis; [ $A = 26 ] && AR=x86 || AR=x86_64
+          IMG="system-images;android-$A;$T;$AR"
+          yes | $S/cmdline-tools/latest/bin/sdkmanager --install "$IMG" emulator platform-tools > /dev/null 2>&1
+          echo no | $S/cmdline-tools/latest/bin/avdmanager create avd -n t -k "$IMG" --force > /dev/null
+          printf 'hw.ramSize=4096\ndisk.dataPartition.size=6G\nvm.heapSize=512\n' >> ~/.android/avd/t.avd/config.ini
+          $S/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > emu.log 2>&1 &
+          P=$S/platform-tools/adb; timeout 400 $P wait-for-device; timeout 400 bash -c "until [ \"\$($P shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 3; done"
+          for i in 1 2 3; do $P install -r -g $(find apks -name "*debug.apk" ! -name "*androidTest*" | head -1) && break; sleep 10; done
+          $P install -r -g $(find apks -name "*androidTest*.apk" | head -1)
+          $P logcat -c
+          $P shell am instrument -w -r com.karapp.drawguidance.test/androidx.test.runner.AndroidJUnitRunner > out.txt 2>&1
+          $P logcat -d > log.txt
+          grep -E "DGVIDEO" log.txt | cut -c1-250
+          grep -E "MediaCodec|CCodec|ACodec|OMX" log.txt | grep -E " [EW] " | cut -c1-220 | sort | uniq | head -20
+          grep -E "INSTRUMENTATION_STATUS: (test|stack)=|OK \(|Tests run|FAILURES|AssertionError|Exception|crash" out.txt | uniq | cut -c1-260 | head -80
+          grep -q "^OK (" out.txt
