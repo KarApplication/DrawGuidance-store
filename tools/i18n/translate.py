@@ -31,9 +31,11 @@ import generate as G
 
 HOST = "aiplatform.googleapis.com"
 # 3.1 Flash-Lite daha ucuz (0,25/1,50) ama kotası sık doluyor (429); 3.5 Flash-Lite aynı sınıfta ve ayrı kotada: doluysa ötekine geçilir
-LITE, LITE2, FLASH = "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"
+LITE, LITE2 = "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"
+FLASH, FLASH2 = "gemini-3.8-flash", "gemini-3.7-flash"
 # 1M belirteç başına $ (girdi, çıktı), standart; esnek kuyrukta (Flex) yarısı. 3.8 Flash 31 Aralık 2026'ya kadar indirimli.
 PRICE = {LITE: (0.30, 2.50), LITE2: (0.25, 1.50), FLASH: (0.75, 3.75) if time.time() < 1798750800 else (1.50, 7.50)}
+PRICE[FLASH2] = PRICE[FLASH]
 # Büyük ve orta diller hafif modelle; kalanlar (az kaynaklı) güçlü modelle
 MAJOR = set("""af sq am ar hy az eu be bn bs bg yue ca ceb zh zh-TW hr cs da nl en eo et fil fi fr fr-CA gl ka de el gu ha ht he
 hi hu is id ga it ja jv kn kk km ko ky lo la lv lt lb mk mg ms ml mt mr mn my ne nb pa fa pl pt pt-PT ro ru sr si sk sl so es
@@ -149,7 +151,8 @@ CTX = ssl.create_default_context()
 PROXY = re.match(r"https?://([^:/]+):(\d+)", os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or "")
 
 
-def post(project, model, body):
+def post(project, model, body, meter):
+    """Yarı fiyatlı esnek kuyruk; uzun süre doluysa ve bütçede pay varsa standart hatla gönderilir."""
     attempt = busy = 0
     while attempt < 7 and busy < 150:
         try:
@@ -164,7 +167,8 @@ def post(project, model, body):
             path = "/v1/projects/%s/locations/global/publishers/google/models/%s:generateContent" % (project, model)
             c.request("POST", path, json.dumps(body), {
                 "Authorization": "Bearer " + TOKEN.get(), "Content-Type": "application/json", "X-Server-Timeout": "600",
-                "X-Vertex-AI-LLM-Request-Type": "shared", "X-Vertex-AI-LLM-Shared-Request-Type": "flex"})
+                **({} if busy % 7 == 6 and meter.spent < meter.budget * 0.88 else
+                   {"X-Vertex-AI-LLM-Request-Type": "shared", "X-Vertex-AI-LLM-Shared-Request-Type": "flex"})})
             r = c.getresponse()
             data = r.read()
             if r.status == 200:
@@ -179,7 +183,7 @@ def post(project, model, body):
             if r.status == 429:  # esnek kuyruk dolu: ücret yok, sıra beklenir
                 busy += 1
                 BUSY[model] += 1
-                model = {LITE: LITE2, LITE2: LITE}.get(model, model)
+                model = {LITE: LITE2, LITE2: LITE, FLASH: FLASH2, FLASH2: FLASH}[model]
                 time.sleep(4 + random.random() * 16)
                 continue
         except (OSError, http.client.HTTPException):
@@ -220,7 +224,7 @@ def ask(args, meter, lang, model, batch, src):
     lines = "\n".join("%d|%s%s" % (i, s, " ⟦%s⟧" % src[s] if src[s] else "") for i, s in enumerate(batch))
     body = {"systemInstruction": {"parts": [{"text": prompt(lang)}]}, "contents": [{"role": "user", "parts": [{"text": lines}]}],
             "generationConfig": {"temperature": 0.2, "maxOutputTokens": 24000, "thinkingConfig": {"thinkingLevel": "MINIMAL" if model == LITE else "LOW"}}}
-    r = post(args.project, model, body)
+    r = post(args.project, model, body, meter)
     if not r:
         return {}
     model, r = r

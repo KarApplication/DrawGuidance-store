@@ -83,7 +83,9 @@ class V34I18nTablesTest {
             val same = names.filter { I18n.tr(it) == it }
             // v66 yeni dillerin çoğu Latin yazılı: uluslararası sözcükler (Robot, Helikopter…) aynı kalabilir
             val old = lang.code in setOf("zh", "ja", "ru", "ko", "hi", "kk", "ar")
-            val allowed = if (lang == AppLanguage.EN) names.size / 50 else if (old) names.size / 200 else names.size / 8
+            val allowed = if (lang == AppLanguage.EN) names.size / 50 else if (old) names.size / 200
+                // Azerice, Kırım Tatarcası, Türkmence, Özbekçe: birçok sözcük Türkçeyle aynı ("Göz", "Ağız")
+                else if (lang.code in setOf("az", "crh", "tk", "uz")) names.size / 2 else names.size / 8
             assertTrue("${lang.code} çevrilmeyen adlar (${same.size}): ${same.take(20)}", same.size <= allowed)
         }
     }
