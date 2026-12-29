@@ -44,7 +44,7 @@ jobs:
           P
           )
           C=""; [ ${{ matrix.shard }} = 0 ] && C=":core:model:test :core:content:test"
-          timeout 5400 ./gradlew $C :app:testDebugUnitTest $T --continue > ../test.log 2>&1
+          timeout 5400 ./gradlew -Dorg.gradle.jvmargs=-Xmx6g -Dkotlin.daemon.jvm.options=-Xmx5g $C :app:testDebugUnitTest $T --continue > ../test.log 2>&1
           python3 - <<'P'
           import glob,xml.etree.ElementTree as E
           n=f=0
@@ -55,4 +55,4 @@ jobs:
                       f+=1; print('HATA',c.get('classname').split('.')[-1],c.get('name'),'|',(x.get('message') or '')[:300].replace('\n',' '))
           print('TOPLAM',n,'hata',f)
           P
-          grep -E "^e:|BUILD" ../test.log | head
+          grep -E "^e:|BUILD|went wrong" -A6 ../test.log | head -40
