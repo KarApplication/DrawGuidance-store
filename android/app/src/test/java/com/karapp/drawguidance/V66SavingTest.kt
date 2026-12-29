@@ -119,7 +119,7 @@ class V66SavingTest {
 class V66SaveSheetUiTest : V33EditorBase() {
     private fun has(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
-    private fun shot(name: String) {
+    private fun picture(name: String) {
         val dir = System.getenv("DG_SHOTS") ?: return
         val b = compose.onAllNodes(isRoot()).let { r -> r[r.fetchSemanticsNodes().size - 1] }.captureToImage().asAndroidBitmap()
         java.io.File(dir, "$name.png").apply { parentFile?.mkdirs() }.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
@@ -138,10 +138,10 @@ class V66SaveSheetUiTest : V33EditorBase() {
         for ((tab, body, button) in listOf(Triple(SaveTab.PAGE_ANIM, "page_anim", "pa_save"), Triple(SaveTab.TIMELAPSE, "v59_timelapse", "tl_save"), Triple(SaveTab.SVG, "v56_doc_save", "v56_doc_save_button"))) {
             compose.runOnIdle { vm().selectSaveTab(tab) }
             waitFor { has(body) }
-            shot("kaydet-${tab.name.lowercase()}-ust")
+            picture("kaydet-${tab.name.lowercase()}-ust")
             compose.onNodeWithTag("save_location_section").performScrollTo().assertIsDisplayed()
             compose.onNodeWithTag(button).performScrollTo().assertIsDisplayed()
-            shot("kaydet-${tab.name.lowercase()}-alt")
+            picture("kaydet-${tab.name.lowercase()}-alt")
         }
         compose.onNodeWithTag("v56_doc_save_button").performClick()
         val dao = GlobalContext.get().get<SavedImageDao>()
