@@ -12,6 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         ref: [claude/v66-dil]
+        shard: [0,1,2,3,4,5,6,7,8,9]
     env:
       DG_MAVEN_MIRROR: https://maven-central.storage-download.googleapis.com/maven2/
     steps:
@@ -30,8 +31,20 @@ jobs:
           allprojects { tasks.withType(Test).configureEach { systemProperty "robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2"; systemProperty "robolectric.dependency.repo.id", "mirror" } }
           G
           chmod +x gradlew; set -f
-          L=""; [ "${{ matrix.ref }}" = claude/v66-dil ] && L="--tests *V66* --tests *V34* --tests *V64TemplateLanguage* --tests *V55DeviceSupport*"
-          ./gradlew :core:model:test --tests '*ContentCodecTest*' :core:content:test --tests '*V59ExampleTest*' :app:testDebugUnitTest --tests '*V50TraceTutorial*' --tests '*V40Security*' --tests '*V59K13ViewModel*' --tests '*V59K14aTest*' --tests '*V59K22*' $L --continue > ../test.log 2>&1
+          T=$(python3 - ${{ matrix.shard }} <<'P'
+          import glob,re,sys
+          k=int(sys.argv[1]); out=[]
+          for i,p in enumerate(sorted(glob.glob('app/src/test/java/**/*.kt',recursive=True))):
+              if i%10!=k: continue
+              t=open(p,encoding='utf8').read()
+              if '@Test' not in t: continue
+              pk=re.search(r'^package (\S+)',t,re.M)[1]
+              out+=['--tests '+pk+'.'+c for c in re.findall(r'^class (\w+)',t,re.M)]
+          print(' '.join(out))
+          P
+          )
+          C=""; [ ${{ matrix.shard }} = 0 ] && C=":core:model:test :core:content:test"
+          timeout 5400 ./gradlew $C :app:testDebugUnitTest $T --continue > ../test.log 2>&1
           python3 - <<'P'
           import glob,xml.etree.ElementTree as E
           n=f=0
