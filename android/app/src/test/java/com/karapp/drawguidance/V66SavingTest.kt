@@ -114,6 +114,18 @@ class V66SavingTest {
 class V66SaveSheetUiTest : V33EditorBase() {
     private fun has(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
+    /** Alt pencere ayrı bir Android penceresidir: en üsttekinin resmi. */
+    private fun sheet(name: String) {
+        val dir = System.getenv("DG_SHOTS")?.takeIf { it.isNotBlank() } ?: return
+        repeat(4) { Thread.sleep(80); compose.waitForIdle(); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle() }
+        compose.runOnUiThread {
+            val v = android.view.inspector.WindowInspector.getGlobalWindowViews().last()
+            val b = android.graphics.Bitmap.createBitmap(v.width, v.height, android.graphics.Bitmap.Config.ARGB_8888)
+            v.draw(android.graphics.Canvas(b))
+            java.io.File(dir, "$name.png").apply { parentFile?.mkdirs() }.outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
     @Test
     fun saveButtonsAreReachable() {
         waitForText("Henüz bir tuvaliniz yok", substring = true)
@@ -127,10 +139,10 @@ class V66SaveSheetUiTest : V33EditorBase() {
         for ((tab, body, button) in listOf(Triple(SaveTab.PAGE_ANIM, "page_anim", "pa_save"), Triple(SaveTab.TIMELAPSE, "v59_timelapse", "tl_save"), Triple(SaveTab.SVG, "v56_doc_save", "v56_doc_save_button"))) {
             compose.runOnIdle { vm().selectSaveTab(tab) }
             waitFor { has(body) }
-            shot("kaydet-${tab.name.lowercase()}-ust")
+            sheet("kaydet-${tab.name.lowercase()}-ust")
             compose.onNodeWithTag("save_location_section").performScrollTo().assertIsDisplayed()
             compose.onNodeWithTag(button).performScrollTo().assertIsDisplayed()
-            shot("kaydet-${tab.name.lowercase()}-alt")
+            sheet("kaydet-${tab.name.lowercase()}-alt")
         }
         compose.onNodeWithTag("v56_doc_save_button").performClick()
         val dao = GlobalContext.get().get<SavedImageDao>()
