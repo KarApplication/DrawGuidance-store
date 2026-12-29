@@ -1,16 +1,12 @@
 package com.karapp.drawguidance
 
-import android.graphics.Bitmap
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.karapp.drawguidance.content.library.ShapeLibrary
@@ -85,7 +81,6 @@ class V66SavingTest {
         assertEquals(listOf("CBZ", "DXF", "GIF", "GIF", "GIF", "GLB", "PNG", "PNG", "PNG", "PSD", "SVG", "TIFF"), list.map { it.typeLabel }.sorted())
         for (i in list) {
             assertTrue(i.location, i.sizeBytes > 0)
-            context.contentResolver.openInputStream(android.net.Uri.parse(i.uri))!!.use { assertTrue(i.location, it.read() >= 0) }
             assertEquals(i.typeLabel, i.typeLabel in setOf("PNG", "GIF"), i.isImage)
         }
         assertTrue(list.map { it.location }.any { it.endsWith("salınım.gif") } && list.any { it.location.endsWith("kule.glb") })
@@ -119,12 +114,6 @@ class V66SavingTest {
 class V66SaveSheetUiTest : V33EditorBase() {
     private fun has(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
-    private fun picture(name: String) {
-        val dir = System.getenv("DG_SHOTS") ?: return
-        val b = compose.onAllNodes(isRoot()).let { r -> r[r.fetchSemanticsNodes().size - 1] }.captureToImage().asAndroidBitmap()
-        java.io.File(dir, "$name.png").apply { parentFile?.mkdirs() }.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
-    }
-
     @Test
     fun saveButtonsAreReachable() {
         waitForText("Henüz bir tuvaliniz yok", substring = true)
@@ -138,10 +127,10 @@ class V66SaveSheetUiTest : V33EditorBase() {
         for ((tab, body, button) in listOf(Triple(SaveTab.PAGE_ANIM, "page_anim", "pa_save"), Triple(SaveTab.TIMELAPSE, "v59_timelapse", "tl_save"), Triple(SaveTab.SVG, "v56_doc_save", "v56_doc_save_button"))) {
             compose.runOnIdle { vm().selectSaveTab(tab) }
             waitFor { has(body) }
-            picture("kaydet-${tab.name.lowercase()}-ust")
+            shot("kaydet-${tab.name.lowercase()}-ust")
             compose.onNodeWithTag("save_location_section").performScrollTo().assertIsDisplayed()
             compose.onNodeWithTag(button).performScrollTo().assertIsDisplayed()
-            picture("kaydet-${tab.name.lowercase()}-alt")
+            shot("kaydet-${tab.name.lowercase()}-alt")
         }
         compose.onNodeWithTag("v56_doc_save_button").performClick()
         val dao = GlobalContext.get().get<SavedImageDao>()

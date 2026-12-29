@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// v66 kaydetme pencerelerinde seçilen klasör (Android `ExportSettingsStore.pickedFolder`): güvenlik kapsamlı yer imiyle
 /// hatırlanır ve sonraki kayıtlarda seçili gelir. Anahtarlar 3B video penceresininkidir (v59).

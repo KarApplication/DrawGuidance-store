@@ -1873,8 +1873,11 @@ final class Sketch3DModel: ObservableObject {
             if photos && !spec.pngSequence { await withCheckedContinuation { c in OrbitVideo.save(url) { _ in c.resume() } } }
             let mime = spec.pngSequence ? "application/zip" : (gif ? "image/gif" : (spec.hevc ? "video/hevc" : "video/mp4"))
             // v66 seçilen klasöre yazılamazsa varsayılan yere kaydedilir
-            func put(_ t: SaveTarget) -> SavedImage? { images?.saveVideo(url, title: title, source: "model3d:" + m0.id, mime: mime, width: w, height: h, target: t) }
-            if let images, let saved = put(target) ?? put(.defaultLocation) {
+            var saved: SavedImage?
+            for t in [target, .defaultLocation] where saved == nil {
+                saved = images?.saveVideo(url, title: title, source: "model3d:" + m0.id, mime: mime, width: w, height: h, target: t)
+            }
+            if let images, let saved {
                 videoSavedAt = saved.location
                 event = .videoSaved(images.url(saved))
             } else {
