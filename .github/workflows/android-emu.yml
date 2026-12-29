@@ -23,7 +23,7 @@ jobs:
           G
           keytool -genkeypair -keystore app/keystore/debug.keystore -storepass android -keypass android -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -validity 1000
           chmod +x gradlew
-          ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest > b.log 2>&1 || { grep -E "^e:|wrong|BUILD|rror" b.log | head -40; exit 1; }
+          ./gradlew -Dorg.gradle.jvmargs=-Xmx6g -Dkotlin.daemon.jvm.options=-Xmx5g :app:assembleDebug :app:assembleDebugAndroidTest > b.log 2>&1 || { grep -E "^e:|went wrong|BUILD FAILED" -A12 b.log | head -60; exit 1; }
           find app/build/outputs/apk -name "*.apk"
       - uses: actions/upload-artifact@v4
         with: { name: apks, path: "android/app/build/outputs/apk/**/*.apk", retention-days: 2 }
