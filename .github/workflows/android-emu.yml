@@ -8,8 +8,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { ref: [claude/v66-android-emu, claude/v66-dil] } }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ matrix.ref }}" }
+      - id: n
+        run: echo "n=apks-$(basename ${{ matrix.ref }})" >> $GITHUB_OUTPUT
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
@@ -26,7 +30,7 @@ jobs:
           ./gradlew -Dorg.gradle.jvmargs=-Xmx6g -Dkotlin.daemon.jvm.options=-Xmx5g :app:assembleDebug :app:assembleDebugAndroidTest > b.log 2>&1 || { grep -E "^e:|went wrong|BUILD FAILED" -A12 b.log | head -60; exit 1; }
           find app/build/outputs/apk -name "*.apk"
       - uses: actions/upload-artifact@v4
-        with: { name: apks, path: "android/app/build/outputs/apk/**/*.apk", retention-days: 2 }
+        with: { name: "${{ steps.n.outputs.n }}", path: "android/app/build/outputs/apk/**/*.apk", retention-days: 2 }
   emu:
     needs: build
     runs-on: ubuntu-latest
@@ -35,9 +39,11 @@ jobs:
       fail-fast: false
       matrix:
         api: [26, 30, 34]
+        code: [v66-dil, v66-android-emu]
+        exclude: [{ api: 30, code: v66-android-emu }]
     steps:
       - uses: actions/download-artifact@v4
-        with: { name: apks, path: apks }
+        with: { name: "apks-${{ matrix.code }}", path: apks }
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
@@ -54,9 +60,10 @@ jobs:
           for i in 1 2 3; do $P install -r -g $(find apks -name "*debug.apk" ! -name "*androidTest*" | head -1) && break; sleep 10; done
           $P install -r -g $(find apks -name "*androidTest*.apk" | head -1)
           $P logcat -c
-          $P shell am instrument -w -r com.karapp.drawguidance.test/androidx.test.runner.AndroidJUnitRunner > out.txt 2>&1
+          echo hazir; timeout 900 $P shell am instrument -w -r com.karapp.drawguidance.test/androidx.test.runner.AndroidJUnitRunner > out.txt 2>&1
           $P logcat -d > log.txt
-          grep -E "DGVIDEO" log.txt | cut -c1-250
+          grep -E "DGVIDEO|DGSAVE" log.txt | cut -c1-250
           grep -E "MediaCodec|CCodec|ACodec|OMX" log.txt | grep -E " [EW] " | cut -c1-220 | sort | uniq | head -20
+          grep -E "AndroidRuntime|FATAL|Video  |PageAnim" log.txt | cut -c1-240 | head -40
           grep -E "INSTRUMENTATION_STATUS: (test|stack)=|OK \(|Tests run|FAILURES|AssertionError|Exception|crash" out.txt | uniq | cut -c1-260 | head -80
           grep -q "^OK (" out.txt
