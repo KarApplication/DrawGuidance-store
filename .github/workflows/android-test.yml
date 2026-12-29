@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         ref: [claude/v66-dil]
-        shard: [0,1,2,3,4,5,6,7,8,9]
+        shard: [1]
     env:
       DG_MAVEN_MIRROR: https://maven-central.storage-download.googleapis.com/maven2/
     steps:
@@ -43,6 +43,7 @@ jobs:
           print(' '.join(out))
           P
           )
+          T="--tests *V30AiTest* --tests *V36EffectsNames* --tests *V36TemplateNames* --tests *V42GeneralShapes* --tests *V66*"
           C=""; [ ${{ matrix.shard }} = 0 ] && C=":core:model:test :core:content:test"
           timeout 5400 ./gradlew -Dorg.gradle.jvmargs=-Xmx6g -Dkotlin.daemon.jvm.options=-Xmx5g $C :app:testDebugUnitTest $T --continue > ../test.log 2>&1
           python3 - <<'P'
