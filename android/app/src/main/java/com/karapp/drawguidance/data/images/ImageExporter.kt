@@ -385,7 +385,8 @@ class ImageExporter(
         get() = settings?.settings?.value?.let { s -> s.folderUri?.let { SaveTarget.Folder(it, s.locationLabel) } }
 
     /** v66 video, GIF ve arşivlerin varsayılan yeri (kullanıcıya gösterilir). */
-    fun mediaLocationLabel(mime: String): String = settingsFolder?.label ?: "${mediaDir(mime)}/$FOLDER"
+    fun mediaLocationLabel(mime: String): String = settingsFolder?.label ?: if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) "${mediaDir(mime)}/$FOLDER"
+        else File(context.getExternalFilesDir(null) ?: context.filesDir, FOLDER).path
 
     private fun mediaDir(mime: String): String = when {
         mime.startsWith("video/") -> Environment.DIRECTORY_MOVIES
