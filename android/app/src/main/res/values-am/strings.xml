@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">ጥበባዊ</string>
     <string name="canvas_kind_badge_simple_notes">ቀላል ማስታወሻ</string>
     <string name="canvas_kind_badge_kids">ህጻናት</string>
-    <string name="drawing_group_simple">ጥበባዊ ስዕል</string>
+    <string name="drawing_group_simple">ቀላል ስዕሎች</string>
     <string name="drawing_group_simple_hint">ከላይ አንድ ነጠላ ሜኑ፣ በጥቂት እና በቀላሉ ሊረዱ የሚችሉ አማራጮች።</string>
     <string name="drawing_group_advanced">የላቀ ስዕል</string>
     <string name="drawing_group_advanced_hint">ሁሉም መሳሪያዎች፣ ሁነታዎች እና የAI ባህሪያት።</string>
-    <string name="home_new_simple">ጥበባዊ ስዕል</string>
+    <string name="home_new_simple">ቀላል ስዕሎች</string>
     <string name="home_new_advanced">የላቀ ስዕል</string>
     <string name="home_kind_simple_art">ጥበባዊ ስዕል</string>
     <string name="home_kind_simple_notes">ቀላል ማስታወሻ</string>

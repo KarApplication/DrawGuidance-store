@@ -104,7 +104,7 @@ fun ImageExportSheet(vm: Image3DExporter, onDismiss: () -> Unit) {
     var preview by remember { mutableStateOf<ImageBitmap?>(null) }
     var working by remember { mutableStateOf(false) }
     // v40 kaydetme yeri ("Konum seç")
-    var target by remember { mutableStateOf<com.karapp.drawguidance.data.images.SaveTarget>(com.karapp.drawguidance.data.images.SaveTarget.Default) }
+    var target by com.karapp.drawguidance.ui.components.rememberSaveTarget()
     val locationLabel = remember { vm.imageLocationLabel }
     val savedText = stringResource(R.string.model3d_image_saved)
     val failedText = stringResource(R.string.model3d_image_failed)

@@ -212,7 +212,7 @@ fun Sketch3DScreen(
                 is SketchEvent.Message -> message = e.text
                 is SketchEvent.AddedToCanvas -> if (e.canvasId == sourceCanvas) { if (dirty) vm.save(); onBack() } else { if (dirty) vm.save(); onOpenCanvas(e.canvasId) }
                 is SketchEvent.ModelExported -> {
-                    message = modelExportedText
+                    message = e.location?.let { "$modelExportedText · $it" } ?: modelExportedText
                     runCatching {
                         val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", e.file)
                         val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType(e.mime)
@@ -1628,7 +1628,7 @@ private fun VideoDialog(
     val progress by vm.videoProgress.collectAsState()
     val savedAt by vm.videoSavedAt.collectAsState()
     // v59 son teslim: kaydedileceği yer (varsayılan Filmler/DrawGuidance, seçilen klasör ya da tek dosya)
-    var target by remember { mutableStateOf<com.karapp.drawguidance.data.images.SaveTarget>(com.karapp.drawguidance.data.images.SaveTarget.Default) }
+    var target by com.karapp.drawguidance.ui.components.rememberSaveTarget()
     var gif by remember { mutableStateOf(false) }
     var degrees by remember { mutableStateOf(360) }
     var seconds by remember { mutableStateOf(4) }

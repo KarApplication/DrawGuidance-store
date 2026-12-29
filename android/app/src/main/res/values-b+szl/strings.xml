@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artystyczne</string>
     <string name="canvas_kind_badge_simple_notes">Proste notatki</string>
     <string name="canvas_kind_badge_kids">Bajtle</string>
-    <string name="drawing_group_simple">Artystyczne rysowaniy</string>
+    <string name="drawing_group_simple">Proste rysunki</string>
     <string name="drawing_group_simple_hint">Jedno myni na wiyrchu, ze pŏroma prostymi ôpcyjami.</string>
     <string name="drawing_group_advanced">Zawansowane rysowaniy</string>
     <string name="drawing_group_advanced_hint">Wszyjske norzyndzia, tryby i fōnkcyje AI.</string>
-    <string name="home_new_simple">Artystyczne rysowaniy</string>
+    <string name="home_new_simple">Proste rysunki</string>
     <string name="home_new_advanced">Zawansowane rysowaniy</string>
     <string name="home_kind_simple_art">Artystyczne rysowaniy</string>
     <string name="home_kind_simple_notes">Proste notatki</string>

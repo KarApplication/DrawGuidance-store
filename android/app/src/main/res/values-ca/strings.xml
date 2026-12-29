@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artístic</string>
     <string name="canvas_kind_badge_simple_notes">Notes senzilles</string>
     <string name="canvas_kind_badge_kids">Infantil</string>
-    <string name="drawing_group_simple">Dibuix artístic</string>
+    <string name="drawing_group_simple">Dibuixos senzills</string>
     <string name="drawing_group_simple_hint">Un sol menú a la part superior, amb poques opcions fàcils d\'entendre.</string>
     <string name="drawing_group_advanced">Dibuix avançat</string>
     <string name="drawing_group_advanced_hint">Totes les eines, modes i funcions d\'IA.</string>
-    <string name="home_new_simple">Dibuix artístic</string>
+    <string name="home_new_simple">Dibuixos senzills</string>
     <string name="home_new_advanced">Dibuix avançat</string>
     <string name="home_kind_simple_art">Dibuix artístic</string>
     <string name="home_kind_simple_notes">Notes senzilles</string>

@@ -1367,8 +1367,8 @@
     <string name="help_rotate_minus">Akllasqata 15° lluq\'iman muyuchin.</string>
     <string name="help_rotate_plus">Akllasqata 15° pañaman muyuchin.</string>
     <string name="help_rotate_90">Akllasqata 90° muyuchin.</string>
-    <string name="help_scale_minus">Shrinks the selection by 10%.</string>
-    <string name="help_scale_plus">Enlarges the selection by 10%.</string>
+    <string name="help_scale_minus">Akllasqata 10%-pi huch\'uyyachin.</string>
+    <string name="help_scale_plus">Akllasqata 10%-pi hatunyachin.</string>
     <string name="help_guide_remove">Pusaq icha perspectiva siq\'ikunata qullun.</string>
     <string name="help_page_add">Kichasqa p\'anqapa qhipanpi musuq p\'anqata yapan (1000 p\'anqakama comickunapi, 200 qillqaykunapi).</string>
     <string name="help_page_duplicate">Akllasqa p\'anqata kaqninkunantin iskaychachan.</string>
@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Sumaq siq\'iy</string>
     <string name="canvas_kind_badge_simple_notes">Chuya qillqaykuna</string>
     <string name="canvas_kind_badge_kids">Wawakuna</string>
-    <string name="drawing_group_simple">Sumaq siq\'iy</string>
+    <string name="drawing_group_simple">Sasa mana kaq llimphiykuna</string>
     <string name="drawing_group_simple_hint">Hawa kaqpi huk menú, pisi, mana sasa hamut\'ana akllanakunayuq.</string>
     <string name="drawing_group_advanced">Ñawparisqa siq\'iy</string>
     <string name="drawing_group_advanced_hint">Tukuy llamk\'anakuna, modokuna, AI kaqninkunapas.</string>
-    <string name="home_new_simple">Sumaq siq\'iy</string>
+    <string name="home_new_simple">Sasa mana kaq llimphiykuna</string>
     <string name="home_new_advanced">Ñawparisqa siq\'iy</string>
     <string name="home_kind_simple_art">Sumaq Siq\'iy</string>
     <string name="home_kind_simple_notes">Chuya qillqaykuna</string>

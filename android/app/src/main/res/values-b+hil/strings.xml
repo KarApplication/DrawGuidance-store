@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistic</string>
     <string name="canvas_kind_badge_simple_notes">Simple nga mga nota</string>
     <string name="canvas_kind_badge_kids">Kabataan</string>
-    <string name="drawing_group_simple">Artistic nga drowing</string>
+    <string name="drawing_group_simple">Simple nga mga drowing</string>
     <string name="drawing_group_simple_hint">Isa lang ka menu sa ibabaw, nga may diutay kag mahapos hangpon nga mga opsyon.</string>
     <string name="drawing_group_advanced">Abanse nga drowing</string>
     <string name="drawing_group_advanced_hint">Tanan nga galamiton, mga mode, kag mga feature sang AI.</string>
-    <string name="home_new_simple">Artistic nga drowing</string>
+    <string name="home_new_simple">Simple nga mga drowing</string>
     <string name="home_new_advanced">Abanse nga drowing</string>
     <string name="home_kind_simple_art">Artistic nga Drowing</string>
     <string name="home_kind_simple_notes">Simple nga mga nota</string>

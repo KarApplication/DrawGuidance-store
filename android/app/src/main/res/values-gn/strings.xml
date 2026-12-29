@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Porãitáva</string>
     <string name="canvas_kind_badge_simple_notes">Kuatiamombe\'u mbyky</string>
     <string name="canvas_kind_badge_kids">Mitãnguéra</string>
-    <string name="drawing_group_simple">Ta\'anga porãitáva</string>
+    <string name="drawing_group_simple">Ta\'anga ndahasýiva</string>
     <string name="drawing_group_simple_hint">Peteĩ menú yvate gotyo, hetepy mbykymi ha hesakãva.</string>
     <string name="drawing_group_advanced">Ta\'anga hekopeguavéva</string>
     <string name="drawing_group_advanced_hint">Opaite tembipuru, modo ha AI rehegua.</string>
-    <string name="home_new_simple">Ta\'anga porãitáva</string>
+    <string name="home_new_simple">Ta\'anga ndahasýiva</string>
     <string name="home_new_advanced">Ta\'anga hekopeguavéva</string>
     <string name="home_kind_simple_art">Ta\'anga Porãitáva</string>
     <string name="home_kind_simple_notes">Kuatiamombe\'u mbyky</string>

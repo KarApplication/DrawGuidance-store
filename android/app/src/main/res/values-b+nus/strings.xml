@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Rieny</string>
     <string name="canvas_kind_badge_simple_notes">Gɔr ke gɔɔr mi ŋɔak</string>
     <string name="canvas_kind_badge_kids">Näath tin tɔɔt</string>
-    <string name="drawing_group_simple">Gɔɔr kä rieny</string>
+    <string name="drawing_group_simple">Gɔ̈r tin bɔbɔk</string>
     <string name="drawing_group_simple_hint">Menu kɛl nhial, kɛ kä tin tɔɔt ku ŋɔak kɛ ŋäc.</string>
     <string name="drawing_group_advanced">Gɔɔr mi dit</string>
     <string name="drawing_group_advanced_hint">Kä pual, modes, kɛ kä AI.</string>
-    <string name="home_new_simple">Gɔɔr kä rieny</string>
+    <string name="home_new_simple">Gɔ̈r tin bɔbɔk</string>
     <string name="home_new_advanced">Gɔɔr mi dit</string>
     <string name="home_kind_simple_art">Gɔɔr kä rieny</string>
     <string name="home_kind_simple_notes">Gɔr ke gɔɔr mi ŋɔak</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Aɖaŋudɔ</string>
     <string name="canvas_kind_badge_simple_notes">Nuŋɔŋlɔ bɔbɔewo</string>
     <string name="canvas_kind_badge_kids">Ɖeviwo</string>
-    <string name="drawing_group_simple">Aɖaŋudɔwo ƒe nutaƒoƒo</string>
+    <string name="drawing_group_simple">Nutata bɔbɔewo</string>
     <string name="drawing_group_simple_hint">Mɛnyu ɖeka le etame, kple tiatia ʋɛ siwo gɔme sese le bɔbɔe.</string>
     <string name="drawing_group_advanced">Nutaƒoƒo goglo</string>
     <string name="drawing_group_advanced_hint">Dɔwɔnuwo, mɔnuwo, kple AI ƒe akpawo katã.</string>
-    <string name="home_new_simple">Aɖaŋudɔwo ƒe nutaƒoƒo</string>
+    <string name="home_new_simple">Nutata bɔbɔewo</string>
     <string name="home_new_advanced">Nutaƒoƒo goglo</string>
     <string name="home_kind_simple_art">Aɖaŋudɔwo ƒe Nutaƒoƒo</string>
     <string name="home_kind_simple_notes">Nuŋɔŋlɔ bɔbɔewo</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">ಕಲಾತ್ಮಕ</string>
     <string name="canvas_kind_badge_simple_notes">ಸರಳ ನೋಟ್ಸ್</string>
     <string name="canvas_kind_badge_kids">ಮಕ್ಕಳು</string>
-    <string name="drawing_group_simple">ಕಲಾತ್ಮಕ ಡ್ರಾಯಿಂಗ್</string>
+    <string name="drawing_group_simple">ಸರಳ ಚಿತ್ರಗಳು</string>
     <string name="drawing_group_simple_hint">ಮೇಲ್ಭಾಗದಲ್ಲಿ ಒಂದೇ ಮೆನು, ಕೆಲವೇ ಮತ್ತು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸುಲಭವಾದ ಆಯ್ಕೆಗಳೊಂದಿಗೆ.</string>
     <string name="drawing_group_advanced">ಸುಧಾರಿತ ಡ್ರಾಯಿಂಗ್</string>
     <string name="drawing_group_advanced_hint">ಎಲ್ಲಾ ಸಾಧನಗಳು, ಮೋಡ್‌ಗಳು ಮತ್ತು AI ವೈಶಿಷ್ಟ್ಯಗಳು.</string>
-    <string name="home_new_simple">ಕಲಾತ್ಮಕ ಡ್ರಾಯಿಂಗ್</string>
+    <string name="home_new_simple">ಸರಳ ಚಿತ್ರಗಳು</string>
     <string name="home_new_advanced">ಸುಧಾರಿತ ಡ್ರಾಯಿಂಗ್</string>
     <string name="home_kind_simple_art">ಕಲಾತ್ಮಕ ಡ್ರಾಯಿಂಗ್</string>
     <string name="home_kind_simple_notes">ಸರಳ ನೋಟ್ಸ್</string>

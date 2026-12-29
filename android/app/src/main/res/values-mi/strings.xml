@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Toi</string>
     <string name="canvas_kind_badge_simple_notes">Tuhipoka māmā</string>
     <string name="canvas_kind_badge_kids">Tamariki</string>
-    <string name="drawing_group_simple">Tā toi</string>
+    <string name="drawing_group_simple">Ngā tuhi ngāwari</string>
     <string name="drawing_group_simple_hint">He tahua kotahi kei runga, he iti noa ngā kōwhiringa he māmā noa te mārama.</string>
     <string name="drawing_group_advanced">Tā matatau</string>
     <string name="drawing_group_advanced_hint">Ngā taputapu, ngā aratau, me ngā āhuatanga AI katoa.</string>
-    <string name="home_new_simple">Tā toi</string>
+    <string name="home_new_simple">Ngā tuhi ngāwari</string>
     <string name="home_new_advanced">Tā matatau</string>
     <string name="home_kind_simple_art">Tā Toi</string>
     <string name="home_kind_simple_notes">Tuhipoka māmā</string>

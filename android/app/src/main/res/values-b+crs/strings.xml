@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistik</string>
     <string name="canvas_kind_badge_simple_notes">Not senp</string>
     <string name="canvas_kind_badge_kids">Zanfan</string>
-    <string name="drawing_group_simple">Desen artistik</string>
+    <string name="drawing_group_simple">Bann desen senp</string>
     <string name="drawing_group_simple_hint">En sel meni lo laho, avek detrwa opsyon fasil pour konpran.</string>
     <string name="drawing_group_advanced">Desen avanse</string>
     <string name="drawing_group_advanced_hint">Tou zouti, mod, ek fonksyon AI.</string>
-    <string name="home_new_simple">Desen artistik</string>
+    <string name="home_new_simple">Bann desen senp</string>
     <string name="home_new_advanced">Desen avanse</string>
     <string name="home_kind_simple_art">Desen Artistik</string>
     <string name="home_kind_simple_notes">Not senp</string>

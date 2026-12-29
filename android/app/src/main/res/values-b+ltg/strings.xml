@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Mākslinīcysks</string>
     <string name="canvas_kind_badge_simple_notes">Vīnkuoršys pīzeimis</string>
     <string name="canvas_kind_badge_kids">Bārnim</string>
-    <string name="drawing_group_simple">Mākslinīcyskuo zeimiešona</string>
+    <string name="drawing_group_simple">Vīnkuorši zeimiejumi</string>
     <string name="drawing_group_simple_hint">Vīna izvēlne augšā ar mozu, vīnkuorši saprūtamu opceju skaitu.</string>
     <string name="drawing_group_advanced">Paplašynuotuo zeimiešona</string>
     <string name="drawing_group_advanced_hint">Vysi reiki, režimi i AI funkcejis.</string>
-    <string name="home_new_simple">Mākslinīcyskuo zeimiešona</string>
+    <string name="home_new_simple">Vīnkuorši zeimiejumi</string>
     <string name="home_new_advanced">Paplašynuotuo zeimiešona</string>
     <string name="home_kind_simple_art">Mākslinīcysks zeimiejums</string>
     <string name="home_kind_simple_notes">Vīnkuoršys pīzeimis</string>

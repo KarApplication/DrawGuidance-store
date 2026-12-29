@@ -2890,7 +2890,7 @@ class CanvasEditViewModel(
     fun importSavedImage(uri: Uri, center: Offset) = images.importSaved(uri, center)
 
     /** v29 Resimlerim (resim ekle → kayıtlı resimlerden seç). */
-    val savedImages: kotlinx.coroutines.flow.Flow<List<com.karapp.drawguidance.data.images.SavedImageEntity>> = imagesRepository.observeImages()
+    val savedImages: kotlinx.coroutines.flow.Flow<List<com.karapp.drawguidance.data.images.SavedImageEntity>> = imagesRepository.observeImages().map { l -> l.filter { it.isImage } } // belge ve video tuvale resim olarak eklenemez
     fun confirmImageImport() = images.confirmImport()
     fun dismissImageImport() = images.dismissImport()
 

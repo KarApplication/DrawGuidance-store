@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Vutshila</string>
     <string name="canvas_kind_badge_simple_notes">Tinoti to olova</string>
     <string name="canvas_kind_badge_kids">Vana</string>
-    <string name="drawing_group_simple">Vudirowi bya vutshila</string>
+    <string name="drawing_group_simple">Swidirowi swo olova</string>
     <string name="drawing_group_simple_hint">Menyu yin\'we ehenhla, leyi nga ni swihlawulekisi switsongo, swo olova ku swi twisisa.</string>
     <string name="drawing_group_advanced">Vudirowi lebyi antswisiweke</string>
     <string name="drawing_group_advanced_hint">Switirho hinkwaswo, mimodeli, ni swipfuno swa AI.</string>
-    <string name="home_new_simple">Vudirowi bya vutshila</string>
+    <string name="home_new_simple">Swidirowi swo olova</string>
     <string name="home_new_advanced">Vudirowi lebyi antswisiweke</string>
     <string name="home_kind_simple_art">Vudirowi bya Vutshila</string>
     <string name="home_kind_simple_notes">Tinoti to olova</string>

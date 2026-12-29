@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artìstico</string>
     <string name="canvas_kind_badge_simple_notes">Nòtte sénplici</string>
     <string name="canvas_kind_badge_kids">Figeu</string>
-    <string name="drawing_group_simple">Diségno artìstico</string>
+    <string name="drawing_group_simple">Disegni senplici</string>
     <string name="drawing_group_simple_hint">In menù séncio in çimma, con pöche opçioìn fàçili da capî.</string>
     <string name="drawing_group_advanced">Diségno avansòu</string>
     <string name="drawing_group_advanced_hint">Tùtti i struménti, e modalitæ e-e funçioìn de IA.</string>
-    <string name="home_new_simple">Diségno artìstico</string>
+    <string name="home_new_simple">Disegni senplici</string>
     <string name="home_new_advanced">Diségno avansòu</string>
     <string name="home_kind_simple_art">Diségno artìstico</string>
     <string name="home_kind_simple_notes">Nòtte sénplici</string>

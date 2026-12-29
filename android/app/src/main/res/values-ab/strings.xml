@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ҵарбаратә</string>
     <string name="canvas_kind_badge_simple_notes">Мариатәи аныррақәа</string>
     <string name="canvas_kind_badge_kids">Ахәыҷқәа</string>
-    <string name="drawing_group_simple">Ҵарбаратә сахьаҭыхра</string>
+    <string name="drawing_group_simple">Имариоу асахьақәа</string>
     <string name="drawing_group_simple_hint">Хыхь аменю заҵәык, имариоу, еилкаагоу алхрақәа маҷк ацынҵарала.</string>
     <string name="drawing_group_advanced">Еиҳа иҿиоу асахьаҭыхра</string>
     <string name="drawing_group_advanced_hint">Амаругақәа, арежимқәа, AI афункциақәа зегьы.</string>
-    <string name="home_new_simple">Ҵарбаратә сахьаҭыхра</string>
+    <string name="home_new_simple">Имариоу асахьақәа</string>
     <string name="home_new_advanced">Еиҳа иҿиоу асахьаҭыхра</string>
     <string name="home_kind_simple_art">Ҵарбаратә сахьаҭыхра</string>
     <string name="home_kind_simple_notes">Мариатәи аныррақәа</string>
@@ -1700,7 +1700,7 @@
     <string name="tut_comic_ai3_text_v38">Ҳара ашарқәа ҳҭыхуеит: акопкоуп зегьы ицқьоу хьеччоу гәылганы иҟазҵо.</string>
     <string name="kids_challenge">Асахьаҭыхра амаҵзура</string>
     <string name="help_kids_challenge">Асахьаҭыхра амаҵзурақәа, еҭап-еҭапла. Иалага уакәыц; ақаӷьатә аҿы иҟоу ацәаҳәақәа рықәҭых ма асахьа аҿырԥштәы ԥшшәыла ихҩа, анаҩс Хыркәшоуп уакәыц. Убаллқәа акырӡа ирацәазар, анаҩстәи аеҭап аартхоит. Аҿиара аҿы аеҭапқәа зегь убарбоит.</string>
-    <string name="challenge_menu_idle">Асахьаҭыхра амаҵзурақәа, еҭап-еҭапла! Асахьа ҭых, ароint-қәа еизга, аеҵәақәа га.</string>
+    <string name="challenge_menu_idle">Асахьаҭыхра амаҵзурақәа, еҭап-еҭапла! Асахьа ҭых, ароіnt-қәа еизга, аеҵәақәа га.</string>
     <string name="challenge_menu_running">Уара аеҭап %1$d аҿы уҟоуп: %2$s.</string>
     <string name="challenge_start">Алагара</string>
     <string name="challenge_stop">Аҿыхра</string>

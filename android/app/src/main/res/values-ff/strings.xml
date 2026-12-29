@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Nees</string>
     <string name="canvas_kind_badge_simple_notes">Ciftorɗi newiiɗi</string>
     <string name="canvas_kind_badge_kids">Sukaaɓe</string>
-    <string name="drawing_group_simple">Diidi nees</string>
+    <string name="drawing_group_simple">Diidi peewɗi</string>
     <string name="drawing_group_simple_hint">Meeñu gooto to dow, jogiiɗo cuɓe seeɗa, newiiɗe faamde.</string>
     <string name="drawing_group_advanced">Diidi toowndi</string>
     <string name="drawing_group_advanced_hint">Kaɓirɗe fof, mbaykaaji, e karallaagal AI.</string>
-    <string name="home_new_simple">Diidi nees</string>
+    <string name="home_new_simple">Diidi peewɗi</string>
     <string name="home_new_advanced">Diidi toowndi</string>
     <string name="home_kind_simple_art">Diidi Nees</string>
     <string name="home_kind_simple_notes">Ciftorɗi newiiɗi</string>

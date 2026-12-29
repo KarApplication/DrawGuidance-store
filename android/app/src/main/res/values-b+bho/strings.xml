@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">कलात्मक</string>
     <string name="canvas_kind_badge_simple_notes">साधारण नोट</string>
     <string name="canvas_kind_badge_kids">लइका</string>
-    <string name="drawing_group_simple">कलात्मक चित्रकारी</string>
+    <string name="drawing_group_simple">साधारण ड्राइंग</string>
     <string name="drawing_group_simple_hint">ऊपर एगो एकल मेनू, जवना में कुछ आसान आ सहज विकल्प बा।</string>
     <string name="drawing_group_advanced">उन्नत चित्रकारी</string>
     <string name="drawing_group_advanced_hint">सभ टूल्स, मोड्स, आ AI सुविधा।</string>
-    <string name="home_new_simple">कलात्मक चित्रकारी</string>
+    <string name="home_new_simple">साधारण ड्राइंग</string>
     <string name="home_new_advanced">उन्नत चित्रकारी</string>
     <string name="home_kind_simple_art">कलात्मक चित्रकारी</string>
     <string name="home_kind_simple_notes">साधारण नोट</string>

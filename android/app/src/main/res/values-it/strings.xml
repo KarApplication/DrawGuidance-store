@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistico</string>
     <string name="canvas_kind_badge_simple_notes">Note semplici</string>
     <string name="canvas_kind_badge_kids">Bambini</string>
-    <string name="drawing_group_simple">Disegno artistico</string>
+    <string name="drawing_group_simple">Disegni semplici</string>
     <string name="drawing_group_simple_hint">Un unico menu in alto, con poche opzioni facili da comprendere.</string>
     <string name="drawing_group_advanced">Disegno avanzato</string>
     <string name="drawing_group_advanced_hint">Tutti gli strumenti, le modalità e le funzioni di IA.</string>
-    <string name="home_new_simple">Disegno artistico</string>
+    <string name="home_new_simple">Disegni semplici</string>
     <string name="home_new_advanced">Disegno avanzato</string>
     <string name="home_kind_simple_art">Disegno artistico</string>
     <string name="home_kind_simple_notes">Note semplici</string>

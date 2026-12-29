@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Kunstiline</string>
     <string name="canvas_kind_badge_simple_notes">Lihtsad märkmed</string>
     <string name="canvas_kind_badge_kids">Lapsed</string>
-    <string name="drawing_group_simple">Kunstiline joonistamine</string>
+    <string name="drawing_group_simple">Lihtsad joonistused</string>
     <string name="drawing_group_simple_hint">Üks menüü ülaosas, väheste ja kergesti mõistetavate valikutega.</string>
     <string name="drawing_group_advanced">Täiustatud joonistamine</string>
     <string name="drawing_group_advanced_hint">Kõik tööriistad, režiimid ja AI-funktsioonid.</string>
-    <string name="home_new_simple">Kunstiline joonistamine</string>
+    <string name="home_new_simple">Lihtsad joonistused</string>
     <string name="home_new_advanced">Täiustatud joonistamine</string>
     <string name="home_kind_simple_art">Kunstiline joonistamine</string>
     <string name="home_kind_simple_notes">Lihtsad märkmed</string>

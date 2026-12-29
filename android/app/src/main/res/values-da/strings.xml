@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Kunstnerisk</string>
     <string name="canvas_kind_badge_simple_notes">Simple noter</string>
     <string name="canvas_kind_badge_kids">Børn</string>
-    <string name="drawing_group_simple">Kunstnerisk tegning</string>
+    <string name="drawing_group_simple">Enkle tegninger</string>
     <string name="drawing_group_simple_hint">En enkelt menu øverst med få, letforståelige muligheder.</string>
     <string name="drawing_group_advanced">Avanceret tegning</string>
     <string name="drawing_group_advanced_hint">Alle værktøjer, tilstande og AI-funktioner.</string>
-    <string name="home_new_simple">Kunstnerisk tegning</string>
+    <string name="home_new_simple">Enkle tegninger</string>
     <string name="home_new_advanced">Avanceret tegning</string>
     <string name="home_kind_simple_art">Kunstnerisk tegning</string>
     <string name="home_kind_simple_notes">Simple noter</string>

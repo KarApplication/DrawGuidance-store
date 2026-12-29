@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">கலைசார்</string>
     <string name="canvas_kind_badge_simple_notes">எளிய குறிப்புகள்</string>
     <string name="canvas_kind_badge_kids">குழந்தைகள்</string>
-    <string name="drawing_group_simple">கலைசார் வரைபடம்</string>
+    <string name="drawing_group_simple">எளிய வரைபடங்கள்</string>
     <string name="drawing_group_simple_hint">மேலே ஒரு ஒற்றை மெனு, சில எளிதில் புரிந்துகொள்ளக்கூடிய விருப்பங்களுடன்.</string>
     <string name="drawing_group_advanced">உயர்நிலை வரைபடம்</string>
     <string name="drawing_group_advanced_hint">அனைத்து கருவிகள், முறைகள் மற்றும் AI அம்சங்கள்.</string>
-    <string name="home_new_simple">கலைசார் வரைபடம்</string>
+    <string name="home_new_simple">எளிய வரைபடங்கள்</string>
     <string name="home_new_advanced">உயர்நிலை வரைபடம்</string>
     <string name="home_kind_simple_art">கலைசார் வரைபடம்</string>
     <string name="home_kind_simple_notes">எளிய குறிப்புகள்</string>

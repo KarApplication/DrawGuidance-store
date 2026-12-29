@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Umelecké</string>
     <string name="canvas_kind_badge_simple_notes">Jednoduché poznámky</string>
     <string name="canvas_kind_badge_kids">Deti</string>
-    <string name="drawing_group_simple">Umelecké kreslenie</string>
+    <string name="drawing_group_simple">Jednoduché kresby</string>
     <string name="drawing_group_simple_hint">Jediné menu v hornej časti s niekoľkými ľahko pochopiteľnými možnosťami.</string>
     <string name="drawing_group_advanced">Pokročilé kreslenie</string>
     <string name="drawing_group_advanced_hint">Všetky nástroje, režimy a funkcie AI.</string>
-    <string name="home_new_simple">Umelecké kreslenie</string>
+    <string name="home_new_simple">Jednoduché kresby</string>
     <string name="home_new_advanced">Pokročilé kreslenie</string>
     <string name="home_kind_simple_art">Umelecké kreslenie</string>
     <string name="home_kind_simple_notes">Jednoduché poznámky</string>

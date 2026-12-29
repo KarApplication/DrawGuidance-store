@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ya bopɛtɔ</string>
     <string name="canvas_kind_badge_simple_notes">Banote ya pɛtɛɛ</string>
     <string name="canvas_kind_badge_kids">Bana</string>
-    <string name="drawing_group_simple">Dessin ya bopɛtɔ</string>
+    <string name="drawing_group_simple">Biyemi ya pɛtɛɛ</string>
     <string name="drawing_group_simple_hint">Menu kaka moko na likolo, oyo eza na maponi moke mpe ya kososola na pɛtɛɛ.</string>
     <string name="drawing_group_advanced">Dessin ya mayele mingi</string>
     <string name="drawing_group_advanced_hint">Bisaleli nyonso, ba modes, mpe makoki ya AI.</string>
-    <string name="home_new_simple">Dessin ya bopɛtɔ</string>
+    <string name="home_new_simple">Biyemi ya pɛtɛɛ</string>
     <string name="home_new_advanced">Dessin ya mayele mingi</string>
     <string name="home_kind_simple_art">Kokoma Dessin ya Bopɛtɔ</string>
     <string name="home_kind_simple_notes">Banote ya pɛtɛɛ</string>

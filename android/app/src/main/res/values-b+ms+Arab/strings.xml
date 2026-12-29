@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">سني</string>
     <string name="canvas_kind_badge_simple_notes">نوتا موده</string>
     <string name="canvas_kind_badge_kids">کانق٢</string>
-    <string name="drawing_group_simple">لوکيسن سني</string>
+    <string name="drawing_group_simple">لوکيسن موده</string>
     <string name="drawing_group_simple_hint">ساتو مينو دأتس، دڠن فيليهن يڠ سديکيت دان موده دفهمي.</string>
     <string name="drawing_group_advanced">لوکيسن لنجوتن</string>
     <string name="drawing_group_advanced_hint">سموا الت، مود، دان چيري AI.</string>
-    <string name="home_new_simple">لوکيسن سني</string>
+    <string name="home_new_simple">لوکيسن موده</string>
     <string name="home_new_advanced">لوکيسن لنجوتن</string>
     <string name="home_kind_simple_art">لوکيسن سني</string>
     <string name="home_kind_simple_notes">نوتا موده</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">אמנותי</string>
     <string name="canvas_kind_badge_simple_notes">הערות פשוטות</string>
     <string name="canvas_kind_badge_kids">ילדים</string>
-    <string name="drawing_group_simple">ציור אמנותי</string>
+    <string name="drawing_group_simple">ציורים פשוטים</string>
     <string name="drawing_group_simple_hint">תפריט יחיד בראש העמוד, עם אפשרויות מעטות וקלות להבנה.</string>
     <string name="drawing_group_advanced">ציור מתקדם</string>
     <string name="drawing_group_advanced_hint">כל הכלים, המצבים ותכונות הבינה המלאכותית.</string>
-    <string name="home_new_simple">ציור אמנותי</string>
+    <string name="home_new_simple">ציורים פשוטים</string>
     <string name="home_new_advanced">ציור מתקדם</string>
     <string name="home_kind_simple_art">ציור אמנותי</string>
     <string name="home_kind_simple_notes">הערות פשוטות</string>

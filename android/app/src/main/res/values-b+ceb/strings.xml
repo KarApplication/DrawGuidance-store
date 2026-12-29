@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistiko</string>
     <string name="canvas_kind_badge_simple_notes">Yano nga mga nota</string>
     <string name="canvas_kind_badge_kids">Bata</string>
-    <string name="drawing_group_simple">Artistikong drowing</string>
+    <string name="drawing_group_simple">Yano nga mga drowing</string>
     <string name="drawing_group_simple_hint">Usa ka menu sa ibabaw, nga adunay pipila ug sayon sabton nga mga opsyon.</string>
     <string name="drawing_group_advanced">Abanteng drowing</string>
     <string name="drawing_group_advanced_hint">Tanang himan, mode, ug mga feature sa AI.</string>
-    <string name="home_new_simple">Artistikong drowing</string>
+    <string name="home_new_simple">Yano nga mga drowing</string>
     <string name="home_new_advanced">Abanteng drowing</string>
     <string name="home_kind_simple_art">Artistikong Drowing</string>
     <string name="home_kind_simple_notes">Yano nga mga nota</string>

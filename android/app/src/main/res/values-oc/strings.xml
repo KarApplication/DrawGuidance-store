@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistic</string>
     <string name="canvas_kind_badge_simple_notes">Nòtas simplas</string>
     <string name="canvas_kind_badge_kids">Enfants</string>
-    <string name="drawing_group_simple">Dessenh artistic</string>
+    <string name="drawing_group_simple">Dessenhs simples</string>
     <string name="drawing_group_simple_hint">Un sol menú en naut, amb paucas opcions e facilas de comprendre.</string>
     <string name="drawing_group_advanced">Dessenh avançat</string>
     <string name="drawing_group_advanced_hint">Totes los espleches, mòdes e foncionalitats d\'IA.</string>
-    <string name="home_new_simple">Dessenh artistic</string>
+    <string name="home_new_simple">Dessenhs simples</string>
     <string name="home_new_advanced">Dessenh avançat</string>
     <string name="home_kind_simple_art">Dessenh artistic</string>
     <string name="home_kind_simple_notes">Nòtas simplas</string>

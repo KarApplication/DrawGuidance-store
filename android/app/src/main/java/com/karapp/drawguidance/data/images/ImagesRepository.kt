@@ -89,7 +89,7 @@ class ImagesRepository(
             val entity = SavedImageEntity(
                 canvasLocalId = source, title = title, uri = uri, width = width, height = height,
                 createdAt = System.currentTimeMillis(), location = location, sizeBytes = file.length(),
-                mime = mime, defaultLocation = target == SaveTarget.Default && SavedImageEntity.isDefaultUri(uri),
+                mime = mime, defaultLocation = SavedImageEntity.isDefaultUri(uri),
             )
             entity.copy(id = dao.insert(entity))
         }
@@ -176,24 +176,31 @@ class ImagesRepository(
         exporter.exportCbz(canvas, options).also { record(canvas, it, SavedImageEntity.CBZ_MIME) }
     }
 
-    /** v56 aşama 9 açık sayfayı SVG, PSD ya da DXF olarak kaydeder (Kaydedilenler'e eklenir). */
-    suspend fun exportDoc(canvas: CanvasUi, format: com.karapp.drawguidance.data.export.DocFormat, fileName: String): V56DocExport.Result = withContext(Dispatchers.Default) {
+    /** v56 aşama 9 açık sayfayı SVG, PSD ya da DXF olarak [target] yerine kaydeder (Kaydedilenler'e eklenir). */
+    suspend fun exportDoc(canvas: CanvasUi, format: com.karapp.drawguidance.data.export.DocFormat, fileName: String, target: SaveTarget = SaveTarget.Default): V56DocExport.Result = withContext(Dispatchers.Default) {
         assetStore.ensureLoaded(canvas, listOf(canvas.pages.getOrElse(canvas.currentPage) { canvas.strokes }))
-        V56DocExport.export(exporter, canvas, format, fileName).also { record(canvas, it.file, format.mime) }
+        V56DocExport.export(exporter, canvas, format, fileName, target).also { record(canvas, it.file, format.mime) }
     }
 
-    /**
-     * v59 K14c zaman atlamalı kayıt: açık sayfanın oluşumu MP4 ya da GIF olarak yazılır ve galeriye kopyalanır.
-     * Dönen: (önbellekteki dosya, galerideki adres; galeriye kopyalanamazsa null). Vazgeçilirse null.
-     */
+    /** v66 video, GIF ve arşivlerin varsayılan kayıt yeri. */
+    fun mediaLocationLabel(mime: String): String = exporter.mediaLocationLabel(mime)
+
+    /** v66 kaydedilmiş hareketli kayıt: önbellekteki dosya (paylaşım) ve Kaydedilenler'deki kaydı. */
+    class SavedMedia(val file: java.io.File, val saved: SavedImageEntity)
+
+    /** v66 hazır dosya [target] yerine yazılır ve tuvalin kaydı olarak Kaydedilenler'e girer; yazılamazsa hata. */
+    private suspend fun store(canvas: CanvasUi, file: java.io.File, title: String, mime: String, w: Int, h: Int, target: SaveTarget): SavedMedia =
+        SavedMedia(file, saveVideo(file, title, canvas.localId, mime, w, h, target) ?: throw java.io.IOException("kayıt yerine yazılamadı"))
+
+    /** v59 K14c zaman atlamalı kayıt: açık sayfanın oluşumu MP4 ya da GIF olarak [target] yerine kaydedilir. Vazgeçilirse null. */
     suspend fun exportTimeLapse(
         canvas: CanvasUi, options: com.karapp.drawguidance.data.model.TimeLapse.Options, fileName: String,
-        progress: (Float) -> Unit, cancelled: () -> Boolean,
-    ): Pair<java.io.File, String?>? = withContext(Dispatchers.Default) {
+        target: SaveTarget = SaveTarget.Default, progress: (Float) -> Unit, cancelled: () -> Boolean,
+    ): SavedMedia? = withContext(Dispatchers.Default) {
         assetStore.ensureLoaded(canvas, listOf(canvas.pages.getOrElse(canvas.currentPage) { canvas.strokes }))
         val file = TimeLapseExport.encode(exporter.context, exporter, canvas, options, fileName, progress, cancelled) ?: return@withContext null
-        val uri = withContext(Dispatchers.IO) { com.karapp.drawguidance.ui.screens.sketch3d.OrbitMp4.publish(exporter.context, file, options.format.mime) }
-        file to uri
+        val (w, h) = com.karapp.drawguidance.data.model.TimeLapse.size(canvas.width, canvas.height, options)
+        store(canvas, file, canvas.name, options.format.mime, w, h, target)
     }
 
     /** v64 F7 sayfanın canlandırmalı kaydının tahmini boyutu. */
@@ -202,27 +209,28 @@ class ImagesRepository(
         PageAnimExport.estimate(exporter, canvas, options)
     }
 
-    /** v64 F7 sayfa(lar)ı canlandırmalarıyla GIF ya da MP4 olarak yazar ve galeriye kopyalar (iptalde null). */
+    /** v64 F7 sayfa(lar)ı canlandırmalarıyla GIF ya da MP4 olarak [target] yerine kaydeder (v66: Kaydedilenler'e girer; iptalde null). */
     suspend fun exportPageAnim(
-        canvas: CanvasUi, options: PageAnimExport.Options, progress: (Float) -> Unit, cancelled: () -> Boolean,
-    ): Pair<PageAnimExport.Result, List<String?>>? = withContext(Dispatchers.Default) {
+        canvas: CanvasUi, options: PageAnimExport.Options, target: SaveTarget = SaveTarget.Default, progress: (Float) -> Unit, cancelled: () -> Boolean,
+    ): Pair<PageAnimExport.Result, List<SavedMedia>>? = withContext(Dispatchers.Default) {
         assetStore.ensureLoaded(canvas, options.pages.mapNotNull { canvas.pages.getOrNull(it) }.ifEmpty { listOf(canvas.strokes) })
         val r = PageAnimExport.encode(exporter.context, exporter, canvas, options, progress, cancelled) ?: return@withContext null
-        val uris = withContext(Dispatchers.IO) { r.files.map { com.karapp.drawguidance.ui.screens.sketch3d.OrbitMp4.publish(exporter.context, it, options.format.mime) } }
-        r to uris
+        // "Farklı kaydet" tek dosyadır
+        val to = if (r.files.size > 1 && target is SaveTarget.Document) SaveTarget.Default else target
+        r to r.files.mapIndexed { i, f -> store(canvas, f, if (r.files.size > 1) "${canvas.name} (${i + 1})" else canvas.name, options.format.mime, r.width, r.height, to) }
     }
 
-    /** v59 K14d animasyonu GIF ya da MP4 olarak yazar ve galeriye kopyalar (iptalde null). */
+    /** v59 K14d animasyonu GIF ya da MP4 olarak [target] yerine kaydeder (iptalde null). */
     suspend fun exportAnimation(
         canvas: CanvasUi, settings: com.karapp.drawguidance.data.model.AnimationAssist.Settings,
         format: com.karapp.drawguidance.data.model.TimeLapse.Format, maxSide: Int, fileName: String,
-        progress: (Float) -> Unit, cancelled: () -> Boolean,
-    ): Pair<java.io.File, String?>? = withContext(Dispatchers.Default) {
+        target: SaveTarget = SaveTarget.Default, progress: (Float) -> Unit, cancelled: () -> Boolean,
+    ): SavedMedia? = withContext(Dispatchers.Default) {
         assetStore.ensureLoaded(canvas, listOf(canvas.pages.getOrElse(canvas.currentPage) { canvas.strokes }))
         val file = AnimationExport.encode(exporter.context, exporter, canvas, settings, format, maxSide, fileName, progress, cancelled)
             ?: return@withContext null
-        val uri = withContext(Dispatchers.IO) { com.karapp.drawguidance.ui.screens.sketch3d.OrbitMp4.publish(exporter.context, file, format.mime) }
-        file to uri
+        val (w, h) = com.karapp.drawguidance.data.model.TimeLapse.size(canvas.width, canvas.height, com.karapp.drawguidance.data.model.TimeLapse.Options(format = format, maxSide = maxSide))
+        store(canvas, file, canvas.name, format.mime, w, h, target)
     }
 
     /** v40 CMYK önizlemesi için tuvalin küçük resmi ([maxSide] kenar). */

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistiek</string>
     <string name="canvas_kind_badge_simple_notes">Eenvoudige notas</string>
     <string name="canvas_kind_badge_kids">Kinders</string>
-    <string name="drawing_group_simple">Artistieke tekening</string>
+    <string name="drawing_group_simple">Eenvoudige tekeninge</string>
     <string name="drawing_group_simple_hint">\'n Enkelkieslys bo-aan, met min, maklik verstaanbare opsies.</string>
     <string name="drawing_group_advanced">Gevorderde tekening</string>
     <string name="drawing_group_advanced_hint">Alle gereedskap, modusse en KI-kenmerke.</string>
-    <string name="home_new_simple">Artistieke tekening</string>
+    <string name="home_new_simple">Eenvoudige tekeninge</string>
     <string name="home_new_advanced">Gevorderde tekening</string>
     <string name="home_kind_simple_art">Artistieke tekening</string>
     <string name="home_kind_simple_notes">Eenvoudige notas</string>

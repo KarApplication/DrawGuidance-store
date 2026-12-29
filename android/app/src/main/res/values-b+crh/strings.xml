@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Guzel sanat</string>
     <string name="canvas_kind_badge_simple_notes">Adiy qaydlar</string>
     <string name="canvas_kind_badge_kids">Balalar</string>
-    <string name="drawing_group_simple">Guzel sanat sızımı</string>
+    <string name="drawing_group_simple">Basit sızımlar</string>
     <string name="drawing_group_simple_hint">Töbede tek bir menü, az ve añlaşılır seçenekler.</string>
     <string name="drawing_group_advanced">Kenişletilgen sızım</string>
     <string name="drawing_group_advanced_hint">Bütün aletler, usullar ve AI hususiyetleri.</string>
-    <string name="home_new_simple">Guzel sanat sızımı</string>
+    <string name="home_new_simple">Basit sızımlar</string>
     <string name="home_new_advanced">Kenişletilgen sızım</string>
     <string name="home_kind_simple_art">Guzel sanat sızımı</string>
     <string name="home_kind_simple_notes">Adiy qaydlar</string>

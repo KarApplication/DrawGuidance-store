@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">ስነ-ጥበባዊ</string>
     <string name="canvas_kind_badge_simple_notes">ቀሊል መዘክራት</string>
     <string name="canvas_kind_badge_kids">ህጻናት</string>
-    <string name="drawing_group_simple">ስነ-ጥበባዊ ስእሊ</string>
+    <string name="drawing_group_simple">ቀለልቲ ስእልታት</string>
     <string name="drawing_group_simple_hint">ኣብ ላዕሊ ዘሎ ንጽል ሜኑ፣ ምስ ውሑዳት፣ ብቐሊሉ ዝርድኡ ኣማራጺታት።</string>
     <string name="drawing_group_advanced">ዝማዕበለ ስእሊ</string>
     <string name="drawing_group_advanced_hint">ኩሎም መሳርሒታት፣ ቅዲታትን ናይ AI ባህርያትን።</string>
-    <string name="home_new_simple">ስነ-ጥበባዊ ስእሊ</string>
+    <string name="home_new_simple">ቀለልቲ ስእልታት</string>
     <string name="home_new_advanced">ዝማዕበለ ስእሊ</string>
     <string name="home_kind_simple_art">ስነ-ጥበባዊ ስእሊ</string>
     <string name="home_kind_simple_notes">ቀሊል መዘክራት</string>

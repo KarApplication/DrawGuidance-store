@@ -12,6 +12,8 @@ struct V59AnimationBar: View {
     @State private var gif = true
     @State private var side = 1080
     @State private var name = ""
+    @State private var target = SavedFolder.current
+    @AppStorage("save.photos") private var photos = true
     // v64 K1 çubuk tutamaktan sürüklenerek taşınır
     @State private var offset: CGSize = .zero
     @GestureState private var dragging: CGSize = .zero
@@ -115,6 +117,8 @@ struct V59AnimationBar: View {
                     .pickerStyle(.segmented).accessibilityIdentifier("v59_anim_side")
             }
             TextField(L("v56_save_file_name"), text: $name).textFieldStyle(.roundedBorder)
+            HStack { Text(L("save_location")).font(.caption); Spacer(); SaveLocationRow(target: $target) }
+            Toggle(L("v59b_sk_video_photos"), isOn: $photos).font(.caption).accessibilityIdentifier("v59_anim_photos")
             switch anim.export {
             case let .exporting(p):
                 ProgressView(value: Double(min(max(p, 0), 1)))
@@ -124,15 +128,14 @@ struct V59AnimationBar: View {
                     Button(L("v59_tl_stop"), role: .destructive) { anim.cancelExport() }.accessibilityIdentifier("v59_anim_stop")
                 }
             default:
-                Button { anim.exportAnimation(gif ? .GIF : .MP4, maxSide: side, fileName: name) } label: {
+                Button { anim.exportAnimation(gif ? .GIF : .MP4, maxSide: side, fileName: name, target: target, photos: photos) } label: {
                     Label(L("v59_tl_save"), systemImage: "film")
                 }
                 .buttonStyle(.borderedProminent).disabled(!hasFrames).accessibilityIdentifier("v59_anim_save")
             }
             switch anim.export {
-            case let .done(url, saved):
-                if saved { Text(L("v59_anim_saved", ByteCountFormatter.string(fromByteCount: Int64((try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0), countStyle: .file))).font(.caption) }
-                ShareLink(item: url) { Label(L("v59_tl_share"), systemImage: "square.and.arrow.up") }.accessibilityIdentifier("v59_anim_share")
+            case let .done(saved):
+                if let repo = EditorDependencies.shared.images { SavedFileRow(image: saved, url: repo.url(saved), id: "v59_anim_share") }
             case .failed: Text(L("v59_tl_failed")).foregroundStyle(.red)
             case .cancelled: Text(L("v59_tl_cancelled")).foregroundStyle(.secondary)
             default: EmptyView()

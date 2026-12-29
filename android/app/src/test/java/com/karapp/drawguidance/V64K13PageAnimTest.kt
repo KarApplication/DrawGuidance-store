@@ -22,6 +22,7 @@ import com.karapp.drawguidance.ui.drawing.ShapeFactory
 import com.karapp.drawguidance.ui.drawing.ShapeRegistry
 import com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel
 import com.karapp.drawguidance.ui.screens.canvasedit.state.PageAnimController
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -124,6 +125,10 @@ class V64K13PageAnimUiTest : V33EditorBase() {
         waitFor { has("pa_estimate") }
         click("pa_save"); var seen = false; waitFor(90_000) { val st = ctl().state.value; if (st !is PageAnimController.State.Idle) seen = true; seen && st is PageAnimController.State.Idle }
         assertTrue(java.io.File(ApplicationProvider.getApplicationContext<android.content.Context>().cacheDir, "pageanim").listFiles()!!.single().length() > 0)
+        // v66 kayıt Kaydedilenler'e girer ve pencere kapanır
+        val saved = runBlocking { GlobalContext.get().get<com.karapp.drawguidance.data.images.SavedImageDao>().observeAll().first() }
+        assertEquals(listOf("GIF"), saved.map { it.typeLabel }); assertTrue(saved[0].sizeBytes > 0)
+        waitFor { !has("page_anim") }
         val o = ctl().request()!!; assertNotNull(o.items[0]); assertEquals(listOf(true, false), o.items[0]!!.map { it.include })
     }
 

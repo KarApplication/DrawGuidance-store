@@ -45,13 +45,15 @@ struct SavedImagesView: View {
                     ForEach(shown) { img in
                         let url = repo.url(img)
                         VStack(alignment: .leading, spacing: 6) {
-                            SavedThumb(url: url, mime: img.mime)
+                            SavedThumb(url: url, mime: img.isImage ? img.mime : (img.mime.hasPrefix("video/") ? img.mime : "application/" + img.typeLabel.lowercased()))
                                 .aspectRatio(1, contentMode: .fit)
                                 .frame(maxWidth: .infinity)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
                             Text(img.title).font(.callout.weight(.medium)).lineLimit(1)
-                            Text(L("image_size_line", img.width, img.height,
-                                   ByteCountFormatter.string(fromByteCount: img.sizeBytes, countStyle: .file)))
+                            // v66 belge ve videolarda türü yazar
+                            Text(img.isImage
+                                 ? L("image_size_line", img.width, img.height, ByteCountFormatter.string(fromByteCount: img.sizeBytes, countStyle: .file))
+                                 : L("v42_saved_document", img.typeLabel, ByteCountFormatter.string(fromByteCount: img.sizeBytes, countStyle: .file)))
                                 .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                         }
                         .padding(8)

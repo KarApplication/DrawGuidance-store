@@ -103,7 +103,7 @@ final class ImageExporter {
             } else {
                 bytes = try Self.encode(image, options.format, options.quality)
             }
-            let file = try write(bytes, name, subfolder: subfolder, target: pages.count > 1 ? .defaultLocation : options.target)
+            let file = try write(bytes, name, subfolder: subfolder, target: options.target)
             if converter == nil && settings().saveToPhotos { Self.addToPhotos(file.url) }
             return ExportedImage(url: file.url, location: file.location, width: image.width, height: image.height, sizeBytes: file.sizeBytes)
         }
@@ -324,7 +324,7 @@ final class ImageExporter {
             if let subfolder { target.appendPathComponent(subfolder, isDirectory: true); try FileManager.default.createDirectory(at: target, withIntermediateDirectories: true) }
             let url = Self.uniqueFile(target, name)
             try bytes.write(to: url, options: .atomic)
-            return ExportedFile(url: url, location: label, sizeBytes: Int64(bytes.count))
+            return ExportedFile(url: url, location: subfolder.map { "\(label)/\($0)" } ?? label, sizeBytes: Int64(bytes.count))
         }
     }
 

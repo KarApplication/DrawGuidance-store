@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Çeper</string>
     <string name="canvas_kind_badge_simple_notes">Ýönekeý bellikler</string>
     <string name="canvas_kind_badge_kids">Çagalar</string>
-    <string name="drawing_group_simple">Çeper çyzgy</string>
+    <string name="drawing_group_simple">Ýönekeý suratlar</string>
     <string name="drawing_group_simple_hint">Ýokarda az we düşnükli opsiýalary bolan ýeke-täk menýu.</string>
     <string name="drawing_group_advanced">Kämil çyzgy</string>
     <string name="drawing_group_advanced_hint">Ähli gurallar, režimler we AI aýratynlyklary.</string>
-    <string name="home_new_simple">Çeper çyzgy</string>
+    <string name="home_new_simple">Ýönekeý suratlar</string>
     <string name="home_new_advanced">Kämil çyzgy</string>
     <string name="home_kind_simple_art">Çeper çyzgy</string>
     <string name="home_kind_simple_notes">Ýönekeý bellikler</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">कलात्मक</string>
     <string name="canvas_kind_badge_simple_notes">साधारण नोट</string>
     <string name="canvas_kind_badge_kids">बालबालिका</string>
-    <string name="drawing_group_simple">कलात्मक रेखाचित्र</string>
+    <string name="drawing_group_simple">सरल चित्रहरू</string>
     <string name="drawing_group_simple_hint">शीर्षमा एक एकल मेनु, थोरै र बुझ्न सजिलो विकल्पहरू सहित।</string>
     <string name="drawing_group_advanced">उन्नत रेखाचित्र</string>
     <string name="drawing_group_advanced_hint">सबै उपकरणहरू, मोडहरू र AI सुविधाहरू।</string>
-    <string name="home_new_simple">कलात्मक रेखाचित्र</string>
+    <string name="home_new_simple">सरल चित्रहरू</string>
     <string name="home_new_advanced">उन्नत रेखाचित्र</string>
     <string name="home_kind_simple_art">कलात्मक रेखाचित्र</string>
     <string name="home_kind_simple_notes">साधारण नोट</string>

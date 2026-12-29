@@ -16,6 +16,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -26,11 +27,14 @@ import androidx.compose.ui.unit.dp
 import com.karapp.drawguidance.R
 import com.karapp.drawguidance.content.library.science.PageAnim
 import com.karapp.drawguidance.content.library.science.ParamModel
+import com.karapp.drawguidance.data.images.ImageExporter
+import com.karapp.drawguidance.data.images.SaveTarget
 import com.karapp.drawguidance.data.model.CanvasUi
 import com.karapp.drawguidance.data.model.TimeLapse
 import com.karapp.drawguidance.ui.components.NeuButton
 import com.karapp.drawguidance.ui.components.NeuChip
 import com.karapp.drawguidance.ui.components.NeuTextField
+import com.karapp.drawguidance.ui.components.SaveLocationSection
 import com.karapp.drawguidance.ui.i18n.Text
 import com.karapp.drawguidance.ui.screens.canvasedit.CanvasEditViewModel
 import com.karapp.drawguidance.ui.screens.canvasedit.formatBytes
@@ -63,7 +67,10 @@ fun PageAnimPanel(viewModel: CanvasEditViewModel, canvas: CanvasUi, header: @Com
     val gif = o.format == TimeLapse.Format.GIF
     val muted = NeuTheme.colors.contentMuted
     var name by rememberSaveable { mutableStateOf(viewModel.v40.defaultDocName()) }
-    Column(Modifier.testTag("page_anim"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    // v66 kayıt yeri: varsayılan, seçilen klasör ya da "Farklı kaydet" (tek dosya)
+    var target by com.karapp.drawguidance.ui.components.rememberSaveTarget()
+    val single = !ui.allPages || o.joined || canvas.pageCount < 2
+    Column(Modifier.testTag("page_anim").saveBody(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         header()
         Text(stringResource(R.string.v64_pa_hint), style = MaterialTheme.typography.bodySmall, color = muted)
         // soru: son seçim hatırlanır; "bir daha sorma" satırı gizler, düğmesiyle geri gelir
@@ -119,7 +126,13 @@ fun PageAnimPanel(viewModel: CanvasEditViewModel, canvas: CanvasUi, header: @Com
             if (e != null && (e.side != o.side || e.fps != o.fps)) Text(stringResource(R.string.v64_pa_reduced, maxOf(e.width, e.height), e.fps), style = MaterialTheme.typography.labelSmall, color = muted, modifier = Modifier.testTag("pa_reduced"))
         }
         NeuTextField(name, { name = it }, stringResource(R.string.v56_save_file_name), Modifier.testTag("pa_name"))
+        if (ui.moves) SaveLocationSection(
+            defaultLabel = ctl.locationLabel(o.format.mime), target = target, onTarget = { target = it },
+            saveAsName = if (single) "${ImageExporter.safeName(name)}.${o.format.extension}" else null, saveAsMime = o.format.mime,
+            onSaveAs = { ctl.export(name, it) }, labelTag = "pa_location",
+        )
         val exporting = state as? PageAnimController.State.Exporting
+        if (state is PageAnimController.State.Failed) Text(stringResource(R.string.v64_pa_failed), style = MaterialTheme.typography.bodySmall, color = NeuTheme.colors.danger, modifier = Modifier.testTag("pa_failed"))
         if (exporting != null) {
             LinearProgressIndicator(progress = { exporting.progress.coerceIn(0f, 1f) }, modifier = Modifier.testTag("pa_progress").fillMaxWidth())
             Text(stringResource(R.string.v59_tl_progress, (exporting.progress * 100).toInt().coerceIn(0, 100)), style = MaterialTheme.typography.bodySmall, color = muted)
@@ -128,7 +141,7 @@ fun PageAnimPanel(viewModel: CanvasEditViewModel, canvas: CanvasUi, header: @Com
             if (exporting != null) NeuButton(stringResource(R.string.v59_tl_stop), ctl::cancelExport, Modifier.testTag("pa_stop"))
             else {
                 NeuButton(stringResource(R.string.cancel_button), close)
-                NeuButton(stringResource(R.string.v64_pa_save), { ctl.export(name) }, Modifier.testTag("pa_save"), primary = true, enabled = ui.moves)
+                NeuButton(stringResource(R.string.v64_pa_save), { ctl.export(name, target) }, Modifier.testTag("pa_save"), primary = true, enabled = ui.moves)
             }
         }
     }
@@ -159,7 +172,7 @@ private fun ItemRow(i: PageAnim.Item, set: ((PageAnim.Item) -> PageAnim.Item) ->
 @Composable
 fun PageAnimMessages(viewModel: CanvasEditViewModel, snackbar: SnackbarHostState, scope: CoroutineScope) {
     val state by viewModel.pageAnim.state.collectAsState()
-    val saved = stringResource(R.string.v64_pa_saved); val many = stringResource(R.string.v64_pa_saved_n); val big = stringResource(R.string.v64_pa_too_big)
+    val at = stringResource(R.string.v56_doc_saved); val many = stringResource(R.string.v64_pa_saved_n); val big = stringResource(R.string.v64_pa_too_big)
     val failed = stringResource(R.string.v64_pa_failed); val cancelled = stringResource(R.string.v64_pa_cancelled); val share = stringResource(R.string.v59_tl_share)
     val context = LocalContext.current
     LaunchedEffect(state) {
@@ -169,16 +182,19 @@ fun PageAnimMessages(viewModel: CanvasEditViewModel, snackbar: SnackbarHostState
                 val r = s.result; val size = formatBytes(r.bytes)
                 if (!r.fits) big.format(viewModel.pageAnim.ui.value.options.targetMb, size)
                 else if (r.files.size > 1) many.format(r.files.size, size)
-                else saved.format(size, (100 - r.bytes * 100 / r.before.coerceAtLeast(1)).toInt().coerceIn(0, 99))
+                else at.format(s.saved.first().saved.location, size)
             }
-            PageAnimController.State.Failed -> failed
+            // pencere açıksa hata pencerede yazar (altındaki bildirim görünmez)
+            PageAnimController.State.Failed -> if (viewModel.saveTab.value == CanvasEditViewModel.SaveTab.PAGE_ANIM) return@LaunchedEffect else failed
             PageAnimController.State.Cancelled -> cancelled
             else -> return@LaunchedEffect
         }
         viewModel.pageAnim.dismiss()
+        // v66 kaydedildi: pencere kapanır, nereye kaydedildiği yazar
+        if (s is PageAnimController.State.Done && viewModel.saveTab.value == CanvasEditViewModel.SaveTab.PAGE_ANIM) viewModel.closeUnifiedSave()
         snackbar.currentSnackbarData?.dismiss()
         val done = s as? PageAnimController.State.Done
-        val uri = done?.uris?.firstOrNull { it != null }
+        val uri = done?.saved?.firstOrNull()?.saved?.uri
         scope.launch {
             val r = snackbar.showSnackbar(message, actionLabel = if (uri != null) share else null, duration = SnackbarDuration.Long)
             if (r == SnackbarResult.ActionPerformed && uri != null) runCatching {

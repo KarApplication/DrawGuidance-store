@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Fa\'atufugaga</string>
     <string name="canvas_kind_badge_simple_notes">Fa\'amaumauga faigofie</string>
     <string name="canvas_kind_badge_kids">Tamaiti</string>
-    <string name="drawing_group_simple">Tusiga ata fa\'atufugaga</string>
+    <string name="drawing_group_simple">Ata tusi faigofie</string>
     <string name="drawing_group_simple_hint">O se lisi e tasi i luga, e la\'ititi ma faigofie ona malamalama i ai filifiliga.</string>
     <string name="drawing_group_advanced">Tusiga ata maualuga</string>
     <string name="drawing_group_advanced_hint">Meafaigaluega uma, auala faigaluega, ma vaega AI.</string>
-    <string name="home_new_simple">Tusiga ata fa\'atufugaga</string>
+    <string name="home_new_simple">Ata tusi faigofie</string>
     <string name="home_new_advanced">Tusiga ata maualuga</string>
     <string name="home_kind_simple_art">Tusiga Ata Fa\'atufugaga</string>
     <string name="home_kind_simple_notes">Fa\'amaumauga faigofie</string>

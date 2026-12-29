@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Aartii</string>
     <string name="canvas_kind_badge_simple_notes">Yaadannoo salphaa</string>
     <string name="canvas_kind_badge_kids">Daa\'imman</string>
-    <string name="drawing_group_simple">Fakkii aartii</string>
+    <string name="drawing_group_simple">Fakkiiwwan salphaa</string>
     <string name="drawing_group_simple_hint">Minsuu tokkicha gubbaarra jiru, filannoowwan muraasaa fi salphaatti hubataman wajjin.</string>
     <string name="drawing_group_advanced">Fakkii kaasuu sadarkaa olaanaa</string>
     <string name="drawing_group_advanced_hint">Meeshaalee, moodotaa fi amaloota AI hunda.</string>
-    <string name="home_new_simple">Fakkii aartii</string>
+    <string name="home_new_simple">Fakkiiwwan salphaa</string>
     <string name="home_new_advanced">Fakkii kaasuu sadarkaa olaanaa</string>
     <string name="home_kind_simple_art">Fakkii Aartii</string>
     <string name="home_kind_simple_notes">Yaadannoo salphaa</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Zoo nkauj</string>
     <string name="canvas_kind_badge_simple_notes">Ntawv sau yooj yim</string>
     <string name="canvas_kind_badge_kids">Menyuam yaus</string>
-    <string name="drawing_group_simple">Kos duab zoo nkauj</string>
+    <string name="drawing_group_simple">Cov duab kos yooj yim</string>
     <string name="drawing_group_simple_hint">Ib daim ntawv qhia zaub mov saum toj, muaj ob peb yam kev xaiv yooj yim to taub.</string>
     <string name="drawing_group_advanced">Kos duab qib siab</string>
     <string name="drawing_group_advanced_hint">Tag nrho cov cuab yeej, hom kev ua haujlwm, thiab cov qauv AI.</string>
-    <string name="home_new_simple">Kos duab zoo nkauj</string>
+    <string name="home_new_simple">Cov duab kos yooj yim</string>
     <string name="home_new_advanced">Kos duab qib siab</string>
     <string name="home_kind_simple_art">Kev Kos Duab Zoo Nkauj</string>
     <string name="home_kind_simple_notes">Ntawv sau yooj yim</string>

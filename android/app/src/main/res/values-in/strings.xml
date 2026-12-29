@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistik</string>
     <string name="canvas_kind_badge_simple_notes">Catatan Sederhana</string>
     <string name="canvas_kind_badge_kids">Anak-anak</string>
-    <string name="drawing_group_simple">Gambar artistik</string>
+    <string name="drawing_group_simple">Gambar sederhana</string>
     <string name="drawing_group_simple_hint">Menu tunggal di bagian atas, dengan beberapa opsi yang mudah dipahami.</string>
     <string name="drawing_group_advanced">Gambar tingkat lanjut</string>
     <string name="drawing_group_advanced_hint">Semua alat, mode, dan fitur AI.</string>
-    <string name="home_new_simple">Gambar artistik</string>
+    <string name="home_new_simple">Gambar sederhana</string>
     <string name="home_new_advanced">Gambar tingkat lanjut</string>
     <string name="home_kind_simple_art">Gambar Artistik</string>
     <string name="home_kind_simple_notes">Catatan Sederhana</string>

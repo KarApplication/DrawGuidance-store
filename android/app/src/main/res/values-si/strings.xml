@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">කලාත්මක</string>
     <string name="canvas_kind_badge_simple_notes">සරල සටහන්</string>
     <string name="canvas_kind_badge_kids">ළමුන්</string>
-    <string name="drawing_group_simple">කලාත්මක ඇඳීම</string>
+    <string name="drawing_group_simple">සරල ඇඳීම්</string>
     <string name="drawing_group_simple_hint">ඉහළින් ඇති තනි මෙනුවක්, පහසුවෙන් තේරුම් ගත හැකි විකල්ප කිහිපයක් සමඟ.</string>
     <string name="drawing_group_advanced">උසස් ඇඳීම</string>
     <string name="drawing_group_advanced_hint">සියලුම මෙවලම්, මාතයන් සහ AI විශේෂාංග.</string>
-    <string name="home_new_simple">කලාත්මක ඇඳීම</string>
+    <string name="home_new_simple">සරල ඇඳීම්</string>
     <string name="home_new_advanced">උසස් ඇඳීම</string>
     <string name="home_kind_simple_art">කලාත්මක ඇඳීම</string>
     <string name="home_kind_simple_notes">සරල සටහන්</string>

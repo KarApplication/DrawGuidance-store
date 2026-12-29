@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ubuhinga</string>
     <string name="canvas_kind_badge_simple_notes">Amakuru yoroshe</string>
     <string name="canvas_kind_badge_kids">Abana</string>
-    <string name="drawing_group_simple">Igishushanyo c\'ubuhinga</string>
+    <string name="drawing_group_simple">Ibishushanyo vyoroshe</string>
     <string name="drawing_group_simple_hint">Ikarata imwe hejuru, ifise amahitamwo make kandi yoroshe gutahura.</string>
     <string name="drawing_group_advanced">Igishushanyo gihanitse</string>
     <string name="drawing_group_advanced_hint">Ibikoresho vyose, uburyo bwose, n\'ibiranga AI.</string>
-    <string name="home_new_simple">Igishushanyo c\'ubuhinga</string>
+    <string name="home_new_simple">Ibishushanyo vyoroshe</string>
     <string name="home_new_advanced">Igishushanyo gihanitse</string>
     <string name="home_kind_simple_art">Igishushanyo c\'Ubuhinga</string>
     <string name="home_kind_simple_notes">Amakuru yoroshe</string>

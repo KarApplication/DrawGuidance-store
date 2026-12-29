@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Na Fasaha</string>
     <string name="canvas_kind_badge_simple_notes">Bayanan kula masu sauƙi</string>
     <string name="canvas_kind_badge_kids">Yara</string>
-    <string name="drawing_group_simple">Zanen fasaha</string>
+    <string name="drawing_group_simple">Zane-zane masu sauƙi</string>
     <string name="drawing_group_simple_hint">Menu guda ɗaya a sama, tare da ƴan zaɓuɓɓuka masu sauƙin fahimta.</string>
     <string name="drawing_group_advanced">Zane na ci gaba</string>
     <string name="drawing_group_advanced_hint">Dukkan kayan aiki, yanayi, da fasalolin AI.</string>
-    <string name="home_new_simple">Zanen fasaha</string>
+    <string name="home_new_simple">Zane-zane masu sauƙi</string>
     <string name="home_new_advanced">Zane na ci gaba</string>
     <string name="home_kind_simple_art">Zanen Fasaha</string>
     <string name="home_kind_simple_notes">Bayanan kula masu sauƙi</string>

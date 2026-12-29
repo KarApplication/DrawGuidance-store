@@ -3,6 +3,7 @@ package com.karapp.drawguidance.ui.screens.canvasedit.state
 import com.karapp.drawguidance.data.images.CbzOptions
 import com.karapp.drawguidance.data.images.ImageExporter
 import com.karapp.drawguidance.data.images.ImagesRepository
+import com.karapp.drawguidance.data.images.SaveTarget
 import com.karapp.drawguidance.data.model.PageSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -93,13 +94,13 @@ class V40ExportController(
     private val _doc = MutableStateFlow<DocState>(DocState.Idle)
     val doc: StateFlow<DocState> = _doc.asStateFlow()
 
-    fun exportDoc(format: com.karapp.drawguidance.data.export.DocFormat, fileName: String) {
+    fun exportDoc(format: com.karapp.drawguidance.data.export.DocFormat, fileName: String, target: SaveTarget = SaveTarget.Default) {
         val current = store.canvas.value ?: return
         if (_doc.value == DocState.Exporting) return
         _doc.value = DocState.Exporting
         host.scope.launch {
             _doc.value = try {
-                val r = imagesRepository.exportDoc(current, format, fileName)
+                val r = imagesRepository.exportDoc(current, format, fileName, target)
                 DocState.Done(r.file, r.skipped)
             } catch (e: Exception) {
                 com.karapp.drawguidance.diagnostics.AppLog.e("DocExport", "${format.name} kaydedilemedi", e, userVisible = true)
@@ -115,7 +116,9 @@ class V40ExportController(
     sealed interface TimeLapseState {
         data object Idle : TimeLapseState
         data class Exporting(val progress: Float) : TimeLapseState
-        data class Done(val uri: String?, val file: java.io.File, val mime: String) : TimeLapseState
+        data class Done(val uri: String, val file: java.io.File, val mime: String, val location: String) : TimeLapseState {
+            constructor(m: ImagesRepository.SavedMedia) : this(m.saved.uri, m.file, m.saved.mime, m.saved.location)
+        }
         data object Failed : TimeLapseState
         data object Cancelled : TimeLapseState
     }
@@ -126,7 +129,7 @@ class V40ExportController(
     @Volatile private var timeLapseCancel = false
 
     /** Açık sayfanın oluşumunu video (MP4) ya da GIF olarak kaydeder; ilerleme [timeLapse]'te. */
-    fun exportTimeLapse(options: com.karapp.drawguidance.data.model.TimeLapse.Options, fileName: String) {
+    fun exportTimeLapse(options: com.karapp.drawguidance.data.model.TimeLapse.Options, fileName: String, target: SaveTarget = SaveTarget.Default) {
         val current = store.canvas.value ?: return
         if (_timeLapse.value is TimeLapseState.Exporting) return
         timeLapseCancel = false
@@ -134,12 +137,12 @@ class V40ExportController(
         host.scope.launch {
             var lastShown = -1
             _timeLapse.value = try {
-                val r = imagesRepository.exportTimeLapse(current, options, fileName, progress = { p ->
+                val r = imagesRepository.exportTimeLapse(current, options, fileName, target, progress = { p ->
                     val pct = (p * 100).toInt()
                     if (pct != lastShown) { lastShown = pct; _timeLapse.value = TimeLapseState.Exporting(p) }
                 }, cancelled = { timeLapseCancel })
-                if (r == null) TimeLapseState.Cancelled else TimeLapseState.Done(r.second, r.first, options.format.mime)
-            } catch (e: Exception) {
+                if (r == null) TimeLapseState.Cancelled else TimeLapseState.Done(r)
+            } catch (e: Throwable) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
                 com.karapp.drawguidance.diagnostics.AppLog.e("TimeLapse", "Zaman atlamalı kayıt yazılamadı", e, userVisible = true)
                 TimeLapseState.Failed
@@ -158,6 +161,9 @@ class V40ExportController(
 
     /** Varsayılan dosya adı. */
     fun defaultDocName(): String = store.canvas.value?.let { ImageExporter.defaultFileName(it.name) } ?: ""
+
+    /** v66 video ve GIF'in varsayılan yeri. */
+    fun mediaLocation(mime: String): String = imagesRepository.mediaLocationLabel(mime)
 
     /** CBZ'nin varsayılan yeri. */
     val documentLocation: String get() = imagesRepository.pdfLocationLabel

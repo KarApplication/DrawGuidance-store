@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Művészi</string>
     <string name="canvas_kind_badge_simple_notes">Egyszerű jegyzetek</string>
     <string name="canvas_kind_badge_kids">Gyerekek</string>
-    <string name="drawing_group_simple">Művészi rajz</string>
+    <string name="drawing_group_simple">Egyszerű rajzok</string>
     <string name="drawing_group_simple_hint">Egyetlen menü a tetején, kevés, könnyen érthető opcióval.</string>
     <string name="drawing_group_advanced">Haladó rajz</string>
     <string name="drawing_group_advanced_hint">Minden eszköz, mód és mesterséges intelligencia funkció.</string>
-    <string name="home_new_simple">Művészi rajz</string>
+    <string name="home_new_simple">Egyszerű rajzok</string>
     <string name="home_new_advanced">Haladó rajz</string>
     <string name="home_kind_simple_art">Művészi rajz</string>
     <string name="home_kind_simple_notes">Egyszerű jegyzetek</string>

@@ -56,10 +56,7 @@ fun SaveLocationSection(
 ) {
     val colors = NeuTheme.colors
     val context = LocalContext.current
-    val store = remember {
-        runCatching { org.koin.core.context.GlobalContext.getOrNull()?.getOrNull<ExportSettingsStore>() }.getOrNull()
-            ?: ExportSettingsStore(context.applicationContext)
-    }
+    val store = rememberExportStore()
     var remembered by remember { mutableStateOf(store.pickedFolder()) }
     var menu by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
@@ -72,6 +69,7 @@ fun SaveLocationSection(
         failed = folder == null
         if (folder != null) {
             store.setPickedFolder(folder)
+            store.setLastTarget(folder)
             remembered = folder
             onTarget(folder)
         }
@@ -90,12 +88,12 @@ fun SaveLocationSection(
         Text(stringResource(R.string.save_location), style = MaterialTheme.typography.labelMedium, color = colors.contentMuted)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             NeuChip(
-                stringResource(R.string.v40_location_default, defaultLabel), target == SaveTarget.Default, { onTarget(SaveTarget.Default) },
+                stringResource(R.string.v40_location_default, defaultLabel), target == SaveTarget.Default, { store.setLastTarget(SaveTarget.Default); onTarget(SaveTarget.Default) },
                 modifier = Modifier.testTag("save_location_default"),
             )
             val folder = (target as? SaveTarget.Folder) ?: remembered
             if (folder != null) {
-                NeuChip(folder.label, target == folder, { onTarget(folder) }, icon = Icons.Filled.Folder, modifier = Modifier.testTag("save_location_folder"))
+                NeuChip(folder.label, target == folder, { store.setLastTarget(folder); onTarget(folder) }, icon = Icons.Filled.Folder, modifier = Modifier.testTag("save_location_folder"))
             }
             Box {
                 NeuChip(stringResource(R.string.v40_location_pick), menu, { menu = true }, icon = Icons.Filled.FolderOpen, modifier = Modifier.testTag("save_location_pick"))
@@ -125,4 +123,20 @@ fun SaveLocationSection(
             color = if (failed) colors.danger else colors.contentMuted,
         )
     }
+}
+
+@Composable
+private fun rememberExportStore(): ExportSettingsStore {
+    val context = LocalContext.current
+    return remember {
+        runCatching { org.koin.core.context.GlobalContext.getOrNull()?.getOrNull<ExportSettingsStore>() }.getOrNull()
+            ?: ExportSettingsStore(context.applicationContext)
+    }
+}
+
+/** v66 kaydetme penceresinin yeri: en son seçilen klasör seçili gelir. */
+@Composable
+fun rememberSaveTarget(initial: SaveTarget = SaveTarget.Default): androidx.compose.runtime.MutableState<SaveTarget> {
+    val store = rememberExportStore()
+    return remember { mutableStateOf(if (initial == SaveTarget.Default) store.lastTarget() else initial) }
 }

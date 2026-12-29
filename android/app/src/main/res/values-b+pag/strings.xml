@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistic</string>
     <string name="canvas_kind_badge_simple_notes">Maganon notes</string>
     <string name="canvas_kind_badge_kids">Ugugaw</string>
-    <string name="drawing_group_simple">Pansining ya panagdrowing</string>
+    <string name="drawing_group_simple">Mainom ya drawing</string>
     <string name="drawing_group_simple_hint">Sakey a menu ed tagey, no iner daiset tan mainomot a talosan iray pilian.</string>
     <string name="drawing_group_advanced">Mapaaligwas ya panagdrowing</string>
     <string name="drawing_group_advanced_hint">Amin a kagawaan, mode, tan tampok na AI.</string>
-    <string name="home_new_simple">Pansining ya panagdrowing</string>
+    <string name="home_new_simple">Mainom ya drawing</string>
     <string name="home_new_advanced">Mapaaligwas ya panagdrowing</string>
     <string name="home_kind_simple_art">Pansining ya Panagdrowing</string>
     <string name="home_kind_simple_notes">Maganon notes</string>

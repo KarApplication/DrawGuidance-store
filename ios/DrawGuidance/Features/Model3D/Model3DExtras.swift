@@ -92,7 +92,7 @@ struct CatalogGrid3: View {
 // MARK: - resim olarak dışa aktarma
 
 /// v25 3B şekli resim olarak dışa aktarma: boyut, oran, arka plan, zemin, gölge, kenar, açı, biçim, yumuşatma; ayarlar
-/// değiştikçe önizleme yenilenir. "Kaydet" Fotoğraflar'a yazar, "Paylaş" paylaşım penceresini açar.
+/// değiştikçe önizleme yenilenir. "Kaydet" seçilen yere (ve istenirse Fotoğraflar'a) yazar, "Paylaş" paylaşım penceresini açar.
 struct ImageExportSheet3: View {
     @ObservedObject var vm: Sketch3DModel
     @Environment(\.dismiss) private var dismiss
@@ -100,6 +100,8 @@ struct ImageExportSheet3: View {
     @State private var preview: CGImage?
     @State private var working = false
     @State private var share: ShareFile?
+    @State private var target = SavedFolder.current
+    @AppStorage("save.photos") private var photos = true
 
     private static let SIZES = [720, 1080, 1600, 2048, 3072]
     private static let BACKGROUNDS: [Int32] = [0xFFFFFFFF, 0xFFF5F0E6, 0xFFECEFF1, 0xFFDDEBFF, 0xFF263238, 0xFF000000].map { Int32(bitPattern: UInt32($0)) }
@@ -150,6 +152,8 @@ struct ImageExportSheet3: View {
                             Chip3(L(item.1), e.smoothness == item.0) { e.smoothness = item.0 }
                         }
                     }
+                    HStack { label(L("save_location")); Spacer(); SaveLocationRow(target: $target) }
+                    Toggle(L("v59b_sk_video_photos"), isOn: $photos)
                     HStack(spacing: 8) {
                         Button { export(share: true) } label: { Label(L("model3d_image_share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                             .buttonStyle(.bordered)
@@ -189,7 +193,11 @@ struct ImageExportSheet3: View {
                 do { try data.write(to: url); share = ShareFile(url: url) } catch { vm.message(L("model3d_image_failed")) }
                 return
             }
-            let ok = await PhotoSaver.save(data)
+            // v66 resim Kaydedilenler'e girer (eskiden yalnız Fotoğraflar'a yazılıyordu, izin yoksa hiç kaydedilmiyordu)
+            let mime = settings.tiff ? "image/tiff" : (settings.jpeg ? "image/jpeg" : "image/png")
+            var ok = vm.images?.saveCopy(data, name: ImageExporter.safeName(ImageExporter.defaultFileName(name)) + "." + settings.fileExtension, title: vm.model?.name ?? "3D",
+                                         source: "model3d:" + (vm.model?.id ?? ""), mime: mime, width: img.width, height: img.height, target: target) != nil
+            if photos || !ok { let p = await PhotoSaver.save(data); ok = ok || p }
             vm.message(L(ok ? "model3d_image_saved" : "model3d_image_failed"))
             if ok { dismiss() }
         }

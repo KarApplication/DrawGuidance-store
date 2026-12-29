@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistiko</string>
     <string name="canvas_kind_badge_simple_notes">Simple a nota</string>
     <string name="canvas_kind_badge_kids">Ubbing</string>
-    <string name="drawing_group_simple">Artistiko a panagdrowing</string>
+    <string name="drawing_group_simple">Simple a panagdrawing</string>
     <string name="drawing_group_simple_hint">Maymaysa a menu iti ngato, nga addaan sumagmamano ken nalaka a maawatan a pagpilian.</string>
     <string name="drawing_group_advanced">Napasayaat a panagdrowing</string>
     <string name="drawing_group_advanced_hint">Amin a ramit, modo, ken tampok ti AI.</string>
-    <string name="home_new_simple">Artistiko a panagdrowing</string>
+    <string name="home_new_simple">Simple a panagdrawing</string>
     <string name="home_new_advanced">Napasayaat a panagdrowing</string>
     <string name="home_kind_simple_art">Artistiko a Panagdrowing</string>
     <string name="home_kind_simple_notes">Simple a nota</string>

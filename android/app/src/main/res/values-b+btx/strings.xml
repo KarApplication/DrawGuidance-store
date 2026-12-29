@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Seni</string>
     <string name="canvas_kind_badge_simple_notes">Catatan sederhana</string>
     <string name="canvas_kind_badge_kids">Anak-anak</string>
-    <string name="drawing_group_simple">Gambar seni</string>
+    <string name="drawing_group_simple">Gambar sederhana</string>
     <string name="drawing_group_simple_hint">Sada menu i babo, pilihenna kentisik janah murah iantusi.</string>
     <string name="drawing_group_advanced">Gambar si nggo lanjot</string>
     <string name="drawing_group_advanced_hint">Kerina alat, mode, ras fitur AI.</string>
-    <string name="home_new_simple">Gambar seni</string>
+    <string name="home_new_simple">Gambar sederhana</string>
     <string name="home_new_advanced">Gambar si nggo lanjot</string>
     <string name="home_kind_simple_art">Gambar Seni</string>
     <string name="home_kind_simple_notes">Catatan sederhana</string>

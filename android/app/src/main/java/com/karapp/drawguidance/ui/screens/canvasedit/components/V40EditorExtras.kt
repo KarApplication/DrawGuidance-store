@@ -109,7 +109,6 @@ fun V40EditorSheets(viewModel: CanvasEditViewModel, snackbar: SnackbarHostState,
     }
     // v59 K14c zaman atlamalı kayıt bitti: Galeri'ye kaydedildi (Paylaş), durduruldu ya da yazılamadı
     val tl by viewModel.v40.timeLapse.collectAsState()
-    val tlSaved = stringResource(R.string.v59_tl_saved)
     val tlFailed = stringResource(R.string.v59_tl_failed)
     val tlCancelled = stringResource(R.string.v59_tl_cancelled)
     val tlShare = stringResource(R.string.v59_tl_share)
@@ -118,12 +117,15 @@ fun V40EditorSheets(viewModel: CanvasEditViewModel, snackbar: SnackbarHostState,
         val s = tl
         val message = when (s) {
             is com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController.TimeLapseState.Done ->
-                tlSaved.format(com.karapp.drawguidance.ui.screens.canvasedit.formatBytes(s.file.length()))
-            com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController.TimeLapseState.Failed -> tlFailed
+                docSaved.format(s.location, com.karapp.drawguidance.ui.screens.canvasedit.formatBytes(s.file.length()))
+            // pencere açıksa hata pencerede yazar (altındaki bildirim görünmez)
+            com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController.TimeLapseState.Failed -> if (viewModel.saveTab.value == CanvasEditViewModel.SaveTab.TIMELAPSE) null else tlFailed
             com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController.TimeLapseState.Cancelled -> tlCancelled
             else -> null
         } ?: return@LaunchedEffect
         viewModel.v40.dismissTimeLapse()
+        // v66 kaydedildi: pencere kapanır, nereye kaydedildiği yazar
+        if (s is com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController.TimeLapseState.Done && viewModel.saveTab.value == CanvasEditViewModel.SaveTab.TIMELAPSE) viewModel.closeUnifiedSave()
         snackbar.currentSnackbarData?.dismiss()
         val done = s as? com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController.TimeLapseState.Done
         scope.launch {
@@ -137,12 +139,11 @@ fun V40EditorSheets(viewModel: CanvasEditViewModel, snackbar: SnackbarHostState,
     PageAnimMessages(viewModel, snackbar, scope)
     // v59 K14d animasyon kaydedildi (Paylaş), durduruldu ya da yazılamadı
     val anim by viewModel.animation.export.collectAsState()
-    val animSaved = stringResource(R.string.v59_anim_saved)
     LaunchedEffect(anim) {
         val s = anim
         val message = when (s) {
             is com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController.TimeLapseState.Done ->
-                animSaved.format(com.karapp.drawguidance.ui.screens.canvasedit.formatBytes(s.file.length()))
+                docSaved.format(s.location, com.karapp.drawguidance.ui.screens.canvasedit.formatBytes(s.file.length()))
             com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController.TimeLapseState.Failed -> tlFailed
             com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController.TimeLapseState.Cancelled -> tlCancelled
             else -> null

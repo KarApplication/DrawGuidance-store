@@ -37,6 +37,7 @@ android {
 
     defaultConfig {
         applicationId = "com.karapp.drawguidance"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 23
         // v59 son teslim (boyut): kütüphanelerin (Play hizmetleri, Firebase, AppCompat…) uygulamada olmayan 70+ dildeki
         // metinleri pakete girmez; yalnız uygulamanın dilleri (AppLanguage). v66: tools/i18n/generate.py yazar.
@@ -283,5 +284,9 @@ dependencies {
     testImplementation(libs.work.testing)
     testImplementation(libs.okhttp.mockwebserver)
     testImplementation("androidx.test.espresso:espresso-core:3.5.0")
+    // v66 cihazda (öykünücüde) çalışan kaydetme sınamaları: gerçek video kodlayıcı ve MediaStore
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation("androidx.test:runner:1.6.2")
     debugImplementation(libs.compose.ui.test.manifest)
 }

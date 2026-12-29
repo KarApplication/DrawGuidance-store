@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistyk</string>
     <string name="canvas_kind_badge_simple_notes">Ienfâldige notysjes</string>
     <string name="canvas_kind_badge_kids">Bern</string>
-    <string name="drawing_group_simple">Artistyk tekenjen</string>
+    <string name="drawing_group_simple">Ienfâldige tekeningen</string>
     <string name="drawing_group_simple_hint">Ien inkeld menu boppe-oan, mei in pear dúdlike opsjes.</string>
     <string name="drawing_group_advanced">Avansearre tekenjen</string>
     <string name="drawing_group_advanced_hint">Alle ark, modi en AI-funksjes.</string>
-    <string name="home_new_simple">Artistyk tekenjen</string>
+    <string name="home_new_simple">Ienfâldige tekeningen</string>
     <string name="home_new_advanced">Avansearre tekenjen</string>
     <string name="home_kind_simple_art">Artistyk tekenjen</string>
     <string name="home_kind_simple_notes">Ienfâldige notysjes</string>

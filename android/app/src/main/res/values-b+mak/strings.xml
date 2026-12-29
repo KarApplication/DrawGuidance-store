@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Seni</string>
     <string name="canvas_kind_badge_simple_notes">Catatang gampang</string>
     <string name="canvas_kind_badge_kids">Anaʼ-anaʼ</string>
-    <string name="drawing_group_simple">Anggambaraʼ seni</string>
+    <string name="drawing_group_simple">Gambaraʼ sangkamma</string>
     <string name="drawing_group_simple_hint">Seʼreji menu ri rate, sikanna, gampang nipahang piléanna.</string>
     <string name="drawing_group_advanced">Anggambaraʼ maju</string>
     <string name="drawing_group_advanced_hint">Sikontu paʼkakasang, mode, siagang fitur AI.</string>
-    <string name="home_new_simple">Anggambaraʼ seni</string>
+    <string name="home_new_simple">Gambaraʼ sangkamma</string>
     <string name="home_new_advanced">Anggambaraʼ maju</string>
     <string name="home_kind_simple_art">Anggambaraʼ Seni</string>
     <string name="home_kind_simple_notes">Catatang gampang</string>

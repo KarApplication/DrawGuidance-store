@@ -7,6 +7,8 @@ struct PageAnimSection: View {
     let pageCount: Int
     let hasPdf: Bool
     @Binding var name: String
+    @Binding var target: SaveTarget
+    @Binding var photos: Bool
     let open: (SaveTab) -> Void
 
     private var gif: Bool { ctl.options.format == .GIF }
@@ -101,18 +103,19 @@ struct PageAnimSection: View {
     @ViewBuilder private var saveSection: some View {
         Section {
             TextField(L("v56_save_file_name"), text: $name)
+            SaveLocationRow(target: $target)
+            Toggle(L("v59b_sk_video_photos"), isOn: $photos).accessibilityIdentifier("pa_photos")
             if case let .exporting(p) = ctl.state {
                 ProgressView(value: Double(min(max(p, 0), 1)))
                 Text(L("v59_tl_progress", Int(p * 100))).font(.caption).foregroundStyle(.secondary)
                 Button(L("v59_tl_stop"), role: .destructive) { ctl.cancelExport() }.accessibilityIdentifier("pa_stop")
             } else {
-                Button { ctl.export(name) } label: { Label(L("v64_pa_save"), systemImage: "square.and.arrow.down") }.disabled(!ctl.moves).accessibilityIdentifier("pa_save")
+                Button { ctl.export(name, target: target, photos: photos) } label: { Label(L("v64_pa_save"), systemImage: "square.and.arrow.down") }.disabled(!ctl.moves).accessibilityIdentifier("pa_save")
             }
             switch ctl.state {
             case let .done(r, saved):
                 if !r.fits { Text(L("v64_pa_too_big", ctl.options.targetMb, size(r.bytes))).font(.caption).foregroundStyle(.red) }
-                else if saved { Text(r.files.count > 1 ? L("v64_pa_saved_n", r.files.count, size(r.bytes)) : L("v64_pa_saved", size(r.bytes), min(max(100 - r.bytes * 100 / max(r.before, 1), 0), 99))).font(.caption) }
-                ForEach(r.files, id: \.self) { u in ShareLink(item: u) { Label(r.files.count > 1 ? u.lastPathComponent : L("v59_tl_share"), systemImage: "square.and.arrow.up") } }
+                if let repo = EditorDependencies.shared.images { ForEach(saved) { SavedFileRow(image: $0, url: repo.url($0), id: "pa_share") } }
             case .failed: Text(L("v64_pa_failed")).foregroundStyle(.red)
             case .cancelled: Text(L("v64_pa_cancelled")).foregroundStyle(.secondary)
             default: EmptyView()

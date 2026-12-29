@@ -339,7 +339,8 @@ struct SavedImage: Equatable, Identifiable, Codable {
     var mime = "image/png"
     var defaultLocation = true
 
-    var isImage: Bool { mime.hasPrefix("image/") && mime != "image/tiff" }
+    /// Resim mi (önizlenir); türü "image/" ile başlayan TIFF, SVG ve PSD belgedir (v66).
+    var isImage: Bool { mime.hasPrefix("image/") && !["image/tiff", "image/svg+xml", "image/vnd.adobe.photoshop"].contains(mime) }
 
     var typeLabel: String {
         if mime == "application/pdf" { return "PDF" }
@@ -353,6 +354,11 @@ struct SavedImage: Equatable, Identifiable, Codable {
         case "video/hevc": return "HEVC"
         case "image/gif": return "GIF"
         case "application/zip": return "ZIP"
+        case "image/svg+xml": return "SVG"
+        case "image/vnd.adobe.photoshop": return "PSD"
+        case "application/dxf": return "DXF"
+        case "model/gltf-binary": return "GLB"
+        case "model/vnd.usdz+zip": return "USDZ"
         default: return "PNG"
         }
     }

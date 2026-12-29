@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistic</string>
     <string name="canvas_kind_badge_simple_notes">Amaniɛbɔɔ woji kukuji</string>
     <string name="canvas_kind_badge_kids">Gbekɛbii</string>
-    <string name="drawing_group_simple">Artistic mfoninifeemɔ</string>
+    <string name="drawing_group_simple">Mfoniri ni waaa</string>
     <string name="drawing_group_simple_hint">Menu kome yɛ yiteŋ, kɛ halamɔi fioo ni yɔɔ mlɛo kɛha nukpɔ̃ɔ.</string>
     <string name="drawing_group_advanced">Mfoninifeemɔ ni yaa hiɛ</string>
     <string name="drawing_group_advanced_hint">Dadei, su fɛɛ, kɛ AI nibii fɛɛ.</string>
-    <string name="home_new_simple">Artistic mfoninifeemɔ</string>
+    <string name="home_new_simple">Mfoniri ni waaa</string>
     <string name="home_new_advanced">Mfoninifeemɔ ni yaa hiɛ</string>
     <string name="home_kind_simple_art">Artistic Mfoninifeemɔ</string>
     <string name="home_kind_simple_notes">Amaniɛbɔɔ woji kukuji</string>

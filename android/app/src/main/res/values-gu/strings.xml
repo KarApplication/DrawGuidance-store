@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">કલાત્મક</string>
     <string name="canvas_kind_badge_simple_notes">સરળ નોંધો</string>
     <string name="canvas_kind_badge_kids">બાળકો</string>
-    <string name="drawing_group_simple">કલાત્મક ડ્રોઇંગ</string>
+    <string name="drawing_group_simple">સરળ ચિત્રો</string>
     <string name="drawing_group_simple_hint">ટોચ પર એક જ મેનુ, ઓછા અને સમજવામાં સરળ વિકલ્પો સાથે.</string>
     <string name="drawing_group_advanced">ઉન્નત ડ્રોઇંગ</string>
     <string name="drawing_group_advanced_hint">બધા સાધનો, મોડ્સ અને AI સુવિધાઓ.</string>
-    <string name="home_new_simple">કલાત્મક ડ્રોઇંગ</string>
+    <string name="home_new_simple">સરળ ચિત્રો</string>
     <string name="home_new_advanced">ઉન્નત ડ્રોઇંગ</string>
     <string name="home_kind_simple_art">કલાત્મક ડ્રોઇંગ</string>
     <string name="home_kind_simple_notes">સરળ નોંધો</string>

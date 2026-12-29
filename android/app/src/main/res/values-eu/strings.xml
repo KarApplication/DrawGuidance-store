@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistikoa</string>
     <string name="canvas_kind_badge_simple_notes">Ohar sinpleak</string>
     <string name="canvas_kind_badge_kids">Haurrak</string>
-    <string name="drawing_group_simple">Marrazketa artistikoa</string>
+    <string name="drawing_group_simple">Marrazki errazak</string>
     <string name="drawing_group_simple_hint">Menu bakarra goian, aukera gutxi eta ulerterrazekin.</string>
     <string name="drawing_group_advanced">Marrazketa aurreratua</string>
     <string name="drawing_group_advanced_hint">Tresna, modu eta AI funtzio guztiak.</string>
-    <string name="home_new_simple">Marrazketa artistikoa</string>
+    <string name="home_new_simple">Marrazki errazak</string>
     <string name="home_new_advanced">Marrazketa aurreratua</string>
     <string name="home_kind_simple_art">Marrazketa artistikoa</string>
     <string name="home_kind_simple_notes">Ohar sinpleak</string>

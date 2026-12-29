@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistegh</string>
     <string name="canvas_kind_badge_simple_notes">Note semplis</string>
     <string name="canvas_kind_badge_kids">Fiolitt</string>
-    <string name="drawing_group_simple">Dissegn artistegh</string>
+    <string name="drawing_group_simple">Disegn sempliz</string>
     <string name="drawing_group_simple_hint">Un menù unegh de sora, con poche opzion fazil de capì.</string>
     <string name="drawing_group_advanced">Dissegn avanzad</string>
     <string name="drawing_group_advanced_hint">Tucc i istrument, i manere e i fonzion AI.</string>
-    <string name="home_new_simple">Dissegn artistegh</string>
+    <string name="home_new_simple">Disegn sempliz</string>
     <string name="home_new_advanced">Dissegn avanzad</string>
     <string name="home_kind_simple_art">Dissegn artistegh</string>
     <string name="home_kind_simple_notes">Note semplis</string>

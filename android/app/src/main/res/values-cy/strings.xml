@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistig</string>
     <string name="canvas_kind_badge_simple_notes">Nodiadau syml</string>
     <string name="canvas_kind_badge_kids">Plant</string>
-    <string name="drawing_group_simple">Darlunio artistig</string>
+    <string name="drawing_group_simple">Darluniau syml</string>
     <string name="drawing_group_simple_hint">Dewislen sengl ar y brig, gydag opsiynau ychydig a hawdd eu deall.</string>
     <string name="drawing_group_advanced">Darlunio uwch</string>
     <string name="drawing_group_advanced_hint">Pob offeryn, modd, a nodwedd AI.</string>
-    <string name="home_new_simple">Darlunio artistig</string>
+    <string name="home_new_simple">Darluniau syml</string>
     <string name="home_new_advanced">Darlunio uwch</string>
     <string name="home_kind_simple_art">Darlunio Artistig</string>
     <string name="home_kind_simple_notes">Nodiadau syml</string>

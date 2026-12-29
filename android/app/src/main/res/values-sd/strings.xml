@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">فني</string>
     <string name="canvas_kind_badge_simple_notes">سادا نوٽس</string>
     <string name="canvas_kind_badge_kids">ٻار</string>
-    <string name="drawing_group_simple">فني ڊرائنگ</string>
+    <string name="drawing_group_simple">سادا چٽا/ڊرائنگس</string>
     <string name="drawing_group_simple_hint">مٿي هڪ ئي مينيو، ڪجهه آسان سمجھ ۾ ايندڙ آپشنز سان.</string>
     <string name="drawing_group_advanced">جديد ڊرائنگ</string>
     <string name="drawing_group_advanced_hint">سڀ اوزار، موڊ، ۽ AI خاصيتون.</string>
-    <string name="home_new_simple">فني ڊرائنگ</string>
+    <string name="home_new_simple">سادا چٽا/ڊرائنگس</string>
     <string name="home_new_advanced">جديد ڊرائنگ</string>
     <string name="home_kind_simple_art">فني ڊرائنگ</string>
     <string name="home_kind_simple_notes">سادا نوٽس</string>

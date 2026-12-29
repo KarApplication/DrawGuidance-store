@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Кӱслезе</string>
     <string name="canvas_kind_badge_simple_notes">Тыглай возен налмаш</string>
     <string name="canvas_kind_badge_kids">Йочалан</string>
-    <string name="drawing_group_simple">Кӱслезе сӱретлымаш</string>
+    <string name="drawing_group_simple">Куштылго сӱрет-влак</string>
     <string name="drawing_group_simple_hint">Кӱшылнӧ ик меню, шагал да умылаш аҥа йӧн-влак дене.</string>
     <string name="drawing_group_advanced">Кугырак йӧнан сӱретлымаш</string>
     <string name="drawing_group_advanced_hint">Чыла ӱзгар, режим да ИИ йӧн-влак.</string>
-    <string name="home_new_simple">Кӱслезе сӱретлымаш</string>
+    <string name="home_new_simple">Куштылго сӱрет-влак</string>
     <string name="home_new_advanced">Кугырак йӧнан сӱретлымаш</string>
     <string name="home_kind_simple_art">Кӱслезе сӱретлымаш</string>
     <string name="home_kind_simple_notes">Тыглай возен налмаш</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">K\'acha siq\'i</string>
     <string name="canvas_kind_badge_simple_notes">Jasaki qillqata</string>
     <string name="canvas_kind_badge_kids">Wawanaka</string>
-    <string name="drawing_group_simple">K\'acha siq\'iwi</string>
+    <string name="drawing_group_simple">Jasaki jamuqanaka</string>
     <string name="drawing_group_simple_hint">Alaxpachan mä menú, juk\'ani, jasaki amuyañ ajllitanakampi.</string>
     <string name="drawing_group_advanced">Nayrar sartat siq\'iwi</string>
     <string name="drawing_group_advanced_hint">Taqpach yänaka, modonaka, AI askinakapa.</string>
-    <string name="home_new_simple">K\'acha siq\'iwi</string>
+    <string name="home_new_simple">Jasaki jamuqanaka</string>
     <string name="home_new_advanced">Nayrar sartat siq\'iwi</string>
     <string name="home_kind_simple_art">K\'acha siq\'iwi</string>
     <string name="home_kind_simple_notes">Jasaki qillqata</string>

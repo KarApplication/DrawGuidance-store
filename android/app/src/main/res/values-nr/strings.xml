@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ubuciko</string>
     <string name="canvas_kind_badge_simple_notes">Amanothi alula</string>
     <string name="canvas_kind_badge_kids">Abantwana</string>
-    <string name="drawing_group_simple">Ukudweba kwezobuciko</string>
+    <string name="drawing_group_simple">Imidwebo elula</string>
     <string name="drawing_group_simple_hint">Imenyu yinye phezulu, enezikhetho ezimbalwa nezizwakalako lula.</string>
     <string name="drawing_group_advanced">Ukudweba okulwileko</string>
     <string name="drawing_group_advanced_hint">Woke amathulusi, iindlela, neempawu ze-AI.</string>
-    <string name="home_new_simple">Ukudweba kwezobuciko</string>
+    <string name="home_new_simple">Imidwebo elula</string>
     <string name="home_new_advanced">Ukudweba okulwileko</string>
     <string name="home_kind_simple_art">Ukudweba Kwezobuciko</string>
     <string name="home_kind_simple_notes">Amanothi alula</string>

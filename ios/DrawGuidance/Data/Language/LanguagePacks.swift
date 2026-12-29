@@ -122,17 +122,18 @@ final class LanguagePacks: ObservableObject {
 
     // MARK: indirme kaynakları
 
-    /// Önce Apple'ın barındırdığı paket, olmazsa web sitesindeki aynı dosya.
+    /// iOS 27 ve üstünde Apple'ın barındırdığı paket; daha eskilerde (ve Apple'ınki alınamazsa) sunucudaki aynı dosya.
     nonisolated static func fetchPack(_ lang: AppLanguage, _ progress: @escaping @Sendable (Double) -> Void) async throws {
         if AppleLanguagePacks.isConfigured, (try? await AppleLanguagePacks.download(lang.pack, progress: progress)) != nil { return }
-        try await WebLanguagePacks().download(lang.pack, progress: progress)
+        try await ServerLanguagePacks().download(lang.pack, progress: progress)
     }
 }
 
-/// v66 web sitesindeki dil paketleri: `/lang/<dil>-<özet>.dglang`. Adres içeriğin özetini taşıdığından eski sürümler kendi
-/// paketlerini almayı sürdürür; içerik uygulamadaki listedeki SHA-256 ile denetlenir.
-struct WebLanguagePacks {
-    static let base = URL(string: SubscriptionView.siteBase + "/lang/")!
+/// v66 sunucudaki dil paketleri: `GET /api/v1/lang/<dil>-<özet>.dglang` (jetonsuz; öteki paketler gibi Cloud Storage'ın süreli
+/// imzalı adresine yönlendirir). Adres içeriğin özetini taşıdığından eski sürümler kendi paketlerini almayı sürdürür; içerik
+/// uygulamadaki listedeki SHA-256 ile denetlenir.
+struct ServerLanguagePacks {
+    static var base: URL { SubscriptionApi.baseUrl.appendingPathComponent("api/v1/lang", isDirectory: true) }
 
     var index = LanguagePackIndex.bundled
     var session: URLSession = .shared

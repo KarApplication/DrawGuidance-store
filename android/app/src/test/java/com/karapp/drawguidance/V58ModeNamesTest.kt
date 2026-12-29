@@ -32,8 +32,10 @@ class V58ModeNamesTest {
         )
         for ((dir, name) in art) for (k in listOf("canvas_kind_art", "home_kind_art", "home_new_art", "v40_fb_mode_art")) assertEquals("$dir $k", name, value(dir, k))
         for ((dir, name) in simple) for (k in listOf("canvas_kind_simple_art", "home_kind_simple_art", "v40_fb_mode_simple_art")) assertEquals("$dir $k", name, value(dir, k))
-        assertEquals("Sanatsal çizim", value("values-tr", "home_new_simple"))
-        assertEquals("Artistic drawing", value("values", "drawing_group_simple"))
+        // v66: ana sayfadaki grup "Basit çizimler", içindeki mod "Sanatsal Çizim"
+        assertEquals("Basit çizimler", value("values-tr", "home_new_simple"))
+        assertEquals("Basit çizimler", value("values-tr", "drawing_group_simple"))
+        assertEquals("Simple drawings", value("values", "drawing_group_simple"))
         // İki mod her dilde ayrı adla görünür
         for (dir in art.keys) assertTrue(dir, value(dir, "canvas_kind_art") != value(dir, "canvas_kind_simple_art"))
     }

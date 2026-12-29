@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Seni</string>
     <string name="canvas_kind_badge_simple_notes">Catatan mudah</string>
     <string name="canvas_kind_badge_kids">Aneuk mit</string>
-    <string name="drawing_group_simple">Gamba seni</string>
+    <string name="drawing_group_simple">Gamba mubandéng</string>
     <string name="drawing_group_simple_hint">Sa menu di yueb ateueh, ngon piléhan nyang diték lom mudah pham.</string>
     <string name="drawing_group_advanced">Gamba leubèh lanjôt</string>
     <string name="drawing_group_advanced_hint">Ban mandum peukateh, mode, ngon fitur AI.</string>
-    <string name="home_new_simple">Gamba seni</string>
+    <string name="home_new_simple">Gamba mubandéng</string>
     <string name="home_new_advanced">Gamba leubèh lanjôt</string>
     <string name="home_kind_simple_art">Gamba Seni</string>
     <string name="home_kind_simple_notes">Catatan mudah</string>

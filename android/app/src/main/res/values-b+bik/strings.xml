@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistiko</string>
     <string name="canvas_kind_badge_simple_notes">Simpleng mga nota</string>
     <string name="canvas_kind_badge_kids">Kaakian</string>
-    <string name="drawing_group_simple">Artistiko na pagdrowing</string>
+    <string name="drawing_group_simple">Mga simpleng drowing</string>
     <string name="drawing_group_simple_hint">Sarong menu sa itaas, na may kadikit asin pasil saboton na mga pagpipilian.</string>
     <string name="drawing_group_advanced">Abansadong pagdrowing</string>
     <string name="drawing_group_advanced_hint">Gabos na gamit, paagi, asin mga feature kan AI.</string>
-    <string name="home_new_simple">Artistiko na pagdrowing</string>
+    <string name="home_new_simple">Mga simpleng drowing</string>
     <string name="home_new_advanced">Abansadong pagdrowing</string>
     <string name="home_kind_simple_art">Artistiko na Pagdrowing</string>
     <string name="home_kind_simple_notes">Simpleng mga nota</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Kisanifu</string>
     <string name="canvas_kind_badge_simple_notes">Maelezo rahisi</string>
     <string name="canvas_kind_badge_kids">Watoto</string>
-    <string name="drawing_group_simple">Mchoro wa kisanaa</string>
+    <string name="drawing_group_simple">Michoro rahisi</string>
     <string name="drawing_group_simple_hint">Menyu moja hapo juu, yenye chaguo chache na ambazo ni rahisi kueleweka.</string>
     <string name="drawing_group_advanced">Mchoro wa hali ya juu</string>
     <string name="drawing_group_advanced_hint">Zana zote, njia, na vipengele vya AI.</string>
-    <string name="home_new_simple">Mchoro wa kisanaa</string>
+    <string name="home_new_simple">Michoro rahisi</string>
     <string name="home_new_advanced">Mchoro wa hali ya juu</string>
     <string name="home_kind_simple_art">Mchoro wa Sanaa</string>
     <string name="home_kind_simple_notes">Maelezo rahisi</string>

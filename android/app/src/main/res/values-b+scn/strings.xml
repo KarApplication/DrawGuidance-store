@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artìsticu</string>
     <string name="canvas_kind_badge_simple_notes">Noti sìmprici</string>
     <string name="canvas_kind_badge_kids">Picciriddi</string>
-    <string name="drawing_group_simple">Disegnu artìsticu</string>
+    <string name="drawing_group_simple">Disigni sìmprici</string>
     <string name="drawing_group_simple_hint">Un menu sùlu \'n capu, cu picca opzioni sìmprici di capiri.</string>
     <string name="drawing_group_advanced">Disegnu avanzatu</string>
     <string name="drawing_group_advanced_hint">Tutti li strumenti, li mudalitati e li funzioni AI.</string>
-    <string name="home_new_simple">Disegnu artìsticu</string>
+    <string name="home_new_simple">Disigni sìmprici</string>
     <string name="home_new_advanced">Disegnu avanzatu</string>
     <string name="home_kind_simple_art">Disegnu artìsticu</string>
     <string name="home_kind_simple_notes">Noti sìmprici</string>

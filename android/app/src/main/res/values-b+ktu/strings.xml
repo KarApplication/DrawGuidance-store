@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ya kitoko</string>
     <string name="canvas_kind_badge_simple_notes">Bisono ya kukonda mpasi</string>
     <string name="canvas_kind_badge_kids">Bana</string>
-    <string name="drawing_group_simple">Kusalaka bifwanisu ya kitoko</string>
+    <string name="drawing_group_simple">Badesina ya pete</string>
     <string name="drawing_group_simple_hint">Menu mosi kaka na zulu, ti bansobolo fioti mpe ya pete na kubakisa.</string>
     <string name="drawing_group_advanced">Kudidima ya kitoko kibeni</string>
     <string name="drawing_group_advanced_hint">Bisadilu yonso, mitindu, mpe bima ya AI.</string>
-    <string name="home_new_simple">Kusalaka bifwanisu ya kitoko</string>
+    <string name="home_new_simple">Badesina ya pete</string>
     <string name="home_new_advanced">Kudidima ya kitoko kibeni</string>
     <string name="home_kind_simple_art">Kusalaka bifwanisu ya kitoko</string>
     <string name="home_kind_simple_notes">Bisono ya kukonda mpasi</string>

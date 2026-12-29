@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artístiko</string>
     <string name="canvas_kind_badge_simple_notes">Nota simpel</string>
     <string name="canvas_kind_badge_kids">Mucha</string>
-    <string name="drawing_group_simple">Diboho artístiko</string>
+    <string name="drawing_group_simple">Dibuhonan simpel</string>
     <string name="drawing_group_simple_hint">Un solo menú ariba, ku poko opshon fásil pa komprondé.</string>
     <string name="drawing_group_advanced">Diboho avansá</string>
     <string name="drawing_group_advanced_hint">Tur hèrmènt, modo i funshon di AI.</string>
-    <string name="home_new_simple">Diboho artístiko</string>
+    <string name="home_new_simple">Dibuhonan simpel</string>
     <string name="home_new_advanced">Diboho avansá</string>
     <string name="home_kind_simple_art">Diboho Artístiko</string>
     <string name="home_kind_simple_notes">Nota simpel</string>

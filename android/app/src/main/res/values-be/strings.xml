@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Мастацкі</string>
     <string name="canvas_kind_badge_simple_notes">Простыя нататкі</string>
     <string name="canvas_kind_badge_kids">Дзіцячы</string>
-    <string name="drawing_group_simple">Мастацкі малюнак</string>
+    <string name="drawing_group_simple">Простыя малюнкі</string>
     <string name="drawing_group_simple_hint">Адзінае меню зверху з некалькімі простымі і зразумелымі параметрамі.</string>
     <string name="drawing_group_advanced">Пашыранае маляванне</string>
     <string name="drawing_group_advanced_hint">Усе інструменты, рэжымы і функцыі ШІ.</string>
-    <string name="home_new_simple">Мастацкі малюнак</string>
+    <string name="home_new_simple">Простыя малюнкі</string>
     <string name="home_new_advanced">Пашыранае маляванне</string>
     <string name="home_kind_simple_art">Мастацкі малюнак</string>
     <string name="home_kind_simple_notes">Простыя нататкі</string>

@@ -380,9 +380,22 @@ class ImageExporter(
         native.drawText(text, layout.pageWidth / 2f, baseline, paint)
     }
 
+    /** v66 Ayarlar'da seçilen kayıt klasörü (kalıcı izinli); seçilmemişse null. Belge ve videolar da oraya kaydedilir. */
+    private val settingsFolder: SaveTarget.Folder?
+        get() = settings?.settings?.value?.let { s -> s.folderUri?.let { SaveTarget.Folder(it, s.locationLabel) } }
+
+    /** v66 video, GIF ve arşivlerin varsayılan yeri (kullanıcıya gösterilir). */
+    fun mediaLocationLabel(mime: String): String = settingsFolder?.label ?: "${mediaDir(mime)}/$FOLDER"
+
+    private fun mediaDir(mime: String): String = when {
+        mime.startsWith("video/") -> Environment.DIRECTORY_MOVIES
+        mime.startsWith("image/") -> Environment.DIRECTORY_PICTURES
+        else -> Environment.DIRECTORY_DOWNLOADS
+    }
+
     /** PDF'in kaydedileceği yer (kullanıcıya gösterilir). */
     val pdfLocationLabel: String
-        get() = if (useGallery && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) "${Environment.DIRECTORY_DOWNLOADS}/$FOLDER"
+        get() = settingsFolder?.label ?: if (useGallery && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) "${Environment.DIRECTORY_DOWNLOADS}/$FOLDER"
         else "${Environment.DIRECTORY_DOCUMENTS}/$FOLDER"
 
     /** Belgeyi (PDF) İndirilenler/DrawGuidance'a ya da uygulamanın belgeler klasörüne yazar; v40 seçilen yere. */
@@ -395,7 +408,7 @@ class ImageExporter(
      */
     fun writeDocument(fileName: String, mime: String, target: SaveTarget, write: (java.io.OutputStream) -> Unit): ExportedFile {
         val resolver = context.contentResolver
-        when (target) {
+        when (val target = if (target == SaveTarget.Default) settingsFolder ?: target else target) {
             is SaveTarget.Document -> {
                 val uri = Uri.parse(target.uri)
                 val size = runCatching {
@@ -480,7 +493,6 @@ class ImageExporter(
         }
     }
 
-    /** İzinli klasöre (alt klasörüyle) yazar: (adres, gösterilen konum); yazılamazsa null. */
     /**
      * v59 son teslim: hazır bir dosyayı (dönen video, GIF, PNG dizisi) seçilen yere akışla kopyalar: tek dosya
      * (Farklı kaydet), seçilen klasör ya da varsayılan yer (video: Filmler/DrawGuidance; resim: Resimler/DrawGuidance;
@@ -489,7 +501,7 @@ class ImageExporter(
     fun saveFile(file: java.io.File, name: String, mime: String, target: SaveTarget): Pair<String, String>? {
         val resolver = context.contentResolver
         fun copyTo(uri: Uri): Boolean = runCatching { resolver.openOutputStream(uri, "wt")?.use { o -> file.inputStream().use { it.copyTo(o) }; true } == true }.getOrDefault(false)
-        when (target) {
+        when (val target = if (target == SaveTarget.Default) settingsFolder ?: target else target) {
             is SaveTarget.Document -> if (copyTo(Uri.parse(target.uri))) return target.uri to target.label
             is SaveTarget.Folder -> runCatching {
                 val tree = Uri.parse(target.treeUri)
@@ -499,19 +511,22 @@ class ImageExporter(
             }
             SaveTarget.Default -> Unit
         }
-        val video = mime.startsWith("video/")
-        com.karapp.drawguidance.ui.screens.sketch3d.OrbitMp4.publish(context, file, mime)?.let { uri ->
-            val dir = if (video) android.os.Environment.DIRECTORY_MOVIES else if (mime.startsWith("image/")) android.os.Environment.DIRECTORY_PICTURES else android.os.Environment.DIRECTORY_DOWNLOADS
-            return uri to "$dir/DrawGuidance/$name"
+        // v66: arşiv ve modeller (ZIP, GLB, USDZ) galeriye değil İndirilenler'e
+        if (!mime.startsWith("video/") && !mime.startsWith("image/")) return runCatching {
+            writeDocument(name, mime, SaveTarget.Default) { o -> file.inputStream().use { it.copyTo(o) } }.let { it.uri to it.location }
+        }.getOrNull()
+        if (useGallery) com.karapp.drawguidance.ui.screens.sketch3d.OrbitMp4.publish(context, file, mime)?.let { uri ->
+            return uri to "${mediaDir(mime)}/$FOLDER/$name"
         }
         return runCatching {
             val dir = java.io.File(context.getExternalFilesDir(null) ?: context.filesDir, "DrawGuidance").apply { mkdirs() }
-            val dst = java.io.File(dir, name)
+            val dst = uniqueFile(dir, name)
             file.copyTo(dst, overwrite = true)
-            Uri.fromFile(dst).toString() to "DrawGuidance/$name"
+            Uri.fromFile(dst).toString() to dst.absolutePath
         }.getOrNull()
     }
 
+    /** İzinli klasöre (alt klasörüyle) yazar: (adres, gösterilen konum); yazılamazsa null. */
     private fun saveToTree(tree: Uri, label: String, bytes: ByteArray, fileName: String, mime: String, subfolder: String?): Pair<String, String>? {
         val resolver = context.contentResolver
         return runCatching {

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ara-kanto</string>
     <string name="canvas_kind_badge_simple_notes">Naoty tsotra</string>
     <string name="canvas_kind_badge_kids">Ankizy</string>
-    <string name="drawing_group_simple">Sary ara-kanto</string>
+    <string name="drawing_group_simple">Sary tsotra</string>
     <string name="drawing_group_simple_hint">Menio tokana eo an-tampony, misy safidy vitsivitsy mora azo.</string>
     <string name="drawing_group_advanced">Sary mandroso</string>
     <string name="drawing_group_advanced_hint">Fitaovana, fomba fiasa, ary endri-javatra AI rehetra.</string>
-    <string name="home_new_simple">Sary ara-kanto</string>
+    <string name="home_new_simple">Sary tsotra</string>
     <string name="home_new_advanced">Sary mandroso</string>
     <string name="home_kind_simple_art">Sary ara-kanto</string>
     <string name="home_kind_simple_notes">Naoty tsotra</string>

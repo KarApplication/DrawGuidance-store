@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">কলাত্মক</string>
     <string name="canvas_kind_badge_simple_notes">সহজ নোট</string>
     <string name="canvas_kind_badge_kids">শিশু</string>
-    <string name="drawing_group_simple">কলাত্মক অংকন</string>
+    <string name="drawing_group_simple">সৰল অংকনসমূহ</string>
     <string name="drawing_group_simple_hint">ওপৰত এটা একক মেনু, কম আৰু সহজে বুজিব পৰা বিকল্পসমূহৰ সৈতে।</string>
     <string name="drawing_group_advanced">উন্নত অংকন</string>
     <string name="drawing_group_advanced_hint">সকলো সঁজুলি, মোড আৰু AI বৈশিষ্ট্যসমূহ।</string>
-    <string name="home_new_simple">কলাত্মক অংকন</string>
+    <string name="home_new_simple">সৰল অংকনসমূহ</string>
     <string name="home_new_advanced">উন্নত অংকন</string>
     <string name="home_kind_simple_art">কলাত্মক অংকন</string>
     <string name="home_kind_simple_notes">সহজ নোট</string>

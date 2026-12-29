@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Arta</string>
     <string name="canvas_kind_badge_simple_notes">Simplaj notoj</string>
     <string name="canvas_kind_badge_kids">Infana</string>
-    <string name="drawing_group_simple">Arta desegnado</string>
+    <string name="drawing_group_simple">Simplaj desegnoj</string>
     <string name="drawing_group_simple_hint">Unuopa menuo ĉe la supro, kun malmultaj, facile kompreneblaj opcioj.</string>
     <string name="drawing_group_advanced">Altnivela desegnado</string>
     <string name="drawing_group_advanced_hint">Ĉiuj iloj, reĝimoj kaj AI-funkcioj.</string>
-    <string name="home_new_simple">Arta desegnado</string>
+    <string name="home_new_simple">Simplaj desegnoj</string>
     <string name="home_new_advanced">Altnivela desegnado</string>
     <string name="home_kind_simple_art">Arta desegnado</string>
     <string name="home_kind_simple_notes">Simplaj notoj</string>

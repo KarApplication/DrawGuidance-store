@@ -170,13 +170,21 @@ private fun AnimationExportSection(controller: AnimationController, defaultName:
     var gif by rememberSaveable { mutableStateOf(true) }
     var side by rememberSaveable { mutableStateOf(1080) }
     var name by rememberSaveable { mutableStateOf(defaultName) }
-    Column(Modifier.testTag("v59_anim_export_panel"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    // v66 kayıt yeri
+    var target by com.karapp.drawguidance.ui.components.rememberSaveTarget()
+    val format = if (gif) TimeLapse.Format.GIF else TimeLapse.Format.MP4
+    Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState()).testTag("v59_anim_export_panel"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             NeuChip(stringResource(R.string.v59_tl_gif), gif, { gif = true }, modifier = Modifier.testTag("v59_anim_gif"))
             NeuChip(stringResource(R.string.v59_tl_mp4), !gif, { gif = false }, modifier = Modifier.testTag("v59_anim_mp4"))
             if (!gif) TimeLapse.SIDES.forEach { s -> NeuChip("${s}p", s == side, { side = s }, modifier = Modifier.testTag("v59_anim_side_$s")) }
         }
         com.karapp.drawguidance.ui.components.NeuTextField(name, { name = it }, stringResource(R.string.v56_save_file_name), Modifier.testTag("v59_anim_name"))
+        com.karapp.drawguidance.ui.components.SaveLocationSection(
+            defaultLabel = controller.locationLabel(format.mime), target = target, onTarget = { target = it },
+            saveAsName = "${com.karapp.drawguidance.data.images.ImageExporter.safeName(name)}.${format.extension}", saveAsMime = format.mime,
+            onSaveAs = { if (hasFrames) controller.export(format, side, name, it) }, labelTag = "v59_anim_location",
+        )
         val exporting = state as? V40ExportController.TimeLapseState.Exporting
         if (exporting != null) {
             androidx.compose.material3.LinearProgressIndicator(
@@ -188,7 +196,7 @@ private fun AnimationExportSection(controller: AnimationController, defaultName:
             if (exporting != null) NeuButton(stringResource(R.string.v59_tl_stop), controller::cancelExport, Modifier.testTag("v59_anim_stop"))
             else NeuButton(
                 stringResource(R.string.v59_tl_save),
-                { controller.export(if (gif) TimeLapse.Format.GIF else TimeLapse.Format.MP4, side, name) },
+                { controller.export(format, side, name, target) },
                 Modifier.testTag("v59_anim_save"), primary = true, enabled = hasFrames,
             )
         }

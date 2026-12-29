@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">कलात्मक</string>
     <string name="canvas_kind_badge_simple_notes">सादीं टिपणां</string>
     <string name="canvas_kind_badge_kids">भुरगे</string>
-    <string name="drawing_group_simple">कलात्मक चित्रकाम</string>
+    <string name="drawing_group_simple">सादीं चित्रां</string>
     <string name="drawing_group_simple_hint">वयल्यान एकच मेनू, थोडे आनी समजपाक सोंपे पर्याय आशिल्लो.</string>
     <string name="drawing_group_advanced">प्रगत चित्रकाम</string>
     <string name="drawing_group_advanced_hint">सगळीं साधनां, रिती आनी AI खाशेलपणां.</string>
-    <string name="home_new_simple">कलात्मक चित्रकाम</string>
+    <string name="home_new_simple">सादीं चित्रां</string>
     <string name="home_new_advanced">प्रगत चित्रकाम</string>
     <string name="home_kind_simple_art">कलात्मक चित्रकाम</string>
     <string name="home_kind_simple_notes">सादीं टिपणां</string>

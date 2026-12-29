@@ -5,6 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Animation
 import androidx.compose.material.icons.filled.Archive
@@ -140,7 +144,8 @@ private fun V56DocSavePanel(viewModel: CanvasEditViewModel, tab: SaveTab, header
         else -> com.karapp.drawguidance.data.export.DocFormat.DXF
     }
     var name by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(viewModel.v40.defaultDocName()) }
-    Column(Modifier.testTag("v56_doc_save"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    var target by com.karapp.drawguidance.ui.components.rememberSaveTarget()
+    Column(Modifier.testTag("v56_doc_save").saveBody(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         header()
         Text(
             stringResource(when (format) {
@@ -151,12 +156,17 @@ private fun V56DocSavePanel(viewModel: CanvasEditViewModel, tab: SaveTab, header
             style = MaterialTheme.typography.bodySmall, color = NeuTheme.colors.contentMuted,
         )
         com.karapp.drawguidance.ui.components.NeuTextField(name, { name = it }, stringResource(R.string.v56_save_file_name), Modifier.testTag("v56_doc_name"))
-        Text(stringResource(R.string.v56_save_location, viewModel.v40.documentLocation), style = MaterialTheme.typography.labelSmall, color = NeuTheme.colors.contentMuted)
+        // v66 kayıt yeri seçilebilir
+        com.karapp.drawguidance.ui.components.SaveLocationSection(
+            defaultLabel = viewModel.v40.documentLocation, target = target, onTarget = { target = it },
+            saveAsName = "${com.karapp.drawguidance.data.images.ImageExporter.safeName(name)}.${format.extension}", saveAsMime = format.mime,
+            onSaveAs = { viewModel.v40.exportDoc(format, name, it); close() },
+        )
         androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             com.karapp.drawguidance.ui.components.NeuButton(stringResource(R.string.cancel_button), close)
             com.karapp.drawguidance.ui.components.NeuButton(
                 stringResource(R.string.v56_save_as, format.extension.uppercase()),
-                { viewModel.v40.exportDoc(format, name); close() }, Modifier.testTag("v56_doc_save_button"), primary = true,
+                { viewModel.v40.exportDoc(format, name, target); close() }, Modifier.testTag("v56_doc_save_button"), primary = true,
             )
         }
     }
@@ -199,10 +209,11 @@ private fun TimeLapsePanel(viewModel: CanvasEditViewModel, canvas: CanvasUi, hea
     val options = com.karapp.drawguidance.data.model.TimeLapse.Options(
         seconds, if (gif) com.karapp.drawguidance.data.model.TimeLapse.Format.GIF else com.karapp.drawguidance.data.model.TimeLapse.Format.MP4, side,
     )
+    var target by com.karapp.drawguidance.ui.components.rememberSaveTarget()
     val (w, h) = com.karapp.drawguidance.data.model.TimeLapse.size(canvas.width, canvas.height, options)
     val muted = NeuTheme.colors.contentMuted
     val hasContent = androidx.compose.runtime.remember(canvas.strokes, canvas.layers) { viewModel.v40.hasTimeLapseContent() }
-    Column(Modifier.testTag("v59_timelapse"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.testTag("v59_timelapse").saveBody(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         header()
         Text(stringResource(R.string.v59_tl_hint), style = MaterialTheme.typography.bodySmall, color = muted)
         Text(stringResource(R.string.v59_tl_duration), style = MaterialTheme.typography.labelMedium, color = muted)
@@ -226,6 +237,12 @@ private fun TimeLapsePanel(viewModel: CanvasEditViewModel, canvas: CanvasUi, hea
         }
         Text(stringResource(R.string.v59_tl_px, w, h), style = MaterialTheme.typography.labelSmall, color = muted, modifier = Modifier.testTag("tl_size"))
         com.karapp.drawguidance.ui.components.NeuTextField(name, { name = it }, stringResource(R.string.v56_save_file_name), Modifier.testTag("tl_name"))
+        com.karapp.drawguidance.ui.components.SaveLocationSection(
+            defaultLabel = viewModel.v40.mediaLocation(options.format.mime), target = target, onTarget = { target = it },
+            saveAsName = "${com.karapp.drawguidance.data.images.ImageExporter.safeName(name)}.${options.format.extension}", saveAsMime = options.format.mime,
+            onSaveAs = { if (hasContent) viewModel.v40.exportTimeLapse(options, name, it) }, labelTag = "tl_location",
+        )
+        if (state is com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController.TimeLapseState.Failed) Text(stringResource(R.string.v59_tl_failed), style = MaterialTheme.typography.bodySmall, color = NeuTheme.colors.danger, modifier = Modifier.testTag("tl_failed"))
         val exporting = state as? com.karapp.drawguidance.ui.screens.canvasedit.state.V40ExportController.TimeLapseState.Exporting
         if (exporting != null) {
             androidx.compose.material3.LinearProgressIndicator(
@@ -241,7 +258,7 @@ private fun TimeLapsePanel(viewModel: CanvasEditViewModel, canvas: CanvasUi, hea
             } else {
                 com.karapp.drawguidance.ui.components.NeuButton(stringResource(R.string.cancel_button), close)
                 com.karapp.drawguidance.ui.components.NeuButton(
-                    stringResource(R.string.v59_tl_save), { viewModel.v40.exportTimeLapse(options, name) },
+                    stringResource(R.string.v59_tl_save), { viewModel.v40.exportTimeLapse(options, name, target) },
                     Modifier.testTag("tl_save"), primary = true, enabled = hasContent,
                 )
             }
@@ -249,4 +266,6 @@ private fun TimeLapsePanel(viewModel: CanvasEditViewModel, canvas: CanvasUi, hea
     }
 }
 
-
+/** v66 sekme gövdesi: telefonda ekrandan uzun olduğu için kaydırılır (Kaydet düğmesi ekranın dışında kalıyordu). */
+@Composable
+internal fun Modifier.saveBody(): Modifier = fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp).navigationBarsPadding().padding(bottom = 24.dp)

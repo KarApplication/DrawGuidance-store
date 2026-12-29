@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">कलात्मक</string>
     <string name="canvas_kind_badge_simple_notes">सरल नोट्स</string>
     <string name="canvas_kind_badge_kids">बच्चे</string>
-    <string name="drawing_group_simple">कलात्मक ड्रॉइंग</string>
+    <string name="drawing_group_simple">सरल चित्र</string>
     <string name="drawing_group_simple_hint">ऊपर एक ही मेनू, कम और समझने में आसान विकल्पों के साथ।</string>
     <string name="drawing_group_advanced">उन्नत ड्रॉइंग</string>
     <string name="drawing_group_advanced_hint">सभी उपकरण, मोड और AI सुविधाएँ।</string>
-    <string name="home_new_simple">कलात्मक ड्रॉइंग</string>
+    <string name="home_new_simple">सरल चित्र</string>
     <string name="home_new_advanced">उन्नत ड्रॉइंग</string>
     <string name="home_kind_simple_art">कलात्मक ड्रॉइंग</string>
     <string name="home_kind_simple_notes">सरल नोट्स</string>

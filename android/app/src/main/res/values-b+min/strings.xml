@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistik</string>
     <string name="canvas_kind_badge_simple_notes">Catatan sadarhana</string>
     <string name="canvas_kind_badge_kids">Paja ketek</string>
-    <string name="drawing_group_simple">Mangko seni</string>
+    <string name="drawing_group_simple">Gambar sederhana</string>
     <string name="drawing_group_simple_hint">Ciek menu di ateh, jo pilihan nan saketek sarato murah dimangarati.</string>
     <string name="drawing_group_advanced">Mangko lanjuik</string>
     <string name="drawing_group_advanced_hint">Kasado alaik, mode, jo fitur AI.</string>
-    <string name="home_new_simple">Mangko seni</string>
+    <string name="home_new_simple">Gambar sederhana</string>
     <string name="home_new_advanced">Mangko lanjuik</string>
     <string name="home_kind_simple_art">Mangko Seni</string>
     <string name="home_kind_simple_notes">Catatan sadarhana</string>

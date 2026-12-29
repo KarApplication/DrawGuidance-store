@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistiko</string>
     <string name="canvas_kind_badge_simple_notes">Lokhe noturǎ</string>
     <string name="canvas_kind_badge_kids">Čhave</string>
-    <string name="drawing_group_simple">Artistiko çizimi</string>
+    <string name="drawing_group_simple">Lokhe čitrošagura</string>
     <string name="drawing_group_simple_hint">Jekh kotorutno meniu opral, xandže thaj lokhe opcijenca.</string>
     <string name="drawing_group_advanced">Anglutno çizimi</string>
     <string name="drawing_group_advanced_hint">Sa le alaturǎ, modurǎ thaj AI funkcie.</string>
-    <string name="home_new_simple">Artistiko çizimi</string>
+    <string name="home_new_simple">Lokhe čitrošagura</string>
     <string name="home_new_advanced">Anglutno çizimi</string>
     <string name="home_kind_simple_art">Artistiko Çizimi</string>
     <string name="home_kind_simple_notes">Lokhe noturǎ</string>

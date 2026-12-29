@@ -960,7 +960,7 @@
     <string name="text_shadow_none">Жок</string>
     <string name="text_shadow_soft">Жумшак</string>
     <string name="text_gradient">Градиент толтуруу</string>
-    <string name="text_caps">БАС TАМГА</string>
+    <string name="text_caps">БАС ТАМГА</string>
     <string name="text_letter_spacing">Тамга аралыгы</string>
     <string name="image_filter">Чыпка</string>
     <string name="image_filter_hint">Сүрөткө комикс көрүнүшүн берет; Артка кайтаруу түпнуска сүрөттү кайтарат.</string>
@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Көркөм</string>
     <string name="canvas_kind_badge_simple_notes">Жөнөкөй эскертүүлөр</string>
     <string name="canvas_kind_badge_kids">Балдар</string>
-    <string name="drawing_group_simple">Көркөм сүрөт тартуу</string>
+    <string name="drawing_group_simple">Жөнөкөй сүрөттөр</string>
     <string name="drawing_group_simple_hint">Үстүндө бир гана меню, түшүнүктүү жана аз жөндөөлөр менен.</string>
     <string name="drawing_group_advanced">Өркүндөтүлгөн сүрөт тартуу</string>
     <string name="drawing_group_advanced_hint">Бардык шаймандар, режимдер жана AI функциялары.</string>
-    <string name="home_new_simple">Көркөм сүрөт тартуу</string>
+    <string name="home_new_simple">Жөнөкөй сүрөттөр</string>
     <string name="home_new_advanced">Өркүндөтүлгөн сүрөт тартуу</string>
     <string name="home_kind_simple_art">Көркөм сүрөт тартуу</string>
     <string name="home_kind_simple_notes">Жөнөкөй эскертүүлөр</string>

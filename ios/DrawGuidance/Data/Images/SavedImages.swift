@@ -66,21 +66,30 @@ final class ImagesRepository {
     }
 
     func url(_ image: SavedImage) -> URL {
-        if let bm = image.bookmark {
-            var stale = false
-            if let u = try? URL(resolvingBookmarkData: bm, bookmarkDataIsStale: &stale) { return u.appendingPathComponent(image.path) }
-        }
+        if let bm = image.bookmark, let dir = folder(bm) { return dir.appendingPathComponent(image.path) }
         return exporter.root.appendingPathComponent(image.path)
     }
 
-    private func relative(_ url: URL, _ target: SaveTarget) -> (String, Data?) {
+    /// Seçilen klasörlere okuma izni uygulama açık kaldıkça sürer (v66: izin açılmadığı için buradaki dosyalar Kaydedilenler'de
+    /// önizlenemiyor, açılamıyor ve paylaşılamıyordu).
+    private var openFolders: [Data: URL] = [:]
+    private func folder(_ bookmark: Data) -> URL? {
+        if let u = openFolders[bookmark] { return u }
+        var stale = false
+        guard let u = try? URL(resolvingBookmarkData: bookmark, bookmarkDataIsStale: &stale) else { return nil }
+        _ = u.startAccessingSecurityScopedResource()
+        openFolders[bookmark] = u
+        return u
+    }
+
+    private func relative(_ url: URL, _ target: SaveTarget, subfolder: Bool = false) -> (String, Data?) {
         switch target {
         case .defaultLocation:
             let root = exporter.root.standardizedFileURL.path
             let p = url.standardizedFileURL.path
             return (p.hasPrefix(root + "/") ? String(p.dropFirst(root.count + 1)) : url.lastPathComponent, nil)
         case let .folder(bookmark, _):
-            return (url.lastPathComponent, bookmark)
+            return ((subfolder ? url.deletingLastPathComponent().lastPathComponent + "/" : "") + url.lastPathComponent, bookmark)
         }
     }
 
@@ -96,9 +105,9 @@ final class ImagesRepository {
         let folder = options.allPages && canvas.pageCount > 1 ? folderForCanvas?(canvas) : nil
         let exported = try exporter.export(canvas, options, folder: folder?.name)
         let multi = exported.count > 1
-        let target = multi ? SaveTarget.defaultLocation : options.target
+        let target = options.target
         return exported.enumerated().map { i, image in
-            let (path, bm) = relative(image.url, target)
+            let (path, bm) = relative(image.url, target, subfolder: multi)
             return store.insert(SavedImage(id: 0, canvasLocalId: canvas.localId, title: multi ? "\(canvas.name) (\(i + 1))" : canvas.name,
                                            path: path, bookmark: bm, width: image.width, height: image.height, createdAt: Self.now(),
                                            location: image.location, sizeBytes: image.sizeBytes, folderId: multi ? folder?.id : nil,
@@ -109,13 +118,38 @@ final class ImagesRepository {
     /// v59 son teslim: 3B dönen video (MP4, HEVC, GIF ya da PNG dizisi ZIP) seçilen yere taşınır ve Kaydedilenler'e yazılır.
     @discardableResult
     func saveVideo(_ file: URL, title: String, source: String, mime: String, width: Int, height: Int,
-                   target: SaveTarget = .defaultLocation) -> SavedImage? {
-        let name = ImageExporter.safeName(title.isEmpty ? "DrawGuidance" : title) + "." + file.pathExtension
+                   target: SaveTarget = .defaultLocation, fileName: String? = nil) -> SavedImage? {
+        let name = ImageExporter.safeName(fileName ?? (title.isEmpty ? "DrawGuidance" : title)) + "." + file.pathExtension
         guard let out = try? exporter.moveFile(file, name, target: target) else { return nil }
         let (path, bm) = relative(out.url, target)
         return store.insert(SavedImage(id: 0, canvasLocalId: source, title: title, path: path, bookmark: bm, width: width, height: height,
                                        createdAt: Self.now(), location: out.location, sizeBytes: out.sizeBytes, mime: mime,
                                        defaultLocation: target == .defaultLocation))
+    }
+
+    /// v66 tuvalin hareketli kaydı (canlandırma, zaman atlamalı kayıt, animasyon): istenirse Fotoğraflar'a da eklenir, sonra dosya
+    /// seçilen yere taşınıp Kaydedilenler'e yazılır. Seçilen klasöre yazılamazsa varsayılan yere; o da olmazsa nil.
+    func saveMedia(_ file: URL, _ canvas: CanvasUi, title: String? = nil, format: TimeLapse.Format, width: Int, height: Int,
+                   target: SaveTarget, photos: Bool) async -> SavedImage? {
+        if photos { await withCheckedContinuation { c in OrbitVideo.save(file) { _ in c.resume() } } }
+        func put(_ t: SaveTarget) -> SavedImage? {
+            saveVideo(file, title: title ?? canvas.name, source: canvas.localId, mime: format.mime, width: width, height: height, target: t,
+                      fileName: file.deletingPathExtension().lastPathComponent)
+        }
+        return put(target) ?? (target == .defaultLocation ? nil : put(.defaultLocation))
+    }
+
+    /// v66 dışa aktarılan 3B model ya da 3B şeklin resmi Kaydedilenler'e kopyalanır (dosya paylaşım için yerinde kalır).
+    @discardableResult
+    func saveCopy(_ data: Data, name: String, title: String, source: String, mime: String, width: Int = 0, height: Int = 0,
+                  target: SaveTarget) -> SavedImage? {
+        func put(_ t: SaveTarget) -> SavedImage? {
+            guard let f = try? exporter.write(data, name, subfolder: nil, target: t) else { return nil }
+            let (path, bm) = relative(f.url, t)
+            return store.insert(SavedImage(id: 0, canvasLocalId: source, title: title, path: path, bookmark: bm, width: width, height: height,
+                                           createdAt: Self.now(), location: f.location, sizeBytes: f.sizeBytes, mime: mime, defaultLocation: t == .defaultLocation))
+        }
+        return put(target) ?? (target == .defaultLocation ? nil : put(.defaultLocation))
     }
 
     /// v51 başka cihazdan alınan resmi (PNG, JPEG, WEBP) olduğu gibi Kaydedilenler'e yazar.
@@ -137,11 +171,11 @@ final class ImagesRepository {
                                        defaultLocation: true))
     }
 
-    /// v56 aşama 9 belge kaydı (varsayılan yer).
-    func recordDoc(_ canvas: CanvasUi, _ file: ExportedFile, _ mime: String) { record(canvas, file, mime, .defaultLocation) }
+    /// v56 aşama 9 belge kaydı.
+    func recordDoc(_ canvas: CanvasUi, _ file: ExportedFile, _ mime: String, _ target: SaveTarget) { record(canvas, file, mime, target) }
 
-    private func record(_ canvas: CanvasUi, _ file: ExportedFile, _ mime: String, _ target: SaveTarget) {
-        let (path, bm) = relative(file.url, target)
+    private func record(_ canvas: CanvasUi, _ file: ExportedFile, _ mime: String, _ target: SaveTarget, subfolder: Bool = false) {
+        let (path, bm) = relative(file.url, target, subfolder: subfolder)
         store.insert(SavedImage(id: 0, canvasLocalId: canvas.localId, title: canvas.name, path: path, bookmark: bm, width: canvas.width,
                                 height: canvas.height, createdAt: Self.now(), location: file.location, sizeBytes: file.sizeBytes, mime: mime,
                                 defaultLocation: target == .defaultLocation))
@@ -166,7 +200,7 @@ final class ImagesRepository {
             guard let first = list.first else { throw ExportError.failed }
             file = ExportedFile(url: first.url, location: first.location, sizeBytes: list.reduce(0) { $0 + $1.sizeBytes })
         }
-        record(canvas, file, options.cmykFormat.mime, options.allPages && canvas.pageCount > 1 ? .defaultLocation : options.target)
+        record(canvas, file, options.cmykFormat.mime, options.target, subfolder: options.cmykFormat != .PDF && options.allPages && canvas.pageCount > 1)
         return file
     }
 

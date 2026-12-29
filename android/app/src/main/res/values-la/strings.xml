@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artisticum</string>
     <string name="canvas_kind_badge_simple_notes">Notae simplices</string>
     <string name="canvas_kind_badge_kids">Pueri</string>
-    <string name="drawing_group_simple">Delineatio artis</string>
+    <string name="drawing_group_simple">Delineationes simplices</string>
     <string name="drawing_group_simple_hint">Unum menu in summo, cum paucis optionibus facile intellegendis.</string>
     <string name="drawing_group_advanced">Delineatio provecta</string>
     <string name="drawing_group_advanced_hint">Omnia instrumenta, modi et munera AI.</string>
-    <string name="home_new_simple">Delineatio artis</string>
+    <string name="home_new_simple">Delineationes simplices</string>
     <string name="home_new_advanced">Delineatio provecta</string>
     <string name="home_kind_simple_art">Delineatio Artis</string>
     <string name="home_kind_simple_notes">Notae simplices</string>

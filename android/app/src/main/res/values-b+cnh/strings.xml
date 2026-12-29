@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Pungsan</string>
     <string name="canvas_kind_badge_simple_notes">Caṭial fawi</string>
     <string name="canvas_kind_badge_kids">Naulek</string>
-    <string name="drawing_group_simple">Pungsan suamnak</string>
+    <string name="drawing_group_simple">Hmanthlak sawhkhawh pawl</string>
     <string name="drawing_group_simple_hint">A cunglei ah menu pakhat, fawi tein theih khawhmi duhthlan tlawmte he.</string>
     <string name="drawing_group_advanced">A thukmi suamnak</string>
     <string name="drawing_group_advanced_hint">Hriamnam, lamphung le AI thilri vialte.</string>
-    <string name="home_new_simple">Pungsan suamnak</string>
+    <string name="home_new_simple">Hmanthlak sawhkhawh pawl</string>
     <string name="home_new_advanced">A thukmi suamnak</string>
     <string name="home_kind_simple_art">Pungsan Suamnak</string>
     <string name="home_kind_simple_notes">Caṭial fawi</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ti fango bibe</string>
     <string name="canvas_kind_badge_simple_notes">Akete note</string>
     <string name="canvas_kind_badge_kids">Amolenge</string>
-    <string name="drawing_group_simple">Dessin ti fango bibe</string>
+    <string name="drawing_group_simple">Akete dessin</string>
     <string name="drawing_group_simple_hint">Menu oko gi na nduzu, na aye kete so yâ ni ayeke polele.</string>
     <string name="drawing_group_advanced">Dessin so akono</string>
     <string name="drawing_group_advanced_hint">A-outil kue, a-mode kue, na akode ti AI.</string>
-    <string name="home_new_simple">Dessin ti fango bibe</string>
+    <string name="home_new_simple">Akete dessin</string>
     <string name="home_new_advanced">Dessin so akono</string>
     <string name="home_kind_simple_art">Dessin ti fango bibe</string>
     <string name="home_kind_simple_notes">Akete note</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistic</string>
     <string name="canvas_kind_badge_simple_notes">Notițe simple</string>
     <string name="canvas_kind_badge_kids">Copii</string>
-    <string name="drawing_group_simple">Desen artistic</string>
+    <string name="drawing_group_simple">Desene simple</string>
     <string name="drawing_group_simple_hint">Un singur meniu în partea de sus, cu puține opțiuni ușor de înțeles.</string>
     <string name="drawing_group_advanced">Desen avansat</string>
     <string name="drawing_group_advanced_hint">Toate instrumentele, modurile și funcțiile AI.</string>
-    <string name="home_new_simple">Desen artistic</string>
+    <string name="home_new_simple">Desene simple</string>
     <string name="home_new_advanced">Desen avansat</string>
     <string name="home_kind_simple_art">Desen artistic</string>
     <string name="home_kind_simple_notes">Notițe simple</string>

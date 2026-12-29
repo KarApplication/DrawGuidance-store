@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Kënschtleresch</string>
     <string name="canvas_kind_badge_simple_notes">Einfach Notizen</string>
     <string name="canvas_kind_badge_kids">Kanner</string>
-    <string name="drawing_group_simple">Kënschtleresch Zeechnung</string>
+    <string name="drawing_group_simple">Einfach Zeechnungen</string>
     <string name="drawing_group_simple_hint">En eenzege Menü uewen, mat e puer, einfach ze verstännegen Optiounen.</string>
     <string name="drawing_group_advanced">Erweiterte Zeechnung</string>
     <string name="drawing_group_advanced_hint">All Tools, Modi an KI-Funktiounen.</string>
-    <string name="home_new_simple">Kënschtleresch Zeechnung</string>
+    <string name="home_new_simple">Einfach Zeechnungen</string>
     <string name="home_new_advanced">Erweiterte Zeechnung</string>
     <string name="home_kind_simple_art">Kënschtleresch Zeechnung</string>
     <string name="home_kind_simple_notes">Einfach Notizen</string>

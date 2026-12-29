@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">藝術</string>
     <string name="canvas_kind_badge_simple_notes">簡易筆記</string>
     <string name="canvas_kind_badge_kids">兒童</string>
-    <string name="drawing_group_simple">藝術繪圖</string>
+    <string name="drawing_group_simple">簡易繪圖</string>
     <string name="drawing_group_simple_hint">頂部單一選單，選項簡潔易懂。</string>
     <string name="drawing_group_advanced">進階繪圖</string>
     <string name="drawing_group_advanced_hint">所有工具、模式和 AI 功能。</string>
-    <string name="home_new_simple">藝術繪圖</string>
+    <string name="home_new_simple">簡易繪圖</string>
     <string name="home_new_advanced">進階繪圖</string>
     <string name="home_kind_simple_art">藝術繪圖</string>
     <string name="home_kind_simple_notes">簡易筆記</string>
@@ -4285,7 +4285,7 @@
     <string name="v64_pa_now">立即</string>
     <string name="v64_pa_delay_s">%1$d 秒後</string>
     <string name="v64_pa_save">儲存</string>
-    <string name="v64_pa_saved">Saved to the gallery: %1$s (%2$d percent smaller)</string>
+    <string name="v64_pa_saved">已儲存到相簿：%1$s（縮小百分之 %2$d）</string>
     <string name="v64_pa_saved_n">已儲存 %1$d 個檔案至圖庫：%2$s</string>
     <string name="v64_pa_too_big">已儲存，但即使是最小設定也無法符合 %1$d MB 的限制 (%2$s)。請縮短持續時間或將頁面儲存為個別檔案。</string>
     <string name="v64_pa_failed">無法儲存動畫</string>

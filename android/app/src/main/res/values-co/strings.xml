@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artisticu</string>
     <string name="canvas_kind_badge_simple_notes">Note simplici</string>
     <string name="canvas_kind_badge_kids">Zitelli</string>
-    <string name="drawing_group_simple">Disegnu artisticu</string>
+    <string name="drawing_group_simple">Disegni semplici</string>
     <string name="drawing_group_simple_hint">Un menu unicu in altu, cù poche opzioni faciule da capì.</string>
     <string name="drawing_group_advanced">Disegnu avanzatu</string>
     <string name="drawing_group_advanced_hint">Tutti l\'arnesi, i modi è e funzioni AI.</string>
-    <string name="home_new_simple">Disegnu artisticu</string>
+    <string name="home_new_simple">Disegni semplici</string>
     <string name="home_new_advanced">Disegnu avanzatu</string>
     <string name="home_kind_simple_art">Disegnu artisticu</string>
     <string name="home_kind_simple_notes">Note simplici</string>

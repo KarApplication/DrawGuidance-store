@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">ສິລະປະ</string>
     <string name="canvas_kind_badge_simple_notes">ບັນທຶກແບບງ່າຍ</string>
     <string name="canvas_kind_badge_kids">ເດັກນ້ອຍ</string>
-    <string name="drawing_group_simple">ຮູບແຕ້ມສິລະປະ</string>
+    <string name="drawing_group_simple">ຮູບແຕ້ມແບບງ່າຍດາຍ</string>
     <string name="drawing_group_simple_hint">ເມນູດຽວຢູ່ດ້ານເທິງ, ມີຕົວເລືອກໜ້ອຍ ແລະ ເຂົ້າໃຈງ່າຍ.</string>
     <string name="drawing_group_advanced">ຮູບແຕ້ມຂັ້ນສູງ</string>
     <string name="drawing_group_advanced_hint">ເຄື່ອງມື, ໂໝດ, ແລະ ຄຸນສົມບັດ AI ທັງໝົດ.</string>
-    <string name="home_new_simple">ຮູບແຕ້ມສິລະປະ</string>
+    <string name="home_new_simple">ຮູບແຕ້ມແບບງ່າຍດາຍ</string>
     <string name="home_new_advanced">ຮູບແຕ້ມຂັ້ນສູງ</string>
     <string name="home_kind_simple_art">ຮູບແຕ້ມສິລະປະ</string>
     <string name="home_kind_simple_notes">ບັນທຶກແບບງ່າຍ</string>

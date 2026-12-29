@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Konstnärlig</string>
     <string name="canvas_kind_badge_simple_notes">Enkla anteckningar</string>
     <string name="canvas_kind_badge_kids">Barn</string>
-    <string name="drawing_group_simple">Konstnärlig teckning</string>
+    <string name="drawing_group_simple">Enkla teckningar</string>
     <string name="drawing_group_simple_hint">En enkel meny högst upp, med få och lättförståeliga alternativ.</string>
     <string name="drawing_group_advanced">Avancerad teckning</string>
     <string name="drawing_group_advanced_hint">Alla verktyg, lägen och AI-funktioner.</string>
-    <string name="home_new_simple">Konstnärlig teckning</string>
+    <string name="home_new_simple">Enkla teckningar</string>
     <string name="home_new_advanced">Avancerad teckning</string>
     <string name="home_kind_simple_art">Konstnärlig teckning</string>
     <string name="home_kind_simple_notes">Enkla anteckningar</string>

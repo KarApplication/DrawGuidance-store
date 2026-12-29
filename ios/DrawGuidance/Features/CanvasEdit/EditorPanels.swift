@@ -16,16 +16,27 @@ struct SaveSheet: View {
     @State private var tlSeconds = 10
     @State private var tlGif = false
     @State private var tlSide = 1080
+    /// v66 bütün sekmelerin kayıt yeri (seçilen klasör hatırlanır) ve videonun Fotoğraflar'a da eklenmesi.
+    @State private var target = SavedFolder.current
+    @AppStorage("save.photos") private var photos = true
 
     var body: some View {
         NavigationStack {
             Form {
                 let tabs = vm.saveTabs()
                 if tabs.count > 1 {
-                    Picker("", selection: $tab) {
-                        ForEach(tabs, id: \.self) { t in Text(Self.tabTitle(t)).tag(t) }
+                    // v66 yedi sekme telefonda bölmeli seçiciye sığmıyordu (yazılar "…" oluyordu): yana kayan düğmeler
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(tabs, id: \.self) { t in
+                                Button(Self.tabTitle(t)) { tab = t }
+                                    .buttonStyle(.bordered).buttonBorderShape(.capsule)
+                                    .tint(t == tab ? .accentColor : .secondary)
+                                    .accessibilityAddTraits(t == tab ? .isSelected : [])
+                                    .accessibilityIdentifier("save_tab_\(t)")
+                            }
+                        }
                     }
-                    .pickerStyle(.segmented)
                 }
                 switch tab {
                 case .IMAGE: imageSection
@@ -34,7 +45,7 @@ struct SaveSheet: View {
                 case .SVG: docSection(.SVG)
                 case .PSD: docSection(.PSD)
                 case .DXF: docSection(.DXF)
-                case .PAGE_ANIM: PageAnimSection(ctl: vm.pageAnim, pageCount: vm.store.canvas?.pageCount ?? 1, hasPdf: vm.saveTabs().contains(.PDF), name: $docName) { tab = $0 }
+                case .PAGE_ANIM: PageAnimSection(ctl: vm.pageAnim, pageCount: vm.store.canvas?.pageCount ?? 1, hasPdf: vm.saveTabs().contains(.PDF), name: $docName, target: $target, photos: $photos) { tab = $0 }
                 case .TIMELAPSE: timeLapseSection
                 }
             }
@@ -56,9 +67,10 @@ struct SaveSheet: View {
             LabeledContent("×\(String(format: "%.1f", scale))") { Slider(value: $scale, in: 0.5...4, step: 0.5) }
             if vm.store.canvas?.kind.paged == true { Toggle(L("save_all_pages", vm.store.canvas?.pageCount ?? 1), isOn: $allPages) }
             Toggle(L("save_include_guides"), isOn: $includeGuides)
+            SaveLocationRow(target: $target)
             Button {
                 guard var o = images.saveOptions else { return }
-                o.format = format; o.scale = Float(scale); o.allPages = allPages; o.includeGuides = includeGuides
+                o.format = format; o.scale = Float(scale); o.allPages = allPages; o.includeGuides = includeGuides; o.target = target
                 images.saveAsImage(o)
             } label: {
                 if images.save == .saving { ProgressView() } else { Label(L("save_button"), systemImage: "square.and.arrow.down") }
@@ -67,28 +79,38 @@ struct SaveSheet: View {
         }
         if case let .saved(list) = images.save, let repo = EditorDependencies.shared.images {
             Section {
-                ForEach(list) { img in
-                    ShareLink(item: repo.url(img)) { Label(img.title, systemImage: "square.and.arrow.up") }
-                }
+                ForEach(list) { SavedFileRow(image: $0, url: repo.url($0)) }
             }
         }
-        if images.save == .failed { Text("⚠︎").foregroundStyle(.red) }
+        if images.save == .failed { Text(L("image_save_failed")).foregroundStyle(.red) }
     }
 
     @ViewBuilder private var pdfSection: some View {
         Section {
+            SaveLocationRow(target: $target)
             Button {
                 images.openPdfDialog()
-                images.exportPdf(images.pdfOptions)
+                var o = images.pdfOptions
+                o?.target = target
+                images.exportPdf(o)
             } label: {
                 if images.pdf == .exporting { ProgressView() } else { Label("PDF", systemImage: "doc.richtext") }
             }
             .accessibilityIdentifier("save_pdf")
             switch images.pdf {
-            case let .done(f), let .printDone(f): ShareLink(item: f.url) { Label(f.location, systemImage: "square.and.arrow.up") }
-            case .failed: Text("⚠︎").foregroundStyle(.red)
+            case let .done(f), let .printDone(f): savedFile(f)
+            case .failed: Text(L("pdf_failed")).foregroundStyle(.red)
             default: EmptyView()
             }
+        }
+    }
+
+    /// Kaydedilen belgenin yeri ve Paylaş (seçilen klasördeki dosya okuma izniyle açılan adresinden).
+    @ViewBuilder private func savedFile(_ f: ExportedFile) -> some View {
+        if let repo = EditorDependencies.shared.images, let i = repo.store.images.first(where: { ($0.path as NSString).lastPathComponent == f.url.lastPathComponent }) {
+            SavedFileRow(image: i, url: repo.url(i))
+        } else {
+            ShareLink(item: f.url) { Label(f.location, systemImage: "square.and.arrow.up") }
         }
     }
 
@@ -111,16 +133,16 @@ struct SaveSheet: View {
             Text(L(format == .SVG ? "v56_save_svg_hint" : format == .PSD ? "v56_save_psd_hint" : "v56_save_dxf_hint"))
                 .font(.footnote).foregroundStyle(.secondary)
             TextField(L("v56_save_file_name"), text: $docName)
-            Text(L("v56_save_location", v40.documentLocation)).font(.caption).foregroundStyle(.secondary)
+            SaveLocationRow(target: $target)
             Button {
-                v40.exportDoc(format, docName)
+                v40.exportDoc(format, docName, target: target)
             } label: {
                 if v40.doc == .exporting { ProgressView() } else { Label(L("v56_save_as", format.rawValue), systemImage: "square.and.arrow.down") }
             }
             .accessibilityIdentifier("v56_doc_save_button")
             switch v40.doc {
             case let .done(f, skipped):
-                ShareLink(item: f.url) { Label(f.location, systemImage: "square.and.arrow.up") }
+                savedFile(f)
                 if skipped > 0 { Text(L("v56_doc_dxf_skipped", skipped)).font(.caption).foregroundStyle(.secondary) }
             case .failed: Text(L("v56_doc_failed")).foregroundStyle(.red)
             default: EmptyView()
@@ -153,6 +175,8 @@ struct SaveSheet: View {
             }
             Text(L("v59_tl_px", size.0, size.1)).font(.caption).foregroundStyle(.secondary)
             TextField(L("v56_save_file_name"), text: $docName)
+            SaveLocationRow(target: $target)
+            Toggle(L("v59b_sk_video_photos"), isOn: $photos).accessibilityIdentifier("tl_photos")
             if !v40.hasTimeLapseContent { Text(L("v59_tl_empty")).font(.caption).foregroundStyle(.red) }
             switch v40.timeLapse {
             case let .exporting(p):
@@ -160,17 +184,15 @@ struct SaveSheet: View {
                 Text(L("v59_tl_progress", Int(p * 100))).font(.caption).foregroundStyle(.secondary)
                 Button(L("v59_tl_stop"), role: .destructive) { v40.cancelTimeLapse() }.accessibilityIdentifier("tl_stop")
             default:
-                Button { v40.exportTimeLapse(options, docName) } label: {
+                Button { v40.exportTimeLapse(options, docName, target: target, photos: photos) } label: {
                     Label(L("v59_tl_save"), systemImage: "film")
                 }
                 .disabled(!v40.hasTimeLapseContent)
                 .accessibilityIdentifier("tl_save")
             }
             switch v40.timeLapse {
-            case let .done(url, saved):
-                if saved { Text(L("v59_tl_saved", ByteCountFormatter.string(fromByteCount: Int64((try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0), countStyle: .file))).font(.caption) }
-                ShareLink(item: url) { Label(L("v59_tl_share"), systemImage: "square.and.arrow.up") }
-                    .accessibilityIdentifier("tl_share")
+            case let .done(saved):
+                if let repo = EditorDependencies.shared.images { SavedFileRow(image: saved, url: repo.url(saved), id: "tl_share") }
             case .failed: Text(L("v59_tl_failed")).foregroundStyle(.red)
             case .cancelled: Text(L("v59_tl_cancelled")).foregroundStyle(.secondary)
             default: EmptyView()
@@ -180,16 +202,17 @@ struct SaveSheet: View {
 
     @ViewBuilder private var cbzSection: some View {
         Section {
+            SaveLocationRow(target: $target)
             Button {
                 v40.openCbz()
-                if let o = v40.cbzOptions { v40.exportCbz(o) }
+                if var o = v40.cbzOptions { o.target = target; v40.exportCbz(o) }
             } label: {
                 if v40.cbz == .exporting { ProgressView() } else { Label("CBZ", systemImage: "books.vertical") }
             }
             .accessibilityIdentifier("save_cbz")
             switch v40.cbz {
-            case let .done(f), let .printDone(f): ShareLink(item: f.url) { Label(f.location, systemImage: "square.and.arrow.up") }
-            case .failed: Text("⚠︎").foregroundStyle(.red)
+            case let .done(f), let .printDone(f): savedFile(f)
+            case .failed: Text(L("v40_cbz_failed")).foregroundStyle(.red)
             default: EmptyView()
             }
         }

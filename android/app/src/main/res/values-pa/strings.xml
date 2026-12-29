@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">ਕਲਾਤਮਕ</string>
     <string name="canvas_kind_badge_simple_notes">ਸਧਾਰਨ ਨੋਟ</string>
     <string name="canvas_kind_badge_kids">ਬੱਚੇ</string>
-    <string name="drawing_group_simple">ਕਲਾਤਮਕ ਡਰਾਇੰਗ</string>
+    <string name="drawing_group_simple">ਸਧਾਰਨ ਡਰਾਇੰਗਾਂ</string>
     <string name="drawing_group_simple_hint">ਸਿਖਰ \'ਤੇ ਇੱਕ ਸਿੰਗਲ ਮੀਨੂ, ਕੁਝ, ਸਮਝਣ ਵਿੱਚ ਆਸਾਨ ਵਿਕਲਪਾਂ ਦੇ ਨਾਲ।</string>
     <string name="drawing_group_advanced">ਐਡਵਾਂਸਡ ਡਰਾਇੰਗ</string>
     <string name="drawing_group_advanced_hint">ਸਾਰੇ ਟੂਲ, ਮੋਡ ਅਤੇ AI ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ।</string>
-    <string name="home_new_simple">ਕਲਾਤਮਕ ਡਰਾਇੰਗ</string>
+    <string name="home_new_simple">ਸਧਾਰਨ ਡਰਾਇੰਗਾਂ</string>
     <string name="home_new_advanced">ਐਡਵਾਂਸਡ ਡਰਾਇੰਗ</string>
     <string name="home_kind_simple_art">ਕਲਾਤਮਕ ਡਰਾਇੰਗ</string>
     <string name="home_kind_simple_notes">ਸਧਾਰਨ ਨੋਟ</string>

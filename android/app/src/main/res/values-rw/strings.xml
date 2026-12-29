@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ubuhanzi</string>
     <string name="canvas_kind_badge_simple_notes">Inoti zoroshye</string>
     <string name="canvas_kind_badge_kids">Abana</string>
-    <string name="drawing_group_simple">Gushushanya k\'ubuhanzi</string>
+    <string name="drawing_group_simple">Ibishushanyo byoroshye</string>
     <string name="drawing_group_simple_hint">Meni imwe hejuru, ifite amahitamo make kandi yoroshye gusobanukirwa.</string>
     <string name="drawing_group_advanced">Gushushanya kugezweho</string>
     <string name="drawing_group_advanced_hint">Ibikoresho byose, uburyo bwose, n\'ibiranga AI.</string>
-    <string name="home_new_simple">Gushushanya k\'ubuhanzi</string>
+    <string name="home_new_simple">Ibishushanyo byoroshye</string>
     <string name="home_new_advanced">Gushushanya kugezweho</string>
     <string name="home_kind_simple_art">Gushushanya k\'ubuhanzi</string>
     <string name="home_kind_simple_notes">Inoti zoroshye</string>

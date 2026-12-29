@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Seni</string>
     <string name="canvas_kind_badge_simple_notes">Catatan mura</string>
     <string name="canvas_kind_badge_kids">Dakdanak</string>
-    <string name="drawing_group_simple">Panggombaron seni</string>
+    <string name="drawing_group_simple">Angka gombar na mura</string>
     <string name="drawing_group_simple_hint">Sada menu di ginjang, dohot pillitan na otik jala mura diantusi.</string>
     <string name="drawing_group_advanced">Panggombaron na maju</string>
     <string name="drawing_group_advanced_hint">Sude ulaula, mode, dohot fitur AI.</string>
-    <string name="home_new_simple">Panggombaron seni</string>
+    <string name="home_new_simple">Angka gombar na mura</string>
     <string name="home_new_advanced">Panggombaron na maju</string>
     <string name="home_kind_simple_art">Gombar Seni</string>
     <string name="home_kind_simple_notes">Catatan mura</string>

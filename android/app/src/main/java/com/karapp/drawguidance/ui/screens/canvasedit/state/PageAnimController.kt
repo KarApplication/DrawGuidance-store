@@ -29,7 +29,7 @@ class PageAnimController(
     sealed interface State {
         data object Idle : State
         data class Exporting(val progress: Float) : State
-        data class Done(val uris: List<String?>, val result: PageAnimExport.Result, val mime: String) : State
+        data class Done(val saved: List<ImagesRepository.SavedMedia>, val result: PageAnimExport.Result, val mime: String) : State
         data object Failed : State
         data object Cancelled : State
     }
@@ -64,6 +64,7 @@ class PageAnimController(
 
     /** Kaydet sekmesi açılınca: şekiller yeniden okunur, daha önceki ayarlar korunur. */
     fun refresh() {
+        if (_state.value is State.Failed) dismiss()
         val settings = played()
         val c = store.canvas.value ?: return
         val old = _ui.value.items.values.flatten().associateBy { it.id }
@@ -124,16 +125,19 @@ class PageAnimController(
         }
     }
 
-    fun export(fileName: String) {
+    /** Varsayılan kayıt yeri (gösterilen). */
+    fun locationLabel(mime: String): String = images.mediaLocationLabel(mime)
+
+    fun export(fileName: String, target: com.karapp.drawguidance.data.images.SaveTarget = com.karapp.drawguidance.data.images.SaveTarget.Default) {
         val c = store.canvas.value ?: return; val o = request(fileName) ?: return
         if (_state.value is State.Exporting) return
         guess?.cancel(); cancel = false; _state.value = State.Exporting(0f)
         host.scope.launch {
             var shown = -1
             _state.value = try {
-                val r = images.exportPageAnim(c, o, progress = { p -> val pct = (p * 100).toInt(); if (pct != shown) { shown = pct; _state.value = State.Exporting(p) } }, cancelled = { cancel })
+                val r = images.exportPageAnim(c, o, target, progress = { p -> val pct = (p * 100).toInt(); if (pct != shown) { shown = pct; _state.value = State.Exporting(p) } }, cancelled = { cancel })
                 if (r == null) State.Cancelled else State.Done(r.second, r.first, o.format.mime)
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
                 com.karapp.drawguidance.diagnostics.AppLog.e("PageAnim", "Sayfa canlandırması yazılamadı", e, userVisible = true)
                 State.Failed

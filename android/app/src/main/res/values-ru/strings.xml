@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Арт</string>
     <string name="canvas_kind_badge_simple_notes">Простая заметка</string>
     <string name="canvas_kind_badge_kids">Детский</string>
-    <string name="drawing_group_simple">Художественное рисование</string>
+    <string name="drawing_group_simple">Простые рисунки</string>
     <string name="drawing_group_simple_hint">Одно меню вверху, мало понятных параметров.</string>
     <string name="drawing_group_advanced">Расширенное рисование</string>
     <string name="drawing_group_advanced_hint">Все инструменты, режимы и функции ИИ.</string>
-    <string name="home_new_simple">Художественное рисование</string>
+    <string name="home_new_simple">Простые рисунки</string>
     <string name="home_new_advanced">Расширенное рисование</string>
     <string name="home_kind_simple_art">Художественное рисование</string>
     <string name="home_kind_simple_notes">Простая заметка</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Sanatsal</string>
     <string name="canvas_kind_badge_simple_notes">Basit notlar</string>
     <string name="canvas_kind_badge_kids">Çocuk</string>
-    <string name="drawing_group_simple">Sanatsal çizim</string>
+    <string name="drawing_group_simple">Sadə rəsmlər</string>
     <string name="drawing_group_simple_hint">Üstte, az sayıda ve anlaşılması kolay seçenekler içeren tek bir menü.</string>
     <string name="drawing_group_advanced">Gelişmiş çizim</string>
     <string name="drawing_group_advanced_hint">Tüm araçlar, modlar ve yapay zeka özellikleri.</string>
-    <string name="home_new_simple">Sanatsal çizim</string>
+    <string name="home_new_simple">Sadə rəsmlər</string>
     <string name="home_new_advanced">Gelişmiş çizim</string>
     <string name="home_kind_simple_art">Sanatsal Çizim</string>
     <string name="home_kind_simple_notes">Basit notlar</string>

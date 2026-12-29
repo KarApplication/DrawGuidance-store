@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Nghệ thuật</string>
     <string name="canvas_kind_badge_simple_notes">Ghi chú đơn giản</string>
     <string name="canvas_kind_badge_kids">Trẻ em</string>
-    <string name="drawing_group_simple">Vẽ nghệ thuật</string>
+    <string name="drawing_group_simple">Hình vẽ đơn giản</string>
     <string name="drawing_group_simple_hint">Một menu duy nhất ở trên cùng, với ít tùy chọn và dễ hiểu.</string>
     <string name="drawing_group_advanced">Vẽ nâng cao</string>
     <string name="drawing_group_advanced_hint">Tất cả công cụ, chế độ và tính năng AI.</string>
-    <string name="home_new_simple">Vẽ nghệ thuật</string>
+    <string name="home_new_simple">Hình vẽ đơn giản</string>
     <string name="home_new_advanced">Vẽ nâng cao</string>
     <string name="home_kind_simple_art">Vẽ nghệ thuật</string>
     <string name="home_kind_simple_notes">Ghi chú đơn giản</string>

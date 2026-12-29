@@ -28,7 +28,7 @@ enum PageAnimExport {
     struct Estimate: Equatable { let bytes: Int, width: Int, height: Int, seconds: Double, side: Int, fps: Int }
 
     /// `before`: aynı kareler küçültmesiz yazılsaydı yaklaşık boyut. `fits` false: en küçük ayar bile hedefe sığmadı.
-    struct Result: Equatable { let files: [URL], bytes: Int, before: Int, side: Int, fps: Int, fits: Bool }
+    struct Result: Equatable { let files: [URL], bytes: Int, before: Int, side: Int, fps: Int, fits: Bool, width: Int, height: Int }
 
     /// Bir dosyaya girecek sayfaların karelerini çizer.
     private final class Source {
@@ -150,7 +150,8 @@ enum PageAnimExport {
             files.append(out); bytes += length(out)
         }
         progress(1)
-        return Result(files: files, bytes: bytes, before: before, side: side, fps: fps, fits: fits)
+        let size = Source(exporter, canvas, o, list[list.count - 1], side, fps)
+        return Result(files: files, bytes: bytes, before: before, side: side, fps: fps, fits: fits, width: size.w, height: size.h)
     }
 
     static func length(_ url: URL) -> Int { (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int) ?? 0 }
@@ -174,7 +175,7 @@ extension ImagesRepository {
         return PageAnimExport.estimate(exporter, canvas, o, cancelled: cancelled)
     }
 
-    /// v64 F7 sayfa(lar)ı canlandırmalarıyla yazar (Fotoğraflar'a eklemeyi çağıran yapar).
+    /// v64 F7 sayfa(lar)ı canlandırmalarıyla yazar (kayıt yerine koymayı çağıran yapar).
     nonisolated func exportPageAnim(_ canvas: CanvasUi, _ o: PageAnimExport.Options, progress: (Float) -> Void, cancelled: () -> Bool) -> PageAnimExport.Result? {
         assets.ensureLoaded(canvas)
         return PageAnimExport.encode(exporter, canvas, o, progress: progress, cancelled: cancelled)

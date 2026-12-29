@@ -72,7 +72,7 @@ fun ImageSaveOptionsDialog(
     // v40 baskıya hazır (CMYK) kayıt ve kaydetme yeri
     var cmyk by remember { mutableStateOf(initial.cmyk) }
     var cmykFormat by remember { mutableStateOf(initial.cmykFormat) }
-    var target by remember { mutableStateOf(initial.target) }
+    var target by com.karapp.drawguidance.ui.components.rememberSaveTarget(initial.target)
     val scales = remember(initial.scale) { (ExportSettings.Scales + initial.scale).distinct().sorted() }
     val (outW, outH) = outputSize(scale)
     val (fullW, fullH) = outputSize(1f)

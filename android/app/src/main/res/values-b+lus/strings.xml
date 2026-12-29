@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Lemziahna</string>
     <string name="canvas_kind_badge_simple_notes">Note awlsam</string>
     <string name="canvas_kind_badge_kids">Naupang</string>
-    <string name="drawing_group_simple">Lemziah thiamna</string>
+    <string name="drawing_group_simple">Lemziah awlsamte</string>
     <string name="drawing_group_simple_hint">Chunglama menu pakhat chauh, hriatthiam awlsam tlemte awm.</string>
     <string name="drawing_group_advanced">Lemziah sang zawk</string>
     <string name="drawing_group_advanced_hint">Hmanrua zawng zawng, mode-te, leh AI theihnate.</string>
-    <string name="home_new_simple">Lemziah thiamna</string>
+    <string name="home_new_simple">Lemziah awlsamte</string>
     <string name="home_new_advanced">Lemziah sang zawk</string>
     <string name="home_kind_simple_art">Lemziah Thiamna</string>
     <string name="home_kind_simple_notes">Note awlsam</string>

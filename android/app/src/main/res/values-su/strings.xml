@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistik</string>
     <string name="canvas_kind_badge_simple_notes">Catetan basajan</string>
     <string name="canvas_kind_badge_kids">Barudak</string>
-    <string name="drawing_group_simple">Gambar artistik</string>
+    <string name="drawing_group_simple">Gambar basajan</string>
     <string name="drawing_group_simple_hint">Hiji ménu di luhur, kalayan pilihan nu saeutik tur gampang kaharti.</string>
     <string name="drawing_group_advanced">Gambar canggih</string>
     <string name="drawing_group_advanced_hint">Sakabéh alat, mode, jeung fitur AI.</string>
-    <string name="home_new_simple">Gambar artistik</string>
+    <string name="home_new_simple">Gambar basajan</string>
     <string name="home_new_advanced">Gambar canggih</string>
     <string name="home_kind_simple_art">Gambar Artistik</string>
     <string name="home_kind_simple_notes">Catetan basajan</string>

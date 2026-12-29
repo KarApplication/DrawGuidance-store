@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Umetniško</string>
     <string name="canvas_kind_badge_simple_notes">Preprosti zapiski</string>
     <string name="canvas_kind_badge_kids">Otroci</string>
-    <string name="drawing_group_simple">Umetniški ris</string>
+    <string name="drawing_group_simple">Preproste risbe</string>
     <string name="drawing_group_simple_hint">En sam meni na vrhu z malo in preprosto razumljivimi možnostmi.</string>
     <string name="drawing_group_advanced">Napredno risanje</string>
     <string name="drawing_group_advanced_hint">Vsa orodja, načini in funkcije umetne inteligence.</string>
-    <string name="home_new_simple">Umetniški ris</string>
+    <string name="home_new_simple">Preproste risbe</string>
     <string name="home_new_advanced">Napredno risanje</string>
     <string name="home_kind_simple_art">Umetniško risanje</string>
     <string name="home_kind_simple_notes">Preprosti zapiski</string>

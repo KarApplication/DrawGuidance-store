@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">მხატვრული</string>
     <string name="canvas_kind_badge_simple_notes">მარტივი შენიშვნები</string>
     <string name="canvas_kind_badge_kids">ბავშვები</string>
-    <string name="drawing_group_simple">მხატვრული ნახატი</string>
+    <string name="drawing_group_simple">მარტივი ნახატები</string>
     <string name="drawing_group_simple_hint">ერთი მენიუ ზემოთ, მცირე და ადვილად გასაგები ვარიანტებით.</string>
     <string name="drawing_group_advanced">მოწინავე ხატვა</string>
     <string name="drawing_group_advanced_hint">ყველა ინსტრუმენტი, რეჟიმი და AI ფუნქცია.</string>
-    <string name="home_new_simple">მხატვრული ნახატი</string>
+    <string name="home_new_simple">მარტივი ნახატები</string>
     <string name="home_new_advanced">მოწინავე ხატვა</string>
     <string name="home_kind_simple_art">მხატვრული ნახატი</string>
     <string name="home_kind_simple_notes">მარტივი შენიშვნები</string>

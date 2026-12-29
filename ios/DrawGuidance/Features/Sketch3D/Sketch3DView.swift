@@ -181,8 +181,8 @@ struct Sketch3DView: View {
             case .videoSaved:
                 // v59 son teslim: video seçilen yere ve Kaydedilenler'e yazıldı; paylaşım penceresi kendiliğinden açılmaz
                 show(vm.videoSavedAt.map { L("v59b_sk_video_saved_at", $0) } ?? L("sk3_video_saved"))
-            case .modelExported(let url):
-                show(L("v58_sk_model_exported"))
+            case .modelExported(let url, let at):
+                show(at.map { L("v58_sk_model_exported") + " · " + $0 } ?? L("v58_sk_model_exported"))
                 shareURL = url
             }
         }
@@ -1331,18 +1331,8 @@ struct VideoSheet3: View {
     @State private var size = VideoSpec.SIZE_1080
     @State private var transparent = false
     // v59 son teslim: kaydedileceği yer (uygulama klasörü ya da seçilen klasör) ve Fotoğraflar'a ekleme
-    @State private var folder: (bookmark: Data, label: String)? = VideoSheet3.savedFolder()
-    @State private var pickingFolder = false
+    @State private var target = SavedFolder.current
     @State private var photos = true
-    static let FOLDER_KEY = "sketch3d.video_folder", FOLDER_LABEL_KEY = "sketch3d.video_folder_label"
-
-    static func savedFolder() -> (bookmark: Data, label: String)? {
-        let d = UserDefaults.standard
-        guard let bm = d.data(forKey: FOLDER_KEY), let label = d.string(forKey: FOLDER_LABEL_KEY) else { return nil }
-        return (bm, label)
-    }
-
-    private var target: SaveTarget { folder.map { .folder(bookmark: $0.bookmark, label: $0.label) } ?? .defaultLocation }
 
     var body: some View {
         NavigationStack {
@@ -1366,14 +1356,7 @@ struct VideoSheet3: View {
                 Group {
                 Text(L("sk3_video_hint")).font(.callout)
                 Section(L("save_location")) {
-                    Picker(L("save_location"), selection: Binding(get: { folder != nil }, set: { on in
-                        if on { pickingFolder = true } else { folder = nil; UserDefaults.standard.removeObject(forKey: Self.FOLDER_KEY) }
-                    })) {
-                        Text(L("v40_location_default", ImageExporter.FOLDER)).tag(false)
-                        Text(folder?.label ?? L("v40_location_folder")).tag(true)
-                    }
-                    .pickerStyle(.inline).labelsHidden()
-                    .accessibilityIdentifier("sketch3d_video_location")
+                    SaveLocationRow(target: $target)
                     if kind != 3 {
                         Toggle(L("v59b_sk_video_photos"), isOn: $photos).accessibilityIdentifier("sketch3d_video_photos")
                     }
@@ -1420,15 +1403,6 @@ struct VideoSheet3: View {
                 }
                 }
                 .disabled(vm.videoProgress != nil)
-            }
-            .fileImporter(isPresented: $pickingFolder, allowedContentTypes: [.folder]) { r in
-                guard case .success(let url) = r else { return }
-                let ok = url.startAccessingSecurityScopedResource()
-                defer { if ok { url.stopAccessingSecurityScopedResource() } }
-                guard let bm = try? url.bookmarkData() else { return }
-                folder = (bm, url.lastPathComponent)
-                UserDefaults.standard.set(bm, forKey: Self.FOLDER_KEY)
-                UserDefaults.standard.set(url.lastPathComponent, forKey: Self.FOLDER_LABEL_KEY)
             }
             .navigationTitle(L("sk3_video"))
             .navigationBarTitleDisplayMode(.inline)

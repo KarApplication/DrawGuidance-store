@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Zvehunyanzvi</string>
     <string name="canvas_kind_badge_simple_notes">Manotsi akareruka</string>
     <string name="canvas_kind_badge_kids">Vana</string>
-    <string name="drawing_group_simple">Kudhirowa kwehunyanzvi</string>
+    <string name="drawing_group_simple">Mizwalo yo lemukala</string>
     <string name="drawing_group_simple_hint">Menyu imwe chete kumusoro, ine sarudzo shoma uye dziri nyore kunzwisisa.</string>
     <string name="drawing_group_advanced">Kudhirowa kwepamusoro</string>
     <string name="drawing_group_advanced_hint">Maturusi ese, mamodhi, nezvimiro zve AI.</string>
-    <string name="home_new_simple">Kudhirowa kwehunyanzvi</string>
+    <string name="home_new_simple">Mizwalo yo lemukala</string>
     <string name="home_new_advanced">Kudhirowa kwepamusoro</string>
     <string name="home_kind_simple_art">Kudhirowa Kwehunyanzvi</string>
     <string name="home_kind_simple_notes">Manotsi akareruka</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Künstlerisch</string>
     <string name="canvas_kind_badge_simple_notes">Eenfache Notize</string>
     <string name="canvas_kind_badge_kids">Kinner</string>
-    <string name="drawing_group_simple">Künstlerisch zeichne</string>
+    <string name="drawing_group_simple">Einfache Zeichnunge</string>
     <string name="drawing_group_simple_hint">En eensiches Menü owe, mit wenniche, lecht verständliche Optione.</string>
     <string name="drawing_group_advanced">Fortgeschrittenes Zeichne</string>
     <string name="drawing_group_advanced_hint">All Werkzeiche, Moduse un AI-Funktione.</string>
-    <string name="home_new_simple">Künstlerisch zeichne</string>
+    <string name="home_new_simple">Einfache Zeichnunge</string>
     <string name="home_new_advanced">Fortgeschrittenes Zeichne</string>
     <string name="home_kind_simple_art">Künstlerisch Zeichne</string>
     <string name="home_kind_simple_notes">Eenfache Notize</string>

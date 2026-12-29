@@ -60,7 +60,7 @@ fun CbzOptionsSheet(
     var toText by remember { mutableStateOf(count.toString()) }
     var format by remember { mutableStateOf(initial.format) }
     var scale by remember { mutableStateOf(initial.scale) }
-    var target by remember { mutableStateOf(initial.target) }
+    var target by com.karapp.drawguidance.ui.components.rememberSaveTarget(initial.target)
     val from = fromText.toIntOrNull()
     val to = toText.toIntOrNull()
     val rangeValid = pages != PdfPages.RANGE || (from != null && to != null && from in 1..count && to in from..count)

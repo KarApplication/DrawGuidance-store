@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Tsa botswerere</string>
     <string name="canvas_kind_badge_simple_notes">Dintlha tse di bonolo</string>
     <string name="canvas_kind_badge_kids">Bana</string>
-    <string name="drawing_group_simple">Go thala ka botswerere</string>
+    <string name="drawing_group_simple">Dithalo tse di bonolo</string>
     <string name="drawing_group_simple_hint">Meno e le nngwe kwa godimo, e nang le dikgetho tse di seng kae tse di tlhaloganyegang motlhofo.</string>
     <string name="drawing_group_advanced">Go thala go go tseneletseng</string>
     <string name="drawing_group_advanced_hint">Dithulusu tsotlhe, mekgwa, le dikarolo tsa AI.</string>
-    <string name="home_new_simple">Go thala ka botswerere</string>
+    <string name="home_new_simple">Dithalo tse di bonolo</string>
     <string name="home_new_advanced">Go thala go go tseneletseng</string>
     <string name="home_kind_simple_art">Go Thala ka Botswerere</string>
     <string name="home_kind_simple_notes">Dintlha tse di bonolo</string>

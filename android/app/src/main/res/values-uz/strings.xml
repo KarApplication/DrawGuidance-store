@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Badiiy</string>
     <string name="canvas_kind_badge_simple_notes">Oddiy eslatmalar</string>
     <string name="canvas_kind_badge_kids">Bolalar</string>
-    <string name="drawing_group_simple">Badiiy chizma</string>
+    <string name="drawing_group_simple">Oddiy chizmalar</string>
     <string name="drawing_group_simple_hint">Yuqorida bitta menyu, tushunish oson bo‘lgan kam sonli parametrlar bilan.</string>
     <string name="drawing_group_advanced">Kengaytirilgan chizish</string>
     <string name="drawing_group_advanced_hint">Barcha vositalar, rejimlar va AI funksiyalari.</string>
-    <string name="home_new_simple">Badiiy chizma</string>
+    <string name="home_new_simple">Oddiy chizmalar</string>
     <string name="home_new_advanced">Kengaytirilgan chizish</string>
     <string name="home_kind_simple_art">Badiiy chizish</string>
     <string name="home_kind_simple_notes">Oddiy eslatmalar</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Сәнгатьчә</string>
     <string name="canvas_kind_badge_simple_notes">Гади искәрмәләр</string>
     <string name="canvas_kind_badge_kids">Балалар</string>
-    <string name="drawing_group_simple">Сәнгатьчә рәсем</string>
+    <string name="drawing_group_simple">Гади рәсемнәр</string>
     <string name="drawing_group_simple_hint">Өстә бер генә меню, аз санлы, аңлаешлы вариантлар белән.</string>
     <string name="drawing_group_advanced">Алдынгы рәсем</string>
     <string name="drawing_group_advanced_hint">Барлык кораллар, режимнар һәм ЯИ үзенчәлекләре.</string>
-    <string name="home_new_simple">Сәнгатьчә рәсем</string>
+    <string name="home_new_simple">Гади рәсемнәр</string>
     <string name="home_new_advanced">Алдынгы рәсем</string>
     <string name="home_kind_simple_art">Сәнгатьчә рәсем</string>
     <string name="home_kind_simple_notes">Гади искәрмәләр</string>

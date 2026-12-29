@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Noʻeau</string>
     <string name="canvas_kind_badge_simple_notes">Memo maʻalahi</string>
     <string name="canvas_kind_badge_kids">Nā Keiki</string>
-    <string name="drawing_group_simple">Kaha kiʻi noʻeau</string>
+    <string name="drawing_group_simple">Nā kaha kiʻi maʻalahi</string>
     <string name="drawing_group_simple_hint">He papa kuhikuhi hoʻokahi ma luna, me nā koho liʻiliʻi a maʻalahi ke hoʻomaopopo.</string>
     <string name="drawing_group_advanced">Kaha kiʻi loea</string>
     <string name="drawing_group_advanced_hint">Nā mea hana, nā ʻano hana, a me nā hiʻohiʻona AI a pau.</string>
-    <string name="home_new_simple">Kaha kiʻi noʻeau</string>
+    <string name="home_new_simple">Nā kaha kiʻi maʻalahi</string>
     <string name="home_new_advanced">Kaha kiʻi loea</string>
     <string name="home_kind_simple_art">Kaha Kiʻi Noʻeau</string>
     <string name="home_kind_simple_notes">Memo maʻalahi</string>

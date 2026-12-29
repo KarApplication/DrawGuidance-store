@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Eby\'obwengye</string>
     <string name="canvas_kind_badge_simple_notes">Eby\'okwijuka eby\'orwezo</string>
     <string name="canvas_kind_badge_kids">Abaana</string>
-    <string name="drawing_group_simple">Okushaniisa obwengye</string>
+    <string name="drawing_group_simple">Ebishushani ebyorobi</string>
     <string name="drawing_group_simple_hint">Emenyuse emwe aha ruguru, erimu eby\'okutoorana bikye kandi ebyorobi kwetegyereza.</string>
     <string name="drawing_group_advanced">Okushaniisa okw\'aha ruguru</string>
     <string name="drawing_group_advanced_hint">Ebikwato byona, emiringo, n\'ebintu bya AI.</string>
-    <string name="home_new_simple">Okushaniisa obwengye</string>
+    <string name="home_new_simple">Ebishushani ebyorobi</string>
     <string name="home_new_advanced">Okushaniisa okw\'aha ruguru</string>
     <string name="home_kind_simple_art">Okushaniisa Obwengye</string>
     <string name="home_kind_simple_notes">Eby\'okwijuka eby\'orwezo</string>

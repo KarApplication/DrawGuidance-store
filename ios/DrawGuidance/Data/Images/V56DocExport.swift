@@ -56,12 +56,12 @@ enum V56DocExport {
 
 extension ImagesRepository {
     /// v56 aşama 9 SVG / PSD / DXF (Kaydedilenler'e eklenir).
-    func exportDoc(_ canvas: CanvasUi, _ format: DocFormat, _ fileName: String) throws -> V56DocExport.Result {
+    func exportDoc(_ canvas: CanvasUi, _ format: DocFormat, _ fileName: String, target: SaveTarget = .defaultLocation) throws -> V56DocExport.Result {
         assets.ensureLoaded(canvas)
         let (data, skipped) = V56DocExport.bytes(exporter, canvas, format)
         let name = ImageExporter.safeName(fileName.isBlank ? ImageExporter.defaultFileName(canvas.name) : fileName) + "." + format.ext
-        let file = try exporter.write(data, name, subfolder: nil, target: .defaultLocation)
-        recordDoc(canvas, file, format.mime)
+        let file = try exporter.write(data, name, subfolder: nil, target: target)
+        recordDoc(canvas, file, format.mime, target)
         return V56DocExport.Result(file: file, skipped: skipped)
     }
 }

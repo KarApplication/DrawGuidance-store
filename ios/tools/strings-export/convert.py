@@ -4,7 +4,7 @@
 - Uygulamanın içinde yalnız Türkçe ve İngilizce: `Resources/Lang/<dil>.strings.lzfse`, `Resources/i18n/i18n-en.tsv.lzfse`.
 - Öteki diller indirilen paket: `<paket klasörü>/<dil>-<özet>.dglang` (LZFSE ile sıkıştırılmış JSON; biçimi
   `LanguagePackStore.swift` `LanguagePackFile`). Listesi ve SHA-256 özetleri `Resources/Lang/packs.json`. Paketler depoda
-  durmaz; web sitesine (`web/public/lang/`) ve App Store Connect'e buradan üretilip konur.
+  durmaz; sunucunun kovasına (`Dil-Paketleri-Yukle.bat`) ve App Store Connect'e buradan üretilip konur.
 - `.lproj` klasörleri: App Store'un gösterdiği dillerde uygulama adı ve izin metinleri (InfoPlist.strings) ve Info.plist
   `CFBundleLocalizations` listesi. v50'den beri olan 9 dilin Localizable.strings dosyaları elle yazılmıştır, dokunulmaz.
 - Testler için eski 7 dilin paketi `DrawGuidanceTests/Fixtures/LangPacks/`.

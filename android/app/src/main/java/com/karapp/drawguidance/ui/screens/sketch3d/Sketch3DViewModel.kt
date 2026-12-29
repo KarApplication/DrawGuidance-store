@@ -65,7 +65,7 @@ sealed interface SketchEvent {
     /** v56 aşama 12 resim tuvale bırakıldı; ekran o tuvale geçer. */
     data class AddedToCanvas(val canvasId: String) : SketchEvent
     /** v58 B7.7 model dosyası (dokulu GLB) hazır; paylaşılır. */
-    data class ModelExported(val file: java.io.File, val mime: String) : SketchEvent
+    data class ModelExported(val file: java.io.File, val mime: String, val location: String? = null) : SketchEvent
 }
 
 /**
@@ -575,10 +575,17 @@ class Sketch3DViewModel(
                 val safe = m0.name.replace(Regex("[^\\p{L}\\p{N} _-]"), "").ifBlank { "3d" }.take(40)
                 outDir.mkdirs()
                 java.io.File(outDir, "$safe.${if (usdz) "usdz" else "zip"}").also { withContext(Dispatchers.IO) { it.writeBytes(bytes) } }
-            }.onSuccess { _events.emit(SketchEvent.ModelExported(it, if (usdz) "model/vnd.usdz+zip" else "application/zip")) }
+            }.onSuccess { _events.emit(SketchEvent.ModelExported(it, if (usdz) "model/vnd.usdz+zip" else "application/zip", keepModel(m0, it, if (usdz) "model/vnd.usdz+zip" else "application/zip"))) }
                 .onFailure { message(com.karapp.drawguidance.i18n.I18n.trf(MSG_EXPORT_FAILED, it.message ?: it.javaClass.simpleName)) }
         }
     }
+
+    /** v66 dışa aktarılan model kayıt yerine de yazılır ve Kaydedilenler'de görünür; gösterilen konum (yazılamazsa null: paylaşım yine açılır). */
+    private suspend fun keepModel(m: com.karapp.drawguidance.content.model3d.Model3D, file: java.io.File, mime: String): String? =
+        runCatching {
+            val target = org.koin.core.context.GlobalContext.getOrNull()?.getOrNull<com.karapp.drawguidance.data.settings.ExportSettingsStore>()?.lastTarget()
+            images?.saveVideo(file, m.name, "model3d:${m.id}", mime, 0, 0, target ?: com.karapp.drawguidance.data.images.SaveTarget.Default)?.location
+        }.getOrNull()
 
     /** v58 B7.7 dokulu GLB dışa aktarma (görünen katmanlar; dokular PNG olarak gömülür). */
     fun exportGlb(outDir: java.io.File) {
@@ -593,7 +600,7 @@ class Sketch3DViewModel(
                 val safe = m0.name.replace(Regex("[^\\p{L}\\p{N} _-]"), "").ifBlank { "3d" }.take(40)
                 outDir.mkdirs()
                 java.io.File(outDir, "$safe.glb").also { withContext(Dispatchers.IO) { it.writeBytes(bytes) } }
-            }.onSuccess { _events.emit(SketchEvent.ModelExported(it, com.karapp.drawguidance.content.model3d.Gltf3.MIME)) }
+            }.onSuccess { _events.emit(SketchEvent.ModelExported(it, com.karapp.drawguidance.content.model3d.Gltf3.MIME, keepModel(m0, it, com.karapp.drawguidance.content.model3d.Gltf3.MIME))) }
                 .onFailure { message(com.karapp.drawguidance.i18n.I18n.trf(MSG_EXPORT_FAILED, it.message ?: it.javaClass.simpleName)) }
         }
     }

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Faneed</string>
     <string name="canvas_kind_badge_simple_notes">Qoraallo fudud</string>
     <string name="canvas_kind_badge_kids">Carruur</string>
-    <string name="drawing_group_simple">Sawir faneed</string>
+    <string name="drawing_group_simple">Sawirro fudud</string>
     <string name="drawing_group_simple_hint">Menu keliya oo xagga sare ah, oo leh xulashooyin yar oo fudud in la fahmo.</string>
     <string name="drawing_group_advanced">Sawirid horumarsan</string>
     <string name="drawing_group_advanced_hint">Dhammaan aaladaha, hababka, iyo astaamaha AI.</string>
-    <string name="home_new_simple">Sawir faneed</string>
+    <string name="home_new_simple">Sawirro fudud</string>
     <string name="home_new_advanced">Sawirid horumarsan</string>
     <string name="home_kind_simple_art">Sawir Faneed</string>
     <string name="home_kind_simple_notes">Qoraallo fudud</string>

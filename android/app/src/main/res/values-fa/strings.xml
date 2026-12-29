@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">هنری</string>
     <string name="canvas_kind_badge_simple_notes">یادداشت ساده</string>
     <string name="canvas_kind_badge_kids">کودک</string>
-    <string name="drawing_group_simple">طراحی هنری</string>
+    <string name="drawing_group_simple">نقاشی‌های ساده</string>
     <string name="drawing_group_simple_hint">یک منوی تکی در بالا، با گزینه‌های کم و قابل‌فهم.</string>
     <string name="drawing_group_advanced">طراحی پیشرفته</string>
     <string name="drawing_group_advanced_hint">تمام ابزارها، حالت‌ها و ویژگی‌های هوش مصنوعی.</string>
-    <string name="home_new_simple">طراحی هنری</string>
+    <string name="home_new_simple">نقاشی‌های ساده</string>
     <string name="home_new_advanced">طراحی پیشرفته</string>
     <string name="home_kind_simple_art">طراحی هنری</string>
     <string name="home_kind_simple_notes">یادداشت ساده</string>

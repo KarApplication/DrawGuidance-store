@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">At</string>
     <string name="canvas_kind_badge_simple_notes">Simpul not dɛn</string>
     <string name="canvas_kind_badge_kids">Pikin dɛn</string>
-    <string name="drawing_group_simple">At drɔwin</string>
+    <string name="drawing_group_simple">Simpul drɔying dɛn</string>
     <string name="drawing_group_simple_hint">Wan menyu nɔmɔ na di tɔp, wit smɔl chɔys dɛn we izi fɔ ɔndastand.</string>
     <string name="drawing_group_advanced">Advans drɔwin</string>
     <string name="drawing_group_advanced_hint">Ɔl tul dɛn, mod dɛn, ɛn AI fityɔ dɛn.</string>
-    <string name="home_new_simple">At drɔwin</string>
+    <string name="home_new_simple">Simpul drɔying dɛn</string>
     <string name="home_new_advanced">Advans drɔwin</string>
     <string name="home_kind_simple_art">At Drɔwin</string>
     <string name="home_kind_simple_notes">Simpul not dɛn</string>

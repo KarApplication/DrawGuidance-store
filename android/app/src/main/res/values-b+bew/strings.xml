@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistik</string>
     <string name="canvas_kind_badge_simple_notes">Catetan ringkes</string>
     <string name="canvas_kind_badge_kids">Bocah</string>
-    <string name="drawing_group_simple">Gambar artistik</string>
+    <string name="drawing_group_simple">Gambar gampil</string>
     <string name="drawing_group_simple_hint">Cuma satu menu di atas, pilihannya dikit kaga bikin pusing.</string>
     <string name="drawing_group_advanced">Gambar komplit</string>
     <string name="drawing_group_advanced_hint">Semua alat, mode, ama fitur AI.</string>
-    <string name="home_new_simple">Gambar artistik</string>
+    <string name="home_new_simple">Gambar gampil</string>
     <string name="home_new_advanced">Gambar komplit</string>
     <string name="home_kind_simple_art">Gambar Artistik</string>
     <string name="home_kind_simple_notes">Catetan ringkes</string>

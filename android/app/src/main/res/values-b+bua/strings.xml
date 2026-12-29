@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Уран</string>
     <string name="canvas_kind_badge_simple_notes">Энгүүн тэмдэглэл</string>
     <string name="canvas_kind_badge_kids">Үхибүүд</string>
-    <string name="drawing_group_simple">Уран зураг</string>
+    <string name="drawing_group_simple">Энгүүн зурагууд</string>
     <string name="drawing_group_simple_hint">Дээрэ байрлаһан, сөөн бөгөөд ойлгоходо бэлэн сонголттой ганса сэсэсэг.</string>
     <string name="drawing_group_advanced">Нарин зураг</string>
     <string name="drawing_group_advanced_hint">Бүхы зэмсэгүүд, горимууд ба AI боломжонууд.</string>
-    <string name="home_new_simple">Уран зураг</string>
+    <string name="home_new_simple">Энгүүн зурагууд</string>
     <string name="home_new_advanced">Нарин зураг</string>
     <string name="home_kind_simple_art">Уран зураг</string>
     <string name="home_kind_simple_notes">Энгүүн тэмдэглэл</string>

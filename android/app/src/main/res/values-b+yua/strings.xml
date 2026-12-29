@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artístico</string>
     <string name="canvas_kind_badge_simple_notes">Chʼaʼabil tsʼíiboʼob</string>
     <string name="canvas_kind_badge_kids">Mejen paalaloʼob</string>
-    <string name="drawing_group_simple">U bonik artístico</string>
+    <string name="drawing_group_simple">Chichan booniloʼob</string>
     <string name="drawing_group_simple_hint">Junpʼéel menu tu kaʼanlil, yéetel junpʼíit baʼaloʼob chʼaʼabil u naʼataʼal.</string>
     <string name="drawing_group_advanced">Kʼajóolbil bonoʼob</string>
     <string name="drawing_group_advanced_hint">Tuláakal nuʼukuloʼob, bixiloʼob, yéetel baʼaloʼob tiʼ AI.</string>
-    <string name="home_new_simple">U bonik artístico</string>
+    <string name="home_new_simple">Chichan booniloʼob</string>
     <string name="home_new_advanced">Kʼajóolbil bonoʼob</string>
     <string name="home_kind_simple_art">Chíikulil Artístico</string>
     <string name="home_kind_simple_notes">Chʼaʼabil tsʼíiboʼob</string>

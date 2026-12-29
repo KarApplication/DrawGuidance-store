@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">艺术</string>
     <string name="canvas_kind_badge_simple_notes">简易笔记</string>
     <string name="canvas_kind_badge_kids">儿童</string>
-    <string name="drawing_group_simple">艺术绘图</string>
+    <string name="drawing_group_simple">简单绘画</string>
     <string name="drawing_group_simple_hint">顶部只有一个菜单，选项少而清晰。</string>
     <string name="drawing_group_advanced">高级绘图</string>
     <string name="drawing_group_advanced_hint">所有工具、模式和 AI 功能。</string>
-    <string name="home_new_simple">艺术绘图</string>
+    <string name="home_new_simple">简单绘画</string>
     <string name="home_new_advanced">高级绘图</string>
     <string name="home_kind_simple_art">艺术绘图</string>
     <string name="home_kind_simple_notes">简易笔记</string>

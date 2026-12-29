@@ -115,7 +115,10 @@ class AnimationController(
 
     @Volatile private var cancel = false
 
-    fun export(format: TimeLapse.Format, maxSide: Int, fileName: String) {
+    /** Varsayılan kayıt yeri (gösterilen). */
+    fun locationLabel(mime: String): String = imagesRepository.mediaLocationLabel(mime)
+
+    fun export(format: TimeLapse.Format, maxSide: Int, fileName: String, target: com.karapp.drawguidance.data.images.SaveTarget = com.karapp.drawguidance.data.images.SaveTarget.Default) {
         val current = store.canvas.value ?: return
         if (_export.value is V40ExportController.TimeLapseState.Exporting) return
         if (frameCount() == 0) return
@@ -125,13 +128,13 @@ class AnimationController(
         host.scope.launch {
             var lastShown = -1
             _export.value = try {
-                val r = imagesRepository.exportAnimation(current, s, format, maxSide, fileName, progress = { p ->
+                val r = imagesRepository.exportAnimation(current, s, format, maxSide, fileName, target, progress = { p ->
                     val pct = (p * 100).toInt()
                     if (pct != lastShown) { lastShown = pct; _export.value = V40ExportController.TimeLapseState.Exporting(p) }
                 }, cancelled = { cancel })
                 if (r == null) V40ExportController.TimeLapseState.Cancelled
-                else V40ExportController.TimeLapseState.Done(r.second, r.first, format.mime)
-            } catch (e: Exception) {
+                else V40ExportController.TimeLapseState.Done(r)
+            } catch (e: Throwable) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
                 com.karapp.drawguidance.diagnostics.AppLog.e("Animation", "Animasyon yazılamadı", e, userVisible = true)
                 V40ExportController.TimeLapseState.Failed

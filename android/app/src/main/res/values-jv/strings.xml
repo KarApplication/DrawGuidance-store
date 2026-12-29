@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistik</string>
     <string name="canvas_kind_badge_simple_notes">Cathetan gampang</string>
     <string name="canvas_kind_badge_kids">Bocah</string>
-    <string name="drawing_group_simple">Gambar artistik</string>
+    <string name="drawing_group_simple">Gambar prasaja</string>
     <string name="drawing_group_simple_hint">Siji menu ing ndhuwur, kanthi opsi sing sithik lan gampang dimangerteni.</string>
     <string name="drawing_group_advanced">Gambar tingkat lanjut</string>
     <string name="drawing_group_advanced_hint">Kabeh alat, mode, lan fitur AI.</string>
-    <string name="home_new_simple">Gambar artistik</string>
+    <string name="home_new_simple">Gambar prasaja</string>
     <string name="home_new_advanced">Gambar tingkat lanjut</string>
     <string name="home_kind_simple_art">Gambar Artistik</string>
     <string name="home_kind_simple_notes">Cathetan gampang</string>

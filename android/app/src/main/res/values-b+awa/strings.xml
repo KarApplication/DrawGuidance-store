@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">कलात्मक</string>
     <string name="canvas_kind_badge_simple_notes">साधारण नोट्स</string>
     <string name="canvas_kind_badge_kids">लरिका</string>
-    <string name="drawing_group_simple">कलात्मक चित्रकारी</string>
+    <string name="drawing_group_simple">साधारण चित्रकारी</string>
     <string name="drawing_group_simple_hint">ऊपर एक्कय मेन्यू, कम अउर आसानी से समझ आवे वाले विकल्प।</string>
     <string name="drawing_group_advanced">उन्नत चित्रकारी</string>
     <string name="drawing_group_advanced_hint">सारे औज़ार, मोड अउर AI खूबियाँ।</string>
-    <string name="home_new_simple">कलात्मक चित्रकारी</string>
+    <string name="home_new_simple">साधारण चित्रकारी</string>
     <string name="home_new_advanced">उन्नत चित्रकारी</string>
     <string name="home_kind_simple_art">कलात्मक चित्रकारी</string>
     <string name="home_kind_simple_notes">साधारण नोट्स</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Бадеӣ</string>
     <string name="canvas_kind_badge_simple_notes">Қайдҳои оддӣ</string>
     <string name="canvas_kind_badge_kids">Кӯдакон</string>
-    <string name="drawing_group_simple">Расми бадеӣ</string>
+    <string name="drawing_group_simple">Расмҳои оддӣ</string>
     <string name="drawing_group_simple_hint">Менюи ягона дар боло, бо имконоти кам ва фаҳмо.</string>
     <string name="drawing_group_advanced">Расми пешрафта</string>
     <string name="drawing_group_advanced_hint">Ҳамаи асбобҳо, режимҳо ва хусусиятҳои AI.</string>
-    <string name="home_new_simple">Расми бадеӣ</string>
+    <string name="home_new_simple">Расмҳои оддӣ</string>
     <string name="home_new_advanced">Расми пешрафта</string>
     <string name="home_kind_simple_art">Расми бадеӣ</string>
     <string name="home_kind_simple_notes">Қайдҳои оддӣ</string>

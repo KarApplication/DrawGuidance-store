@@ -159,31 +159,31 @@ final class V66LanguagePacksTests: XCTestCase {
         XCTAssertFalse(packs.chosen)
     }
 
-    func testWebDownloadReportsProgressAndErrors() async throws {
+    func testServerDownloadReportsProgressAndErrors() async throws {
         let data = try LangFixtures.data("ko")
         let sha = try XCTUnwrap(LanguagePackStore.decode(data)).sha
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [StubProtocol.self]
-        let web = WebLanguagePacks(index: LanguagePackIndex(v: 1, packs: ["ko": .init(sha: sha)]), session: URLSession(configuration: config))
+        let server = ServerLanguagePacks(index: LanguagePackIndex(v: 1, packs: ["ko": .init(sha: sha)]), session: URLSession(configuration: config))
         var asked: URL?
         StubProtocol.handler = { r in asked = r.url; return (200, data) }
         let seen = Seen()
-        try await web.download("ko") { seen.add($0) }
-        XCTAssertEqual(asked?.absoluteString, "https://drawguidance.karapplication.store/lang/ko-\(sha.prefix(12)).dglang")
+        try await server.download("ko") { seen.add($0) }
+        XCTAssertEqual(asked?.absoluteString, "https://drawapi.ahmetkar.com/api/v1/lang/ko-\(sha.prefix(12)).dglang")
         XCTAssertTrue(LanguagePackStore.isInstalled(AppLanguage.by("ko")!))
         XCTAssertEqual(seen.values, seen.values.sorted())
         // Yayımlanmamış paket, bozuk içerik, listede olmayan dil
         StubProtocol.handler = { _ in (404, Data()) }
-        await assertFails(web, "ko", .unavailable)
+        await assertFails(server, "ko", .unavailable)
         StubProtocol.handler = { _ in (200, Data("bozuk".utf8)) }
-        await assertFails(web, "ko", .unavailable)
-        await assertFails(web, "ja", .unavailable)
+        await assertFails(server, "ko", .unavailable)
+        await assertFails(server, "ja", .unavailable)
         XCTAssertEqual(LanguagePackFailure.of(URLError(.timedOut)), .network)
         XCTAssertEqual(LanguagePackFailure.of(CocoaError(.fileWriteOutOfSpace)), .storage)
     }
 
-    private func assertFails(_ web: WebLanguagePacks, _ pack: String, _ expected: LanguagePackFailure) async {
-        do { try await web.download(pack) { _ in }; XCTFail(pack) } catch { XCTAssertEqual(LanguagePackFailure.of(error), expected) }
+    private func assertFails(_ server: ServerLanguagePacks, _ pack: String, _ expected: LanguagePackFailure) async {
+        do { try await server.download(pack) { _ in }; XCTFail(pack) } catch { XCTAssertEqual(LanguagePackFailure.of(error), expected) }
     }
 
     func testNamesOrderSearchAndStatus() {

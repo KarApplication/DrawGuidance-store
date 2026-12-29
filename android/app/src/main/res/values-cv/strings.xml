@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ӳнерлӗ</string>
     <string name="canvas_kind_badge_simple_notes">Ахаль заметкӑсем</string>
     <string name="canvas_kind_badge_kids">Ачасем</string>
-    <string name="drawing_group_simple">Ӳнер ӳкерчӗкӗ</string>
+    <string name="drawing_group_simple">Ансат ӳкерчӗксем</string>
     <string name="drawing_group_simple_hint">Ҫӳлте пӗр ансат меню, сахал та ӑнланма ҫӑмӑл майсем.</string>
     <string name="drawing_group_advanced">Анлӑлатнӑ ӳкерӳ</string>
     <string name="drawing_group_advanced_hint">Пур хатӗрсем, режимсем тата AI майӗсем.</string>
-    <string name="home_new_simple">Ӳнер ӳкерчӗкӗ</string>
+    <string name="home_new_simple">Ансат ӳкерчӗксем</string>
     <string name="home_new_advanced">Анлӑлатнӑ ӳкерӳ</string>
     <string name="home_kind_simple_art">Ӳнер ӳкерчӗкӗ</string>
     <string name="home_kind_simple_notes">Ахаль заметкӑсем</string>

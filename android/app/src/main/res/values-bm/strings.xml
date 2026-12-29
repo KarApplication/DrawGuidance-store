@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Cɛyalen</string>
     <string name="canvas_kind_badge_simple_notes">Noti tɛmɛnen</string>
     <string name="canvas_kind_badge_kids">Denmisɛnw</string>
-    <string name="drawing_group_simple">Cɛyalen jaadilannin</string>
+    <string name="drawing_group_simple">Ja nɔgɔmanw</string>
     <string name="drawing_group_simple_hint">Mɛni kelen sanfɛ, sugandili dɔɔnin minnu faamuyali ka nɔgɔ.</string>
     <string name="drawing_group_advanced">Jaadilannin ɲɛfɛlen</string>
     <string name="drawing_group_advanced_hint">Minan bɛɛ, cogoyaw, ani AI fɛnw.</string>
-    <string name="home_new_simple">Cɛyalen jaadilannin</string>
+    <string name="home_new_simple">Ja nɔgɔmanw</string>
     <string name="home_new_advanced">Jaadilannin ɲɛfɛlen</string>
     <string name="home_kind_simple_art">Cɛyalen jaatɔ</string>
     <string name="home_kind_simple_notes">Noti tɛmɛnen</string>

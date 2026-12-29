@@ -73,12 +73,12 @@ final class V40ExportController: ObservableObject {
 
     @Published private(set) var doc: DocState = .idle
 
-    func exportDoc(_ format: DocFormat, _ fileName: String) {
+    func exportDoc(_ format: DocFormat, _ fileName: String, target: SaveTarget = .defaultLocation) {
         guard let current = store.canvas, let images, doc != .exporting else { return }
         doc = .exporting
         Task {
             await Task.yield()
-            do { let r = try images.exportDoc(current, format, fileName); doc = .done(r.file, r.skipped) } catch {
+            do { let r = try images.exportDoc(current, format, fileName, target: target); doc = .done(r.file, r.skipped) } catch {
                 AppLog.e("DocExport", "\(format.rawValue) kaydedilemedi", error)
                 doc = .failed
             }
@@ -90,7 +90,7 @@ final class V40ExportController: ObservableObject {
     // MARK: v59 K14c zaman atlamalı kayıt (time-lapse)
 
     enum TimeLapseState: Equatable {
-        case idle, exporting(Float), done(URL, saved: Bool), failed, cancelled
+        case idle, exporting(Float), done(SavedImage), failed, cancelled
     }
 
     @Published private(set) var timeLapse: TimeLapseState = .idle
@@ -98,8 +98,8 @@ final class V40ExportController: ObservableObject {
     private final class Flag: @unchecked Sendable { var on = false }
     private var cancelFlag = Flag()
 
-    /// Açık sayfanın oluşumunu video (MP4) ya da GIF olarak yazar ve Fotoğraflar'a ekler; ilerleme `timeLapse`'te.
-    func exportTimeLapse(_ options: TimeLapse.Options, _ fileName: String) {
+    /// Açık sayfanın oluşumunu video (MP4) ya da GIF olarak yazar, `target` yerine kaydeder (Kaydedilenler'e girer; `photos`: Fotoğraflar'a da); ilerleme `timeLapse`'te.
+    func exportTimeLapse(_ options: TimeLapse.Options, _ fileName: String, target: SaveTarget = .defaultLocation, photos: Bool = false) {
         guard let current = store.canvas, let images else { return }
         if case .exporting = timeLapse { return }
         let flag = Flag()
@@ -121,8 +121,8 @@ final class V40ExportController: ObservableObject {
                 if !flag.on { AppLog.e("TimeLapse", "Zaman atlamalı kayıt yazılamadı", nil) }
                 return
             }
-            let saved = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in OrbitVideo.save(url) { c.resume(returning: $0) } }
-            timeLapse = .done(url, saved: saved)
+            let size = TimeLapse.size(current.width, current.height, options)
+            timeLapse = await images.saveMedia(url, current, format: options.format, width: size.0, height: size.1, target: target, photos: photos).map { .done($0) } ?? .failed
         }
     }
 

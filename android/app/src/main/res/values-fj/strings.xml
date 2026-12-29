@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Vakacakacakaniliga</string>
     <string name="canvas_kind_badge_simple_notes">Noti rawarawa</string>
     <string name="canvas_kind_badge_kids">Gone</string>
-    <string name="drawing_group_simple">Droini vakacakacakaniliga</string>
+    <string name="drawing_group_simple">Droini rawarawa</string>
     <string name="drawing_group_simple_hint">Dua ga na ituvatuva ena cake, vata kei na vica ga na digidigi matata.</string>
     <string name="drawing_group_advanced">Droini torocake</string>
     <string name="drawing_group_advanced_hint">Iyaya, ivakarau, kei na kaukauwa kece ni AI.</string>
-    <string name="home_new_simple">Droini vakacakacakaniliga</string>
+    <string name="home_new_simple">Droini rawarawa</string>
     <string name="home_new_advanced">Droini torocake</string>
     <string name="home_kind_simple_art">Droini Vakacakacakaniliga</string>
     <string name="home_kind_simple_notes">Noti rawarawa</string>

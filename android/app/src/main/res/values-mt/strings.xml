@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistika</string>
     <string name="canvas_kind_badge_simple_notes">Noti sempliċi</string>
     <string name="canvas_kind_badge_kids">Tfal</string>
-    <string name="drawing_group_simple">Tpinġija artistika</string>
+    <string name="drawing_group_simple">Tpinġijiet sempliċi</string>
     <string name="drawing_group_simple_hint">Menu uniku fin-naħa ta\' fuq, b\'għażliet ftit u faċli biex jinftiehmu.</string>
     <string name="drawing_group_advanced">Tpinġija avvanzata</string>
     <string name="drawing_group_advanced_hint">L-għodod, il-modi, u l-karatteristiċi kollha tal-AI.</string>
-    <string name="home_new_simple">Tpinġija artistika</string>
+    <string name="home_new_simple">Tpinġijiet sempliċi</string>
     <string name="home_new_advanced">Tpinġija avvanzata</string>
     <string name="home_kind_simple_art">Tpinġija Artistika</string>
     <string name="home_kind_simple_notes">Noti sempliċi</string>

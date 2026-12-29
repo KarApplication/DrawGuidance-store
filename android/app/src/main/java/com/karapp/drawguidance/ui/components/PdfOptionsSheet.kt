@@ -75,7 +75,7 @@ fun PdfOptionsSheet(
     var pageNumbers by remember { mutableStateOf(initial.pageNumbers) }
     // v40 baskıya hazır (CMYK) PDF ve kaydetme yeri
     var cmyk by remember { mutableStateOf(initial.cmyk) }
-    var target by remember { mutableStateOf(initial.target) }
+    var target by com.karapp.drawguidance.ui.components.rememberSaveTarget(initial.target)
 
     val from = fromText.toIntOrNull()
     val to = toText.toIntOrNull()

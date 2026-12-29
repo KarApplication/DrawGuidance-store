@@ -7,7 +7,7 @@ final class PageAnimController: ObservableObject {
     /// "Canlandırmalar eklensin mi?"
     enum Choice: String { case ALL, NONE, PICK }
 
-    enum State: Equatable { case idle, exporting(Float), done(PageAnimExport.Result, saved: Bool), failed, cancelled }
+    enum State: Equatable { case idle, exporting(Float), done(PageAnimExport.Result, [SavedImage]), failed, cancelled }
 
     /// Arka plandaki işin okuduğu vazgeçme bayrağı.
     private final class Flag: @unchecked Sendable { var on = false }
@@ -113,7 +113,7 @@ final class PageAnimController: ObservableObject {
         }
     }
 
-    func export(_ fileName: String) {
+    func export(_ fileName: String, target: SaveTarget = .defaultLocation, photos: Bool = false) {
         guard let c = store.canvas, let o = request(fileName), let images else { return }
         if case .exporting = state { return }
         guess?.cancel(); guessFlag.on = true
@@ -133,9 +133,13 @@ final class PageAnimController: ObservableObject {
                 if !flag.on { AppLog.e("PageAnim", "Sayfa canlandırması yazılamadı", nil) }
                 return
             }
-            var saved = true
-            for url in r.files { let ok = await withCheckedContinuation { (k: CheckedContinuation<Bool, Never>) in OrbitVideo.save(url) { k.resume(returning: $0) } }; saved = saved && ok }
-            state = .done(r, saved: saved)
+            var saved: [SavedImage] = []
+            for (i, url) in r.files.enumerated() {
+                let title = r.files.count > 1 ? "\(c.name) (\(i + 1))" : nil
+                guard let s = await images.saveMedia(url, c, title: title, format: o.format, width: r.width, height: r.height, target: target, photos: photos) else { state = .failed; return }
+                saved.append(s)
+            }
+            state = .done(r, saved)
         }
     }
 

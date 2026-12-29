@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ubugcisa</string>
     <string name="canvas_kind_badge_simple_notes">Amanqaku alula</string>
     <string name="canvas_kind_badge_kids">Abantwana</string>
-    <string name="drawing_group_simple">Umzobo wobugcisa</string>
+    <string name="drawing_group_simple">Imizobo elula</string>
     <string name="drawing_group_simple_hint">Imenyu enye phezulu, eneendlela ezimbalwa nezilula ukuziqonda.</string>
     <string name="drawing_group_advanced">Umzobo ophucukileyo</string>
     <string name="drawing_group_advanced_hint">Zonke izixhobo, iindlela, neempawu ze-AI.</string>
-    <string name="home_new_simple">Umzobo wobugcisa</string>
+    <string name="home_new_simple">Imizobo elula</string>
     <string name="home_new_advanced">Umzobo ophucukileyo</string>
     <string name="home_kind_simple_art">Umzobo wobugcisa</string>
     <string name="home_kind_simple_notes">Amanqaku alula</string>

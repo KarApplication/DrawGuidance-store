@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Художнє</string>
     <string name="canvas_kind_badge_simple_notes">Прості нотатки</string>
     <string name="canvas_kind_badge_kids">Дитячі</string>
-    <string name="drawing_group_simple">Художнє малювання</string>
+    <string name="drawing_group_simple">Прості малюнки</string>
     <string name="drawing_group_simple_hint">Одне меню зверхова з кількома легкими для розуміння параметрами.</string>
     <string name="drawing_group_advanced">Розширене малювання</string>
     <string name="drawing_group_advanced_hint">Усі інструменти, режими та функції ШІ.</string>
-    <string name="home_new_simple">Художнє малювання</string>
+    <string name="home_new_simple">Прості малюнки</string>
     <string name="home_new_advanced">Розширене малювання</string>
     <string name="home_kind_simple_art">Художнє малювання</string>
     <string name="home_kind_simple_notes">Прості нотатки</string>

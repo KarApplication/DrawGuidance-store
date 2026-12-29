@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Adwinni</string>
     <string name="canvas_kind_badge_simple_notes">Nkrataa tewaa</string>
     <string name="canvas_kind_badge_kids">Mmofra</string>
-    <string name="drawing_group_simple">Adwinni mfoniniyɛ</string>
+    <string name="drawing_group_simple">Mfonini a ɛnyɛ den</string>
     <string name="drawing_group_simple_hint">Krataafa baako wɔ soro a emu nsɛm yɛ kakraa bi na ɛte ase fam.</string>
     <string name="drawing_group_advanced">Mfoniniyɛ a akɔ akyiri</string>
     <string name="drawing_group_advanced_hint">Nnoɔma, akwan, ne AI nnoɔma nyinaa.</string>
-    <string name="home_new_simple">Adwinni mfoniniyɛ</string>
+    <string name="home_new_simple">Mfonini a ɛnyɛ den</string>
     <string name="home_new_advanced">Mfoniniyɛ a akɔ akyiri</string>
     <string name="home_kind_simple_art">Adwinni Mfoniniyɛ</string>
     <string name="home_kind_simple_notes">Nkrataa tewaa</string>

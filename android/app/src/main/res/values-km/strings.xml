@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">សិល្បៈ</string>
     <string name="canvas_kind_badge_simple_notes">កំណត់ចំណាំសាមញ្ញ</string>
     <string name="canvas_kind_badge_kids">កុមារ</string>
-    <string name="drawing_group_simple">គំនូរសិល្បៈ</string>
+    <string name="drawing_group_simple">គំនូរសាមញ្ញ</string>
     <string name="drawing_group_simple_hint">ម៉ឺនុយតែមួយនៅផ្នែកខាងលើ ជាមួយជម្រើសតិចតួច និងងាយយល់។</string>
     <string name="drawing_group_advanced">គំនូរកម្រិតខ្ពស់</string>
     <string name="drawing_group_advanced_hint">ឧបករណ៍ របៀប និងមុខងារ AI ទាំងអស់។</string>
-    <string name="home_new_simple">គំនូរសិល្បៈ</string>
+    <string name="home_new_simple">គំនូរសាមញ្ញ</string>
     <string name="home_new_advanced">គំនូរកម្រិតខ្ពស់</string>
     <string name="home_kind_simple_art">គំនូរសិល្បៈ</string>
     <string name="home_kind_simple_notes">កំណត់ចំណាំសាមញ្ញ</string>

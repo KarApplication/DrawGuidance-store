@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">कलात्मक</string>
     <string name="canvas_kind_badge_simple_notes">साध्या नोट्स</string>
     <string name="canvas_kind_badge_kids">मुले</string>
-    <string name="drawing_group_simple">कलात्मक रेखाटन</string>
+    <string name="drawing_group_simple">सोपी चित्रे</string>
     <string name="drawing_group_simple_hint">वरच्या बाजूला एकच मेनू, ज्यात काही सोपे आणि समजण्याजोगे पर्याय आहेत.</string>
     <string name="drawing_group_advanced">प्रगत रेखाटन</string>
     <string name="drawing_group_advanced_hint">सर्व साधने, मोड आणि AI वैशिष्ट्ये.</string>
-    <string name="home_new_simple">कलात्मक रेखाटन</string>
+    <string name="home_new_simple">सोपी चित्रे</string>
     <string name="home_new_advanced">प्रगत रेखाटन</string>
     <string name="home_kind_simple_art">कलात्मक रेखाटन</string>
     <string name="home_kind_simple_notes">साध्या नोट्स</string>

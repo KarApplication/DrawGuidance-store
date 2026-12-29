@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Hunerî</string>
     <string name="canvas_kind_badge_simple_notes">Notên hêsan</string>
     <string name="canvas_kind_badge_kids">Zarok</string>
-    <string name="drawing_group_simple">Xêzkirina hunerî</string>
+    <string name="drawing_group_simple">Xêzkirinên sade</string>
     <string name="drawing_group_simple_hint">Pêşekeke tenê li jor, bi çend vebijarkên hêsan û têgihîştî.</string>
     <string name="drawing_group_advanced">Xêzkirina pêşketî</string>
     <string name="drawing_group_advanced_hint">Hemû amûr, mod û taybetmendiyên AI.</string>
-    <string name="home_new_simple">Xêzkirina hunerî</string>
+    <string name="home_new_simple">Xêzkirinên sade</string>
     <string name="home_new_advanced">Xêzkirina pêşketî</string>
     <string name="home_kind_simple_art">Xêzkirina Hunerî</string>
     <string name="home_kind_simple_notes">Notên hêsan</string>

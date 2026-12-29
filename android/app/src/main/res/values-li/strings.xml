@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistiek</string>
     <string name="canvas_kind_badge_simple_notes">Einvawwige notities</string>
     <string name="canvas_kind_badge_kids">Kènjer</string>
-    <string name="drawing_group_simple">Artistiek teikene</string>
+    <string name="drawing_group_simple">Einvawdige teikeninge</string>
     <string name="drawing_group_simple_hint">Ei menu baovenaan, mit weinig en duudelike opties.</string>
     <string name="drawing_group_advanced">Geavanceerd teikene</string>
     <string name="drawing_group_advanced_hint">Alle gereidsjappe, sjtenj en AI-functies.</string>
-    <string name="home_new_simple">Artistiek teikene</string>
+    <string name="home_new_simple">Einvawdige teikeninge</string>
     <string name="home_new_advanced">Geavanceerd teikene</string>
     <string name="home_kind_simple_art">Artistiek teikene</string>
     <string name="home_kind_simple_notes">Einvawwige notities</string>
@@ -4148,7 +4148,7 @@
     <string name="v64_fx_no_target">Niks óm \'t effek op toe te passe</string>
     <string name="v64_fx_open">Kees effek</string>
     <string name="v64_table_grid_label">%1$d × %2$d</string>
-    <string name="v64_table_grid_hint">Drag or tap on the grid to choose rows and columns. Use the counters below for a larger table.</string>
+    <string name="v64_table_grid_hint">Sleip of tik op \'t raster óm rieje en kolomme te keze. Gebroek de tellers hiej-ónger veur \'n groetere tabel.</string>
     <string name="v64_table_row_remove">Lètste riej ewegdoon</string>
     <string name="v64_table_col_remove">Lètste kelóm ewegdoon</string>
     <string name="v64_kr_reference_hide">Referentie verberge</string>

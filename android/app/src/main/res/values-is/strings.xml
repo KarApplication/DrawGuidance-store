@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Listrænt</string>
     <string name="canvas_kind_badge_simple_notes">Einfaldar glósur</string>
     <string name="canvas_kind_badge_kids">Börn</string>
-    <string name="drawing_group_simple">Listræn teikning</string>
+    <string name="drawing_group_simple">Einfaldar teikningar</string>
     <string name="drawing_group_simple_hint">Ein valmynd efst, með fáum og auðskildum valkostum.</string>
     <string name="drawing_group_advanced">Ítarleg teikning</string>
     <string name="drawing_group_advanced_hint">Öll verkfæri, stillingar og gervigreindareiginleikar.</string>
-    <string name="home_new_simple">Listræn teikning</string>
+    <string name="home_new_simple">Einfaldar teikningar</string>
     <string name="home_new_advanced">Ítarleg teikning</string>
     <string name="home_kind_simple_art">Listræn teikning</string>
     <string name="home_kind_simple_notes">Einfaldar glósur</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistiko</string>
     <string name="canvas_kind_badge_simple_notes">Simpleng note</string>
     <string name="canvas_kind_badge_kids">Bata</string>
-    <string name="drawing_group_simple">Artistikong drawing</string>
+    <string name="drawing_group_simple">Mga simpleng guhit</string>
     <string name="drawing_group_simple_hint">Isang menu sa itaas, na may kakaunti at madaling maintindihang opsyon.</string>
     <string name="drawing_group_advanced">Advanced na drawing</string>
     <string name="drawing_group_advanced_hint">Lahat ng tool, mode, at feature ng AI.</string>
-    <string name="home_new_simple">Artistikong drawing</string>
+    <string name="home_new_simple">Mga simpleng guhit</string>
     <string name="home_new_advanced">Advanced na drawing</string>
     <string name="home_kind_simple_art">Artistikong Drawing</string>
     <string name="home_kind_simple_notes">Simpleng note</string>

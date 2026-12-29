@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Kwebuciko</string>
     <string name="canvas_kind_badge_simple_notes">Emanotsi lula</string>
     <string name="canvas_kind_badge_kids">Bantfwana</string>
-    <string name="drawing_group_simple">Kudvweba kwebuciko</string>
+    <string name="drawing_group_simple">Imidwebo lelula</string>
     <string name="drawing_group_simple_hint">Imenyu yinye ngetulu, lenetinkhetfo letimbalwa naletilula kutivisisa.</string>
     <string name="drawing_group_advanced">Kudvweba lokutfutfukile</string>
     <string name="drawing_group_advanced_hint">Amathulusi onkhe, tindlela tekusebenta netici te-AI.</string>
-    <string name="home_new_simple">Kudvweba kwebuciko</string>
+    <string name="home_new_simple">Imidwebo lelula</string>
     <string name="home_new_advanced">Kudvweba lokutfutfukile</string>
     <string name="home_kind_simple_art">Kudvweba Kwebuciko</string>
     <string name="home_kind_simple_notes">Emanotsi lula</string>

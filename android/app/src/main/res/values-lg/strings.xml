@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Eky\'ebifaananyi</string>
     <string name="canvas_kind_badge_simple_notes">Ebiwandiiko ebyangu</string>
     <string name="canvas_kind_badge_kids">Abaana</string>
-    <string name="drawing_group_simple">Okusiiga okw\'ebifaananyi</string>
+    <string name="drawing_group_simple">Ebifaananyi ebyangu</string>
     <string name="drawing_group_simple_hint">Olukalala lumu waggulu, oluliko ebyokulondako ebitono era ebyangu okutegeera.</string>
     <string name="drawing_group_advanced">Okusiiga okw\'oku ntikko</string>
     <string name="drawing_group_advanced_hint">Ebikozesebwa byonna, emitindo, n\'ebintu bya AI.</string>
-    <string name="home_new_simple">Okusiiga okw\'ebifaananyi</string>
+    <string name="home_new_simple">Ebifaananyi ebyangu</string>
     <string name="home_new_advanced">Okusiiga okw\'oku ntikko</string>
     <string name="home_kind_simple_art">Okusiiga Okw\'ebifaananyi</string>
     <string name="home_kind_simple_notes">Ebiwandiiko ebyangu</string>

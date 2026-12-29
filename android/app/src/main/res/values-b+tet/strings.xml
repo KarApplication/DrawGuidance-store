@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artístiku</string>
     <string name="canvas_kind_badge_simple_notes">Nota simples</string>
     <string name="canvas_kind_badge_kids">Labarik</string>
-    <string name="drawing_group_simple">Dezenhu artístiku</string>
+    <string name="drawing_group_simple">Dezenhu simples sira</string>
     <string name="drawing_group_simple_hint">Menu úniku iha leten, ho opsaun uitoan ne\'ebé fasil atu komprende.</string>
     <string name="drawing_group_advanced">Dezenhu avansadu</string>
     <string name="drawing_group_advanced_hint">Imajen, modu, no rekursu AI hotu.</string>
-    <string name="home_new_simple">Dezenhu artístiku</string>
+    <string name="home_new_simple">Dezenhu simples sira</string>
     <string name="home_new_advanced">Dezenhu avansadu</string>
     <string name="home_kind_simple_art">Dezenhu Artístiku</string>
     <string name="home_kind_simple_notes">Nota simples</string>

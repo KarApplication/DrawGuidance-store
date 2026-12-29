@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">آرٹسٹک</string>
     <string name="canvas_kind_badge_simple_notes">سادہ نوٹس</string>
     <string name="canvas_kind_badge_kids">بچے</string>
-    <string name="drawing_group_simple">آرٹسٹک ڈرائنگ</string>
+    <string name="drawing_group_simple">سادہ ڈرائنگز</string>
     <string name="drawing_group_simple_hint">اوپر ایک سنگل مینو، جس میں چند، سمجھنے میں آسان اختیارات ہیں۔</string>
     <string name="drawing_group_advanced">ایڈوانسڈ ڈرائنگ</string>
     <string name="drawing_group_advanced_hint">تمام ٹولز، موڈز، اور اے آئی فیچرز۔</string>
-    <string name="home_new_simple">آرٹسٹک ڈرائنگ</string>
+    <string name="home_new_simple">سادہ ڈرائنگز</string>
     <string name="home_new_advanced">ایڈوانسڈ ڈرائنگ</string>
     <string name="home_kind_simple_art">آرٹسٹک ڈرائنگ</string>
     <string name="home_kind_simple_notes">سادہ نوٹس</string>

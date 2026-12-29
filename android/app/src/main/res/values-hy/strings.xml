@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Գեղարվեստական</string>
     <string name="canvas_kind_badge_simple_notes">Պարզ նշումներ</string>
     <string name="canvas_kind_badge_kids">Երեխաներ</string>
-    <string name="drawing_group_simple">Գեղարվեստական նկարչություն</string>
+    <string name="drawing_group_simple">Պարզ գծագրեր</string>
     <string name="drawing_group_simple_hint">Մեկ ընտրացանկ վերևում՝ սակավաթիվ, հեշտ հասկանալի ընտրանքներով։</string>
     <string name="drawing_group_advanced">Ընդլայնված նկարչություն</string>
     <string name="drawing_group_advanced_hint">Բոլոր գործիքները, ռեժիմները և AI հնարավորությունները։</string>
-    <string name="home_new_simple">Գեղարվեստական նկարչություն</string>
+    <string name="home_new_simple">Պարզ գծագրեր</string>
     <string name="home_new_advanced">Ընդլայնված նկարչություն</string>
     <string name="home_kind_simple_art">Գեղարվեստական նկարչություն</string>
     <string name="home_kind_simple_notes">Պարզ նշումներ</string>

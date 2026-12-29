@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">କଳାତ୍ମକ</string>
     <string name="canvas_kind_badge_simple_notes">ସହଜ ନୋଟ୍</string>
     <string name="canvas_kind_badge_kids">ପିଲାମାନେ</string>
-    <string name="drawing_group_simple">କଳାତ୍ମକ ଚିତ୍ରାଙ୍କନ</string>
+    <string name="drawing_group_simple">ସହଜ ଚିତ୍ରାଙ୍କନ</string>
     <string name="drawing_group_simple_hint">ଉପରେ ଏକ ମାତ୍ର ମେନୁ, ଯେଉଁଥିରେ କମ୍ ଏବଂ ବୁଝିବାକୁ ସହଜ ବିକଳ୍ପ ରହିଛି।</string>
     <string name="drawing_group_advanced">ଉନ୍ନତ ଚିତ୍ରାଙ୍କନ</string>
     <string name="drawing_group_advanced_hint">ସମସ୍ତ ଟୁଲ୍, ମୋଡ୍ ଏବଂ AI ଫିଚର୍।</string>
-    <string name="home_new_simple">କଳାତ୍ମକ ଚିତ୍ରାଙ୍କନ</string>
+    <string name="home_new_simple">ସହଜ ଚିତ୍ରାଙ୍କନ</string>
     <string name="home_new_advanced">ଉନ୍ନତ ଚିତ୍ରାଙ୍କନ</string>
     <string name="home_kind_simple_art">କଳାତ୍ମକ ଚିତ୍ରାଙ୍କନ</string>
     <string name="home_kind_simple_notes">ସହଜ ନୋଟ୍</string>

@@ -93,7 +93,7 @@ final class AnimationController: ObservableObject {
     private final class Flag: @unchecked Sendable { var on = false }
     private var cancelFlag = Flag()
 
-    func exportAnimation(_ format: TimeLapse.Format, maxSide: Int, fileName: String) {
+    func exportAnimation(_ format: TimeLapse.Format, maxSide: Int, fileName: String, target: SaveTarget = .defaultLocation, photos: Bool = false) {
         guard let current = store.canvas, let images, frameCount > 0 else { return }
         if case .exporting = export { return }
         let flag = Flag()
@@ -116,8 +116,8 @@ final class AnimationController: ObservableObject {
                 if !flag.on { AppLog.e("Animation", "Animasyon yazılamadı", nil) }
                 return
             }
-            let saved = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in OrbitVideo.save(url) { c.resume(returning: $0) } }
-            export = .done(url, saved: saved)
+            let size = TimeLapse.size(current.width, current.height, TimeLapse.Options(format: format, maxSide: maxSide))
+            export = await images.saveMedia(url, current, format: format, width: size.0, height: size.1, target: target, photos: photos).map { .done($0) } ?? .failed
         }
     }
 

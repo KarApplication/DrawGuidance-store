@@ -42,7 +42,7 @@ object PageAnimExport {
     class Estimate(val bytes: Long, val width: Int, val height: Int, val seconds: Double, val side: Int, val fps: Int)
 
     /** [before]: aynı kareler küçültmesiz yazılsaydı yaklaşık boyut. [fits] false: en küçük ayar bile hedefe sığmadı. */
-    class Result(val files: List<File>, val bytes: Long, val before: Long, val side: Int, val fps: Int, val fits: Boolean)
+    class Result(val files: List<File>, val bytes: Long, val before: Long, val side: Int, val fps: Int, val fits: Boolean, val width: Int = 0, val height: Int = 0)
 
     /** Bir dosyaya girecek sayfaların karelerini çizer. */
     private class Source(val exporter: ImageExporter, val canvas: CanvasUi, val o: Options, val pages: List<Int>, side: Int, val fps: Int) {
@@ -147,7 +147,8 @@ object PageAnimExport {
             files += out; bytes += out.length()
         }
         progress(1f)
-        return Result(files, bytes, before, side, fps, fits)
+        val size = Source(exporter, canvas, o, list.last(), side, fps)
+        return Result(files, bytes, before, side, fps, fits, size.w, size.h)
     }
 
     private fun write(out: File, s: Source, motion: Double, progress: (Float) -> Unit, cancelled: () -> Boolean): Boolean {

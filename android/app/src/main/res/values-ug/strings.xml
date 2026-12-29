@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">سەنئەتلىك</string>
     <string name="canvas_kind_badge_simple_notes">ئاددىي خاتىرە</string>
     <string name="canvas_kind_badge_kids">بالىلار</string>
-    <string name="drawing_group_simple">سەنئەتلىك سىزىش</string>
+    <string name="drawing_group_simple">ئاددىي سىزمىلار</string>
     <string name="drawing_group_simple_hint">ئۈستى تەرەپتە ئاز ۋە چۈشىنىشلىك تاللانمىلىرى بار بىرلا تىزىملىك.</string>
     <string name="drawing_group_advanced">ئالىي دەرىجىلىك سىزىش</string>
     <string name="drawing_group_advanced_hint">بارلىق قوراللار، ھالەتلەر ۋە سۈنئىي ئەقىل ئىقتىدارلىرى.</string>
-    <string name="home_new_simple">سەنئەتلىك سىزىش</string>
+    <string name="home_new_simple">ئاددىي سىزمىلار</string>
     <string name="home_new_advanced">ئالىي دەرىجىلىك سىزىش</string>
     <string name="home_kind_simple_art">سەنئەتلىك سىزىش</string>
     <string name="home_kind_simple_notes">ئاددىي خاتىرە</string>

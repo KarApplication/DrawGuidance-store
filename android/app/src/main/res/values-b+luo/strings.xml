@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Mar lony</string>
     <string name="canvas_kind_badge_simple_notes">Ndiko mayot</string>
     <string name="canvas_kind_badge_kids">Nyithindo</string>
-    <string name="drawing_group_simple">Goro mar lony</string>
+    <string name="drawing_group_simple">Gojo mayot</string>
     <string name="drawing_group_simple_hint">Menyu achiel e wiye, gi yiero manok kendo mayot winjo.</string>
     <string name="drawing_group_advanced">Goro motegno</string>
     <string name="drawing_group_advanced_hint">Gik tich duto, kido, kod nyalo mag AI.</string>
-    <string name="home_new_simple">Goro mar lony</string>
+    <string name="home_new_simple">Gojo mayot</string>
     <string name="home_new_advanced">Goro motegno</string>
     <string name="home_kind_simple_art">Goro mar Lony</string>
     <string name="home_kind_simple_notes">Ndiko mayot</string>

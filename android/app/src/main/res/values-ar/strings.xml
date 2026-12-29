@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">فني</string>
     <string name="canvas_kind_badge_simple_notes">ملاحظة بسيطة</string>
     <string name="canvas_kind_badge_kids">طفل</string>
-    <string name="drawing_group_simple">الرسم الفني</string>
+    <string name="drawing_group_simple">رسومات بسيطة</string>
     <string name="drawing_group_simple_hint">قائمة واحدة في الأعلى وخيارات قليلة واضحة.</string>
     <string name="drawing_group_advanced">رسم متقدم</string>
     <string name="drawing_group_advanced_hint">جميع الأدوات والأوضاع وميزات الذكاء الاصطناعي.</string>
-    <string name="home_new_simple">الرسم الفني</string>
+    <string name="home_new_simple">رسومات بسيطة</string>
     <string name="home_new_advanced">رسم متقدم</string>
     <string name="home_kind_simple_art">الرسم الفني</string>
     <string name="home_kind_simple_notes">ملاحظة بسيطة</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ealaíonta</string>
     <string name="canvas_kind_badge_simple_notes">Nótaí simplí</string>
     <string name="canvas_kind_badge_kids">Páistí</string>
-    <string name="drawing_group_simple">Líníocht ealaíonta</string>
+    <string name="drawing_group_simple">Líníochtaí simplí</string>
     <string name="drawing_group_simple_hint">Roghchlár singil ag an mbarr, le roghanna beaga atá éasca le tuiscint.</string>
     <string name="drawing_group_advanced">Líníocht ardleibhéil</string>
     <string name="drawing_group_advanced_hint">Gach uirlis, mód, agus gné AI.</string>
-    <string name="home_new_simple">Líníocht ealaíonta</string>
+    <string name="home_new_simple">Líníochtaí simplí</string>
     <string name="home_new_advanced">Líníocht ardleibhéil</string>
     <string name="home_kind_simple_art">Líníocht Ealaíonta</string>
     <string name="home_kind_simple_notes">Nótaí simplí</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">རིག་རྩལ།</string>
     <string name="canvas_kind_badge_simple_notes">དྲན་ཐོ་འཇམ་སམ།</string>
     <string name="canvas_kind_badge_kids">ཨ་ལོ།</string>
-    <string name="drawing_group_simple">རིག་རྩལ་རི་མོ།</string>
+    <string name="drawing_group_simple">འཇམ་སམ་རིས་མོ།</string>
     <string name="drawing_group_simple_hint">མགུ་ལུ་དཀར་ཆག་རྐྱང་པ་ཅིག་ཡོདཔ་དང་ གོ་བ་ལེན་འཇམ་པའི་གདམ་ཁ་ཉུང་ཤས་ཅིག་ཡོད།</string>
     <string name="drawing_group_advanced">གོང་འཕེལ་ཅན་གྱི་རི་མོ།</string>
     <string name="drawing_group_advanced_hint">ལག་ཆས་ ཐབས་ལམ་ དང་ AI ཁྱད་རྣམ་ཆ་མཉམ།</string>
-    <string name="home_new_simple">རིག་རྩལ་རི་མོ།</string>
+    <string name="home_new_simple">འཇམ་སམ་རིས་མོ།</string>
     <string name="home_new_advanced">གོང་འཕེལ་ཅན་གྱི་རི་མོ།</string>
     <string name="home_kind_simple_art">རིག་རྩལ་རི་མོ།</string>
     <string name="home_kind_simple_notes">དྲན་ཐོ་འཇམ་སམ།</string>

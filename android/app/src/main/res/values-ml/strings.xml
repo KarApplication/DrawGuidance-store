@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">ആർട്ടിസ്റ്റിക്</string>
     <string name="canvas_kind_badge_simple_notes">ലളിതമായ നോട്ടുകൾ</string>
     <string name="canvas_kind_badge_kids">കുട്ടികൾ</string>
-    <string name="drawing_group_simple">ആർട്ടിസ്റ്റിക് ഡ്രോയിംഗ്</string>
+    <string name="drawing_group_simple">ലളിതമായ ചിത്രങ്ങൾ</string>
     <string name="drawing_group_simple_hint">മുകളിൽ ഒരു സിംഗിൾ മെനു, കുറച്ച് എളുപ്പത്തിൽ മനസ്സിലാക്കാവുന്ന ഓപ്ഷനുകൾ മാത്രം.</string>
     <string name="drawing_group_advanced">അഡ്വാൻസ്ഡ് ഡ്രോയിംഗ്</string>
     <string name="drawing_group_advanced_hint">എല്ലാ ടൂളുകളും, മോഡുകളും, AI ഫീച്ചറുകളും.</string>
-    <string name="home_new_simple">ആർട്ടിസ്റ്റിക് ഡ്രോയിംഗ്</string>
+    <string name="home_new_simple">ലളിതമായ ചിത്രങ്ങൾ</string>
     <string name="home_new_advanced">അഡ്വാൻസ്ഡ് ഡ്രോയിംഗ്</string>
     <string name="home_kind_simple_art">ആർട്ടിസ്റ്റിക് ഡ്രോയിംഗ്</string>
     <string name="home_kind_simple_notes">ലളിതമായ നോട്ടുകൾ</string>

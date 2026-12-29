@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Artistik</string>
     <string name="canvas_kind_badge_simple_notes">Shënime të thjeshta</string>
     <string name="canvas_kind_badge_kids">Fëmijë</string>
-    <string name="drawing_group_simple">Vizatimi artistik</string>
+    <string name="drawing_group_simple">Vizatime të thjeshta</string>
     <string name="drawing_group_simple_hint">Një meny e vetme në krye, me pak opsione të lehta për t\'u kuptuar.</string>
     <string name="drawing_group_advanced">Vizatimi i avancuar</string>
     <string name="drawing_group_advanced_hint">Të gjitha mjetet, mënyrat dhe veçoritë e AI.</string>
-    <string name="home_new_simple">Vizatimi artistik</string>
+    <string name="home_new_simple">Vizatime të thjeshta</string>
     <string name="home_new_advanced">Vizatimi i avancuar</string>
     <string name="home_kind_simple_art">Vizatimi artistik</string>
     <string name="home_kind_simple_notes">Shënime të thjeshta</string>

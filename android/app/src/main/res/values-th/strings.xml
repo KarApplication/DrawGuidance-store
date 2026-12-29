@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">ศิลปะ</string>
     <string name="canvas_kind_badge_simple_notes">บันทึกแบบง่าย</string>
     <string name="canvas_kind_badge_kids">เด็ก</string>
-    <string name="drawing_group_simple">วาดภาพศิลปะ</string>
+    <string name="drawing_group_simple">ภาพวาดแบบง่าย</string>
     <string name="drawing_group_simple_hint">เมนูเดียวที่ด้านบน พร้อมตัวเลือกที่เข้าใจง่ายและไม่ซับซ้อน</string>
     <string name="drawing_group_advanced">วาดภาพขั้นสูง</string>
     <string name="drawing_group_advanced_hint">เครื่องมือ โหมด และฟีเจอร์ AI ทั้งหมด</string>
-    <string name="home_new_simple">วาดภาพศิลปะ</string>
+    <string name="home_new_simple">ภาพวาดแบบง่าย</string>
     <string name="home_new_advanced">วาดภาพขั้นสูง</string>
     <string name="home_kind_simple_art">วาดภาพศิลปะ</string>
     <string name="home_kind_simple_notes">บันทึกแบบง่าย</string>

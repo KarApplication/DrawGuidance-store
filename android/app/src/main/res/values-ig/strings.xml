@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Nka</string>
     <string name="canvas_kind_badge_simple_notes">Ihe ndetu dị mfe</string>
     <string name="canvas_kind_badge_kids">Ụmụaka</string>
-    <string name="drawing_group_simple">Eserese nka</string>
+    <string name="drawing_group_simple">Ihe osise dị mfe</string>
     <string name="drawing_group_simple_hint">Otu menu n\'elu, nwere nhọrọ ole na ole dị mfe nghọta.</string>
     <string name="drawing_group_advanced">Eserese dị elu</string>
     <string name="drawing_group_advanced_hint">Ngwa ọrụ, ụdị, na atụmatụ AI niile.</string>
-    <string name="home_new_simple">Eserese nka</string>
+    <string name="home_new_simple">Ihe osise dị mfe</string>
     <string name="home_new_advanced">Eserese dị elu</string>
     <string name="home_kind_simple_art">Eserese Nka</string>
     <string name="home_kind_simple_notes">Ihe ndetu dị mfe</string>

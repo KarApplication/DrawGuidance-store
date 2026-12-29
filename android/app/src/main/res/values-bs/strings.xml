@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Umjetničko</string>
     <string name="canvas_kind_badge_simple_notes">Jednostavne bilješke</string>
     <string name="canvas_kind_badge_kids">Djeca</string>
-    <string name="drawing_group_simple">Umjetničko crtanje</string>
+    <string name="drawing_group_simple">Jednostavni crteži</string>
     <string name="drawing_group_simple_hint">Jedan meni na vrhu, sa nekoliko opcija koje je lako razumjeti.</string>
     <string name="drawing_group_advanced">Napredno crtanje</string>
     <string name="drawing_group_advanced_hint">Svi alati, načini rada i AI funkcije.</string>
-    <string name="home_new_simple">Umjetničko crtanje</string>
+    <string name="home_new_simple">Jednostavni crteži</string>
     <string name="home_new_advanced">Napredno crtanje</string>
     <string name="home_kind_simple_art">Umjetničko crtanje</string>
     <string name="home_kind_simple_notes">Jednostavne bilješke</string>

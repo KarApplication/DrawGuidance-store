@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Arzel</string>
     <string name="canvas_kind_badge_simple_notes">Notennoù eeun</string>
     <string name="canvas_kind_badge_kids">Bugale</string>
-    <string name="drawing_group_simple">Tresañ arzel</string>
+    <string name="drawing_group_simple">Tresadennoù eeun</string>
     <string name="drawing_group_simple_hint">Ul lañser unel e krec\'h, gant nebeut a zibarzhioù hespiz.</string>
     <string name="drawing_group_advanced">Tresañ araokaet</string>
     <string name="drawing_group_advanced_hint">An holl ostilhoù, modennoù ha doareoù IA.</string>
-    <string name="home_new_simple">Tresañ arzel</string>
+    <string name="home_new_simple">Tresadennoù eeun</string>
     <string name="home_new_advanced">Tresañ araokaet</string>
     <string name="home_kind_simple_art">Tresañ arzel</string>
     <string name="home_kind_simple_notes">Notennoù eeun</string>

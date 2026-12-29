@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Pang-arti</string>
     <string name="canvas_kind_badge_simple_notes">Maganang nota</string>
     <string name="canvas_kind_badge_kids">Anak</string>
-    <string name="drawing_group_simple">Pang-arting pamangulis</string>
+    <string name="drawing_group_simple">Simpleng kulele</string>
     <string name="drawing_group_simple_hint">Metung a menu king babo, a maki ditak at malagwang aintindyang pilinan.</string>
     <string name="drawing_group_advanced">Makatagkeng pamangulis</string>
     <string name="drawing_group_advanced_hint">Eganaganang gamit, paralan, at katangian ning AI.</string>
-    <string name="home_new_simple">Pang-arting pamangulis</string>
+    <string name="home_new_simple">Simpleng kulele</string>
     <string name="home_new_advanced">Makatagkeng pamangulis</string>
     <string name="home_kind_simple_art">Pang-arting Pamangulis</string>
     <string name="home_kind_simple_notes">Maganang nota</string>

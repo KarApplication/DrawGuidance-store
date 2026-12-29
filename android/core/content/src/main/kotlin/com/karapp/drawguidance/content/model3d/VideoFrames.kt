@@ -31,6 +31,12 @@ object VideoFrames {
         return minOf(byMemory - 1, byCores, MAX_WORKERS.toLong()).coerceAtLeast(1).toInt()
     }
 
+    /** v66 kodlayıcıya verilecek boyut: kareden küçük olmaz, kodlayıcının hizasına ([alignW], [alignH]; en az çift) ve en küçük boyutuna tamamlanır. */
+    fun encoderSize(w: Int, h: Int, alignW: Int, alignH: Int, minW: Int, minH: Int): Pair<Int, Int> {
+        fun up(v: Int, least: Int, align: Int): Int { val a = if (align % 2 == 0) align.coerceAtLeast(2) else align * 2; return (maxOf(v, least, 1) + a - 1) / a * a }
+        return up(w, minW, alignW) to up(h, minH, alignH)
+    }
+
     /** JVM'in daha alabileceği bellek (en çok yığın − kullanılan). */
     fun freeMemory(): Long {
         val rt = Runtime.getRuntime()

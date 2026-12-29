@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Bokgabo</string>
     <string name="canvas_kind_badge_simple_notes">Dintlha tše bonolo</string>
     <string name="canvas_kind_badge_kids">Bana</string>
-    <string name="drawing_group_simple">Go thala ga bokgabo</string>
+    <string name="drawing_group_simple">Dithalwa tša bonolo</string>
     <string name="drawing_group_simple_hint">Menyu e tee ka godimo, e na le dikgetho tše sego kae tše di kwagalago gabonolo.</string>
     <string name="drawing_group_advanced">Go thala mo go tšwetšego pele</string>
     <string name="drawing_group_advanced_hint">Didirišwa ka moka, mekgwa, le dibopego tša AI.</string>
-    <string name="home_new_simple">Go thala ga bokgabo</string>
+    <string name="home_new_simple">Dithalwa tša bonolo</string>
     <string name="home_new_advanced">Go thala mo go tšwetšego pele</string>
     <string name="home_kind_simple_art">Go Thala ga Bokgabo</string>
     <string name="home_kind_simple_notes">Dintlha tše bonolo</string>

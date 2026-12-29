@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Tsa bonono</string>
     <string name="canvas_kind_badge_simple_notes">Lintlha tse bonolo</string>
     <string name="canvas_kind_badge_kids">Bana</string>
-    <string name="drawing_group_simple">Ho taka ha bonono</string>
+    <string name="drawing_group_simple">Litšoantšo tse bonolo</string>
     <string name="drawing_group_simple_hint">Menyu e le \'ngoe holimo, e nang le likhetho tse seng kae, tse utloisisehang habonolo.</string>
     <string name="drawing_group_advanced">Setšoantšo se tsoetseng pele</string>
     <string name="drawing_group_advanced_hint">Lisebelisoa tsohle, mekhoa le likarolo tsa AI.</string>
-    <string name="home_new_simple">Ho taka ha bonono</string>
+    <string name="home_new_simple">Litšoantšo tse bonolo</string>
     <string name="home_new_advanced">Setšoantšo se tsoetseng pele</string>
     <string name="home_kind_simple_art">Setšoantšo sa Bonono</string>
     <string name="home_kind_simple_notes">Lintlha tse bonolo</string>

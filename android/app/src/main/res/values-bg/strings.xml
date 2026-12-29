@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Художествено</string>
     <string name="canvas_kind_badge_simple_notes">Обикновени бележки</string>
     <string name="canvas_kind_badge_kids">Деца</string>
-    <string name="drawing_group_simple">Художествена рисунка</string>
+    <string name="drawing_group_simple">Лесни рисунки</string>
     <string name="drawing_group_simple_hint">Единично меню в горната част с няколко лесни за разбиране опции.</string>
     <string name="drawing_group_advanced">Разширено рисуване</string>
     <string name="drawing_group_advanced_hint">Всички инструменти, режими и ИИ функции.</string>
-    <string name="home_new_simple">Художествена рисунка</string>
+    <string name="home_new_simple">Лесни рисунки</string>
     <string name="home_new_advanced">Разширено рисуване</string>
     <string name="home_kind_simple_art">Художествена рисунка</string>
     <string name="home_kind_simple_notes">Обикновени бележки</string>

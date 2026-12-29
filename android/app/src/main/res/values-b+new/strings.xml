@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">कलात्मक</string>
     <string name="canvas_kind_badge_simple_notes">साधारण नोट</string>
     <string name="canvas_kind_badge_kids">मचात</string>
-    <string name="drawing_group_simple">कलात्मक किपा च्वयेगु</string>
+    <string name="drawing_group_simple">अपुगु किपात</string>
     <string name="drawing_group_simple_hint">च्वय् छगू जक मेनु, म्हो व अःपुगु विकल्पत दुगु।</string>
     <string name="drawing_group_advanced">उच्चस्तरया किपा</string>
     <string name="drawing_group_advanced_hint">फुक्क औजार, मोड व AI विशेषता।</string>
-    <string name="home_new_simple">कलात्मक किपा च्वयेगु</string>
+    <string name="home_new_simple">अपुगु किपात</string>
     <string name="home_new_advanced">उच्चस्तरया किपा</string>
     <string name="home_kind_simple_art">कलात्मक किपा</string>
     <string name="home_kind_simple_notes">साधारण नोट</string>

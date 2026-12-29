@@ -20,7 +20,7 @@ enum SketchEvent: Equatable {
     /// v56 aşama 13 dönen video yazıldı (paylaşım için dosya).
     case videoSaved(URL)
     /// v58 B7.7 model dosyası (dokulu GLB) hazır; paylaşılır.
-    case modelExported(URL)
+    case modelExported(URL, String?)
 }
 
 /// v56 3B Çizim ekranının modeli (Android `Sketch3DViewModel`): eskiz (çizgiler, cisimler, katmanlar, son düzlem), mod
@@ -1087,8 +1087,15 @@ final class Sketch3DModel: ObservableObject {
                 try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
                 return (try? Data(bytes).write(to: url)) != nil
             }.value
-            if ok { event = .modelExported(url) } else { event = .message(I18n.trf(Self.MSG_EXPORT_FAILED, "")) }
+            if ok { event = .modelExported(url, keepModel(m0, url, usdz ? "model/vnd.usdz+zip" : "application/zip")) } else { event = .message(I18n.trf(Self.MSG_EXPORT_FAILED, "")) }
         }
+    }
+
+    /// v66 dışa aktarılan model kayıt yerine de yazılır ve Kaydedilenler'de görünür; gösterilen konum (yazılamazsa nil).
+    private func keepModel(_ m: Model3D, _ url: URL, _ mime: String) -> String? {
+        guard let images, let d = try? Data(contentsOf: url) else { return nil }
+        return images.saveCopy(d, name: ImageExporter.safeName(url.deletingPathExtension().lastPathComponent) + "." + url.pathExtension, title: m.name,
+                               source: "model3d:" + m.id, mime: mime, target: SavedFolder.current)?.location
     }
 
     /// v59 madde 6: örnek modeller uygulamaya gömülü (Catalog3D; dosya ya da sunucu gerekmez). Seçilen modelin parçaları
@@ -1154,7 +1161,7 @@ final class Sketch3DModel: ObservableObject {
                 try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
                 return (try? Data(bytes).write(to: url)) != nil
             }.value
-            if ok { event = .modelExported(url) } else { event = .message(I18n.trf(Self.MSG_EXPORT_FAILED, "")) }
+            if ok { event = .modelExported(url, keepModel(m0, url, "model/gltf-binary")) } else { event = .message(I18n.trf(Self.MSG_EXPORT_FAILED, "")) }
         }
     }
 
@@ -1865,8 +1872,9 @@ final class Sketch3DModel: ObservableObject {
             // Fotoğraflar'a (istenirse) geçici dosyadan eklenir; sonra dosya seçilen yere taşınıp Kaydedilenler'e yazılır
             if photos && !spec.pngSequence { await withCheckedContinuation { c in OrbitVideo.save(url) { _ in c.resume() } } }
             let mime = spec.pngSequence ? "application/zip" : (gif ? "image/gif" : (spec.hevc ? "video/hevc" : "video/mp4"))
-            if let images, let saved = images.saveVideo(url, title: title, source: "model3d:" + m0.id, mime: mime,
-                                                       width: w, height: h, target: target) {
+            // v66 seçilen klasöre yazılamazsa varsayılan yere kaydedilir
+            func put(_ t: SaveTarget) -> SavedImage? { images?.saveVideo(url, title: title, source: "model3d:" + m0.id, mime: mime, width: w, height: h, target: t) }
+            if let images, let saved = put(target) ?? put(.defaultLocation) {
                 videoSavedAt = saved.location
                 event = .videoSaved(images.url(saved))
             } else {

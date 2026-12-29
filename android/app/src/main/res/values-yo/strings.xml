@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ìṣẹ́ọnà</string>
     <string name="canvas_kind_badge_simple_notes">Àkọsílẹ̀ rọrùn</string>
     <string name="canvas_kind_badge_kids">Ọmọdé</string>
-    <string name="drawing_group_simple">Àwòrán ìṣẹ́ọnà</string>
+    <string name="drawing_group_simple">Àwọn àyàwò tó rọrùn</string>
     <string name="drawing_group_simple_hint">Àtòjọ kan ṣoṣo ní òkè, pẹ̀lú àwọn àṣàyàn díẹ̀ tó rọrùn láti lóye.</string>
     <string name="drawing_group_advanced">Àwòrán tó jinlẹ̀</string>
     <string name="drawing_group_advanced_hint">Gbogbo àwọn irinṣẹ́, àwọn ọ̀nà, àti àwọn ẹ̀yà AI.</string>
-    <string name="home_new_simple">Àwòrán ìṣẹ́ọnà</string>
+    <string name="home_new_simple">Àwọn àyàwò tó rọrùn</string>
     <string name="home_new_advanced">Àwòrán tó jinlẹ̀</string>
     <string name="home_kind_simple_art">Àwòrán Ìṣẹ́ọnà</string>
     <string name="home_kind_simple_notes">Àkọsílẹ̀ rọrùn</string>

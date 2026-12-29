@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">အနုပညာဆန်သော</string>
     <string name="canvas_kind_badge_simple_notes">ရိုးရှင်းသော မှတ်စု</string>
     <string name="canvas_kind_badge_kids">ကလေးများ</string>
-    <string name="drawing_group_simple">အနုပညာဆန်သော ပုံဆွဲခြင်း</string>
+    <string name="drawing_group_simple">ရိုးရှင်းသော ပုံဆွဲခြင်းများ</string>
     <string name="drawing_group_simple_hint">အပေါ်ဘက်တွင် မီနူးတစ်ခုတည်းသာရှိပြီး နားလည်ရလွယ်ကူသော ရွေးချယ်စရာအနည်းငယ်သာ ပါဝင်သည်။</string>
     <string name="drawing_group_advanced">အဆင့်မြင့် ပုံဆွဲခြင်း</string>
     <string name="drawing_group_advanced_hint">ကိရိယာများ၊ မုဒ်များနှင့် AI လုပ်ဆောင်ချက်များ အားလုံး။</string>
-    <string name="home_new_simple">အနုပညာဆန်သော ပုံဆွဲခြင်း</string>
+    <string name="home_new_simple">ရိုးရှင်းသော ပုံဆွဲခြင်းများ</string>
     <string name="home_new_advanced">အဆင့်မြင့် ပုံဆွဲခြင်း</string>
     <string name="home_kind_simple_art">အနုပညာဆန်သော ပုံဆွဲခြင်း</string>
     <string name="home_kind_simple_notes">ရိုးရှင်းသော မှတ်စု</string>

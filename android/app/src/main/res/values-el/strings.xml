@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Καλλιτεχνικό</string>
     <string name="canvas_kind_badge_simple_notes">Απλές σημειώσεις</string>
     <string name="canvas_kind_badge_kids">Παιδικά</string>
-    <string name="drawing_group_simple">Καλλιτεχνικό σχέδιο</string>
+    <string name="drawing_group_simple">Απλά σχέδια</string>
     <string name="drawing_group_simple_hint">Ένα ενιαίο μενού στο επάνω μέρος, με λίγες, εύκολες στην κατανόηση επιλογές.</string>
     <string name="drawing_group_advanced">Προηγμένο σχέδιο</string>
     <string name="drawing_group_advanced_hint">Όλα τα εργαλεία, οι λειτουργίες και οι δυνατότητες AI.</string>
-    <string name="home_new_simple">Καλλιτεχνικό σχέδιο</string>
+    <string name="home_new_simple">Απλά σχέδια</string>
     <string name="home_new_advanced">Προηγμένο σχέδιο</string>
     <string name="home_kind_simple_art">Καλλιτεχνικό σχέδιο</string>
     <string name="home_kind_simple_notes">Απλές σημειώσεις</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">예술</string>
     <string name="canvas_kind_badge_simple_notes">간단 노트</string>
     <string name="canvas_kind_badge_kids">어린이</string>
-    <string name="drawing_group_simple">예술 그리기</string>
+    <string name="drawing_group_simple">간단한 그림</string>
     <string name="drawing_group_simple_hint">위쪽에 메뉴 하나, 적고 알기 쉬운 옵션.</string>
     <string name="drawing_group_advanced">고급 그리기</string>
     <string name="drawing_group_advanced_hint">모든 도구, 모드, AI 기능.</string>
-    <string name="home_new_simple">예술 그리기</string>
+    <string name="home_new_simple">간단한 그림</string>
     <string name="home_new_advanced">고급 그리기</string>
     <string name="home_kind_simple_art">예술 그리기</string>
     <string name="home_kind_simple_notes">간단 노트</string>

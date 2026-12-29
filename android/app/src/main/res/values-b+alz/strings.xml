@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ma cik</string>
     <string name="canvas_kind_badge_simple_notes">Kiewo ma yot</string>
     <string name="canvas_kind_badge_kids">Nyithindo</string>
-    <string name="drawing_group_simple">Cal ma cik</string>
+    <string name="drawing_group_simple">Goro ma yot</string>
     <string name="drawing_group_simple_hint">Menu acel iwiye, ma ku yore ma nok kendo ma niang iye yot.</string>
     <string name="drawing_group_advanced">Cal ma dit</string>
     <string name="drawing_group_advanced_hint">Gimbe ceke, yore ceke, man tije mi AI.</string>
-    <string name="home_new_simple">Cal ma cik</string>
+    <string name="home_new_simple">Goro ma yot</string>
     <string name="home_new_advanced">Cal ma dit</string>
     <string name="home_kind_simple_art">Cal ma Cik</string>
     <string name="home_kind_simple_notes">Kiewo ma yot</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Уметнички</string>
     <string name="canvas_kind_badge_simple_notes">Едноставни белешки</string>
     <string name="canvas_kind_badge_kids">Деца</string>
-    <string name="drawing_group_simple">Уметничко цртање</string>
+    <string name="drawing_group_simple">Едноставни цртежи</string>
     <string name="drawing_group_simple_hint">Едно мени на врвот, со малку и лесно разбирливи опции.</string>
     <string name="drawing_group_advanced">Напредно цртање</string>
     <string name="drawing_group_advanced_hint">Сите алатки, режими и функции со вештачка интелигенција.</string>
-    <string name="home_new_simple">Уметничко цртање</string>
+    <string name="home_new_simple">Едноставни цртежи</string>
     <string name="home_new_advanced">Напредно цртање</string>
     <string name="home_kind_simple_art">Уметничко цртање</string>
     <string name="home_kind_simple_notes">Едноставни белешки</string>

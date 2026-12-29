@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Көркем</string>
     <string name="canvas_kind_badge_simple_notes">Қарапайым жазбалар</string>
     <string name="canvas_kind_badge_kids">Балалар</string>
-    <string name="drawing_group_simple">Көркем сурет салу</string>
+    <string name="drawing_group_simple">Қарапайым суреттер</string>
     <string name="drawing_group_simple_hint">Жоғарыда бір мәзір, аз әрі түсінікті параметрлер.</string>
     <string name="drawing_group_advanced">Кеңейтілген сурет салу</string>
     <string name="drawing_group_advanced_hint">Барлық құралдар, режимдер және ЖИ мүмкіндіктері.</string>
-    <string name="home_new_simple">Көркем сурет салу</string>
+    <string name="home_new_simple">Қарапайым суреттер</string>
     <string name="home_new_advanced">Кеңейтілген сурет салу</string>
     <string name="home_kind_simple_art">Көркем сурет салу</string>
     <string name="home_kind_simple_notes">Қарапайым жазбалар</string>

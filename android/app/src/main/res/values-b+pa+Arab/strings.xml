@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">فنکارانہ</string>
     <string name="canvas_kind_badge_simple_notes">سادہ نوٹ</string>
     <string name="canvas_kind_badge_kids">بچے</string>
-    <string name="drawing_group_simple">فنکارانہ ڈرائنگ</string>
+    <string name="drawing_group_simple">سادے ڈرائنگز</string>
     <string name="drawing_group_simple_hint">اُتے اکو مینیو، تھوڑے تے سمجھن وچ آسان آپشناں دے نال۔</string>
     <string name="drawing_group_advanced">جدید ڈرائنگ</string>
     <string name="drawing_group_advanced_hint">سارے ٹول، موڈ تے AI فیچر۔</string>
-    <string name="home_new_simple">فنکارانہ ڈرائنگ</string>
+    <string name="home_new_simple">سادے ڈرائنگز</string>
     <string name="home_new_advanced">جدید ڈرائنگ</string>
     <string name="home_kind_simple_art">فنکارانہ ڈرائنگ</string>
     <string name="home_kind_simple_notes">سادہ نوٹ</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Zaluso</string>
     <string name="canvas_kind_badge_simple_notes">Zolemba zosavuta</string>
     <string name="canvas_kind_badge_kids">Ana</string>
-    <string name="drawing_group_simple">Kujambula mwaluso</string>
+    <string name="drawing_group_simple">Zojambula zosavuta</string>
     <string name="drawing_group_simple_hint">Mndandanda umodzi pamwamba, wokhala ndi zosankha zochepa komanso zosavuta kumva.</string>
     <string name="drawing_group_advanced">Kujambula kwapamwamba</string>
     <string name="drawing_group_advanced_hint">Zida zonse, njira, ndi mawonekedwe a AI.</string>
-    <string name="home_new_simple">Kujambula mwaluso</string>
+    <string name="home_new_simple">Zojambula zosavuta</string>
     <string name="home_new_advanced">Kujambula kwapamwamba</string>
     <string name="home_kind_simple_art">Kujambula Mwaluso</string>
     <string name="home_kind_simple_notes">Zolemba zosavuta</string>

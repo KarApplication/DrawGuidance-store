@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Icyamashinda</string>
     <string name="canvas_kind_badge_simple_notes">Inotes sha bufi</string>
     <string name="canvas_kind_badge_kids">Abaice</string>
-    <string name="drawing_group_simple">Ukulenga kwamashinda</string>
+    <string name="drawing_group_simple">Ifikope ifyapanguka</string>
     <string name="drawing_group_simple_hint">Menu imo fye pa mulu, na fyakusala ifinono ifyanguka ukumfwikisha.</string>
     <string name="drawing_group_advanced">Ukulenga ukwakulilako</string>
     <string name="drawing_group_advanced_hint">Ifibombelo fyonse, imisango, na fya AI.</string>
-    <string name="home_new_simple">Ukulenga kwamashinda</string>
+    <string name="home_new_simple">Ifikope ifyapanguka</string>
     <string name="home_new_advanced">Ukulenga ukwakulilako</string>
     <string name="home_kind_simple_art">Ukulenga Kwamashinda</string>
     <string name="home_kind_simple_notes">Inotes sha bufi</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">ఆర్టిస్టిక్</string>
     <string name="canvas_kind_badge_simple_notes">సాధారణ నోట్స్</string>
     <string name="canvas_kind_badge_kids">పిల్లలు</string>
-    <string name="drawing_group_simple">ఆర్టిస్టిక్ డ్రాయింగ్</string>
+    <string name="drawing_group_simple">సాధారణ డ్రాయింగ్‌లు</string>
     <string name="drawing_group_simple_hint">పైన ఒకే మెనూ, కొన్ని సులభమైన ఎంపికలతో.</string>
     <string name="drawing_group_advanced">అడ్వాన్స్‌డ్ డ్రాయింగ్</string>
     <string name="drawing_group_advanced_hint">అన్ని టూల్స్, మోడ్‌లు మరియు AI ఫీచర్లు.</string>
-    <string name="home_new_simple">ఆర్టిస్టిక్ డ్రాయింగ్</string>
+    <string name="home_new_simple">సాధారణ డ్రాయింగ్‌లు</string>
     <string name="home_new_advanced">అడ్వాన్స్‌డ్ డ్రాయింగ్</string>
     <string name="home_kind_simple_art">ఆర్టిస్టిక్ డ్రాయింగ్</string>
     <string name="home_kind_simple_notes">సాధారణ నోట్స్</string>

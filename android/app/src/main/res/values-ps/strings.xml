@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">هنري</string>
     <string name="canvas_kind_badge_simple_notes">ساده نوټونه</string>
     <string name="canvas_kind_badge_kids">ماشومان</string>
-    <string name="drawing_group_simple">هنري انځورګري</string>
+    <string name="drawing_group_simple">ساده رسمونه</string>
     <string name="drawing_group_simple_hint">په سر کې یو واحد مینو، له لږو او اسانه پوهېدونکو غوراویو سره.</string>
     <string name="drawing_group_advanced">پرمختللې انځورګري</string>
     <string name="drawing_group_advanced_hint">ټولې وسیلې، حالتونه او د AI ځانګړتیاوې.</string>
-    <string name="home_new_simple">هنري انځورګري</string>
+    <string name="home_new_simple">ساده رسمونه</string>
     <string name="home_new_advanced">پرمختللې انځورګري</string>
     <string name="home_kind_simple_art">هنري انځورګري</string>
     <string name="home_kind_simple_notes">ساده نوټونه</string>

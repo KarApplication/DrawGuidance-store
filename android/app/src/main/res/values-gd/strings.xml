@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Ealanta</string>
     <string name="canvas_kind_badge_simple_notes">Nòtaichean sìmplidh</string>
     <string name="canvas_kind_badge_kids">Clann</string>
-    <string name="drawing_group_simple">Dealbhachadh ealanta</string>
+    <string name="drawing_group_simple">Dealbhan sìmplidh</string>
     <string name="drawing_group_simple_hint">Aon chlàr-taice aig a\' mhullach, le glè bheag de roghainnean a tha furasta a thuigsinn.</string>
     <string name="drawing_group_advanced">Dealbhachadh adhartach</string>
     <string name="drawing_group_advanced_hint">A h-uile inneal, modh, agus feart AI.</string>
-    <string name="home_new_simple">Dealbhachadh ealanta</string>
+    <string name="home_new_simple">Dealbhan sìmplidh</string>
     <string name="home_new_advanced">Dealbhachadh adhartach</string>
     <string name="home_kind_simple_art">Dealbhachadh Ealanta</string>
     <string name="home_kind_simple_notes">Nòtaichean sìmplidh</string>

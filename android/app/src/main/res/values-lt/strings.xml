@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Meninis</string>
     <string name="canvas_kind_badge_simple_notes">Paprasti užrašai</string>
     <string name="canvas_kind_badge_kids">Vaikams</string>
-    <string name="drawing_group_simple">Meninis piešimas</string>
+    <string name="drawing_group_simple">Paprasti piešiniai</string>
     <string name="drawing_group_simple_hint">Vienas meniu viršuje su keliomis lengvai suprantamomis parinktimis.</string>
     <string name="drawing_group_advanced">Išplėstinis piešimas</string>
     <string name="drawing_group_advanced_hint">Visi įrankiai, režimai ir DI funkcijos.</string>
-    <string name="home_new_simple">Meninis piešimas</string>
+    <string name="home_new_simple">Paprasti piešiniai</string>
     <string name="home_new_advanced">Išplėstinis piešimas</string>
     <string name="home_kind_simple_art">Meninis piešimas</string>
     <string name="home_kind_simple_notes">Paprasti užrašai</string>

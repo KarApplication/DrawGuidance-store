@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Atistik</string>
     <string name="canvas_kind_badge_simple_notes">Nòt senp</string>
     <string name="canvas_kind_badge_kids">Timoun</string>
-    <string name="drawing_group_simple">Desen atistik</string>
+    <string name="drawing_group_simple">Desen senp</string>
     <string name="drawing_group_simple_hint">Yon sèl meni anwo a, ki gen kèk opsyon ki fasil pou konprann.</string>
     <string name="drawing_group_advanced">Desen avanse</string>
     <string name="drawing_group_advanced_hint">Tout zouti, mòd, ak fonksyon AI.</string>
-    <string name="home_new_simple">Desen atistik</string>
+    <string name="home_new_simple">Desen senp</string>
     <string name="home_new_advanced">Desen avanse</string>
     <string name="home_kind_simple_art">Desen atistik</string>
     <string name="home_kind_simple_notes">Nòt senp</string>

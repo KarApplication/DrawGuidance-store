@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Уран сайхны</string>
     <string name="canvas_kind_badge_simple_notes">Энгийн тэмдэглэл</string>
     <string name="canvas_kind_badge_kids">Хүүхэд</string>
-    <string name="drawing_group_simple">Уран сайхны зураг</string>
+    <string name="drawing_group_simple">Энгийн зургууд</string>
     <string name="drawing_group_simple_hint">Дээрээ цөөхөн, ойлгоход хялбар сонголт бүхий нэг цэс.</string>
     <string name="drawing_group_advanced">Нарийвчилсан зураг</string>
     <string name="drawing_group_advanced_hint">Бүх хэрэгсэл, горим болон AI функцууд.</string>
-    <string name="home_new_simple">Уран сайхны зураг</string>
+    <string name="home_new_simple">Энгийн зургууд</string>
     <string name="home_new_advanced">Нарийвчилсан зураг</string>
     <string name="home_kind_simple_art">Уран сайхны зураг</string>
     <string name="home_kind_simple_notes">Энгийн тэмдэглэл</string>

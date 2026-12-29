@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Һынлы сәнғәт</string>
     <string name="canvas_kind_badge_simple_notes">Ябай яҙмалар</string>
     <string name="canvas_kind_badge_kids">Балалар өсөн</string>
-    <string name="drawing_group_simple">Һынлы сәнғәт</string>
+    <string name="drawing_group_simple">Ябай һүрәттәр</string>
     <string name="drawing_group_simple_hint">Өҫтә бер генә меню, аңлайышлы һәм аҙ һанлы параметрҙар.</string>
     <string name="drawing_group_advanced">Ҡатмарлы рәсем</string>
     <string name="drawing_group_advanced_hint">Барлыҡ ҡоралдар, режимдар һәм яһалма интеллект мөмкинлектәре.</string>
-    <string name="home_new_simple">Һынлы сәнғәт</string>
+    <string name="home_new_simple">Ябай һүрәттәр</string>
     <string name="home_new_advanced">Ҡатмарлы рәсем</string>
     <string name="home_kind_simple_art">Һынлы сәнғәт</string>
     <string name="home_kind_simple_notes">Ябай яҙмалар</string>

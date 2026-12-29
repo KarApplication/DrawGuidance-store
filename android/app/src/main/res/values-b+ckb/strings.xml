@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">هونەری</string>
     <string name="canvas_kind_badge_simple_notes">تێبینی سادە</string>
     <string name="canvas_kind_badge_kids">منداڵان</string>
-    <string name="drawing_group_simple">وێنەکێشانی هونەری</string>
+    <string name="drawing_group_simple">وێنەکێشانی سادە</string>
     <string name="drawing_group_simple_hint">یەک پێڕست لە سەرەوە، بە هەڵبژاردەی کەم و تێگەیشتن ئاسان.</string>
     <string name="drawing_group_advanced">وێنەکێشانی پێشکەوتوو</string>
     <string name="drawing_group_advanced_hint">هەموو ئامراز، دۆخ، و تایبەتمەندییەکانی AI.</string>
-    <string name="home_new_simple">وێنەکێشانی هونەری</string>
+    <string name="home_new_simple">وێنەکێشانی سادە</string>
     <string name="home_new_advanced">وێنەکێشانی پێشکەوتوو</string>
     <string name="home_kind_simple_art">وێنەکێشانی هونەری</string>
     <string name="home_kind_simple_notes">تێبینی سادە</string>

@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Mākslinieciski</string>
     <string name="canvas_kind_badge_simple_notes">Vienkāršas piezīmes</string>
     <string name="canvas_kind_badge_kids">Bērniem</string>
-    <string name="drawing_group_simple">Mākslinieciskais zīmējums</string>
+    <string name="drawing_group_simple">Vienkārši zīmējumi</string>
     <string name="drawing_group_simple_hint">Viena izvēlne augšpusē ar dažām viegli saprotamām opcijām.</string>
     <string name="drawing_group_advanced">Papildu zīmēšana</string>
     <string name="drawing_group_advanced_hint">Visi rīki, režīmi un AI funkcijas.</string>
-    <string name="home_new_simple">Mākslinieciskais zīmējums</string>
+    <string name="home_new_simple">Vienkārši zīmējumi</string>
     <string name="home_new_advanced">Papildu zīmēšana</string>
     <string name="home_kind_simple_art">Mākslinieciskā zīmēšana</string>
     <string name="home_kind_simple_notes">Vienkāršas piezīmes</string>

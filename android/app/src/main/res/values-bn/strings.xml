@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">আর্টিস্টিক</string>
     <string name="canvas_kind_badge_simple_notes">সহজ নোট</string>
     <string name="canvas_kind_badge_kids">শিশু</string>
-    <string name="drawing_group_simple">আর্টিস্টিক ড্রয়িং</string>
+    <string name="drawing_group_simple">সহজ অঙ্কন</string>
     <string name="drawing_group_simple_hint">উপরে একটি মাত্র মেনু, যেখানে অল্প কিছু সহজবোধ্য অপশন রয়েছে।</string>
     <string name="drawing_group_advanced">অ্যাডভান্সড ড্রয়িং</string>
     <string name="drawing_group_advanced_hint">সব টুল, মোড এবং AI ফিচার।</string>
-    <string name="home_new_simple">আর্টিস্টিক ড্রয়িং</string>
+    <string name="home_new_simple">সহজ অঙ্কন</string>
     <string name="home_new_advanced">অ্যাডভান্সড ড্রয়িং</string>
     <string name="home_kind_simple_art">আর্টিস্টিক ড্রয়িং</string>
     <string name="home_kind_simple_notes">সহজ নোট</string>

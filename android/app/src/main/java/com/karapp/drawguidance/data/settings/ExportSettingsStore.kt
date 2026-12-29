@@ -37,6 +37,7 @@ data class ExportSettings(
 class ExportSettingsStore(context: Context) {
 
     private val prefs = context.getSharedPreferences("export_settings", Context.MODE_PRIVATE)
+    private val resolver = context.applicationContext.contentResolver
     private val _settings = MutableStateFlow(load())
     val settings: StateFlow<ExportSettings> = _settings.asStateFlow()
 
@@ -59,6 +60,17 @@ class ExportSettingsStore(context: Context) {
 
     fun setPickedFolder(folder: com.karapp.drawguidance.data.images.SaveTarget.Folder?) {
         prefs.edit().putString(KEY_PICKED_URI, folder?.treeUri).putString(KEY_PICKED_LABEL, folder?.label).apply()
+    }
+
+    /** v66 kaydetme penceresi açılınca seçili gelen yer: en son klasör seçildiyse o klasör (izni sürüyorsa), değilse varsayılan. */
+    fun lastTarget(): com.karapp.drawguidance.data.images.SaveTarget {
+        val f = pickedFolder()?.takeIf { prefs.getBoolean(KEY_PICKED_ON, false) } ?: return com.karapp.drawguidance.data.images.SaveTarget.Default
+        val granted = runCatching { resolver.persistedUriPermissions.any { it.isWritePermission && it.uri.toString() == f.treeUri } }.getOrDefault(false)
+        return if (granted) f else com.karapp.drawguidance.data.images.SaveTarget.Default
+    }
+
+    fun setLastTarget(target: com.karapp.drawguidance.data.images.SaveTarget) {
+        if (target !is com.karapp.drawguidance.data.images.SaveTarget.Document) prefs.edit().putBoolean(KEY_PICKED_ON, target is com.karapp.drawguidance.data.images.SaveTarget.Folder).apply()
     }
 
     private fun update(block: (ExportSettings) -> ExportSettings) {
@@ -88,6 +100,7 @@ class ExportSettingsStore(context: Context) {
         private const val KEY_SCALE = "scale"
         private const val KEY_FORMAT = "format"
         private const val KEY_PICKED_URI = "v40_picked_folder_uri"
+        private const val KEY_PICKED_ON = "v66_picked_folder_on"
         private const val KEY_PICKED_LABEL = "v40_picked_folder_label"
 
         /**

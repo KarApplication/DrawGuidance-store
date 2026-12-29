@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">कलात्मकम्</string>
     <string name="canvas_kind_badge_simple_notes">सरलानि टिपनानि</string>
     <string name="canvas_kind_badge_kids">बालाः</string>
-    <string name="drawing_group_simple">कलात्मकचित्रीकरणम्</string>
+    <string name="drawing_group_simple">सरलचित्राणि</string>
     <string name="drawing_group_simple_hint">उपरीभागे एकैव विकल्पसूची, स्वल्पैः सुबोधैश्च विकल्पैः सहिता।</string>
     <string name="drawing_group_advanced">प्रौढचित्रीकरणम्</string>
     <string name="drawing_group_advanced_hint">सर्वाणि साधनानि, विधाः, AI-विशेषांशाश्च।</string>
-    <string name="home_new_simple">कलात्मकचित्रीकरणम्</string>
+    <string name="home_new_simple">सरलचित्राणि</string>
     <string name="home_new_advanced">प्रौढचित्रीकरणम्</string>
     <string name="home_kind_simple_art">कलात्मकचित्रीकरणम्</string>
     <string name="home_kind_simple_notes">सरलानि टिपनानि</string>

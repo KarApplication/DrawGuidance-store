@@ -1386,11 +1386,11 @@
     <string name="canvas_kind_badge_simple_art">Me Cwiny</string>
     <string name="canvas_kind_badge_simple_notes">Coc mayot</string>
     <string name="canvas_kind_badge_kids">Lutino</string>
-    <string name="drawing_group_simple">Goyo cal me cwiny</string>
+    <string name="drawing_group_simple">Goyo cal ma yot</string>
     <string name="drawing_group_simple_hint">Menu acel ma tye i malo, ki yub manok, ma niang iye yot.</string>
     <string name="drawing_group_advanced">Goyo cal ma lamalo</string>
     <string name="drawing_group_advanced_hint">Gitiyo ducu, kit tich, ki jami me AI.</string>
-    <string name="home_new_simple">Goyo cal me cwiny</string>
+    <string name="home_new_simple">Goyo cal ma yot</string>
     <string name="home_new_advanced">Goyo cal ma lamalo</string>
     <string name="home_kind_simple_art">Cal me Cwiny</string>
     <string name="home_kind_simple_notes">Coc mayot</string>

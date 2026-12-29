@@ -29,8 +29,8 @@ data class SavedImageEntity(
     /** v42 varsayılan kayıt yerinde mi (Kaydedilenler'de iki sekme). */
     @androidx.room.ColumnInfo(defaultValue = "1") val defaultLocation: Boolean = true,
 ) {
-    /** Resim mi (önizlenir); değilse belge (PDF, CBZ, TIFF). */
-    val isImage: Boolean get() = mime.startsWith("image/") && mime != "image/tiff"
+    /** Resim mi (önizlenir); değilse belge ya da video (PDF, CBZ, TIFF, SVG, MP4). */
+    val isImage: Boolean get() = mime.startsWith("image/") && mime !in DOCUMENT_IMAGES
 
     /** Kısa tür adı (rozet). */
     val typeLabel: String get() = when {
@@ -43,11 +43,20 @@ data class SavedImageEntity(
         mime == "video/mp4" -> "MP4"
         mime == "video/hevc" || location.endsWith(".hevc.mp4", ignoreCase = true) -> "HEVC"
         mime == "image/gif" -> "GIF"
+        // v66: 3B model (OBJ) paketi de ZIP
         mime == "application/zip" -> "ZIP"
+        mime == "image/svg+xml" -> "SVG"
+        mime == "image/vnd.adobe.photoshop" -> "PSD"
+        mime.endsWith("/dxf") -> "DXF"
+        mime == "model/gltf-binary" -> "GLB"
+        mime.startsWith("model/vnd.usdz") -> "USDZ"
         else -> "PNG"
     }
 
     companion object {
+        /** Türü "image/" ile başlayan ama Android'in önizleyemediği belgeler (v66: SVG ve PSD boş kart görünüyordu). */
+        private val DOCUMENT_IMAGES = setOf("image/tiff", "image/svg+xml", "image/vnd.adobe.photoshop")
+
         /** CBZ'nin türü (Android'in tür tablosunda yoksa). */
         const val CBZ_MIME = "application/vnd.comicbook+zip"
 
