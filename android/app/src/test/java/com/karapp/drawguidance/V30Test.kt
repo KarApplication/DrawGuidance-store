@@ -168,12 +168,10 @@ class V30AiTest : V30EditorBase() {
     @Test
     fun canvasAiSettingGatesSuggestions() {
         createCanvasAndOpen("Yapay")
-        // v64 K15: yeni tuvalde yapay zekâ önerisi öntanımlı kapalı; önce açılır, sonra kapatılıp denenir
-        assertTrue("yeni tuvalde yapay zekâ kapalı", !canvas().aiEnabled)
+        // v64 K15: yeni tuvalde öntanımlı kapalı; test tabanı (createCanvasAndOpen → aiOn) açar, burada kapatılıp denenir
+        waitFor { canvas().aiEnabled }
         compose.onNodeWithContentDescription("Diğer seçenekler").performClick()
         waitFor { exists("ai_menu_item") }
-        compose.onNodeWithTag("ai_menu_item").performClick()
-        waitFor { canvas().aiEnabled }
         compose.onNodeWithTag("ai_menu_item").performClick()
         waitFor { !canvas().aiEnabled }
         SystemBack.press()

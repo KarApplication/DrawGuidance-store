@@ -38,7 +38,8 @@ class V36EffectsNamesTest {
     @Test
     fun effectNamesAreTranslated() {
         val names = ComicEffects.all.map { it.title } + com.karapp.drawguidance.content.comic.EffectGroup.entries.map { it.title }
-        for (lang in com.karapp.drawguidance.i18n.AppLanguage.entries.filter { it != com.karapp.drawguidance.i18n.AppLanguage.TR }) {
+        // v66: elle çevrilen diller; ötekilerde aynı kalan ad doğru olabilir (Azerice "Buz")
+        for (lang in com.karapp.drawguidance.i18n.AppLanguage.entries.filter { it.code in setOf("en", "zh", "ja", "ru", "ko", "hi", "kk", "ar") }) {
             com.karapp.drawguidance.i18n.I18n.setLanguage(lang.code)
             val same = names.filter { com.karapp.drawguidance.i18n.I18n.tr(it) == it }
             assertTrue("${lang.code} çevrilmeyen: $same", same.isEmpty())
