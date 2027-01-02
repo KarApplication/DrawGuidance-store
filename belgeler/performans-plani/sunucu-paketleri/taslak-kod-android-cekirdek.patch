@@ -1,0 +1,1271 @@
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/DrawGuidanceApp.kt b/android/app/src/main/java/com/karapp/drawguidance/DrawGuidanceApp.kt
+index 2ab015e..f383298 100755
+--- a/android/app/src/main/java/com/karapp/drawguidance/DrawGuidanceApp.kt
++++ b/android/app/src/main/java/com/karapp/drawguidance/DrawGuidanceApp.kt
+@@ -151,7 +151,8 @@ open class DrawGuidanceApp : Application() {
+             if (autoSync) {
+                 val engine = koin.get<com.karapp.drawguidance.data.sync.SyncEngine>()
+                 engine.start(this)
+-                if (syncer.due()) kotlinx.coroutines.runBlocking { engine.enqueue(com.karapp.drawguidance.data.sync.SyncTypes.CATALOG_SYNC) }
++                // v68 sunucuda uygulamanın kataloğu yok (kütüphane uygulamayla gelir): günlük katalog eşitlemesi yapılmaz,
++                // yeni şekiller paket olarak gelir (PackPuller). Daha önce inmiş katalog yukarıda yine yüklenir.
+             }
+             // v43 gelen kutusu (paket, bildirim, duyuru, güncelleme; Firebase yok): önceki oturumdan kalan yarım
+             // indirmeler aşama 1'de silinir; uygulama ön plandayken uzun yoklama, arka planda WorkManager
+@@ -164,8 +165,14 @@ open class DrawGuidanceApp : Application() {
+                         val comicKnown = if (list.any { com.karapp.drawguidance.data.inbox.BasePacks.isBase(it.id) })
+                             com.karapp.drawguidance.data.inbox.BasePacks.comicKnown(com.karapp.drawguidance.data.comicassets.ComicAssets.bundled) else emptySet()
+                         com.karapp.drawguidance.data.comicassets.ComicAssets.extras = com.karapp.drawguidance.data.comicassets.ComicPacks.extras(list, comicKnown)
++                        // v68 vektör şekil paketleri kütüphaneye (seçicilerde ve kayıtlı çizimlerde hemen görünür)
++                        runCatching { com.karapp.drawguidance.data.inbox.VectorPacks.install(list, appLanguage()) }
+                     }
+                 }
++                // v68 sunucudaki yeni paketlerden cihazda olmayanlar istenir (giriş gerekmez; en sık saatte bir)
++                if (autoSync) kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + com.karapp.drawguidance.platform.crashGuard + kotlinx.coroutines.Dispatchers.IO).launch {
++                    runCatching { koin.get<com.karapp.drawguidance.data.inbox.PackPuller>().pull() }
++                }
+             }
+             // v43 izin tablosu sistemin güncel durumuyla eşitlenir (kullanıcı ayarlardan değiştirmiş olabilir)
+             runCatching { kotlinx.coroutines.runBlocking { koin.get<com.karapp.drawguidance.data.permissions.PermissionRepository>().refresh() } }
+@@ -187,6 +194,11 @@ open class DrawGuidanceApp : Application() {
+         runCatching { kotlinx.coroutines.runBlocking { koin.get<com.karapp.drawguidance.data.settings.LanguageRepository>().ensureStored() } }
+     }
+ 
++    /** v68 paket başlıklarının dili: uygulamanın seçili dili (yoksa cihazın). */
++    private fun appLanguage(): String? = runCatching {
++        androidx.core.os.ConfigurationCompat.getLocales(resources.configuration)[0]?.toLanguageTag()
++    }.getOrNull()
++
+     /** Aşama 3: ekran oturduktan sonra ağır hazırlıklar (gerekince istenen öge zaten anında üretilir). */
+     private fun idleWork(koin: org.koin.core.Koin) {
+         runCatching { com.karapp.drawguidance.ui.drawing.FontRegistry.preload() }
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/data/inbox/InboxAndroid.kt b/android/app/src/main/java/com/karapp/drawguidance/data/inbox/InboxAndroid.kt
+index 08fe18b..2f0ad85 100755
+--- a/android/app/src/main/java/com/karapp/drawguidance/data/inbox/InboxAndroid.kt
++++ b/android/app/src/main/java/com/karapp/drawguidance/data/inbox/InboxAndroid.kt
+@@ -134,7 +134,10 @@ object InboxWork {
+ 
+ class InboxWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+     override suspend fun doWork(): Result {
+-        val repo = org.koin.core.context.GlobalContext.getOrNull()?.getOrNull<InboxRepository>() ?: return Result.success()
++        val koin = org.koin.core.context.GlobalContext.getOrNull()
++        // v68 eksik içerik paketleri (giriş gerekmez; en sık 6 saatte bir)
++        runCatching { koin?.getOrNull<PackPuller>()?.pull(minIntervalMs = PackPuller.BACKGROUND_INTERVAL_MS) }
++        val repo = koin?.getOrNull<InboxRepository>() ?: return Result.success()
+         if (System.currentTimeMillis() < repo.nextPollAt) return Result.success()
+         repo.sync()
+         return Result.success()
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/data/inbox/InboxRepository.kt b/android/app/src/main/java/com/karapp/drawguidance/data/inbox/InboxRepository.kt
+index d467b99..844907d 100755
+--- a/android/app/src/main/java/com/karapp/drawguidance/data/inbox/InboxRepository.kt
++++ b/android/app/src/main/java/com/karapp/drawguidance/data/inbox/InboxRepository.kt
+@@ -87,6 +87,8 @@ class InboxRepository(
+     class LimitReachedException : IOException("Günlük indirme sınırı")
+ 
+     private val mutex = Mutex()
++    /** v68 paket kurulumu gelen kutusu ve paket listesi ([PackPuller]) için ortak. */
++    private val installer = PackInstaller(packs, downloader, policy, device.versionCode)
+     private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; encodeDefaults = true }
+ 
+     /** Bir sonraki arka plan yoklamasının zamanı (sunucunun önerisi + sapma). */
+@@ -274,94 +276,25 @@ class InboxRepository(
+         }
+     }
+ 
+-    /** Paketin bütün öğelerini geçici klasöre indirir, tamamsa modun klasörüne taşır (yarım kalırsa siler). */
+-    private suspend fun installPackage(e: SyncEventEntity, data: DeliveryDataDto): SyncEventEntity {
+-        val id = data.id ?: e.refId ?: throw IllegalArgumentException("Paket kimliği yok")
+-        val mode = data.mode ?: throw IllegalArgumentException("Paketin modu yok")
+-        val key = e.remoteId!!
+-        val staging = packs.staging(key)
+-        try {
+-            val items = ArrayList<PackStore.Item>(data.items.size)
+-            for (item in data.items) {
+-                val window = PackStore.safe(item.window)
+-                // v59 C5 3B örnek modeller (GLB ya da USDZ); öteki pencereler resim
+-                val model = window == "models"
+-                val ext = if (model) modelExtension(item.url) else extension(item.url)
+-                val rel = "$window/${PackStore.safe(item.id)}.$ext"
+-                val f = File(staging, rel)
+-                f.parentFile?.mkdirs()
+-                download(item.url, f)
+-                val (w, h) = if (model) { requireModel(f); 0 to 0 } else requireImage(f)
+-                items += PackStore.Item(item.id, item.window, item.title, item.category, rel, w, h)
+-            }
+-            val pack = packs.install(staging, PackStore.Manifest(id, data.name ?: id, mode.uppercase(), data.version ?: e.refVersion, items))
+-            // Kurulu paketler değişti: sunucuya bir sonraki turda bildirilir
+-            prefs.edit().remove(KEY_REG_AT).apply()
+-            return e.copy(title = data.name, localPath = pack.dir.absolutePath, handled = true, handledAt = clock(), isNew = false)
+-        } catch (x: Throwable) {
+-            packs.discard(key)
+-            throw x
+-        }
+-    }
+-
+-    /** İndirir; günlük sınır her parçadan önce denetlenir (aşılacaksa dosya silinir, [LimitReachedException]). */
+-    private suspend fun download(url: String, target: File) {
+-        if (!url.startsWith("https://")) throw IllegalArgumentException("Yalnız https adresleri indirilir")
+-        downloader.open(url) { input, length ->
+-            if (length > MAX_FILE) throw IllegalArgumentException("Dosya çok büyük")
+-            if (length > 0 && policy.wouldExceedDownload(length)) throw LimitReachedException()
+-            var total = 0L
+-            target.outputStream().use { out ->
+-                val buf = ByteArray(16 * 1024)
+-                while (true) {
+-                    if (policy.wouldExceedDownload(buf.size.toLong())) throw LimitReachedException()
+-                    val n = input.read(buf)
+-                    if (n < 0) break
+-                    out.write(buf, 0, n)
+-                    total += n
+-                    if (total > MAX_FILE) throw IllegalArgumentException("Dosya çok büyük")
+-                }
+-            }
+-        }
+-    }
+-
+     /**
+-     * Resim mi (başlığı çözülebiliyor mu); boyutları. Değilse bozuk içerik. v54 dosya imzası (PNG, JPEG, WEBP) ve yapı
+-     * denetimi: içinde kod ya da başka bir dosya olan resim kurulmaz.
++     * Paketin bütün öğelerini geçici klasöre indirir, tamamsa modun klasörüne taşır (yarım kalırsa siler). v68 aynı ya
++     * da daha yeni sürümü zaten kuruluysa (ör. cihaz paket listesinden kendisi almış) yeniden indirilmez.
+      */
+-    private fun requireImage(f: File): Pair<Int, Int> {
+-        val bytes = f.readBytes()
+-        val mime = com.karapp.drawguidance.data.images.ImageImportValidator.sniffMime(bytes)
+-        if (mime == null || com.karapp.drawguidance.data.images.ImageSecurity.inspect(bytes, mime) != com.karapp.drawguidance.data.images.ImageSecurity.Verdict.CLEAN) {
+-            f.delete()
+-            throw IllegalArgumentException("Güvenli resim değil")
+-        }
+-        val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+-        android.graphics.BitmapFactory.decodeFile(f.absolutePath, o)
+-        if (o.outWidth <= 0 || o.outHeight <= 0) {
+-            f.delete()
+-            throw IllegalArgumentException("Resim çözülemedi")
+-        }
+-        if (o.outWidth > 8192 || o.outHeight > 8192) {
+-            f.delete()
+-            throw IllegalArgumentException("Resim çok büyük")
++    private suspend fun installPackage(e: SyncEventEntity, data: DeliveryDataDto): SyncEventEntity {
++        val id = data.id ?: e.refId ?: throw IllegalArgumentException("Paket kimliği yok")
++        val version = data.version ?: e.refVersion
++        packs.packs.value.firstOrNull { it.id == id && it.manifest.version >= version }?.let { have ->
++            return e.copy(title = data.name, localPath = have.dir.absolutePath, handled = true, handledAt = clock(), isNew = false)
+         }
+-        return o.outWidth to o.outHeight
++        val pack = installer.install(e.remoteId!!, data, fallbackId = e.refId, fallbackVersion = e.refVersion)
++        // Kurulu paketler değişti: sunucuya bir sonraki turda bildirilir
++        prefs.edit().remove(KEY_REG_AT).apply()
++        return e.copy(title = data.name, localPath = pack.dir.absolutePath, handled = true, handledAt = clock(), isNew = false)
+     }
+ 
+-    /** v59 C5 3B model dosyası mı: GLB (glTF 2, uzunluk tutarlı) ya da USDZ (ZIP). Değilse silinir. */
+-    private fun requireModel(f: File) {
+-        if (!isModel(f.readBytes())) { f.delete(); throw IllegalArgumentException("Geçerli 3B model değil") }
+-    }
++    private suspend fun download(url: String, target: File) = installer.download(url, target)
+ 
+-    private fun modelExtension(url: String): String =
+-        if (url.substringBefore('?').lowercase().endsWith(".usdz")) "usdz" else "glb"
+-
+-    private fun extension(url: String): String {
+-        val path = url.substringBefore('?').substringAfterLast('/')
+-        val ext = path.substringAfterLast('.', "").lowercase()
+-        return if (ext in setOf("webp", "png", "jpg", "jpeg")) ext else "img"
+-    }
++    private fun requireImage(f: File): Pair<Int, Int> = installer.requireImage(f)
+ 
+     private suspend fun ackDelivered(r: RemoteStore, token: String) {
+         val done = dao.incomingOpen().filter { it.dataReceived && !it.deliveredAcked }
+@@ -397,6 +330,9 @@ class InboxRepository(
+         }
+     }
+ 
++    /** v68 kurulu paketler başka yoldan değişti ([PackPuller]): sunucuya bir sonraki turda bildirilir. */
++    fun packagesChanged() { prefs.edit().remove(KEY_REG_AT).apply() }
++
+     /** Ana sayfada gösterilen duyuru: gösterildi olarak işaretlenir. */
+     suspend fun announcementShown(id: Long) = dao.markHandled(id, clock())
+ 
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/data/inbox/PackInstaller.kt b/android/app/src/main/java/com/karapp/drawguidance/data/inbox/PackInstaller.kt
+new file mode 100644
+index 0000000..6cd631e
+--- /dev/null
++++ b/android/app/src/main/java/com/karapp/drawguidance/data/inbox/PackInstaller.kt
+@@ -0,0 +1,154 @@
++package com.karapp.drawguidance.data.inbox
++
++import com.karapp.drawguidance.content.catalog.ShapePack
++import com.karapp.drawguidance.data.remote.v1.DeliveryDataDto
++import com.karapp.drawguidance.data.sync.SyncPolicy
++import java.io.File
++import java.io.IOException
++
++/**
++ * v68 sunucudan gelen bir içerik paketini indirip cihaza kalıcı olarak kurar. Gelen kutusu ([InboxRepository]: sunucu
++ * pakete "gönder" dediğinde) ve paket listesi ([PackPuller]: cihaz eksik paketini kendisi istediğinde) aynı kurulumu
++ * kullanır; paket nereden gelirse gelsin aynı klasöre, aynı biçimde kurulur ([PackStore]).
++ *
++ * - Bütün öğeler önce geçici klasöre iner; hepsi inip denetlenince tek adımda modun klasörüne taşınır. Yarım kalan
++ *   (bağlantı, günlük sınır, bozuk dosya) silinir, hiçbir yerde görünmez.
++ * - Pencereye göre denetim: resim pencereleri güvenli resim, `models` GLB/USDZ, `vectors` şekil paketi (`.dgpack`,
++ *   [ShapePack.decode] ile bütünüyle çözülür). Şekil paketinin küçük resim sayfası ayrı dosyaya çıkarılır
++ *   (`vectors/<öğe>.thumbs`), seçici onu doğrudan okur.
++ */
++class PackInstaller(
++    private val packs: PackStore,
++    private val downloader: InboxRepository.Downloader,
++    private val policy: SyncPolicy,
++    /** Bu uygulamanın sürüm kodu: daha yeni uygulama isteyen şekil paketi kurulmaz. */
++    private val appVersionCode: Long = Long.MAX_VALUE,
++) {
++    /**
++     * [data] paket verisini ([key]: geçici klasör adı) indirir ve kurar. Bozuk içerikte [IllegalArgumentException],
++     * günlük sınırda [InboxRepository.LimitReachedException], bağlantı sorununda [IOException].
++     */
++    suspend fun install(key: String, data: DeliveryDataDto, fallbackId: String? = null, fallbackVersion: Int = 1): PackStore.Pack {
++        val id = data.id ?: fallbackId ?: throw IllegalArgumentException("Paket kimliği yok")
++        val mode = data.mode ?: throw IllegalArgumentException("Paketin modu yok")
++        require(data.items.isNotEmpty()) { "Pakette öğe yok" }
++        val staging = packs.staging(key)
++        try {
++            val items = ArrayList<PackStore.Item>(data.items.size)
++            for (item in data.items) {
++                val window = PackStore.safe(item.window)
++                val ext = when (window) {
++                    WINDOW_MODELS -> modelExtension(item.url)
++                    WINDOW_VECTORS -> ShapePack.EXTENSION
++                    else -> extension(item.url)
++                }
++                val rel = "$window/${PackStore.safe(item.id)}.$ext"
++                val f = File(staging, rel)
++                f.parentFile?.mkdirs()
++                download(item.url, f)
++                val (w, h) = when (window) {
++                    // v59 C5 3B örnek modeller (GLB ya da USDZ)
++                    WINDOW_MODELS -> { requireModel(f); 0 to 0 }
++                    // v68 vektör şekil paketi: çözülemeyen ya da uygulamadan yeni paket kurulmaz
++                    WINDOW_VECTORS -> { requireShapePack(f); 0 to 0 }
++                    else -> requireImage(f)
++                }
++                items += PackStore.Item(item.id, item.window, item.title, item.category, rel, w, h)
++            }
++            return packs.install(staging, PackStore.Manifest(id, data.name ?: id, mode.uppercase(), data.version ?: fallbackVersion, items))
++        } catch (x: Throwable) {
++            packs.discard(key)
++            throw x
++        }
++    }
++
++    /** İndirir; günlük sınır her parçadan önce denetlenir (aşılacaksa dosya silinir, [InboxRepository.LimitReachedException]). */
++    suspend fun download(url: String, target: File) {
++        if (!url.startsWith("https://")) throw IllegalArgumentException("Yalnız https adresleri indirilir")
++        downloader.open(url) { input, length ->
++            if (length > InboxRepository.MAX_FILE) throw IllegalArgumentException("Dosya çok büyük")
++            if (length > 0 && policy.wouldExceedDownload(length)) throw InboxRepository.LimitReachedException()
++            var total = 0L
++            target.outputStream().use { out ->
++                val buf = ByteArray(16 * 1024)
++                while (true) {
++                    if (policy.wouldExceedDownload(buf.size.toLong())) throw InboxRepository.LimitReachedException()
++                    val n = input.read(buf)
++                    if (n < 0) break
++                    out.write(buf, 0, n)
++                    total += n
++                    if (total > InboxRepository.MAX_FILE) throw IllegalArgumentException("Dosya çok büyük")
++                }
++            }
++        }
++    }
++
++    /**
++     * Resim mi (başlığı çözülebiliyor mu); boyutları. Değilse bozuk içerik. v54 dosya imzası (PNG, JPEG, WEBP) ve yapı
++     * denetimi: içinde kod ya da başka bir dosya olan resim kurulmaz.
++     */
++    fun requireImage(f: File): Pair<Int, Int> {
++        val bytes = f.readBytes()
++        val mime = com.karapp.drawguidance.data.images.ImageImportValidator.sniffMime(bytes)
++        if (mime == null || com.karapp.drawguidance.data.images.ImageSecurity.inspect(bytes, mime) != com.karapp.drawguidance.data.images.ImageSecurity.Verdict.CLEAN) {
++            f.delete()
++            throw IllegalArgumentException("Güvenli resim değil")
++        }
++        val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
++        android.graphics.BitmapFactory.decodeFile(f.absolutePath, o)
++        if (o.outWidth <= 0 || o.outHeight <= 0) {
++            f.delete()
++            throw IllegalArgumentException("Resim çözülemedi")
++        }
++        if (o.outWidth > 8192 || o.outHeight > 8192) {
++            f.delete()
++            throw IllegalArgumentException("Resim çok büyük")
++        }
++        return o.outWidth to o.outHeight
++    }
++
++    /** v59 C5 3B model dosyası mı: GLB (glTF 2, uzunluk tutarlı) ya da USDZ (ZIP). Değilse silinir. */
++    private fun requireModel(f: File) {
++        if (!InboxRepository.isModel(f.readBytes())) { f.delete(); throw IllegalArgumentException("Geçerli 3B model değil") }
++    }
++
++    /**
++     * v68 şekil paketi: bütünüyle çözülür ve denetlenir; küçük resim sayfası varsa güvenli resim olarak denetlenip
++     * yanına ayrı dosya olarak yazılır.
++     */
++    private fun requireShapePack(f: File) {
++        val pack = try {
++            ShapePack.decode(f.readBytes())
++        } catch (x: IllegalArgumentException) {
++            f.delete()
++            throw IllegalArgumentException("Şekil paketi bozuk: ${x.message}")
++        }
++        if (pack.header.minApp > appVersionCode) {
++            f.delete()
++            throw IllegalArgumentException("Şekil paketi daha yeni uygulama istiyor (${pack.header.minApp})")
++        }
++        pack.thumbs?.let { bytes ->
++            val t = thumbsFile(f)
++            t.writeBytes(bytes)
++            runCatching { requireImage(t) }.onFailure { t.delete() } // küçük resimsiz de kullanılır (cihaz çizer)
++        }
++    }
++
++    private fun modelExtension(url: String): String =
++        if (url.substringBefore('?').lowercase().endsWith(".usdz")) "usdz" else "glb"
++
++    private fun extension(url: String): String {
++        val path = url.substringBefore('?').substringAfterLast('/')
++        val ext = path.substringAfterLast('.', "").lowercase()
++        return if (ext in setOf("webp", "png", "jpg", "jpeg")) ext else "img"
++    }
++
++    companion object {
++        const val WINDOW_MODELS = "models"
++        /** v68 vektör şekil paketleri (`.dgpack`): kütüphaneye eklenir. */
++        const val WINDOW_VECTORS = "vectors"
++
++        /** Şekil paketinin ayrı yazılmış küçük resim sayfası. */
++        fun thumbsFile(pack: File): File = File(pack.parentFile, pack.nameWithoutExtension + ".thumbs")
++    }
++}
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/data/inbox/PackPuller.kt b/android/app/src/main/java/com/karapp/drawguidance/data/inbox/PackPuller.kt
+new file mode 100644
+index 0000000..6858927
+--- /dev/null
++++ b/android/app/src/main/java/com/karapp/drawguidance/data/inbox/PackPuller.kt
+@@ -0,0 +1,124 @@
++package com.karapp.drawguidance.data.inbox
++
++import android.content.SharedPreferences
++import com.karapp.drawguidance.data.remote.v1.PackageIndexItemDto
++import com.karapp.drawguidance.data.remote.v1.RemoteException
++import com.karapp.drawguidance.data.remote.v1.RemoteStore
++import com.karapp.drawguidance.data.sync.Connectivity
++import com.karapp.drawguidance.data.sync.SyncHold
++import com.karapp.drawguidance.data.sync.SyncPolicy
++import com.karapp.drawguidance.diagnostics.AppLog
++import kotlinx.coroutines.sync.Mutex
++import kotlinx.coroutines.sync.withLock
++import java.io.IOException
++
++/**
++ * v68 cihazın eksik içerik paketlerini sunucudan kendisinin istemesi. Sunucuda yalnız sonradan eklenen paketler
++ * bulunur (uygulamayla gelen içerik uygulamanın içindedir). Bir tur ([pull]):
++ *
++ * 1. Paket listesi istenir (`GET /api/v1/packages`, giriş gerekmez). Liste değişmediyse sunucu 304 döner: tek ucuz istek.
++ * 2. Cihazda hiç olmayan ya da eski sürümü kurulu olan, bu uygulama sürümünün kurabileceği paketler seçilir.
++ * 3. Her biri için indirme verisi istenir (`GET /api/v1/packages/{id}/data`) ve [PackInstaller] ile kurulur: gelen
++ *    kutusundan gelen paketle aynı klasör, aynı denetim. Kurulan paket hemen kütüphanede görünür ([PackStore.packs]).
++ *
++ * Giriş yapmamış kullanıcı da paketleri alır. Sunucu pakete ayrıca "gönder" derse (gelen kutusu) cihaz zaten kurulu
++ * sürümü yeniden indirmez. Bağlantı yoksa, "yalnız Wi-Fi" ayarında mobil verideyse ya da günlük indirme sınırı
++ * dolmuşsa tur yapılmaz; yarım kalan paket silinir ve sonraki turda baştan iner. Bozuk paket o sürüm için bir daha
++ * denenmez (sunucu yeni sürüm yayımlayınca yeniden denenir).
++ */
++class PackPuller(
++    private val remote: RemoteStore?,
++    private val packs: PackStore,
++    private val installer: PackInstaller,
++    private val policy: SyncPolicy,
++    private val connectivity: Connectivity,
++    private val prefs: SharedPreferences,
++    private val appVersionCode: Long,
++    private val platform: String = "android",
++    /** Kurulu paketler değişti (gelen kutusu kaydı sunucuya yeniden bildirilsin). */
++    private val onInstalled: () -> Unit = {},
++    private val clock: () -> Long = System::currentTimeMillis,
++) {
++    enum class Outcome { DONE, NOT_MODIFIED, SKIPPED, OFFLINE, HELD, ERROR }
++
++    data class Result(val outcome: Outcome, val installed: List<String> = emptyList(), val failed: List<String> = emptyList(), val error: String? = null)
++
++    private val mutex = Mutex()
++
++    /** Son denetimin zamanı. */
++    val lastCheck: Long get() = prefs.getLong(KEY_LAST, 0L)
++
++    /** Son denetimden bu yana [minIntervalMs] geçtiyse (ya da [force]) bir tur yapar. */
++    suspend fun pull(force: Boolean = false, minIntervalMs: Long = STARTUP_INTERVAL_MS): Result = mutex.withLock {
++        val r = remote ?: return Result(Outcome.SKIPPED)
++        if (!force && clock() - lastCheck < minIntervalMs) return Result(Outcome.SKIPPED)
++        if (!connectivity.online.value) return Result(Outcome.OFFLINE)
++        when (policy.currentHold()) {
++            SyncHold.OFFLINE -> return Result(Outcome.OFFLINE)
++            SyncHold.METERED, SyncHold.DOWNLOAD_LIMIT -> return Result(Outcome.HELD)
++            SyncHold.UPLOAD_LIMIT, null -> Unit // indirme yapılır
++        }
++        try {
++            val index = r.packageIndex(prefs.getString(KEY_ETAG, null), appVersionCode, platform)
++            if (index == null) {
++                prefs.edit().putLong(KEY_LAST, clock()).apply()
++                return Result(Outcome.NOT_MODIFIED)
++            }
++            val (list, etag) = index
++            val wanted = missing(list.items)
++            val installed = ArrayList<String>()
++            val failed = ArrayList<String>()
++            var complete = true
++            for (item in wanted) {
++                try {
++                    val data = r.packageData(item.id, item.version)
++                    installer.install("pull-${item.id}", data, fallbackId = item.id, fallbackVersion = item.version)
++                    installed += item.id
++                } catch (x: InboxRepository.LimitReachedException) {
++                    complete = false
++                    break // bugün başka indirme yok; yarım kalan silindi
++                } catch (x: IllegalArgumentException) {
++                    // Bozuk ya da bu uygulamanın kuramayacağı paket: bu sürüm bir daha denenmez
++                    AppLog.w(TAG, "paket kurulamadı ${item.id}@${item.version}: ${x.message}")
++                    prefs.edit().putInt(KEY_FAILED + item.id, item.version).apply()
++                    failed += item.id
++                } catch (x: RemoteException) {
++                    if (x.isNotFound) continue // yayından kaldırılmış
++                    complete = false
++                    if (!x.isRetryable) continue
++                    throw x
++                }
++            }
++            if (installed.isNotEmpty()) onInstalled()
++            val edit = prefs.edit().putLong(KEY_LAST, clock())
++            // Liste ancak her şey alındıysa "görüldü" sayılır; yoksa sonraki tur listeyi yeniden okur
++            if (complete) edit.putString(KEY_ETAG, etag) else edit.remove(KEY_ETAG)
++            edit.apply()
++            return Result(if (installed.isEmpty() && failed.isEmpty()) Outcome.NOT_MODIFIED else Outcome.DONE, installed, failed)
++        } catch (e: RemoteException) {
++            AppLog.w(TAG, "paket listesi: ${e.status} ${e.code}")
++            return Result(Outcome.ERROR, error = "${e.status} ${e.code}")
++        } catch (e: IOException) {
++            return Result(Outcome.ERROR, error = e.message ?: e.javaClass.simpleName)
++        }
++    }
++
++    /** Cihazda olmayan ya da eski olan, bu uygulamanın kurabileceği ve daha önce bozuk çıkmamış paketler. */
++    internal fun missing(items: List<PackageIndexItemDto>): List<PackageIndexItemDto> = items.filter { item ->
++        PackStore.safe(item.id) == item.id && item.version > 0 &&
++            item.minApp <= appVersionCode &&
++            packs.version(item.id) < item.version &&
++            prefs.getInt(KEY_FAILED + item.id, 0) != item.version
++    }.sortedBy { it.size }
++
++    companion object {
++        private const val TAG = "PackPuller"
++        /** Açılışta en sık bu aralıkla denetlenir. */
++        const val STARTUP_INTERVAL_MS = 3_600_000L
++        /** Arka plan işinde en sık bu aralıkla denetlenir. */
++        const val BACKGROUND_INTERVAL_MS = 6 * 3_600_000L
++        const val KEY_ETAG = "etag"
++        const val KEY_LAST = "last_check"
++        const val KEY_FAILED = "failed."
++    }
++}
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/data/inbox/VectorPacks.kt b/android/app/src/main/java/com/karapp/drawguidance/data/inbox/VectorPacks.kt
+new file mode 100644
+index 0000000..5ffae14
+--- /dev/null
++++ b/android/app/src/main/java/com/karapp/drawguidance/data/inbox/VectorPacks.kt
+@@ -0,0 +1,83 @@
++package com.karapp.drawguidance.data.inbox
++
++import android.graphics.Bitmap
++import android.graphics.BitmapFactory
++import android.graphics.BitmapRegionDecoder
++import android.graphics.Canvas
++import android.graphics.Paint
++import android.graphics.PorterDuff
++import android.graphics.PorterDuffColorFilter
++import android.graphics.Rect
++import android.graphics.RectF
++import com.karapp.drawguidance.content.catalog.ShapePack
++import com.karapp.drawguidance.content.library.ShapeLibrary
++import com.karapp.drawguidance.diagnostics.AppLog
++import java.io.File
++
++/**
++ * v68 cihaza kurulmuş vektör şekil paketleri (`vectors` penceresi, `.dgpack`) ile şekil kütüphanesi arasındaki bağ.
++ * Kurulu paketler her değiştiğinde ([PackStore.packs]) paket dosyaları çözülür ve kütüphaneye eklenir
++ * ([ShapeLibrary.installPacks]): şekiller hemen seçicilerde (Vektörel, Sanatsal, not, çocuk, çizgi roman; paketin
++ * modlarına göre) görünür ve kayıtlı çizimlerde bulunur. Ağ gerekmez: paket bir kez indikten sonra uygulamanın içindedir.
++ *
++ * Paketin küçük resim sayfası varsa seçici şekli çizmek yerine sayfadaki kareyi okur ([thumb]); yoksa şekil her zamanki
++ * gibi çizilir.
++ */
++object VectorPacks {
++    private class Thumb(val file: File, val cell: Int, val columns: Int, val index: Int)
++
++    @Volatile private var thumbs: Map<String, Thumb> = emptyMap()
++    private val decoders = HashMap<String, BitmapRegionDecoder>()
++
++    /** Kurulu paketleri kütüphaneye uygular ([language]: başlıkların dili, ör. "tr", "en-US"). */
++    @Synchronized
++    fun install(packs: List<PackStore.Pack>, language: String?) {
++        val decoded = ArrayList<ShapePack>()
++        val map = HashMap<String, Thumb>()
++        for (p in packs) {
++            for (item in p.items(PackInstaller.WINDOW_VECTORS)) {
++                val f = p.file(item)
++                val pack = runCatching { ShapePack.decode(f.readBytes()) }
++                    .onFailure { AppLog.w(TAG, "şekil paketi okunamadı ${p.id}/${item.id}: ${it.message}") }
++                    .getOrNull() ?: continue
++                decoded += pack
++                val t = pack.header.thumbs
++                val atlas = PackInstaller.thumbsFile(f)
++                if (t != null && atlas.isFile) t.order.forEachIndexed { i, id -> map.putIfAbsent(id, Thumb(atlas, t.cell, t.columns, i)) }
++            }
++        }
++        synchronized(decoders) { decoders.values.forEach { it.recycle() }; decoders.clear() }
++        thumbs = map
++        ShapeLibrary.installPacks(decoded, language)
++    }
++
++    /**
++     * Paket şeklinin küçük resmi [w]×[h] boyutunda, mürekkep rengiyle ([ink]) boyanmış (sayfadaki kare saydam zemin
++     * üzerine çizimdir). Paket şekli değilse ya da sayfa yoksa null (şekil çizilir).
++     */
++    fun thumb(id: String, w: Int, h: Int, ink: Int): Bitmap? {
++        val t = thumbs[id.removePrefix(ShapeLibrary.PREFIX)] ?: return null
++        return runCatching {
++            val cellBmp = synchronized(decoders) {
++                val d = decoders.getOrPut(t.file.absolutePath) {
++                    @Suppress("DEPRECATION")
++                    BitmapRegionDecoder.newInstance(t.file.absolutePath, false) ?: throw IllegalStateException("sayfa açılamadı")
++                }
++                val x = (t.index % t.columns) * t.cell
++                val y = (t.index / t.columns) * t.cell
++                if (x + t.cell > d.width || y + t.cell > d.height) return null
++                d.decodeRegion(Rect(x, y, x + t.cell, y + t.cell), BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.ARGB_8888 })
++            } ?: return null
++            val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
++            val side = minOf(w, h).toFloat() - 6f
++            val left = (w - side) / 2f
++            val top = (h - side) / 2f
++            val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply { colorFilter = PorterDuffColorFilter(ink, PorterDuff.Mode.SRC_IN) }
++            Canvas(out).drawBitmap(cellBmp, null, RectF(left, top, left + side, top + side), paint)
++            cellBmp.recycle()
++            out
++        }.getOrNull()
++    }
++
++    private const val TAG = "VectorPacks"
++}
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/data/remote/v1/DrawGuidanceApi.kt b/android/app/src/main/java/com/karapp/drawguidance/data/remote/v1/DrawGuidanceApi.kt
+index 7ce0150..6e46f46 100755
+--- a/android/app/src/main/java/com/karapp/drawguidance/data/remote/v1/DrawGuidanceApi.kt
++++ b/android/app/src/main/java/com/karapp/drawguidance/data/remote/v1/DrawGuidanceApi.kt
+@@ -64,4 +64,12 @@ interface DrawGuidanceApi {
+         @Header("X-Device-Id") deviceId: String,
+         @Path("id") deliveryId: String,
+     ): Response<DeliveryDataDto>
++
++    // --- v68 sunucudaki yeni içerik paketleri (herkese açık, giriş gerekmez): cihaz eksik ya da eski olanları ister ---
++    @GET("api/v1/packages") suspend fun packageIndex(
++        @Header("If-None-Match") etag: String?,
++        @Query("app") appVersionCode: Long?,
++        @Query("platform") platform: String?,
++    ): Response<PackageIndexDto>
++    @GET("api/v1/packages/{id}/data") suspend fun packageData(@Path("id") id: String, @Query("version") version: Int): Response<DeliveryDataDto>
+ }
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/data/remote/v1/InboxDtos.kt b/android/app/src/main/java/com/karapp/drawguidance/data/remote/v1/InboxDtos.kt
+index a1b2c72..7fb268b 100755
+--- a/android/app/src/main/java/com/karapp/drawguidance/data/remote/v1/InboxDtos.kt
++++ b/android/app/src/main/java/com/karapp/drawguidance/data/remote/v1/InboxDtos.kt
+@@ -63,3 +63,24 @@ data class DeliveryDataDto(
+ 
+ @Serializable
+ data class PackageItemDto(val id: String, val window: String, val title: String, val category: String? = null, val url: String)
++
++/**
++ * v68 sunucudaki yayımlanmış içerik paketlerinin listesi (`GET /api/v1/packages`). Uygulamayla gelen içerik burada
++ * yoktur; yalnız sonradan eklenen paketler. [revision] liste her değiştiğinde artar (ETag `"pk-<revision>"`).
++ */
++@Serializable
++data class PackageIndexDto(val revision: Long = 0, val items: List<PackageIndexItemDto> = emptyList())
++
++@Serializable
++data class PackageIndexItemDto(
++    val id: String,
++    val mode: String,
++    val version: Int,
++    val name: String = "",
++    /** Paketi kurabilecek en eski uygulama sürüm kodu (0: hepsi). */
++    val minApp: Long = 0,
++    /** Paketin pencereleri (ör. `vectors`, `objects`); cihaz tanımadığı pencereleri atlar. */
++    val windows: List<String> = emptyList(),
++    /** Yaklaşık toplam boyut (bayt; günlük indirme sınırı için). */
++    val size: Long = 0,
++)
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/data/remote/v1/RemoteStore.kt b/android/app/src/main/java/com/karapp/drawguidance/data/remote/v1/RemoteStore.kt
+index 6f90363..1f695e2 100755
+--- a/android/app/src/main/java/com/karapp/drawguidance/data/remote/v1/RemoteStore.kt
++++ b/android/app/src/main/java/com/karapp/drawguidance/data/remote/v1/RemoteStore.kt
+@@ -140,6 +140,18 @@ class RemoteStore(private val api: DrawGuidanceApi, private val json: Json = Jso
+     suspend fun inboxData(token: String, deviceId: String, deliveryId: String): DeliveryDataDto =
+         api.inboxData(bearer(token), deviceId, deliveryId).ok()
+ 
++    // --- v68 sunucudaki yeni içerik paketleri (herkese açık) ---
++
++    /** Paket listesi ve ETag'i; [etag] eşleşirse (değişmedi) null. */
++    suspend fun packageIndex(etag: String?, appVersionCode: Long?, platform: String?): Pair<PackageIndexDto, String?>? {
++        val r = api.packageIndex(etag, appVersionCode, platform)
++        if (r.code() == 304) return null
++        return r.ok() to r.headers()["ETag"]
++    }
++
++    /** Paketin indirme verisi (öğeler ve imzalı adresleri; gelen kutusundaki paket verisiyle aynı biçim). */
++    suspend fun packageData(id: String, version: Int): DeliveryDataDto = api.packageData(id, version).ok()
++
+     companion object {
+         /** v37 ikili katalog istenir; sunucu desteklemiyorsa JSON da kabul edilir. */
+         val BINARY_ACCEPT = "${com.karapp.drawguidance.content.catalog.CatalogBinary.MEDIA_TYPE}, application/json;q=0.5"
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/data/sync/SyncEngine.kt b/android/app/src/main/java/com/karapp/drawguidance/data/sync/SyncEngine.kt
+index e25b397..c6f1c5a 100755
+--- a/android/app/src/main/java/com/karapp/drawguidance/data/sync/SyncEngine.kt
++++ b/android/app/src/main/java/com/karapp/drawguidance/data/sync/SyncEngine.kt
+@@ -287,7 +287,8 @@ class PendingSyncWorker(context: Context, params: WorkerParameters) : CoroutineW
+ class CatalogDailyWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+     override suspend fun doWork(): Result {
+         val engine = SyncWork.engine() ?: return Result.success()
+-        engine.enqueue(SyncTypes.CATALOG_SYNC)
++        // v68 sunucuda uygulamanın kataloğu yok (uygulamayla gelir): günlük katalog eşitlemesi yerine eksik paketler
++        runCatching { org.koin.core.context.GlobalContext.getOrNull()?.getOrNull<com.karapp.drawguidance.data.inbox.PackPuller>()?.pull(minIntervalMs = com.karapp.drawguidance.data.inbox.PackPuller.BACKGROUND_INTERVAL_MS) }
+         engine.process()
+         return Result.success()
+     }
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/di/AppModule.kt b/android/app/src/main/java/com/karapp/drawguidance/di/AppModule.kt
+index b003f33..d65d462 100755
+--- a/android/app/src/main/java/com/karapp/drawguidance/di/AppModule.kt
++++ b/android/app/src/main/java/com/karapp/drawguidance/di/AppModule.kt
+@@ -232,6 +232,27 @@ fun appModule(apiBaseUrl: String) = module {
+         )
+     }
+     single { com.karapp.drawguidance.data.inbox.InboxForeground(get()) }
++    // v68 cihazın eksik içerik paketlerini sunucunun paket listesinden kendisinin alması (giriş gerekmez)
++    single {
++        val ctx = androidContext()
++        val koin = getKoin()
++        val policy = get<com.karapp.drawguidance.data.sync.SyncPolicy>()
++        val versionCode = com.karapp.drawguidance.BuildConfig.VERSION_CODE.toLong()
++        com.karapp.drawguidance.data.inbox.PackPuller(
++            remote = getOrNull(), packs = get(),
++            installer = com.karapp.drawguidance.data.inbox.PackInstaller(
++                get(),
++                com.karapp.drawguidance.data.inbox.OkHttpDownloader(
++                    com.karapp.drawguidance.data.inbox.OkHttpDownloader.client(com.karapp.drawguidance.data.sync.TrafficInterceptor(policy::count)),
++                ),
++                policy, versionCode,
++            ),
++            policy = policy, connectivity = get(),
++            prefs = ctx.getSharedPreferences("pack_pull", android.content.Context.MODE_PRIVATE),
++            appVersionCode = versionCode,
++            onInstalled = { koin.getOrNull<com.karapp.drawguidance.data.inbox.InboxRepository>()?.packagesChanged() },
++        )
++    }
+ 
+     single { CanvasRepository(get(), get(), get<AppDatabase>(), java.io.File(androidContext().filesDir, "canvas-backup")) }
+     single { CanvasSaveQueue(get()) }
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/ui/drawing/ShapeRegistry.kt b/android/app/src/main/java/com/karapp/drawguidance/ui/drawing/ShapeRegistry.kt
+index 8c1e220..bd5342e 100755
+--- a/android/app/src/main/java/com/karapp/drawguidance/ui/drawing/ShapeRegistry.kt
++++ b/android/app/src/main/java/com/karapp/drawguidance/ui/drawing/ShapeRegistry.kt
+@@ -319,7 +319,12 @@ object ShapeRegistry {
+             out += PickerCategory("curves", title = "Grafik eğrileri", section = "Grafik", items = curveItems)
+         }
+         val audience = if (kind.isNotes) com.karapp.drawguidance.content.library.Audience.NOTES else com.karapp.drawguidance.content.library.Audience.ART
+-        ShapeLibrary.categories.filter { it.listed && (it.audience == audience || it.audience == com.karapp.drawguidance.content.library.Audience.BOTH) }.forEach { cat ->
++        // v68 sunucudan kurulan paket kategorileri modlarına göre (paketin "NOTES"/"COMIC" modu), ötekiler kitleye göre
++        val mode = if (kind.isNotes) "NOTES" else "COMIC"
++        ShapeLibrary.categories.filter {
++            it.listed && if (it.packId != null) ShapeLibrary.shownInMode(it, mode)
++            else (it.audience == audience || it.audience == com.karapp.drawguidance.content.library.Audience.BOTH)
++        }.forEach { cat ->
+             out += PickerCategory(cat.id, title = cat.title, section = cat.section.ifBlank { "Diğer" }, items = cat.shapes.map { ShapeLibrary.PREFIX + it.id })
+         }
+         return out
+@@ -335,14 +340,29 @@ object ShapeRegistry {
+         ShapeLibrary.categories.firstOrNull { it.id == id }?.shapes?.map { ShapeLibrary.PREFIX + it.id }.orEmpty()
+     }
+ 
++    /**
++     * v68 genel şekil kategorisinin öğeleri kütüphanenin güncel halinden: sunucu paketi bir uygulama kategorisine şekil
++     * eklediyse seçicide de görünür (kütüphanede yoksa uygulamayla gelen liste).
++     */
++    private fun generalItems(cat: com.karapp.drawguidance.content.library.LibCategory): List<String> =
++        (ShapeLibrary.categories.firstOrNull { it.id == cat.id } ?: cat).shapes.map { ShapeLibrary.PREFIX + it.id }
++
++    /** v68 sunucudan kurulan paketlerin bu moddaki kategorileri (seçicinin sonunda, paketin bölümüyle). */
++    private fun packCategories(mode: String): List<PickerCategory> = ShapeLibrary.packCategories(mode).map { cat ->
++        PickerCategory(cat.id, title = cat.title, section = cat.section.ifBlank { PACK_SECTION }, items = cat.shapes.map { ShapeLibrary.PREFIX + it.id })
++    }
++
++    /** v68 paket kategorisinin bölümü belirtilmemişse seçicideki sekme adı. */
++    const val PACK_SECTION = "Yeni paketler"
++
+     fun artisticCategories(): List<PickerCategory> {
+         val gen = com.karapp.drawguidance.content.library.general.GeneralShapes
+         val aids = gen.categories.first { it.id == gen.DRAWING_AIDS }
+         return listOf(
+-            PickerCategory(aids.id, title = aids.title, section = "Temel", items = aids.shapes.map { ShapeLibrary.PREFIX + it.id }),
++            PickerCategory(aids.id, title = aids.title, section = "Temel", items = generalItems(aids)),
+             PickerCategory(ART_NATURE, title = "Doğa", section = "Temel", items = (ShapeCategory.SIMPLE_ART_NATURE.shapes.map { it.name } + libItems(ARTISTIC_NATURE_LIB)).distinct()),
+             PickerCategory(ART_OBJECTS, title = "Nesneler", section = "Temel", items = (ShapeCategory.SIMPLE_ART_THINGS.shapes.map { it.name } + libItems(ARTISTIC_OBJECT_LIB)).distinct()),
+-        )
++        ) + packCategories("SIMPLE_ART")
+     }
+ 
+     /** v64 K4 vektörel çizimin kategorileri: temel şekiller ve genel tasarım öğeleri, logo, tipografi (çizim yardımcıları yok). */
+@@ -351,8 +371,9 @@ object ShapeRegistry {
+         val out = ArrayList<PickerCategory>()
+         out += PickerCategory(ShapeCategory.ART_GENERAL.name, builtin = ShapeCategory.ART_GENERAL, section = "Temel", items = ShapeCategory.ART_GENERAL.shapes.map { it.name })
+         gen.categories.filter { it.id != gen.DRAWING_AIDS }.forEach { cat ->
+-            out += PickerCategory(cat.id, title = cat.title, section = "Temel", items = cat.shapes.map { ShapeLibrary.PREFIX + it.id })
++            out += PickerCategory(cat.id, title = cat.title, section = "Temel", items = generalItems(cat))
+         }
++        out += packCategories("ART")
+         return out
+     }
+ 
+diff --git a/android/app/src/main/java/com/karapp/drawguidance/ui/screens/canvasedit/components/ShapePickerModal.kt b/android/app/src/main/java/com/karapp/drawguidance/ui/screens/canvasedit/components/ShapePickerModal.kt
+index 4c5871a..18faf00 100755
+--- a/android/app/src/main/java/com/karapp/drawguidance/ui/screens/canvasedit/components/ShapePickerModal.kt
++++ b/android/app/src/main/java/com/karapp/drawguidance/ui/screens/canvasedit/components/ShapePickerModal.kt
+@@ -350,6 +350,12 @@ object ShapeThumbnails {
+     /** [fillHex] verilirse şekil o dolguyla (v36 efektlerin renkli önizlemesi). */
+     fun render(id: String, w: Int, h: Int, ink: Int, fillHex: String? = null): ImageBitmap? {
+         cached(id, w, h, ink, fillHex)?.let { return it }
++        // v68 sunucu paketinin şekli: paketle gelen küçük resim sayfasından (çizmeye gerek yok)
++        if (fillHex == null) com.karapp.drawguidance.data.inbox.VectorPacks.thumb(id, w, h, ink)?.let { bmp ->
++            val image = bmp.asImageBitmap()
++            cache.put(key(id, w, h, ink, null), image)
++            return image
++        }
+         val pad = 3f
+         val aspect = if (ShapeRegistry.fit(id) == com.karapp.drawguidance.ui.drawing.ShapeFit.SQUARE) 1f else ShapeRegistry.aspect(id)
+         val availW = w - pad * 2
+diff --git a/android/core/content/src/main/kotlin/com/karapp/drawguidance/content/catalog/ShapePack.kt b/android/core/content/src/main/kotlin/com/karapp/drawguidance/content/catalog/ShapePack.kt
+new file mode 100644
+index 0000000..2232711
+--- /dev/null
++++ b/android/core/content/src/main/kotlin/com/karapp/drawguidance/content/catalog/ShapePack.kt
+@@ -0,0 +1,207 @@
++package com.karapp.drawguidance.content.catalog
++
++import kotlinx.serialization.json.Json
++import kotlinx.serialization.json.JsonArray
++import kotlinx.serialization.json.JsonObject
++import kotlinx.serialization.json.JsonPrimitive
++import kotlinx.serialization.json.buildJsonObject
++import kotlinx.serialization.json.contentOrNull
++import kotlinx.serialization.json.intOrNull
++import kotlinx.serialization.json.jsonObject
++import kotlinx.serialization.json.jsonPrimitive
++import kotlinx.serialization.json.put
++
++/**
++ * v68 sunucudan gönderilen vektör şekil paketi (`.dgpack`). Sunucuda yalnız uygulamada olmayan, sonradan eklenen
++ * şekiller bulunur; uygulamayla gelen kütüphane her zaman gömülüdür. Cihaz paketi bir kez indirir, kendi klasörüne
++ * kalıcı olarak kurar ve kütüphaneye ekler ([com.karapp.drawguidance.content.library.ShapeLibrary.installPacks]); sonraki
++ * açılışlarda ağ gerekmez.
++ *
++ * Kap (bütün uzunluklar 4 baytlık işaretsiz büyük uçlu tam sayı):
++ * ```
++ * 'D' 'G' 'P' 'K'        sihirli baytlar
++ * biçim sürümü          1 bayt (= 1)
++ * başlık                uzunluk + JSON (UTF-8, [Header])
++ * vektörler             uzunluk + [CatalogBinary.encodeVectors] baytları (katalog sürümü = paket sürümü)
++ * küçük resimler        uzunluk + PNG sayfası (0 uzunluk: yok; cihaz kendisi çizer)
++ * ```
++ * Küçük resim sayfası [Header.thumbs] düzenindedir: `cell` piksellik kareler, satır başına `columns` kare, sıra
++ * `order` listesindeki şekil kimlikleriyle. Kareler saydam zemin üzerine çizimdir; cihaz alfa kanalını seçicinin
++ * mürekkep rengiyle boyar (uygulamanın kendi küçük resimleri gibi tek renk görünür).
++ *
++ * Android ([ShapePack]), iOS (`ShapePack.swift`) ve sunucu (`ShapePackFile.java`) aynı biçimi okur; paketler
++ * `tools/shape-pack` aracıyla SVG ya da katalog JSON'undan üretilir.
++ */
++class ShapePack(val header: Header, val vectors: List<CatalogVector>, val thumbs: ByteArray?) {
++
++    /**
++     * Paket başlığı. [categories] paketin getirdiği (ya da uygulamadaki kategorilere ekleme yaptığı) kategorilerin
++     * seçicideki yeri; [shapeTitles] şekil başlıklarının çevirileri (dil → başlık); [minApp] paketi kurabilecek en eski
++     * uygulama sürüm kodu.
++     */
++    data class Header(
++        val id: String,
++        val version: Int,
++        val title: String,
++        val titles: Map<String, String> = emptyMap(),
++        val minApp: Int = 0,
++        val categories: List<Category> = emptyList(),
++        val shapeTitles: Map<String, Map<String, String>> = emptyMap(),
++        val thumbs: Thumbs? = null,
++    )
++
++    /**
++     * Paket kategorisi. [modes] kategorinin hangi çizim modlarının seçicisinde görüneceği: `ART` (Vektörel çizim),
++     * `SIMPLE_ART` (Sanatsal çizim), `NOTES` (not alma), `KIDS` (çocuk), `COMIC` (çizgi roman). Boşsa [audience]
++     * kuralı geçerlidir (uygulamadaki kategoriler gibi).
++     */
++    data class Category(
++        val id: String,
++        val title: String,
++        val titles: Map<String, String> = emptyMap(),
++        val section: String = "",
++        val audience: String = "ART",
++        val modes: List<String> = emptyList(),
++    )
++
++    /** Küçük resim sayfasının düzeni. */
++    data class Thumbs(val cell: Int, val columns: Int, val order: List<String>)
++
++    val id: String get() = header.id
++    val version: Int get() = header.version
++
++    companion object {
++        const val FORMAT_VERSION = 1
++        const val EXTENSION = "dgpack"
++        /** Paket dosyasının üst sınırı (indirme ve çözme). */
++        const val MAX_BYTES = 16 * 1024 * 1024
++        /** Paket ve kategori kimliği: küçük harf, rakam, `_` ve `-` (en çok 80). */
++        val ID = Regex("^[a-z0-9][a-z0-9_\\-]{0,79}$")
++        /** Bilinen mod adları. */
++        val MODES = setOf("ART", "SIMPLE_ART", "NOTES", "KIDS", "COMIC")
++
++        private val MAGIC = byteArrayOf('D'.code.toByte(), 'G'.code.toByte(), 'P'.code.toByte(), 'K'.code.toByte())
++
++        fun isPack(bytes: ByteArray): Boolean = bytes.size >= 5 && (0 until 4).all { bytes[it] == MAGIC[it] }
++
++        fun encode(header: Header, vectors: List<CatalogVector>, thumbs: ByteArray? = null): ByteArray {
++            validate(header, vectors)
++            val head = headerJson(header).toString().toByteArray(Charsets.UTF_8)
++            val body = CatalogBinary.encodeVectors(header.version.toLong(), vectors)
++            val img = thumbs ?: ByteArray(0)
++            val out = java.io.ByteArrayOutputStream(16 + head.size + body.size + img.size)
++            out.write(MAGIC)
++            out.write(FORMAT_VERSION)
++            for (part in listOf(head, body, img)) {
++                out.write(part.size ushr 24); out.write(part.size ushr 16 and 0xFF); out.write(part.size ushr 8 and 0xFF); out.write(part.size and 0xFF)
++                out.write(part)
++            }
++            return out.toByteArray()
++        }
++
++        /** Çözer ve denetler; bozuk ya da desteklenmeyen pakette [IllegalArgumentException]. */
++        fun decode(bytes: ByteArray): ShapePack {
++            require(bytes.size <= MAX_BYTES) { "Paket çok büyük" }
++            require(isPack(bytes)) { "Şekil paketi değil" }
++            val format = bytes[4].toInt() and 0xFF
++            require(format == FORMAT_VERSION) { "Desteklenmeyen paket biçimi: $format" }
++            var pos = 5
++            fun part(): ByteArray {
++                require(pos + 4 <= bytes.size) { "Paket beklenenden kısa" }
++                val len = ((bytes[pos].toInt() and 0xFF) shl 24) or ((bytes[pos + 1].toInt() and 0xFF) shl 16) or
++                    ((bytes[pos + 2].toInt() and 0xFF) shl 8) or (bytes[pos + 3].toInt() and 0xFF)
++                pos += 4
++                require(len >= 0 && len <= bytes.size - pos) { "Bozuk parça uzunluğu" }
++                return bytes.copyOfRange(pos, pos + len).also { pos += len }
++            }
++            val header = runCatching { header(Json.parseToJsonElement(part().toString(Charsets.UTF_8)).jsonObject) }
++                .getOrElse { throw IllegalArgumentException("Paket başlığı okunamadı: ${it.message}") }
++            val vectors = CatalogBinary.decodeVectors(part()).items
++            val thumbs = part().takeIf { it.isNotEmpty() }
++            validate(header, vectors)
++            return ShapePack(header, vectors, thumbs)
++        }
++
++        /** Başlık ve şekiller tutarlı mı (kimlikler, sürüm, kategoriler, küçük resim düzeni). */
++        fun validate(header: Header, vectors: List<CatalogVector>) {
++            require(ID.matches(header.id)) { "Geçersiz paket kimliği: ${header.id}" }
++            require(header.version >= 1) { "Paket sürümü 1 ya da büyük olmalı" }
++            require(header.title.isNotBlank()) { "Paket adı boş" }
++            require(vectors.isNotEmpty()) { "Pakette şekil yok" }
++            val ids = HashSet<String>()
++            for (v in vectors) {
++                require(v.id.isNotBlank() && v.id.length <= 120 && !v.id.startsWith("lib.")) { "Geçersiz şekil kimliği: ${v.id}" }
++                require(ids.add(v.id)) { "Aynı şekil kimliği iki kez: ${v.id}" }
++                require(v.paths.isNotEmpty()) { "Şeklin çizimi yok: ${v.id}" }
++            }
++            for (c in header.categories) {
++                require(ID.matches(c.id)) { "Geçersiz kategori kimliği: ${c.id}" }
++                require(c.modes.all { it in MODES }) { "Bilinmeyen mod (${c.modes}); geçerli: $MODES" }
++            }
++            header.thumbs?.let { t ->
++                require(t.cell in 16..512 && t.columns in 1..256) { "Küçük resim düzeni geçersiz" }
++                require(t.order.all { it in ids }) { "Küçük resim sırasında pakette olmayan şekil var" }
++            }
++        }
++
++        // ------------------------------------------------------------ başlık JSON'u (eklentisiz, JSON ağacıyla)
++
++        fun headerJson(h: Header): JsonObject = buildJsonObject {
++            put("id", h.id); put("version", h.version); put("title", h.title)
++            if (h.titles.isNotEmpty()) put("titles", strMap(h.titles))
++            if (h.minApp != 0) put("minApp", h.minApp)
++            put("categories", JsonArray(h.categories.map { c ->
++                buildJsonObject {
++                    put("id", c.id); put("title", c.title)
++                    if (c.titles.isNotEmpty()) put("titles", strMap(c.titles))
++                    if (c.section.isNotEmpty()) put("section", c.section)
++                    put("audience", c.audience)
++                    if (c.modes.isNotEmpty()) put("modes", JsonArray(c.modes.map { JsonPrimitive(it) }))
++                }
++            }))
++            if (h.shapeTitles.isNotEmpty()) put("shapeTitles", JsonObject(h.shapeTitles.mapValues { strMap(it.value) }))
++            h.thumbs?.let { t ->
++                put("thumbs", buildJsonObject {
++                    put("cell", t.cell); put("columns", t.columns)
++                    put("order", JsonArray(t.order.map { JsonPrimitive(it) }))
++                })
++            }
++        }
++
++        fun header(o: JsonObject): Header = Header(
++            id = o.str("id") ?: throw IllegalArgumentException("id yok"),
++            version = o.int("version") ?: throw IllegalArgumentException("version yok"),
++            title = o.str("title") ?: "",
++            titles = o.map("titles"),
++            minApp = o.int("minApp") ?: 0,
++            categories = (o["categories"] as? JsonArray).orEmpty().map { e ->
++                val c = e.jsonObject
++                Category(
++                    id = c.str("id") ?: "",
++                    title = c.str("title") ?: "",
++                    titles = c.map("titles"),
++                    section = c.str("section") ?: "",
++                    audience = c.str("audience") ?: "ART",
++                    modes = (c["modes"] as? JsonArray).orEmpty().mapNotNull { it.jsonPrimitive.contentOrNull },
++                )
++            },
++            shapeTitles = (o["shapeTitles"] as? JsonObject)?.mapValues { (_, v) -> (v as? JsonObject)?.let { m -> m.mapNotNull { (k, x) -> (x as? JsonPrimitive)?.contentOrNull?.let { k to it } }.toMap() }.orEmpty() }.orEmpty(),
++            thumbs = (o["thumbs"] as? JsonObject)?.let { t ->
++                Thumbs(t.int("cell") ?: 0, t.int("columns") ?: 0, (t["order"] as? JsonArray).orEmpty().mapNotNull { it.jsonPrimitive.contentOrNull })
++            },
++        )
++
++        private fun strMap(m: Map<String, String>) = JsonObject(m.mapValues { JsonPrimitive(it.value) })
++        private fun JsonObject.str(k: String): String? = (this[k] as? JsonPrimitive)?.contentOrNull
++        private fun JsonObject.int(k: String): Int? = (this[k] as? JsonPrimitive)?.intOrNull
++        private fun JsonObject.map(k: String): Map<String, String> =
++            (this[k] as? JsonObject)?.mapNotNull { (key, v) -> (v as? JsonPrimitive)?.contentOrNull?.let { key to it } }?.toMap().orEmpty()
++
++        /** Dil koduna göre başlık (yoksa öntanımlı). */
++        fun title(default: String, titles: Map<String, String>, language: String?): String {
++            if (language.isNullOrBlank()) return default
++            val lang = language.lowercase().replace('_', '-')
++            return titles[lang] ?: titles[lang.substringBefore('-')] ?: default
++        }
++    }
++}
+diff --git a/android/core/content/src/main/kotlin/com/karapp/drawguidance/content/library/Library.kt b/android/core/content/src/main/kotlin/com/karapp/drawguidance/content/library/Library.kt
+index d607014..48df70c 100755
+--- a/android/core/content/src/main/kotlin/com/karapp/drawguidance/content/library/Library.kt
++++ b/android/core/content/src/main/kotlin/com/karapp/drawguidance/content/library/Library.kt
+@@ -45,6 +45,13 @@ class LibCategory(
+     val section: String = "",
+     /** Seçicide görünür mü (v17: eski hazır çizimler seçiciden kalktı; eski kayıtlar açılsın diye kütüphanede). */
+     val listed: Boolean = true,
++    /**
++     * v68 kategorinin görüneceği çizim modları (`ART`, `SIMPLE_ART`, `NOTES`, `KIDS`, `COMIC`); boşsa [audience] kuralı
++     * geçerlidir (bkz. [ShapeLibrary.shownInMode]). Sunucudan gelen şekil paketlerinin kategorileri doldurur.
++     */
++    val modes: Set<String> = emptySet(),
++    /** v68 kategoriyi getiren şekil paketinin kimliği (uygulamayla gelen kategoride `null`). */
++    val packId: String? = null,
+ )
+ 
+ /**
+@@ -69,6 +76,12 @@ object ShapeLibrary {
+     @Volatile private var remoteById: Map<String, LibShape> = emptyMap()
+     @Volatile private var merged: List<LibCategory>? = null
+ 
++    /** v33 eski katalog eşitlemesinin vektörleri ve v68 kurulu şekil paketleri; ikisi birlikte [merged]'i oluşturur. */
++    private var catalogRemote: List<com.karapp.drawguidance.content.catalog.CatalogVector> = emptyList()
++    private var packs: List<com.karapp.drawguidance.content.catalog.ShapePack> = emptyList()
++    private var packLanguage: String? = null
++    @Volatile private var packByShape: Map<String, String> = emptyMap()
++
+     /** Seçicide gösterilen kategoriler (sunucudan gelenler uygulanmış). */
+     val categories: List<LibCategory> get() = merged ?: bundledCategories
+ 
+@@ -82,26 +95,124 @@ object ShapeLibrary {
+         } else null
+     }
+ 
++    /** v68 şekil bir sunucu paketinden mi geldi (paketin kimliği; uygulamayla gelen şekilde `null`). */
++    fun packOf(id: String): String? = packByShape[id.removePrefix(PREFIX)]
++
++    /** v68 kurulu şekil paketleri (kimlik → sürüm). */
++    val installedPacks: Map<String, Int> get() = packs.associate { it.id to it.version }
++
+     /**
+      * v33 sunucunun kataloğunu uygular: aynı kimlikli şekiller sunucudakiyle değişir (kategorisi aynı kalır), yeni
+      * kimlikler kendi kategorilerinde (yeni kategoriyse sona) eklenir. Boş liste uygulananları kaldırır.
+      */
+     @Synchronized
+     fun install(remote: List<com.karapp.drawguidance.content.catalog.CatalogVector>) {
+-        if (remote.isEmpty()) { remoteById = emptyMap(); merged = null; return }
+-        val shapes = remote.associate { it.id to com.karapp.drawguidance.content.catalog.CatalogCodec.libShape(it) }
+-        val byCategory = remote.filter { it.id !in bundledById }.groupBy { it.categoryId }
++        catalogRemote = remote
++        rebuild()
++    }
++
++    /**
++     * v68 cihaza kurulmuş sunucu şekil paketlerini kütüphaneye ekler ([packs] bütün kurulu paketler; boş liste
++     * kaldırır). Paket şekilleri yalnız yeni kimliklerdir: uygulamayla gelen şeklin yerine geçmez. Şekil, paketin
++     * kendi kategorisine ya da kimliği verilen uygulama kategorisinin sonuna eklenir. Başlıklar [language] diline
++     * göre seçilir (paketin çevirisi yoksa öntanımlı başlık).
++     */
++    @Synchronized
++    fun installPacks(packs: List<com.karapp.drawguidance.content.catalog.ShapePack>, language: String?) {
++        this.packs = packs.sortedBy { it.id }
++        packLanguage = language
++        rebuild()
++    }
++
++    private fun rebuild() {
++        val remote = catalogRemote
++        if (remote.isEmpty() && packs.isEmpty()) { remoteById = emptyMap(); packByShape = emptyMap(); merged = null; return }
++        val catalog = com.karapp.drawguidance.content.catalog.CatalogCodec
++        val pack = com.karapp.drawguidance.content.catalog.ShapePack
++        val shapes = LinkedHashMap<String, LibShape>()
++        remote.forEach { shapes[it.id] = catalog.libShape(it) }
++        val remoteNew = remote.filter { it.id !in bundledById }
++        val byCategory = remoteNew.groupBy { it.categoryId }.mapValues { (_, l) -> l.map { shapes.getValue(it.id) }.toMutableList() }
+         val known = bundledCategories.map { it.id }.toSet()
++        val catalogAdded = catalog.newCategories(remoteNew, known)
++        val catalogIds = catalogAdded.map { it.id }.toSet()
++
++        // Paket şekilleri: yalnız yeni kimlikler; önce gelen paket kazanır (kimliğe göre sıralı)
++        val fromPack = LinkedHashMap<String, String>()
++        val packExtra = LinkedHashMap<String, MutableList<LibShape>>()
++        val packCategories = ArrayList<LibCategory>()
++        for (p in packs) {
++            val titles = p.header.shapeTitles
++            val own = p.header.categories.associateBy { it.id }
++            val mine = LinkedHashMap<String, MutableList<LibShape>>()
++            for (v in p.vectors) {
++                if (v.id in bundledById || v.id in shapes) continue
++                val title = pack.title(v.title, titles[v.id].orEmpty(), packLanguage)
++                val s = catalog.libShape(v.copy(title = title))
++                shapes[v.id] = s
++                fromPack[v.id] = p.id
++                val target = if (v.categoryId in own && v.categoryId !in known && v.categoryId !in catalogIds) mine else packExtra
++                target.getOrPut(v.categoryId) { ArrayList() } += s
++            }
++            for ((cid, list) in mine) {
++                val c = own.getValue(cid)
++                val existing = packCategories.indexOfFirst { it.id == cid }
++                if (existing >= 0) {
++                    val e = packCategories[existing]
++                    packCategories[existing] = LibCategory(e.id, e.title, e.audience, e.shapes + list, e.section, e.listed, e.modes, e.packId)
++                } else {
++                    packCategories += LibCategory(
++                        cid, pack.title(c.title, c.titles, packLanguage),
++                        runCatching { Audience.valueOf(c.audience) }.getOrDefault(Audience.ART), list, c.section, true, c.modes.toSet(), p.id,
++                    )
++                }
++            }
++        }
+         val updated = bundledCategories.map { c ->
+-            val extra = byCategory[c.id].orEmpty().map { shapes.getValue(it.id) }
+-            LibCategory(c.id, c.title, c.audience, c.shapes.map { shapes[it.id] ?: it } + extra, c.section, c.listed)
++            val extra = byCategory[c.id].orEmpty() + packExtra.remove(c.id).orEmpty()
++            if (extra.isEmpty() && c.shapes.none { it.id in shapes }) c
++            else LibCategory(c.id, c.title, c.audience, c.shapes.map { shapes[it.id] ?: it } + extra, c.section, c.listed, c.modes, c.packId)
++        }
++        val catalogMerged = catalogAdded.map { c ->
++            val extra = packExtra.remove(c.id).orEmpty()
++            if (extra.isEmpty()) c else LibCategory(c.id, c.title, c.audience, c.shapes + extra, c.section, c.listed, c.modes, c.packId)
++        }
++        // Kategorisi ne uygulamada ne pakette tanımlı olan paket şekilleri: şeklin kendi kategori bilgisiyle
++        val orphans = packExtra.map { (cid, list) ->
++            val v = packs.asSequence().flatMap { it.vectors.asSequence() }.first { it.categoryId == cid }
++            LibCategory(cid, v.categoryTitle, v.audience, list, v.section, true, emptySet(), fromPack[list.first().id])
+         }
+-        val added = com.karapp.drawguidance.content.catalog.CatalogCodec.newCategories(remote.filter { it.id !in bundledById }, known)
+         remoteById = shapes
+-        merged = updated + added
++        packByShape = fromPack
++        merged = updated + catalogMerged + packCategories + orphans
+     }
+ 
+-    fun forAudience(audience: Audience): List<LibCategory> = categories.filter { shownIn(it.audience, audience) }
++    /**
++     * v68 kategori bir çizim modunun seçicisinde görünür mü. [LibCategory.modes] doluysa yalnız o modlar; boşsa kitle
++     * kuralı: ART → Vektörel (`ART`) ve çizgi roman, NOTES → not, BOTH → ikisi, KIDS → çocuk.
++     */
++    fun shownInMode(c: LibCategory, mode: String): Boolean {
++        if (c.modes.isNotEmpty()) return mode in c.modes
++        return when (mode) {
++            "ART", "COMIC" -> shownIn(c.audience, Audience.ART)
++            "NOTES" -> shownIn(c.audience, Audience.NOTES)
++            "KIDS" -> c.audience == Audience.KIDS
++            else -> false
++        }
++    }
++
++    /** v68 bir moda ait paket kategorileri (seçicilerin sabit listelerine eklenir). */
++    fun packCategories(mode: String): List<LibCategory> = categories.filter { it.packId != null && it.listed && shownInMode(it, mode) }
++
++    fun forAudience(audience: Audience): List<LibCategory> = categories.filter { c ->
++        // v68 modları belirtilmiş (paket) kategori: kitle yerine modlarına bakılır
++        if (c.modes.isEmpty()) shownIn(c.audience, audience) else when (audience) {
++            Audience.ART -> c.modes.any { it == "ART" || it == "SIMPLE_ART" || it == "COMIC" }
++            Audience.NOTES -> "NOTES" in c.modes
++            Audience.KIDS -> "KIDS" in c.modes
++            Audience.BOTH -> c.modes.any { it != "KIDS" }
++        }
++    }
+ 
+     /**
+      * [category] kitlesindeki bir kategori [audience] tuvalinde sunulur mu: resim/not kendi kategorileri ve [Audience.BOTH];
+diff --git a/android/core/content/src/test/kotlin/com/karapp/drawguidance/content/catalog/ShapePackTest.kt b/android/core/content/src/test/kotlin/com/karapp/drawguidance/content/catalog/ShapePackTest.kt
+new file mode 100644
+index 0000000..8209b10
+--- /dev/null
++++ b/android/core/content/src/test/kotlin/com/karapp/drawguidance/content/catalog/ShapePackTest.kt
+@@ -0,0 +1,128 @@
++package com.karapp.drawguidance.content.catalog
++
++import com.karapp.drawguidance.content.library.Audience
++import com.karapp.drawguidance.content.library.Fit
++import com.karapp.drawguidance.content.library.ShapeLibrary
++import com.karapp.drawguidance.content.vector.P
++import com.karapp.drawguidance.content.vector.VPath
++import org.junit.After
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNotNull
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Assert.fail
++import org.junit.Test
++
++/** v68 sunucu şekil paketi (.dgpack): kodlama/çözme, denetim ve kütüphaneye ekleme. */
++class ShapePackTest {
++
++    @After fun reset() {
++        ShapeLibrary.installPacks(emptyList(), null)
++        ShapeLibrary.install(emptyList())
++    }
++
++    private fun vec(id: String, category: String, title: String = id) = CatalogVector(
++        id = id, title = title, categoryId = category, categoryTitle = "Kategori $category", section = "Paket",
++        audience = Audience.ART, fit = Fit.BOX, aspect = 1f, tags = listOf("t"),
++        paths = listOf(VPath(listOf(P(0f, 0f), P(1f, 0f), P(1f, 1f)), closed = true, fill = "#FF0000", stroke = "#000000", width = 2f)),
++    )
++
++    private val header = ShapePack.Header(
++        id = "kis-paketi", version = 3, title = "Kış", titles = mapOf("en" to "Winter"),
++        categories = listOf(
++            ShapePack.Category("kis", "Kış", mapOf("en" to "Winter"), section = "Mevsimler", audience = "BOTH", modes = listOf("ART", "SIMPLE_ART")),
++            ShapePack.Category("kis_not", "Kış notları", audience = "NOTES", modes = listOf("NOTES")),
++        ),
++        shapeTitles = mapOf("pk_kardan_adam" to mapOf("en" to "Snowman")),
++        thumbs = ShapePack.Thumbs(64, 8, listOf("pk_kardan_adam", "pk_kar_tanesi")),
++    )
++
++    private val vectors = listOf(
++        vec("pk_kardan_adam", "kis", "Kardan adam"),
++        vec("pk_kar_tanesi", "kis", "Kar tanesi"),
++        vec("pk_termometre", "kis_not"),
++    )
++
++    @Test fun roundTrip() {
++        val thumbs = byteArrayOf(1, 2, 3, 4)
++        val bytes = ShapePack.encode(header, vectors, thumbs)
++        assertTrue(ShapePack.isPack(bytes))
++        assertFalse(CatalogBinary.isBinary(bytes))
++        val pack = ShapePack.decode(bytes)
++        assertEquals(header, pack.header)
++        assertEquals(vectors.map { it.id }, pack.vectors.map { it.id })
++        assertEquals(vectors[0].paths[0].points, pack.vectors[0].paths[0].points)
++        assertEquals("#FF0000", pack.vectors[0].paths[0].fill)
++        assertTrue(thumbs.contentEquals(pack.thumbs))
++        // Küçük resimsiz paket
++        assertNull(ShapePack.decode(ShapePack.encode(header.copy(thumbs = null), vectors)).thumbs)
++    }
++
++    @Test fun rejectsBrokenPacks() {
++        val bytes = ShapePack.encode(header, vectors)
++        fun bad(b: ByteArray) = try { ShapePack.decode(b); fail("bozuk paket kabul edildi") } catch (_: IllegalArgumentException) {}
++        bad(bytes.copyOf(bytes.size - 3))
++        bad(bytes.copyOf().also { it[4] = 9 })
++        bad(byteArrayOf(1, 2, 3))
++        fun invalid(h: ShapePack.Header, v: List<CatalogVector> = vectors) = try { ShapePack.encode(h, v); fail("geçersiz paket kodlandı") } catch (_: IllegalArgumentException) {}
++        invalid(header.copy(id = "Büyük Harf"))
++        invalid(header.copy(version = 0))
++        invalid(header, emptyList())
++        invalid(header, vectors + vectors[0])
++        invalid(header.copy(categories = listOf(ShapePack.Category("x", "X", modes = listOf("YOK")))))
++        invalid(header.copy(thumbs = ShapePack.Thumbs(64, 8, listOf("olmayan"))))
++    }
++
++    @Test fun installAddsPackCategoriesAndKeepsBundledShapes() {
++        val bundled = ShapeLibrary.bundledCategories.first()
++        val bundledShape = bundled.shapes.first()
++        val existing = vec(bundledShape.id, bundled.id, "Sunucudaki kopya")
++        val extra = vec("pk_ek", bundled.id, "Uygulama kategorisine ek")
++        val pack = ShapePack.decode(ShapePack.encode(header, vectors + existing + extra))
++        ShapeLibrary.installPacks(listOf(pack), "en-US")
++
++        val kis = ShapeLibrary.categories.first { it.id == "kis" }
++        assertEquals("Winter", kis.title)
++        assertEquals("kis-paketi", kis.packId)
++        assertEquals(setOf("ART", "SIMPLE_ART"), kis.modes)
++        assertEquals(listOf("Snowman", "Kar tanesi"), kis.shapes.map { it.title })
++        // Uygulamayla gelen şekil paketteki kopyayla değişmez; uygulama kategorisine yeni şekil eklenir
++        assertTrue(ShapeLibrary.find(bundledShape.id) === bundledShape)
++        assertNull(ShapeLibrary.packOf(bundledShape.id))
++        val merged = ShapeLibrary.categories.first { it.id == bundled.id }
++        assertEquals("pk_ek", merged.shapes.last().id)
++        assertEquals(bundled.shapes.size + 1, merged.shapes.size)
++        assertNotNull(ShapeLibrary.find("lib.pk_kardan_adam"))
++        assertEquals("kis-paketi", ShapeLibrary.packOf("pk_kar_tanesi"))
++        assertEquals(mapOf("kis-paketi" to 3), ShapeLibrary.installedPacks)
++
++        // Modlar: Vektörel ve Sanatsal'da "kis", notta "kis_not"
++        assertEquals(listOf("kis"), ShapeLibrary.packCategories("ART").map { it.id })
++        assertEquals(listOf("kis"), ShapeLibrary.packCategories("SIMPLE_ART").map { it.id })
++        assertEquals(listOf("kis_not"), ShapeLibrary.packCategories("NOTES").map { it.id })
++        assertTrue(ShapeLibrary.forAudience(Audience.NOTES).any { it.id == "kis_not" })
++        assertFalse(ShapeLibrary.forAudience(Audience.NOTES).any { it.id == "kis" })
++        assertFalse(ShapeLibrary.forAudience(Audience.KIDS).any { it.packId != null })
++
++        // Paket kaldırılınca kütüphane eski haline döner
++        ShapeLibrary.installPacks(emptyList(), null)
++        assertNull(ShapeLibrary.find("pk_kardan_adam"))
++        assertEquals(ShapeLibrary.bundledCategories, ShapeLibrary.categories)
++    }
++
++    @Test fun catalogSyncAndPacksTogether() {
++        ShapeLibrary.install(listOf(vec("eski_katalog", "katalog_kat")))
++        ShapeLibrary.installPacks(listOf(ShapePack.decode(ShapePack.encode(header, vectors))), null)
++        assertNotNull(ShapeLibrary.find("eski_katalog"))
++        assertNotNull(ShapeLibrary.find("pk_termometre"))
++        assertTrue(ShapeLibrary.categories.any { it.id == "katalog_kat" })
++        assertEquals("Kış", ShapeLibrary.categories.first { it.id == "kis" }.title)
++    }
++
++    @Test fun localizedTitles() {
++        assertEquals("Winter", ShapePack.title("Kış", mapOf("en" to "Winter"), "en_GB"))
++        assertEquals("Kış", ShapePack.title("Kış", mapOf("en" to "Winter"), "de"))
++        assertEquals("Invierno", ShapePack.title("Kış", mapOf("en" to "Winter", "es-mx" to "Invierno"), "es-MX"))
++    }
++}
