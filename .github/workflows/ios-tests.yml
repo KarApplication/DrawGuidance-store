@@ -1,0 +1,114 @@
+name: iOS testleri (v68)
+
+# v68 performans dalının iOS testleri: yalnız simülatör testleri koşar; Release derleme, .ipa, imza ya da yükleme YOK.
+# Hangi testlerin koşacağı .github/ios-tests.txt dosyasında (satır başına bir test sınıfı; boşsa hepsi). Yalnız bu dosya
+# değişince çalışır: her gönderimde Mac makinesi harcanmaz.
+on:
+  push:
+    branches: [claude/v68-performans]
+    paths: [".github/ios-tests.txt", ".github/workflows/ios-tests.yml"]
+
+concurrency:
+  group: ios-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    # iOS 27 SDK (App Store Nisan 2027'den sonra ister, ITMS-90725); bu kalıp yalnız Apple işlemcili makinede var
+    runs-on: xcode-27
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      # Kararlı en yeni Xcode 27: beta ve sürüm adayı (RC) App Store'da kabul edilmez. Onların kısa adları (Xcode_27.3.app)
+      # sembolik bağdır, bu yüzden yalnız gerçek klasörlere bakılır
+      - name: Xcode 27 seç
+        run: |
+          X=$(find /Applications -maxdepth 1 -type d -name 'Xcode_27*.app' | grep -E '/Xcode_27(\.[0-9]+)*\.app$' | sort -V | tail -1)
+          if [ -z "$X" ]; then ls -la /Applications | grep Xcode; echo "::error::Kararlı Xcode 27 bulunamadı"; exit 1; fi
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Xcode sürümü
+        run: xcodebuild -version
+
+      # Google ve Apple ile giriş: Firebase iOS yapılandırması depoda yok; GitHub gizli değişkeni
+      # GOOGLE_SERVICE_INFO_PLIST_B64 (GoogleService-Info.plist'in base64 hali) varsa pakete yazılır ve Google'ın
+      # geri dönüş adresi (REVERSED_CLIENT_ID) derlemeye verilir. Yoksa giriş düğmeleri kapalı derlenir.
+      - name: Firebase yapılandırması
+        env:
+          GSI_B64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 }}
+        run: |
+          if [ -n "$GSI_B64" ]; then
+            echo "$GSI_B64" | base64 --decode > DrawGuidance/Resources/GoogleService-Info.plist
+            SCHEME=$(/usr/libexec/PlistBuddy -c "Print :REVERSED_CLIENT_ID" DrawGuidance/Resources/GoogleService-Info.plist)
+            echo "DG_GOOGLE_URL_SCHEME=$SCHEME" >> "$GITHUB_ENV"
+            echo "Firebase yapılandırması eklendi"
+          else
+            echo "DG_GOOGLE_URL_SCHEME=" >> "$GITHUB_ENV"
+            echo "::warning::GOOGLE_SERVICE_INFO_PLIST_B64 yok: Google/Apple ile giriş kapalı derlenir"
+          fi
+
+      - name: XcodeGen kur ve projeyi üret
+        run: |
+          # Homebrew ağ hatasında durabiliyor: önce XcodeGen'in
+          # kendi yayınladığı ikili, çalışmazsa Homebrew (iki deneme)
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip \
+            && unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP/xg" && "$RUNNER_TEMP/xg/xcodegen/bin/xcodegen" --version \
+            && echo "$RUNNER_TEMP/xg/xcodegen/bin" >> "$GITHUB_PATH" && export PATH="$RUNNER_TEMP/xg/xcodegen/bin:$PATH" \
+            || brew install xcodegen || brew install xcodegen
+          xcodegen generate
+
+      - name: Simülatör seç
+        id: sim
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[(x["name"]=="iPhone 17",r,x) for r,l in d.items() if "iOS" in r for x in l if x["name"].startswith("iPhone")]
+          c.sort(key=lambda t:t[:2]); print(c[-1][2]["udid"])')
+          echo "udid=$ID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$ID"
+
+      # Reklam paketlerinin indirilmesi 429 ile reddedilebilir; ayrıntı betikte
+      - name: Swift paketleri
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/spm-hazirla.sh
+
+      - name: Birim ve arayüz testleri (simülatör)
+        # Test hatası iş akışını kırmızı bitirir (önceden yutuluyordu; .ipa zaten bundan önce yüklenir)
+        env:
+          DG_ONLY_FILE: ../.github/ios-tests.txt
+        run: |
+          mkdir -p build
+          xcodebuild test -project DrawGuidance.xcodeproj -scheme DrawGuidance -clonedSourcePackagesDirPath build/spm \
+            -IDEBuildingContinueBuildingAfterErrors=YES -testLanguage tr -testRegion TR \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 600 \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath build/TestResults.xcresult \
+            $(for t in $(grep -v '^#' $DG_ONLY_FILE); do echo "-only-testing:$t"; done) \
+            CODE_SIGNING_ALLOWED=NO DG_GOOGLE_URL_SCHEME="$DG_GOOGLE_URL_SCHEME" | tee build/test.log | grep -E "Test Case|error:|\*\* TEST" || true
+          # Yapıt yüklenemezse de görülsün: test hatasındaki erişilebilirlik ağacı ve 3B çizim günlüğü
+          sed -n '/DGTREE ----/,/DGTREE ----/p' build/test.log | cut -c1-220 | head -1500 || true
+          grep "DG3D" build/test.log | head -40 || true
+          grep "DGPERF" build/test.log || true
+          xcrun xcresulttool export attachments --path build/TestResults.xcresult --output-path build/diag/attachments > /dev/null 2>&1 || true
+          grep -q "\*\* TEST SUCCEEDED \*\*" build/test.log
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-build
+          path: |
+            ios/build/*.ipa
+            ios/build/test.log
+            ios/build/release.log
+            ios/build/diag
+            ios/build/TestResults.xcresult
+          if-no-files-found: warn
+
