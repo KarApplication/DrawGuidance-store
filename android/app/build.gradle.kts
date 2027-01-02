@@ -79,6 +79,9 @@ android {
 
     // v57 mağazaya özel kod: src/play/java ya da src/huawei/java
     sourceSets.getByName("main").java.srcDir("src/" + dgStore + "/java")
+    // v68 performans sahneleri birim testlerinde ve öykünücüde ortak
+    sourceSets.getByName("test").java.srcDir("src/sharedTest/java")
+    sourceSets.getByName("androidTest").java.srcDir("src/sharedTest/java")
 
     // v33 ortak hata ayıklama anahtarı (projeyle gelir): her bilgisayarda aynı SHA-1, Firebase'deki Android istemcisi
     // bu parmak iziyle kayıtlı. Yayın (Play) imzası Play Console'da ayrıca tanımlanır.
@@ -157,6 +160,8 @@ android {
                 project.findProperty("basePackOut")?.let { p -> it.systemProperty("basePackOut", p.toString()) }
                 // v46 -PtemplateOut=<klasör>: hazır tuval şablonlarının üretimi (V46TemplateExport)
                 project.findProperty("templateOut")?.let { p -> it.systemProperty("templateOut", p.toString()) }
+                // v68 -PgoldenOut=<klasör>: altın görüntüler yeniden yazılır; -PdgBench: JVM ölçümü; -PsceneOut: iOS sahneleri
+                listOf("goldenOut", "dgBench", "sceneOut").forEach { k -> project.findProperty(k)?.let { p -> it.systemProperty(k, p.toString()) } }
                 project.findProperty("tableOut")?.let { p -> it.systemProperty("tableOut", p.toString()) }
             }
         }

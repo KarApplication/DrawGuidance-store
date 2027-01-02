@@ -28,6 +28,10 @@ on:
         description: "v53 yalnız birim ve arayüz testleri (Release derleme, .ipa ve açılış tanısı atlanır)"
         type: boolean
         default: false
+      only:
+        description: "v68 yalnız bu testler (tests_only ile; boşlukla ayrılmış, ör. DrawGuidanceTests/PerfGoldenTests)"
+        type: string
+        default: ""
       apple_packs:
         description: "v66 Apple'ın barındırdığı dil paketleri: indirme eklentisiyle derle (imzalı derleme için Apple hesabında uygulama grubu ve eklenti kimliği gerekir)"
         type: boolean
@@ -212,6 +216,8 @@ jobs:
       - name: Birim ve arayüz testleri (simülatör)
         # Test hatası iş akışını kırmızı bitirir (önceden yutuluyordu; .ipa zaten bundan önce yüklenir)
         if: success() && !inputs.quick
+        env:
+          DG_ONLY: ${{ inputs.only }}
         run: |
           mkdir -p build
           xcodebuild test -project DrawGuidance.xcodeproj -scheme DrawGuidance -clonedSourcePackagesDirPath build/spm \
@@ -220,10 +226,12 @@ jobs:
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath build/TestResults.xcresult \
             ${{ inputs.ui_only && '-only-testing:DrawGuidanceUITests' || '' }} \
+            $(for t in $DG_ONLY; do echo "-only-testing:$t"; done) \
             CODE_SIGNING_ALLOWED=NO DG_GOOGLE_URL_SCHEME="$DG_GOOGLE_URL_SCHEME" | tee build/test.log | grep -E "Test Case|error:|\*\* TEST" || true
           # Yapıt yüklenemezse de görülsün: test hatasındaki erişilebilirlik ağacı ve 3B çizim günlüğü
           sed -n '/DGTREE ----/,/DGTREE ----/p' build/test.log | cut -c1-220 | head -1500 || true
           grep "DG3D" build/test.log | head -40 || true
+          grep "DGPERF" build/test.log || true
           xcrun xcresulttool export attachments --path build/TestResults.xcresult --output-path build/diag/attachments > /dev/null 2>&1 || true
           grep -q "\*\* TEST SUCCEEDED \*\*" build/test.log
 

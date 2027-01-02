@@ -1,0 +1,42 @@
+sahne	işlem	değer	birim
+compose	ilk çizim	314.0	ms
+compose	baştan çizim	183.7	ms
+compose	bir eleman seçilince	160.4	ms
+compose	yakınlaştırma 4×	21.9	ms
+S1	ilk çizim	1166.6	ms
+S1	baştan çizim	397.3	ms
+S1	bir eleman seçilince	389.4	ms
+S1	yakınlaştırma 4×	307.6	ms
+S2	ilk çizim	1501.9	ms
+S2	baştan çizim	10.2	ms
+S2	bir eleman seçilince	9.7	ms
+S2	yakınlaştırma 4×	9.9	ms
+S2	efekt anahtarı ×50	0.1	ms
+S3	ilk çizim	151.3	ms
+S3	baştan çizim	78.6	ms
+S3	bir eleman seçilince	78.9	ms
+S3	yakınlaştırma 4×	16.3	ms
+S4	ilk çizim	296.4	ms
+S4	baştan çizim	43.7	ms
+S4	bir eleman seçilince	42.8	ms
+S4	yakınlaştırma 4×	25.1	ms
+S8	ilk çizim	277.3	ms
+S8	baştan çizim	88.4	ms
+S8	bir eleman seçilince	88.1	ms
+S8	yakınlaştırma 4×	74.5	ms
+S9	ilk çizim	786.5	ms
+S9	baştan çizim	11.4	ms
+S9	bir eleman seçilince	11.3	ms
+S9	yakınlaştırma 4×	6.3	ms
+S10	ilk çizim	774.5	ms
+S10	baştan çizim	780.2	ms
+S10	bir eleman seçilince	767.5	ms
+S10	yakınlaştırma 4×	504.8	ms
+R	ilk çizim	26771.2	ms
+R	baştan çizim	26713.6	ms
+R	bir eleman seçilince	24834.1	ms
+R	yakınlaştırma 4×	27.9	ms
+S5	kayıt (kodlama)	123.0	ms
+S5	kayıt boyutu	973.1	KB
+S5	açma (çözme)	36.0	ms
+S5	önbellekli kayıt	102.2	ms
