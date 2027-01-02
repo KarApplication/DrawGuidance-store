@@ -1,0 +1,724 @@
+section	categoryId	category	audience	listed	shapeId	title	param	tags
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.plane_mirror	Düz aynada yansıma	true	ayna,yansıma,gelme açısı,yansıma açısı,normal,optik,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.convex_lens	Yakınsak mercek	true	ince kenarlı mercek,mercek,odak,ışın,ışık,kırılma,görüntü,optik,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.concave_lens	Iraksak mercek	true	kalın kenarlı mercek,mercek,odak,ışın,ışık,kırılma,görüntü,optik,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.prism	Prizmada ışığın ayrışması	true	prizma,tayf,renkler,kırılma,beyaz ışık,optik,sapma açısı,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.inclined_plane	Eğik düzlem	true	kuvvet,sürtünme,ağırlık,normal kuvvet,blok,mekanik,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.free_body	Serbest cisim diyagramı	true	kuvvet,normal kuvvet,ağırlık,sürtünme,net kuvvet,ivme,mekanik,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.pendulum	Basit sarkaç	true	sarkaç,salınım,periyot,genlik,mekanik,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.spring_mass	Yay–kütle sistemi	true	yay,esneklik,hooke,salınım,kütle,mekanik,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.fixed_pulley	Sabit makara	true	makara,basit makine,ip,kuvvet,yük,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.movable_pulley	Hareketli makara (palanga)	true	makara,palanga,basit makine,ip,kuvvet,yük,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.lever	Kaldıraç	true	basit makine,destek,yük,kuvvet kolu,yük kolu,moment,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.bar_magnet	Çubuk mıknatıs ve alan çizgileri	true	mıknatıs,manyetik alan,kutup,N,S,manyetizma,itme,çekme
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.circuit	Basit elektrik devresi	true	devre,pil,ampul,anahtar,akım,elektrik,ohm,güç,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.sym_cell	Pil (devre sembolü)	false	pil,üreteç,batarya,devre elemanı,sembol,elektrik
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.sym_resistor	Direnç (devre sembolü)	false	direnç,ohm,devre elemanı,sembol,elektrik
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.sym_rheostat	Reosta (devre sembolü)	false	reosta,ayarlı direnç,devre elemanı,sembol,elektrik
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.sym_lamp	Ampul (devre sembolü)	false	ampul,lamba,devre elemanı,sembol,elektrik
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.sym_switch	Anahtar (devre sembolü)	false	anahtar,açık devre,devre elemanı,sembol,elektrik
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.sym_ammeter	Ampermetre (devre sembolü)	false	ampermetre,akım ölçer,devre elemanı,sembol,elektrik
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.sym_voltmeter	Voltmetre (devre sembolü)	false	voltmetre,gerilim ölçer,devre elemanı,sembol,elektrik
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.sym_capacitor	Kondansatör (devre sembolü)	false	kondansatör,sığa,devre elemanı,sembol,elektrik
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.transverse_wave	Enine dalga	true	dalga,dalga boyu,genlik,tepe,çukur,lambda,sinüs,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.longitudinal_wave	Boyuna dalga	true	dalga,yay,sıkışma,genleşme,ses,dalga boyu,frekans,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.projectile	Eğik atış	true	atış,yörünge,menzil,maksimum yükseklik,hız,mekanik,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.ohm_graph	Ohm yasası grafiği (V = I·R)	true	ohm,direnç,gerilim,akım,elektrik,grafik,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.thermometer	Termometre	true	sıcaklık,derece,ısı,ölçüm,celsius,fahrenheit,kelvin,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.manometer	U borulu manometre	true	basınç,gaz basıncı,u borusu,sıvı,ölçüm,açık hava basıncı,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.snell	Kırılma (Snell yasası)	true	kırılma,snell,kırılma indisi,tam yansıma,kritik açı,optik,ışık,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.circular_motion	Dairesel hareket	true	dairesel hareket,merkezcil kuvvet,merkezcil ivme,periyot,mekanik,formül
+Fen	sci_physics	Fizik	NOTES	true	sci.phys.vector_add	Vektör toplama	true	vektör,bileşke,paralelkenar,uç uca,kuvvet,mekanik,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.cliff_shot	Yükseklikten atış	true	atış,yatay atış,menzil,hava direnci,mekanik,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.free_fall	Serbest düşme	true	serbest düşme,yer çekimi,ivme,hız,mekanik,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.river_boat	Nehir ve kayık	true	bağıl hareket,nehir,kayık,akıntı,hız,vektör,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.motion_graphs	Hareket grafikleri	true	konum zaman,hız zaman,ivme zaman,grafik,eğim,alan,kinematik,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.collision	Çarpışma ve momentum	true	çarpışma,momentum,esnek,esnek olmayan,kinetik enerji,mekanik,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.friction	Sürtünme kuvveti	true	sürtünme,statik,kinetik,kuvvet,ivme,mekanik,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.atwood	Atwood makinesi	true	atwood,makara,ip gerilmesi,ivme,dinamik,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.incline_pulley	Eğik düzlem ve makara	true	eğik düzlem,makara,bağlı cisimler,ip gerilmesi,sürtünme,dinamik,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.force_sum	Bileşke kuvvet	true	kuvvet,bileşke,serbest cisim,denge,vektör,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.tackle	Palanga	true	palanga,makara,basit makine,kuvvet kazancı,verim,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.lever_class	Kaldıraç türleri	true	kaldıraç,basit makine,destek,yük,kuvvet,tork,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.spring_combo	Seri ve paralel yaylar	true	yay,seri,paralel,esneklik,hooke,formül
+Fen	sci_phys_mech	Fizik: mekanik	NOTES	true	sci.phys.osc_energy	Basit harmonik hareketin enerjisi	true	basit harmonik hareket,kinetik enerji,potansiyel enerji,yay,grafik,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.elevator	Asansörde görünür ağırlık	true	asansör,görünür ağırlık,ivme,newton,dinamik,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.energy_ramp	Enerji korunumu rampası	true	enerji,potansiyel enerji,kinetik enerji,ray,sürtünme,ısı,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.work_graph	Kuvvet–yol grafiği ve iş	true	iş,kuvvet,yol,alan,güç,verim,grafik,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.seesaw	Tahterevalli ve tork	true	tahterevalli,tork,moment,denge,kütle merkezi,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.gears	Dişli çarklar ve kasnak	true	dişli,kasnak,kayış,dönme hızı,basit makine,oran,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.wheel_axle	Çıkrık	true	çıkrık,basit makine,silindir,kol,tork,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.skater	Açısal momentumun korunması	true	açısal momentum,eylemsizlik momenti,açısal hız,buz pateni,dönme,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.gravity	Kütle çekim yasası	true	kütle çekimi,newton,gezegen,ağırlık,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.kepler	Kepler yasaları	true	kepler,yörünge,elips,eşit alanlar,gezegen,periyot,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.satellite	Uydu yörüngesi ve kaçış hızı	true	uydu,yörünge,kaçış hızı,dünya,periyot,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.buoyancy	Yüzme, batma ve kaldırma kuvveti	true	kaldırma kuvveti,arşimet,yoğunluk,yüzme,batma,askıda kalma,akışkan,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.solid_pressure	Katı basıncı	true	katı basıncı,ağırlık,yüzey alanı,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.liquid_pressure	Sıvı basıncı	true	sıvı basıncı,derinlik,kap şekli,akışkan,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.hydraulic	Hidrolik kaldıraç (Pascal ilkesi)	true	pascal,hidrolik,basınç,piston,akışkan,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.barometer	Torricelli deneyi	true	açık hava basıncı,torricelli,cıva,barometre,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.bernoulli	Bernoulli ilkesi (daralan boru)	true	bernoulli,süreklilik,akışkan,hız,basınç,boru,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.tank_outflow	Kaptan fışkıran su	true	torricelli,fışkırma,akışkan,menzil,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.vessels	Bileşik kaplar	true	bileşik kaplar,sıvı,denge,yoğunluk,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.expansion	Isıl genleşme	true	genleşme,ısı,sıcaklık,metal çubuk,sıvı,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.heat_transfer	Isının yayılması	true	ısı,iletim,konveksiyon,ışıma,ısı iletimi
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.calorimetry	Isı alışverişi ve denge sıcaklığı	true	ısı,öz ısı,denge sıcaklığı,kalorimetre,karışım,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.heating_curve	Isı ve hâl değişimi grafiği	true	hâl değişimi,erime,kaynama,ısıtma eğrisi,buz,buhar,sıcaklık,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.gas_piston	İdeal gaz ve piston	true	ideal gaz,basınç,hacim,sıcaklık,mol,boyle,charles,gay lussac,piston,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.pv_diagram	Basınç–hacim diyagramı	true	termodinamik,izotermal,izobar,izokor,adyabatik,iş,basınç hacim,formül
+Fen	sci_phys_matter	Fizik: enerji, akışkan ve ısı	NOTES	true	sci.phys.carnot	Carnot çevrimi	true	carnot,ısı makinesi,verim,termodinamik,çevrim,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.ohm_lines	Dirençlerin akım–gerilim grafiği	true	ohm,direnç,eğim,güç,grafik,akım,gerilim,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.resistor_net	Direnç devresi kurucu	true	devre,direnç,seri,paralel,eşdeğer direnç,akım,gerilim,ohm,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.kirchhoff	Kirchhoff kuralları (iki halkalı devre)	true	kirchhoff,halka,düğüm,akım,gerilim,devre,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.cells	İç dirençli piller	true	emk,iç direnç,uç gerilimi,seri pil,paralel pil,devre,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.wheatstone	Gerilim bölücü ve Wheatstone köprüsü	true	wheatstone,köprü,gerilim bölücü,potansiyometre,denge,direnç,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.capacitors	Kondansatörlerin bağlanması	true	kondansatör,sığa,yük,enerji,seri,paralel,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.plates	Paralel levhalar ve elektrik alan	true	paralel levha,kondansatör,elektrik alan,gerilim,sığa,dielektrik,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.rc	RC devresi: dolma ve boşalma	true	rc devresi,kondansatör,dolma,boşalma,zaman sabiti,grafik,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.rlc	RLC devresi ve rezonans	true	rlc,empedans,rezonans,bobin,kondansatör,alternatif akım,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.ac	Alternatif akım ve fazör	true	alternatif akım,sinüs,etkin değer,tepe değeri,faz farkı,fazör,osiloskop,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.transformer	Transformatör	true	transformatör,sarım,gerilim,akım,verim,indüksiyon,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.rectifier	Diyotla doğrultma	true	diyot,doğrultucu,yarım dalga,tam dalga,köprü,filtre,kondansatör
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.transistor	Transistör: anahtar ve yükselteç	true	transistör,beyz,kollektör,emiter,anahtar,yükselteç,kazanç,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.logic_gate	Mantık kapıları	true	mantık kapısı,ve,veya,değil,doğruluk tablosu,dijital
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.wire_field	Akımın manyetik alanı	true	manyetik alan,düz tel,halka,selenoid,akım makarası,sağ el kuralı,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.lorentz	Manyetik kuvvet	true	manyetik kuvvet,lorentz,yük,tel,sağ el kuralı,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.induction	Elektromanyetik indüksiyon	true	indüksiyon,faraday,lenz,bobin,mıknatıs,galvanometre,emk,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.generator	Elektrik motoru ve jeneratör	true	jeneratör,motor,dinamo,dönen bobin,alternatif akım,emk,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.coulomb	Coulomb kuvveti ve elektrik alan çizgileri	true	coulomb,elektrik alan,yük,çekme,itme,eş potansiyel,elektrostatik,formül
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.electroscope	Elektroskop ve topraklama	true	elektroskop,yük,etki ile elektriklenme,dokunma,topraklama,elektrostatik
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.faraday_cage	Faraday kafesi	true	faraday kafesi,elektrik alan,iletken,elektrostatik
+Fen	sci_phys_elec	Fizik: elektrik ve manyetizma	NOTES	true	sci.phys.home_energy	Ev tesisatı ve enerji tüketimi	true	ev elektriği,enerji tüketimi,kilowatt saat,sigorta,topraklı priz,paralel,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.interference	İki dalganın girişimi	true	girişim,üst üste binme,yapıcı,yıkıcı,faz farkı,dalga,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.harmonics	Duran dalga ve harmonikler	true	duran dalga,düğüm,karın,tel,boru,harmonik,rezonans,ses,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.sound_wave	Ses dalgası	true	ses,frekans,genlik,ince,kalın,şiddet,desibel,boyuna dalga,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.doppler	Doppler olayı	true	doppler,ses,frekans,kaynak,gözlemci,siren,şok dalgası,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.ripple	Dalga leğeninde yansıma ve kırılma	true	su dalgası,dalga leğeni,yansıma,kırılma,derinlik,dalga boyu,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.slit	Kırınım ve çift yarıkta girişim	true	young deneyi,çift yarık,tek yarık,kırınım,girişim,saçak,ışık,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.polarizer	Polarizasyon	true	polarizasyon,kutuplanma,malus,ışık,süzgeç,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.shadow	Gölge ve yarı gölge	true	gölge,yarı gölge,ışık kaynağı,tam gölge,optik,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.curved_mirror	Çukur ve tümsek ayna	true	çukur ayna,tümsek ayna,odak,görüntü,gerçek,sanal,ışın,optik,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.telescope	Teleskop (iki mercekli sistem)	true	teleskop,dürbün,oküler,objektif,büyütme,mercek,optik,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.microscope_rays	Mikroskobun ışın yolu	true	mikroskop,oküler,objektif,büyütme,mercek,optik,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.eye_defect	Göz kusurları ve düzeltici mercek	true	göz,miyop,hipermetrop,retina,kalın kenarlı mercek,ince kenarlı mercek,gözlük,optik
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.fiber	Fiber optik	true	fiber optik,tam yansıma,kritik açı,kırılma indisi,iletişim,optik,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.color_mix	Renk karışımı	true	renk,ışık,boya,toplamsal,çıkarmalı,birincil renk,ikincil renk,optik
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.photoelectric	Fotoelektrik olay	true	fotoelektrik,foton,eşik frekansı,bağlanma enerjisi,kinetik enerji,modern fizik,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.energy_levels	Hidrojenin enerji seviyeleri	true	enerji seviyesi,tayf,foton,bohr,lyman,balmer,modern fizik,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.half_life	Yarı ömür ve radyoaktif bozunma	true	yarı ömür,radyoaktif,bozunma,aktiflik,çekirdek,modern fizik,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.penetration	Alfa, beta ve gama ışınlarının girginliği	true	alfa,beta,gama,radyasyon,girginlik,kurşun,alüminyum,kâğıt,modern fizik
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.relativity	Zaman genişlemesi ve boy kısalması	true	görelilik,einstein,zaman genişlemesi,boy kısalması,ışık hızı,modern fizik,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.vernier	Kumpas (verniye) okuma	true	kumpas,verniye,ölçme,okuma,milimetre,ölçüm
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.micrometer	Mikrometre okuma	true	mikrometre,ölçme,okuma,milimetre,ölçüm
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.dynamometer	Dinamometre	true	dinamometre,kuvvet ölçme,ağırlık,yay,newton,ölçüm,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.balance	Eşit kollu terazi	true	eşit kollu terazi,kütle,binici,denge,ölçme,ölçüm,formül
+Fen	sci_phys_wave	Fizik: dalga, optik ve modern	NOTES	true	sci.phys.meter_read	Ampermetre ve voltmetre okuma	true	ampermetre,voltmetre,ölçme,okuma,ibre,ölçek,ölçüm
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.beaker	Beherglas	false	behar,cam malzeme,laboratuvar,sıvı
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.erlenmeyer	Erlenmeyer	false	erlen,cam malzeme,laboratuvar,sıvı
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.test_tubes	Deney tüpü ve tüplük	false	deney tüpü,tüplük,cam malzeme,laboratuvar
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.volumetric_flask	Balon joje	false	ölçü balonu,cam malzeme,çözelti,laboratuvar
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.graduated_cylinder	Dereceli silindir	false	mezür,dereceli kap,hacim,cam malzeme
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.titration	Büret ve titrasyon düzeneği	true	büret,titrasyon,asit baz,erlenmeyer,laboratuvar
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.bunsen	Bunsen beki	false	bunsen,ısıtıcı,alev,laboratuvar
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.spirit_lamp	İspirto ocağı	false	ispirto,ısıtıcı,alev,laboratuvar
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.filtration	Süzme (huni ve süzgeç kâğıdı)	false	süzme,huni,süzgeç kağıdı,karışım,ayırma,laboratuvar
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.separatory_funnel	Ayırma hunisi	false	ayırma hunisi,karışmayan sıvılar,yoğunluk,ayırma,laboratuvar
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.distillation	Damıtma düzeneği	true	damıtma,soğutucu,kaynama noktası,ayırma,laboratuvar
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.bohr_atom	Bohr atom modeli	true	atom,elektron,çekirdek,katman,yörünge,proton,nötron,element,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.water_molecule	Su molekülü (H₂O)	true	su,molekül,top çubuk,bağ açısı,kovalent bağ,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.methane	Metan molekülü (CH₄)	true	metan,molekül,top çubuk,tetrahedral,organik,karbon,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.benzene	Benzen halkası (C₆H₆)	true	benzen,aromatik,halka,organik,kekule,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.nacl_lattice	NaCl kristal örgüsü	true	sodyum klorür,iyonik bağ,kristal,örgü,tuz
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.periodic_cell	Periyodik tablo hücresi	true	periyodik tablo,atom numarası,kütle numarası,sembol,element,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.ph_scale	pH çizelgesi	true	ph,asit,baz,nötr,indikatör,turnusol
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.molecule	Molekül (formülden)	true	molekül,yapı formülü,açık formül,organik,smiles,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.molecule_3d	Molekül modeli (3B)	true	molekül,top çubuk,vsepr,molekül geometrisi,3b,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.equation	Kimyasal denklem	true	denklem,tepkime,denkleştirme,katsayı,kütlenin korunumu,kimya,formül
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.periodic_table	Periyodik tablo	true	periyodik tablo,element,grup,periyot,blok,elektronegatiflik,elektron dizilimi,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.orbital_diagram	Orbital kutu diyagramı	true	orbital,hund kuralı,pauli ilkesi,elektron dizilimi,spin,element,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.lewis_dot	Lewis nokta simgesi	true	lewis,değerlik elektronu,nokta yapısı,iyon,oktet,element,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.org.propane	Propan (alkan)	true	alkan,propan,doymuş hidrokarbon,organik,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.org.ethylene	Eten (alken)	true	alken,eten,etilen,çift bağ,organik,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.org.ethanol	Etanol (alkol)	true	alkol,etanol,hidroksil,organik,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.org.acetic_acid	Asetik asit (karboksilli asit)	true	karboksilli asit,asetik asit,sirke,karboksil,organik,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.org.phenol	Fenol (benzen türevi)	true	benzen türevi,fenol,aromatik,organik,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.org.toluene	Toluen (benzen türevi)	true	benzen türevi,toluen,aromatik,iskelet formül,organik,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.org.glycine	Glisin (amino asit)	true	amino asit,glisin,protein,biyokimya,organik,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.org.alanine	Alanin (amino asit)	true	amino asit,alanin,protein,biyokimya,organik,molekül,formül,kimya
+Fen	sci_chemistry	Kimya	NOTES	true	sci.chem.org.glucose	Glikoz (C₆H₁₂O₆)	true	glikoz,şeker,karbonhidrat,monosakkarit,biyokimya,organik,molekül,formül,kimya
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.states	Maddenin hâlleri (tanecik modeli)	true	katı,sıvı,gaz,tanecik,hâl,sıcaklık,maddenin hâlleri
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.phase_diagram	Suyun faz diyagramı	true	faz diyagramı,üçlü nokta,kritik nokta,basınç,sıcaklık,hâl değişimi
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.solubility	Çözünürlük ve sıcaklık	true	çözünürlük,doymuş,doymamış,aşırı doymuş,çökelme,sıcaklık,grafik
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.solution	Derişim ve seyreltme	true	derişim,molarite,seyreltme,yüzde,çözelti,mol,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.separation	Karışımları ayırma	true	karışım,süzme,damıtma,mıknatıs,ayırma hunisi,kromatografi,kristallendirme
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.subshell	Alt kabuk enerji diyagramı	true	orbital,alt kabuk,aufbau,elektron dizilimi,enerji,hund,pauli
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.bonding	Kimyasal bağlar ve etkileşimler	true	iyonik bağ,kovalent bağ,metalik bağ,hidrojen bağı,dipol,london,molekül arası etkileşim
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.mole	Mol hesabı	true	mol,kütle,tanecik,avogadro,hacim,normal koşullar,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.limiting	Sınırlayıcı bileşen ve verim	true	sınırlayıcı bileşen,artan madde,verim,stokiyometri,tepkime,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.reaction_types	Tepkime türleri	true	tepkime,sentez,analiz,yanma,çökelme,nötrleşme,redoks,yer değiştirme
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.energy_diagram	Tepkime enerji diyagramı	true	aktivasyon enerjisi,ekzotermik,endotermik,entalpi,katalizör,potansiyel enerji,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.rate	Tepkime hızı	true	tepkime hızı,derece,hız sabiti,arrhenius,derişim,sıcaklık,grafik,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.collision_theory	Çarpışma teorisi	true	çarpışma teorisi,etkin çarpışma,yönelme,aktivasyon enerjisi,tepkime
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.maxwell	Maxwell–Boltzmann dağılımı	true	maxwell boltzmann,enerji dağılımı,sıcaklık,aktivasyon enerjisi,tepkime hızı
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.equilibrium	Denge ve Le Chatelier ilkesi	true	denge,le chatelier,denge sabiti,kc,sıcaklık,basınç,derişim,grafik,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.titration_curve	Titrasyon eğrisi	true	titrasyon,asit,baz,eşdeğerlik noktası,indikatör,ph,grafik,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.ph	pH ölçeği ve indikatörler	true	ph,poh,asit,baz,indikatör,turnusol,fenolftalein,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.buffer	Tampon çözelti	true	tampon,henderson hasselbalch,zayıf asit,konjuge baz,ph,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.galvanic	Galvanik pil	true	galvanik pil,daniell,anot,katot,tuz köprüsü,elektrot potansiyeli,nernst,elektrokimya,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.electrolysis	Elektroliz	true	elektroliz,faraday,su,erimiş tuz,kaplama,anot,katot,elektrokimya,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.activity	Aktiflik sırası	true	aktiflik,metal,yer değiştirme,redoks,tepkime,elektrokimya
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.corrosion	Demirin paslanması	true	korozyon,pas,demir,oksijen,su,çinko kaplama,kurban elektrot,elektrokimya
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.gas_laws	Gaz yasaları (Boyle, Charles, Gay-Lussac)	true	boyle,charles,gay lussac,gaz,basınç,hacim,sıcaklık,piston,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.gas_mix	Kısmi basınç ve difüzyon	true	kısmi basınç,dalton,graham,difüzyon,efüzyon,gaz,mol kesri,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.polymer	Polimerleşme	true	polimer,monomer,polietilen,pvc,organik,katılma polimerleşmesi,formül
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.functional_groups	Fonksiyonel gruplar	true	organik,fonksiyonel grup,alkol,aldehit,keton,karboksilli asit,ester,eter,amin,amit
+Fen	sci_chem_topics	Kimya: konular	NOTES	true	sci.chem.lab_vessel	Laboratuvar kabı ve hacim okuma	true	beher,erlen,dereceli silindir,balon joje,büret,deney tüpü,hacim okuma,laboratuvar
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.animal_cell	Hayvan hücresi	true	hücre,organel,çekirdek,mitokondri,golgi,endoplazmik retikulum,ribozom,lizozom,sentrozom
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.plant_cell	Bitki hücresi	true	hücre,hücre duvarı,kloroplast,koful,organel,bitki,siklozis
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.mitochondrion	Mitokondri	true	organel,kristalar,matriks,enerji,ATP,hücresel solunum,ATP sentaz
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.bacterium	Bakteri	true	prokaryot,kamçı,kapsül,hücre duvarı,plazmit,mikroorganizma,pilus
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.virus	Virüs (bakteriyofaj)	true	virüs,bakteriyofaj,kapsid,DNA,kuyruk,kın,yirmi yüzlü
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.blood_cells	Kan hücreleri	true	alyuvar,akyuvar,kan pulcuğu,trombosit,kan,lökosit,eritrosit,nötrofil,lenfosit,eozinofil
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.neuron	Nöron (sinir hücresi)	true	sinir hücresi,akson,dendrit,miyelin kılıf,sinaps,sinir sistemi,Schwann hücresi
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.dna	DNA çift sarmalı	true	DNA,kalıtım,gen,nükleotit,baz eşleşmesi,sarmal,fosfat,şeker
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.heart	Kalp (kesit)	true	kalp,kulakçık,karıncık,aort,dolaşım sistemi,anatomi,damar,kapakçık,koroner
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.lungs	Akciğerler ve soluk borusu	true	akciğer,soluk borusu,bronş,bronşçuk,solunum sistemi,anatomi,diyafram,lob
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.eye	Göz (kesit)	true	göz,retina,mercek,kornea,iris,görme siniri,duyu organı,göz bebeği,kör nokta
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.tooth	Diş (kesit)	true	diş,mine,dentin,pulpa,diş eti,kök,sindirim,sement
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.kidney	Böbrek (kesit)	true	böbrek,boşaltım sistemi,üreter,nefron,anatomi,piramit,havuzcuk
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.brain	Beyin (loblar)	true	beyin,lob,beyincik,omurilik soğanı,sinir sistemi,anatomi
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.digestive	Sindirim sistemi	true	mide,bağırsak,karaciğer,yemek borusu,pankreas,sindirim,safra kesesi,apandis
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.skeleton	İnsan iskeleti	true	iskelet,kemik,kafatası,omurga,kaburga,destek ve hareket
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.microscope	Işık mikroskobu	true	mikroskop,oküler,objektif,lam,büyütme,laboratuvar
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.flower	Çiçeğin yapısı	true	çiçek,taç yaprak,çanak yaprak,başçık,dişicik,yumurtalık,tozlaşma,bitki
+Fen	sci_biology	Biyoloji & Tıp	NOTES	true	sci.bio.population_growth	Nüfus büyümesi (lojistik)	true	nüfus,popülasyon,büyüme eğrisi,taşıma kapasitesi,lojistik,ekoloji,biyoloji,formül
+Fen	sci_bio_cell	Biyoloji: hücre ve kalıtım	NOTES	true	sci.bio.membrane	Hücre zarından madde geçişi	true	hücre zarı,difüzyon,osmoz,aktif taşıma,kolaylaştırılmış difüzyon,endositoz,ekzositoz,ATP
+Fen	sci_bio_cell	Biyoloji: hücre ve kalıtım	NOTES	true	sci.bio.osmosis	Osmoz (plazmoliz, turgor, hemoliz)	true	osmoz,plazmoliz,deplazmoliz,turgor,hemoliz,izotonik,hipertonik,hipotonik
+Fen	sci_bio_cell	Biyoloji: hücre ve kalıtım	NOTES	true	sci.bio.cell_division	Mitoz ve mayoz	true	mitoz,mayoz,hücre bölünmesi,kromozom,profaz,metafaz,anafaz,telofaz,krossing over
+Fen	sci_bio_cell	Biyoloji: hücre ve kalıtım	NOTES	true	sci.bio.organelles	Organeller ve görevleri	true	organel,görev,eşleştirme,tablo,çekirdek,mitokondri,ribozom,golgi,lizozom
+Fen	sci_bio_cell	Biyoloji: hücre ve kalıtım	NOTES	true	sci.bio.punnett	Punnett karesi	true	punnett,kalıtım,genotip,fenotip,çaprazlama,eş baskınlık,eşeye bağlı kalıtım,Mendel,dihibrit
+Fen	sci_bio_cell	Biyoloji: hücre ve kalıtım	NOTES	true	sci.bio.pedigree	Soyağacı	true	soyağacı,kalıtım,taşıyıcı,çekinik,baskın,X'e bağlı,hastalık,olasılık
+Fen	sci_bio_cell	Biyoloji: hücre ve kalıtım	NOTES	true	sci.bio.chromosome	Kromozom, gen ve alel	true	kromozom,gen,alel,lokus,sentromer,homolog,kromatit,genotip
+Fen	sci_bio_cell	Biyoloji: hücre ve kalıtım	NOTES	true	sci.bio.replication	DNA eşlenmesi	true	DNA eşlenmesi,replikasyon,helikaz,polimeraz,okazaki,yarı korunumlu
+Fen	sci_bio_cell	Biyoloji: hücre ve kalıtım	NOTES	true	sci.bio.protein_synthesis	Protein sentezi	true	protein sentezi,transkripsiyon,translasyon,mRNA,tRNA,ribozom,kodon,antikodon,amino asit
+Fen	sci_bio_cell	Biyoloji: hücre ve kalıtım	NOTES	true	sci.bio.codon_table	Kodon tablosu	true	kodon,amino asit,genetik şifre,mRNA,tablo
+Fen	sci_bio_cell	Biyoloji: hücre ve kalıtım	NOTES	true	sci.bio.mutation	Mutasyon türleri	true	mutasyon,nokta mutasyonu,ekleme,silinme,çerçeve kayması,sessiz,anlamsız
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.food_web	Besin zinciri ve besin ağı	true	besin zinciri,besin ağı,üretici,tüketici,otçul,etçil,ekosistem
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.eco_pyramid	Ekolojik piramitler	true	enerji piramidi,biyokütle,sayı piramidi,yüzde on kuralı,besin zinciri
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.matter_cycles	Madde döngüleri	true	su döngüsü,karbon döngüsü,azot döngüsü,buharlaşma,fotosentez,ayrıştırıcı,nitrifikasyon
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.predator_prey	Av–avcı ilişkisi	true	av,avcı,popülasyon,tavşan,vaşak,Lotka-Volterra,grafik
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.photosynthesis_respiration	Fotosentez ve solunum	true	fotosentez,solunum,gündüz,gece,oksijen,karbondioksit,kompanzasyon noktası,kloroplast,mitokondri
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.photosynthesis_rate	Fotosentez hızı	true	fotosentez,ışık şiddeti,karbondioksit,sıcaklık,sınırlayıcı etken,hız grafiği
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.leaf	Yaprağın yapısı ve stoma	true	yaprak kesiti,stoma,epidermis,palizat,sünger parankiması,kütikula,terleme,bekçi hücresi
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.plant_transport	Bitkide taşıma (kök, gövde)	true	ksilem,floem,odun boruları,soymuk boruları,kök kesiti,gövde kesiti,terleme,iletim demeti
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.germination	Tohum ve çimlenme	true	tohum,çimlenme,embriyo,çenek,radikula,fasulye,mısır,su,oksijen,sıcaklık
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.pollination	Tozlaşma ve döllenme	true	tozlaşma,döllenme,polen,polen tüpü,dişicik tepesi,yumurta,endosperm,çift döllenme
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.antibody	Antikor ve antijen	true	antikor,antijen,bağışıklık,bağlanma,özgüllük,B lenfosit,nötrleştirme
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.immune_response	Bağışıklık yanıtı ve aşı	true	aşı,birincil yanıt,ikincil yanıt,bellek hücresi,antikor,bağışıklık,grafik
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.bacterial_growth	Bakteri büyüme eğrisi	true	bakteri,üreme,ikiye katlanma,büyüme eğrisi,uyum evresi,logaritmik evre,durağan evre,ölüm evresi
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.phage_cycle	Virüsün çoğalması (litik ve lizojenik)	true	virüs,bakteriyofaj,litik döngü,lizojenik döngü,profaj,bakteri,çoğalma
+Fen	sci_bio_eco	Biyoloji: ekoloji, bitki ve mikrop	NOTES	true	sci.bio.magnification	Mikroskopta büyütme ve ölçme	true	mikroskop,büyütme,oküler,objektif,görüş alanı,hücre boyu,ölçek
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.circulation	Büyük ve küçük dolaşım	true	dolaşım,kalp,küçük dolaşım,büyük dolaşım,nabız,tansiyon,atardamar,toplardamar
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.breathing	Soluk alıp verme	true	solunum,diyafram,kaburga,soluk alma,soluk verme,akciğer hacmi,basınç
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.alveolus	Alveolde gaz değişimi	true	alveol,kılcal damar,gaz değişimi,oksijen,karbondioksit,kısmi basınç,difüzyon
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.digestive_enzymes	Sindirim enzimleri	true	enzim,amilaz,pepsin,lipaz,tripsin,sindirim,karbonhidrat,protein,yağ,safra
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.enzyme_activity	Enzim etkinliği (sıcaklık, pH)	true	enzim,sıcaklık,pH,optimum,etkinlik,denatürasyon,grafik
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.villus	Villus ve emilim	true	villus,emilim,ince bağırsak,kılcal damar,lenf kılcalı,mikrovillus
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.nephron	Nefron	true	nefron,böbrek,glomerulus,bowman kapsülü,henle kulpu,süzülme,geri emilim,salgılama,idrar
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.reflex_arc	Refleks yayı	true	refleks,duyu nöronu,ara nöron,motor nöron,omurilik,reseptör,efektör
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.synapse	Sinaps	true	sinaps,nörotransmitter,akson ucu,dendrit,reseptör,kesecik,uyartı iletimi
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.endocrine	Endokrin bezler ve hormonlar	true	hormon,endokrin,hipofiz,tiroit,pankreas,insülin,adrenalin,böbrek üstü bezi
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.joints	Eklem türleri	true	eklem,oynar,yarı oynar,oynamaz,menteşe,omurga,kafatası,kıkırdak,eklem sıvısı
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.arm_muscles	Kolun kasları ve kaldıraç	true	kas,biseps,triseps,antagonist,kaldıraç,dirsek,kuvvet,kasılma
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.sarcomere	Kasın kasılması (sarkomer)	true	sarkomer,aktin,miyozin,kasılma,kayan iplikler,I bandı,A bandı,H bölgesi
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.ear	Kulak	true	kulak,işitme,kulak zarı,çekiç,örs,üzengi,salyangoz,yarım daire kanalları,östaki borusu,denge
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.skin	Deri (kesit)	true	deri,epidermis,dermis,ter bezi,yağ bezi,kıl,reseptör,dokunma,duyu organı
+Fen	sci_bio_body	Biyoloji: insan sistemleri	NOTES	true	sci.bio.tongue_nose	Dil ve burun	true	dil,burun,tat,koku,tat tomurcuğu,koku reseptörü,koku soğancığı,duyu organı
+Fen	sci_space	Uzay	NOTES	true	sci.space.solar_system	Güneş sistemi	true	gezegenler,yörünge,Güneş,Merkür,Venüs,Dünya,Mars,Jüpiter,Satürn,Uranüs,Neptün
+Fen	sci_space	Uzay	NOTES	true	sci.space.ringed_planet	Halkalı gezegen (Satürn)	false	Satürn,halka,gezegen,Güneş sistemi
+Fen	sci_space	Uzay	NOTES	true	sci.space.sun_layers	Güneş'in katmanları	false	Güneş,çekirdek,ışınım bölgesi,konveksiyon,fotosfer,güneş lekesi,yıldız
+Fen	sci_space	Uzay	NOTES	true	sci.space.earth_layers	Dünya'nın katmanları	false	yer kabuğu,manto,dış çekirdek,iç çekirdek,Dünya,yer bilimi
+Fen	sci_space	Uzay	NOTES	true	sci.space.globe	Paralel ve meridyenler	false	paralel,meridyen,ekvator,kutup,enlem,boylam,coğrafya
+Fen	sci_space	Uzay	NOTES	true	sci.space.day_night	Gece ve gündüz	true	Dünya'nın dönmesi,eksen,gündüz,gece,Güneş ışınları
+Fen	sci_space	Uzay	NOTES	true	sci.space.seasons	Mevsimlerin oluşumu	true	mevsim,eksen eğikliği,yörünge,gündönümü,ekinoks,Dünya,Güneş
+Fen	sci_space	Uzay	NOTES	true	sci.space.moon_phases	Ay'ın evreleri	true	Ay,evre,yeni ay,ilk dördün,dolunay,son dördün,hilal
+Fen	sci_space	Uzay	NOTES	true	sci.space.solar_eclipse	Güneş tutulması	true	tutulma,tam gölge,yarı gölge,Ay,Güneş,Dünya
+Fen	sci_space	Uzay	NOTES	true	sci.space.lunar_eclipse	Ay tutulması	true	tutulma,tam gölge,yarı gölge,Ay,Güneş,Dünya,kanlı ay
+Fen	sci_space	Uzay	NOTES	true	sci.space.comet	Kuyruklu yıldız	true	kuyrukluyıldız,koma,çekirdek,kuyruk,gökcismi
+Fen	sci_space	Uzay	NOTES	true	sci.space.spiral_galaxy	Sarmal gökada	true	gökada,galaksi,Samanyolu,sarmal kol,yıldız
+Fen	sci_space	Uzay	NOTES	true	sci.space.big_dipper	Büyükayı takımyıldızı	false	takımyıldız,Büyükayı,Kutup Yıldızı,yön bulma,yıldız
+Fen	sci_space	Uzay	NOTES	true	sci.space.rocket	Roket	true	roket,uzay aracı,fırlatma,uzay
+Fen	sci_space	Uzay	NOTES	true	sci.space.satellite	Yapay uydu	true	uydu,güneş paneli,anten,iletişim,uzay
+Fen	sci_space	Uzay	NOTES	true	sci.space.telescope	Teleskop	false	teleskop,mercekli teleskop,gözlem,gökyüzü,optik
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.triangle	Üçgen (açılar ve kenarlar)	true	üçgen,açı,kenar,iç açılar toplamı,sinüs teoremi,geometri,formül
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.circle	Çember (yarıçap)	true	çember,daire,yarıçap,çevre,alan,pi,geometri,formül
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.polygon	Düzgün çokgen	true	çokgen,düzgün çokgen,beşgen,altıgen,iç açı,kenar,geometri,formül
+Geometri	sci_geometry	Geometri	NOTES	true	sci.math.parabola	Parabol (y = ax² + bx + c)	true	parabol,ikinci dereceden,fonksiyon,tepe noktası,diskriminant,grafik,matematik,formül
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.circle_parts	Çemberin elemanları	false	çember,merkez,yarıçap,kiriş,teğet,yay
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.inscribed_angle	Merkez açı ve çevre açı	true	çember,merkez açı,çevre açı,yay,açı
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.incircle	Üçgenin iç teğet çemberi	false	üçgen,iç teğet çember,açıortay,iç merkez
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.circumcircle	Üçgenin çevrel çemberi	false	üçgen,çevrel çember,kenar orta dikme,çevrel merkez
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.pythagoras	Pisagor bağıntısı	true	pisagor,dik üçgen,hipotenüs,kare,3-4-5
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.similar_triangles	Benzer üçgenler	false	benzerlik,üçgen,oran,açı-açı,benzerlik oranı
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.thales	Temel orantı teoremi (Tales)	false	tales,paralel,orantı,benzerlik,üçgen
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.triangle_lines	Üçgende yükseklik, kenarortay, açıortay	false	üçgen,yükseklik,kenarortay,açıortay,yardımcı elemanlar
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.trapezoid_midline	Yamuk ve orta taban	false	yamuk,orta taban,dörtgen,taban
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.cone_net	Koni açınımı	true	koni,açınım,ana doğru,yanal alan,daire dilimi
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.cylinder_net	Silindir açınımı	true	silindir,açınım,yanal yüz,taban,dikdörtgen
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.pyramid_net	Kare piramit açınımı	true	piramit,açınım,kare dik piramit,yanal yüz,taban
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.cube_net	Küp açınımı	true	küp,açınım,yüz,ayrıt
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.sphere	Küre	true	küre,yarıçap,büyük çember,merkez,cisim
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.cuboid	Dikdörtgenler prizması	true	prizma,dikdörtgenler prizması,kutu,ayrıt,hacim,cisim
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.frustum	Kesik piramit	true	kesik piramit,piramit,cisim,gizli ayrıt
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.octahedron	Düzgün sekizyüzlü	true	sekizyüzlü,oktahedron,düzgün çokyüzlü,platon cismi,cisim
+Geometri	sci_geometry	Geometri	NOTES	true	sci.geo.dodecahedron	Düzgün onikiyüzlü	true	onikiyüzlü,dodekahedron,düzgün çokyüzlü,platon cismi,beşgen,cisim
+Yardımcı şekiller	sketch_portraits	Portreler	ART	true	sketch.face_front	Yüz (önden)	false	yüz,portre,kafa,önden,oran,face
+Yardımcı şekiller	sketch_portraits	Portreler	ART	true	sketch.face_three_quarter	Yüz (3/4 açı)	false	yüz,portre,3/4,açılı,kafa,face
+Yardımcı şekiller	sketch_portraits	Portreler	ART	true	sketch.face_profile	Yüz (profil)	false	yüz,portre,profil,yandan,kafa,face
+Yardımcı şekiller	sketch_portraits	Portreler	ART	true	sketch.face_child	Çocuk yüzü	false	çocuk,bebek,yüz,portre,kid
+Yardımcı şekiller	sketch_portraits	Portreler	ART	true	sketch.head_construction	Kafa kurgusu	false	kafa,kurgu,kılavuz,loomis,oran,portre
+Yardımcı şekiller	sketch_portraits	Portreler	ART	true	sketch.eye_detail	Göz	false	göz,kirpik,iris,portre,eye
+Yardımcı şekiller	sketch_portraits	Portreler	ART	true	sketch.nose_detail	Burun	false	burun,portre,nose
+Yardımcı şekiller	sketch_portraits	Portreler	ART	true	sketch.lips_detail	Dudaklar	false	dudak,ağız,portre,lips,mouth
+Yardımcı şekiller	sketch_portraits	Portreler	ART	true	sketch.ear_detail	Kulak	false	kulak,portre,ear
+Yardımcı şekiller	sketch_portraits	Portreler	ART	true	sketch.hair_styles	Saç çizgileri	false	saç,portre,kafa,hair
+Yardımcı şekiller	sketch_people	İnsan	ART	true	sketch.figure_standing	Vücut oranları (ayakta)	false	insan,vücut,oran,manken,figür,ayakta
+Yardımcı şekiller	sketch_people	İnsan	ART	true	sketch.figure_walking	Yürüyen insan	false	insan,yürüme,manken,figür,hareket
+Yardımcı şekiller	sketch_people	İnsan	ART	true	sketch.figure_running	Koşan insan	false	insan,koşu,manken,figür,hareket,spor
+Yardımcı şekiller	sketch_people	İnsan	ART	true	sketch.figure_sitting	Oturan insan	false	insan,oturma,sandalye,manken,figür
+Yardımcı şekiller	sketch_people	İnsan	ART	true	sketch.figure_child	Çocuk oranları	false	çocuk,insan,oran,manken,figür
+Yardımcı şekiller	sketch_people	İnsan	ART	true	sketch.hand_open	El (açık)	false	el,parmak,avuç,hand
+Yardımcı şekiller	sketch_vehicles	Taşıtlar	ART	true	sketch.car_side	Araba (yandan)	false	araba,otomobil,taşıt,yandan,car
+Yardımcı şekiller	sketch_vehicles	Taşıtlar	ART	true	sketch.car_front	Araba (önden)	false	araba,otomobil,önden,car
+Yardımcı şekiller	sketch_vehicles	Taşıtlar	ART	true	sketch.sports_car	Spor araba	false	spor,araba,yarış,otomobil,car
+Yardımcı şekiller	sketch_vehicles	Taşıtlar	ART	true	sketch.bus	Otobüs	false	otobüs,taşıt,toplu taşıma,bus
+Yardımcı şekiller	sketch_vehicles	Taşıtlar	ART	true	sketch.truck	Kamyon	false	kamyon,tır,yük,taşıt,truck
+Yardımcı şekiller	sketch_vehicles	Taşıtlar	ART	true	sketch.bicycle	Bisiklet	false	bisiklet,pedal,taşıt,bike
+Yardımcı şekiller	sketch_vehicles	Taşıtlar	ART	true	sketch.motorcycle	Motosiklet	false	motosiklet,motor,taşıt,motorbike
+Yardımcı şekiller	sketch_vehicles	Taşıtlar	ART	true	sketch.airplane	Uçak	false	uçak,hava,taşıt,plane
+Yardımcı şekiller	sketch_vehicles	Taşıtlar	ART	true	sketch.sailboat	Yelkenli	false	yelkenli,tekne,gemi,deniz,boat
+Yardımcı şekiller	sketch_vehicles	Taşıtlar	ART	true	sketch.train	Tren	false	tren,lokomotif,raylı,train
+Yardımcı şekiller	sketch_buildings	Yapılar	ART	true	sketch.house	Ev	false	ev,yapı,çatı,house,home
+Yardımcı şekiller	sketch_buildings	Yapılar	ART	true	sketch.house_two_story	İki katlı ev	false	ev,iki katlı,villa,yapı,house
+Yardımcı şekiller	sketch_buildings	Yapılar	ART	true	sketch.house_perspective	Ev (perspektif)	false	perspektif,kaçış noktası,ev,yapı,iki nokta
+Yardımcı şekiller	sketch_buildings	Yapılar	ART	true	sketch.apartment	Apartman	false	apartman,bina,şehir,yapı,building
+Yardımcı şekiller	sketch_buildings	Yapılar	ART	true	sketch.skyscraper	Gökdelen	false	gökdelen,bina,kule,şehir,yapı
+Yardımcı şekiller	sketch_buildings	Yapılar	ART	true	sketch.shop	Dükkan	false	dükkan,mağaza,market,vitrin,shop
+Yardımcı şekiller	sketch_buildings	Yapılar	ART	true	sketch.barn	Ambar	false	ambar,ahır,çiftlik,köy,barn
+Yardımcı şekiller	sketch_buildings	Yapılar	ART	true	sketch.castle_tower	Kale kulesi	false	kale,kule,şato,burç,castle
+Yardımcı şekiller	sketch_buildings	Yapılar	ART	true	sketch.lighthouse	Deniz feneri	false	fener,deniz,kule,sahil,lighthouse
+Yardımcı şekiller	sketch_buildings	Yapılar	ART	true	sketch.bridge	Köprü	false	köprü,kemer,nehir,yapı,bridge
+Yardımcı şekiller	sketch_nature	Doğa	ART	true	sketch.cloud	Bulut	false	bulut,gökyüzü,hava,cloud
+Yardımcı şekiller	sketch_nature	Doğa	ART	true	sketch.clouds	Bulutlar	false	bulut,bulutlar,gökyüzü,cloud
+Yardımcı şekiller	sketch_nature	Doğa	ART	true	sketch.sun	Güneş	false	güneş,ışık,gökyüzü,sun
+Yardımcı şekiller	sketch_nature	Doğa	ART	true	sketch.moon	Ay ve yıldızlar	false	ay,hilal,gece,yıldız,moon
+Yardımcı şekiller	sketch_nature	Doğa	ART	true	sketch.tree	Ağaç	false	ağaç,yaprak,doğa,orman,tree
+Yardımcı şekiller	sketch_nature	Doğa	ART	true	sketch.pine	Çam ağacı	false	çam,ağaç,yılbaşı,orman,pine
+Yardımcı şekiller	sketch_nature	Doğa	ART	true	sketch.palm	Palmiye	false	palmiye,ağaç,tropik,sahil,palm
+Yardımcı şekiller	sketch_nature	Doğa	ART	true	sketch.bush	Çalı	false	çalı,bitki,bahçe,yeşillik,bush
+Yardımcı şekiller	sketch_nature	Doğa	ART	true	sketch.grass	Çimen	false	çimen,ot,yeşillik,bahçe,grass
+Yardımcı şekiller	sketch_nature	Doğa	ART	true	sketch.flower	Çiçek	false	çiçek,papatya,bahçe,bitki,flower
+Yardımcı şekiller	sketch_nature	Doğa	ART	true	sketch.mountains	Dağlar	false	dağ,tepe,manzara,doğa,mountain
+Yardımcı şekiller	sketch_nature	Doğa	ART	true	sketch.leaf	Yaprak	false	yaprak,bitki,sonbahar,leaf
+Yardımcı şekiller	sketch_animals	Hayvanlar	ART	true	sketch.cat	Kedi	false	kedi,evcil,hayvan,cat
+Yardımcı şekiller	sketch_animals	Hayvanlar	ART	true	sketch.dog	Köpek	false	köpek,evcil,hayvan,dog
+Yardımcı şekiller	sketch_animals	Hayvanlar	ART	true	sketch.bird	Kuş	false	kuş,serçe,dal,hayvan,bird
+Yardımcı şekiller	sketch_animals	Hayvanlar	ART	true	sketch.fish	Balık	false	balık,deniz,su,hayvan,fish
+Yardımcı şekiller	sketch_animals	Hayvanlar	ART	true	sketch.horse	At	false	at,tay,çiftlik,hayvan,horse
+Yardımcı şekiller	sketch_animals	Hayvanlar	ART	true	sketch.rabbit	Tavşan	false	tavşan,hayvan,orman,rabbit
+Yardımcı şekiller	sketch_animals	Hayvanlar	ART	true	sketch.butterfly	Kelebek	false	kelebek,böcek,kanat,butterfly
+Yardımcı şekiller	sketch_animals	Hayvanlar	ART	true	sketch.owl	Baykuş	false	baykuş,kuş,gece,orman,owl
+Yardımcı şekiller	sketch_animals	Hayvanlar	ART	true	sketch.turtle	Kaplumbağa	false	kaplumbağa,sürüngen,hayvan,turtle
+Yardımcı şekiller	sketch_animals	Hayvanlar	ART	true	sketch.elephant	Fil	false	fil,hortum,hayvan,safari,elephant
+Yardımcı şekiller	sketch_fruits	Meyveler	ART	true	sketch.apple	Elma	false	elma,meyve,apple
+Yardımcı şekiller	sketch_fruits	Meyveler	ART	true	sketch.pear	Armut	false	armut,meyve,pear
+Yardımcı şekiller	sketch_fruits	Meyveler	ART	true	sketch.banana	Muz	false	muz,meyve,banana
+Yardımcı şekiller	sketch_fruits	Meyveler	ART	true	sketch.strawberry	Çilek	false	çilek,meyve,strawberry
+Yardımcı şekiller	sketch_fruits	Meyveler	ART	true	sketch.grapes	Üzüm	false	üzüm,salkım,meyve,grapes
+Yardımcı şekiller	sketch_fruits	Meyveler	ART	true	sketch.orange	Portakal	false	portakal,narenciye,meyve,orange
+Yardımcı şekiller	sketch_fruits	Meyveler	ART	true	sketch.cherries	Kiraz	false	kiraz,vişne,meyve,cherry
+Yardımcı şekiller	sketch_fruits	Meyveler	ART	true	sketch.watermelon	Karpuz dilimi	false	karpuz,dilim,yaz,meyve,watermelon
+Yardımcı şekiller	sketch_fruits	Meyveler	ART	true	sketch.lemon	Limon	false	limon,narenciye,meyve,lemon
+Yardımcı şekiller	sketch_fruits	Meyveler	ART	true	sketch.pineapple	Ananas	false	ananas,tropik,meyve,pineapple
+Yardımcı şekiller	sketch_vegetables	Sebzeler	ART	true	sketch.carrot	Havuç	false	havuç,sebze,carrot
+Yardımcı şekiller	sketch_vegetables	Sebzeler	ART	true	sketch.tomato	Domates	false	domates,sebze,tomato
+Yardımcı şekiller	sketch_vegetables	Sebzeler	ART	true	sketch.eggplant	Patlıcan	false	patlıcan,sebze,eggplant
+Yardımcı şekiller	sketch_vegetables	Sebzeler	ART	true	sketch.pepper	Biber	false	biber,dolmalık,sebze,pepper
+Yardımcı şekiller	sketch_vegetables	Sebzeler	ART	true	sketch.corn	Mısır	false	mısır,koçan,sebze,corn
+Yardımcı şekiller	sketch_vegetables	Sebzeler	ART	true	sketch.broccoli	Brokoli	false	brokoli,sebze,broccoli
+Yardımcı şekiller	sketch_vegetables	Sebzeler	ART	true	sketch.onion	Soğan	false	soğan,sebze,onion
+Yardımcı şekiller	sketch_vegetables	Sebzeler	ART	true	sketch.potato	Patates	false	patates,sebze,potato
+Yardımcı şekiller	sketch_vegetables	Sebzeler	ART	true	sketch.cucumber	Salatalık	false	salatalık,hıyar,sebze,cucumber
+Yardımcı şekiller	sketch_vegetables	Sebzeler	ART	true	sketch.mushroom	Mantar	false	mantar,sebze,orman,mushroom
+Yardımcı şekiller	sketch_household	Ev eşyaları	ART	true	sketch.chair	Sandalye	false	sandalye,mobilya,oturak,chair
+Yardımcı şekiller	sketch_household	Ev eşyaları	ART	true	sketch.table	Masa	false	masa,mobilya,table
+Yardımcı şekiller	sketch_household	Ev eşyaları	ART	true	sketch.lamp	Abajur	false	abajur,lamba,ışık,lamp
+Yardımcı şekiller	sketch_household	Ev eşyaları	ART	true	sketch.mug	Kupa	false	kupa,fincan,kahve,çay,mug
+Yardımcı şekiller	sketch_household	Ev eşyaları	ART	true	sketch.teapot	Çaydanlık	false	çaydanlık,demlik,çay,mutfak,teapot
+Yardımcı şekiller	sketch_household	Ev eşyaları	ART	true	sketch.books	Kitaplar	false	kitap,kitaplık,okuma,book
+Yardımcı şekiller	sketch_household	Ev eşyaları	ART	true	sketch.wall_clock	Duvar saati	false	saat,duvar saati,zaman,clock
+Yardımcı şekiller	sketch_household	Ev eşyaları	ART	true	sketch.sofa	Kanepe	false	kanepe,koltuk,mobilya,salon,sofa
+Yardımcı şekiller	sketch_household	Ev eşyaları	ART	true	sketch.vase	Vazo ve çiçekler	false	vazo,çiçek,süs,vase
+Yardımcı şekiller	sketch_household	Ev eşyaları	ART	true	sketch.bed	Yatak	false	yatak,yatak odası,mobilya,bed
+Yardımcı şekiller	sketch_household	Ev eşyaları	ART	true	sketch.bottle_glass	Şişe ve bardak	false	şişe,bardak,su,içecek,bottle,glass
+Yardımcı şekiller	sketch_household	Ev eşyaları	ART	true	sketch.potted_plant	Saksı bitkisi	false	saksı,bitki,çiçek,ev,plant
+Alıştırmalar	practice_basics	Temel alıştırmalar	ART	true	practice.lines	Düz çizgiler	false	çizgi,düz çizgi,paralel,line,lines,alıştırma,practice,egzersiz
+Alıştırmalar	practice_basics	Temel alıştırmalar	ART	true	practice.radial	Işınsal çizgiler	false	ışın,ışınsal,merkez,radial,alıştırma,practice,egzersiz
+Alıştırmalar	practice_basics	Temel alıştırmalar	ART	true	practice.ellipses	Elips tüneli	false	elips,daire,tünel,ellipse,alıştırma,practice,egzersiz
+Alıştırmalar	practice_basics	Temel alıştırmalar	ART	true	practice.spiral	Spiral	false	spiral,sarmal,helezon,alıştırma,practice,egzersiz
+Alıştırmalar	practice_basics	Temel alıştırmalar	ART	true	practice.waves	Dalga ritmi	false	dalga,ritim,sinüs,wave,alıştırma,practice,egzersiz
+Alıştırmalar	practice_basics	Temel alıştırmalar	ART	true	practice.value_scale	Tarama ve ton skalası	false	tarama,ton,gölge,çapraz tarama,hatching,value,alıştırma,practice,egzersiz
+Alıştırmalar	practice_patterns	Desenler ve motifler	ART	true	practice.mandala	Mandala	false	mandala,simetri,desen,çiçek,alıştırma,practice,egzersiz
+Alıştırmalar	practice_patterns	Desenler ve motifler	ART	true	practice.honeycomb	Petek deseni	false	petek,altıgen,tekrar,mozaik,hexagon,alıştırma,practice,egzersiz
+Alıştırmalar	practice_patterns	Desenler ve motifler	ART	true	practice.scales	Balık pulu deseni	false	pul,balık pulu,desen,doku,scales,alıştırma,practice,egzersiz
+Alıştırmalar	practice_patterns	Desenler ve motifler	ART	true	practice.star8	Sekiz kollu yıldız	false	yıldız,geometrik,sekiz köşeli,selçuklu yıldızı,geometric star,alıştırma,practice,egzersiz
+Alıştırmalar	practice_patterns	Desenler ve motifler	ART	true	practice.star12	On iki kollu yıldız	false	yıldız,geometrik,on iki,rozet,geometric star,alıştırma,practice,egzersiz
+Alıştırmalar	practice_patterns	Desenler ve motifler	ART	true	practice.tulip	Lale motifi	false	lale,motif,süsleme,tezhip,tulip,alıştırma,practice,egzersiz
+Alıştırmalar	practice_patterns	Desenler ve motifler	ART	true	practice.rumi	Rumi motifi	false	rumi,motif,süsleme,tezhip,kıvrım,alıştırma,practice,egzersiz
+Alıştırmalar	practice_subjects	Hacim ve konular	ART	true	practice.cube_1p	Tek kaçış noktalı küp	false	perspektif,küp,kaçış noktası,kutu,perspective,alıştırma,practice,egzersiz
+Alıştırmalar	practice_subjects	Hacim ve konular	ART	true	practice.box_2p	İki kaçış noktalı kutu	false	perspektif,kutu,iki nokta,kaçış noktası,perspective,alıştırma,practice,egzersiz
+Alıştırmalar	practice_subjects	Hacim ve konular	ART	true	practice.sphere	Küre ve gölgesi	false	küre,gölge,ışık,hacim,sphere,alıştırma,practice,egzersiz
+Alıştırmalar	practice_subjects	Hacim ve konular	ART	true	practice.cylinder	Silindir	false	silindir,hacim,elips,cylinder,alıştırma,practice,egzersiz
+Alıştırmalar	practice_subjects	Hacim ve konular	ART	true	practice.eye	Göz	false	göz,yüz,portre,anatomi,eye,alıştırma,practice,egzersiz
+Alıştırmalar	practice_subjects	Hacim ve konular	ART	true	practice.face	Yüz oranları	false	yüz,oran,portre,kafa,face,proportion,alıştırma,practice,egzersiz
+Alıştırmalar	practice_subjects	Hacim ve konular	ART	true	practice.leaf	Damarlı yaprak	false	yaprak,damar,bitki,botanik,leaf,alıştırma,practice,egzersiz
+Alıştırmalar	practice_subjects	Hacim ve konular	ART	true	practice.rose	Gül	false	gül,çiçek,bitki,botanik,rose,alıştırma,practice,egzersiz
+Alıştırmalar	practice_subjects	Hacim ve konular	ART	true	practice.dome	Kubbe silueti	false	kubbe,cami,minare,mimari,dome,architecture,alıştırma,practice,egzersiz
+Alıştırmalar	practice_subjects	Hacim ve konular	ART	true	practice.cup	Fincan	false	fincan,natürmort,çay,kahve,cup,still life,alıştırma,practice,egzersiz
+Hazır çizimler	draw_city	Ev ve şehir	ART	false	draw.house_cottage	Kır evi	false	ev,kır evi,çatı,baca,çit,house
+Hazır çizimler	draw_city	Ev ve şehir	ART	false	draw.apartment	Apartman	false	apartman,bina,şehir,balkon,building
+Hazır çizimler	draw_city	Ev ve şehir	ART	false	draw.castle	Kale	false	kale,şato,kule,masal,castle
+Hazır çizimler	draw_city	Ev ve şehir	ART	false	draw.lighthouse	Deniz feneri	false	deniz feneri,fener,deniz,kayalık,lighthouse
+Hazır çizimler	draw_city	Ev ve şehir	ART	false	draw.shop	Dükkan	false	dükkan,mağaza,pastane,tente,vitrin,shop
+Hazır çizimler	draw_city	Ev ve şehir	ART	false	draw.bridge	Taş köprü	false	köprü,nehir,taş,kemer,bridge
+Hazır çizimler	draw_city	Ev ve şehir	ART	false	draw.tent	Kamp çadırı	false	çadır,kamp,ateş,doğa,tent
+Hazır çizimler	draw_city	Ev ve şehir	ART	false	draw.windmill	Yel değirmeni	false	yel değirmeni,değirmen,kır,windmill
+Hazır çizimler	draw_city	Ev ve şehir	ART	false	draw.city_skyline	Şehir manzarası	false	şehir,bina,gökdelen,sokak,city
+Hazır çizimler	draw_nature	Doğa	ART	false	draw.oak_tree	Meşe ağacı	false	ağaç,meşe,orman,yaprak,tree
+Hazır çizimler	draw_nature	Doğa	ART	false	draw.pine_tree	Çam ağacı	false	çam,ağaç,orman,kozalak,pine
+Hazır çizimler	draw_nature	Doğa	ART	false	draw.flower_pot	Saksıda çiçekler	false	saksı,çiçek,lale,papatya,flower
+Hazır çizimler	draw_nature	Doğa	ART	false	draw.sunflower	Ayçiçeği	false	ayçiçeği,çiçek,yaz,güneş,sunflower
+Hazır çizimler	draw_nature	Doğa	ART	false	draw.mushroom	Mantarlar	false	mantar,orman,sonbahar,salyangoz,mushroom
+Hazır çizimler	draw_nature	Doğa	ART	false	draw.cactus	Kaktüs	false	kaktüs,saksı,çöl,bitki,cactus
+Hazır çizimler	draw_nature	Doğa	ART	false	draw.mountains	Dağ manzarası	false	dağ,manzara,göl,güneş,mountain
+Hazır çizimler	draw_nature	Doğa	ART	false	draw.rainbow	Gökkuşağı	false	gökkuşağı,bulut,yağmur,güneş,rainbow
+Hazır çizimler	draw_nature	Doğa	ART	false	draw.lake_shore	Göl kıyısı	false	göl,kamış,nilüfer,iskele,lake
+Hazır çizimler	draw_animals	Hayvanlar	ART	false	draw.cat	Kedi	false	kedi,evcil,hayvan,tekir,cat
+Hazır çizimler	draw_animals	Hayvanlar	ART	false	draw.dog	Köpek	false	köpek,evcil,hayvan,yavru,dog
+Hazır çizimler	draw_animals	Hayvanlar	ART	false	draw.fish	Balık	false	balık,deniz,akvaryum,su,fish
+Hazır çizimler	draw_animals	Hayvanlar	ART	false	draw.bird	Dalda kuş	false	kuş,dal,serçe,bahar,bird
+Hazır çizimler	draw_animals	Hayvanlar	ART	false	draw.butterfly	Kelebek	false	kelebek,böcek,bahar,kanat,butterfly
+Hazır çizimler	draw_animals	Hayvanlar	ART	false	draw.rabbit	Tavşan	false	tavşan,havuç,hayvan,kulak,rabbit
+Hazır çizimler	draw_animals	Hayvanlar	ART	false	draw.owl	Baykuş	false	baykuş,gece,dal,kuş,owl
+Hazır çizimler	draw_animals	Hayvanlar	ART	false	draw.bee	Arı	false	arı,bal,böcek,çiçek,bee
+Hazır çizimler	draw_animals	Hayvanlar	ART	false	draw.turtle	Kaplumbağa	false	kaplumbağa,kabuk,hayvan,yavaş,turtle
+Hazır çizimler	draw_vehicles	Taşıtlar	ART	false	draw.car	Araba	false	araba,otomobil,taşıt,yol,car
+Hazır çizimler	draw_vehicles	Taşıtlar	ART	false	draw.bus	Otobüs	false	otobüs,şehir,toplu taşıma,taşıt,bus
+Hazır çizimler	draw_vehicles	Taşıtlar	ART	false	draw.bicycle	Bisiklet	false	bisiklet,pedal,sepet,spor,bicycle
+Hazır çizimler	draw_vehicles	Taşıtlar	ART	false	draw.airplane	Uçak	false	uçak,yolcu uçağı,gökyüzü,seyahat,airplane
+Hazır çizimler	draw_vehicles	Taşıtlar	ART	false	draw.sailboat	Yelkenli	false	yelkenli,tekne,deniz,yelken,sailboat
+Hazır çizimler	draw_vehicles	Taşıtlar	ART	false	draw.train	Buharlı tren	false	tren,lokomotif,ray,buhar,train
+Hazır çizimler	draw_vehicles	Taşıtlar	ART	false	draw.helicopter	Helikopter	false	helikopter,pervane,hava,taşıt,helicopter
+Hazır çizimler	draw_vehicles	Taşıtlar	ART	false	draw.rocket	Roket	false	roket,uzay,yıldız,gezegen,rocket
+Hazır çizimler	draw_objects	Eşyalar	ART	false	draw.chair	Sandalye	false	sandalye,mobilya,ahşap,oturak,chair
+Hazır çizimler	draw_objects	Eşyalar	ART	false	draw.desk_lamp	Masa lambası	false	lamba,masa,ışık,çalışma,lamp
+Hazır çizimler	draw_objects	Eşyalar	ART	false	draw.mug	Kupa ve kurabiye	false	kupa,kahve,çay,kurabiye,mug
+Hazır çizimler	draw_objects	Eşyalar	ART	false	draw.books	Kitap yığını	false	kitap,okul,okuma,kütüphane,books
+Hazır çizimler	draw_objects	Eşyalar	ART	false	draw.alarm_clock	Çalar saat	false	saat,çalar saat,zaman,sabah,clock
+Hazır çizimler	draw_objects	Eşyalar	ART	false	draw.umbrella	Şemsiye	false	şemsiye,yağmur,damla,sonbahar,umbrella
+Hazır çizimler	draw_objects	Eşyalar	ART	false	draw.guitar	Gitar	false	gitar,müzik,enstrüman,tel,guitar
+Hazır çizimler	draw_objects	Eşyalar	ART	false	draw.laptop	Dizüstü bilgisayar	false	bilgisayar,dizüstü,laptop,teknoloji,ekran
+Hazır çizimler	draw_objects	Eşyalar	ART	false	draw.tea_set	Çaydanlık ve çay	false	çay,çaydanlık,demlik,bardak,tea
+Hazır çizimler	draw_food	Yiyecek	ART	false	draw.apple	Elma	false	elma,meyve,sağlıklı,kırmızı,apple
+Hazır çizimler	draw_food	Yiyecek	ART	false	draw.pear	Armut	false	armut,meyve,sağlıklı,yeşil,pear
+Hazır çizimler	draw_food	Yiyecek	ART	false	draw.cake_slice	Pasta dilimi	false	pasta,tatlı,çilek,doğum günü,cake
+Hazır çizimler	draw_food	Yiyecek	ART	false	draw.ice_cream	Dondurma külahı	false	dondurma,külah,tatlı,yaz,ice cream
+Hazır çizimler	draw_food	Yiyecek	ART	false	draw.pizza_slice	Pizza dilimi	false	pizza,dilim,peynir,yemek,pizza
+Hazır çizimler	draw_food	Yiyecek	ART	false	draw.cherries	Kiraz	false	kiraz,meyve,yaz,kırmızı,cherry
+Hazır çizimler	draw_food	Yiyecek	ART	false	draw.strawberry	Çilek	false	çilek,meyve,yaz,kırmızı,strawberry
+Hazır çizimler	draw_food	Yiyecek	ART	false	draw.watermelon	Karpuz dilimi	false	karpuz,meyve,yaz,dilim,watermelon
+Hazır çizimler	draw_food	Yiyecek	ART	false	draw.bread	Ekmek	false	ekmek,somun,fırın,buğday,bread
+Hazır çizimler	draw_food	Yiyecek	ART	false	draw.carrot	Havuç	false	havuç,sebze,turuncu,tavşan,carrot
+Efektler	fx_action	Aksiyon	ART	false	fx.speed	Hız çizgileri	false	hız,koşu,hareket,speed lines
+Efektler	fx_action	Aksiyon	ART	false	fx.impact	Darbe	false	darbe,vuruş,çarpma,impact
+Efektler	fx_action	Aksiyon	ART	false	fx.collision	Çarpışma	false	çarpışma,kaza,çarpma,collision
+Efektler	fx_action	Aksiyon	ART	false	fx.explosion	Patlama	false	patlama,bomba,ateş,explosion
+Efektler	fx_action	Aksiyon	ART	false	fx.shatter	Parçalanma	false	parçalanma,kırılma,cam,shatter
+Efektler	fx_action	Aksiyon	ART	false	fx.dust	Toz bulutu	false	toz,bulut,duman,fren,dust
+Efektler	fx_action	Aksiyon	ART	false	fx.punch_trail	Yumruk hareket izi	false	yumruk,hareket izi,vuruş,punch
+Efektler	fx_magic	Büyü ve enerji	ART	false	fx.lightning	Şimşek	false	şimşek,yıldırım,elektrik,lightning
+Efektler	fx_magic	Büyü ve enerji	ART	false	fx.flame	Alev	false	alev,ateş,yangın,flame
+Efektler	fx_magic	Büyü ve enerji	ART	false	fx.ice	Buz	false	buz,kristal,soğuk,donma,ice
+Efektler	fx_magic	Büyü ve enerji	ART	false	fx.aura	Enerji aurası	false	aura,enerji,güç,ki,energy aura
+Efektler	fx_magic	Büyü ve enerji	ART	false	fx.magic_circle	Büyü çemberi	false	büyü çemberi,sihir,rün,magic circle
+Efektler	fx_magic	Büyü ve enerji	ART	false	fx.light_beam	Işık huzmesi	false	ışık,huzme,spot,ilahi,light beam
+Efektler	fx_magic	Büyü ve enerji	ART	false	fx.portal_glow	Portal parıltısı	false	portal,geçit,parıltı,boyut,portal glow
+Efektler	fx_emotion	Duygu	ART	false	fx.hearts	Kalpler	false	kalp,aşk,sevgi,hearts
+Efektler	fx_emotion	Duygu	ART	false	fx.tears	Gözyaşları	false	gözyaşı,ağlama,üzüntü,tears
+Efektler	fx_emotion	Duygu	ART	false	fx.sweat	Ter damlaları	false	ter,endişe,utanma,sweat
+Efektler	fx_emotion	Duygu	ART	false	fx.anger	Öfke işareti	false	öfke,sinir,kızgınlık,damar,anger
+Efektler	fx_emotion	Duygu	ART	false	fx.surprise	Şaşkınlık çizgileri	false	şaşkınlık,sürpriz,şok,surprise
+Efektler	fx_emotion	Duygu	ART	false	fx.tremble	Titreme çizgileri	false	titreme,korku,üşüme,tremble
+Efektler	fx_atmosphere	Atmosfer	ART	false	fx.rain	Yağmur	false	yağmur,fırtına,hava,rain
+Efektler	fx_atmosphere	Atmosfer	ART	false	fx.snow	Kar	false	kar,kış,soğuk,snow
+Efektler	fx_atmosphere	Atmosfer	ART	false	fx.fog	Sis	false	sis,pus,duman,fog
+Efektler	fx_atmosphere	Atmosfer	ART	false	fx.smoke	Duman	false	duman,baca,buhar,smoke
+Efektler	fx_atmosphere	Atmosfer	ART	false	fx.sparks	Kıvılcımlar	false	kıvılcım,ateş,parıltı,sparks
+Efektler	fx_atmosphere	Atmosfer	ART	false	fx.glow	Parlama	false	parlama,ışık,parıltı,glow
+Efektler	fx_atmosphere	Atmosfer	ART	false	fx.dots	Noktacık dokusu	false	noktacık,tram,doku,halftone,dots
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.line_dashed	Kesik çizgi	false	kesik,çizgi,dashed
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.line_dotted	Noktalı çizgi	false	noktalı,çizgi,dotted
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.line_double	Çift çizgi	false	çift,paralel,çizgi
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.line_wavy	Dalgalı çizgi	false	dalga,çizgi,wavy
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.line_zigzag	Zikzak çizgi	false	zikzak,çizgi,zigzag
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.line_end_dots	Uçları noktalı çizgi	false	nokta,uç,çizgi
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.line_measure	Ölçü çizgisi	false	ölçü,boyut,uzunluk
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.arrow_dashed	Kesik ok	false	kesik,ok
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.arrow_dotted	Noktalı ok	false	noktalı,ok
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.arrow_thick	Kalın ok	false	kalın,ok
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.arrow_triangle	Üçgen uçlu ok	false	üçgen,ok,uç
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.arrow_double_triangle	Çift üçgen uçlu ok	false	çift,üçgen,ok
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.arrow_dot_tail	Yuvarlak kuyruklu ok	false	yuvarlak,nokta,ok
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.arrow_curved	Kavisli ok	false	kavis,eğri,ok
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.arrow_wavy	Dalgalı ok	false	dalga,ok
+Temel	gen_lines	Çizgiler ve oklar	ART	false	gen.arrow_elbow	Dirsekli bağlayıcı ok	false	dirsek,bağlayıcı,ok,connector
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_right	Sağ blok ok	false	blok,ok,sağ
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_left	Sol blok ok	false	blok,ok,sol
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_up	Yukarı blok ok	false	blok,ok,yukarı
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_down	Aşağı blok ok	false	blok,ok,aşağı
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_left_right	Sağ-sol blok ok	false	blok,ok,iki yönlü
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_up_down	Yukarı-aşağı blok ok	false	blok,ok,iki yönlü
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_quad	Dört yönlü ok	false	blok,ok,dört yön
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_notched	Çentikli ok	false	çentik,blok,ok
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_striped	Çizgili ok	false	çizgili,blok,ok
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_chevron	Köşeli şerit ok	false	köşeli,şerit,chevron
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_pentagon	Beşgen ok	false	beşgen,ok,adım
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_bent	Bükülmüş ok	false	bükülmüş,köşe,ok
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_uturn	U dönüşlü ok	false	dönüş,u,ok
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.block_curved	Kavisli blok ok	false	kavis,blok,ok
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.arrow_circular	Dairesel ok	false	daire,döngü,yenile,ok
+Temel	gen_block_arrows	Blok oklar	ART	false	gen.arrow_circular_two	Çift dairesel ok	false	daire,döngü,iki,ok
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.star4	4 köşeli yıldız	false	yıldız,4 köşe,star
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.star5	5 köşeli yıldız	false	yıldız,5 köşe,star
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.star6	6 köşeli yıldız	false	yıldız,6 köşe,star
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.star7	7 köşeli yıldız	false	yıldız,7 köşe,star
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.star8	8 köşeli yıldız	false	yıldız,8 köşe,star
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.star10	10 köşeli yıldız	false	yıldız,10 köşe,star
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.star12	12 köşeli yıldız	false	yıldız,12 köşe,star
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.star16	16 köşeli yıldız	false	yıldız,16 köşe,star
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.star24	24 köşeli yıldız	false	yıldız,24 köşe,star
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.star32	32 köşeli yıldız	false	yıldız,32 köşe,star
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.explosion1	Patlama 1	false	patlama,çarpma,explosion
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.explosion2	Patlama 2	false	patlama,bum,explosion
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.seal	Mühür	false	mühür,damga,rozet
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.rosette	Rozet	false	rozet,madalya,ödül
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.sparkle	Parıltı	false	parıltı,ışıltı,sparkle
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.star_badge	Yıldızlı rozet	false	yıldız,rozet,daire
+Temel	gen_stars	Yıldızlar ve patlamalar	ART	false	gen.sunburst	Işın patlaması	false	ışın,patlama,ışık
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.ribbon	Kurdele afiş	false	kurdele,afiş,başlık
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.ribbon_curved_down	Aşağı kavisli kurdele	false	kurdele,kavis,afiş
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.ribbon_curved_up	Yukarı kavisli kurdele	false	kurdele,kavis,afiş
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.ribbon_flat	Düz şerit	false	şerit,kurdele,etiket
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.wave	Dalgalı afiş	false	dalga,afiş,bayrak
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.wave_double	Çift dalgalı afiş	false	dalga,afiş,çift
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.banner_arc	Kemerli afiş	false	kemer,afiş,yay
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.scroll_h	Yatay parşömen	false	parşömen,tomar,yazı
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.scroll_v	Dikey parşömen	false	parşömen,tomar,dikey
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.pennant	Flama	false	flama,bayrak,üçgen
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.flag	Dalgalanan bayrak	false	bayrak,dalga,direk
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.award_ribbon	Ödül kurdelesi	false	ödül,madalya,kurdele
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.bookmark	Yer imi	false	yer imi,işaret,kurdele
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.tag	Etiket	false	etiket,fiyat,tag
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.ticket	Bilet	false	bilet,kupon,ticket
+Temel	gen_banners	Afişler ve kurdeleler	ART	false	gen.plaque	Levha	false	levha,tabela,çerçeve
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_process	İşlem	false	işlem,adım,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_alt_process	Alternatif işlem	false	alternatif,işlem,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_decision	Karar	false	karar,koşul,eşkenar dörtgen,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_data	Veri	false	veri,giriş,çıkış,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_predefined	Önceden tanımlı işlem	false	alt program,işlem,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_internal_storage	İç depolama	false	bellek,depolama,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_document	Belge	false	belge,rapor,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_multidocument	Çoklu belge	false	belgeler,rapor,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_terminator	Sonlandırıcı	false	başla,bitir,uç,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_preparation	Hazırlık	false	hazırlık,altıgen,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_manual_input	Elle giriş	false	elle,giriş,klavye,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_manual_operation	Elle işlem	false	elle,işlem,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_connector	Bağlayıcı	false	bağlayıcı,daire,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_offpage	Sayfa dışı bağlayıcı	false	sayfa dışı,bağlayıcı,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_card	Kart	false	kart,delikli kart,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_punched_tape	Delikli şerit	false	şerit,bant,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_summing	Toplama birleşimi	false	toplama,birleşim,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_or	Veya	false	veya,or,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_collate	Harmanla	false	harmanla,kum saati,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_sort	Sırala	false	sırala,sort,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_extract	Ayıkla	false	ayıkla,üçgen,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_merge	Birleştir	false	birleştir,üçgen,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_stored_data	Depolanmış veri	false	depolanmış,veri,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_delay	Gecikme	false	gecikme,bekleme,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_sequential_storage	Sıralı erişimli depolama	false	sıralı,bant,depolama,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_magnetic_disk	Manyetik disk	false	disk,veritabanı,silindir,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_direct_storage	Doğrudan erişimli depolama	false	doğrudan,depolama,silindir,akış,şema,flowchart
+Temel	gen_flowchart	Akış şeması	ART	false	gen.fc_display	Ekran	false	ekran,görüntü,akış,şema,flowchart
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_rect	Dikdörtgen konuşma kutusu	false	konuşma,kutu,balon
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_round	Yuvarlak köşeli konuşma kutusu	false	konuşma,kutu,yuvarlak
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_oval	Oval konuşma balonu	false	konuşma,balon,oval
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_whisper	Fısıltı balonu	false	fısıltı,balon,kesik
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_cloud	Düşünce balonu	false	düşünce,bulut,balon
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_shout	Bağırma balonu	false	bağırma,patlama,balon
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_double_tail	İki kuyruklu kutu	false	konuşma,iki,kuyruk
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_side	Yandan kuyruklu kutu	false	konuşma,yan,kuyruk
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_line	Çizgili açıklama	false	açıklama,çizgi,not
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_line_bent	Kırık çizgili açıklama	false	açıklama,kırık,çizgi
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_accent	Vurgu çizgili açıklama	false	açıklama,vurgu,çizgi
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_arrow_right	Sağ oklu açıklama	false	açıklama,ok,sağ
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_arrow_left	Sol oklu açıklama	false	açıklama,ok,sol
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_arrow_down	Aşağı oklu açıklama	false	açıklama,ok,aşağı
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_arrow_up	Yukarı oklu açıklama	false	açıklama,ok,yukarı
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.callout_arrow_quad	Dört oklu açıklama	false	açıklama,ok,dört
+Temel	gen_callouts	Konuşma ve açıklama kutuları	ART	false	gen.note	Not kâğıdı	false	not,kâğıt,katlanmış
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.plus	Artı	false	artı,toplama,plus
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.minus	Eksi	false	eksi,çıkarma,minus
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.multiply	Çarpı	false	çarpı,çarpma,x
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.divide	Bölü	false	bölü,bölme
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.equal	Eşittir	false	eşittir,eşit
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.not_equal	Eşit değil	false	eşit değil
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.check	Onay işareti	false	onay,tik,doğru
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.no_symbol	Yasak işareti	false	yasak,dur,hayır
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.lightning	Şimşek	false	şimşek,yıldırım,elektrik
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.crescent	Hilal	false	hilal,ay
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.sun	Güneş	false	güneş,ışık
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.smiley	Gülen yüz	false	gülen,yüz,ifade
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.cloud	Bulut	false	bulut
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.heart_outline	Kalp çerçeve	false	kalp,sevgi
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.gear	Dişli	false	dişli,ayar,çark
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.frame	Çerçeve	false	çerçeve,kenarlık
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.bevel	Eğimli çerçeve	false	eğim,çerçeve,düğme
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.donut	Halka	false	halka,simit,daire
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.block_arc	Yay bloğu	false	yay,kemer,yarım halka
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.teardrop	Gözyaşı damlası	false	damla,gözyaşı
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.cube	Küp	false	küp,kutu,3b
+Temel	gen_symbols	Semboller ve çerçeveler	ART	false	gen.can	Silindir	false	silindir,kutu
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.thirds_grid	Üçler kuralı ızgarası	false	üçler kuralı,kompozisyon,ızgara,yerleşim
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.golden_spiral	Altın spiral	false	altın oran,spiral,kompozisyon,fibonacci
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.perspective_1pt	Tek kaçış noktalı perspektif	false	perspektif,kaçış noktası,ufuk,derinlik
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.perspective_2pt_box	İki kaçış noktalı kutu	false	perspektif,kaçış noktası,kutu,iki nokta
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.figure_mannequin	Figür iskeleti	false	figür,insan,oran,manken,anatomi,poz
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.head_proportions	Baş oranları	false	yüz,baş,oran,portre,loomis
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.hand_guide	El iskeleti	false	el,parmak,anatomi,oran
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.light_sphere	Işık ve gölge küresi	false	ışık,gölge,küre,ton,hacim
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.box_ellipse	Perspektifte daire	false	elips,perspektif,daire,kare
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.cylinder_guide	Silindir taslağı	false	silindir,elips,hacim,perspektif
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.flower_guide	Çiçek taslağı	false	çiçek,yaprak,doğa,taç yaprak
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.tree_guide	Ağaç taslağı	false	ağaç,dal,gövde,doğa
+Temel	gen_drawing_aids	Çizim yardımcıları	ART	false	gen.rain_lines	Yağmur çizgileri	false	yağmur,hava,çizgi,atmosfer
+Temel	gen_logo	Logo ve amblem	ART	false	gen.logo_badge_circle	Yuvarlak rozet	false	logo,rozet,daire
+Temel	gen_logo	Logo ve amblem	ART	false	gen.logo_shield	Kalkan amblem	false	logo,kalkan,amblem
+Temel	gen_logo	Logo ve amblem	ART	false	gen.logo_hexagon	Altıgen amblem	false	logo,altıgen,amblem
+Temel	gen_logo	Logo ve amblem	ART	false	gen.logo_seal	Mühür	false	logo,mühür,rozet,onay
+Temel	gen_logo	Logo ve amblem	ART	false	gen.logo_app_icon	Uygulama simgesi	false	logo,simge,uygulama
+Temel	gen_logo	Logo ve amblem	ART	false	gen.logo_laurel	Defne dallı amblem	false	logo,defne,ödül
+Temel	gen_logo	Logo ve amblem	ART	false	gen.logo_monogram	Monogram çerçevesi	false	logo,monogram,baş harf
+Temel	gen_logo	Logo ve amblem	ART	false	gen.logo_ribbon_badge	Kurdeleli rozet	false	logo,rozet,kurdele,ödül
+Temel	gen_logo	Logo ve amblem	ART	false	gen.logo_wings	Kanatlı amblem	false	logo,kanat,amblem
+Temel	gen_logo	Logo ve amblem	ART	false	gen.logo_star_circle	Yıldızlı daire	false	logo,yıldız,daire
+Temel	gen_logo	Logo ve amblem	ART	false	gen.logo_ring	Halka	false	logo,halka,çember
+Temel	gen_logo	Logo ve amblem	ART	false	gen.logo_tag	Etiket	false	logo,etiket,fiyat
+Temel	gen_typography	Tipografi	ART	false	gen.typo_quote_open	Açılış tırnağı	false	tırnak,alıntı,tipografi
+Temel	gen_typography	Tipografi	ART	false	gen.typo_quote_close	Kapanış tırnağı	false	tırnak,alıntı,tipografi
+Temel	gen_typography	Tipografi	ART	false	gen.typo_divider_diamond	Elmaslı ayraç	false	ayraç,çizgi,tipografi
+Temel	gen_typography	Tipografi	ART	false	gen.typo_divider_dots	Noktalı ayraç	false	ayraç,nokta,tipografi
+Temel	gen_typography	Tipografi	ART	false	gen.typo_flourish	Kıvrımlı süsleme	false	süsleme,kıvrım,tipografi
+Temel	gen_typography	Tipografi	ART	false	gen.typo_bracket_round	Yay parantez çerçevesi	false	parantez,çerçeve,tipografi
+Temel	gen_typography	Tipografi	ART	false	gen.typo_bracket_square	Köşeli parantez çerçevesi	false	parantez,köşeli,tipografi
+Temel	gen_typography	Tipografi	ART	false	gen.typo_swash	Kuyruklu alt çizgi	false	alt çizgi,kuyruk,tipografi
+Temel	gen_typography	Tipografi	ART	false	gen.typo_frame_double	Çift çizgili yazı çerçevesi	false	çerçeve,yazı,tipografi
+Temel	gen_typography	Tipografi	ART	false	gen.typo_corner	Köşe süsü	false	köşe,süsleme,tipografi
+Temel	gen_typography	Tipografi	ART	false	gen.typo_bullet	Elmas madde imi	false	madde,imi,tipografi
+Temel	gen_typography	Tipografi	ART	false	gen.typo_lines	Yazı satır kılavuzu	false	satır,harf,kılavuz,tipografi
+Temel	gen_typography	Tipografi	ART	false	gen.typo_letter_grid	Harf ızgarası	false	harf,ızgara,tipografi
+Çocuklar	kids_animals	Hayvanlar	KIDS	true	kid_cat	Kedi	false	kedi,hayvan,evcil,cat,kitten,pet,çocuk,boyama,kids,coloring
+Çocuklar	kids_animals	Hayvanlar	KIDS	true	kid_dog	Köpek	false	köpek,kuçu kuçu,hayvan,evcil,dog,puppy,pet,çocuk,boyama,kids,coloring
+Çocuklar	kids_animals	Hayvanlar	KIDS	true	kid_rabbit	Tavşan	false	tavşan,hayvan,rabbit,bunny,çocuk,boyama,kids,coloring
+Çocuklar	kids_animals	Hayvanlar	KIDS	true	kid_lion	Aslan	false	aslan,yele,hayvan,orman,lion,çocuk,boyama,kids,coloring
+Çocuklar	kids_animals	Hayvanlar	KIDS	true	kid_elephant	Fil	false	fil,hortum,hayvan,elephant,çocuk,boyama,kids,coloring
+Çocuklar	kids_animals	Hayvanlar	KIDS	true	kid_cow	İnek	false	inek,çiftlik,hayvan,süt,cow,farm,çocuk,boyama,kids,coloring
+Çocuklar	kids_animals	Hayvanlar	KIDS	true	kid_chick	Civciv	false	civciv,yumurta,kuş,hayvan,chick,egg,çocuk,boyama,kids,coloring
+Çocuklar	kids_animals	Hayvanlar	KIDS	true	kid_owl	Baykuş	false	baykuş,kuş,gece,hayvan,owl,çocuk,boyama,kids,coloring
+Çocuklar	kids_animals	Hayvanlar	KIDS	true	kid_dino	Dinozor	false	dinozor,uzun boyun,hayvan,dinosaur,dino,çocuk,boyama,kids,coloring
+Çocuklar	kids_sea	Deniz	KIDS	true	kid_fish	Balık	false	balık,deniz,su,fish,sea,çocuk,boyama,kids,coloring
+Çocuklar	kids_sea	Deniz	KIDS	true	kid_octopus	Ahtapot	false	ahtapot,deniz,octopus,sea,çocuk,boyama,kids,coloring
+Çocuklar	kids_sea	Deniz	KIDS	true	kid_whale	Balina	false	balina,deniz,whale,sea,çocuk,boyama,kids,coloring
+Çocuklar	kids_sea	Deniz	KIDS	true	kid_crab	Yengeç	false	yengeç,deniz,kum,crab,beach,çocuk,boyama,kids,coloring
+Çocuklar	kids_sea	Deniz	KIDS	true	kid_starfish	Deniz yıldızı	false	deniz yıldızı,deniz,kum,starfish,sea star,çocuk,boyama,kids,coloring
+Çocuklar	kids_sea	Deniz	KIDS	true	kid_jellyfish	Denizanası	false	denizanası,deniz,jellyfish,sea,çocuk,boyama,kids,coloring
+Çocuklar	kids_sea	Deniz	KIDS	true	kid_turtle	Kaplumbağa	false	kaplumbağa,deniz,hayvan,turtle,tortoise,çocuk,boyama,kids,coloring
+Çocuklar	kids_vehicles	Taşıtlar	KIDS	true	kid_car	Araba	false	araba,otomobil,taşıt,car,vehicle,çocuk,boyama,kids,coloring
+Çocuklar	kids_vehicles	Taşıtlar	KIDS	true	kid_bus	Otobüs	false	otobüs,okul,taşıt,bus,school bus,çocuk,boyama,kids,coloring
+Çocuklar	kids_vehicles	Taşıtlar	KIDS	true	kid_train	Tren	false	tren,lokomotif,taşıt,train,locomotive,çocuk,boyama,kids,coloring
+Çocuklar	kids_vehicles	Taşıtlar	KIDS	true	kid_plane	Uçak	false	uçak,gökyüzü,taşıt,airplane,plane,çocuk,boyama,kids,coloring
+Çocuklar	kids_vehicles	Taşıtlar	KIDS	true	kid_sailboat	Yelkenli	false	yelkenli,gemi,tekne,deniz,taşıt,sailboat,boat,çocuk,boyama,kids,coloring
+Çocuklar	kids_vehicles	Taşıtlar	KIDS	true	kid_helicopter	Helikopter	false	helikopter,pervane,taşıt,helicopter,çocuk,boyama,kids,coloring
+Çocuklar	kids_vehicles	Taşıtlar	KIDS	true	kid_tractor	Traktör	false	traktör,çiftlik,taşıt,tractor,farm,çocuk,boyama,kids,coloring
+Çocuklar	kids_food	Meyve ve yiyecek	KIDS	true	kid_apple	Elma	false	elma,meyve,apple,fruit,çocuk,boyama,kids,coloring
+Çocuklar	kids_food	Meyve ve yiyecek	KIDS	true	kid_banana	Muz	false	muz,meyve,banana,fruit,çocuk,boyama,kids,coloring
+Çocuklar	kids_food	Meyve ve yiyecek	KIDS	true	kid_strawberry	Çilek	false	çilek,meyve,strawberry,fruit,çocuk,boyama,kids,coloring
+Çocuklar	kids_food	Meyve ve yiyecek	KIDS	true	kid_watermelon	Karpuz	false	karpuz,meyve,dilim,watermelon,fruit,çocuk,boyama,kids,coloring
+Çocuklar	kids_food	Meyve ve yiyecek	KIDS	true	kid_grapes	Üzüm	false	üzüm,salkım,meyve,grapes,fruit,çocuk,boyama,kids,coloring
+Çocuklar	kids_food	Meyve ve yiyecek	KIDS	true	kid_ice_cream	Dondurma	false	dondurma,külah,tatlı,ice cream,dessert,çocuk,boyama,kids,coloring
+Çocuklar	kids_food	Meyve ve yiyecek	KIDS	true	kid_cupcake	Kek	false	kek,cupcake,pasta,tatlı,muffin,dessert,çocuk,boyama,kids,coloring
+Çocuklar	kids_nature	Doğa ve gökyüzü	KIDS	true	kid_sun	Güneş	false	güneş,gökyüzü,hava,sun,sky,çocuk,boyama,kids,coloring
+Çocuklar	kids_nature	Doğa ve gökyüzü	KIDS	true	kid_rainbow	Gökkuşağı	false	gökkuşağı,bulut,gökyüzü,rainbow,cloud,çocuk,boyama,kids,coloring
+Çocuklar	kids_nature	Doğa ve gökyüzü	KIDS	true	kid_flower	Çiçek	false	çiçek,papatya,bahçe,flower,garden,çocuk,boyama,kids,coloring
+Çocuklar	kids_nature	Doğa ve gökyüzü	KIDS	true	kid_tree	Ağaç	false	ağaç,elma ağacı,orman,doğa,tree,çocuk,boyama,kids,coloring
+Çocuklar	kids_nature	Doğa ve gökyüzü	KIDS	true	kid_mushroom	Mantar	false	mantar,orman,doğa,mushroom,çocuk,boyama,kids,coloring
+Çocuklar	kids_nature	Doğa ve gökyüzü	KIDS	true	kid_butterfly	Kelebek	false	kelebek,böcek,bahçe,butterfly,insect,çocuk,boyama,kids,coloring
+Çocuklar	kids_nature	Doğa ve gökyüzü	KIDS	true	kid_ladybug	Uğur böceği	false	uğur böceği,böcek,bahçe,ladybug,insect,çocuk,boyama,kids,coloring
+Çocuklar	kids_space	Uzay	KIDS	true	kid_rocket	Roket	false	roket,uzay,uzay gemisi,rocket,space,çocuk,boyama,kids,coloring
+Çocuklar	kids_space	Uzay	KIDS	true	kid_planet	Gezegen	false	gezegen,satürn,halka,uzay,planet,saturn,çocuk,boyama,kids,coloring
+Çocuklar	kids_space	Uzay	KIDS	true	kid_moon	Ay	false	ay,hilal,gece,yıldız,uzay,moon,night,çocuk,boyama,kids,coloring
+Çocuklar	kids_space	Uzay	KIDS	true	kid_ufo	Uçan daire	false	uçan daire,ufo,uzaylı,uzay,flying saucer,alien,çocuk,boyama,kids,coloring
+Çocuklar	kids_space	Uzay	KIDS	true	kid_astronaut	Astronot	false	astronot,uzay,kask,astronaut,space,çocuk,boyama,kids,coloring
+Çocuklar	kids_space	Uzay	KIDS	true	kid_earth	Dünya	false	dünya,gezegen,kıta,uzay,earth,globe,çocuk,boyama,kids,coloring
+Çocuklar	kids_toys	Oyuncak ve eşyalar	KIDS	true	kid_teddy	Oyuncak ayı	false	oyuncak ayı,ayıcık,oyuncak,teddy bear,toy,çocuk,boyama,kids,coloring
+Çocuklar	kids_toys	Oyuncak ve eşyalar	KIDS	true	kid_ball	Top	false	top,plaj topu,oyuncak,ball,beach ball,toy,çocuk,boyama,kids,coloring
+Çocuklar	kids_toys	Oyuncak ve eşyalar	KIDS	true	kid_kite	Uçurtma	false	uçurtma,rüzgâr,oyuncak,kite,toy,çocuk,boyama,kids,coloring
+Çocuklar	kids_toys	Oyuncak ve eşyalar	KIDS	true	kid_balloons	Balonlar	false	balon,balonlar,parti,doğum günü,balloons,party,çocuk,boyama,kids,coloring
+Çocuklar	kids_toys	Oyuncak ve eşyalar	KIDS	true	kid_robot	Robot	false	robot,oyuncak,makine,robot,toy,çocuk,boyama,kids,coloring
+Çocuklar	kids_toys	Oyuncak ve eşyalar	KIDS	true	kid_house	Ev	false	ev,yuva,çatı,house,home,çocuk,boyama,kids,coloring
+Çocuklar	kids_toys	Oyuncak ve eşyalar	KIDS	true	kid_umbrella	Şemsiye	false	şemsiye,yağmur,hava,umbrella,rain,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_baby_dragon	Yavru ejderha	false	ejderha,yavru ejderha,masal,kanat,dragon,baby dragon,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_princess	Prenses	false	prenses,masal,taç,elbise,princess,fairy tale,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_knight	Şövalye	false	şövalye,zırh,kalkan,kılıç,masal,knight,armor,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_pirate	Korsan	false	korsan,şapka,gemi,macera,pirate,adventure,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_alien_buddy	Sevimli uzaylı	false	uzaylı,anten,uzay,sevimli,alien,space,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_hero_kid	Süper kahraman çocuk	false	süper kahraman,pelerin,maske,kahraman,superhero,hero,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_fairy	Peri	false	peri,kanat,sihir,masal,fairy,magic,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_wizard	Büyücü	false	büyücü,sihirbaz,şapka,asa,sihir,wizard,magic,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_mermaid	Deniz kızı	false	deniz kızı,kuyruk,deniz,masal,mermaid,sea,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_unicorn	Tek boynuzlu at	false	tek boynuzlu at,boynuz,masal,at,unicorn,magic,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_cute_monster	Sevimli canavar	false	canavar,sevimli canavar,tüylü,boynuz,monster,cute,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_friendly_ghost	Sevimli hayalet	false	hayalet,sevimli hayalet,masal,ghost,boo,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_hatchling	Yumurtadan çıkan dinozor	false	dinozor,yumurta,yavru,dinosaur,egg,hatchling,çocuk,boyama,kids,coloring
+Çocuklar	kids_characters	Çizgi film karakterleri	KIDS	true	kid_frog_prince	Kurbağa prens	false	kurbağa,prens,taç,masal,nilüfer,frog,prince,çocuk,boyama,kids,coloring
+Çocuklar	kids_places	Masal ve macera yerleri	KIDS	true	kid_castle	Şato	false	şato,kale,kule,masal,castle,fairy tale,çocuk,boyama,kids,coloring
+Çocuklar	kids_places	Masal ve macera yerleri	KIDS	true	kid_pirate_ship	Korsan gemisi	false	korsan gemisi,gemi,yelken,deniz,pirate ship,ship,çocuk,boyama,kids,coloring
+Çocuklar	kids_places	Masal ve macera yerleri	KIDS	true	kid_treehouse	Ağaç ev	false	ağaç ev,ağaç,ev,macera,treehouse,tree,çocuk,boyama,kids,coloring
+Çocuklar	kids_places	Masal ve macera yerleri	KIDS	true	kid_candy_house	Şeker ev	false	şeker ev,kurabiye ev,masal,şeker,candy house,gingerbread,çocuk,boyama,kids,coloring
+Çocuklar	kids_places	Masal ve macera yerleri	KIDS	true	kid_barn	Ahır	false	ahır,çiftlik,ambar,hayvan,farm,barn,çocuk,boyama,kids,coloring
+Çocuklar	kids_places	Masal ve macera yerleri	KIDS	true	kid_igloo	İglo	false	iglo,kar,kış,buz,igloo,snow,çocuk,boyama,kids,coloring
+Çocuklar	kids_places	Masal ve macera yerleri	KIDS	true	kid_circus_tent	Sirk çadırı	false	sirk,çadır,bayrak,gösteri,circus,tent,çocuk,boyama,kids,coloring
+Çocuklar	kids_places	Masal ve macera yerleri	KIDS	true	kid_lighthouse	Deniz feneri	false	deniz feneri,fener,ada,deniz,lighthouse,sea,çocuk,boyama,kids,coloring
+Çocuklar	kids_places	Masal ve macera yerleri	KIDS	true	kid_jungle_hut	Orman kulübesi	false	kulübe,orman,hasır,macera,jungle hut,hut,çocuk,boyama,kids,coloring
+Çocuklar	kids_places	Masal ve macera yerleri	KIDS	true	kid_dragon_cave	Ejderha mağarası	false	mağara,ejderha,dağ,hazine,cave,dragon,çocuk,boyama,kids,coloring
+Çocuklar	kids_places	Masal ve macera yerleri	KIDS	true	kid_space_station	Uzay istasyonu	false	uzay istasyonu,uzay,güneş paneli,uydu,space station,space,çocuk,boyama,kids,coloring
+Çocuklar	kids_magic	Sihirli nesneler	KIDS	true	kid_magic_wand	Sihirli değnek	false	sihirli değnek,değnek,yıldız,sihir,magic wand,wand,çocuk,boyama,kids,coloring
+Çocuklar	kids_magic	Sihirli nesneler	KIDS	true	kid_crown	Taç	false	taç,kral,kraliçe,masal,crown,king,çocuk,boyama,kids,coloring
+Çocuklar	kids_magic	Sihirli nesneler	KIDS	true	kid_treasure_chest	Hazine sandığı	false	hazine sandığı,sandık,hazine,altın,korsan,treasure chest,treasure,çocuk,boyama,kids,coloring
+Çocuklar	kids_magic	Sihirli nesneler	KIDS	true	kid_shield_sword	Kalkan ve kılıç	false	kalkan,kılıç,şövalye,oyuncak,shield,sword,çocuk,boyama,kids,coloring
+Çocuklar	kids_magic	Sihirli nesneler	KIDS	true	kid_flying_carpet	Uçan halı	false	uçan halı,halı,masal,sihir,flying carpet,carpet,çocuk,boyama,kids,coloring
+Çocuklar	kids_magic	Sihirli nesneler	KIDS	true	kid_telescope	Teleskop	false	teleskop,yıldız,gökyüzü,uzay,telescope,stars,çocuk,boyama,kids,coloring
+Çocuklar	kids_magic	Sihirli nesneler	KIDS	true	kid_potion	İksir şişesi	false	iksir,şişe,sihir,büyü,potion,bottle,çocuk,boyama,kids,coloring
+Çocuklar	kids_magic	Sihirli nesneler	KIDS	true	kid_magic_lamp	Sihirli lamba	false	sihirli lamba,lamba,masal,sihir,magic lamp,oil lamp,çocuk,boyama,kids,coloring
+Çocuklar	kids_magic	Sihirli nesneler	KIDS	true	kid_treasure_map	Hazine haritası	false	hazine haritası,harita,hazine,korsan,macera,treasure map,map,çocuk,boyama,kids,coloring
+Çocuklar	kids_magic	Sihirli nesneler	KIDS	true	kid_spell_book	Büyü kitabı	false	büyü kitabı,kitap,sihir,masal,spell book,book,çocuk,boyama,kids,coloring
+Çocuklar	kids_magic	Sihirli nesneler	KIDS	true	kid_compass	Pusula	false	pusula,yön,harita,macera,compass,direction,çocuk,boyama,kids,coloring
